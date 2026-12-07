@@ -2,7 +2,7 @@
 
 - No attached physical Android device; installation, real touch/back/suspension/force-close/performance and offline device behavior unverified.
 - Only a debug signing identity exists. Need permanent developer-controlled release key and secure backup before distribution; preserve package/signing identity for updates.
-- Original generated painted artwork is candidate art awaiting approval. Prototype SVG ingredients, offerings and decorations remain, with repeated motifs within categories. Not release-quality final assets.
+- Original generated painted artwork is candidate art awaiting approval. All twelve ingredients now have painted candidates and numeric tier labels. Offering and decoration SVGs remain prototypes, with repeated motifs within categories. These are not approved release-quality final assets.
 - Painted-background shelf/slot anchors and all eight familiars have had an initial desktop composition pass. Final edge cleanup, individual decor alignment and physical phone readability still need review.
 - Original synthesized SFX and a 32-second procedural music sketch are integrated. Final music/ambient polish and human listening review remain outstanding.
 - Tap-to-select/place only; drag not implemented. Test Android scroll/tap ambiguity before deciding whether drag adds value.

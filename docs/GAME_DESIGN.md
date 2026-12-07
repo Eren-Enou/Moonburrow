@@ -22,6 +22,8 @@ Chosen trails replace random family spawns to reduce frustration. This makes the
 
 Generated painted art is candidate artwork until approved and checked in game. Prototype vectors must not ship under a final-art claim. The provisional letter is optional and contains no invented recipient details. Secret personalized familiar is disabled configuration, not an implemented collectible.
 
+Alpha 0.1.1 integrates all twelve painted ingredient candidates, replacing their active SVG references without changing saved ingredient IDs. Each tier has a distinct silhouette plus a visible numeric badge. Tile padding is tuned for these sprites while preserving touch dimensions and full-board visibility at the tested portrait sizes.
+
 ## Release work still required
 
 Complete cohesive artwork for ingredients, offerings, decorations and all familiar/background assets; audio and environmental polish; real new-player testing and tuning; save lifecycle/device performance checks; release signing and installation/update verification. See roadmap and checklist for exact evidence. No P0 requirement is waived.

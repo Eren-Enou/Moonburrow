@@ -1,4 +1,14 @@
-# Moonburrow 0.1.0 — development alpha
+# Moonburrow 0.1.1 — painted ingredients alpha
+
+December 7, 2026. Development review build, Android version code 2; save schema stays at version 1.
+
+- Added all twelve original painted ingredient candidates with distinct tier silhouettes. Source PNGs and exact built-in image_gen prompts are preserved; approval remains pending.
+- Added numeric tier badges and larger icon space inside the existing touch targets. Touches on a badge still select its ingredient.
+- Added populated-board review at three portrait sizes: 90 tile visibility/tier-label checks pass. Expanded alpha/coverage/import-size audit to all twenty painted familiar/ingredient sprites; estimated imported RGBA pixels total 11 MiB.
+- Preserved the exact 0.1.0 debug APK in `build/update-fixture/moonburrow-0.1.0-debug.apk` for future same-signer update testing. New APK keeps package ID and signing certificate; real device update verification is still outstanding.
+- No recipe/economy/save-ID changes. The original collection-duration question, final-art approval, remaining offering/decor art, audio review, phone QA and release signing remain open.
+
+## Moonburrow 0.1.0 — initial development alpha
 
 December 7, 2026. Private local review build, not the Christmas release.
 

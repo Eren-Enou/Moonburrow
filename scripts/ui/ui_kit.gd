@@ -79,6 +79,14 @@ static func texture(path: String) -> Texture2D:
 	push_warning("Missing artwork; using prototype icon: " + path)
 	return load("res://assets/ui/icon.svg") as Texture2D
 
+static func tile_style(color: Color, border: Color) -> StyleBoxFlat:
+	var result := style(color, border)
+	result.content_margin_left = 4
+	result.content_margin_right = 4
+	result.content_margin_top = 4
+	result.content_margin_bottom = 4
+	return result
+
 static func card(parent: Node) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	parent.add_child(panel)

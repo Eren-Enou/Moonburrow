@@ -9,7 +9,7 @@
       "harvest": 1,
       "color": "#819B83",
       "symbol": "LEAF",
-      "art": "res://assets/ingredients/botanical_1.svg"
+      "art": "res://assets/ingredients/botanical_1-painted-v1.png"
     },
     {
       "id": "botanical_2",
@@ -20,7 +20,7 @@
       "harvest": 2,
       "color": "#819B83",
       "symbol": "LEAF",
-      "art": "res://assets/ingredients/botanical_2.svg"
+      "art": "res://assets/ingredients/botanical_2-painted-v1.png"
     },
     {
       "id": "botanical_3",
@@ -31,7 +31,7 @@
       "harvest": 4,
       "color": "#819B83",
       "symbol": "LEAF",
-      "art": "res://assets/ingredients/botanical_3.svg"
+      "art": "res://assets/ingredients/botanical_3-painted-v1.png"
     },
     {
       "id": "botanical_4",
@@ -42,7 +42,7 @@
       "harvest": 8,
       "color": "#819B83",
       "symbol": "LEAF",
-      "art": "res://assets/ingredients/botanical_4.svg"
+      "art": "res://assets/ingredients/botanical_4-painted-v1.png"
     },
     {
       "id": "fungal_1",
@@ -53,7 +53,7 @@
       "harvest": 1,
       "color": "#AC829E",
       "symbol": "CAP",
-      "art": "res://assets/ingredients/fungal_1.svg"
+      "art": "res://assets/ingredients/fungal_1-painted-v1.png"
     },
     {
       "id": "fungal_2",
@@ -64,7 +64,7 @@
       "harvest": 2,
       "color": "#AC829E",
       "symbol": "CAP",
-      "art": "res://assets/ingredients/fungal_2.svg"
+      "art": "res://assets/ingredients/fungal_2-painted-v1.png"
     },
     {
       "id": "fungal_3",
@@ -75,7 +75,7 @@
       "harvest": 4,
       "color": "#AC829E",
       "symbol": "CAP",
-      "art": "res://assets/ingredients/fungal_3.svg"
+      "art": "res://assets/ingredients/fungal_3-painted-v1.png"
     },
     {
       "id": "fungal_4",
@@ -86,7 +86,7 @@
       "harvest": 8,
       "color": "#AC829E",
       "symbol": "CAP",
-      "art": "res://assets/ingredients/fungal_4.svg"
+      "art": "res://assets/ingredients/fungal_4-painted-v1.png"
     },
     {
       "id": "mineral_1",
@@ -97,7 +97,7 @@
       "harvest": 1,
       "color": "#927BBF",
       "symbol": "GEM",
-      "art": "res://assets/ingredients/mineral_1.svg"
+      "art": "res://assets/ingredients/mineral_1-painted-v1.png"
     },
     {
       "id": "mineral_2",
@@ -108,7 +108,7 @@
       "harvest": 2,
       "color": "#927BBF",
       "symbol": "GEM",
-      "art": "res://assets/ingredients/mineral_2.svg"
+      "art": "res://assets/ingredients/mineral_2-painted-v1.png"
     },
     {
       "id": "mineral_3",
@@ -119,7 +119,7 @@
       "harvest": 4,
       "color": "#927BBF",
       "symbol": "GEM",
-      "art": "res://assets/ingredients/mineral_3.svg"
+      "art": "res://assets/ingredients/mineral_3-painted-v1.png"
     },
     {
       "id": "mineral_4",
@@ -130,7 +130,7 @@
       "harvest": 8,
       "color": "#927BBF",
       "symbol": "GEM",
-      "art": "res://assets/ingredients/mineral_4.svg"
+      "art": "res://assets/ingredients/mineral_4-painted-v1.png"
     }
   ],
   "recipes": [

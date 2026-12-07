@@ -17,5 +17,6 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'read')
 if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ui_smoke.gd')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/ingredient_art_review.gd')
 }
 Write-Output 'All requested Moonburrow checks passed without Godot error logs.'

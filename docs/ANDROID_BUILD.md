@@ -2,7 +2,9 @@
 
 ## Current feasibility
 
-Godot 4.5.2 standard, prebuilt APK template export (Gradle disabled). Debug APK exported on December 7, 2026. apksigner verifies v2/v3 signatures. aapt reports `org.moonburrow.sanctuary`, version 0.1.0/code 1, minimum API 24 (Android 7.0), target API 35, ARMv7 and ARM64, portrait and VIBRATE only. No INTERNET, storage, camera, microphone, contact or location permissions. ADB reports no devices; installation and actual mobile runtime are outstanding.
+Godot 4.5.2 standard, prebuilt APK template export (Gradle disabled). The initial 0.1.0 debug APK exported on December 7, 2026; its apksigner check verified v2/v3, and aapt reported `org.moonburrow.sanctuary`, version 0.1.0/code 1, minimum API 24 (Android 7.0), target API 35, ARMv7 and ARM64, portrait and VIBRATE only. No INTERNET, storage, camera, microphone, contact or location permissions. ADB still reports no devices; installation and actual mobile runtime are outstanding.
+
+Current review build is **0.1.1/code 2** with the same package, SDK/architecture/permission settings and development signing certificate. The original 0.1.0/code 1 APK is preserved as `build/update-fixture/moonburrow-0.1.0-debug.apk`. Exact current checksums and certificate comparison are recorded in BUILD_VERIFICATION.md. Save schema and all saved content IDs remain unchanged; new ingredient artwork does not require a migration.
 
 Reference: [Godot 4.5 Android export](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_android.html). The Windows workstation has JDK 17 at `C:/Program Files/Eclipse Adoptium/jdk-17.0.4.8-hotspot`. Ignored `.tools/android-sdk` contains platform-tools 37.0.3, build-tools 35.0.0 and Android platform 35. Matching Godot export templates are installed in the user's Godot export_templates directory. SDK command-line tools/NDK/CMake are not installed: they were not needed for prebuilt, non-Gradle APK export. Install the full documented toolchain if enabling custom/Gradle builds later.
 
@@ -42,3 +44,5 @@ Enable USB debugging on a compatible phone and authorize the computer, then run 
 Verify intro → Button → decor → close/reopen, airplane mode, Android Back, suspension/force-close and several portrait aspect ratios. Update a progress-bearing installation and confirm board, collection, economy, placement and settings exactly survive. **Do not uninstall** to resolve an update error: uninstalling can erase private save data. Check signer/package/version first. Increase `version/code` on every distributed update; preserve versioned save migration support.
 
 Release checklist remains incomplete until installation and same-signer update are verified on real hardware. No manual player-facing export/import exists yet; preserve app data and keys accordingly.
+
+For the prepared debug update pair on a test phone: install `build/update-fixture/moonburrow-0.1.0-debug.apk`, create a partly merged board, discover Button and place a decoration; close/reopen and record the exact state; then run `adb install -r build/moonburrow-debug.apk`. Confirm version 0.1.1, identical board/pantry/currency/familiars/placements/settings and the new ingredient artwork. Do not uninstall between builds. This procedure is prepared but has not been executed on a phone.

@@ -74,7 +74,8 @@ func run() -> void:
 	if app.state.value.board.count("botanical_1") != 2:
 		failures += 1
 		printerr("FAIL: two pointer taps must create exactly two ingredients")
-	await tap(app.content.find_child("Tile0", true, false), true)
+	# Touching a tier label must still select the ingredient underneath it.
+	await tap(app.content.find_child("Tile0", true, false).get_node("Tier"), true)
 	await tap(app.content.find_child("Tile1", true, false), true)
 	await tap(app.content.find_child("Tile1", true, false))
 	await tap(find_button(app, "Store"))

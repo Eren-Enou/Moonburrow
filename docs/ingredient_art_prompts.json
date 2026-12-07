@@ -1,0 +1,93 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-07",
+  "approval": "Unapproved candidates",
+  "prompts": {
+    "botanical_1_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Moonleaf Sprout, first and simplest botanical tier. A tiny curved stem bearing exactly two rounded moss-green baby leaves and a pale crescent-shaped seed at its root. Tender, modest and magical, slightly asymmetrical sprouting silhouette. No pot.",
+    "botanical_2_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Moonleaf, second botanical tier. One mature broad heart-shaped moss-green leaf with softly scalloped edges and fine silver crescent-like veins, attached to a short curved stem. Distinct single broad leaf silhouette. No roots or pot.",
+    "botanical_3_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Silverleaf, third botanical tier. A graceful curved sprig of exactly three pointed silver-ivory leaves, cool violet shadows, delicate moss-green undersides, a few fine gold veins. Elegant upward branching three-leaf silhouette. No pot, no berries, no loose particles.",
+    "botanical_4_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Moonbloom, fourth and final botanical tier. One open moon-white magical flower with five broad softly pointed petals, a small pale-gold crescent-shaped center, violet shadows and two small moss-green leaves attached below. Compact flower-head silhouette, lush but clearly readable. No stem extending beyond the canvas, no pot.",
+    "fungal_1_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Sporecap, first fungal tier. One small plump mushroom with a rounded dusty-rose cap, three ivory dots and a short thick ivory stem. Simple squat button-mushroom silhouette, no base or scenery, no face.",
+    "fungal_2_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Duskmushroom, second fungal tier. A joined pair of slender woodland mushrooms, one larger and one smaller, with broad dusky plum-purple caps, warm ivory stalks and a tiny connected moss-green tuft at their feet. Clear double-mushroom silhouette. No earth mound, no scenery, no face.",
+    "fungal_3_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Witchcap, third fungal tier. One tall mushroom with a sharply pointed crooked dark amethyst cap shaped naturally like a floppy witch hat, broad curled brim, three small gold crescent spots, a thick curved ivory stem. Strong tall hat-shaped silhouette, a little strange but cozy. No actual hat separate from the mushroom, no face, no scenery.",
+    "fungal_4_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Dreamspore, final fungal tier. One magnificent broad umbrella mushroom with a rounded indigo-violet cap covered in a few pale gold star-shaped marks, luminous pale lavender gills, a thick twisting ivory stem. Two small attached ivory mushrooms at its base make a rich compact silhouette. Dreamy enchanted fungi, not a witch hat, no face, no loose spores or scenery.",
+    "mineral_1_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Moonstone, first mineral tier. One small smooth oval charcoal-blue moonstone pebble with a pale ivory crescent vein embedded naturally across its face, soft violet edge highlights. Simple low rounded stone silhouette, no surrounding gravel, no setting, no face.",
+    "mineral_2_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Crystal Shard, second mineral tier. One elongated faceted pale-lavender crystal shard with a sharp upper point, slightly chipped lower end and one small restrained gold inclusion inside. Clear single narrow crystal silhouette at a gentle diagonal. No cluster, no setting, no loose particles.",
+    "mineral_3_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Lunar Crystal, third mineral tier. A compact connected cluster of three upright faceted lavender crystals, tallest central point, shorter side points, ivory moonlit highlights and restrained tiny gold veins. Broad three-point silhouette, with the crystals joined at a small violet mineral base. No rock pile, no stand, no loose particles.",
+    "mineral_4_prompt": "Use case: stylized-concept. Asset type: one original transparent inventory/merge-board ingredient sprite for Moonburrow, a dark Gothic-cute celestial witch game. Elegant hand-painted storybook gouache, delicate dark plum ink contour, subtle paperlike texture, softly lit edges. Palette moss green #819B83, deep plum #362C44, amethyst #927BBF, ivory #E9DFD0, restrained moon gold #D6BA85. Clearly recognizable bold silhouette at only 48 pixels, low detail density, simple uncluttered shading, not photorealistic. Single isolated object, centered square composition, complete subject with 12 percent transparent padding on every side. No scenery, no ground, no cast shadow outside the object, no loose particles, no decorative frame, no UI, no words, no numbers, no watermark. Truly transparent alpha background. Subject: Moonheart, final mineral tier. One large clearly heart-shaped faceted amethyst gemstone, two rounded upper lobes and pointed lower tip, luminous ivory-lavender central facets with a small pale-gold crescent inclusion, deep plum side facets. Bold unmistakable heart silhouette, no metal setting, no pendant loop, no ribbon, no loose particles."
+  },
+  "assets": {
+    "ingredient_botanical_1": {
+      "path": "res://assets/ingredients/botanical_1-painted-v1.png",
+      "prompt_key": "botanical_1_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_botanical_2": {
+      "path": "res://assets/ingredients/botanical_2-painted-v1.png",
+      "prompt_key": "botanical_2_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_botanical_3": {
+      "path": "res://assets/ingredients/botanical_3-painted-v1.png",
+      "prompt_key": "botanical_3_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_botanical_4": {
+      "path": "res://assets/ingredients/botanical_4-painted-v1.png",
+      "prompt_key": "botanical_4_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_fungal_1": {
+      "path": "res://assets/ingredients/fungal_1-painted-v1.png",
+      "prompt_key": "fungal_1_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_fungal_2": {
+      "path": "res://assets/ingredients/fungal_2-painted-v1.png",
+      "prompt_key": "fungal_2_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_fungal_3": {
+      "path": "res://assets/ingredients/fungal_3-painted-v1.png",
+      "prompt_key": "fungal_3_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_fungal_4": {
+      "path": "res://assets/ingredients/fungal_4-painted-v1.png",
+      "prompt_key": "fungal_4_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_mineral_1": {
+      "path": "res://assets/ingredients/mineral_1-painted-v1.png",
+      "prompt_key": "mineral_1_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_mineral_2": {
+      "path": "res://assets/ingredients/mineral_2-painted-v1.png",
+      "prompt_key": "mineral_2_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_mineral_3": {
+      "path": "res://assets/ingredients/mineral_3-painted-v1.png",
+      "prompt_key": "mineral_3_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    },
+    "ingredient_mineral_4": {
+      "path": "res://assets/ingredients/mineral_4-painted-v1.png",
+      "prompt_key": "mineral_4_prompt",
+      "implementation_status": "Generated / imported candidate; alpha, import-size and populated desktop board checks passed; final approval pending",
+      "approval_status": "Pending"
+    }
+  }
+}

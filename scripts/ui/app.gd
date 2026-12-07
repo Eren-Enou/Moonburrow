@@ -306,15 +306,33 @@ func forage_screen() -> void:
 		tile.name = "Tile%d" % i
 		tile.custom_minimum_size = Vector2(0, 72)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.add_theme_stylebox_override("normal", MoonUI.tile_style(MoonUI.PLUM, Color("56465f")))
+		tile.add_theme_stylebox_override("hover", MoonUI.tile_style(Color("493b58"), MoonUI.LILAC))
+		tile.add_theme_stylebox_override("pressed", MoonUI.tile_style(Color("635173"), MoonUI.GOLD))
 		tile.pressed.connect(tile_pressed.bind(i))
 		if i == selected:
-			tile.add_theme_stylebox_override("normal", MoonUI.style(Color("554560"), MoonUI.GOLD))
+			tile.add_theme_stylebox_override("normal", MoonUI.tile_style(Color("554560"), MoonUI.GOLD))
 		if not id.is_empty():
 			var item := catalog.ingredient(id)
 			tile.icon = MoonUI.texture(item.art)
 			tile.expand_icon = true
-			tile.add_theme_constant_override("icon_max_width", 48)
+			tile.add_theme_constant_override("icon_max_width", 64)
 			tile.tooltip_text = item.name + " · tier " + str(int(item.tier))
+			var tier_badge := Label.new()
+			tier_badge.name = "Tier"
+			tier_badge.text = str(int(item.tier))
+			tier_badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+			tier_badge.offset_left = -28
+			tier_badge.offset_top = -26
+			tier_badge.offset_right = -5
+			tier_badge.offset_bottom = -3
+			tier_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			tier_badge.add_theme_font_size_override("font_size", 18)
+			tier_badge.add_theme_color_override("font_color", MoonUI.GOLD)
+			tier_badge.add_theme_color_override("font_outline_color", MoonUI.INK)
+			tier_badge.add_theme_constant_override("outline_size", 4)
+			tier_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tile.add_child(tier_badge)
 		else:
 			tile.text = "·"
 		grid.add_child(tile)
