@@ -1,0 +1,9 @@
+.godot/
+.tools/
+build/
+*.keystore
+*.jks
+export_credentials.cfg
+*.tmp
+__pycache__/
+test-results/

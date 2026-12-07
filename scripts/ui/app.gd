@@ -1,0 +1,623 @@
+extends Control
+
+var catalog := MoonCatalog.new()
+var store: MoonSaveStore
+var state: MoonState
+var foraging: MoonForaging
+var progression: MoonProgression
+var audio: MoonAudio
+var page := "Home"
+var selected := -1
+var trail := "botanical"
+var content: VBoxContainer
+var body: VBoxContainer
+var action_bar: VBoxContainer
+var dust_label: Label
+var header: HBoxContainer
+var toast: Label
+var overlay: Control
+var scroll: ScrollContainer
+var status := "Nothing here will mind how long you’ve been away."
+var forage_status := "Choose a trail. Tap matching tiles to merge."
+var save_path := "user://moonburrow.json"
+var exiting := false
+var smoke_test := false
+var navigation_buttons: Dictionary = {}
+var personalization: Dictionary = {}
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	smoke_test = OS.is_debug_build() and "--smoke-test" in OS.get_cmdline_user_args()
+	if smoke_test:
+		save_path = "user://test-packaged-smoke.json"
+	theme = MoonUI.theme()
+	var personal_content = JSON.parse_string(FileAccess.get_file_as_string("res://content/personalization.json"))
+	if personal_content is Dictionary:
+		personalization = personal_content
+	store = MoonSaveStore.new(catalog, save_path)
+	state = store.load_state()
+	foraging = MoonForaging.new(state, catalog)
+	progression = MoonProgression.new(state, catalog)
+	audio = MoonAudio.new()
+	add_child(audio)
+	audio.apply_settings(state.value.settings)
+	if not catalog.validate().is_empty():
+		push_error("Invalid Moonburrow content: " + str(catalog.validate()))
+		return
+	build_shell()
+	show_page("Home")
+	if not store.notice.is_empty():
+		show_message("A note about your save", store.notice)
+	elif int(state.value.tutorial) == 0:
+		show_intro()
+	if smoke_test:
+		call_deferred("run_smoke_test")
+
+func run_smoke_test() -> void:
+	await get_tree().create_timer(0.2).timeout
+	print("PACKAGED SMOKE: catalogue, save schema, fonts, art, audio and main scene loaded")
+	await exit_game()
+
+func _notification(what: int) -> void:
+	if not is_node_ready():
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		store.save(state)
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		audio.music.stream_paused = true
+	if what == NOTIFICATION_APPLICATION_RESUMED:
+		audio.music.stream_paused = false
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if is_instance_valid(overlay):
+			close_overlay()
+		elif page != "Home":
+			show_page("Home")
+		else:
+			show_exit()
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		exit_game()
+
+func build_shell() -> void:
+	var background := ColorRect.new()
+	background.color = MoonUI.INK
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 20)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	add_child(margin)
+	body = VBoxContainer.new()
+	margin.add_child(body)
+	header = HBoxContainer.new()
+	body.add_child(header)
+	var title := MoonUI.label("☾  MOONBURROW", 24, MoonUI.GOLD)
+	header.add_child(title)
+	var settings := MoonUI.button("☷", show_settings)
+	settings.text = ""
+	settings.icon = MoonUI.texture("res://assets/ui/settings.svg")
+	settings.expand_icon = true
+	settings.add_theme_constant_override("icon_max_width", 30)
+	settings.size_flags_horizontal = Control.SIZE_SHRINK_END
+	settings.custom_minimum_size.x = 54
+	settings.tooltip_text = "Settings"
+	header.add_child(settings)
+	dust_label = MoonUI.label("", 18, MoonUI.GOLD)
+	body.add_child(dust_label)
+	scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+	content = VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	action_bar = VBoxContainer.new()
+	body.add_child(action_bar)
+	toast = MoonUI.label(status, 17, Color("cbbbdc"))
+	toast.custom_minimum_size.y = 45
+	toast.max_lines_visible = 2
+	body.add_child(toast)
+	var navigation := HBoxContainer.new()
+	navigation.add_theme_constant_override("separation", 6)
+	body.add_child(navigation)
+	for destination in ["Home", "Forage", "Craft", "Grimoire", "Decor"]:
+		var button := MoonUI.button("", show_page.bind(destination))
+		button.name = destination
+		button.tooltip_text = destination
+		button.custom_minimum_size.y = 84
+		var column := VBoxContainer.new()
+		column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		column.offset_top = 8
+		column.offset_bottom = -6
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_theme_constant_override("separation", 4)
+		button.add_child(column)
+		column.add_child(MoonUI.image("res://assets/ui/" + destination.to_lower() + ".svg", Vector2(30, 30)))
+		var caption := MoonUI.label(destination, 16)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(caption)
+		navigation.add_child(button)
+		navigation_buttons[destination] = button
+
+func clear_content() -> void:
+	for child in content.get_children():
+		child.hide()
+		child.queue_free()
+	for child in action_bar.get_children():
+		child.hide()
+		child.queue_free()
+
+func show_page(destination: String, preserve_scroll: bool = false) -> void:
+	var position := scroll.scroll_vertical if preserve_scroll else 0
+	page = destination
+	header.visible = page != "Forage"
+	toast.visible = page != "Forage"
+	for key in navigation_buttons:
+		navigation_buttons[key].add_theme_stylebox_override("normal", MoonUI.style(Color("493b58"), MoonUI.GOLD) if key == page else MoonUI.style(MoonUI.PLUM, Color("56465f")))
+	clear_content()
+	dust_label.text = "✦ %d Moon Dust     ·     %d / %d friends home" % [int(state.value.dust), state.value.familiars.size(), catalog.section("familiars").size()]
+	match page:
+		"Home": home()
+		"Forage": forage_screen()
+		"Craft": craft_screen()
+		"Grimoire": grimoire_screen()
+		"Decor": decor_screen()
+	scroll.set_deferred("scroll_vertical", position)
+	toast.text = status
+
+func act(result: Dictionary) -> void:
+	status = result.message
+	if page == "Forage":
+		forage_status = result.message
+	if result.ok:
+		advance_tutorial()
+		if not store.save(state):
+			status += "  Saving is paused; check Settings."
+		audio.play_cue("discovery" if result.has("discovered") else ("merge" if result.get("merged", false) else result.get("cue", "tap")))
+		if state.value.settings.haptics and OS.get_name() == "Android":
+			Input.vibrate_handheld(20)
+	show_page(page, true)
+	if result.has("discovered"):
+		show_discovery(result.discovered)
+
+func advance_tutorial() -> void:
+	var step := 1
+	if state.value.board.count("botanical_1") >= 2:
+		step = 2
+	if "botanical_2" in state.value.board:
+		step = 3
+	if int(state.value.inventory.get("botanical_2", 0)) > 0:
+		step = 4
+	if int(state.value.offerings.get("clover_biscuit", 0)) > 0:
+		step = 5
+	if "button" in state.value.familiars:
+		step = 6
+	state.value.tutorial = step
+
+func tutorial_hint() -> String:
+	var hints := ["Welcome, Keeper.", "Forage Leaves twice to find two sprouts.", "Tap one sprout, then the other to merge.", "Select Moonleaf and Store in pantry.", "Visit Craft and brew a Clover Biscuit.", "Place your Clover Biscuit at the altar.", ""]
+	return hints[clampi(int(state.value.tutorial), 0, 6)]
+
+func heading(title: String, subtitle: String) -> void:
+	content.add_child(MoonUI.label(title, 32, MoonUI.IVORY))
+	content.add_child(MoonUI.label(subtitle, 18, Color("bfb0cc")))
+
+func home() -> void:
+	var milestone_name := "The Forgotten Burrow"
+	for milestone in catalog.section("milestones"):
+		if state.value.familiars.size() >= int(milestone.count):
+			milestone_name = milestone.name
+	heading("Your little refuge", milestone_name)
+	var room := Control.new()
+	room.custom_minimum_size.y = 440
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(room)
+	var environment := MoonUI.image(catalog.data.presentation.environment, Vector2.ZERO)
+	environment.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	room.add_child(environment)
+	# All placements use content positions in the same 540 x 600 coordinate space.
+	room.resized.connect(layout_room.bind(room))
+	for slot in catalog.section("slots"):
+		if not state.value.placements.has(slot.id):
+			continue
+		var decor := catalog.find_entry("decorations", state.value.placements[slot.id])
+		var art := MoonUI.image(decor.art, Vector2.ZERO)
+		art.set_meta("room_position", Vector2(float(slot.position[0]), float(slot.position[1])))
+		art.set_meta("room_size", Vector2(100, 100) * float(slot.scale))
+		art.z_index = int(slot.z)
+		room.add_child(art)
+	var index := 0
+	for id in state.value.familiars:
+		var familiar := catalog.find_entry("familiars", id)
+		var rabbit := TextureButton.new()
+		rabbit.texture_normal = MoonUI.texture(familiar.art)
+		rabbit.ignore_texture_size = true
+		rabbit.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		var position_data: Array = familiar.get("sanctuary_position", [155 + (index % 3) * 112, 410 + (index / 3) * 60])
+		rabbit.set_meta("room_position", Vector2(float(position_data[0]), float(position_data[1])))
+		rabbit.set_meta("room_size", Vector2(118, 118) * float(familiar.get("sanctuary_scale", 1.0)))
+		rabbit.z_index = 3 + index
+		rabbit.tooltip_text = familiar.name
+		rabbit.pressed.connect(interact.bind(id, rabbit))
+		room.add_child(rabbit)
+		if not state.value.settings.reduced_motion:
+			var breathing := rabbit.create_tween().set_loops()
+			breathing.tween_property(rabbit, "scale:y", 1.025, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
+			breathing.tween_property(rabbit, "scale:y", 1.0, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
+		index += 1
+	if not state.value.settings.reduced_motion:
+		for star_position in [Vector2(223, 103), Vector2(305, 236), Vector2(332, 290)]:
+			var star := MoonUI.label("✧", 13, MoonUI.GOLD)
+			star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			star.set_meta("room_position", star_position)
+			star.set_meta("room_size", Vector2(16, 18))
+			room.add_child(star)
+			var shimmer := star.create_tween().set_loops()
+			shimmer.tween_property(star, "modulate:a", 0.2, 2.0).set_trans(Tween.TRANS_SINE)
+			shimmer.tween_property(star, "modulate:a", 0.9, 2.0).set_trans(Tween.TRANS_SINE)
+	var next := next_familiar()
+	if not next.is_empty():
+		var card := MoonUI.card(content)
+		card.add_child(MoonUI.label("A small wish", 22, MoonUI.GOLD))
+		card.add_child(MoonUI.label("A visitor is waiting for " + catalog.find_entry("recipes", next.offering).name + "."))
+		card.add_child(MoonUI.button("Follow the trail", show_page.bind("Forage")))
+	else:
+		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
+	if personalization.get("enabled", false):
+		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
+
+func layout_room(room: Control) -> void:
+	var scale_factor := minf(room.size.x / 540.0, room.size.y / 600.0)
+	var origin := (room.size - Vector2(540, 600) * scale_factor) * 0.5
+	for child in room.get_children():
+		if child.has_meta("room_position"):
+			child.size = child.get_meta("room_size") * scale_factor
+			child.position = origin + child.get_meta("room_position") * scale_factor - child.size * 0.5
+			child.pivot_offset = child.size * 0.5
+
+func next_familiar() -> Dictionary:
+	for familiar in catalog.section("familiars"):
+		if familiar.id not in state.value.familiars and state.value.familiars.size() >= int(familiar.unlock):
+			return familiar
+	return {}
+
+func forage_screen() -> void:
+	var trails := HBoxContainer.new()
+	content.add_child(trails)
+	var families: Array = []
+	for item in catalog.section("ingredients"):
+		if int(item.tier) == 1 and item.family not in families:
+			families.append(item.family)
+	for family in families:
+		var text: String = {"botanical": "Leaves", "fungal": "Mushrooms", "mineral": "Crystals"}.get(family, str(family).capitalize())
+		trails.add_child(MoonUI.button(("• " if trail == family else "") + text, choose_trail.bind(family)))
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	content.add_child(grid)
+	for i in 30:
+		var id: String = state.value.board[i]
+		var tile := Button.new()
+		tile.name = "Tile%d" % i
+		tile.custom_minimum_size = Vector2(0, 72)
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.pressed.connect(tile_pressed.bind(i))
+		if i == selected:
+			tile.add_theme_stylebox_override("normal", MoonUI.style(Color("554560"), MoonUI.GOLD))
+		if not id.is_empty():
+			var item := catalog.ingredient(id)
+			tile.icon = MoonUI.texture(item.art)
+			tile.expand_icon = true
+			tile.add_theme_constant_override("icon_max_width", 48)
+			tile.tooltip_text = item.name + " · tier " + str(int(item.tier))
+		else:
+			tile.text = "·"
+		grid.add_child(tile)
+	var visitor := next_familiar()
+	if not visitor.is_empty():
+		var recipe := catalog.find_entry("recipes", visitor.offering)
+		var requirements := PackedStringArray()
+		for id in recipe.requirements:
+			requirements.append("%s %d/%d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])])
+		content.add_child(MoonUI.label("Pantry wish · %s\n%s" % [recipe.name, " · ".join(requirements)], 16, MoonUI.GOLD))
+	var selected_name := tutorial_hint() if int(state.value.tutorial) < 6 else forage_status
+	if selected >= 0 and not state.value.board[selected].is_empty():
+		var item := catalog.ingredient(state.value.board[selected])
+		selected_name = "%s · Tier %d · Harvest +%d Dust" % [item.name, int(item.tier), int(item.harvest)]
+	action_bar.add_child(MoonUI.label(selected_name, 17, MoonUI.GOLD))
+	var actions := HBoxContainer.new()
+	action_bar.add_child(actions)
+	actions.add_child(MoonUI.button("Forage +1", do_forage))
+	var pantry_button := MoonUI.button("Store", collect_selected.bind(false), selected >= 0)
+	pantry_button.tooltip_text = "Store selected ingredient in your pantry for recipes"
+	actions.add_child(pantry_button)
+	var harvest_button := MoonUI.button("Harvest", collect_selected.bind(true), selected >= 0)
+	harvest_button.tooltip_text = "Consume selected ingredient for Moon Dust"
+	actions.add_child(harvest_button)
+
+func choose_trail(family: String) -> void:
+	trail = family
+	show_page("Forage", true)
+
+func do_forage() -> void:
+	act(foraging.forage(trail))
+
+func tile_pressed(index: int) -> void:
+	if selected < 0:
+		if state.value.board[index] != "":
+			selected = index
+		show_page("Forage", true)
+	elif selected == index:
+		selected = -1
+		show_page("Forage", true)
+	else:
+		var result := foraging.move(selected, index)
+		selected = -1
+		act(result)
+
+func collect_selected(harvest: bool) -> void:
+	var result := foraging.collect(selected, harvest)
+	selected = -1
+	act(result)
+
+func craft_screen() -> void:
+	heading("The cauldron", "Store board ingredients in your pantry. Every offering calls one particular friend.")
+	for recipe in catalog.section("recipes"):
+		var card := MoonUI.card(content)
+		var unlocked := progression.available(recipe)
+		card.add_child(MoonUI.label(recipe.name if unlocked else "A sealed page", 24, MoonUI.GOLD))
+		if not unlocked:
+			card.add_child(MoonUI.label("Welcome %d friends to unseal this recipe." % int(recipe.unlock)))
+			continue
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		row.add_child(MoonUI.image(recipe.art, Vector2(64, 64)))
+		row.add_child(MoonUI.label(recipe.description, 18))
+		for id in recipe.requirements:
+			card.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
+		var owned := int(state.value.offerings.get(recipe.id, 0))
+		card.add_child(MoonUI.button("Brew offering" + (" · %d ready" % owned if owned > 0 else ""), craft.bind(recipe.id), progression.can_craft(recipe)))
+		for familiar in catalog.section("familiars"):
+			if familiar.offering == recipe.id:
+				if familiar.id in state.value.familiars:
+					card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
+				else:
+					card.add_child(MoonUI.button("Place at the altar", summon.bind(familiar.id), owned > 0))
+
+func craft(id: String) -> void:
+	var result := progression.craft(id)
+	act(result)
+
+func summon(id: String) -> void:
+	act(progression.summon(id))
+
+func grimoire_screen() -> void:
+	heading("The familiar grimoire", "%d of %d friends · %d%% of a little constellation" % [state.value.familiars.size(), catalog.section("familiars").size(), roundi(float(state.value.familiars.size()) / catalog.section("familiars").size() * 100)])
+	for familiar in catalog.section("familiars"):
+		var found: bool = familiar.id in state.value.familiars
+		var card := MoonUI.card(content)
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		var art := MoonUI.image(familiar.portrait, Vector2(78, 90))
+		if not found:
+			art.modulate = Color(0.16, 0.13, 0.21, 0.8)
+		row.add_child(art)
+		var text := VBoxContainer.new()
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
+		text.add_child(MoonUI.label((familiar.name + (" · NEW" if familiar.id in state.value.new_familiars else "")) if found else "An unknown friend", 22, MoonUI.GOLD))
+		text.add_child(MoonUI.label((familiar.affinity + " · " + familiar.rarity) if found else "Drawn to " + catalog.find_entry("recipes", familiar.offering).name, 17))
+		card.add_child(MoonUI.button("Read their page" if found else "A whisper in the margins", show_profile.bind(familiar.id)))
+
+func decor_screen() -> void:
+	heading("Treasures & trinkets", "A home that feels like you. Owned treasures can be placed, moved, or tucked away.")
+	for decor in catalog.section("decorations"):
+		var card := MoonUI.card(content)
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		row.add_child(MoonUI.image(decor.art, Vector2(64, 64)))
+		row.add_child(MoonUI.label(decor.name, 23, MoonUI.GOLD))
+		card.add_child(MoonUI.label(decor.collection + " · " + decor.category.capitalize(), 17))
+		if decor.id not in state.value.owned_decor:
+			card.add_child(MoonUI.button("Keep for %d Moon Dust" % int(decor.price), buy.bind(decor.id), state.value.dust >= int(decor.price)))
+		else:
+			var placed := false
+			for slot in catalog.section("slots"):
+				if state.value.placements.get(slot.id) == decor.id:
+					placed = true
+					card.add_child(MoonUI.button("Tuck away · " + slot.name, place.bind(slot.id, "")))
+			if not placed:
+				for slot in catalog.section("slots"):
+					if decor.category in slot.categories:
+						card.add_child(MoonUI.button("Place · " + slot.name, place.bind(slot.id, decor.id)))
+
+func buy(id: String) -> void:
+	act(progression.buy(id))
+
+func place(slot: String, id: String) -> void:
+	act(progression.place(slot, id))
+
+func interact(id: String, rabbit: Control) -> void:
+	var familiar := catalog.find_entry("familiars", id)
+	status = familiar.name + ": “" + str(familiar.dialogue.pick_random()) + "”"
+	toast.text = status
+	audio.play_cue()
+	if not state.value.settings.reduced_motion:
+		var origin := rabbit.position
+		var tween := create_tween()
+		tween.tween_property(rabbit, "position:y", origin.y - 10, 0.13).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(rabbit, "position:y", origin.y, 0.2).set_trans(Tween.TRANS_BOUNCE)
+
+func dialog(title: String) -> VBoxContainer:
+	close_overlay()
+	overlay = Control.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 30
+	add_child(overlay)
+	var veil := ColorRect.new()
+	veil.color = Color(0.04, 0.03, 0.07, 0.94)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(veil)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 28)
+	overlay.add_child(margin)
+	var column := VBoxContainer.new()
+	margin.add_child(column)
+	column.add_child(MoonUI.label(title, 30, MoonUI.GOLD))
+	var scroller := ScrollContainer.new()
+	scroller.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroller)
+	var inner := VBoxContainer.new()
+	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroller.add_child(inner)
+	column.add_child(MoonUI.button("Carry on", close_overlay))
+	return inner
+
+func close_overlay() -> void:
+	if is_instance_valid(overlay):
+		overlay.hide()
+		overlay.queue_free()
+		overlay = null
+
+func show_message(title: String, text: String) -> void:
+	dialog(title).add_child(MoonUI.label(text, 22))
+
+func show_intro() -> void:
+	var box := dialog("A little island waits")
+	box.add_child(MoonUI.image("res://assets/ui/icon.svg", Vector2(160, 160)))
+	box.add_child(MoonUI.label("Somewhere beyond the waking world, where forgotten things drift beneath an endless moon, a little island waits.\n\nIts lanterns have gone dark.\nIts gardens have fallen quiet.\nAnd something small is scratching at the door.\n\nPerhaps all it needs is someone to call it home.", 22))
+	box.add_child(MoonUI.button("Become the Keeper", begin_tutorial))
+
+func begin_tutorial() -> void:
+	state.value.tutorial = 1
+	store.save(state)
+	show_tutorial()
+
+func show_tutorial() -> void:
+	var box := dialog("Keeper’s field guide")
+	box.add_child(MoonUI.label("1. Choose Leaves and Forage twice.\n\n2. Tap one sprout, then the other. Together they become Moonleaf.\n\n3. Select the Moonleaf and Store in pantry.\n\n4. Visit Craft. Brew a Clover Biscuit, then place it at the altar.\n\n5. Meet Button. Their welcome gift can buy your first decoration.\n\nHarvest any tile for Moon Dust when you need room. Nothing expires, and there is no hurry.", 22))
+	box.add_child(MoonUI.button("Into the wilds", finish_guide))
+
+func finish_guide() -> void:
+	state.value.tutorial = maxi(int(state.value.tutorial), 1)
+	store.save(state)
+	close_overlay()
+	show_page("Forage")
+
+func show_profile(id: String) -> void:
+	var familiar := catalog.find_entry("familiars", id)
+	var found: bool = id in state.value.familiars
+	if found and id in state.value.new_familiars:
+		state.value.new_familiars.erase(id)
+		store.save(state)
+		show_page("Grimoire", true)
+	var box := dialog(familiar.name if found else "A whisper in the margins")
+	var art := MoonUI.image(familiar.portrait, Vector2(240, 260))
+	if not found:
+		art.modulate = Color(0.16, 0.13, 0.21, 0.8)
+	box.add_child(art)
+	if found:
+		box.add_child(MoonUI.label(familiar.affinity + " · " + familiar.rarity + " · " + familiar.species.capitalize(), 20, MoonUI.GOLD))
+		box.add_child(MoonUI.label(familiar.description + "\n\n" + familiar.personality, 22))
+	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
+	if not found:
+		box.add_child(MoonUI.label("Welcome %d friends to reveal the way." % int(familiar.unlock), 20))
+
+func show_discovery(id: String) -> void:
+	var familiar := catalog.find_entry("familiars", id)
+	var box := dialog("A new soul finds you")
+	var art := MoonUI.image(familiar.art, Vector2(280, 310))
+	box.add_child(art)
+	box.add_child(MoonUI.label(familiar.name, 42, MoonUI.GOLD))
+	box.add_child(MoonUI.label(familiar.description, 23))
+	box.add_child(MoonUI.label("“" + familiar.dialogue[0] + "”", 22))
+	box.add_child(MoonUI.label(status, 18, MoonUI.GOLD))
+	if not state.value.settings.reduced_motion:
+		art.modulate.a = 0
+		create_tween().tween_property(art, "modulate:a", 1.0, 0.8)
+
+func show_letter() -> void:
+	if personalization.get("enabled", false):
+		show_message("For the Keeper", str(personalization.get("letter", "")))
+
+func show_settings() -> void:
+	var box := dialog("A quieter kind of magic")
+	for key in ["music", "sfx"]:
+		box.add_child(MoonUI.label("Music" if key == "music" else "Sound effects", 22))
+		var slider := HSlider.new()
+		slider.min_value = 0
+		slider.max_value = 1
+		slider.step = 0.05
+		slider.value = state.value.settings[key]
+		slider.custom_minimum_size.y = 72
+		box.add_child(slider)
+		slider.value_changed.connect(set_setting.bind(key))
+	for key in ["reduced_motion", "haptics"]:
+		var toggle := CheckButton.new()
+		toggle.text = key.replace("_", " ").capitalize()
+		toggle.button_pressed = state.value.settings[key]
+		toggle.custom_minimum_size.y = 72
+		box.add_child(toggle)
+		toggle.toggled.connect(set_setting.bind(key))
+	box.add_child(MoonUI.button("Read the field guide again", show_tutorial))
+	box.add_child(MoonUI.button("Credits & a little gratitude", show_credits))
+	box.add_child(MoonUI.label("Progress saves automatically after each action.\n" + ("Your save is safe." if store.writable else store.notice), 18))
+	box.add_child(MoonUI.button("Start a new sanctuary…", confirm_reset))
+
+func show_credits() -> void:
+	var box := dialog("Made beneath the moon")
+	box.add_child(MoonUI.label("Moonburrow\nA little world to call your own.\n\nBuilt with Godot Engine.\nType: Cormorant Garamond & Nunito Sans.\nOriginal procedural music and sound.\n\nMay your lantern always find a friend.", 22))
+	box.add_child(MoonUI.button("Licenses", show_licenses))
+
+func show_licenses() -> void:
+	var box := dialog("Credits & licenses")
+	for path in ["res://THIRD_PARTY_NOTICES.txt", "res://assets/licenses/GODOT-LICENSE.txt", "res://assets/fonts/cormorantgaramond-OFL.txt", "res://assets/fonts/nunitosans-OFL.txt", "res://assets/licenses/GODOT-COPYRIGHT.txt"]:
+		box.add_child(MoonUI.label(FileAccess.get_file_as_string(path), 16))
+
+func set_setting(value: Variant, key: String) -> void:
+	state.value.settings[key] = value
+	audio.apply_settings(state.value.settings)
+	store.save(state)
+	if key == "reduced_motion":
+		show_page(page, true)
+
+func confirm_reset() -> void:
+	var box := dialog("Start again?")
+	box.add_child(MoonUI.label("This will clear your sanctuary, collection, pantry and Moon Dust. A copy of your current save will be kept on this device.", 23))
+	box.add_child(MoonUI.button("Keep my sanctuary", close_overlay))
+	box.add_child(MoonUI.button("Clear progress and start again", reset_game, store.writable))
+
+func reset_game() -> void:
+	if not store.writable:
+		return
+	store.preserve_file(store.base_path)
+	state.value = MoonState.new().value
+	store.save(state)
+	selected = -1
+	status = "A new beginning, beneath the same moon."
+	close_overlay()
+	show_page("Home")
+	show_intro()
+
+func show_exit() -> void:
+	var box := dialog("Rest beneath the moon")
+	box.add_child(MoonUI.label("Your little world will be here whenever you return.", 23))
+	box.add_child(MoonUI.button("Save and close", exit_game))
+
+func exit_game() -> void:
+	if exiting:
+		return
+	exiting = true
+	store.save(state)
+	audio.stop_all()
+	# Release mixer playback before engine resource teardown.
+	await get_tree().create_timer(0.1).timeout
+	get_tree().quit()

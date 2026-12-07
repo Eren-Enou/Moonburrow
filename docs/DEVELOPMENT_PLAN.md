@@ -1,0 +1,27 @@
+# Development roadmap
+
+Start: December 7, 2026. Target feature complete December 20; QA December 21–23; signing/release December 24; gift December 25. Status describes actual evidence, not intended quality.
+
+| ID | Task | Priority | Dependencies | Status | Acceptance and references |
+|---|---|---|---|---|---|
+| M0 | Foundation and native navigation | P0 | None | Verified on Windows | Godot 4.5.2 import/launch; 15 portrait page/layout checks pass. project.godot, scenes/main.tscn, scripts/ui/. Android install remains M8. |
+| M1 | Forage, merge, store, harvest, persistence | P0 | M0 | Verified domain/desktop | 5×6 board; max-tier/invalid/full-board tests pass. scripts/domain/foraging.gd, tests/test_runner.gd. Physical touch/rapid taps pending. |
+| M2 | Craft → Button → home → decor first loop | P0 | M1 | Verified automated desktop | Actual UI handlers execute loop, save and placement. tests/ui_smoke.gd. Human new-player flow pending M7. |
+| M3 | Eight familiars, recipes, milestones, journal | P0 | M2 | Implemented; domain verified | All eight obtained through normal domain actions; milestones cannot repeat. tests/progression_test.gd. Full journal/roster human review pending. |
+| M4 | Eighteen decorations and seven slots | P0 | M2 | Implemented; domain verified | All bought, placed, removed, full collection restored in progression test. Visual alignment review pending M6/M7. |
+| M5 | Tutorial, settings, interactions, comfort | P0/P1 | M2 | In progress | Intro/field guide/contextual stages, reduced motion, haptics toggle, letter, audio controls present. Need human usability and interruption checks. |
+| M6 | Cohesive release art/audio/polish | P0/P1 | M3/M4 | In progress | Painted environment/character candidates; prototype ingredients/decor remain. Require final-art approval, mobile readability and audio review. ASSET_MANIFEST.md. |
+| M7 | Balancing, save lifecycle and QA | P0 | M3–M6 | In progress | Automated reachability/layout checks run; require human enjoyment, real-device performance, force-close and update tests. TESTING.md, BALANCING.md. |
+| M8a | Debug Android feasibility | P0 | M0 | Export verified | Signed debug APK generated; aapt manifest and apksigner pass. Device installation outstanding. |
+| M8b | Private signed release and update | P0 | M7/M8a | Planned; identity/device needed | Developer-controlled permanent key, device install/full loop/offline/update preserving progress, release archive. ANDROID_BUILD.md. |
+| P2 | Friendship, secret familiar, variants | P2 | Verified P0 release | Deferred | Do not start while essential release work remains. |
+
+## Next implementation priorities
+
+1. Obtain human pacing/new-player feedback: compressed alpha is shorter than the original provisional 2–5 hour collection target; do not treat its brevity as approved release pacing.
+2. Review darker v2 sanctuary/eight familiar candidates; finish ingredient/offering/decor art using manifest prompts, then inspect individual alignment and record approval separately.
+3. Refine contextual guidance, economy and feedback after human playtesting; touch targets and pinned Forage controls already improved.
+4. Test debug APK on a physical Android device (none connected during initial work).
+5. Supply permanent signing identity through local/environment settings and verify update installation. No keys or secrets in Git.
+
+The goal is not complete. No mandatory Christmas requirement has been silently deferred.

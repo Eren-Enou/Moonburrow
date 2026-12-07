@@ -1,0 +1,687 @@
+/goal Develop Moonburrow from an empty or existing repository into a polished, fully playable, offline Android game using Godot 4 and GDScript, following the game design specifications, architectural requirements, development milestones, and acceptance criteria below.
+
+1. Project Vision
+
+Moonburrow is a cozy, gothic-cute, witch-themed creature collection and sanctuary decoration game.
+
+The player becomes the Keeper of an abandoned magical sanctuary situated on a small floating island drifting through an endless moonlit sky known as the Astral Wilds.
+
+Through foraging, ingredient merging, crafting magical offerings, and discovering collectible rabbit familiars, the player gradually restores and personalizes their sanctuary.
+
+The game is being developed as a personal Christmas gift, with a target release date of December 25, 2026.
+
+Prioritize a polished, enjoyable, complete experience over excessive feature breadth. The project should establish a maintainable foundation for years of potential future content and gameplay expansion.
+
+2. Development Principles
+
+* Make the game genuinely enjoyable rather than merely functional.
+* Prioritize player experience, visual cohesion, responsiveness, and satisfying interactions.
+* Design for short, interruptible sessions while supporting longer play sessions.
+* Never punish the player for inactivity.
+* Do not implement advertisements, microtransactions, energy restrictions, mandatory daily rewards, expiring content, or manipulative retention mechanics.
+* Keep the game completely playable offline.
+* Use original intellectual property.
+* Design systems around replaceable, AI-generated artwork.
+* Prefer maintainable, data-driven systems over hardcoded content.
+* Avoid unnecessary abstraction, premature optimization, and speculative infrastructure.
+* Make reasonable, reversible implementation decisions independently.
+* Document consequential design decisions and assumptions.
+* Do not introduce major new gameplay systems without a clear justification.
+
+3. Technical Requirements
+
+Use:
+
+* Godot 4, selecting a stable version compatible with Android.
+* Typed GDScript where practical.
+* Godot’s native 2D rendering and Control-based UI systems.
+* Portrait orientation.
+* Responsive layouts supporting different Android phone dimensions.
+* Local persistent storage.
+* Git version control.
+* Data-driven content definitions using Godot Resources or another justified structured format.
+
+Do not require:
+
+* External servers.
+* User accounts.
+* Internet connectivity.
+* Paid APIs.
+* Cloud databases.
+* Multiplayer infrastructure.
+* Runtime AI services.
+
+The game must be playable without access to any external service.
+
+Use a modular architecture that separates game state, domain logic, content definitions, presentation, input, audio, and persistence.
+
+4. Core Gameplay
+
+Implement the following gameplay loop:
+
+Forage → Merge Ingredients → Craft Offerings → Discover Familiars → Decorate Sanctuary → Repeat.
+
+Every major activity should contribute toward collection, discovery, customization, or sanctuary progression.
+
+The player must be able to make meaningful progress in sessions lasting approximately 30 seconds to several minutes.
+
+Longer sessions should emerge naturally from pursuing collection and decoration goals.
+
+4.1 Foraging
+
+Implement a persistent ingredient-merging board.
+
+Initial specification:
+
+* 5 columns and 6 rows.
+* Touch-friendly tile interaction.
+* Generate basic ingredients through a Forage action.
+* Move ingredients between available spaces.
+* Merge two matching ingredients of equal type and tier.
+* Produce an ingredient one tier higher.
+* Support tap-to-select and tap-to-place interactions.
+* Support drag-and-drop when practical.
+* Provide responsive visual and audio feedback.
+* Save board state between sessions.
+* Never allow an unrecoverable board state.
+* Allow ingredients to be harvested for Moon Dust.
+* Do not restrict foraging through energy systems or artificial timers.
+
+The merging system is a provisional primary gameplay mechanic. Keep it sufficiently isolated from the rest of the application that it can be adjusted or replaced without rewriting collection, crafting, persistence, or sanctuary systems.
+
+Evaluate whether the merging loop provides meaningful decisions rather than becoming unrestricted repetitive tapping. Document balancing concerns and possible improvements.
+
+4.2 Ingredient Families
+
+Implement three initial ingredient families, each containing four tiers.
+
+Botanical:
+
+* Moonleaf Sprout
+* Moonleaf
+* Silverleaf
+* Moonbloom
+
+Fungal:
+
+* Sporecap
+* Duskmushroom
+* Witchcap
+* Dreamspore
+
+Mineral:
+
+* Moonstone
+* Crystal Shard
+* Lunar Crystal
+* Moonheart
+
+Design the ingredient system so additional families and tiers can be introduced through content definitions without modifying core merging logic.
+
+Future families may include floral, celestial, spectral, elemental, and seasonal ingredients.
+
+4.3 Crafting
+
+Implement a crafting interface known as the Cauldron.
+
+Players combine ingredients into magical offerings.
+
+Offering categories may include:
+
+* Treats
+* Incense
+* Potions
+* Charms
+* Curiosities
+
+Requirements:
+
+* Clearly display recipe requirements.
+* Display available ingredient quantities.
+* Support locked and discovered recipes.
+* Craft valid recipes instantaneously.
+* Do not consume ingredients for invalid combinations.
+* Prevent negative inventory quantities.
+* Provide satisfying crafting feedback.
+* Persist discovered recipes and crafted offerings.
+
+Define explicit rules governing how board ingredients are transferred into or consumed by crafting.
+
+Keep recipes data-driven.
+
+Initial recipes should include:
+
+* Clover Biscuit
+* Dreamcap Tea
+* Midnight Macaron
+* Lunar Incense
+* Ghostlight Elixir
+* Eclipse Charm
+
+Add additional recipes necessary to support the complete initial familiar roster.
+
+4.4 Familiar Discovery
+
+Implement a Summoning Altar or equivalent attraction interface.
+
+Players use crafted offerings to attract magical familiars.
+
+For the initial release:
+
+* Each familiar has a deterministic discovery condition.
+* Appropriate offerings guarantee the intended discovery when requirements are satisfied.
+* Avoid duplicate rewards and randomized gambling-style progression.
+* Present discoveries through a short, satisfying animated sequence.
+* Add newly discovered familiars to the Grimoire and sanctuary.
+* Award appropriate progression rewards.
+* Ensure discovery cannot occur multiple times accidentally.
+
+Discovery conditions should support future combinations of offerings, progression requirements, sanctuary decorations, and special circumstances.
+
+5. Familiar Collection
+
+Familiars are the central collectible content of Moonburrow.
+
+Create eight initial rabbit familiars.
+
+Button
+
+* Affinity: Hearth
+* Rarity: Common
+* Appearance: Cream-colored rabbit with a stitched bow and button accessories.
+* Personality: Friendly, affectionate, particular about furniture.
+* Role: Introductory familiar.
+
+Morel
+
+* Affinity: Nature
+* Rarity: Common
+* Appearance: Brown woodland rabbit with moss and mushroom motifs.
+* Personality: Curious scavenger with questionable mushroom knowledge.
+
+Hex
+
+* Affinity: Arcane
+* Rarity: Rare
+* Appearance: Lavender and black rabbit with mischievous features and witch accessories.
+* Personality: Chaotic apprentice magician.
+
+Wisp
+
+* Affinity: Spirit
+* Rarity: Rare
+* Appearance: Pale blue or violet spectral rabbit.
+* Personality: Quiet, absent-minded, occasionally forgets physical boundaries.
+
+Selene
+
+* Affinity: Lunar
+* Rarity: Rare
+* Appearance: Elegant white rabbit with celestial markings and gold accents.
+* Personality: Dramatic and convinced the moon follows her personally.
+
+Cinder
+
+* Affinity: Ember
+* Rarity: Uncommon
+* Appearance: Charcoal-colored rabbit with orange ember accents.
+* Personality: Grumpy, sleepy, attracted to warmth.
+
+Velvet
+
+* Affinity: Charm
+* Rarity: Uncommon
+* Appearance: Gothic pink and black lop-eared rabbit with lace or ribbon accessories.
+* Personality: Fashionable, theatrical, demanding of admiration.
+
+Nyx
+
+* Affinity: Shadow
+* Rarity: Legendary
+* Appearance: Black rabbit with oversized ears and crescent moon markings.
+* Personality: Elusive, mysterious, secretly affectionate.
+
+Each familiar definition should support:
+
+* Stable unique identifier.
+* Display name.
+* Species.
+* Affinity.
+* Rarity.
+* Personality.
+* Description.
+* Discovery condition.
+* Favorite offering.
+* Artwork reference.
+* Portrait reference.
+* Interaction dialogue.
+* Optional animation parameters.
+* Future friendship progression.
+* Future cosmetic variants.
+
+Do not hardcode the game exclusively around rabbits. Support additional species through data definitions.
+
+5.1 Familiar Interactions
+
+Allow players to tap discovered familiars within the sanctuary.
+
+Interactions should produce small reactions, dialogue, particles, sounds, or animations.
+
+Use procedural animation techniques such as tweens, scaling, bouncing, rotation, and fading.
+
+Familiars must never become hungry, sick, unhappy, or endangered because the player has been absent.
+
+Friendship progression may be implemented after all essential release features are completed.
+
+6. Familiar Grimoire
+
+Implement a collection journal displaying discovered and undiscovered familiars.
+
+Requirements:
+
+* Collection completion count.
+* Collection completion percentage.
+* Discovered familiar portraits.
+* Undiscovered silhouettes.
+* Familiar detail screens.
+* Affinity and rarity information.
+* Personality and lore descriptions.
+* Discovery hints.
+* Favorite offerings.
+* Clear indication of newly discovered familiars.
+* Responsive scrolling and mobile-friendly navigation.
+
+Undiscovered creatures should remain mysterious while providing useful hints about how to discover them.
+
+Design the Grimoire to support future filtering, sorting, additional species, expanded collections, and cosmetic variants.
+
+7. Sanctuary
+
+Implement the Burrow as the primary home screen.
+
+The Burrow is a static illustrated environment containing separately rendered familiars and customizable decorations.
+
+The initial release should contain one functional interior environment.
+
+Requirements:
+
+* Display discovered familiars.
+* Support individual familiar interactions.
+* Display selected decorations.
+* Show sanctuary progression.
+* Provide access to primary gameplay destinations.
+* Support subtle environmental animations.
+* Persist all customization decisions.
+
+Use predefined decoration slots rather than freeform placement for the initial release.
+
+7.1 Decoration Slots
+
+Implement configurable slots supporting categories such as:
+
+* Wall decorations
+* Shelf ornaments
+* Lighting
+* Floor furnishings
+* Rugs
+* Cushions
+* Fireplace ornaments
+* Botanical decorations
+
+Each slot must:
+
+* Accept compatible decoration categories.
+* Allow owned decorations to be selected.
+* Allow decorations to be removed or replaced.
+* Persist its current selection.
+* Support positioning, scale, and drawing order configuration.
+
+Prevent invalid placement combinations.
+
+7.2 Decoration Collection
+
+Implement an initial catalogue of 18 decorations:
+
+Midnight Collection:
+
+* Crescent Mirror
+* Star Lantern
+* Midnight Rug
+
+Woodland Collection:
+
+* Mushroom Terrarium
+* Hanging Ivy
+* Moss Cushion
+
+Arcane Collection:
+
+* Crystal Ball
+* Spellbook Stack
+* Potion Shelf
+
+Gothic Collection:
+
+* Black Lace Curtain
+* Skull Candle
+* Velvet Cushion
+
+Dream Collection:
+
+* Cloud Pillow
+* Dreamcatcher
+* Star Garland
+
+Hearth Collection:
+
+* Patchwork Rug
+* Rabbit Plush
+* Cozy Lantern
+
+Decorations must be represented through structured content definitions.
+
+Allow future decorations and collections to be added without modifying placement logic.
+
+8. Economy and Progression
+
+Implement Moon Dust as the primary currency.
+
+Moon Dust can be earned through:
+
+* Ingredient harvesting.
+* Familiar discoveries.
+* Collection milestones.
+* Optional familiar gifts.
+
+Moon Dust can be spent on:
+
+* Decorations.
+* Sanctuary restoration.
+* Progression-related cosmetic unlocks.
+
+Use the following provisional balancing values:
+
+* Tier I ingredient harvest: 1 Moon Dust.
+* Tier II: 2.
+* Tier III: 4.
+* Tier IV: 8.
+* Common familiar discovery: 15.
+* Uncommon familiar discovery: 25.
+* Rare familiar discovery: 50.
+* Legendary familiar discovery: 100.
+* Basic decoration: 15.
+* Uncommon decoration: 35.
+* Rare decoration: 75.
+* Special decoration: 150.
+
+Treat these as starting values requiring playtesting.
+
+Ensure the progression system is engaging without requiring excessive repetitive grinding.
+
+Track and evaluate:
+
+* Expected time to discover the first familiar.
+* Expected time to discover additional familiars.
+* Expected time to purchase the first decoration.
+* Expected number of foraging and merging actions per recipe.
+* Potential repetitive or exploitative interactions.
+* Progression bottlenecks.
+
+8.1 Sanctuary Milestones
+
+Implement configurable progression milestones:
+
+1. The Forgotten Burrow
+2. A Flicker of Magic
+3. A Place to Belong
+4. The Moonlit Refuge
+5. The Keeper’s Sanctuary
+
+Milestones may unlock recipes, decoration slots, collection rewards, or additional capabilities.
+
+Ensure all initial familiars and decorations are obtainable through normal gameplay.
+
+9. User Interface
+
+Create a cohesive, portrait-oriented mobile interface.
+
+Primary bottom navigation:
+
+* Home
+* Forage
+* Craft
+* Grimoire
+* Decor
+
+Required screens:
+
+* Splash or loading screen.
+* Introductory narrative.
+* Tutorial.
+* Sanctuary.
+* Foraging board.
+* Crafting interface.
+* Familiar discovery.
+* Grimoire.
+* Familiar profile.
+* Decoration inventory.
+* Decoration purchase interface.
+* Settings.
+
+Combine related screens where doing so improves simplicity.
+
+The UI should feel like a designed mobile game, not a developer tool or generic application dashboard.
+
+Prioritize:
+
+* Large touch targets.
+* Consistent spacing.
+* Readable typography.
+* Clear visual hierarchy.
+* Responsive layouts.
+* Minimal unnecessary navigation.
+* Satisfying button feedback.
+* Clear game state communication.
+* Android back-button handling.
+* Confirmation for destructive actions.
+
+Avoid displaying excessive text simultaneously.
+
+10. Art Direction
+
+The visual identity is gothic-cute celestial cottagecore with witchy, anime-influenced, and collectible-creature aesthetics.
+
+The aesthetic should combine:
+
+* Cute and unsettling creature designs.
+* Dark nighttime environments.
+* Soft magical lighting.
+* Celestial imagery.
+* Crystals.
+* Mushrooms.
+* Botanical elements.
+* Candles.
+* Occult curiosities.
+* Lace, ribbons, and plush-like details.
+* Expressive personalities.
+
+Use this provisional color palette:
+
+* Midnight: #201C2C
+* Deep Plum: #362C44
+* Amethyst: #927BBF
+* Moss: #819B83
+* Dusty Rose: #AC829E
+* Moon Gold: #D6BA85
+* Ivory: #E9DFD0
+
+Use appropriately contrasting foreground and background combinations.
+
+The game should draw broad inspiration from creepy-cute collectibles and expressive animated fantasy media while remaining visually original.
+
+Do not copy existing copyrighted characters, logos, or proprietary assets.
+
+10.1 Asset Architecture
+
+Design all artwork to be easily replaceable.
+
+Maintain stable asset identifiers and documented file conventions.
+
+Support:
+
+* Transparent PNG character artwork.
+* Transparent ingredient and decoration artwork.
+* Static illustrated environments.
+* SVG or raster interface icons.
+* Configurable character positioning.
+* Configurable decoration positioning.
+* Texture resizing and compression.
+
+Create functional placeholders where final artwork is unavailable.
+
+Do not block gameplay development on artwork generation.
+
+Do not claim that final artwork exists when only placeholders have been created.
+
+10.2 Asset Manifest
+
+Maintain an asset manifest containing:
+
+* Asset ID.
+* Asset category.
+* Description.
+* Intended use.
+* Required dimensions.
+* Transparency requirements.
+* File path.
+* Generation prompt.
+* Visual reference requirements.
+* Implementation status.
+* Approval status.
+
+Initial asset targets:
+
+* Three environment backgrounds.
+* Eight familiar illustrations.
+* Twelve ingredient illustrations.
+* Eight offering illustrations.
+* Eighteen decoration illustrations.
+* Logo and splash artwork.
+* Navigation and interface icons.
+
+Generate art when appropriate image-generation capabilities are available. Otherwise, prepare detailed, consistent generation prompts and document the exact assets required from the developer.
+
+10.3 Animation
+
+Favor lightweight procedural animations over frame-by-frame animation.
+
+Implement appropriate effects for:
+
+* Familiar breathing.
+* Familiar bouncing.
+* Magical discoveries.
+* Ingredient merging.
+* Crafting.
+* Menu transitions.
+* Decoration placement.
+* Environmental ambiance.
+* Reward feedback.
+
+Keep animations tasteful and performant.
+
+11. Audio
+
+Support:
+
+* Background music.
+* Ambient audio where appropriate.
+* Interface sounds.
+* Ingredient merging sounds.
+* Crafting sounds.
+* Familiar discovery sounds.
+* Decoration placement sounds.
+* Familiar interaction sounds.
+
+Provide separate music and sound-effect volume settings.
+
+Use original or appropriately licensed audio assets.
+
+If audio assets are unavailable, implement the audio architecture and document missing requirements.
+
+12. Persistence
+
+Implement robust, versioned local save data.
+
+Persist:
+
+* Save format version.
+* Player progression.
+* Moon Dust balance.
+* Foraging board state.
+* Ingredient inventory.
+* Crafted offerings.
+* Discovered recipes.
+* Discovered familiars.
+* Owned decorations.
+* Decoration placement.
+* Sanctuary milestones.
+* Tutorial completion.
+* Settings.
+* Future-compatible progression data.
+
+Requirements:
+
+* Automatically save meaningful state changes.
+* Handle application suspension.
+* Restore state correctly after force-closing.
+* Preserve board state exactly.
+* Use safe write procedures to reduce corruption risk.
+* Maintain a recoverable backup where practical.
+* Handle missing or corrupted save files gracefully.
+* Support future save migrations.
+* Never silently destroy existing player progress.
+* Require confirmation before resetting progress.
+
+Do not treat successful serialization alone as proof that persistence works. Test complete save-and-restore behavior.
+
+13. Accessibility and Player Comfort
+
+Implement:
+
+* Optional haptic feedback.
+* Reduced-motion settings.
+* Independent audio controls.
+* Color-independent ingredient identification.
+* Readable text sizes.
+* No mandatory timed interactions.
+* Repeatable tutorial guidance.
+* Interruptible gameplay.
+* Clear descriptions of incomplete objectives.
+
+Do not require the player to remember what they were doing during previous sessions.
+
+Avoid psychological pressure, artificial urgency, or guilt-based mechanics.
+
+14. Narrative and Personalization
+
+Use the following introductory narrative as provisional content:
+
+“Somewhere beyond the waking world, where forgotten things drift beneath an endless moon, a little island waits.
+
+Its lanterns have gone dark.
+
+Its gardens have fallen quiet.
+
+And something small is scratching at the door.
+
+Perhaps all it needs is someone to call it home.”
+
+The player’s role is known as the Keeper.
+
+Avoid requiring character creation or a predetermined player identity.
+
+Provide a framework for personalized content including:
+
+* A
+
+Continue from this point so I can input to codex the full content 

@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "recipient": "",
+  "letter": "I wanted to make you a little world of your own.\n\nSomewhere you can disappear for a while, collect strange little creatures, decorate however you like, and come back whenever you want.\n\nNothing here will mind how long you\u2019ve been away.\n\nWelcome to Moonburrow.",
+  "secret_familiar": {
+    "enabled": false,
+    "name": "[Recipient chooses]",
+    "appearance": "[To be supplied]",
+    "discovery": {}
+  }
+}

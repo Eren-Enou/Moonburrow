@@ -1,0 +1,21 @@
+param([string]$Godot = '.tools/godot/Godot_v4.5.2-stable_win64_console.exe', [switch]$Render)
+$ErrorActionPreference = 'Stop'
+function Invoke-GodotCheck([string[]]$GodotArgs) {
+	$ErrorActionPreference = 'Continue'
+    $checkOutput = & $Godot @GodotArgs 2>&1
+    $checkExit = $LASTEXITCODE
+    $checkOutput | ForEach-Object { Write-Output $_ }
+    if ($checkExit -ne 0 -or ($checkOutput -join "`n") -match '(SCRIPT ERROR:|ERROR:)') {
+        throw "Godot check failed (exit $checkExit): $($GodotArgs -join ' ')"
+    }
+}
+Invoke-GodotCheck @('--headless', '--editor', '--path', '.', '--import')
+foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd')) {
+    Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
+}
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'write')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'read')
+if ($Render) {
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/ui_smoke.gd')
+}
+Write-Output 'All requested Moonburrow checks passed without Godot error logs.'

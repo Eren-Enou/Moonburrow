@@ -1,0 +1,26 @@
+Moonburrow — asset and dependency provenance
+
+Godot Engine 4.5.2 (standard build): MIT license.
+Engine license: assets/licenses/GODOT-LICENSE.txt
+Third-party engine components and licenses: assets/licenses/GODOT-COPYRIGHT.txt
+Source: https://github.com/godotengine/godot/tree/4.5.2-stable
+
+Cormorant Garamond: SIL Open Font License 1.1.
+Full license and copyright notices: assets/fonts/cormorantgaramond-OFL.txt
+Source: https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+
+Nunito Sans: SIL Open Font License 1.1.
+Full license and copyright notices: assets/fonts/nunitosans-OFL.txt
+Source: https://github.com/google/fonts/tree/main/ofl/nunitosans
+
+SVG prototype artwork was authored for this project. Painted image candidates
+were generated with the built-in image_gen tool; exact prompts, paths and
+approval status are tracked in docs/ASSET_MANIFEST.md and
+docs/art_generation_prompts.json. No copyrighted character references were used.
+
+Music sketch and sound cues are original procedural synthesis created for this
+project, with no external samples. Music source: tools/create_music.py.
+Effects source: scripts/ui/audio.gd.
+
+No runtime network services, paid APIs, external accounts or cloud storage are
+required. Development tools and Android SDK are not shipped as game content.

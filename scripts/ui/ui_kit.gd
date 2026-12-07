@@ -1,0 +1,87 @@
+class_name MoonUI
+extends RefCounted
+
+const INK := Color("201c2c")
+const PLUM := Color("362c44")
+const GOLD := Color("d6ba85")
+const IVORY := Color("e9dfd0")
+const LILAC := Color("927bbf")
+
+static func style(color: Color, border: Color = Color.TRANSPARENT, radius: int = 16) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.border_color = border
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(radius)
+	box.content_margin_left = 14
+	box.content_margin_right = 14
+	box.content_margin_top = 12
+	box.content_margin_bottom = 12
+	return box
+
+static func theme() -> Theme:
+	var result := Theme.new()
+	result.default_font_size = 19
+	var body_font := FontVariation.new()
+	body_font.base_font = load("res://assets/fonts/nunitosans.ttf")
+	body_font.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 550.0}
+	result.default_font = body_font
+	result.set_color("font_color", "Label", IVORY)
+	result.set_color("font_color", "Button", IVORY)
+	result.set_color("font_hover_color", "Button", GOLD)
+	result.set_color("font_disabled_color", "Button", Color("a39aaa"))
+	result.set_stylebox("normal", "Button", style(PLUM, Color("56465f")))
+	result.set_stylebox("hover", "Button", style(Color("493b58"), LILAC))
+	result.set_stylebox("pressed", "Button", style(Color("635173"), GOLD))
+	result.set_stylebox("disabled", "Button", style(Color("292433"), Color("42384e")))
+	result.set_stylebox("focus", "Button", style(Color.TRANSPARENT, GOLD))
+	result.set_stylebox("panel", "PanelContainer", style(PLUM))
+	result.set_constant("separation", "VBoxContainer", 12)
+	result.set_constant("separation", "HBoxContainer", 10)
+	return result
+
+static func label(text: String, size: int = 19, color: Color = IVORY) -> Label:
+	var node := Label.new()
+	node.text = text
+	node.add_theme_font_size_override("font_size", roundi(size * 1.2))
+	if size >= 24:
+		var heading_font := FontVariation.new()
+		heading_font.base_font = load("res://assets/fonts/cormorantgaramond.ttf")
+		heading_font.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 600.0}
+		node.add_theme_font_override("font", heading_font)
+	node.add_theme_color_override("font_color", color)
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return node
+
+static func button(text: String, action: Callable, enabled: bool = true) -> Button:
+	var node := Button.new()
+	node.text = text
+	node.custom_minimum_size.y = 72
+	node.add_theme_font_size_override("font_size", 24)
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.disabled = not enabled
+	node.pressed.connect(action)
+	return node
+
+static func image(path: String, dimensions: Vector2) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = texture(path)
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.custom_minimum_size = dimensions
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+static func texture(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	push_warning("Missing artwork; using prototype icon: " + path)
+	return load("res://assets/ui/icon.svg") as Texture2D
+
+static func card(parent: Node) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	parent.add_child(panel)
+	var box := VBoxContainer.new()
+	panel.add_child(box)
+	return box

@@ -1,0 +1,756 @@
+{
+  "ingredients": [
+    {
+      "id": "botanical_1",
+      "name": "Moonleaf Sprout",
+      "family": "botanical",
+      "tier": 1,
+      "next": "botanical_2",
+      "harvest": 1,
+      "color": "#819B83",
+      "symbol": "LEAF",
+      "art": "res://assets/ingredients/botanical_1.svg"
+    },
+    {
+      "id": "botanical_2",
+      "name": "Moonleaf",
+      "family": "botanical",
+      "tier": 2,
+      "next": "botanical_3",
+      "harvest": 2,
+      "color": "#819B83",
+      "symbol": "LEAF",
+      "art": "res://assets/ingredients/botanical_2.svg"
+    },
+    {
+      "id": "botanical_3",
+      "name": "Silverleaf",
+      "family": "botanical",
+      "tier": 3,
+      "next": "botanical_4",
+      "harvest": 4,
+      "color": "#819B83",
+      "symbol": "LEAF",
+      "art": "res://assets/ingredients/botanical_3.svg"
+    },
+    {
+      "id": "botanical_4",
+      "name": "Moonbloom",
+      "family": "botanical",
+      "tier": 4,
+      "next": "",
+      "harvest": 8,
+      "color": "#819B83",
+      "symbol": "LEAF",
+      "art": "res://assets/ingredients/botanical_4.svg"
+    },
+    {
+      "id": "fungal_1",
+      "name": "Sporecap",
+      "family": "fungal",
+      "tier": 1,
+      "next": "fungal_2",
+      "harvest": 1,
+      "color": "#AC829E",
+      "symbol": "CAP",
+      "art": "res://assets/ingredients/fungal_1.svg"
+    },
+    {
+      "id": "fungal_2",
+      "name": "Duskmushroom",
+      "family": "fungal",
+      "tier": 2,
+      "next": "fungal_3",
+      "harvest": 2,
+      "color": "#AC829E",
+      "symbol": "CAP",
+      "art": "res://assets/ingredients/fungal_2.svg"
+    },
+    {
+      "id": "fungal_3",
+      "name": "Witchcap",
+      "family": "fungal",
+      "tier": 3,
+      "next": "fungal_4",
+      "harvest": 4,
+      "color": "#AC829E",
+      "symbol": "CAP",
+      "art": "res://assets/ingredients/fungal_3.svg"
+    },
+    {
+      "id": "fungal_4",
+      "name": "Dreamspore",
+      "family": "fungal",
+      "tier": 4,
+      "next": "",
+      "harvest": 8,
+      "color": "#AC829E",
+      "symbol": "CAP",
+      "art": "res://assets/ingredients/fungal_4.svg"
+    },
+    {
+      "id": "mineral_1",
+      "name": "Moonstone",
+      "family": "mineral",
+      "tier": 1,
+      "next": "mineral_2",
+      "harvest": 1,
+      "color": "#927BBF",
+      "symbol": "GEM",
+      "art": "res://assets/ingredients/mineral_1.svg"
+    },
+    {
+      "id": "mineral_2",
+      "name": "Crystal Shard",
+      "family": "mineral",
+      "tier": 2,
+      "next": "mineral_3",
+      "harvest": 2,
+      "color": "#927BBF",
+      "symbol": "GEM",
+      "art": "res://assets/ingredients/mineral_2.svg"
+    },
+    {
+      "id": "mineral_3",
+      "name": "Lunar Crystal",
+      "family": "mineral",
+      "tier": 3,
+      "next": "mineral_4",
+      "harvest": 4,
+      "color": "#927BBF",
+      "symbol": "GEM",
+      "art": "res://assets/ingredients/mineral_3.svg"
+    },
+    {
+      "id": "mineral_4",
+      "name": "Moonheart",
+      "family": "mineral",
+      "tier": 4,
+      "next": "",
+      "harvest": 8,
+      "color": "#927BBF",
+      "symbol": "GEM",
+      "art": "res://assets/ingredients/mineral_4.svg"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "clover_biscuit",
+      "name": "Clover Biscuit",
+      "requirements": {
+        "botanical_2": 1
+      },
+      "unlock": 0,
+      "description": "A warm crumb and a welcome.",
+      "category": "Treat",
+      "art": "res://assets/offerings/clover_biscuit.svg"
+    },
+    {
+      "id": "dreamcap_tea",
+      "name": "Dreamcap Tea",
+      "requirements": {
+        "fungal_2": 1,
+        "botanical_1": 1
+      },
+      "unlock": 1,
+      "description": "A woodland brew that smells of rain.",
+      "category": "Treat",
+      "art": "res://assets/offerings/dreamcap_tea.svg"
+    },
+    {
+      "id": "midnight_macaron",
+      "name": "Midnight Macaron",
+      "requirements": {
+        "botanical_3": 1,
+        "fungal_2": 1
+      },
+      "unlock": 2,
+      "description": "Sweet mischief under a lavender shell.",
+      "category": "Treat",
+      "art": "res://assets/offerings/midnight_macaron.svg"
+    },
+    {
+      "id": "ghostlight_elixir",
+      "name": "Ghostlight Elixir",
+      "requirements": {
+        "fungal_3": 1,
+        "mineral_2": 1
+      },
+      "unlock": 2,
+      "description": "A lantern for a wandering soul.",
+      "category": "Potion",
+      "art": "res://assets/offerings/ghostlight_elixir.svg"
+    },
+    {
+      "id": "lunar_incense",
+      "name": "Lunar Incense",
+      "requirements": {
+        "mineral_3": 1,
+        "botanical_2": 1
+      },
+      "unlock": 3,
+      "description": "A silver thread leading to the moon.",
+      "category": "Incense",
+      "art": "res://assets/offerings/lunar_incense.svg"
+    },
+    {
+      "id": "ember_truffle",
+      "name": "Ember Truffle",
+      "requirements": {
+        "fungal_2": 1,
+        "mineral_2": 1
+      },
+      "unlock": 1,
+      "description": "A little warmth for a sleepy visitor.",
+      "category": "Treat",
+      "art": "res://assets/offerings/ember_truffle.svg"
+    },
+    {
+      "id": "rose_curio",
+      "name": "Rose Curio",
+      "requirements": {
+        "botanical_3": 1,
+        "mineral_2": 1
+      },
+      "unlock": 2,
+      "description": "A ribbon of rose and a glint of theatre.",
+      "category": "Curiosity",
+      "art": "res://assets/offerings/rose_curio.svg"
+    },
+    {
+      "id": "eclipse_charm",
+      "name": "Eclipse Charm",
+      "requirements": {
+        "mineral_4": 1,
+        "fungal_3": 1,
+        "botanical_3": 1
+      },
+      "unlock": 7,
+      "description": "A promise kept in the deepest dark.",
+      "category": "Charm",
+      "art": "res://assets/offerings/eclipse_charm.svg"
+    }
+  ],
+  "familiars": [
+    {
+      "id": "button",
+      "name": "Button",
+      "species": "rabbit",
+      "affinity": "Hearth",
+      "rarity": "Common",
+      "color": "#E9DFD0",
+      "offering": "clover_biscuit",
+      "unlock": 0,
+      "reward": 15,
+      "personality": "Friendly, affectionate, particular about furniture.",
+      "description": "A cream rabbit with a stitched bow and button treasures.",
+      "dialogue": [
+        "The cushion is almost perfect. A little to the left?"
+      ],
+      "art": "res://assets/familiars/button-painted-v1.png",
+      "portrait": "res://assets/familiars/button-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        160,
+        407
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "morel",
+      "name": "Morel",
+      "species": "rabbit",
+      "affinity": "Nature",
+      "rarity": "Common",
+      "color": "#AA876D",
+      "offering": "dreamcap_tea",
+      "unlock": 1,
+      "reward": 15,
+      "personality": "Curious scavenger with questionable mushroom knowledge.",
+      "description": "Moss curls between the ears of this woodland forager.",
+      "dialogue": [
+        "This mushroom is definitely a hat. Probably."
+      ],
+      "art": "res://assets/familiars/morel-painted-v1.png",
+      "portrait": "res://assets/familiars/morel-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        270,
+        405
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "hex",
+      "name": "Hex",
+      "species": "rabbit",
+      "affinity": "Arcane",
+      "rarity": "Rare",
+      "color": "#B39BCC",
+      "offering": "midnight_macaron",
+      "unlock": 2,
+      "reward": 50,
+      "personality": "Chaotic apprentice magician.",
+      "description": "A lavender rabbit whose little hat hides very large ideas.",
+      "dialogue": [
+        "That was entirely intentional. Especially the sparks."
+      ],
+      "art": "res://assets/familiars/hex-painted-v1.png",
+      "portrait": "res://assets/familiars/hex-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        382,
+        407
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "wisp",
+      "name": "Wisp",
+      "species": "rabbit",
+      "affinity": "Spirit",
+      "rarity": "Rare",
+      "color": "#AFCDE4",
+      "offering": "ghostlight_elixir",
+      "unlock": 2,
+      "reward": 50,
+      "personality": "Quiet, absent-minded, forgetful of physical boundaries.",
+      "description": "A spectral rabbit wrapped in the blue of distant candlelight.",
+      "dialogue": [
+        "Oh. Was that a wall? How thoughtful of it to move."
+      ],
+      "art": "res://assets/familiars/wisp-painted-v1.png",
+      "portrait": "res://assets/familiars/wisp-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        104,
+        488
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "selene",
+      "name": "Selene",
+      "species": "rabbit",
+      "affinity": "Lunar",
+      "rarity": "Rare",
+      "color": "#E9DFD0",
+      "offering": "lunar_incense",
+      "unlock": 3,
+      "reward": 50,
+      "personality": "Dramatic; convinced the moon follows her personally.",
+      "description": "Gold moons mark the fur of this elegant white visitor.",
+      "dialogue": [
+        "The moon came to see me again. Do invite it in."
+      ],
+      "art": "res://assets/familiars/selene-painted-v1.png",
+      "portrait": "res://assets/familiars/selene-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        218,
+        488
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder",
+      "species": "rabbit",
+      "affinity": "Ember",
+      "rarity": "Uncommon",
+      "color": "#6B626D",
+      "offering": "ember_truffle",
+      "unlock": 1,
+      "reward": 25,
+      "personality": "Grumpy, sleepy, attracted to warmth.",
+      "description": "A charcoal rabbit with ember-orange tufts and a warm heart.",
+      "dialogue": [
+        "Five more minutes. And perhaps another blanket."
+      ],
+      "art": "res://assets/familiars/cinder-painted-v1.png",
+      "portrait": "res://assets/familiars/cinder-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        330,
+        488
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "species": "rabbit",
+      "affinity": "Charm",
+      "rarity": "Uncommon",
+      "color": "#D39AB4",
+      "offering": "rose_curio",
+      "unlock": 2,
+      "reward": 25,
+      "personality": "Fashionable, theatrical, demanding of admiration.",
+      "description": "A pink lop with dark ribbons and an impeccable sense of occasion.",
+      "dialogue": [
+        "Yes, this is my casual ribbon."
+      ],
+      "art": "res://assets/familiars/velvet-painted-v1.png",
+      "portrait": "res://assets/familiars/velvet-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        438,
+        488
+      ],
+      "sanctuary_scale": 1.0
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "species": "rabbit",
+      "affinity": "Shadow",
+      "rarity": "Legendary",
+      "color": "#625776",
+      "offering": "eclipse_charm",
+      "unlock": 7,
+      "reward": 100,
+      "personality": "Elusive, mysterious, secretly affectionate.",
+      "description": "An ink-dark rabbit with immense ears and a crescent at the brow.",
+      "dialogue": [
+        "You kept a light on. I noticed."
+      ],
+      "art": "res://assets/familiars/nyx-painted-v1.png",
+      "portrait": "res://assets/familiars/nyx-painted-v1.png",
+      "animation": {
+        "bounce": 8
+      },
+      "friendship": {},
+      "variants": [],
+      "sanctuary_position": [
+        270,
+        532
+      ],
+      "sanctuary_scale": 1.0
+    }
+  ],
+  "decorations": [
+    {
+      "id": "crescent_mirror",
+      "name": "Crescent Mirror",
+      "collection": "Midnight",
+      "category": "wall",
+      "price": 15,
+      "art": "res://assets/decorations/crescent_mirror.svg",
+      "description": "A little midnight magic for your sanctuary."
+    },
+    {
+      "id": "star_lantern",
+      "name": "Star Lantern",
+      "collection": "Midnight",
+      "category": "lighting",
+      "price": 35,
+      "art": "res://assets/decorations/star_lantern.svg",
+      "description": "A little midnight magic for your sanctuary."
+    },
+    {
+      "id": "midnight_rug",
+      "name": "Midnight Rug",
+      "collection": "Midnight",
+      "category": "rug",
+      "price": 75,
+      "art": "res://assets/decorations/midnight_rug.svg",
+      "description": "A little midnight magic for your sanctuary."
+    },
+    {
+      "id": "mushroom_terrarium",
+      "name": "Mushroom Terrarium",
+      "collection": "Woodland",
+      "category": "shelf",
+      "price": 15,
+      "art": "res://assets/decorations/mushroom_terrarium.svg",
+      "description": "A little woodland magic for your sanctuary."
+    },
+    {
+      "id": "hanging_ivy",
+      "name": "Hanging Ivy",
+      "collection": "Woodland",
+      "category": "botanical",
+      "price": 35,
+      "art": "res://assets/decorations/hanging_ivy.svg",
+      "description": "A little woodland magic for your sanctuary."
+    },
+    {
+      "id": "moss_cushion",
+      "name": "Moss Cushion",
+      "collection": "Woodland",
+      "category": "cushion",
+      "price": 75,
+      "art": "res://assets/decorations/moss_cushion.svg",
+      "description": "A little woodland magic for your sanctuary."
+    },
+    {
+      "id": "crystal_ball",
+      "name": "Crystal Ball",
+      "collection": "Arcane",
+      "category": "shelf",
+      "price": 15,
+      "art": "res://assets/decorations/crystal_ball.svg",
+      "description": "A little arcane magic for your sanctuary."
+    },
+    {
+      "id": "spellbook_stack",
+      "name": "Spellbook Stack",
+      "collection": "Arcane",
+      "category": "shelf",
+      "price": 35,
+      "art": "res://assets/decorations/spellbook_stack.svg",
+      "description": "A little arcane magic for your sanctuary."
+    },
+    {
+      "id": "potion_shelf",
+      "name": "Potion Shelf",
+      "collection": "Arcane",
+      "category": "wall",
+      "price": 75,
+      "art": "res://assets/decorations/potion_shelf.svg",
+      "description": "A little arcane magic for your sanctuary."
+    },
+    {
+      "id": "black_lace_curtain",
+      "name": "Black Lace Curtain",
+      "collection": "Gothic",
+      "category": "wall",
+      "price": 15,
+      "art": "res://assets/decorations/black_lace_curtain.svg",
+      "description": "A little gothic magic for your sanctuary."
+    },
+    {
+      "id": "skull_candle",
+      "name": "Skull Candle",
+      "collection": "Gothic",
+      "category": "lighting",
+      "price": 35,
+      "art": "res://assets/decorations/skull_candle.svg",
+      "description": "A little gothic magic for your sanctuary."
+    },
+    {
+      "id": "velvet_cushion",
+      "name": "Velvet Cushion",
+      "collection": "Gothic",
+      "category": "cushion",
+      "price": 75,
+      "art": "res://assets/decorations/velvet_cushion.svg",
+      "description": "A little gothic magic for your sanctuary."
+    },
+    {
+      "id": "cloud_pillow",
+      "name": "Cloud Pillow",
+      "collection": "Dream",
+      "category": "cushion",
+      "price": 15,
+      "art": "res://assets/decorations/cloud_pillow.svg",
+      "description": "A little dream magic for your sanctuary."
+    },
+    {
+      "id": "dreamcatcher",
+      "name": "Dreamcatcher",
+      "collection": "Dream",
+      "category": "wall",
+      "price": 35,
+      "art": "res://assets/decorations/dreamcatcher.svg",
+      "description": "A little dream magic for your sanctuary."
+    },
+    {
+      "id": "star_garland",
+      "name": "Star Garland",
+      "collection": "Dream",
+      "category": "wall",
+      "price": 75,
+      "art": "res://assets/decorations/star_garland.svg",
+      "description": "A little dream magic for your sanctuary."
+    },
+    {
+      "id": "patchwork_rug",
+      "name": "Patchwork Rug",
+      "collection": "Hearth",
+      "category": "rug",
+      "price": 15,
+      "art": "res://assets/decorations/patchwork_rug.svg",
+      "description": "A little hearth magic for your sanctuary."
+    },
+    {
+      "id": "rabbit_plush",
+      "name": "Rabbit Plush",
+      "collection": "Hearth",
+      "category": "floor",
+      "price": 35,
+      "art": "res://assets/decorations/rabbit_plush.svg",
+      "description": "A little hearth magic for your sanctuary."
+    },
+    {
+      "id": "cozy_lantern",
+      "name": "Cozy Lantern",
+      "collection": "Hearth",
+      "category": "lighting",
+      "price": 75,
+      "art": "res://assets/decorations/cozy_lantern.svg",
+      "description": "A little hearth magic for your sanctuary."
+    }
+  ],
+  "slots": [
+    {
+      "id": "wall",
+      "name": "Moonlit wall",
+      "categories": [
+        "wall"
+      ],
+      "position": [
+        270,
+        165
+      ],
+      "scale": 0.7,
+      "z": 0
+    },
+    {
+      "id": "shelf",
+      "name": "Curiosity shelf",
+      "categories": [
+        "shelf"
+      ],
+      "position": [
+        62,
+        158
+      ],
+      "scale": 0.65,
+      "z": 1
+    },
+    {
+      "id": "lighting",
+      "name": "Lantern nook",
+      "categories": [
+        "lighting"
+      ],
+      "position": [
+        474,
+        247
+      ],
+      "scale": 0.65,
+      "z": 1
+    },
+    {
+      "id": "botanical",
+      "name": "Garden corner",
+      "categories": [
+        "botanical"
+      ],
+      "position": [
+        54,
+        375
+      ],
+      "scale": 0.8,
+      "z": 1
+    },
+    {
+      "id": "rug",
+      "name": "Hearth floor",
+      "categories": [
+        "rug"
+      ],
+      "position": [
+        270,
+        495
+      ],
+      "scale": 1.6,
+      "z": 0
+    },
+    {
+      "id": "cushion",
+      "name": "Cozy corner",
+      "categories": [
+        "cushion"
+      ],
+      "position": [
+        437,
+        546
+      ],
+      "scale": 0.8,
+      "z": 1
+    },
+    {
+      "id": "floor",
+      "name": "Little keepsake",
+      "categories": [
+        "floor"
+      ],
+      "position": [
+        90,
+        550
+      ],
+      "scale": 0.8,
+      "z": 1
+    }
+  ],
+  "milestones": [
+    {
+      "id": "sanctuary_0",
+      "name": "The Forgotten Burrow",
+      "count": 0,
+      "reward": 0
+    },
+    {
+      "id": "sanctuary_1",
+      "name": "A Flicker of Magic",
+      "count": 1,
+      "reward": 10
+    },
+    {
+      "id": "sanctuary_2",
+      "name": "A Place to Belong",
+      "count": 3,
+      "reward": 25
+    },
+    {
+      "id": "sanctuary_3",
+      "name": "The Moonlit Refuge",
+      "count": 5,
+      "reward": 50
+    },
+    {
+      "id": "sanctuary_4",
+      "name": "The Keeper\u2019s Sanctuary",
+      "count": 8,
+      "reward": 350
+    }
+  ],
+  "presentation": {
+    "environment": "res://assets/environments/burrow-painted-v2.png",
+    "reference_size": [
+      540,
+      600
+    ]
+  }
+}

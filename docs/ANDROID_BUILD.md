@@ -1,0 +1,44 @@
+# Android builds, signing and updates
+
+## Current feasibility
+
+Godot 4.5.2 standard, prebuilt APK template export (Gradle disabled). Debug APK exported on December 7, 2026. apksigner verifies v2/v3 signatures. aapt reports `org.moonburrow.sanctuary`, version 0.1.0/code 1, minimum API 24 (Android 7.0), target API 35, ARMv7 and ARM64, portrait and VIBRATE only. No INTERNET, storage, camera, microphone, contact or location permissions. ADB reports no devices; installation and actual mobile runtime are outstanding.
+
+Reference: [Godot 4.5 Android export](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_android.html). The Windows workstation has JDK 17 at `C:/Program Files/Eclipse Adoptium/jdk-17.0.4.8-hotspot`. Ignored `.tools/android-sdk` contains platform-tools 37.0.3, build-tools 35.0.0 and Android platform 35. Matching Godot export templates are installed in the user's Godot export_templates directory. SDK command-line tools/NDK/CMake are not installed: they were not needed for prebuilt, non-Gradle APK export. Install the full documented toolchain if enabling custom/Gradle builds later.
+
+## Debug export on this workstation
+
+```powershell
+$env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot'
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-debug Android build/moonburrow-debug.apk
+.tools/android-sdk/build-tools/35.0.0/apksigner.bat verify --verbose build/moonburrow-debug.apk
+.tools/android-sdk/build-tools/35.0.0/aapt.exe dump permissions build/moonburrow-debug.apk
+```
+
+If setting up another computer, install matching official templates, JDK and SDK first. Optional local bootstrap helpers `tools/fetch_templates.py` and `tools/bootstrap_android_sdk.py` download official packages; they are setup tools, never runtime dependencies. Configure editor Android SDK/Java paths. `tools/configure_android_cli.gd` sets local workstation paths when run with `--headless --editor --script`; update paths for a different machine. No global PATH changes were made.
+
+Local `.tools/debug.keystore` is a conventional Android development key, excluded from Git. It is not the permanent release identity. Never regenerate a shipping key casually. A debug-to-release signer change does not install as an ordinary same-package update: do not gift the debug build as if it were the final release.
+
+## Permanent release identity — developer action
+
+Create or supply a private RSA signing key in a secure directory outside this repository. Use interactive keytool prompts (do not put passwords in command history), back up the keystore and password securely, and keep the same key for all gift updates. Configure only through local editor settings or environment variables:
+
+- `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`
+- `GODOT_ANDROID_KEYSTORE_RELEASE_USER`
+- `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`
+
+Do not commit these values or the key. No release key has been generated for the developer, and no public release has been published.
+
+```powershell
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-release Android build/moonburrow-release.apk
+```
+
+Run signature and manifest checks on the actual final APK. Archive release source commit, APK checksum, version/code and signer fingerprint in a private release record. Do not change package ID, signer or content identifiers after gifting.
+
+## Install, test and update
+
+Enable USB debugging on a compatible phone and authorize the computer, then run `adb devices`. Install with `adb install build/moonburrow-debug.apk` for a fresh debug test; create progress; later use `adb install -r path/to/same-signer-newer.apk` to update. For private sideloading, transfer the release APK and allow installation from the chosen file application when Android asks. No Play Store account is required. Revoke that installation permission afterward if desired.
+
+Verify intro → Button → decor → close/reopen, airplane mode, Android Back, suspension/force-close and several portrait aspect ratios. Update a progress-bearing installation and confirm board, collection, economy, placement and settings exactly survive. **Do not uninstall** to resolve an update error: uninstalling can erase private save data. Check signer/package/version first. Increase `version/code` on every distributed update; preserve versioned save migration support.
+
+Release checklist remains incomplete until installation and same-signer update are verified on real hardware. No manual player-facing export/import exists yet; preserve app data and keys accordingly.

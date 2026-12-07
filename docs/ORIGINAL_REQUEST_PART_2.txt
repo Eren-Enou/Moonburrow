@@ -1,0 +1,1371 @@
+* A personalized introductory or unlockable letter.
+* A secret familiar with configurable appearance, name, and discovery conditions.
+* Decorations referencing personal interests or shared experiences.
+* Optional narrative entries.
+* A special reward for completing the initial familiar collection.
+* Additional personalized content that can be introduced through data definitions.
+
+Do not invent personal information about the intended recipient or the developer’s relationship.
+
+Use clearly documented placeholders where personalized information is required.
+
+The following provisional letter may be included:
+
+“I wanted to make you a little world of your own.
+
+Somewhere you can disappear for a while, collect strange little creatures, decorate however you like, and come back whenever you want.
+
+Nothing here will mind how long you’ve been away.
+
+Welcome to Moonburrow.”
+
+Personalized content should be optional, unobtrusive, and integrated naturally into the game.
+
+The game should remain enjoyable independently of its personalized elements.
+
+Christmas-themed content must remain available permanently rather than expiring after the holiday.
+
+15. Software Architecture
+
+Establish a maintainable architecture suitable for a small game that may receive substantial future content updates.
+
+Separate the following responsibilities:
+
+* Application lifecycle.
+* Game state.
+* Gameplay domain logic.
+* Content definitions.
+* Persistence.
+* User interface.
+* Input handling.
+* Audio management.
+* Animation and visual effects.
+* Content validation.
+* Debugging and development tools.
+
+Use composition where practical.
+
+Avoid creating a single monolithic game manager responsible for every system.
+
+Avoid unnecessarily complicated inheritance hierarchies, generic frameworks, dependency injection systems, or abstractions that do not address an existing implementation requirement.
+
+Use Godot signals where they provide clear communication between otherwise independent systems.
+
+Prefer explicit, understandable interfaces over implicit dependencies.
+
+15.1 Suggested Project Structure
+
+Use the following as a starting point, adapting it when justified by implementation requirements.
+
+moonburrow/
+    project.godot
+    export_presets.cfg
+    README.md
+    AGENTS.md
+    .gitignore
+    docs/
+        GAME_DESIGN.md
+        ARCHITECTURE.md
+        DEVELOPMENT_PLAN.md
+        DEVELOPMENT_LOG.md
+        DECISIONS.md
+        ASSET_MANIFEST.md
+        CONTENT_GUIDE.md
+        BALANCING.md
+        TESTING.md
+        ANDROID_BUILD.md
+        RELEASE_CHECKLIST.md
+        KNOWN_ISSUES.md
+    assets/
+        environments/
+        familiars/
+        ingredients/
+        offerings/
+        decorations/
+        ui/
+        fonts/
+        audio/
+            music/
+            ambience/
+            sfx/
+        placeholders/
+    content/
+        familiars/
+        ingredients/
+        recipes/
+        offerings/
+        decorations/
+        milestones/
+        dialogue/
+        personalization/
+        configuration/
+    scenes/
+        application/
+        home/
+        forage/
+        crafting/
+        summoning/
+        grimoire/
+        decoration/
+        tutorial/
+        settings/
+        components/
+        effects/
+    scripts/
+        core/
+        domain/
+        systems/
+        persistence/
+        content/
+        ui/
+        utilities/
+        debug/
+    resources/
+        themes/
+        materials/
+        configurations/
+    tests/
+        unit/
+        integration/
+        fixtures/
+    tools/
+        validation/
+        asset_processing/
+        build/
+
+The directory structure is provisional.
+
+Do not create empty directories, unnecessary scripts, or speculative abstractions merely to match this structure.
+
+15.2 Game State
+
+Maintain a clearly defined authoritative representation of game state.
+
+Game state should include:
+
+* Player progression.
+* Currency balances.
+* Board state.
+* Ingredient inventory.
+* Offering inventory.
+* Discovered content.
+* Familiar collection.
+* Decoration ownership.
+* Decoration placement.
+* Milestones.
+* Tutorial state.
+* Player settings.
+
+Presentation components should not independently maintain authoritative copies of persistent gameplay state.
+
+UI components should display game state and request actions through appropriate gameplay systems.
+
+Every gameplay operation that modifies persistent state must preserve applicable invariants.
+
+For example:
+
+* Currency cannot become negative.
+* Ingredients cannot be duplicated accidentally.
+* An ingredient cannot simultaneously occupy multiple board positions.
+* Crafting cannot consume resources that do not exist.
+* A familiar cannot be discovered more than once.
+* Discovery rewards cannot be claimed repeatedly.
+* Decoration placement cannot reference nonexistent content.
+* Purchased decorations must exist in the player’s collection.
+* Progression rewards must not be awarded multiple times.
+
+15.3 Gameplay System Boundaries
+
+Create focused systems for:
+
+* Foraging.
+* Ingredient merging.
+* Inventory.
+* Crafting.
+* Familiar discovery.
+* Collection progression.
+* Decoration ownership.
+* Decoration placement.
+* Economy.
+* Milestones.
+* Persistence.
+
+These systems should expose clear operations and return meaningful success or failure information.
+
+The presentation layer should not be responsible for calculating gameplay outcomes or enforcing every gameplay rule.
+
+Where practical, core gameplay logic should be testable without rendering scenes or requiring touch input.
+
+15.4 Data-Driven Content
+
+Content definitions must use stable identifiers.
+
+Display names, descriptions, artwork, balance values, and other presentation properties may change without invalidating existing save files.
+
+All content definitions should be validated for:
+
+* Duplicate identifiers.
+* Missing references.
+* Invalid ingredient tiers.
+* Missing recipe requirements.
+* Invalid progression dependencies.
+* Unobtainable content.
+* Missing familiar discovery conditions.
+* Invalid decoration categories.
+* Missing required assets.
+* Unsupported configuration values.
+
+Distinguish missing final artwork from missing essential gameplay definitions.
+
+Missing artwork may fall back to a placeholder.
+
+Missing or invalid gameplay definitions should produce clear development errors.
+
+New familiars, ingredients, recipes, and decorations should generally be introducible without modifying gameplay logic.
+
+16. Development Workflow
+
+Work incrementally through the development milestones.
+
+At the beginning of development:
+
+1. Inspect the repository and existing implementation.
+2. Determine which requirements are already satisfied.
+3. Identify available development tools and environment limitations.
+4. Verify whether Godot and Android build dependencies are available.
+5. Establish or update the project documentation.
+6. Produce an implementation plan based on the current repository state.
+7. Begin implementing the highest-priority incomplete milestone.
+
+Do not unnecessarily replace functional existing code.
+
+If the repository is empty, initialize the project using an appropriate stable Godot 4 version.
+
+Record the selected engine version and relevant build requirements.
+
+16.1 Autonomous Development
+
+Continue making progress independently whenever a reasonable and reversible implementation decision is available.
+
+Do not repeatedly stop to ask the developer about minor implementation details.
+
+When a decision is necessary:
+
+* Choose the simplest approach that satisfies the requirements.
+* Evaluate its likely consequences.
+* Document consequential assumptions.
+* Preserve the ability to revise the decision later.
+* Continue development.
+
+Request developer input when:
+
+* A required external dependency cannot be obtained.
+* A necessary credential, signing key, or permission is unavailable.
+* Personalized information is required.
+* Final artistic direction requires approval.
+* A proposed change would substantially alter the agreed game vision.
+* Continuing would risk destroying existing work or player data.
+* A genuine technical blocker prevents further meaningful progress.
+
+An unresolved secondary dependency should not prevent progress on unrelated systems.
+
+Do not fabricate missing requirements, assets, credentials, or successful test results.
+
+16.2 Incremental Implementation
+
+Prefer complete, playable vertical slices over implementing many disconnected systems simultaneously.
+
+For each major feature:
+
+1. Define its responsibilities.
+2. Implement the smallest complete functional version.
+3. Integrate it into the actual game.
+4. Add appropriate tests.
+5. Verify interactions with existing systems.
+6. Resolve significant defects.
+7. Document implementation decisions.
+8. Update milestone status.
+
+Keep the game runnable throughout development wherever practical.
+
+Avoid leaving large amounts of unfinished code that cannot be exercised.
+
+16.3 Git Practices
+
+Use Git to maintain coherent development history.
+
+Requirements:
+
+* Respect existing repository history.
+* Do not overwrite unrelated developer changes.
+* Do not use destructive Git operations without explicit permission.
+* Do not commit secrets, signing credentials, private keys, or personal information.
+* Exclude generated caches and unnecessary build artifacts.
+* Preserve relevant Godot resource identifiers.
+* Use descriptive commit messages.
+* Prefer commits representing coherent functional changes.
+
+Do not push to external repositories or publish releases without authorization.
+
+17. Development Milestones
+
+The milestone order represents implementation priority.
+
+Dates are planning targets rather than permission to abandon quality or claim incomplete work is finished.
+
+The Christmas release should be feature-complete by December 20, 2026, leaving the remaining days for testing, integration, artwork replacement, balancing, and Android release preparation.
+
+Milestone 0 — Project Foundation
+
+Establish the development environment and project foundation.
+
+Deliverables:
+
+* Functional Godot project.
+* Portrait-oriented application configuration.
+* Initial directory structure.
+* Version control configuration.
+* Documentation.
+* Base UI theme.
+* Application lifecycle structure.
+* Initial navigation.
+* Content loading approach.
+* Game state representation.
+* Initial testing approach.
+* Android export configuration where supported.
+
+Acceptance criteria:
+
+* The project opens successfully in Godot.
+* The application launches without critical errors.
+* A basic navigation interface is functional.
+* The application supports portrait dimensions.
+* The development environment is documented.
+* Android export dependencies have been identified.
+* An initial Android build is attempted if the environment permits.
+
+Android export should be investigated early rather than postponed until the end of development.
+
+Milestone 1 — Playable Foraging Prototype
+
+Implement the complete ingredient-merging activity.
+
+Deliverables:
+
+* Functional 5 × 6 board.
+* Three ingredient families.
+* Four tiers per family.
+* Ingredient spawning.
+* Ingredient movement.
+* Ingredient merging.
+* Ingredient harvesting.
+* Moon Dust rewards.
+* Touch-friendly interaction.
+* Basic animation and feedback.
+* Board persistence.
+* Gameplay rule tests.
+
+Acceptance criteria:
+
+* Players can forage, move, merge, and harvest ingredients.
+* Invalid merges do not alter state.
+* Maximum-tier ingredients cannot exceed their configured tier.
+* The board cannot become permanently unusable.
+* Currency rewards are correct.
+* Board contents persist across application restarts.
+* The mechanic is playable without final artwork.
+* Rapid interactions do not duplicate or destroy ingredients.
+* The board remains responsive during repeated use.
+
+Evaluate the mechanic as a gameplay experience rather than only verifying its technical correctness.
+
+Document weaknesses involving repetition, randomness, decision-making, and board management.
+
+Milestone 2 — Crafting and First Familiar
+
+Complete the first full gameplay loop.
+
+Deliverables:
+
+* Ingredient inventory or an explicitly defined board-consumption system.
+* Recipe definitions.
+* Cauldron interface.
+* Offering crafting.
+* Summoning interface.
+* Introductory familiar: Button.
+* Familiar discovery rewards.
+* Basic sanctuary display.
+* Basic collection entry.
+* Persistence integration.
+
+Acceptance criteria:
+
+* A new player can obtain the required ingredients.
+* The player can craft a Clover Biscuit.
+* The player can use the offering to discover Button.
+* Button appears in the sanctuary and collection journal.
+* All consumed resources are deducted correctly.
+* Discovery rewards are awarded exactly once.
+* Progress survives a complete application restart.
+* The gameplay loop functions from beginning to end.
+
+This is the first major vertical slice.
+
+Do not prioritize decorative secondary features before this milestone is complete.
+
+Milestone 3 — Familiar Collection and Progression
+
+Expand the complete gameplay loop across the initial creature roster.
+
+Deliverables:
+
+* Eight initial familiars.
+* Required offering recipes.
+* Deterministic discovery conditions.
+* Functional Grimoire.
+* Familiar profiles.
+* Discovery hints.
+* Familiar interactions.
+* Collection completion tracking.
+* Sanctuary milestones.
+* Progression rewards.
+
+Acceptance criteria:
+
+* Every initial familiar is obtainable through normal gameplay.
+* All required recipes are obtainable.
+* Discovery conditions are understandable.
+* Collection progress updates correctly.
+* Undiscovered familiars remain appropriately concealed.
+* Familiars persist across restarts.
+* Repeated summoning cannot duplicate rewards.
+* No circular or impossible progression dependencies exist.
+
+Milestone 4 — Sanctuary Customization
+
+Implement the initial decoration and restoration systems.
+
+Deliverables:
+
+* Functional illustrated or placeholder sanctuary.
+* Configurable decoration slots.
+* Decoration inventory.
+* Decoration purchasing.
+* Eighteen initial decoration definitions.
+* Placement and removal.
+* Decoration compatibility rules.
+* Familiar positioning.
+* Sanctuary progression indicators.
+
+Acceptance criteria:
+
+* Players can earn Moon Dust and purchase decorations.
+* Players can place compatible owned decorations.
+* Incompatible decorations cannot be placed.
+* Decorations can be removed and replaced.
+* Decoration ownership is preserved.
+* Decoration placement survives application restarts.
+* All initial decorations can be obtained.
+* The sanctuary visually reflects player progression.
+
+Milestone 5 — Complete Player Experience
+
+Connect the implemented systems into a coherent mobile game.
+
+Deliverables:
+
+* Opening narrative.
+* Interactive tutorial.
+* Complete primary navigation.
+* Settings.
+* Audio controls.
+* Reduced-motion option.
+* Optional haptics.
+* Contextual guidance.
+* Consistent UI styling.
+* Basic environmental animation.
+* Improved visual and audio feedback.
+* Personalization framework.
+
+Acceptance criteria:
+
+* A new player can understand and play the game without developer assistance.
+* Navigation is consistent.
+* The player can recover from interruptions.
+* No essential screen contains developer-facing placeholder text.
+* The tutorial does not become an obstacle for returning players.
+* Settings behave correctly.
+* The application handles Android back navigation appropriately.
+* The game is enjoyable as a connected experience.
+
+Milestone 6 — Artwork Integration and Polish
+
+Replace placeholder artwork and improve presentation.
+
+Deliverables:
+
+* Approved visual reference assets.
+* Final or approved release-quality familiar illustrations.
+* Ingredient artwork.
+* Offering artwork.
+* Decoration artwork.
+* Sanctuary background.
+* Supporting environment backgrounds.
+* Logo.
+* Application icon.
+* Splash artwork.
+* Audio integration.
+* Refined animations.
+* Updated asset manifest.
+
+Acceptance criteria:
+
+* The game has a cohesive visual identity.
+* Character artwork is recognizable at mobile display sizes.
+* Decorations align with their intended placement slots.
+* Text remains readable over environmental artwork.
+* Assets do not introduce excessive memory usage.
+* No visible asset contains obvious generation artifacts.
+* Essential user-facing artwork is complete or explicitly identified as unresolved.
+* Placeholder assets are not misrepresented as final artwork.
+
+Final image generation and approval may require developer participation.
+
+Continue improving all other aspects of the game while artwork is being prepared.
+
+Milestone 7 — Balancing and Quality Assurance
+
+Evaluate the complete game through systematic testing.
+
+Deliverables:
+
+* Gameplay balancing review.
+* Economy review.
+* Progression timing measurements.
+* Persistence tests.
+* Content validation.
+* Device layout testing.
+* Performance profiling.
+* Bug fixes.
+* Updated known issues documentation.
+
+Acceptance criteria:
+
+* All essential gameplay systems function together.
+* Every initial collectible is obtainable.
+* No known progression-blocking defects remain.
+* No known resource duplication exploits remain.
+* Save data survives expected application lifecycle events.
+* The game remains playable without connectivity.
+* Performance is acceptable on the intended Android device.
+* New-player progression has been evaluated.
+* Repetitive actions and excessive grinding have been reduced where practical.
+
+Milestone 8 — Android Release Candidate
+
+Prepare Moonburrow for private Android distribution.
+
+Deliverables:
+
+* Android application icon.
+* Correct application name.
+* Version information.
+* Application package identifier.
+* Android export configuration.
+* Release APK.
+* Installation instructions.
+* Release notes.
+* Final release checklist.
+* Save-data compatibility information.
+* Documented signing procedure.
+
+Acceptance criteria:
+
+* A release APK is successfully generated if the environment supports it.
+* The APK installs on a compatible Android device.
+* The installed application launches successfully.
+* The complete gameplay loop functions on Android.
+* The application operates without internet connectivity.
+* Save data persists after force-closing and reopening.
+* The application handles suspension and resumption.
+* The interface fits the intended device dimensions.
+* No critical release-blocking defects remain.
+
+Do not claim Android device verification unless it has actually occurred.
+
+If physical device testing is unavailable, explicitly document the remaining developer verification steps.
+
+18. Testing Requirements
+
+Testing is an essential development responsibility rather than an optional final-stage activity.
+
+Use an appropriate Godot-compatible testing approach.
+
+Prefer lightweight automated testing for domain logic and integration behavior.
+
+Avoid introducing a large external testing framework unless its benefits justify the dependency.
+
+18.1 Unit Tests
+
+Cover at minimum:
+
+* Ingredient spawning.
+* Valid ingredient movement.
+* Invalid ingredient movement.
+* Valid merging.
+* Invalid merging.
+* Maximum-tier behavior.
+* Board capacity.
+* Ingredient harvesting.
+* Currency calculations.
+* Inventory transactions.
+* Recipe validation.
+* Crafting resource consumption.
+* Familiar discovery conditions.
+* Duplicate discovery prevention.
+* Decoration purchasing.
+* Decoration compatibility.
+* Milestone completion.
+* Duplicate reward prevention.
+* Save serialization.
+* Save migration.
+* Content definition validation.
+
+18.2 Integration Tests
+
+Cover complete workflows including:
+
+* Forage to merge to craft.
+* Craft to offering to familiar discovery.
+* Familiar discovery to collection and sanctuary updates.
+* Currency acquisition to decoration purchase.
+* Decoration purchase to placement.
+* Milestone completion to content unlock.
+* Saving and restoring a partially completed board.
+* Saving and restoring discovered familiars.
+* Saving and restoring decoration placements.
+* Restarting during or after gameplay transactions.
+
+Test actual state restoration rather than only testing that a save file was written.
+
+18.3 Edge Cases
+
+Evaluate:
+
+* Full foraging board.
+* No valid merges.
+* Maximum-tier ingredients.
+* Insufficient currency.
+* Insufficient crafting materials.
+* Repeated button presses.
+* Rapid tapping.
+* Interrupted animations.
+* Interrupted crafting.
+* Interrupted familiar discovery.
+* Application suspension.
+* Force-closing during save operations.
+* Missing save files.
+* Corrupted save files.
+* Older save versions.
+* Missing artwork.
+* Invalid content references.
+* Unexpected Android back-button usage.
+* Different screen aspect ratios.
+* Reduced-motion mode.
+* Audio disabled.
+* Device connectivity disabled.
+
+18.4 Manual Playtesting
+
+Maintain a repeatable manual testing checklist.
+
+Test the game from a fresh installation rather than relying exclusively on existing developer saves.
+
+Play through the introductory experience, discover multiple familiars, purchase decorations, close the application, reopen it, and verify restored state.
+
+Record meaningful observations concerning:
+
+* Confusing interfaces.
+* Unclear objectives.
+* Excessive repetition.
+* Slow progression.
+* Unsatisfying feedback.
+* Unnecessary navigation.
+* Visual inconsistency.
+* Performance problems.
+* Accessibility issues.
+
+Distinguish objective defects from subjective gameplay judgments.
+
+Do not claim that the game is enjoyable solely because automated tests pass.
+
+19. Gameplay Balancing
+
+Treat all initial economy and progression values as adjustable.
+
+The goal is to establish satisfying progression without creating unnecessary grind.
+
+Use the following provisional playtesting targets:
+
+* First meaningful interaction: within 15 seconds.
+* First successful merge: within 60 seconds.
+* First crafted offering: within 3 minutes.
+* First familiar: within 5 minutes.
+* First decoration: within 10 minutes.
+* Second familiar: within 15 minutes.
+* Initial collection completion: approximately 2–5 hours of cumulative active play.
+* Additional decoration collection: enough progression to encourage optional continued play.
+
+These are design targets, not promises or mandatory retention metrics.
+
+Adjust them based on actual gameplay testing.
+
+19.1 Merge-System Evaluation
+
+Explicitly evaluate whether the unlimited foraging mechanic creates meaningful choices.
+
+Potential weaknesses include:
+
+* Mindlessly pressing the Forage button.
+* Excessive dependence on random ingredient generation.
+* Recipes requiring repetitive low-tier merging.
+* Too little distinction between ingredient families.
+* Limited strategic value in board positioning.
+* Repeatedly harvesting low-tier ingredients being more efficient than merging.
+* Progression becoming dominated by currency farming.
+
+Potential solutions may include:
+
+* Configurable foraging distributions.
+* Player-selected ingredient categories.
+* Small resource bundles.
+* Optional foraging objectives.
+* Guaranteed useful ingredients after prolonged unfavorable generation.
+* Increased rewards for more complex actions.
+* Recipe requirements that encourage diverse ingredient management.
+* Additional board mechanics justified through playtesting.
+
+Do not introduce energy restrictions, mandatory waiting periods, or monetization mechanics to manufacture scarcity.
+
+Do not implement every potential solution.
+
+Choose changes based on demonstrated gameplay problems.
+
+19.2 Progression Analysis
+
+Maintain a documented balancing model containing:
+
+* Ingredient conversion ratios.
+* Recipe costs.
+* Expected foraging requirements.
+* Expected merging requirements.
+* Familiar discovery rewards.
+* Decoration prices.
+* Milestone rewards.
+* Estimated progression durations.
+
+Where practical, create a small local simulation tool that evaluates expected recipe completion costs and progression bottlenecks.
+
+Such tooling should support balancing decisions without becoming a substantial development project of its own.
+
+20. Performance Requirements
+
+Moonburrow should be a lightweight mobile game.
+
+Prefer:
+
+* Static backgrounds.
+* Appropriately sized textures.
+* Efficient UI components.
+* Limited simultaneous particle effects.
+* Lightweight tweens.
+* Simple 2D rendering.
+* Efficient scene loading.
+* Minimal background processing.
+* Low idle resource consumption.
+
+Avoid:
+
+* Unnecessary per-frame calculations.
+* Constant filesystem polling.
+* Excessive texture resolutions.
+* Loading every possible future asset into memory.
+* Large numbers of unnecessary nodes.
+* Complex shaders without clear visual benefit.
+* Expensive physics simulations.
+* Unnecessary background services.
+
+Target smooth interaction at 60 frames per second on the intended device where practical.
+
+The game should remain playable at lower frame rates without gameplay rules becoming dependent on rendering speed.
+
+Profile real performance before introducing complicated optimizations.
+
+Document device-specific limitations when discovered.
+
+21. Android Distribution
+
+Prepare the game for private APK distribution.
+
+The initial release does not require Google Play publication.
+
+Configure:
+
+* A unique application package identifier.
+* Portrait orientation.
+* Application display name: Moonburrow.
+* Application icon.
+* Version name.
+* Version code.
+* Compatible Android export settings.
+* Appropriate architecture targets.
+* Minimal required permissions.
+
+Do not request unnecessary permissions.
+
+The game should not require access to:
+
+* Contacts.
+* Location.
+* Camera.
+* Microphone.
+* External account information.
+* Unrelated device files.
+
+Store player progress within the application’s local data storage.
+
+21.1 Signing
+
+Prepare a documented release-signing workflow.
+
+Do not commit signing credentials or private keystores to the repository.
+
+If a release signing key is unavailable, document the required developer action.
+
+Debug builds may be produced for development and testing.
+
+Preserve signing compatibility for future updates.
+
+The developer must be able to distribute an updated APK without requiring the recipient to uninstall the previous version and lose progress.
+
+21.2 Update Compatibility
+
+Future APK updates should preserve:
+
+* Application package identifier.
+* Signing identity.
+* Existing player save data.
+* Existing content identifiers.
+* Supported save migration paths.
+
+Document the update installation process.
+
+Where practical, provide a manual save export and import mechanism as an optional safeguard.
+
+Do not introduce cloud synchronization solely to support backups.
+
+22. Development Documentation
+
+Maintain documentation as a useful representation of the actual project.
+
+Documentation should not become a substitute for implementation.
+
+22.1 README.md
+
+Include:
+
+* Project overview.
+* Current implementation status.
+* Godot version.
+* Setup instructions.
+* Running the project.
+* Running tests.
+* Android export instructions.
+* Relevant documentation references.
+
+22.2 AGENTS.md
+
+Maintain persistent instructions for future coding agents working on the repository.
+
+Include:
+
+* Project vision.
+* Technical conventions.
+* Architectural boundaries.
+* Coding standards.
+* Testing expectations.
+* Content conventions.
+* Asset replacement procedures.
+* Persistence requirements.
+* Prohibited gameplay practices.
+* Development priorities.
+
+Keep instructions concise enough to remain useful during ongoing development.
+
+22.3 GAME_DESIGN.md
+
+Maintain the current game design specification.
+
+Distinguish:
+
+* Implemented requirements.
+* Planned release requirements.
+* Provisional design assumptions.
+* Future expansion ideas.
+* Rejected or deferred ideas.
+
+Record substantial design changes rather than silently diverging from the agreed vision.
+
+22.4 DEVELOPMENT_PLAN.md
+
+Maintain an actionable milestone roadmap.
+
+For each task, record:
+
+* Identifier.
+* Description.
+* Priority.
+* Dependencies.
+* Status.
+* Acceptance criteria.
+* Relevant implementation references.
+
+Use statuses such as:
+
+* Planned.
+* In progress.
+* Implemented.
+* Verified.
+* Blocked.
+* Deferred.
+
+Do not classify a task as verified solely because its implementation exists.
+
+22.5 DEVELOPMENT_LOG.md
+
+Record meaningful development progress.
+
+Include:
+
+* Completed milestones.
+* Significant changes.
+* Tests performed.
+* Known limitations.
+* Remaining dependencies.
+* Next implementation priorities.
+
+Avoid filling the log with trivial implementation details.
+
+22.6 DECISIONS.md
+
+Document consequential technical and gameplay decisions.
+
+For each significant decision, record:
+
+* Context.
+* Decision.
+* Rationale.
+* Alternatives considered.
+* Consequences.
+* Whether the decision is reversible.
+
+Do not require a formal decision record for every minor code change.
+
+22.7 ASSET_MANIFEST.md
+
+Track all required release assets.
+
+Use consistent statuses such as:
+
+* Planned.
+* Prompt prepared.
+* Generated.
+* Requires cleanup.
+* Imported.
+* Approved.
+* Verified in game.
+
+Clearly distinguish reference imagery, placeholders, and final artwork.
+
+22.8 CONTENT_GUIDE.md
+
+Explain how to introduce new content without modifying unrelated systems.
+
+Include examples for:
+
+* New familiar.
+* New species.
+* New ingredient family.
+* New ingredient tier.
+* New recipe.
+* New offering.
+* New decoration.
+* New decoration slot.
+* New milestone.
+* New dialogue entry.
+* New personalized collectible.
+
+23. Scope Prioritization
+
+Use the following priority levels to make deadline-related decisions.
+
+P0 — Mandatory Christmas Release
+
+* Functional foraging and merging.
+* Crafting.
+* Familiar discovery.
+* Eight initial familiars.
+* Grimoire.
+* Sanctuary home screen.
+* Decoration purchasing and placement.
+* Initial decoration catalogue.
+* Moon Dust economy.
+* Basic milestones.
+* Functional mobile navigation.
+* Tutorial.
+* Persistent save data.
+* Basic settings.
+* Offline gameplay.
+* Cohesive release-quality artwork.
+* Installable Android release.
+* Verified essential gameplay loop.
+
+Do not defer these requirements without explicitly documenting why the original release scope cannot be satisfied.
+
+P1 — Important Polish
+
+* Familiar interaction dialogue.
+* Individual familiar reactions.
+* Environmental animation.
+* Audio effects.
+* Background music.
+* Discovery animations.
+* Reduced-motion support.
+* Haptic feedback.
+* Personalization framework.
+* Improved progression guidance.
+* Collection milestone rewards.
+* Save backup recovery.
+* Improved recipe discovery presentation.
+
+Some P1 features may become necessary for acceptable overall release quality.
+
+Prioritize them accordingly.
+
+P2 — Optional Christmas Features
+
+* Familiar friendship progression.
+* Secret familiar.
+* Cosmetic familiar variants.
+* Additional decoration collections.
+* Seasonal decorations.
+* Additional dialogue.
+* Expanded ingredient families.
+* Advanced Grimoire filtering.
+* Manual save export and import.
+* Additional environmental effects.
+
+Only implement P2 features after the essential game is functioning and verified.
+
+P3 — Post-Christmas Expansion
+
+* Multiple floating islands.
+* Outdoor gardens.
+* Additional sanctuary rooms.
+* Additional animal species.
+* Island exploration.
+* Regional ingredient families.
+* Regional familiars.
+* Advanced relationship progression.
+* Freeform decoration placement.
+* Gardening.
+* Additional minigames.
+* More sophisticated environmental interactions.
+* Expanded world lore.
+* Collectible cosmetic variants.
+* Alternative sanctuary themes.
+* Procedurally generated discoveries.
+
+Do not implement these systems before Christmas at the expense of the initial release.
+
+Design existing content structures so future expansion is practical, but do not build speculative infrastructure for every possible future feature.
+
+24. Release Schedule
+
+Use December 7, 2026, as the original planning start date.
+
+December 7–9: Foundation
+
+* Inspect or initialize repository.
+* Establish documentation.
+* Configure Godot.
+* Establish game architecture.
+* Verify Android build feasibility.
+* Implement navigation and initial state.
+
+December 10–12: Primary Gameplay
+
+* Complete the foraging board.
+* Implement merging and harvesting.
+* Establish inventory rules.
+* Integrate persistence.
+* Implement basic crafting.
+* Complete the first familiar discovery.
+
+December 13–16: Collection and Customization
+
+* Implement the complete familiar roster.
+* Complete offering recipes.
+* Implement the Grimoire.
+* Implement sanctuary progression.
+* Implement decoration purchasing and placement.
+* Integrate economy and milestones.
+
+December 17–20: Content and Player Experience
+
+* Complete tutorial.
+* Improve interface.
+* Integrate available artwork.
+* Implement familiar reactions.
+* Integrate audio.
+* Add accessibility settings.
+* Implement personalized content framework.
+* Establish feature-complete release candidate.
+
+December 21–23: Quality Assurance
+
+* Playtest the complete game.
+* Measure progression.
+* Fix significant defects.
+* Replace remaining artwork.
+* Test persistence.
+* Verify layouts.
+* Test Android builds.
+* Resolve release-blocking issues.
+
+December 24: Final Release Preparation
+
+* Generate final APK.
+* Verify installation.
+* Complete release checklist.
+* Prepare installation instructions.
+* Preserve release source and configuration.
+* Document remaining limitations.
+
+December 25: Christmas Release
+
+Deliver a complete, playable, privately distributable version of Moonburrow.
+
+Adjust the schedule according to actual progress.
+
+Do not continue adding optional features when essential testing, artwork, or Android distribution remains incomplete.
+
+25. Long-Term Development Vision
+
+Moonburrow should be capable of evolving from a small sanctuary game into a larger collection of personalized magical worlds.
+
+The long-term fantasy is that the player gradually discovers islands throughout the Astral Wilds.
+
+Each island could contain:
+
+* Unique environmental artwork.
+* Regional familiars.
+* Distinct ingredients.
+* Exclusive decorations.
+* Local mysteries.
+* Themed sanctuary rooms.
+* New gameplay activities.
+* Environmental storytelling.
+* Individual restoration progression.
+
+Potential regions include:
+
+The Mosswild
+
+An ancient mushroom forest filled with oversized fungi, moss-covered ruins, woodland familiars, and hidden botanical ingredients.
+
+The Hollow Veil
+
+A spectral island inhabited by ghostly creatures, forgotten memories, candlelit ruins, and mysterious magical artifacts.
+
+The Emberfen
+
+A volcanic woodland containing warm caverns, glowing crystals, ember familiars, and fire-infused ingredients.
+
+The Celestial Observatory
+
+An abandoned astronomical sanctuary surrounded by floating stars, lunar creatures, constellations, and celestial machinery.
+
+The Velvet Carnival
+
+A strange theatrical region inhabited by mischievous, expressive, creepy-cute familiars with exaggerated personalities.
+
+These regions are conceptual examples rather than approved implementation requirements.
+
+The long-term world should remain consistent with Moonburrow’s design pillars.
+
+Future expansions must not introduce punitive maintenance mechanics, mandatory daily participation, or artificial retention pressure.
+
+26. Definition of Done
+
+Moonburrow’s initial development goal is complete when the following conditions are satisfied.
+
+Gameplay
+
+* The game can be played from a fresh installation.
+* The opening sequence and tutorial function.
+* The player can forage, move, merge, and harvest ingredients.
+* The player can craft offerings.
+* The player can discover all eight initial familiars.
+* The Grimoire accurately reflects collection progress.
+* Discovered familiars appear in the sanctuary.
+* The player can earn and spend Moon Dust.
+* The player can obtain and place all initial decorations.
+* Sanctuary milestones function.
+* No known progression-blocking bugs remain.
+
+Technical
+
+* The project opens in the documented Godot version.
+* Core systems are implemented using maintainable architecture.
+* Content definitions are validated.
+* Automated tests pass where supported.
+* Persistent state is correctly restored.
+* Existing save data is protected.
+* The application works offline.
+* No unnecessary external dependencies are required.
+* No critical runtime errors remain during tested gameplay.
+
+Presentation
+
+* The interface is cohesive.
+* The game is readable and usable on mobile screens.
+* Familiar artwork is visually recognizable.
+* The sanctuary is visually appealing.
+* Essential interactions provide appropriate feedback.
+* Navigation is understandable.
+* Placeholder artwork remaining in the release is explicitly documented and approved.
+* The game does not visibly resemble an unfinished developer prototype.
+
+Distribution
+
+* An Android release build can be produced.
+* Installation instructions exist.
+* Package identifier and version information are documented.
+* Signing requirements are documented.
+* Future update compatibility is considered.
+* Physical device testing is completed or explicitly identified as outstanding.
+
+Documentation
+
+* The README accurately describes the project.
+* Architectural decisions are documented.
+* Development status is current.
+* The asset manifest is complete.
+* Content extension instructions exist.
+* Known limitations are documented.
+* Release verification results are recorded.
+
+Do not mark the overall goal complete if essential requirements remain unresolved.
+
+27. Progress Reporting
+
+Maintain truthful progress reporting throughout development.
+
+At meaningful checkpoints, report:
+
+1. What was implemented.
+2. Which systems are currently functional.
+3. Which files or modules were substantially changed.
+4. Which tests were run.
+5. Which tests passed or failed.
+6. Which requirements remain incomplete.
+7. Which decisions were made independently.
+8. Which dependencies or blockers remain.
+9. What should be implemented next.
+
+Distinguish between:
+
+* Code written.
+* Code integrated.
+* Code executed.
+* Behavior verified.
+* Physical device behavior verified.
+
+Do not equate the existence of implementation files with successful gameplay.
+
+Do not claim completion of generated artwork, audio, Android builds, or tests without evidence.
+
+Maintain progress across sessions through repository documentation rather than relying exclusively on conversation history.
+
+28. Scope Control and Quality Principles
+
+When choosing between additional features and improving existing systems, prioritize the option that produces a better complete player experience.
+
+Avoid:
+
+* Feature creep.
+* Unnecessary architectural complexity.
+* Placeholder-heavy releases.
+* Excessive repetitive gameplay.
+* Inconsistent AI-generated artwork.
+* Unclear progression.
+* Fragile persistence.
+* Unverified mobile compatibility.
+* Expensive systems that provide little player-facing value.
+* Spending substantial development time on infrastructure intended only for hypothetical expansions.
+
+Be willing to identify weaknesses in the game design.
+
+If the proposed merging mechanic is not engaging, document the problem and recommend a focused improvement rather than treating the original specification as inherently correct.
+
+If a feature introduces disproportionate complexity, propose a simpler alternative that preserves the intended player experience.
+
+Do not interpret this goal as requiring unquestioning implementation of every provisional idea.
+
+Use judgment, evidence, testing, and the established design pillars.
+
+29. Initial Execution Instructions
+
+Begin by inspecting the current repository and development environment.
+
+Then:
+
+1. Establish the current project status.
+2. Create or update AGENTS.md.
+3. Create or update the game design documentation.
+4. Create an actionable development plan.
+5. Identify the smallest complete gameplay vertical slice.
+6. Establish the Godot project if necessary.
+7. Configure the initial application architecture.
+8. Implement and verify the foundational milestone.
+9. Begin developing the foraging prototype.
+10. Continue toward the first complete gameplay loop.
+
+Do not stop after producing documentation or an implementation plan.
+
+The objective is to develop the actual working game.
+
+Do not attempt to implement the entire project as one unverified code generation operation.
+
+Work through the milestones incrementally, integrating and testing each major feature.
+
+Continue making meaningful implementation progress until the goal is complete, the available execution environment reaches its limits, or a genuine blocker requires developer participation.
+
+When encountering a blocker, complete independent work wherever practical and document the precise action required from the developer.
+
+Maintain the development roadmap so another session or coding agent can resume work without reconstructing the entire project context.
+
+30. Ultimate Objective
+
+Deliver Moonburrow as a genuine, thoughtful, polished Android game rather than merely a technical demonstration.
+
+The game should feel like a little magical world created specifically for someone who enjoys animals, witchcraft-inspired aesthetics, expressive collectible creatures, decorating, and approachable casual gameplay.
+
+It should provide a place that is inviting to return to, enjoyable to spend time in, and capable of growing through future updates.
+
+The Christmas release is the beginning of Moonburrow, not the limit of its potential.
+
+Prioritize completing a small, memorable experience with a strong identity.
+
+Build something worth continuing.

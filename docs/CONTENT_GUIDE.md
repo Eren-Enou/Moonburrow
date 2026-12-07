@@ -1,0 +1,41 @@
+# Content guide
+
+`content/catalog.json` is the authoritative catalogue. Edit it directly; stable IDs are persisted in saves. Never reuse an ID for unrelated content. Display names, descriptions and artwork paths may change safely. Run catalogue, progression and save tests after changes. No engine addons or JSON generation script is required.
+
+## Ingredient family and tier
+
+Example new tier-I ingredient: `{"id":"floral_1","name":"Nightbud","family":"floral","tier":1,"next":"floral_2","harvest":1,"color":"#AC829E","symbol":"BUD","art":"res://assets/ingredients/floral_1.png"}`.
+
+Add `floral_2` with tier 2, its own name, harvest and artwork. Set `next` to the next ID; use an empty string for a terminal tier. The domain follows `next`, not a hardcoded tier ceiling. Every link must stay within a family and increase the tier by one. A new tier does not need merge logic changes. Tier-I family entries populate the trail selector; more than three trails will require a horizontal-scrolling presentation pass before release. Preserve old ingredient definitions when adding tiers so old boards remain valid.
+
+## Recipe and offering
+
+One recipe ID currently also identifies its offering inventory item. Example: `{"id":"nightbud_charm","name":"Nightbud Charm","category":"Charm","description":"A promise that blooms in darkness.","requirements":{"floral_2":1,"mineral_1":2},"unlock":2,"art":"res://assets/offerings/nightbud_charm.png"}`. `unlock` is discovered-familiar count. Requirements refer to **pantry** items and positive whole quantities. Board tiles are never silently consumed. Crafting checks the entire recipe before deducting anything.
+
+## Familiar and species
+
+Copy an existing complete familiar entry. Supply a unique `id`, display `name`, arbitrary `species` (for example `fox`), affinity, rarity, personality, description, offering recipe ID, collection-count unlock, one-time Dust reward, dialogue string array, `art`, `portrait`, animation parameters, `friendship` object and `variants` list. `sanctuary_position: [x,y]` and `sanctuary_scale` configure placement in the 540×600 room reference. Pick readable silhouettes and non-overlapping locations. Domain logic does not branch on rabbit/species. Progress UI uses catalogue collection size.
+
+Example discovery fields: `"offering":"nightbud_charm", "unlock":2, "reward":25`. Count dependencies must be reachable. For the current release a single offering plus count is the supported discovery schema. Additional decoration-specific or special conditions must be introduced with validation and negative-condition tests; do not add unsupported fields and assume they affect gameplay.
+
+## Decoration and slot
+
+Decoration example: `{"id":"nightbud_vase","name":"Nightbud Vase","collection":"Woodland","category":"shelf","price":35,"description":"A quiet splash of color.","art":"res://assets/decorations/nightbud_vase.png"}`. Must have at least one compatible slot. Price is a positive integer; owned ID is permanent after purchase.
+
+Slot example: `{"id":"upper_shelf","name":"Upper shelf","categories":["shelf"],"position":[110,240],"scale":0.7,"z":1}`. Positions refer to the fixed room reference, center anchored, not screen pixels; scale multiplies a nominal 100×100 decoration. Drawing order is configured by `z`. A slot holds one compatible owned treasure; replacing or removing it does not revoke ownership. One decoration instance cannot occupy two slots.
+
+## Milestone and dialogue
+
+Milestone example: `{"id":"sanctuary_extra","name":"A Constellation of Friends","count":10,"reward":100}`. Requires at least ten obtainable familiar definitions. Rewards are automatic, saved and cannot repeat. The latest satisfied milestone name appears at Home. Current schema supports collection-count conditions only; do not imply unsupported restoration purchases exist.
+
+Add dialogue strings to a familiar's `dialogue` array; interaction chooses one without rewards or resource changes. Keep it affectionate and never guilt the player for absence. New entries must not invent personal relationship details.
+
+## Personalization and collectible
+
+`content/personalization.json` controls the optional letter (`enabled`, recipient placeholder, `letter`). Blank recipient means no invented identity. Edit the letter only with supplied personal content. `secret_familiar.enabled` remains false and is a documented P2 placeholder, not an implemented runtime discovery system. A normal personalized collectible can be added as a regular decoration with its own stable ID, art, compatible category and price once approved. Permanent holiday content never expires.
+
+## Artwork replacement
+
+Keep candidate files versioned (`button-painted-v1.png`), update the catalogue path and the asset manifest, and retain the prototype until the replacement is reviewed. Transparent PNG for characters/items, opaque PNG for backgrounds, SVG for UI. Use Godot import maximum size/compression to limit runtime memory, never bake a room into a familiar sprite. `presentation.environment` selects the active background. Missing images fall back visibly to the prototype icon and generate a warning; missing gameplay definitions fail validation.
+
+Avoid changing a stable ID or deleting a definition used in saves. Such changes require an explicit migration and fixtures, not silent removal of player possessions.

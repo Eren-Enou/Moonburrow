@@ -1,0 +1,45 @@
+# Moonburrow
+
+A cozy, gothic-cute offline creature collection and sanctuary game for portrait Android phones. Christmas target: December 25, 2026.
+
+**Current build: 0.1.0 playable alpha, not the Christmas release.** Forage, move, merge, store and harvest on a persistent 5×6 board; craft eight offerings; discover eight deterministic rabbit familiars; browse the Grimoire; buy and place 18 decorations; earn five sanctuary milestones. Intro, contextual first-loop guidance, a letter, settings, save recovery and synthesized interaction sounds are integrated. Painted artwork candidates are being integrated; remaining SVGs are prototype art. Physical Android testing, release signing, presentation polish and human playtesting remain outstanding.
+
+## Run
+
+Use **Godot 4.5.2 standard** with the Compatibility renderer. Open `project.godot`, then press F5 to run the game. No addons, accounts or runtime internet needed. Godot is downloaded locally in `.tools/godot/` on this workstation, excluded from Git.
+
+```powershell
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --path .
+```
+
+Start with Leaves: forage twice, tap the first sprout and then the second, select the resulting Moonleaf and tap Store. Visit Craft, brew Clover Biscuit, then place it at the altar. Button's welcome rewards cover your first decoration.
+
+For a portable desktop review, launch the local `build/Moonburrow.exe`. Both desktop and Android builds are development alphas.
+
+## Verify
+
+```powershell
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --editor --path . --import
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --script tests/test_runner.gd
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --script tests/progression_test.gd
+.tools/godot/Godot_v4.5.2-stable_win64_console.exe --path . --script tests/ui_smoke.gd
+```
+
+The UI smoke test opens a temporary game window and uses isolated test saves. Captures go into ignored `test-results/`. It exercises UI handlers and layout; it does not replace touch or physical-device playtesting.
+
+Run the complete checked suite, including injected mouse/touch input and asset alpha audits, with `powershell -File tools/run_checks.ps1 -Render`. The wrapper fails on Godot error logs as well as nonzero exit codes. Debug packages support `--headless -- --smoke-test`, which loads the packaged main scene using an isolated test save and exits gracefully.
+
+## Android
+
+`build/moonburrow-debug.apk` is the local development APK (ignored by Git). Its Android signature and manifest have been inspected. No physical device was attached during initial setup. See [Android build and update instructions](docs/ANDROID_BUILD.md) for exporting, signing and installing without losing saves. Never distribute the debug identity as the permanent gift release.
+
+## Project guide
+
+- [Roadmap and next work](docs/DEVELOPMENT_PLAN.md)
+- [Development evidence](docs/DEVELOPMENT_LOG.md), [testing](docs/TESTING.md), [known issues](docs/KNOWN_ISSUES.md)
+- [Game design](docs/GAME_DESIGN.md), [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md)
+- [Content guide](docs/CONTENT_GUIDE.md), [asset manifest](docs/ASSET_MANIFEST.md), [balancing](docs/BALANCING.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
+- [Review build verification and checksums](docs/BUILD_VERIFICATION.md), [alpha release notes](docs/RELEASE_NOTES.md)
+
+The two full user specifications are preserved in `docs/ORIGINAL_REQUEST_PART_1.txt` and `docs/ORIGINAL_REQUEST_PART_2.txt`. No source was present before this work. No remote is configured and nothing has been published.
