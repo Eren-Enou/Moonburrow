@@ -1,6 +1,6 @@
 # Asset production plan for the creative sanctuary
 
-**Amended production strategy:** original animal pilot sources are implemented and preserved. The next priority is the coordinated humanoid shoulder-up pilot in ATELIER_CREATIVE_AMENDMENT.md/HUMANOID_ATELIER_PLAN.md. This supersedes rabbit-first and deferred-human production below. Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. No humanoid components or coordinated human art approval exist yet. v4 §7 and the individual tribute gate remain applicable.
+**Amended production strategy:** original animal pilot sources are implemented and preserved. The next priority is the coordinated humanoid shoulder-up pilot in ATELIER_CREATIVE_AMENDMENT.md/HUMANOID_ATELIER_PLAN.md. This supersedes rabbit-first and deferred-human production below. Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. A small coordinated humanoid source/composition pilot now exists (KEEPER_PORTRAIT_PILOT.md); coordinated human art approval remains pending. v4 §7 and the individual tribute gate remain applicable.
 
 ## Primary coordinated humanoid pilot and review gate
 

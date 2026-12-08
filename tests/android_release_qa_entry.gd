@@ -6,6 +6,8 @@ var app: Control
 var elapsed := 0.0
 var previous_signature := ""
 var sequence := 0
+var keeper_review_index := 0
+var keeper_compare := false
 
 func _ready() -> void:
 	if not OS.has_feature("moonburrow_qa") or OS.is_debug_build():
@@ -19,6 +21,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(app):
 		return
+	if app.page == "Home" and not is_instance_valid(app.overlay) and not app.action_bar.find_child("ReviewKeeperArt", true, false):
+		var review := MoonUI.button("Keeper art pilot · QA only", open_keeper_review)
+		review.name = "ReviewKeeperArt"
+		app.action_bar.add_child(review)
 	elapsed += delta
 	if elapsed >= 0.5:
 		elapsed = 0.0
@@ -59,6 +65,47 @@ func report_committed_file() -> void:
 		var count := ceili(encoded.length() / 700.0)
 		for index in count:
 			print("MOONBURROW_QA_CHUNK %d %d %d %s" % [sequence, index, count, encoded.substr(index * 700, 700)])
+
+func open_keeper_review() -> void:
+	# Isolated visual study, never an unfinished gift feature or a save grant.
+	var registry := MoonKeeperCatalog.new()
+	var look: Dictionary = registry.data.review_looks[keeper_review_index]
+	var box: VBoxContainer = app.dialog("Keeper artwork pilot · %d / %d" % [keeper_review_index + 1, registry.data.review_looks.size()])
+	box.add_child(MoonUI.label(look.name, 27, MoonUI.GOLD))
+	box.add_child(MoonUI.label("Original AI-assisted SVG study. Artwork preview only; no Keeper is saved or unlocked.", 17))
+	var row := HBoxContainer.new()
+	row.custom_minimum_size.y = 420
+	box.add_child(row)
+	for index in (2 if keeper_compare else 1):
+		var portrait := MoonKeeperPortrait.new()
+		portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		portrait.name = "KeeperPilotPortrait%d" % index
+		row.add_child(portrait)
+		var appearance: Dictionary = look.appearance.duplicate(true)
+		if keeper_compare:
+			appearance.colors.hair_primary = registry.data.palettes["teal" if index == 0 else "rose"].duplicate()
+			appearance.colors.hair_secondary = registry.data.palettes["lilac" if index == 0 else "ink"].duplicate()
+			appearance.colors.eye_left = registry.data.palettes["amber" if index == 0 else "forest"].duplicate()
+		portrait.set_appearance(appearance)
+	var controls := HBoxContainer.new()
+	box.add_child(controls)
+	var previous := MoonUI.button("Previous", keeper_review_step.bind(-1))
+	previous.name = "KeeperPilotPrevious"
+	controls.add_child(previous)
+	var next := MoonUI.button("Next", keeper_review_step.bind(1))
+	next.name = "KeeperPilotNext"
+	controls.add_child(next)
+	var compare := MoonUI.button("One portrait" if keeper_compare else "Compare isolated colors", toggle_keeper_compare)
+	compare.name = "KeeperPilotCompare"
+	box.add_child(compare)
+
+func keeper_review_step(direction: int) -> void:
+	keeper_review_index = posmod(keeper_review_index + direction, MoonKeeperCatalog.new().data.review_looks.size())
+	open_keeper_review()
+
+func toggle_keeper_compare() -> void:
+	keeper_compare = not keeper_compare
+	open_keeper_review()
 
 func visible_controls() -> Array:
 	# Read-only fixture diagnostics for real ADB input, never direct game commands.

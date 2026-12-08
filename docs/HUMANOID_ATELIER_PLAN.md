@@ -2,6 +2,8 @@
 
 The developer's [creative amendment](ATELIER_CREATIVE_AMENDMENT.md) supersedes v4's rabbit-first creator and deferred-humanoid decisions. Keeper Creation is the primary creative system; Familiar Creation is a separate complementary system. The original game, authored identities, animal pilot and broader sanctuary remain valuable. This is authorized direction, not a request to repeat the earlier roadmap approval. Coordinated humanoid art requires its own review before mass production.
 
+Current implementation update: the distinct portrait source/composition pilot now exists, documented in KEEPER_PORTRAIT_PILOT.md. Six assembled looks and source contracts are host/desktop validated; actual phone and coordinated human review are next. Keeper records/editor and next migration remain unimplemented. The table below records the prior reusable foundation.
+
 ## Current reusable foundation
 
 | Existing work | Reuse / boundary |

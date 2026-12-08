@@ -1,0 +1,46 @@
+class_name MoonKeeperPortrait
+extends Control
+
+var registry := MoonKeeperCatalog.new()
+var canvas: Control
+var appearance: Dictionary = {}
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas = Control.new()
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(canvas)
+	resized.connect(layout)
+
+func set_appearance(recipe: Dictionary) -> void:
+	if not registry.valid_appearance(recipe, [], true): return
+	appearance = recipe.duplicate(true)
+	for child in canvas.get_children():
+		canvas.remove_child(child)
+		child.queue_free()
+	for contribution in registry.layers(appearance):
+		var image := MoonUI.image(contribution.art, Vector2.ZERO)
+		image.stretch_mode = TextureRect.STRETCH_SCALE
+		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		image.set_meta("source_art", contribution.art)
+		image.set_meta("color_channel", contribution.channel)
+		image.set_meta("layer_order", contribution.order)
+		if contribution.channel != "":
+			var tint := ShaderMaterial.new()
+			tint.shader = preload("res://scripts/ui/portrait_tint.gdshader")
+			var color: Array = appearance.colors[contribution.channel]
+			tint.set_shader_parameter("primary_color", Color(color[0], color[1], color[2], color[3]))
+			if contribution.hair_pattern:
+				var secondary: Array = appearance.colors.hair_secondary
+				tint.set_shader_parameter("secondary_color", Color(secondary[0], secondary[1], secondary[2], secondary[3]))
+				tint.set_shader_parameter("pattern_mode", registry.data.hair_patterns.find(appearance.hair_pattern))
+			image.material = tint
+		canvas.add_child(image)
+	layout()
+
+func layout() -> void:
+	if appearance.is_empty(): return
+	var frame: Array = registry.entry("bases", appearance.base).canvas
+	var factor := minf(size.x / float(frame[0]), size.y / float(frame[1]))
+	canvas.size = Vector2(frame[0], frame[1]) * factor
+	canvas.position = (size - canvas.size) * 0.5

@@ -1,5 +1,7 @@
 # Development roadmap
 
+Primary portrait pilot progress: distinct definitions/compositor and coordinated original source set are implemented, with six assembled looks and published review studies in KEEPER_PORTRAIT_PILOT.md. Host/native desktop checks pass; actual phone preview and human art review are next. Keeper records/editor/notes, next-version migration and actual framed display remain unimplemented; animal schema/state remain intact. No mass art expansion is authorized by technical tests alone.
+
 ## Governing amended sequence — humanoid primary
 
 The developer's ATELIER_CREATIVE_AMENDMENT.md supersedes the rabbit-first/deferred-human scope in older tables below. HUMANOID_ATELIER_PLAN.md is the current detailed reconciliation. Preserve the original game and animal engineering checkpoint; do not restart or erase them.

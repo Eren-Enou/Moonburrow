@@ -2,7 +2,7 @@
 
 An offline, gothic-cute magical sanctuary and personal Christmas gift for December 25, 2026, connecting original characters, expressive fashion, animal companionship, decorating, crafting and discovery.
 
-**Primary creative direction: humanoid Keeper portrait creation.** The [governing amendment](docs/ATELIER_CREATIVE_AMENDMENT.md) and [reconciled plan](docs/HUMANOID_ATELIER_PLAN.md) supersede earlier rabbit-first/deferred-human scope. The working animal creator is retained as Familiar Creation. No humanoid pilot is implemented or art-approved yet; its coordinated review precedes mass components.
+**Primary creative direction: humanoid Keeper portrait creation.** The [governing amendment](docs/ATELIER_CREATIVE_AMENDMENT.md) and [reconciled plan](docs/HUMANOID_ATELIER_PLAN.md) supersede earlier rabbit-first/deferred-human scope. The working animal creator is retained as Familiar Creation. A coordinated humanoid portrait source/composition pilot now exists; the saved Keeper editor and art approval remain open. See [actual pilot studies](docs/KEEPER_PORTRAIT_PILOT.md); coordinated review precedes mass components.
 
 **Development source: 0.2.1 (schema2), feat/keepers-atelier.** It contains the complementary animal editor/Sketchbook, independent designs/drafts, reusable crafting project, linked guest display and optional cat. Full host/desktop suites pass. Isolated permanent-key QA18 verifies scoped real phone draft/update/migration/identity/display/process-death behavior; animal acquisition/resident/performance coverage is still partial. The fixed engineering checkpoint is checkpoint/atelier-reusable-foundation-0.2.1 at 0fedc62. This is not the Christmas release or humanoid acceptance.
 

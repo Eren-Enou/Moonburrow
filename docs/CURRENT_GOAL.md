@@ -24,8 +24,8 @@ Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality an
 ## Active ordered objectives
 
 - [x] Reconcile amendment throughout shared instructions, contracts, architecture, saves, assets, roadmap and acceptance.
-- [ ] Establish a distinct original shoulder-up Keeper portrait base/compositor with data-defined layers/overrides, profile-specific anatomy and actual measured art anchors.
-- [ ] Produce a small coordinated pilot: meaningful hair silhouettes/front/rear/fringe choices, primary/secondary masks, independent eyes/expressions/skin, several outfits/accessories/fantasy options/backgrounds. Preserve editable source/provenance; no private art/photo copying.
+- [x] Establish a distinct original shoulder-up Keeper portrait base/compositor with data-defined layers/overrides, profile-specific anatomy and actual measured art anchors (portrait192 headless/196 native; pilot review still pending).
+- [x] Produce a small coordinated pilot: meaningful hair silhouettes/front/rear/fringe choices, primary/secondary masks, independent eyes/expressions/skin, several outfits/accessories/fantasy options/backgrounds. Preserve editable source/provenance; no private art/photo copying.
 - [ ] Present assembled contact sheet, layer/alignment and literal phone previews; obtain coordinated art-direction review before mass production. Keep this gate pending until actual feedback.
 - [ ] Extend shared record/draft/ownership infrastructure incrementally; keep animal and Keeper appearance contracts distinct. Implement explicit v1/v2 migration and exact source backups before VERSION changes.
 - [ ] Deliver primary Keeper editor/Sketchbook with independent A/B characters, optional notes, live preview, Undo/Cancel/recovery, edit/duplicate/confirmed delete and generated portrait previews.
