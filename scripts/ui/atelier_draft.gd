@@ -6,18 +6,39 @@ var baseline := ""
 var history: Array[Dictionary] = []
 var domain: MoonAtelier
 var path: String
+# "familiar" keeps the original animal draft format; "keeper" adds notes and
+# a profile marker, in its own file, so neither recovery can be misread.
+var profile := "familiar"
 
-func _init(rules: MoonAtelier, file_path: String) -> void:
+func _init(rules: MoonAtelier, file_path: String, kind: String = "familiar") -> void:
 	domain = rules
 	path = file_path
+	profile = kind
+
+func keeper() -> bool:
+	return profile == "keeper"
+
+func record(id: String) -> Dictionary:
+	return domain.keeper(id) if keeper() else domain.design(id)
+
+func default_appearance() -> Dictionary:
+	return domain.keepers.default_appearance() if keeper() else domain.registry.default_appearance()
+
+func previewable(appearance: Variant) -> bool:
+	return domain.keepers.valid_appearance(appearance, [], true) if keeper() else domain.registry.valid_appearance(appearance, [], true)
 
 func snapshot() -> String:
-	return JSON.stringify({"name": value.get("name", ""), "appearance": value.get("appearance", {})}, "", true)
+	var fields := {"name": value.get("name", ""), "appearance": value.get("appearance", {})}
+	if keeper(): fields.notes = value.get("notes", "")
+	return JSON.stringify(fields, "", true)
 
 func open(id: String = "") -> void:
-	var design := domain.design(id)
+	var design := record(id)
 	value = {"id": id, "revision": design.get("revision", 0), "name": design.get("name", ""),
-		"appearance": design.get("appearance", domain.registry.default_appearance()).duplicate(true)}
+		"appearance": design.get("appearance", default_appearance()).duplicate(true)}
+	if keeper():
+		value.profile = "keeper"
+		value.notes = design.get("notes", "")
 	baseline = snapshot()
 	history.clear()
 
@@ -46,10 +67,11 @@ func recover() -> bool:
 	if not FileAccess.file_exists(path) or FileAccess.get_file_as_bytes(path).size() > 65536: return false
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not saved is Dictionary or not saved.get("id") is String or not saved.get("name") is String: return false
-	if saved.name.length() > 40 or saved.name.contains("\n") or saved.name.contains("\r"): return false
-	if not domain.registry.valid_appearance(saved.get("appearance"), [], true): return false
+	if not domain.store.valid_name(saved.name): return false
+	if keeper() and (saved.get("profile") != "keeper" or not domain.store.valid_notes(saved.get("notes"))): return false
+	if not previewable(saved.get("appearance")): return false
 	var id: String = saved.id
-	var design := domain.design(id)
+	var design := record(id)
 	if id != "" and (design.is_empty() or saved.get("revision") != design.revision): return false
 	open(id)
 	value = saved.duplicate(true)

@@ -1,0 +1,372 @@
+class_name MoonKeeperView
+extends RefCounted
+
+# Primary Keeper portrait Sketchbook and editor. Animal designs keep their own
+# view, draft file and records; this view only shares ownership and commits.
+
+const CATEGORIES := ["Hair", "Colors", "Face", "Outfit", "Extras", "Backdrop", "Name"]
+const CATEGORY_SLOTS := {
+	"Hair": ["rear_hair", "front_hair", "fringe"],
+	"Face": ["eyes", "mouth", "brows", "nose", "ears", "markings"],
+	"Outfit": ["clothing"],
+	"Extras": ["head_feature", "hair_clip", "glasses", "earrings", "piercing", "choker", "necklace"],
+	"Backdrop": ["background"]}
+const SLOT_NAMES := {"rear_hair": "Back hair", "front_hair": "Side locks", "fringe": "Fringe",
+	"eyes": "Eyes", "mouth": "Expression", "brows": "Brows", "nose": "Nose", "ears": "Ears",
+	"markings": "Face markings", "clothing": "Outfit", "head_feature": "Fantasy features",
+	"hair_clip": "Hair clip", "glasses": "Glasses", "earrings": "Earrings", "piercing": "Piercing",
+	"choker": "Choker", "necklace": "Necklace", "background": "Backdrop"}
+const CHANNELS := {"hair_primary": "Hair", "hair_secondary": "Hair 2", "skin": "Skin",
+	"eye_left": "Left eye", "eye_right": "Right eye", "cloth_primary": "Outfit", "lip": "Lips"}
+const PATTERN_NAMES := {"solid": "Solid", "split": "Split dye", "streaks": "Streaks", "gradient": "Ombré"}
+const SKIN_SWATCHES := ["cream_skin", "tan_skin", "deep_skin", "violet_skin", "blue_skin", "ivory", "snow", "moss", "teal", "lilac", "rose", "cobalt"]
+
+var app: Control
+var domain: MoonAtelier
+var draft: MoonAtelierDraft
+var tab := "Hair"
+var channel := "hair_primary"
+var write_timer: Timer
+
+func _init(host: Control, rules: MoonAtelier) -> void:
+	app = host
+	domain = rules
+	draft = MoonAtelierDraft.new(domain, app.save_path + ".keeper-draft", "keeper")
+	write_timer = Timer.new()
+	write_timer.one_shot = true
+	write_timer.wait_time = 0.45
+	write_timer.timeout.connect(flush)
+	app.add_child(write_timer)
+
+func flush() -> void:
+	write_timer.stop()
+	if not draft.flush(): app.toast.text = "Your sketch recovery copy could not be saved. Keep the editor open or save your Keeper."
+
+func editing() -> bool:
+	return not draft.value.is_empty()
+
+func button(text: String, node_name: String, action: Callable, enabled: bool = true) -> Button:
+	var result := MoonUI.button(text, action, enabled)
+	result.name = node_name
+	return result
+
+func small_button(text: String, node_name: String, action: Callable, enabled: bool = true) -> Button:
+	var result := button(text, node_name, action, enabled)
+	result.custom_minimum_size.y = 62
+	result.add_theme_font_size_override("font_size", 20)
+	result.clip_text = true
+	return result
+
+func refresh() -> void:
+	app.close_overlay()
+	app.show_page("Atelier", true)
+
+func title(record: Dictionary) -> String:
+	return record.name if not str(record.get("name", "")).is_empty() else "Unnamed Keeper"
+
+func portrait(appearance: Dictionary, height: float, node_name: String = "") -> MoonKeeperPortrait:
+	var view := MoonKeeperPortrait.new()
+	if not node_name.is_empty(): view.name = node_name
+	view.custom_minimum_size = Vector2(height * 0.8, height)
+	view.set_appearance(appearance)
+	return view
+
+# --- Recovery -------------------------------------------------------------
+
+func offer_recovery() -> bool:
+	if not FileAccess.file_exists(draft.path): return false
+	var valid := draft.recover()
+	var box: VBoxContainer = app.dialog("A Keeper sketch was left open", "Keep it for later", defer_recovery)
+	box.add_child(MoonUI.label("Resume your unfinished Keeper. Your saved characters and materials have not changed." if valid else "This sketch no longer matches your sketchbook. Your saved Keepers are safe; you may discard this recovery copy."))
+	if valid: box.add_child(button("Resume Keeper sketch", "ResumeKeeperSketch", refresh))
+	box.add_child(button("Discard Keeper sketch", "DiscardKeeperSketch", discard_recovery))
+	return true
+
+func discard_recovery() -> void:
+	draft.discard()
+	refresh()
+
+func defer_recovery() -> void:
+	draft.value = {}
+	app.close_overlay()
+	app.show_page("Home")
+
+# --- Sketchbook ------------------------------------------------------------
+
+func library(parent: Node) -> void:
+	parent.add_child(button("Create a Keeper", "CreateKeeper", open_keeper.bind("")))
+	var records: Array = domain.state.value.atelier.keeper_designs
+	if records.is_empty():
+		parent.add_child(MoonUI.label("Draw yourself, a friend or someone entirely new. Hair, faces, fashion and fantasy pieces are all free to try, as often as you like."))
+	for record in records:
+		var card := MoonUI.card(parent)
+		card.get_parent().name = "Keeper_" + record.id
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		row.add_child(portrait(record.appearance, 160, "KeeperThumb_" + record.id))
+		var text := VBoxContainer.new()
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
+		text.add_child(MoonUI.label(title(record), 26, MoonUI.GOLD))
+		var notes: String = str(record.get("notes", ""))
+		if not notes.is_empty(): text.add_child(MoonUI.label(notes.get_slice("\n", 0).left(90), 17, Color("bfb0cc")))
+		if not domain.displayed_frame(record.id).is_empty(): text.add_child(MoonUI.label("Hanging in the sanctuary", 17, MoonUI.GOLD))
+		var actions := HBoxContainer.new()
+		card.add_child(actions)
+		actions.add_child(small_button("Edit", "EditKeeper_" + record.id, open_keeper.bind(record.id)))
+		actions.add_child(small_button("Duplicate", "DuplicateKeeper_" + record.id, duplicate_keeper.bind(record.id), app.store.writable))
+		var more := HBoxContainer.new()
+		card.add_child(more)
+		if domain.displayed_frame(record.id).is_empty():
+			more.add_child(small_button("Hang portrait", "HangKeeper_" + record.id, hang.bind(record.id), app.store.writable))
+		else:
+			more.add_child(small_button("Take down", "UnhangKeeper_" + record.id, unhang.bind(record.id), app.store.writable))
+		more.add_child(small_button("Remove…", "DeleteKeeper_" + record.id, confirm_delete.bind(record.id), app.store.writable))
+
+func open_keeper(id: String) -> void:
+	draft.open(id)
+	tab = "Hair"
+	channel = "hair_primary"
+	flush()
+	app.show_page("Atelier")
+
+func feedback(outcome: Dictionary) -> bool:
+	app.status = outcome.message
+	if outcome.ok: app.audio.play_cue("tap")
+	else: app.show_message("A note from the Atelier", outcome.message)
+	return outcome.ok
+
+func duplicate_keeper(id: String) -> void:
+	if feedback(domain.duplicate_keeper(id)): refresh()
+
+func confirm_delete(id: String) -> void:
+	var box: VBoxContainer = app.dialog("Remove this Keeper?", "Keep this Keeper")
+	box.add_child(MoonUI.label("This removes " + title(domain.keeper(id)) + " from your sketchbook and empties any frame it hangs in. Your other Keepers, familiar designs and every unlocked piece stay yours."))
+	box.add_child(button("Remove Keeper", "ConfirmDeleteKeeper", delete_keeper.bind(id)))
+
+func delete_keeper(id: String) -> void:
+	if feedback(domain.delete_keeper(id)): refresh()
+
+func hang(id: String) -> void:
+	var frames: Array = app.store.frames
+	if frames.size() == 1:
+		if feedback(domain.hang_portrait(id, frames[0].id)):
+			app.close_overlay()
+			app.show_page("Home")
+		return
+	var box: VBoxContainer = app.dialog("Choose a frame")
+	for frame in frames:
+		box.add_child(button(frame.name, "Frame_" + frame.id, func() -> void:
+			if feedback(domain.hang_portrait(id, frame.id)):
+				app.close_overlay()
+				app.show_page("Home")))
+
+func unhang(id: String) -> void:
+	var frame := domain.displayed_frame(id)
+	if not frame.is_empty() and feedback(domain.hang_portrait("", frame)): refresh()
+
+# --- Editor ---------------------------------------------------------------
+
+func editor() -> void:
+	var appearance: Dictionary = draft.value.appearance
+	# The live preview is pinned in the action bar so it stays visible while
+	# options scroll, like a portrait maker's fixed canvas.
+	app.heading(title(draft.value), "Every piece is free to try and change.")
+	var tabs := GridContainer.new()
+	tabs.columns = 4
+	app.content.add_child(tabs)
+	for key in CATEGORIES:
+		var tab_button := small_button(("• " if tab == key else "") + key, "KeeperTab" + key, category.bind(key))
+		tabs.add_child(tab_button)
+	match tab:
+		"Colors": colors(appearance)
+		"Name": notes_editor()
+		_:
+			for slot in CATEGORY_SLOTS[tab]: slot_choices(slot, appearance)
+	if tab == "Extras" and not owns_everything(): app.atelier_view.project_card(app.content)
+	action_bar(appearance)
+
+func name_field() -> void:
+	var field := LineEdit.new()
+	field.name = "KeeperName"
+	field.placeholder_text = "A name, if you like"
+	field.max_length = MoonSaveStore.MAX_NAME
+	field.text = draft.value.name
+	field.custom_minimum_size.y = 66
+	field.add_theme_font_size_override("font_size", 25)
+	field.text_changed.connect(func(text: String) -> void:
+		draft.value.name = text
+		write_timer.start())
+	field.text_submitted.connect(func(_text: String) -> void:
+		field.release_focus()
+		DisplayServer.virtual_keyboard_hide()
+		flush())
+	app.content.add_child(field)
+
+func owns_everything() -> bool:
+	for part in domain.keepers.data.parts:
+		if not domain.keepers.owned(part, domain.state.value.atelier.unlocked): return false
+	return true
+
+func slot_choices(slot: String, appearance: Dictionary) -> void:
+	app.content.add_child(MoonUI.label(SLOT_NAMES.get(slot, slot.capitalize()), 24, MoonUI.GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	app.content.add_child(grid)
+	if not domain.keepers.data.slots[slot].required:
+		grid.add_child(small_button(("✓ " if not appearance.parts.has(slot) else "") + "None", "KeeperNone_" + slot, choose_part.bind(slot, "")))
+	var locked_names: Array = []
+	for part in domain.keepers.data.parts:
+		if part.slot != slot: continue
+		var owned := domain.keepers.owned(part, domain.state.value.atelier.unlocked)
+		if not owned: locked_names.append(part.name)
+		grid.add_child(small_button(("✓ " if appearance.parts.get(slot) == part.id else "") + part.name + ("" if owned else " · locked"), "KeeperPart_" + part.id, choose_part.bind(slot, part.id)))
+	for locked in locked_names:
+		app.content.add_child(MoonUI.label(locked + " is free to preview. Craft its keepsake once below to keep it for every Keeper and familiar.", 17))
+
+func colors(appearance: Dictionary) -> void:
+	app.content.add_child(MoonUI.label("What to color", 24, MoonUI.GOLD))
+	var picker := GridContainer.new()
+	picker.columns = 4
+	app.content.add_child(picker)
+	for key in CHANNELS:
+		var chip_button := small_button(("• " if channel == key else "") + CHANNELS[key], "KeeperChannel_" + key, choose_channel.bind(key))
+		picker.add_child(chip_button)
+	if channel in ["hair_primary", "hair_secondary"]:
+		app.content.add_child(MoonUI.label("Hair dye", 24, MoonUI.GOLD))
+		var patterns := GridContainer.new()
+		patterns.columns = 2
+		app.content.add_child(patterns)
+		for pattern in domain.keepers.data.hair_patterns:
+			patterns.add_child(small_button(("✓ " if appearance.hair_pattern == pattern else "") + PATTERN_NAMES.get(pattern, pattern.capitalize()), "KeeperPattern_" + pattern, choose_pattern.bind(pattern)))
+		if appearance.hair_pattern == "solid": app.content.add_child(MoonUI.label("Choose split dye, streaks or ombré to show the second hair color.", 17))
+	app.content.add_child(MoonUI.label(("Second hair" if channel == "hair_secondary" else CHANNELS[channel]) + " color", 24, MoonUI.GOLD))
+	var swatches := GridContainer.new()
+	swatches.columns = 3
+	app.content.add_child(swatches)
+	for id in swatch_ids(channel):
+		var rgba: Array = domain.keepers.data.palettes[id]
+		var selected: bool = JSON.stringify(appearance.colors[channel]) == JSON.stringify(rgba)
+		var swatch := small_button(("✓ " if selected else "    ") + id.trim_suffix("_skin").capitalize(), "KeeperSwatch_" + channel + "_" + id, choose_color.bind(channel, rgba))
+		swatch.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var chip := ColorRect.new()
+		chip.color = Color(rgba[0], rgba[1], rgba[2])
+		chip.position = Vector2(10, 21)
+		chip.size = Vector2(20, 20)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		swatch.add_child(chip)
+		swatches.add_child(swatch)
+	if channel in ["eye_left", "eye_right"]:
+		var other := "eye_right" if channel == "eye_left" else "eye_left"
+		app.content.add_child(small_button("Match " + CHANNELS[other].to_lower() + " to this", "KeeperMatchEyes", choose_color.bind(other, appearance.colors[channel])))
+
+func swatch_ids(key: String) -> Array:
+	if key == "skin": return SKIN_SWATCHES.filter(func(id: String) -> bool: return domain.keepers.data.palettes.has(id))
+	return domain.keepers.data.palettes.keys().filter(func(id: String) -> bool: return not id.ends_with("_skin"))
+
+func notes_editor() -> void:
+	app.content.add_child(MoonUI.label("Name", 24, MoonUI.GOLD))
+	name_field()
+	app.content.add_child(MoonUI.label("Notes", 24, MoonUI.GOLD))
+	app.content.add_child(MoonUI.label("Optional. A story, a mood or who inspired them. Only you see these.", 17))
+	var notes := TextEdit.new()
+	notes.name = "KeeperNotes"
+	notes.placeholder_text = "Write anything, or nothing at all."
+	notes.text = draft.value.notes
+	notes.custom_minimum_size.y = 220
+	notes.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	notes.add_theme_font_size_override("font_size", 22)
+	app.content.add_child(notes)
+	var counter := MoonUI.label("%d / %d" % [notes.text.length(), MoonSaveStore.MAX_NOTES], 16, Color("bfb0cc"))
+	counter.name = "KeeperNotesCount"
+	app.content.add_child(counter)
+	notes.text_changed.connect(func() -> void:
+		if not app.store.valid_notes(notes.text):
+			# Refuse the overflowing edit instead of silently truncating saved words.
+			var caret := mini(notes.get_caret_column(), draft.value.notes.length())
+			notes.text = draft.value.notes
+			notes.set_caret_column(caret)
+			return
+		draft.value.notes = notes.text
+		counter.text = "%d / %d" % [notes.text.length(), MoonSaveStore.MAX_NOTES]
+		write_timer.start())
+
+func action_bar(appearance: Dictionary) -> void:
+	var row := HBoxContainer.new()
+	app.action_bar.add_child(row)
+	row.add_child(portrait(appearance, 176, "KeeperPreview"))
+	var controls := VBoxContainer.new()
+	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	controls.add_theme_constant_override("separation", 6)
+	row.add_child(controls)
+	controls.alignment = BoxContainer.ALIGNMENT_CENTER
+	var first := HBoxContainer.new()
+	controls.add_child(first)
+	first.add_child(small_button("Undo", "KeeperUndo", undo, not draft.history.is_empty()))
+	first.add_child(small_button("Start over", "KeeperReset", reset_appearance))
+	var second := HBoxContainer.new()
+	controls.add_child(second)
+	var owned := domain.keeper_owned(appearance)
+	second.add_child(small_button("Save Keeper", "SaveKeeper", save, owned and app.store.writable))
+	second.add_child(small_button("Cancel", "CancelKeeper", request_leave.bind("Atelier")))
+	if not owned: app.content.add_child(MoonUI.label("This preview includes a locked piece. Craft it or remove it before saving.", 20, MoonUI.GOLD))
+
+func category(key: String) -> void:
+	tab = key
+	app.show_page("Atelier", true)
+
+func choose_channel(key: String) -> void:
+	channel = key
+	app.show_page("Atelier", true)
+
+func edit(mutate: Callable) -> void:
+	var appearance: Dictionary = draft.value.appearance.duplicate(true)
+	mutate.call(appearance)
+	draft.change(appearance)
+	flush()
+	app.show_page("Atelier", true)
+
+func choose_part(slot: String, id: String) -> void:
+	edit(func(appearance: Dictionary) -> void:
+		if id.is_empty(): appearance.parts.erase(slot)
+		else: appearance.parts[slot] = id)
+
+func choose_color(key: String, rgba: Array) -> void:
+	edit(func(appearance: Dictionary) -> void: appearance.colors[key] = rgba.duplicate())
+
+func choose_pattern(pattern: String) -> void:
+	edit(func(appearance: Dictionary) -> void: appearance.hair_pattern = pattern)
+
+func undo() -> void:
+	# Undo appearance only; typed names/notes stay as written.
+	if draft.history.is_empty(): return
+	draft.value.appearance = draft.history.pop_back().appearance
+	flush()
+	app.show_page("Atelier", true)
+
+func reset_appearance() -> void:
+	draft.change(domain.keepers.default_appearance())
+	flush()
+	app.show_page("Atelier", true)
+
+func save(destination: String = "Atelier") -> void:
+	var outcome := domain.save_keeper(draft.value.id, draft.value.name, draft.value.notes, draft.value.appearance, int(draft.value.revision) if not draft.value.id.is_empty() else -1)
+	if feedback(outcome):
+		draft.discard()
+		app.close_overlay()
+		app.show_page(destination)
+
+func request_leave(destination: String) -> void:
+	flush()
+	if not draft.dirty():
+		leave(destination)
+		return
+	var box: VBoxContainer = app.dialog("Keep this Keeper?", "Keep editing")
+	box.add_child(MoonUI.label("Your last saved version has not changed."))
+	box.add_child(button("Save and leave", "SaveKeeperAndLeave", save.bind(destination), domain.keeper_owned(draft.value.appearance) and app.store.writable))
+	box.add_child(button("Discard these edits", "DiscardKeeperEdits", leave.bind(destination)))
+
+func leave(destination: String) -> void:
+	draft.discard()
+	app.close_overlay()
+	app.show_page(destination)

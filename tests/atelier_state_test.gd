@@ -23,12 +23,12 @@ func _initialize() -> void:
 	var state := store.load_state()
 	var domain := MoonAtelier.new(state, store)
 	var registry := domain.registry
-	check(state.value.version == 2 and store.valid(state.value), "Complete physical-v1 migrates to valid v2 in memory")
+	check(state.value.version == MoonState.VERSION and store.valid(state.value), "Complete physical-v1 migrates directly to the current schema in memory")
 	check(FileAccess.get_file_as_string(path) == original, "Opening does not rewrite source")
 	var saved := domain.save_design("", "Juniper ☾", registry.default_appearance())
 	check(saved.ok, "New character committed")
 	var first: String = saved.id
-	check(FileAccess.get_file_as_string(path + ".v1-original") == original, "Immutable exact-v1 backup exists before v2 replacement")
+	check(FileAccess.get_file_as_string(path + ".v1-original") == original, "Immutable exact-v1 backup exists before first replacement")
 	var second: String = domain.duplicate_design(first).id
 	check(first != second and state.value.atelier.designs.size() == 2, "Independent design identities")
 	var before := state.value.duplicate(true)
@@ -59,7 +59,7 @@ func _initialize() -> void:
 		check(domain.save_design(id, domain.design(id).name, appearance).ok, "Earned accessory reusable across designs")
 	check(domain.delete_design(first).ok and state.value.atelier.displays.is_empty(), "Delete clears references atomically")
 	check(domain.design(second).appearance.parts.neck == "moon_pendant", "Delete does not revoke ownership or other designs")
-	check(FileAccess.get_file_as_string(path + ".v1-original") == original, "Many v2 writes never rotate original migration bytes")
+	check(FileAccess.get_file_as_string(path + ".v1-original") == original, "Many later writes never rotate original migration bytes")
 	check(store.load_state().value == JSON.parse_string(JSON.stringify(state.value)), "Complete new state survives reload with JSON numeric normalization")
 	var legacy: Dictionary = JSON.parse_string(original)
 	for key in ["familiars", "new_familiars", "owned_decor", "placements", "milestones", "recipes", "board", "offerings", "dust", "settings", "tutorial"]:

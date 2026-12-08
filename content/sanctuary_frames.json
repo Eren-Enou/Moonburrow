@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "note": "Sanctuary portrait frames for saved Keepers. Positions use the 540x600 room reference space shared with decor slots. The frame itself is a procedural UI border, not baked art.",
+  "frames": [
+    {"id": "burrow_portrait", "name": "Candlelit portrait", "position": [456, 350], "size": [84, 106], "z": 2}
+  ]
+}

@@ -28,13 +28,13 @@ func _initialize() -> void:
 	check(FileAccess.get_file_as_string(path) == original,"loading never rewrites original bytes")
 	var before: Dictionary = expected.duplicate(true)
 	expected.settings.ambience = 0.0
-	expected.version = 2
+	expected.version = MoonState.VERSION
 	expected["atelier"] = MoonState.new().value.atelier.duplicate(true)
 	check(state.value == expected,"all legacy board, pantry, offerings, collection, decor, settings and progress survive")
 	check(store.save(state),"normalized old state saves successfully on next meaningful write")
 	check(FileAccess.get_file_as_string(path+".bak") == original,"backup retains exact legacy source bytes")
 	check(store.read_file(path) == JSON.parse_string(JSON.stringify(expected)),"only explicit Atelier migration and optional silent ambience are added")
-	check(MoonState.VERSION == 2,"Atelier uses explicit v2 migration; ambience remains a silent legacy default")
+	check(MoonState.VERSION == 3,"Explicit v3 Atelier/Keeper migration; ambience remains a silent legacy default")
 	check(MoonState.new().value.settings.ambience == 0.25,"new games get a quiet independent default")
 	state.value.settings.ambience = 0.6
 	check(store.save(state) and store.load_state().value.settings.ambience == 0.6,"explicit ambience level persists")

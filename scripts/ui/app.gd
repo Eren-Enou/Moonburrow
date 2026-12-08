@@ -181,7 +181,7 @@ func clear_content() -> void:
 		child.queue_free()
 
 func show_page(destination: String, preserve_scroll: bool = false) -> void:
-	if page == "Atelier" and destination != "Atelier" and atelier_view and not atelier_view.draft.value.is_empty():
+	if page == "Atelier" and destination != "Atelier" and atelier_view and atelier_view.editing():
 		atelier_view.request_leave(destination)
 		return
 	var position := scroll.scroll_vertical if preserve_scroll else 0
@@ -342,6 +342,10 @@ func home() -> void:
 			breathing.tween_property(rabbit, "scale:y", 1.025, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
 			breathing.tween_property(rabbit, "scale:y", 1.0, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
 		index += 1
+	for frame in store.frames:
+		var keeper_id: String = state.value.atelier.portrait_displays.get(frame.id, "")
+		if keeper_id.is_empty() or atelier.keeper(keeper_id).is_empty(): continue
+		room.add_child(portrait_frame(frame, atelier.keeper(keeper_id)))
 	if state.value.atelier.resident.visible:
 		var resident := MoonResident.new()
 		resident.z_index = 12
@@ -400,6 +404,55 @@ func layout_room(room: Control) -> void:
 			child.position = origin + child.get_meta("room_position") * scale_factor - child.size * 0.5
 			child.set_meta("rest_position", child.position)
 			child.pivot_offset = child.size * 0.5
+
+# A saved Keeper hangs in a procedural candlelit frame at a data-defined spot;
+# it never replaces authored guests or the original decor placement map.
+func portrait_frame(frame: Dictionary, record: Dictionary) -> Button:
+	var holder := Button.new()
+	holder.name = "PortraitFrame_" + frame.id
+	holder.mouse_filter = Control.MOUSE_FILTER_PASS
+	var border := MoonUI.style(Color("241d2e"), MoonUI.GOLD, 5)
+	border.set_border_width_all(3)
+	border.shadow_color = Color(0, 0, 0, 0.45)
+	border.shadow_size = 6
+	border.shadow_offset = Vector2(2, 4)
+	for style_name in ["normal", "hover", "pressed", "focus"]: holder.add_theme_stylebox_override(style_name, border)
+	var picture := MoonKeeperPortrait.new()
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	picture.offset_left = 5
+	picture.offset_top = 5
+	picture.offset_right = -5
+	picture.offset_bottom = -5
+	holder.add_child(picture)
+	picture.set_appearance(record.appearance)
+	holder.tooltip_text = atelier_view.keeper_view.title(record)
+	holder.set_meta("room_position", Vector2(float(frame.position[0]), float(frame.position[1])))
+	holder.set_meta("room_size", Vector2(float(frame.size[0]), float(frame.size[1])))
+	holder.z_index = int(frame.z)
+	holder.pressed.connect(portrait_visit.bind(record.id))
+	return holder
+
+func portrait_visit(id: String) -> void:
+	var record := atelier.keeper(id)
+	if record.is_empty(): return
+	var view: MoonKeeperView = atelier_view.keeper_view
+	var box := dialog(view.title(record))
+	var stage := CenterContainer.new()
+	box.add_child(stage)
+	stage.add_child(view.portrait(record.appearance, 320, "PortraitVisitImage"))
+	if not str(record.notes).is_empty(): box.add_child(MoonUI.label(record.notes, 18))
+	var open := MoonUI.button("Open in the sketchbook", func() -> void:
+		close_overlay()
+		view.open_keeper(id))
+	open.name = "PortraitVisitEdit"
+	box.add_child(open)
+	var down := MoonUI.button("Take down this portrait", func() -> void:
+		var outcome := atelier.hang_portrait("", atelier.displayed_frame(id))
+		status = outcome.message
+		close_overlay()
+		show_page("Home", true), store.writable)
+	down.name = "PortraitVisitTakeDown"
+	box.add_child(down)
 
 func atelier_guest(id: String) -> void:
 	var design := atelier.design(id)

@@ -4,6 +4,7 @@ extends RefCounted
 var state: MoonState
 var store: MoonSaveStore
 var registry := MoonAtelierCatalog.new()
+var keepers := MoonKeeperCatalog.new()
 
 func _init(s: MoonState, persistence: MoonSaveStore) -> void:
 	state = s
@@ -94,3 +95,69 @@ func resident(visible: bool, sound: bool) -> Dictionary:
 	var candidate := copy_state()
 	candidate.value.atelier.resident = {"visible": visible, "sound": sound}
 	return commit(candidate, "Companion preferences saved.")
+
+# --- Keeper portraits: a separate Sketchbook library sharing ownership and the
+# atomic commit boundary with animal designs, never their records or displays.
+
+func keeper(id: String) -> Dictionary:
+	for item in state.value.atelier.keeper_designs:
+		if item.id == id: return item.duplicate(true)
+	return {}
+
+func keeper_owned(appearance: Dictionary) -> bool:
+	return keepers.valid_appearance(appearance, state.value.atelier.unlocked)
+
+func save_keeper(id: String, title: String, notes: String, appearance: Dictionary, revision: int = -1) -> Dictionary:
+	if not keeper_owned(appearance): return result(false, "Craft or remove the locked piece before saving. Previewing it is always free.")
+	if not store.valid_name(title): return result(false, "Keep your Keeper's name within 40 characters on one line.")
+	if not store.valid_notes(notes): return result(false, "Keep notes within 280 characters and 12 lines.")
+	var candidate := copy_state()
+	var records: Array = candidate.value.atelier.keeper_designs
+	var index := -1
+	for i in records.size():
+		if records[i].id == id: index = i
+	if not id.is_empty() and index == -1: return result(false, "That Keeper is no longer in your sketchbook.")
+	if index == -1:
+		if records.size() >= MoonSaveStore.MAX_KEEPERS: return result(false, "Your sketchbook is full. Remove a sketch to make room.")
+		id = Crypto.new().generate_random_bytes(16).hex_encode()
+		records.append({"id": id, "name": title.strip_edges(), "notes": notes.strip_edges(), "appearance": appearance.duplicate(true), "revision": 1})
+	else:
+		var entry: Dictionary = records[index]
+		if revision >= 0 and int(entry.revision) != revision: return result(false, "This Keeper changed after you opened it. Your sketch is kept; nothing was overwritten.")
+		entry.name = title.strip_edges()
+		entry.notes = notes.strip_edges()
+		entry.appearance = appearance.duplicate(true)
+		entry.revision = int(entry.revision) + 1
+	return commit(candidate, "Tucked into your sketchbook.", id)
+
+func duplicate_keeper(id: String) -> Dictionary:
+	var original := keeper(id)
+	if original.is_empty(): return result(false, "Choose a saved Keeper first.")
+	if not keeper_owned(original.appearance): return result(false, "This Keeper uses a piece you no longer own.")
+	return save_keeper("", str(original.name).left(33) + " (copy)", original.notes, original.appearance)
+
+func delete_keeper(id: String) -> Dictionary:
+	var candidate := copy_state()
+	var records: Array = candidate.value.atelier.keeper_designs
+	var found := false
+	for i in records.size():
+		if records[i].id == id:
+			records.remove_at(i)
+			found = true
+			break
+	if not found: return result(false, "That Keeper is no longer in your sketchbook.")
+	for frame in candidate.value.atelier.portrait_displays.keys():
+		if candidate.value.atelier.portrait_displays[frame] == id: candidate.value.atelier.portrait_displays.erase(frame)
+	return commit(candidate, "Sketch removed. Its sanctuary frame is empty again.")
+
+func hang_portrait(id: String, frame: String) -> Dictionary:
+	if store.frame_entry(frame).is_empty() or (not id.is_empty() and keeper(id).is_empty()): return result(false, "Choose a saved Keeper and a frame.")
+	var candidate := copy_state()
+	if id.is_empty(): candidate.value.atelier.portrait_displays.erase(frame)
+	else: candidate.value.atelier.portrait_displays[frame] = id
+	return commit(candidate, "Your portrait now hangs in the sanctuary." if not id.is_empty() else "The frame is resting empty.")
+
+func displayed_frame(id: String) -> String:
+	for frame in state.value.atelier.portrait_displays:
+		if state.value.atelier.portrait_displays[frame] == id: return frame
+	return ""

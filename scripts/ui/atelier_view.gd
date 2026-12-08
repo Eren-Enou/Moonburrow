@@ -8,6 +8,10 @@ var tab := "Shape"
 var recovery_offered := false
 var actor: MoonLayeredActor
 var write_timer: Timer
+var keeper_view: MoonKeeperView
+# The Atelier opens on the primary Keeper Sketchbook; familiar designs are a
+# companion section with their own unchanged library and draft.
+var section := "keepers"
 
 func _init(host: Control, rules: MoonAtelier) -> void:
 	app = host
@@ -18,22 +22,44 @@ func _init(host: Control, rules: MoonAtelier) -> void:
 	write_timer.wait_time = 0.45
 	write_timer.timeout.connect(flush)
 	app.add_child(write_timer)
+	keeper_view = MoonKeeperView.new(host, rules)
 
 func flush() -> void:
 	write_timer.stop()
+	keeper_view.flush()
 	if not draft.flush(): app.toast.text = "Your sketch recovery copy could not be saved. Keep the editor open or save your character."
+
+func editing() -> bool:
+	return not draft.value.is_empty() or keeper_view.editing()
 
 func render() -> void:
 	if not recovery_offered:
 		recovery_offered = true
-		if FileAccess.file_exists(draft.path):
+		if keeper_view.offer_recovery(): pass
+		elif FileAccess.file_exists(draft.path):
 			var valid := draft.recover()
 			var box: VBoxContainer = app.dialog("A sketch was left open", "Keep it for later", defer_recovery)
 			box.add_child(MoonUI.label("Resume your unfinished character. Your saved designs and materials have not changed." if valid else "This sketch no longer matches the current library. Your saved characters are safe; you may discard this recovery copy."))
 			if valid: box.add_child(button("Resume sketch", "ResumeSketch", refresh))
 			box.add_child(button("Discard sketch", "DiscardSketch", discard_recovery))
-	if draft.value.is_empty(): library()
-	else: editor()
+	if keeper_view.editing(): keeper_view.editor()
+	elif not draft.value.is_empty(): editor()
+	elif section == "familiars": library()
+	else: hub()
+
+func hub() -> void:
+	app.heading("Keeper’s Atelier", "Your sketchbook of original characters.")
+	keeper_view.library(app.content)
+	var familiars := MoonUI.card(app.content)
+	familiars.get_parent().name = "FamiliarDesignsCard"
+	familiars.add_child(MoonUI.label("Familiar designs", 26, MoonUI.GOLD))
+	familiars.add_child(MoonUI.label("Dress and recolor little animal companions. Your original familiars keep their own stories.", 18))
+	familiars.add_child(button("Open familiar designs", "OpenFamiliarDesigns", show_section.bind("familiars")))
+	project_card(app.content)
+
+func show_section(key: String) -> void:
+	section = key
+	app.show_page("Atelier")
 
 func button(text: String, node_name: String, action: Callable, enabled: bool = true) -> Button:
 	var result := MoonUI.button(text, action, enabled)
@@ -56,7 +82,8 @@ func defer_recovery() -> void:
 	app.show_page("Home")
 
 func library() -> void:
-	app.heading("Keeper’s Atelier", "A sketchbook of little souls, made your own.")
+	app.heading("Familiar designs", "Little animal companions, made your own.")
+	app.content.add_child(button("Back to your Keeper sketchbook", "BackToSketchbook", show_section.bind("keepers")))
 	app.content.add_child(button("Create a character", "CreateCharacter", open_design.bind("")))
 	if domain.state.value.atelier.designs.is_empty():
 		app.content.add_child(MoonUI.label("Choose a silhouette, mix a coat and dress a new companion. Your original familiars keep their own stories."))
@@ -203,6 +230,9 @@ func save(destination: String = "Atelier") -> void:
 		app.show_page(destination)
 
 func request_leave(destination: String) -> void:
+	if keeper_view.editing():
+		keeper_view.request_leave(destination)
+		return
 	flush()
 	if not draft.dirty():
 		leave(destination)
@@ -251,6 +281,10 @@ func project_card(parent: Node) -> void:
 		if part.starter: continue
 		var owned := domain.registry.owned(part.id, domain.state.value.atelier.unlocked)
 		card.add_child(MoonUI.label(part.name + (" · yours to reuse" if owned else ""), 22))
+		var keeper_names: Array = []
+		for keeper_part in domain.keepers.data.parts:
+			if keeper_part.entitlement == part.id: keeper_names.append(keeper_part.name)
+		if not keeper_names.is_empty(): card.add_child(MoonUI.label("Also unlocks for every Keeper: " + ", ".join(keeper_names), 18))
 		if owned: continue
 		for id in part.requirements:
 			card.add_child(MoonUI.label("%s: %d / %d in pantry" % [app.catalog.ingredient(id).name, domain.state.value.inventory.get(id, 0), part.requirements[id]], 18))
