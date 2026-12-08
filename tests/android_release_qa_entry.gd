@@ -46,8 +46,12 @@ func report_committed_file() -> void:
 		legacy.erase("atelier")
 		legacy.version = 1.0
 		event["legacy_semantic_sha256"] = JSON.stringify(legacy, "", true).sha256_text()
-		if FileAccess.file_exists(path + ".v1-original"):
-			event["v1_original_byte_sha256"] = FileAccess.get_file_as_string(path + ".v1-original").sha256_text()
+		for source_version in [1, 2]:
+			var original := path + ".v%d-original" % source_version
+			if FileAccess.file_exists(original):
+				event["v%d_original_byte_sha256" % source_version] = FileAccess.get_file_as_string(original).sha256_text()
+		for draft_name in ["atelier-draft", "keeper-draft"]:
+			event[draft_name.replace("-", "_") + "_present"] = FileAccess.file_exists(path + "." + draft_name)
 		event["atelier"] = saved.get("atelier")
 		# Small synthetic-fixture summary; full state is covered by the hashes.
 		for key in ["version", "dust", "board", "familiars", "recipes", "milestones", "owned_decor", "placements", "tutorial", "settings", "inventory", "offerings"]:
@@ -113,7 +117,7 @@ func visible_controls() -> Array:
 	var scope: Control = app.overlay if is_instance_valid(app.overlay) else app
 	var transform := get_viewport().get_stretch_transform()
 	for node in scope.find_children("*", "Control", true, false):
-		if not (node is BaseButton or node is LineEdit) or not node.is_visible_in_tree(): continue
+		if not (node is BaseButton or node is LineEdit or node is TextEdit) or not node.is_visible_in_tree(): continue
 		var rect: Rect2 = node.get_global_rect()
 		var visible := Rect2(Vector2.ZERO, app.size)
 		var parent: Node = node.get_parent()
@@ -122,7 +126,7 @@ func visible_controls() -> Array:
 			parent = parent.get_parent()
 		if not visible.grow(-4).has_point(rect.get_center()): continue
 		var center: Vector2 = transform * rect.get_center()
-		controls.append({"name": str(node.name), "text": node.text if node is Button or node is LineEdit else node.tooltip_text,
+		controls.append({"name": str(node.name), "text": node.text if node is Button or node is LineEdit or node is TextEdit else node.tooltip_text,
 			"x": roundi(center.x), "y": roundi(center.y), "enabled": not node.disabled if node is BaseButton else true})
 		if controls.size() >= 96: break
 	return controls
