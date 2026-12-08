@@ -30,6 +30,7 @@ func set_appearance(recipe: Dictionary) -> void:
 			tint.shader = preload("res://scripts/ui/portrait_tint.gdshader")
 			var color: Array = appearance.colors[contribution.channel]
 			tint.set_shader_parameter("primary_color", Color(color[0], color[1], color[2], color[3]))
+			if contribution.get("tint", "multiply") == "ramp": tint.set_shader_parameter("tint_mode", 1)
 			if contribution.hair_pattern:
 				var secondary: Array = appearance.colors.hair_secondary
 				tint.set_shader_parameter("secondary_color", Color(secondary[0], secondary[1], secondary[2], secondary[3]))

@@ -17,12 +17,18 @@ var cache := {}
 func _initialize() -> void:
 	call_deferred("run")
 
-func raster(path: String, scale: float) -> Image:
+func raster(path: String, scale: float, frame := Vector2i(512, 640)) -> Image:
 	var key := "%s@%s" % [path, scale]
 	if cache.has(key): return cache[key]
-	var text := FileAccess.get_file_as_string(path)
 	var image := Image.new()
-	var error := image.load_svg_from_string(text, scale)
+	var error := OK
+	if path.get_extension().to_lower() == "svg":
+		error = image.load_svg_from_string(FileAccess.get_file_as_string(path), scale)
+	else:
+		# Raster components (PNG/WebP) may be drawn at any multiple of the frame.
+		image = Image.load_from_file(path)
+		error = OK if image != null and not image.is_empty() else FAILED
+		if error == OK: image.resize(int(frame.x * scale), int(frame.y * scale), Image.INTERPOLATE_LANCZOS)
 	if error != OK:
 		push_error("Could not rasterize " + path)
 		return null
@@ -40,7 +46,7 @@ func pattern_mask(mode: int, u: float, v: float) -> float:
 func color_of(value: Array) -> Color:
 	return Color(value[0], value[1], value[2], value[3])
 
-func tinted(source: Image, primary: Color, secondary: Color, mode: int) -> Image:
+func tinted(source: Image, primary: Color, secondary: Color, mode: int, ramp := false) -> Image:
 	var width := source.get_width()
 	var height := source.get_height()
 	var bytes := source.get_data()
@@ -52,9 +58,18 @@ func tinted(source: Image, primary: Color, secondary: Color, mode: int) -> Image
 			if bytes[i + 3] == 0: continue
 			var tint := primary
 			if mode != 0: tint = primary.lerp(secondary, pattern_mask(mode, (x + 0.5) / width, v))
-			out[i] = int(bytes[i] * tint.r)
-			out[i + 1] = int(bytes[i + 1] * tint.g)
-			out[i + 2] = int(bytes[i + 2] * tint.b)
+			if ramp:
+				var value := (0.299 * bytes[i] + 0.587 * bytes[i + 1] + 0.114 * bytes[i + 2]) / 255.0
+				var shadow := Color(tint.r * 0.32, tint.g * 0.28, tint.b * 0.42)
+				var light := tint.lerp(Color.WHITE, 0.6)
+				var shade := shadow.lerp(tint, value * 2.0) if value < 0.5 else tint.lerp(light, (value - 0.5) * 2.0)
+				out[i] = int(shade.r * 255)
+				out[i + 1] = int(shade.g * 255)
+				out[i + 2] = int(shade.b * 255)
+			else:
+				out[i] = int(bytes[i] * tint.r)
+				out[i + 1] = int(bytes[i + 1] * tint.g)
+				out[i + 2] = int(bytes[i + 2] * tint.b)
 	return Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, out)
 
 func portrait(appearance: Dictionary, scale: float) -> Image:
@@ -62,7 +77,7 @@ func portrait(appearance: Dictionary, scale: float) -> Image:
 	var size := Vector2i(int(frame[0] * scale), int(frame[1] * scale))
 	var canvas := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 	for contribution in registry.layers(appearance):
-		var layer := raster(contribution.art, scale)
+		var layer := raster(contribution.art, scale, Vector2i(int(frame[0]), int(frame[1])))
 		if layer == null: continue
 		if contribution.channel != "":
 			var mode := 0
@@ -70,7 +85,7 @@ func portrait(appearance: Dictionary, scale: float) -> Image:
 			if contribution.hair_pattern:
 				mode = registry.data.hair_patterns.find(appearance.hair_pattern)
 				secondary = color_of(appearance.colors.hair_secondary)
-			layer = tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode)
+			layer = tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode, contribution.get("tint", "multiply") == "ramp")
 		canvas.blend_rect(layer, Rect2i(Vector2i.ZERO, layer.get_size()), Vector2i.ZERO)
 	return canvas
 

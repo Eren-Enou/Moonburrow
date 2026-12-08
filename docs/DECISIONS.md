@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — v2 not approved; art production route re-evaluated (developer + Claude)
+
+The developer rejected v2 as the artistic direction: rigid, symmetrical, mechanical and childish, and fixing it needs better character design, not more detail. The modular engineering is kept and v2 stays as a technical fallback. Claude's honest assessment: it has no image generation and draws only by code, and procedural SVG cannot reach expressive indie illustration. The recommended Pilot v3 route is hybrid raster components on master templates, from Codex image generation (which made the painted sanctuary art) and/or a human illustrator. Recoloring uses grayscale value layers with the new ramp tint. The compositor stays independent of how art is produced: any SVG/PNG/WebP layer that passes MoonKeeperPackCheck drops in. Details and the four-character v3 brief: KEEPER_ART_PRODUCTION.md.
+
 ## 2026-12-08 — Painted pilot v2 as a review-only catalog with the same IDs (Claude)
 
 v2 lives beside v1 (assets/keepers/pilot-v2, content/keeper_portraits_v2_pilot.json) instead of replacing it, so the developer can compare and reject without a rollback. It keeps base keeper_bust_v1, the 512×640 frame, slots, channels and every shared part ID/slot/ownership, so approval becomes a single catalog switch with no save migration once the remaining v1 parts are redrawn. Line art lives in the tinted layers (shades of each color) and brows draw above the fringe so expressions are never hidden. Review images are rasterized headless through Godot's own SVG loader to avoid visible windows and audio on the developer's PC.

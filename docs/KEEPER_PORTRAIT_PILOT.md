@@ -1,6 +1,6 @@
 # Keeper portrait pilot v1 — coordinated art review
 
-**Status: v1 reviewed Dec 8 (revise); painted pilot v2 produced Dec 8 and awaiting review. Mass production remains gated on v2 approval.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
+**Status: v1 and v2 reviewed Dec 8; neither is approved as the art direction. v2 is kept as a technical fallback. Next is a Pilot v3 visual benchmark per [KEEPER_ART_PRODUCTION.md](KEEPER_ART_PRODUCTION.md). No mass production before v3 is approved.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
 
 ![Six assembled source compositions](art-review/keeper-portrait-pilot-v1.png)
 
@@ -10,7 +10,7 @@ Actual Moto G evidence: [phone portrait](art-review/keeper-phone-pilot-v1.png), 
 
 Saved workflow now exists (0.3.0): the pilot parts are the starter wardrobe of the Keeper Sketchbook/editor; see AGENT_HANDOFF.md. The review revision's art and source hashes are unchanged.
 
-## Painted pilot v2 — December 8 (review pending)
+## Painted pilot v2 — December 8 (reviewed: not approved; technical fallback)
 
 Answers the review: redrawn with a painted finish, larger anime-influenced eyes with sparkle highlights, expressions beyond mouth swaps, and strand-textured hair built from tapered locks that radiate from the parting, with an angel-ring highlight. Three looks cover the priorities: **Velvet reverie** (long flowing layers, curtain locks, wispy fringe, velvet bodice, cameo choker, rose), **Carnival star** (twin buns with tails, tucked crown, blunt hime fringe, harlequin top with pleated ruff, wink with fangs) and **Celestial dusk** (long waves with streaks, redrawn Celestial drape, elf ears, horns, heterochromia). An expression sheet shows six face combinations on one Keeper: new wink, happy-closed eyes, worried brows and cat smile.
 

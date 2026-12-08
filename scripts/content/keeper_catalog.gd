@@ -73,6 +73,8 @@ func validate() -> PackedStringArray:
 				if not FileAccess.file_exists(contribution.art): errors.append("Missing Keeper layer: " + contribution.art)
 				if not (contribution.order is int or contribution.order is float) or not is_finite(float(contribution.order)) or contribution.order < 0 or contribution.order > 1024: errors.append("Invalid portrait layer order: " + item.id)
 				if contribution.channel != "" and not data.default_appearance.colors.has(contribution.channel): errors.append("Unknown color channel: " + item.id)
+				var tint_mode = contribution.get("tint", "multiply")
+				if tint_mode not in ["multiply", "ramp"] or (tint_mode == "ramp" and contribution.channel == ""): errors.append("Invalid layer tint mode: " + item.id)
 	for base in data.bases:
 		if base.frame_version != 1 or base.canvas.size() != 2 or base.canvas[0] != 512 or base.canvas[1] != 640: errors.append("Unsupported Keeper frame")
 		for anchor in base.anchors:
