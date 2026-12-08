@@ -1,4 +1,10 @@
-# Moonburrow 0.1.10 — mysterious Grimoire silhouettes
+# Moonburrow development release notes
+
+## 0.1.11 — independent soundscape and physical Android fixes
+
+December 8, 2026; Android code 12; development alpha, schema 1. Adds original replaceable 24s ambience and separate music/ambience/SFX controls. Legacy saves keep the new channel silent and preserve progress. Fixes Android Back terminating the app before its own navigation/exit-confirm handler. Initial physical Moto G gameplay, save/update retention and a scoped ten-minute full-board probe pass; full-content/human/permanent-signature release gates remain open.
+
+## 0.1.10 — mysterious Grimoire silhouettes
 
 December 8, 2026. Development review build, Android code 11; save schema remains 1.
 

@@ -1,0 +1,84 @@
+{
+  "date_utc": "2026-12-08",
+  "build": "0.1.11",
+  "android_version_code": 12,
+  "transport": "paired wireless ADB; dynamic endpoints; unique IDs and pairing codes omitted",
+  "device": {
+    "model": "Motorola Moto G 5G (2022)",
+    "android": 13,
+    "api": 33,
+    "security_patch": "2025-02-01",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "hardware": "mt6833",
+    "gpu": "ARM Mali-G57 MC2",
+    "display_pixels": [
+      720,
+      1600
+    ],
+    "density_dpi": 280,
+    "mem_total_kib": 3748440,
+    "mem_available_initial_kib": 1267864,
+    "data_total_kib": 52074464,
+    "data_available_inspection_kib": 31211880
+  },
+  "verified_cases": [
+    "native ARM install and launch",
+    "opening story and guide fit",
+    "Button forage/merge/store/craft/discovery loop",
+    "Crescent Mirror purchase/place/remove/replace",
+    "found profile NEW acknowledgement",
+    "unknown flat silhouette on Mali GPU",
+    "mixed-board and prepared offering force-stop retention",
+    "same-signature 0.1.10 to 0.1.11 update with exact semantic main-save retention",
+    "legacy music 0.2/SFX 0.55 retained and new ambience silent",
+    "ambience 0.35 persists without changing old gameplay fields",
+    "six real Back events route overlays/Home/exit prompt without terminating",
+    "Home suspension/resume retains process and complete save",
+    "30-slot full board, rejected extra forage, harvest/refill and force-stop retention"
+  ],
+  "activity_timings_ms": {
+    "first_cold_total": 1703,
+    "subsequent_warm_cache_cold_total": 808,
+    "hot_resume_total": 47,
+    "scope": "am start -W Activity timing, not full game-ready latency"
+  },
+  "idle_probe": {
+    "label": "full-board-one-familiar",
+    "elapsed_seconds": 600.875,
+    "samples": 21,
+    "same_process": true,
+    "save_semantically_unchanged": true,
+    "fixture": {
+      "familiar_count": 1,
+      "board_occupied": 30,
+      "settings": {
+        "ambience": 0.35,
+        "haptics": true,
+        "music": 0.2,
+        "reduced_motion": true,
+        "sfx": 0.55
+      }
+    },
+    "pss_kib_min": 223070,
+    "pss_kib_max": 230754,
+    "pss_kib_first": 223070,
+    "pss_kib_last": 229451,
+    "rss_kib_min": 327752,
+    "rss_kib_max": 336920,
+    "window_fps_min": 82.66793701405282,
+    "window_fps_max": 86.513318911277,
+    "worst_window_interval_ms": 55.996077,
+    "scope": "Recent app SurfaceFlinger ring windows sampled every 30s, not continuous frame trace. Memory queries can perturb rendering. One familiar/full board/reduced motion, not maximum-content benchmark or proof against leaks."
+  },
+  "unverified": [
+    "human listening, haptics, readability and enjoyment",
+    "full eight-familiar/all-decor physical playthrough and long maximum-room performance",
+    "radio-off session (wireless ADB retained; APK has no INTERNET permission)",
+    "permanent-release-key installation/update and distribution"
+  ],
+  "raw_evidence": "Ignored .tools/android-qa contains app screenshots, saves, app-PID logs and original idle samples. Public summary deliberately omits unique device IDs, endpoints, pairing codes and personal data."
+}

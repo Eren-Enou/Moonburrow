@@ -1,5 +1,11 @@
 # Verification evidence
 
+## December 8 physical and three-channel checkpoint
+
+Actual Moto G results, device specs and limits are in ANDROID_QA.md and machine-readable android_device_results.json. Current headless wrapper passes, including 58 audio checks, 22 legacy-audio save checks, six Back-policy checks and separate-process restoration. Source native audio (58) and ambience UI (60 across four sizes) pass. Exported Windows independently passes 58 audio, six Back-policy, 60 ambience UI, 52 texture/version checks and first-loop/20-layout smoke. The external smoke capture path was corrected to user:// after its initial failed run. These simulated notifications/touches are distinct from the phone's actual first loop, six Back events, update/save retention and ten-minute probe.
+
+Reusable commands: `python tools/android_device_qa.py discover`, `devices`, `inspect`, `install build/moonburrow-debug.apk`, `launch`, `save`, `capture checkpoint`, `memory`, `logcat`; `python tools/android_idle_probe.py --seconds 600 --interval 30 --label full-board-one-familiar`. Use global `--serial`/MOONBURROW_ADB_SERIAL for ambiguity. `pair IP:PORT` privately prompts for the temporary code; connection endpoint can differ. Raw outputs are ignored, public summaries omit identifiers. No uninstall/data clear. All-render baseline remains the prior 0.1.9 suite; do not relabel it as a full 0.1.11 render rerun.
+
 Use the commands in README.md. Import before testing after adding scripts/assets. Tests use isolated `user://test-*` paths; never the live player save. All test-result screenshots/logs are ignored.
 
 ## Domain rules
@@ -71,7 +77,7 @@ The additional Android Emulator QA preset preserves all primary Android platform
 
 `tests/audio_test.gd`: six distinct original PCM cues (interface, merge, craft, discovery, placement, familiar) pass format/rate, short duration, nonempty/distinct samples and peak-headroom checks. Separate music/SFX mute behavior and playback/stream release pass. Numeric/sample checks are not human mix/listening approval. The rendered UI smoke now waits for the brief navigation fade to settle and asserts full opacity before captures.
 
-The transient effects module uses no new bitmap textures and admits at most three concurrent groups; excess bursts are dropped. Its native geometry has no frame-loop simulation when idle. This bounds the added work but is not a device memory or frame-rate measurement. Validate on the identified 4 GB phone once connected, including repeated merges/forages, full roster/decor, ten-minute idle, pause/resume, force-stop and update retention. Device charging does not block independent development.
+The transient effects module uses no new bitmap textures and admits at most three concurrent groups; excess bursts are dropped. Its native geometry has no frame-loop simulation when idle. This bounds the added work but is not a device memory or frame-rate measurement. The connected Moto G now passes first-loop/full-board input, ten-minute one-familiar idle, pause/resume, force-stop and debug update retention. Full-roster/decor and maximum-room performance remain pending; see ANDROID_QA.md for actual scope.
 
 ## Launcher candidate review
 

@@ -1,3 +1,62 @@
+# Physical Android QA — December 8, 2026
+
+Initial native QA now passes on the authorized Moto G over paired **wireless ADB**. This is ongoing development evidence, not complete release acceptance. Public machine-readable results: [android_device_results.json](android_device_results.json). Raw screenshots, own-app saves/logs and probe samples remain ignored under `.tools/android-qa`; unique serials, endpoints and pairing codes are omitted from Git.
+
+## Connected device
+
+Motorola Moto G 5G (2022), device austin, Android13/API33, security patch2025-02-01; hardware mt6833; ABI arm64-v8a/armeabi-v7a/armeabi. Actual Godot Compatibility renderer reports ARM Mali-G57 MC2/OpenGL ES3.2. Display720×1600 at280dpi, nominal90Hz (11111111ns). Physical memory3748440KiB; available1267864KiB at inspection. Data filesystem52074464KiB, available31211880KiB. These free values fluctuate and do not prove runtime headroom.
+
+Pairing succeeded and `adb devices -l` confirmed authorization. Pair and connect ports differ; mDNS discovers the current connection service. The USB cable currently charges only. No further physical interaction is required while the paired transport stays available. If it expires, request a fresh pairing endpoint/code rather than storing credentials. Godot editor setting shutdown_adb_on_exit=false prevents exports from killing the ADB server.
+
+## Actual physical checks
+
+| Case | Observation |
+|---|---|
+| Native install/start | ARM0.1.10 fresh install then0.1.11/code12 update succeed; actual Mali renderer starts. First Activity COLD TotalTime1703ms, later warm-cache COLD808ms; not full game-ready timings. |
+| Intro/tutorial | Story/field guide screenshot inspection shows readable text and pinned actions at720×1600. Human comfort/readability judgement remains separate. |
+| First loop | Real ADB taps forage twice, merge, store Moonleaf, craft Clover Biscuit, discover Button. Save confirms Button,25Dust, two milestone IDs and tutorial6. |
+| Decor/Grimoire | Buy Crescent Mirror for15Dust, placewall, remove/re-place without losing ownership/currency. Found profile NEW acknowledgement persists; unknown Morel renders flat silhouette on Mali. |
+| Save/lifecycle | Mixed three-family board, pantry, unsummoned Dreamcap Tea, Button, mirror, Dust and settings retain exact semantic JSON across force-stop/relaunch. Home/resume retains process/save; HOT Activity timing47ms. |
+| APK update | Actual install -r0.1.10→0.1.11 preserves complete main save before/after install. Existing music0.2/SFX0.55, reduced-motion/haptics true remain; missing ambience loads silent without rewriting. Native slider0.35 adds only the new setting. No uninstall/data clear. |
+| Back regression | Baseline Back from a profile terminated the app. Fixed SceneTree quit_on_go_back=false. Six physical key events now route Settings→Home, found/unknown profile→journal, journal→Home, Home→exit prompt and prompt dismissal, with same PID and unchanged save. |
+| Full board | Fill30slots through repeated guarded forage taps; extra forage rejected with unchanged save. Harvestone gives1Dust, refill succeeds; force-stop retains full board/settings/progress. This burst is not a measured simultaneous multitouch test. |
+| UI hierarchy/logs | Godot exposes Surface/View rather than native Control labels. Used screenshots plus save assertions. App-PID logs show no GDScript/fatal errors in final run; nonfatal OEM audio/libmagtsync diagnostics occur. |
+| Offline boundary | APK has no INTERNET permission and game has no runtime services. Wireless remained on for ADB; radio-off behavior has not been tested. |
+
+## Scoped ten-minute performance probe
+
+`android_idle_probe.py --seconds 600 --interval 30 --label full-board-one-familiar` completed600.875s/21samples, one PID, unchanged semantic save. Fixture:30occupied board slots, one familiar, reduced motion true; music0.2/ambience0.35/SFX0.55. PSS223070–230754KiB (217.84–225.35MiB), first223070/last229451; RSS327752–336920KiB. No crash or unbounded growth is demonstrated within this sampled scenario; this is not a guarantee against leaks.
+
+Recent app-surface ring windows sampled82.668–86.513presentations/s; worst sampled interval55.996ms. Windows cover roughly1.4–1.5s each, not the entire ten minutes. Android13 FrameTracker columns are desired/actual-present/frame-ready; use actual-present and exclude zero/pending fences. Query overhead may perturb frames. This is neither a continuous frame trace nor input-latency/full-content/thermal acceptance. The original full sample report remains local and a sanitized summary is tracked.
+
+## Repeatable commands and boundaries
+
+```powershell
+python tools/android_device_qa.py discover
+python tools/android_device_qa.py devices
+python tools/android_device_qa.py pair IP:PAIR_PORT
+# Code is privately prompted, never put into a command or tracked file.
+python tools/android_device_qa.py connect IP:CONNECT_PORT
+python tools/android_device_qa.py inspect
+python tools/android_device_qa.py install build/moonburrow-debug.apk
+python tools/android_device_qa.py launch
+python tools/android_device_qa.py capture checkpoint
+python tools/android_device_qa.py save
+python tools/android_device_qa.py memory
+python tools/android_device_qa.py logcat
+python tools/android_idle_probe.py --seconds 600 --interval 30 --label idle
+```
+
+The helper chooses the unique authorized Moto transport (preferring one mDNS alias), or accepts global --serial / MOONBURROW_ADB_SERIAL. Guards refuse capture/input outside foreground Moonburrow or on an active keyguard, reject out-of-screen coordinates, and check APK package identity before install-r. Save reads use only Moonburrow's own debug sandbox; update compares full semantic main JSON and halts on mismatch without restoring/clearing. No unrelated app operations, personal file/account access, root, reset, bootloader changes or global settings. Pair wrapper's private prompt is implemented; original successful pairing used direct ADB, so no repeat-pair result is claimed.
+
+## Outstanding acceptance
+
+Run full eight-familiar/all-decor touch/scroll workflows and maximum-room repeated effects/performance; assess phone readability/safe areas, actual audio/haptics, enjoyment and pacing with a human. Test external audio interruptions, explicit radio-off use when transport permits, final signed APK and permanent-key update retention. Debug update success does not satisfy permanent-release-signature acceptance. Do not overwrite the existing phone save to create fixtures; isolate fixture profiles first.
+
+## Historical emulator preparation (superseded device availability)
+
+The following December7 record explains earlier host failures and prepared fixtures. Statements that no phone was connected describe that earlier checkpoint only; commands using the older fixture remain unexecuted plans, not current results.
+
 # Android runtime QA preparation — December 7, 2026
 
 Runtime verification is **not passed**. The workstation has no connected phone, firmware virtualization is disabled, and no usable hypervisor is installed. Google Emulator 37.3.10 software-mode attempts either exited with native access violation `0xC0000005` or stalled before ADB became usable. The stalled process had unchanged CPU time, an offline ADB transport and an unresponsive console; it was explicitly stopped. Archived stable Emulator 35.4.9 also exited with `0xC0000005`. No game installation or guest save was created. These failures establish a host test limitation, not an app defect or successful Android test.
