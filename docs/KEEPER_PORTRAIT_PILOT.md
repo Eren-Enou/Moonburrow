@@ -8,6 +8,8 @@ Additional evidence: [aligned layer breakdown](art-review/keeper-layers-v1.png),
 
 Actual Moto G evidence: [phone portrait](art-review/keeper-phone-pilot-v1.png), [independent color pair](art-review/keeper-phone-colors-v1.png), [native artifact/sampling record](art-review/keeper-native-pilot-v1.json). Six actual looks, repeated transitions and same-key updates now pass the scoped technical study described in ANDROID_QA.md. Human coordinated art-direction review is still pending; the prototype viewer does not create/save Keeper records.
 
+Saved workflow now exists (0.3.0): the pilot parts are the starter wardrobe of the Keeper Sketchbook/editor; see AGENT_HANDOFF.md. The review revision's art and source hashes are unchanged.
+
 ## Actual pilot contents
 
 One original front-facing, shoulder-up base; four rear hair silhouettes, three front sections and three fringes (independently selectable or omitted); four eyes; three brows; two noses; four mouths; human/elf ears; cat ears/horns; two facial markings; four ungendered outfits; six accessories; three backgrounds. The six assembled studies mix goth, woodland, cozy, vivid and fantasy choices. These are a bounded coordinated pilot, not completed production collections or meaningful-variety certification.

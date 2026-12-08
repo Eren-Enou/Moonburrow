@@ -1,5 +1,14 @@
 # Permanent Android identity and private backup
 
+## Cross-agent (see AGENT_HANDOFF.md) sandbox/environment requirement (December 8, Claude takeover)
+
+Codex (sandbox_mode workspace-write, Windows sandbox "elevated") and Claude Code (its own Windows command sandbox) report the same Windows user, USERPROFILE (C:/Users/Aaron) and LOCALAPPDATA (C:/Users/Aaron/AppData/Local), but **do not see the same `%LOCALAPPDATA%/Moonburrow` contents**. From Claude's sandboxed shells the Codex-created `Signing/` directory and Codex's `AgentSession/` lock are absent; the Moonburrow folder contained only the AgentSession that Claude's own hold created. Consequences:
+
+- The OS-lock lease is **not mutually exclusive across Codex and Claude sandboxes**. A Codex orphan holder (`agent_session.py hold --agent codex`, started 10:35 Dec 8, still running after Codex's quota ended) stayed invisible to `status`. The developer confirmed Codex had stopped before Claude took the lease. Until both agents share one view, the human must confirm the other agent has stopped at every handoff; do not rely on `status` alone.
+- `release_signing.ps1 -Action BuildQA/Build/Verify` fails from Claude's sandbox with "No recorded permanent identity". **Never run -Action New** to "fix" this. The documented identity (certificate 83856845…40140a) is believed intact where Codex created it.
+- An out-of-sandbox, read-only existence check was refused by Claude Code's permission policy and was not attempted any other way. To restore permanent-key QA from Claude, the developer must either allow Claude to run the signing/build commands outside its sandbox (a permission rule for those specific commands), or run Verify/BuildQA in an ordinary user terminal (where the real lock and Codex's orphan holder are visible; release it with `release --agent codex --owner-confirmed-stopped` first). Verify the printed fingerprint equals 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a before any install.
+- ADB itself works from Claude's sandbox (the Moto G was listed); only the signing identity is unreachable.
+
 The developer confirmed on December 8, 2026 that a new keystore was needed. A new local identity has been created and verified; it is separate from the existing debug identity. No key or password is in Git, chat, APK resources or the recorded export log.
 
 | Property | Current value |

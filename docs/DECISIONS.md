@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — Keeper schema v3, pinned preview and procedural frame (Claude)
+
+Keepers are a separate atelier.keeper_designs library with a separate draft file rather than a generalized record table: the animal contract keeps working unchanged and the second profile shares only the commit boundary, ownership and draft adapter. Migrations go directly from any validated source to v3 in memory with exact per-version backups. The editor pins its live preview in the sticky action bar because a top preview pushed options off-screen at 540×960. The sanctuary frame is a procedural gold border at a data-defined room position (content/sanctuary_frames.json) so it stays independent of decor slots and guest positions; replaceable by authored frame art later. Version bumped to 0.3.0/code 17 for the schema change.
+
 ## 2026-12-08 — Serialize fresh resource imports and preserve failed streams
 
 Repeated fresh Windows Godot imports failed around font loading (including access violation), while warm imports/runtime checks passed. Disable project editor/import/use_multiple_threads as a conservative build workaround; [Godot's 4.5 ProjectSettings reference](https://docs.godotengine.org/en/4.5/classes/class_projectsettings.html#class-projectsettings-property-editor-import-use-multiple-threads) confirms that this controls parallel resource import. Two separate fresh serialized QA19/QA20 import/export runs completed cleanly. This is observed mitigation, not a proven engine root-cause fix or runtime threading change. The signing helper now writes redacted import/export streams before throwing on nonzero native exits, with concise failure paths; two synthetic-secret tests cover success/failure logs without accessing real credentials. Documentation review PNGs are excluded from Godot import via .gdignore.

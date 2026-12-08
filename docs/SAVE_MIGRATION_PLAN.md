@@ -1,5 +1,7 @@
 # Expanded save and migration plan
 
+**Schema v3 implemented (0.3.0, host-tested).** VERSION 3 adds atelier.keeper_designs and atelier.portrait_displays. MoonSaveStore.valid_version(data, N) validates each source schema exactly; migrated() is a pure in-memory transform from v1 or v2 and returns current-version documents untouched. The first committed write stores exact source bytes as .v1-original or .v2-original (fails closed if a different backup exists). Native QA v2→v3 on the phone is pending signing access.
+
 ## Amended Keeper requirements — next migration, not implemented
 
 Actual QA18 now contains schema2 animal designs and a display; main remains complete schema1. Preserve both genuine sources. Next Keeper schema should add separate atelier.keeper_designs/portrait_displays and optional bounded notes through explicit v1→v2→v3 transforms; do not reinterpret atelier.designs or existing guest references. Keep atelier.unlocked as the canonical entitlement set, validated against actual content, with separate profile-specific art IDs mapping to shared entitlements where appropriate. Avoid duplicate writable ownership/maps.

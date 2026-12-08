@@ -26,11 +26,11 @@ Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality an
 - [x] Reconcile amendment throughout shared instructions, contracts, architecture, saves, assets, roadmap and acceptance.
 - [x] Establish a distinct original shoulder-up Keeper portrait base/compositor with data-defined layers/overrides, profile-specific anatomy and actual measured art anchors (portrait192 headless/196 native; pilot review still pending).
 - [x] Produce a small coordinated pilot: meaningful hair silhouettes/front/rear/fringe choices, primary/secondary masks, independent eyes/expressions/skin, several outfits/accessories/fantasy options/backgrounds. Preserve editable source/provenance; no private art/photo copying.
-- [ ] Present assembled contact sheet, layer/alignment and literal phone previews; obtain coordinated art-direction review before mass production. Keep this gate pending until actual feedback.
-- [ ] Extend shared record/draft/ownership infrastructure incrementally; keep animal and Keeper appearance contracts distinct. Implement explicit v1/v2 migration and exact source backups before VERSION changes.
-- [ ] Deliver primary Keeper editor/Sketchbook with independent A/B characters, optional notes, live preview, Undo/Cancel/recovery, edit/duplicate/confirmed delete and generated portrait previews.
-- [ ] Connect one permanently earned reusable cosmetic and an appropriate framed sanctuary portrait display, preserving authored discoveries, decor and animal guest references.
-- [ ] Prove actual Moto G touch/keyboard/scroll/Back, layer/color isolation, repeated edits/thumbnails, lifecycle/process death, v1/v2 updates and measured memory/frame behavior; preserve offline operation.
+- [ ] Present assembled contact sheet, layer/alignment and literal phone previews; obtain coordinated art-direction review before mass production. Keep this gate pending until actual feedback. (Presented to the developer Dec 8 with specific questions; awaiting answers.)
+- [x] Extend shared record/draft/ownership infrastructure incrementally; keep animal and Keeper appearance contracts distinct. Implement explicit v1/v2 migration and exact source backups before VERSION changes. (Schema v3, 2b65169; host-tested on genuine v1 and actual native v2 fixtures.)
+- [x] Deliver primary Keeper editor/Sketchbook with independent A/B characters, optional notes, live preview, Undo/Cancel/recovery, edit/duplicate/confirmed delete and generated portrait previews. (Host + native desktop; phone pending.)
+- [x] Connect one permanently earned reusable cosmetic and an appropriate framed sanctuary portrait display, preserving authored discoveries, decor and animal guest references. (Crescent keepsake via pantry craft; candlelit frame; host-tested.)
+- [ ] (Blocked: permanent signing identity unreachable from Claude's sandbox — see AGENT_HANDOFF.md; driver tools/android_keeper_sketchbook_qa.py is ready.) Prove actual Moto G touch/keyboard/scroll/Back, layer/color isolation, repeated edits/thumbnails, lifecycle/process death, v1/v2 updates and measured memory/frame behavior; preserve offline operation.
 - [ ] Provide a stable playable review build and human creative session, then expand coordinated content when it adds value safely.
 
 ## Scope and release gates

@@ -1,5 +1,7 @@
 # Development roadmap
 
+Saved Keeper slice (schema v3, editor/Sketchbook, earned keepsake, framed display) is implemented and host/desktop validated at 0.3.0. Next: restore signing access, QA21 install over QA20 and run tools/android_keeper_sketchbook_qa.py (actual v2→v3, real input, lifecycle, memory); then a playable review build for the developer's creative session. Art expansion still waits for coordinated review answers.
+
 Primary portrait source/Android study is ready for coordinated art review: six assembled looks, actual phone color isolation, bounded repeated-view/lifecycle and exact-hash QA updates now pass (KEEPER_PORTRAIT_PILOT.md/ANDROID_QA.md). Do not infer the saved Keeper workflow or human approval. Next independent engineering: shared record/draft adapter, explicit source-v1/v2 migration and primary editor/Sketchbook; asset expansion waits for actual art feedback. Byte-proven synthetic v1/v2 fixtures and41host/portrait192/fixture19 checks are available.
 
 Primary portrait pilot progress: distinct definitions/compositor and coordinated original source set are implemented, with six assembled looks and published review studies in KEEPER_PORTRAIT_PILOT.md. Host/native desktop checks pass; actual phone preview and human art review are next. Keeper records/editor/notes, next-version migration and actual framed display remain unimplemented; animal schema/state remain intact. No mass art expansion is authorized by technical tests alone.
