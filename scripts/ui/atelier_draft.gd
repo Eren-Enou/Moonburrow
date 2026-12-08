@@ -25,6 +25,7 @@ func dirty() -> bool:
 	return not value.is_empty() and baseline != snapshot()
 
 func change(appearance: Dictionary) -> void:
+	if appearance == value.appearance: return
 	history.append(value.duplicate(true))
 	if history.size() > 20: history.pop_front()
 	value.appearance = appearance.duplicate(true)

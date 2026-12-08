@@ -130,7 +130,12 @@ func editor() -> void:
 				for palette in domain.registry.data.palettes:
 					var selected: bool = JSON.stringify(appearance[channel]) == JSON.stringify(palette.rgba)
 					var swatch := button(("✓ " if selected else "") + palette.name, channel + "_" + palette.id, choose.bind(channel, palette.rgba))
-					swatch.add_theme_color_override("font_color", Color(palette.rgba[0], palette.rgba[1], palette.rgba[2]))
+					var chip := ColorRect.new()
+					chip.color = Color(palette.rgba[0], palette.rgba[1], palette.rgba[2])
+					chip.position = Vector2(12, 27)
+					chip.size = Vector2(18, 18)
+					chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					swatch.add_child(chip)
 					colors.add_child(swatch)
 		"Eyes":
 			for eyes in domain.registry.data.eyes:

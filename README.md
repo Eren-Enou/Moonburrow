@@ -1,6 +1,6 @@
 # Moonburrow
 
-**Development source: 0.2.0 Atelier candidate (schema2).** The connected editor/library, recoverable drafts, earned reusable accessory/project, linked sanctuary display and optional curious cat are implemented and host-tested. APK/native acceptance is in progress; the last known-good installed artifacts described below remain 0.1.13 until the next build-verification checkpoint. Follow docs/CURRENT_GOAL.md and AGENT_HANDOFF.md on feat/keepers-atelier; main remains outdated.
+**Development source: 0.2.1 Atelier candidate (schema2).** The connected editor/library, recoverable drafts, earned reusable accessory/project, linked sanctuary display and optional curious cat are implemented and host-tested. APK/native acceptance is in progress; the protected main phone remains 0.1.13 and the isolated QA fixture is being tested. Follow docs/CURRENT_GOAL.md and AGENT_HANDOFF.md on feat/keepers-atelier; main remains outdated.
 
 An offline, gothic-cute magical sanctuary and personal Christmas gift for December 25, 2026. The expanded direction connects familiar companionship, character creation, expressive fashion, decorating, crafting and discovery. It builds on the existing merge game.
 

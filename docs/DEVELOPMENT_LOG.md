@@ -1,5 +1,9 @@
 # Development log
 
+## December 8, 2026 — Repeated editor refresh correction (0.2.1 source)
+
+Real QA17 taps entered PilotLop and selected lop/split/sage/lilac/star. Automation could not find later stable control names because hidden queue-free sibling names caused automatic replacement names on rerender; the draft/committed v1 remained intact. Retire old direct sibling names before deferred deletion. An initial detach approach triggered existing bound-tween checks and was replaced, not shipped. Repeated-refresh regression and full headless suite pass (39 host, UI19); native UI19/effects150 pass. Repeated selection no longer consumes Undo history. Palette labels keep readable default text with color chips, and fur shader applies source tint/modulation once. Source version0.2.1/code16, next QA18; Android recovery/update validation remains in progress.
+
 ## December 8, 2026 — Native QA diagnostics and build reporting fixes
 
 0.2.0 QA16 installed/launched with original QA/main saves intact, but Android truncated the larger diagnostic JSON line. Implemented bounded numbered base64 transport, strict complete-sequence/Unicode handling and a hash-only QA16 compatibility prefix; corrected legacy version numeric normalization. Added two host tests (39 now pass) and reporter parse check. Get-FileHash was unavailable only at the end of an otherwise signed/audited QA16 export; changed final checksum reporting to streamed .NET SHA-256. QA17 build completed exit0, installed and retained exact v1 QA hashes/main bytes. One fresh import had Unicode/font errors and was stopped; fresh retry passed, root cause remains open. Actual input/migration/draft testing is underway; no expanded completion claim yet.

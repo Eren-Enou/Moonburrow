@@ -171,9 +171,13 @@ func build_shell() -> void:
 func clear_content() -> void:
 	for child in content.get_children():
 		child.hide()
+		# Release stable sibling names immediately, while keeping bound tweens
+		# in-tree until deferred deletion completes after the current signal.
+		child.name = "Retired_" + str(child.get_instance_id())
 		child.queue_free()
 	for child in action_bar.get_children():
 		child.hide()
+		child.name = "Retired_" + str(child.get_instance_id())
 		child.queue_free()
 
 func show_page(destination: String, preserve_scroll: bool = false) -> void:

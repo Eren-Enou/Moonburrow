@@ -21,6 +21,7 @@ class AtelierQA:
 
     def snapshot(self, label=None):
         event = self.qa.oracle()
+        (self.output/'latest-oracle.json').write_text(json.dumps(event, indent=2)+'\n', encoding='utf-8')
         if label:
             if not re.fullmatch(r'[a-zA-Z0-9_-]+', label): raise ValueError('Plain evidence label required')
             (self.output/(label+'.json')).write_text(json.dumps(event, indent=2)+'\n', encoding='utf-8')
@@ -50,6 +51,7 @@ class AtelierQA:
         time.sleep(.65)
         self.qa.guard_main()
         self.steps.append(dict(name=name, text=text))
+        self.record_steps()
         return self.snapshot()
 
     def name(self, title):
