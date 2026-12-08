@@ -17,6 +17,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'org.moonburrow.sanctuary'
+QA_PACKAGE = 'org.moonburrow.sanctuary.qa'
 ACTIVITY = PACKAGE+'/com.godot.game.GodotApp'
 ADB = ROOT/'.tools/android-sdk/platform-tools/adb.exe'
 
@@ -31,7 +32,11 @@ def host(*args, binary=False, input_text=None):
 
 
 class Device:
-    def __init__(self, serial=None):
+    def __init__(self, serial=None, package=PACKAGE):
+        if package not in (PACKAGE, QA_PACKAGE):
+            raise RuntimeError('Only the main and explicitly isolated Moonburrow QA packages are authorized')
+        self.package = package
+        self.activity = package+'/com.godot.game.GodotApp'
         if not serial:
             ready = []
             for attempt in range(4):
@@ -58,7 +63,7 @@ class Device:
         return self.adb('shell',*args)
 
     def pid(self):
-        result = subprocess.run([str(ADB),'-s',self.serial,'shell','pidof',PACKAGE],capture_output=True,text=True)
+        result = subprocess.run([str(ADB),'-s',self.serial,'shell','pidof',self.package],capture_output=True,text=True)
         value = result.stdout.strip()
         if result.returncode == 1 and not value:
             return None # Android pidof uses exit 1 for an absent app process.
@@ -68,7 +73,8 @@ class Device:
 
     def foreground(self):
         text = self.shell('dumpsys','activity','activities')
-        if not any(PACKAGE in line and re.search(r'(?:topResumedActivity|mResumedActivity|ResumedActivity)\s*[:=]',line)
+        activity_pattern = r'(?<![\w.])'+re.escape(self.package)+r'/'
+        if not any(re.search(activity_pattern,line) and re.search(r'(?:topResumedActivity|mResumedActivity|ResumedActivity)\s*[:=]',line)
                 for line in text.splitlines()):
             raise RuntimeError('Moonburrow is not foreground; refusing capture/input of another app.')
         policy = self.shell('dumpsys','window','policy')
@@ -77,11 +83,13 @@ class Device:
 
     def save_bytes(self):
         # Only the named Moonburrow save inside its own debuggable sandbox.
-        found = self.shell('run-as',PACKAGE,'find','files','-maxdepth','4','-name','moonburrow.json').splitlines()
+        if self.package != PACKAGE:
+            raise RuntimeError('Non-debuggable isolated QA uses its test-only save oracle, not run-as')
+        found = self.shell('run-as',self.package,'find','files','-maxdepth','4','-name','moonburrow.json').splitlines()
         if not found: return None
         if len(found) != 1 or not re.fullmatch(r'files/[\w./-]*moonburrow\.json',found[0]):
             raise RuntimeError('Unexpected Moonburrow save path; inspect app-specific sandbox before proceeding.')
-        return self.adb('exec-out','run-as',PACKAGE,'cat',found[0],binary=True)
+        return self.adb('exec-out','run-as',self.package,'cat',found[0],binary=True)
 
     def inspect(self):
         props = {key:self.shell('getprop',key).strip() for key in [

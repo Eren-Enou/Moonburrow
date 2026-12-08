@@ -48,3 +48,7 @@ Existing app.gd mutates domain memory before save(); a failed write warns but do
 Default migrated presentation remains the original room/collection. New render/cache data is derived, not save truth. Missing visual resources need safe fallback without erasing user choices; malformed economic references retain strict protection. No cloud, ECS, new engine, skeletal conversion of all current art or free-physics furniture framework is required.
 
 Host-only release_signing.ps1 uses private local material and creates inspected candidates; it is not an app/runtime dependency. Main Android package/signature chains and app-scoped test boundaries remain protected. Keep future fresh review fixtures isolated from the complete physical baseline.
+
+## Test-only release boundary
+
+BuildQA stages tracked production inputs into a separate ignored project/package and adds tests/android_release_qa_entry.gd only there. The entry instantiates the unchanged main scene and reads committed-file hashes into QA app-PID logs; it has no save-write/grant/reset path. Exact package foreground guards isolate main and QA, with the original main save protected by byte comparisons. Normal Build excludes this entry/feature, verified in actual APK resources/project. This is host/test infrastructure, not an expansion architecture or player save-export feature. See ANDROID_RELEASE_QA.md; diagnostic polling is not a shipping-performance benchmark.

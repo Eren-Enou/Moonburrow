@@ -55,6 +55,10 @@ The probe permits only bounded tap plans, uses foreground/keyguard/bounds guards
 
 Limits: serialized input does not prove simultaneous multitouch, human response latency, purchase/craft double-submit, lock/external interruptions or sustained interactive thermal quality. A historical phase label leave-during-feedback overstated its timing: the navigation followed a settle, so the committed profile now calls it return-navigation. Existing native effects tests cover callback cancellation; this follow-up does not invent physical interruption evidence.
 
+## Isolated release-engine follow-up
+
+A separate non-debuggable permanent-key QA package now passes native intro/first familiar/mirror purchase-placement and an actual code 13→14 update retaining both committed-save hashes. Main save bytes remain unchanged, and both apps are stopped. Read [ANDROID_RELEASE_QA.md](ANDROID_RELEASE_QA.md) for the staged read-only reporter, reproducible commands, actual artifacts, lifecycle/host failures and limits. This does not establish the shipping-package transition or expanded-feature acceptance.
+
 ## Timing and sampled performance
 
 Activity start-W: first COLD 1703 ms, later warm-cache COLD 808 ms,0.1.12 COLD 809 ms/HOT 43 ms. These are Activity timings, not interactive-ready/full-game latency.

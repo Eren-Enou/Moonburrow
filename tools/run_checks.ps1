@@ -1,4 +1,4 @@
-param([string]$Godot = '.tools/godot/Godot_v4.5.2-stable_win64_console.exe', [switch]$Render)
+param([string]$Godot = '.tools/godot/Godot_v4.5.2-stable_win64_console.exe', [switch]$Render, [string]$Python = 'python')
 $ErrorActionPreference = 'Stop'
 function Invoke-GodotCheck([string[]]$GodotArgs) {
 	$ErrorActionPreference = 'Continue'
@@ -9,6 +9,20 @@ function Invoke-GodotCheck([string[]]$GodotArgs) {
         throw "Godot check failed (exit $checkExit): $($GodotArgs -join ' ')"
     }
 }
+$null = Get-Command $Python -ErrorAction Stop
+function Invoke-HostSafetyChecks {
+    # unittest writes normal progress to stderr. Windows PowerShell 5 wraps
+    # that as NativeCommandError; decide success from the real exit status.
+    $ErrorActionPreference = 'Continue'
+    $global:LASTEXITCODE = $null
+    $hostCheckOutput = & $Python -m unittest discover -s tests -p 'test_android_*.py' 2>&1
+    $hostCheckExit = $LASTEXITCODE
+    $hostCheckOutput | ForEach-Object { Write-Output $_.ToString() }
+    if ($null -eq $hostCheckExit -or $hostCheckExit -ne 0) {
+        throw "Host Android safety tests failed (exit $hostCheckExit)"
+    }
+}
+Invoke-HostSafetyChecks
 Invoke-GodotCheck @('--headless', '--editor', '--path', '.', '--import')
 foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'baseline_save_test.gd', 'asset_audit.gd', 'input_test.gd', 'touch_scroll_test.gd', 'audio_test.gd', 'audio_compatibility_test.gd', 'back_navigation_test.gd', 'launcher_icon_review.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
@@ -30,4 +44,4 @@ if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/supporting_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/effects_review.gd')
 }
-Write-Output 'All requested Moonburrow checks passed without Godot error logs.'
+Write-Output 'All requested Moonburrow checks and host Android safety tests passed without Godot error logs.'

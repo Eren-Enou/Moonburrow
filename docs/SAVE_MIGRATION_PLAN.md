@@ -50,3 +50,7 @@ Distinguish a missing image from an invalid economic ID. Preserve shipped defini
 - Permanent-signature update acceptance separately; the new permanent signer is different from the installed debug key. Follow RELEASE_SIGNING.md and a non-destructive QA/explicitly approved transition plan.
 
 The existing future-version guard is a protection mechanism, not a completed migration system. The migration cannot be called finished from serialization tests alone.
+
+## Available isolated release chain
+
+Original-alpha schema-1 native first-loop and same-permanent-key QA update now pass in a separate package with committed-file byte/semantic hash observation, while main complete-v1 bytes stay intact. See ANDROID_RELEASE_QA.md. This is not a v1→v2 migration test or the final shipping package. Normal post-load saving can rewrite numeric serialization without semantic change; preserve original migration bytes deliberately, while checking subsequent gameplay/lifecycle semantics. Fresh expanded fixtures, failure injection and actual complete-main-save migration remain required.

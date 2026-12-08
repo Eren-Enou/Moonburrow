@@ -1,11 +1,12 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory=$true)][ValidateSet('New','Verify','Backup','Build')][string]$Action,
+    [Parameter(Mandatory=$true)][ValidateSet('New','Verify','Backup','Build','BuildQA')][string]$Action,
     [string]$SigningDirectory=(Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Moonburrow/Signing'),
     [string]$JavaHome=$env:JAVA_HOME,
     [string]$BackupDirectory,
     [Security.SecureString]$BackupPassword,
-    [string]$OutputApk
+    [string]$OutputApk,
+    [ValidateRange(0,2000000000)][int]$QaVersionCode=0
 )
 $ErrorActionPreference='Stop'
 if([Environment]::OSVersion.Platform -ne 'Win32NT'){throw 'This local secret store uses Windows current-user DPAPI.'}
@@ -126,7 +127,30 @@ try {
         Write-NewText (Join-Path $backup 'README.txt') ("Moonburrow permanent signing backup`nAlias: $($identity.alias)`nCertificate SHA-256: $($identity.certificate_sha256)`nPKCS12; store and key password are the recovery password you chose. Keep that password separately. This copy does not require this computer's DPAPI. Store a verified copy on separate private media before release.`n")
         Write-Output 'Portable key copy and private-key access verified. No recovery password stored. Separate-media backup remains your responsibility.'
     }
-    if($Action -eq 'Build'){
+    if($Action -in @('Build','BuildQA')){
+        $moonBuildProject=$moonRoot
+        $moonBuildPreset='Android'
+        $moonExpectedPackage='org.moonburrow.sanctuary'
+        $moonExportLog=Join-Path $moonRoot '.tools/release-export.log'
+        if($Action -eq 'BuildQA'){
+            $moonQaStamp=[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fffffff')
+            $moonStage=Join-Path $moonRoot ('.tools/android-release-qa/stage-'+$moonQaStamp)
+            $moonPython=(Get-Command python -ErrorAction Stop).Source
+            $moonStageArgs=@((Join-Path $moonRoot 'tools/stage_android_release_qa.py'),'--output',$moonStage)
+            if($QaVersionCode -gt 0){$moonStageArgs+=@('--version-code',"$QaVersionCode")}
+            $moonStageResult=Invoke-PrivateProgram $moonPython $moonStageArgs
+            $moonStageInfo=$moonStageResult | ConvertFrom-Json
+            if($moonStageInfo.package -ne 'org.moonburrow.sanctuary.qa' -or $moonStageInfo.project -ne $moonStage){throw 'Unexpected isolated QA staging result.'}
+            $moonBuildProject=$moonStage
+            $moonBuildPreset='Android Physical QA'
+            $moonExpectedPackage='org.moonburrow.sanctuary.qa'
+            $moonExportLog=Join-Path $moonRoot ('.tools/release-qa-export-'+$moonQaStamp+'.log')
+            if(-not $OutputApk){
+                $moonQaVersionName=[regex]::Replace($moonStageInfo.version_name,'[^A-Za-z0-9._-]','_')
+                $OutputApk=Join-Path $moonRoot ("build/release-qa/moonburrow-$moonQaVersionName-qa-$($moonStageInfo.version_code).apk")
+            }
+            if(Test-Path -LiteralPath $OutputApk){throw 'Refusing to overwrite an isolated QA artifact; choose a new output path.'}
+        }
         [Environment]::SetEnvironmentVariable('GODOT_ANDROID_KEYSTORE_RELEASE_PATH',$moonKeystore,'Process')
         [Environment]::SetEnvironmentVariable('GODOT_ANDROID_KEYSTORE_RELEASE_USER',$identity.alias,'Process')
         [Environment]::SetEnvironmentVariable('GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD',$moonPassword,'Process')
@@ -135,8 +159,15 @@ try {
         if([IO.Path]::GetExtension($OutputApk) -ne '.apk'){throw 'Release output must be an APK.'}
         $null=[IO.Directory]::CreateDirectory((Split-Path $OutputApk -Parent))
         $godot=Join-Path $moonRoot '.tools/godot/Godot_v4.5.2-stable_win64_console.exe'
-        $log=Invoke-PrivateProgram $godot @('--headless','--path',$moonRoot,'--export-release','Android',$OutputApk)
-        [IO.File]::WriteAllText((Join-Path $moonRoot '.tools/release-export.log'),$log,[Text.UTF8Encoding]::new($false))
+        if($Action -eq 'BuildQA'){
+            # Import a fresh copied project to completion before exporting it.
+            # Keep each redacted log; a failed importer must stop the build.
+            $moonImportLog=Invoke-PrivateProgram $godot @('--headless','--editor','--path',$moonBuildProject,'--import')
+            [IO.File]::WriteAllText((Join-Path $moonRoot ('.tools/release-qa-import-'+$moonQaStamp+'.log')),$moonImportLog,[Text.UTF8Encoding]::new($false))
+            if($moonImportLog -match 'ERROR:|Parse Error'){throw 'QA import reported errors; inspect the redacted local log.'}
+        }
+        $log=Invoke-PrivateProgram $godot @('--headless','--path',$moonBuildProject,'--export-release',$moonBuildPreset,$OutputApk)
+        [IO.File]::WriteAllText($moonExportLog,$log,[Text.UTF8Encoding]::new($false))
         if($log -match 'ERROR:|Export failed'){throw 'Release export reported errors; inspect the redacted local log.'}
         $signer=Join-Path $moonRoot '.tools/android-sdk/build-tools/35.0.0/apksigner.bat'
         $audit=Invoke-PrivateProgram $signer @('verify','--verbose','--print-certs',$OutputApk)
@@ -144,10 +175,11 @@ try {
         if(-not $match.Success -or $match.Groups[1].Value.ToLowerInvariant() -ne $identity.certificate_sha256){throw 'APK is not signed by the permanent identity.'}
         if($audit -notmatch 'Verified using v2 scheme .*: true' -or $audit -notmatch 'Verified using v3 scheme .*: true'){throw 'APK v2/v3 signature verification did not pass.'}
         $badging=Invoke-PrivateProgram (Join-Path $moonRoot '.tools/android-sdk/build-tools/35.0.0/aapt.exe') @('dump','badging',$OutputApk)
-        if($badging -notmatch "^package: name='org.moonburrow.sanctuary'" -or $badging -match 'application-debuggable'){throw 'Unexpected package identity or a debuggable release APK.'}
+        if($badging -notmatch ("^package: name='"+[regex]::Escape($moonExpectedPackage)+"'") -or $badging -match 'application-debuggable'){throw 'Unexpected package identity or a debuggable release APK.'}
         $permissions=[regex]::Matches($badging,"uses-permission: name='([^']+)'")
         if($permissions.Count -ne 1 -or $permissions[0].Groups[1].Value -ne 'android.permission.VIBRATE'){throw 'Unexpected release permissions.'}
         Write-Output "Signed development candidate: $OutputApk"
+        if($Action -eq 'BuildQA'){Write-Output 'Isolated QA package with read-only test instrumentation; production project is unchanged.'}
         Write-Output "APK SHA-256: $((Get-FileHash -LiteralPath $OutputApk -Algorithm SHA256).Hash.ToLowerInvariant())"
         Write-Output 'No installation or release publication performed; human QA/backup/update acceptance remain separate.'
     }

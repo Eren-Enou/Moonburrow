@@ -52,3 +52,9 @@ Permanent-signature physical installation/update acceptance remains open. Use an
 ## Executed checks
 
 New identity generation, DPAPI unwrap/private-key verification, RSA candidate signing and v2/v3/package/non-debuggable/minimal-permission checks pass. Verify runs under PowerShell 7 and Windows PowerShell 5. Existing-key New refusal preserves exact keystore/protected-password bytes; a repository destination is rejected before creation. Restricted ACL and caller-environment restoration pass. The export log was checked in memory against the actual password without printing it. P12/PFX/DPAPI/key files are ignored as additional protection. Portable backup and permanent-signature device/update checks remain unverified.
+
+## Executed isolated physical chain
+
+`-Action BuildQA` now builds a separate non-debuggable ARM org.moonburrow.sanctuary.qa with the existing key, without editing production project/presets. Its staged test-only reporter observes committed-save hashes. Actual fresh native first-loop/decor and code 13→14 same-key update retain progress while the original main debug save is byte-identical. Default version metadata comes from production; use a higher explicit -QaVersionCode for updates and a new output path to preserve prior artifacts. Native scheme/fingerprint/package/permission/resource isolation checks pass. See [ANDROID_RELEASE_QA.md](ANDROID_RELEASE_QA.md).
+
+This closes the isolated permanent-key release-engine/update test, **not** the final shipping-package install/update, portable recovery backup or human gift acceptance. The stable-package signed candidates remain uninstalled; no debug signer rotation, main uninstall or data clear occurred. The initial host font-import crash and normal-save byte rewrite are retained with their corrected test scope rather than reported as clean passes.

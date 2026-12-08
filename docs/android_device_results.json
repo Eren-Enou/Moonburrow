@@ -189,5 +189,76 @@
     "final_save_byte_equal": true,
     "own_app_stopped": true,
     "limits": "Serialized ADB taps, not simultaneous multitouch or human input latency. Raw reports retain a visual-review gate; navigation phase formerly named leave-during-feedback does not prove an interruption during a live animation. Tracked profile uses the accurate label return-navigation. No purchase/craft double-submit or lock/external-interruption claim."
+  },
+  "isolated_release_qa": {
+    "date_utc": "2026-12-08",
+    "game_version": "0.1.12",
+    "package": "org.moonburrow.sanctuary.qa",
+    "certificate_sha256": "83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a",
+    "non_debuggable": true,
+    "engine_debug": false,
+    "builds": [
+      {
+        "version_code": 13,
+        "bytes": 66052076,
+        "sha256": "8e11c0cf81d51c33d986c277a5c2cef7833a57ebabffd5af0b291de2ad76188a"
+      },
+      {
+        "version_code": 14,
+        "bytes": 66052076,
+        "sha256": "842daf04003c98fae000bc4458128540fb845266da3e5dafa9c5ff2e3fd5f275"
+      }
+    ],
+    "first_loop": "Real intro/guide/forage/merge/store/brew/altar reaches Button and 25 Dust; real mirror buy/place leaves 10 Dust",
+    "fixture": {
+      "familiars": [
+        "button"
+      ],
+      "dust": 10.0,
+      "recipes": [
+        "clover_biscuit"
+      ],
+      "milestones": [
+        "sanctuary_0",
+        "sanctuary_1"
+      ],
+      "owned_decor": [
+        "crescent_mirror"
+      ],
+      "placements": {
+        "wall": "crescent_mirror"
+      },
+      "tutorial": 6.0,
+      "settings": {
+        "ambience": 0.25,
+        "haptics": false,
+        "music": 0.45,
+        "reduced_motion": false,
+        "sfx": 0.65
+      },
+      "board_occupied": 0
+    },
+    "update": "Actual same-permanent-key non-destructive install-r 13 to 14; committed-file semantic and byte hashes both equal",
+    "pre_post_update_semantic_sha256": "3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34",
+    "pre_post_update_byte_sha256": "609f02e640174be08e6c921ed3cf753b0cf9f0c723cd46d323f40c191c099420",
+    "lifecycle": {
+      "qa_semantic_sha256": "3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34",
+      "qa_byte_sha256": "3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34",
+      "home_resume_same_pid": true,
+      "home_resume_semantic_state_retained": true,
+      "normal_save_rewrites_bytes": true,
+      "force_stop_absent_and_restart_retained": true,
+      "main_foreground_guard_rejects_qa": true,
+      "main_save_byte_equal": true,
+      "main_sha256": "4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76",
+      "both_apps_stopped": true,
+      "final_app_script_fatal_markers": false,
+      "back_two_events_retained_process_and_save": true
+    },
+    "oracle": "Staged test-only read-only file reporter in app-PID logs; never writes/grants/resets; not shipped in normal package",
+    "normal_build_regression": "Signed main candidate exports and audits; qa_runtime resources/QA feature absent, not installed",
+    "host_checks": "25 host-only tests (16 isolation + 9 passive input); final PowerShell 5 headless wrapper and all existing Godot checks pass; no blanket full -Render rerun",
+    "host_failure": "First code-14 fresh combined import/export exited 0xC0000005 during font import; separate import/export subsequently passes. Root cause unresolved; logs/stage preserved.",
+    "limits": "Isolated instrumented release engine and update chain, not final shipping-package transition, expanded migration, performance benchmark or human gift acceptance. Normal focus-loss save can rewrite bytes without semantic change."
   }
 }

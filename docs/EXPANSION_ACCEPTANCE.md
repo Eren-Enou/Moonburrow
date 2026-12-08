@@ -30,7 +30,7 @@ S1–S8 and S10 are required technical slice gates. S9 is required before large 
 
 ## Physical Moto G route
 
-Preserve the complete main-phone original save and fixture. Test fresh-user paths in an explicitly isolated Moonburrow review profile/package; do not reset the main state to create screenshots. The isolation method is a small new tooling requirement, not an existing capability. Keep debug fixtures inaccessible in the gift export.
+Preserve the complete main-phone original save and fixture. Test fresh-user paths in an explicitly isolated Moonburrow review profile/package; do not reset the main state to create screenshots. An isolated non-debuggable release-QA package and committed-file hash reporter now exist for original-alpha testing (ANDROID_RELEASE_QA.md). Fresh expanded-review fixture provisioning and all Atelier cases remain future work; no expanded acceptance is implied. Keep debug fixtures inaccessible in the gift export.
 
 1. Verify authorized model, current transport/package/build and snapshot relevant app state. Use dynamic mDNS/explicit serial, never fixed IP/port or stored pairing codes.
 2. Upgrade the complete v1 state non-destructively within the same signing chain; compare all old progress, then use the new library.

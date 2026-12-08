@@ -41,3 +41,9 @@ Tag `baseline/original-alpha-0.1.12` resolves to `8dcbdb5a06b36ff9e9858ce4210e56
 ## Original-alpha passive-input follow-up
 
 The unchanged installed 0.1.12 subsequently passed two 74-tap guarded navigation/familiar runs, six total Home/resume + force-stop/restart cycles, and a 12-tap modal shielding case. Exact complete state and final save bytes are retained; app-specific logs in the logged repeat/final modal check have no script/fatal markers. ANDROID_QA.md records methods, visual sampling and limits. This adds QA tooling/evidence only: preserved artifact hashes, production source/assets and the original baseline tag remain unchanged; no new export or release approval is claimed.
+
+## Isolated permanent-signature QA artifacts
+
+The ARM non-debuggable QA package uses org.moonburrow.sanctuary.qa and the permanent certificate; actual native first loop and code 13→14 update retention pass. It contains only a staged read-only save-hash reporter beyond the unchanged game. Main data/baseline artifacts remain intact. [ANDROID_RELEASE_QA.md](ANDROID_RELEASE_QA.md) records exact sizes/hashes, source staging, audits, host failure and sampling/acceptance limits.
+
+Normal Build regression output `build/signing-verification/main-after-qa-refactor.apk` is 66,047,621 bytes / SHA-256 `980d6557595484f6db4bf9cb48193875e1a0fbdd01ccc70e00d8f8f4346d9607`; v2/v3/permanent certificate/stable main package/non-debuggable/VIBRATE-only checks pass. Its actual ZIP/project has no QA entry resources or QA feature flag. It is not installed or published. The prior known-good copies/hashes stay authoritative for the preserved original alpha.

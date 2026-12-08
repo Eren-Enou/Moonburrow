@@ -32,7 +32,7 @@ powershell -File tools/run_checks.ps1
 powershell -File tools/run_checks.ps1 -Render
 ```
 
-The wrapper imports and runs isolated domain/save/input/asset checks, failing on Godot errors or nonzero exits. `-Render` opens native visual/input windows. Captures go into ignored test-results directories. It does not replace physical Android or human testing. See [testing procedures and actual results](docs/TESTING.md).
+Python 3.9+ is required for the host-only Android safety tests. The wrapper runs those tests, then imports and runs isolated domain/save/input/asset checks, failing on Godot errors or nonzero exits. `-Render` opens native visual/input windows. Captures go into ignored test-results directories. It does not replace physical Android or human testing. See [testing procedures and actual results](docs/TESTING.md).
 
 ## Android and protected baseline
 
@@ -40,7 +40,7 @@ The known-good debug APK is `build/moonburrow-debug.apk`. Wireless ADB is the cu
 
 Git tag [`baseline/original-alpha-0.1.12`](https://github.com/Eren-Enou/Moonburrow/tree/baseline/original-alpha-0.1.12) protects the original implemented alpha and closed current QA cycle. [Baseline record](docs/ORIGINAL_ALPHA_BASELINE.md) and [artifact hashes](docs/original_alpha_baseline.json) identify preserved local builds and the complete v1 save fixture. It is not final release acceptance.
 
-A permanent signing identity now exists privately and an inspected non-debuggable candidate has been exported. Portable recovery backup and actual permanent-signature device/update validation remain pending. Its signer differs from the installed debug build: never uninstall or clear progress to force an update. Follow [signing procedures](docs/RELEASE_SIGNING.md). No gift release has been published.
+A permanent signing identity now exists privately and an inspected non-debuggable candidate has been exported. A separate non-debuggable permanent-signature QA package now passes the first familiar/decor loop and same-key update retention; see [isolated release QA](docs/ANDROID_RELEASE_QA.md). Portable recovery backup and actual shipping-package device/update acceptance remain pending. Its signer differs from the installed debug build: never uninstall or clear progress to force an update. Follow [signing procedures](docs/RELEASE_SIGNING.md). No gift release has been published.
 
 ## Project guide
 

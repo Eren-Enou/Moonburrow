@@ -28,7 +28,8 @@ Do not claim mobile or release verification from headless tests. No optional exp
 - [x] Permanent identity created privately and private-key access verified; no secrets committed.
 - [x] Non-debuggable permanently signed development candidate exported and inspected.
 - [ ] User-chosen portable backup, separate-media copy and independent recovery verification.
-- [ ] Actual permanently signed device install/update while preserving the existing debug test progress.
+- [x] Isolated non-debuggable permanent-key QA install/first loop and compatible update retain QA save and main debug progress.
+- [ ] Actual final shipping-package installation/update accepted; isolated QA does not close this gate.
 
 The final-build gates above remain open until tested on the accepted gift artifact. The expanded roadmap is proposed in EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md. Review must precede major implementation/content production; the tagged baseline does not satisfy the expanded gift scope.
 

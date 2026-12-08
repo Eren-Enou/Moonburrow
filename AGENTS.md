@@ -44,3 +44,8 @@ The current milestone is design reconciliation/preparation. The developer explic
 Keep authored familiar ownership/rewards separate from custom design instances and optional residents. Preserve all v1 progress/bytes through explicit migrations. Current accessories are baked into sprites; no detachable-layer claims without actual parts/anchors. Reported art-method preferences require honest provenance; no personal-art/photo reproduction/upload/training or identifying reference material in Git.
 
 Cockatiel gift inclusion requires individual developer approval of the actual art/motion/introduction. Concept intent/general provisional approvals do not enable it. Keep it absent/disabled in release otherwise; neutral grey/yellow/orange/white social companion, no assumed name/private story or forced reveal. No routine per-asset approval bottleneck is added for ordinary reviewed content.
+
+
+## Isolated release-engine QA
+
+Use tools/release_signing.ps1 BuildQA and docs/ANDROID_RELEASE_QA.md for the separate org.moonburrow.sanctuary.qa package. Stage tracked production inputs under ignored .tools; never mutate the production project/presets to build a fixture. The test-only reporter reads committed QA save hashes and must remain absent from normal gift exports. Never use the main package as a release fixture or replace its different-signer debug installation. Package foreground guards must match the exact package/activity boundary, not a shared name prefix. Keep diagnostic polling separate from shipping-performance claims. run_checks.ps1 includes host-only device-safety tests and requires Python 3.9+; these tests never contact ADB. A passing isolated permanent-key chain does not close shipping-package, portable backup or human acceptance gates.
