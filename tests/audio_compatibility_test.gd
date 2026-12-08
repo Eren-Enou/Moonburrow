@@ -19,20 +19,22 @@ func _initialize() -> void:
 	var expected: Dictionary = JSON.parse_string(original)
 	var catalog := MoonCatalog.new()
 	var path := "user://test-audio-compatibility.json"
-	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(path+suffix)
+	for suffix in ["", ".bak", ".tmp", ".v1-original"]: DirAccess.remove_absolute(path+suffix)
 	put(path,original)
 	var store := MoonSaveStore.new(catalog,path)
-	check(store.valid(expected),"previous v1 structure without ambience remains valid")
+	check(store.valid_source(expected),"previous v1 structure without ambience remains a valid migration source")
 	var state := store.load_state()
 	check(state.value.settings.ambience == 0.0,"existing players get silent ambience")
 	check(FileAccess.get_file_as_string(path) == original,"loading never rewrites original bytes")
 	var before: Dictionary = expected.duplicate(true)
 	expected.settings.ambience = 0.0
+	expected.version = 2
+	expected["atelier"] = MoonState.new().value.atelier.duplicate(true)
 	check(state.value == expected,"all legacy board, pantry, offerings, collection, decor, settings and progress survive")
 	check(store.save(state),"normalized old state saves successfully on next meaningful write")
 	check(FileAccess.get_file_as_string(path+".bak") == original,"backup retains exact legacy source bytes")
-	check(store.read_file(path) == expected,"only optional ambience setting is added")
-	check(MoonState.VERSION == 1,"additive optional setting does not invent a historic schema migration")
+	check(store.read_file(path) == JSON.parse_string(JSON.stringify(expected)),"only explicit Atelier migration and optional silent ambience are added")
+	check(MoonState.VERSION == 2,"Atelier uses explicit v2 migration; ambience remains a silent legacy default")
 	check(MoonState.new().value.settings.ambience == 0.25,"new games get a quiet independent default")
 	state.value.settings.ambience = 0.6
 	check(store.save(state) and store.load_state().value.settings.ambience == 0.6,"explicit ambience level persists")

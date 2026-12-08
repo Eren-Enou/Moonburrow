@@ -43,7 +43,7 @@ Original merge/pantry/craft/collection/decor/Grimoire, story/guide, save protect
 
 Most recent pre-Atelier evidence: full headless suite plus 26 host guards; Grimoire 976 headless/1136 native and packaged-Windows checks, 72 profiles/four locked-card views; offering32/UI20; package52-texture/version/main smoke; real main and permanent-key QA updates/lifecycle/hint inspection. These are scoped results, not human enjoyment/creative approval or a new thermal benchmark. Exact scope/failures: TESTING.md, ANDROID_QA.md, ANDROID_RELEASE_QA.md and BUILD_VERIFICATION.md. The original full-room ten-minute PSS/frame samples remain 0.1.12 evidence.
 
-The foundation now passes 36 host-only tests and the full headless suite. A real second-agent claim is refused; current ownership permits authorized SDK inspection and the complete main save hash remains unchanged. At this checkpoint, **Atelier, migration v2, modular room/display and resident systems are not implemented**. The layered pilot/definitions and migration foundation are next; update this statement as code lands. Do not call proposed acceptance cases passes.
+The foundation passes 36 host-only tests/full headless suite. A real second-agent claim is refused; authorized SDK inspection preserves the main save. Layered pilot is pushed at 0800239. New source now adds explicit schema2 migration and durable Atelier domain commands, with complete-v1/failure/isolation tests; installed APKs are still 0.1.13/schema1. Editor/draft recovery, connected crafting/display and resident behavior are next. Do not call proposed expanded phone acceptance cases passes.
 
 ## Local environment and commands
 

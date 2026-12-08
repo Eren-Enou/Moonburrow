@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — Explicit Atelier state and failure-safe commands
+
+Keep all original save fields and add one bounded Atelier group: independent 32-hex random design IDs, names up to 40 Unicode characters, versioned appearances, permanent earned unlocks, display links, optional project and resident preferences. Free content ownership resolves from definitions. Appearance colors persist opaque RGBA values rather than being reapplied from mutable palette presets. Whole-state validation rejects malformed ownership/compatibility/references; unsupported visual IDs currently protect the save through read-only recovery rather than silently deleting choices. Preserve exact v1 bytes in an independent immutable backup, alongside normal rolling backups. New commands copy, validate and persist before installing state.value, so rejected writes do not spend resources. This is incremental infrastructure; original domain algorithms are preserved.
+
 ## 2026-12-07 — Engine and renderer
 
 Context: empty repository, Android and local Windows iteration. Decision: Godot 4.5.2 standard, Compatibility rendering, native Control UI, portrait 540×960 design canvas. Rationale: stable documented Android support and simple 2D needs. Alternatives: experimental releases, .NET, web wrappers. Consequences: Android SDK 35/JDK 17 tooling, matching export templates, GLES compatibility. Reversible before release with full regression tests. Official references: https://godotengine.org/download/archive/4.5.2-stable/ and https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_android.html.

@@ -17,6 +17,8 @@ Resume from **origin/feat/keepers-atelier**, not main. Before edits, fetch, insp
 - [x] Establish and validate cross-agent handoff/exclusive-session infrastructure before substantial implementation (36 host tests/full headless pass).
 - [ ] Prove a cohesive layered pilot: upright/lop bodies, six starter colors, solid/split coats, several eyes, four starter accessories and one earned compatible part.
 - [ ] Implement explicit original-byte-safe migration and durable candidate commits; preserve every actual legacy field/reward and future/corrupt protection.
+
+Domain checkpoint: schema2 migration/durable commands implemented and host-validated (44 new checks, full suite). Keep the migration item open until the actual phone update passes. Layered pilot is pushed at 0800239; editor and connected runtime still pending.
 - [ ] Deliver independent named designs, gallery, edit/save, deep-copy duplication, confirmed deletion, Undo/reset/Cancel and interrupted-draft recovery.
 - [ ] Connect normal crafting-based permanent unlock, optional pinned project and sanctuary display, without repurchase or artificial repetition.
 - [ ] Add one bounded original animal resident behavior with eligible anchors, pause/reduced motion and visibility/sound controls.

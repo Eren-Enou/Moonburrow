@@ -1,6 +1,6 @@
 # Expanded save and migration plan
 
-**Approved migration plan; not implemented yet.** Current saves remain schema 1 and the production save service is unchanged by this design milestone. Do not bump VERSION until the migration and its fixtures are ready.
+**Approved migration plan; domain implementation in progress.** Source now uses schema 2 with explicit validated v1 loading and immutable .v1-original preservation before the first committed replacement. The installed 0.1.13 phone builds remain schema 1; no native migration claim yet. Migration and Atelier command tests accompany this change. Whole-slice/device acceptance below remains required.
 
 ## Protect the actual baseline
 

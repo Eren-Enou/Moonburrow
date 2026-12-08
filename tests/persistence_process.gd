@@ -26,6 +26,7 @@ func _initialize() -> void:
 	else:
 		var state := store.load_state()
 		var expected = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/restart_expected.json"))
+		expected = JSON.parse_string(JSON.stringify(store.migrated(expected)))
 		if expected != state.value:
 			printerr("FAIL: state not restored exactly in separate process")
 			quit(1)

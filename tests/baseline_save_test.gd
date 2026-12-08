@@ -27,7 +27,7 @@ func _initialize() -> void:
 	var expected: Dictionary = JSON.parse_string(fixture)
 	check(expected.version == 1,"fixture remains the genuine original schema-1 oracle")
 	var path := "user://test-original-android-baseline.json"
-	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(path+suffix)
+	for suffix in ["", ".bak", ".tmp", ".v1-original"]: DirAccess.remove_absolute(path+suffix)
 	FileAccess.open(path,FileAccess.WRITE).store_string(fixture)
 	var catalog := MoonCatalog.new()
 	var store := MoonSaveStore.new(catalog,path)

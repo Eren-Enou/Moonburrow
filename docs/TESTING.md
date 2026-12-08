@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+December 8 v2/domain checkpoint: full headless wrapper passes in .tools/atelier-state-checks.log, including 36 host guards, 32 asset and 44 new Atelier state checks. Complete physical-v1 migration, exact immutable source backup, subsequent-write retention, independent duplication/editing, linked deletion, reusable once-only craft, malformed sections and failed writes/backup conflicts are covered. Legacy audio and separate-process restore assertions now expect explicit v2 additions; original v1 fixtures are retained. Native migration, editor, draft recovery and resident behavior are not yet verified.
+
 December 8 approved Atelier pilot: full headless wrapper (36 host safety tests plus existing Godot suites and new 32-check atelier_assets_test.gd) passed in .tools/atelier-assets-checks.log. Desktop Compatibility pair rendered/inspected at .tools/atelier-pilot.png. Definitions, both-base accessory support, locked-preview distinction, invalid RGBA and material isolation are covered. No phone or human creative-quality claim; see ATELIER_ASSETS.md. Complete expanded acceptance remains pending.
 
 Current runtime: alpha 0.1.13; protected original baseline tag baseline/original-alpha-0.1.12. Expanded features are proposed, not implemented. EXPANSION_ACCEPTANCE.md defines their future cases; none are passing claims today. Detailed historical test evolution remains in DEVELOPMENT_LOG.md and the tagged prior TESTING.md.

@@ -1,5 +1,7 @@
 # Architecture
 
+Approved Atelier implementation now adds MoonAtelierCatalog (central JSON definitions and ownership-aware appearance validation), MoonLayeredActor (shared textures, private fur material), and MoonAtelier (candidate-state durable commands for library, reusable unlock, project, display and resident preferences). MoonState source is schema 2; MoonSaveStore accepts validated v1 as migration input, adds empty Atelier defaults in memory and retains exact source bytes at .v1-original before the first successful write. The existing state object is retained when a candidate commits. Old placements remain the sole original-room map. Phone builds remain 0.1.13/schema1 until an explicitly tested update; no editor/room/resident runtime is implied by the domain layer.
+
 - `scripts/content/catalog.gd`: reads JSON definitions, resolves stable IDs and validates references.
 - `scripts/domain/game_state.gd`: sole persistent state schema and defaults.
 - `scripts/domain/foraging.gd`: board spawning, movement, merge, pantry transfer and harvesting.

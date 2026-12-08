@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+Atelier source checkpoint: layered assets/appearance validation and schema2/domain commands are implemented and undergoing host regression. Editor/library UI, draft interruption recovery, crafting/display integration, actual cat behavior and native schema migration are still pending. Installed device builds remain 0.1.13/schema1. Unknown Atelier visual IDs currently refuse writable loading; a non-destructive in-app repair/quarantine view is not implemented. Preserve shipped IDs rather than removing definitions.
+
 ## Current original-alpha implementation
 
 - The current physical cycle is closed. No critical runtime defect is known in the exercised original flows; all eight discoveries/recipes, 18 decoration purchases/placements, seven slots, eight found profiles, Back/Home/force-stop and two same-signer debug updates pass. Untested cases are not passed. See ORIGINAL_ALPHA_BASELINE.md and ANDROID_QA.md.

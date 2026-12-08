@@ -1,5 +1,7 @@
 # Development roadmap
 
+Execution checkpoint December 8: exclusive-agent foundation completed/pushed; layered pilot 0800239 implemented (32 checks/desktop pair). Schema2 migration/durable Atelier commands now pass 44 additional checks and full headless regression. Installed artifacts remain 0.1.13/schema1. Editor, draft recovery, connected crafting/display, cat runtime and native migration are active next; broad expanded acceptance is open.
+
 December 8, 2026. **General roadmap/architecture approved December 8, 2026; connected Atelier implementation authorized.** Current production is alpha 0.1.13 with a small original-system guidance fix; the protected original baseline remains 0.1.12. Establish cross-agent handoff/exclusive ownership before substantial implementation; preserve functioning systems and validate the complete slice before broad content growth. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is the approved current cycle; CURRENT_GOAL.md/AGENT_HANDOFF.md track its execution.
 
 ## Protected foundation
