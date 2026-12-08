@@ -37,6 +37,8 @@ Confirm the holder exits and status reports held=false before another agent clai
 
 ## Implemented and tested
 
+Atelier first asset checkpoint (after 144e11d): fourteen original AI-assisted SVG layers, two distinct bases, central definitions, independent per-actor fur shader, compatibility/ownership-aware appearance validation. See ATELIER_ASSETS.md. Headless import and 32 asset tests pass; desktop rendered pair inspected. No game UI, acquisition, v2 migration or Android asset validation yet. Continue the connected slice; this checkpoint is not its completion.
+
 Original merge/pantry/craft/collection/decor/Grimoire, story/guide, save protections, three audio levels and touch/Back fixes remain validated. 0.1.13 fixes remaining-friend guidance. Main/QA package detection uses exact membership so main updates always snapshot existing progress even when QA is installed.
 
 Most recent pre-Atelier evidence: full headless suite plus 26 host guards; Grimoire 976 headless/1136 native and packaged-Windows checks, 72 profiles/four locked-card views; offering32/UI20; package52-texture/version/main smoke; real main and permanent-key QA updates/lifecycle/hint inspection. These are scoped results, not human enjoyment/creative approval or a new thermal benchmark. Exact scope/failures: TESTING.md, ANDROID_QA.md, ANDROID_RELEASE_QA.md and BUILD_VERIFICATION.md. The original full-room ten-minute PSS/frame samples remain 0.1.12 evidence.

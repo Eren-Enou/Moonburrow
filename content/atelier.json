@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "provenance": "atelier-vector-pilot-v1",
+  "bases": [
+    {
+      "id": "upright",
+      "name": "Upright",
+      "frame_version": 1,
+      "canvas": [
+        512,
+        512
+      ],
+      "feet": [
+        256,
+        461
+      ],
+      "anchors": {
+        "head": [
+          256,
+          224
+        ],
+        "eyes": [
+          256,
+          282
+        ],
+        "neck": [
+          256,
+          350
+        ],
+        "back": [
+          256,
+          390
+        ]
+      },
+      "fur": "res://assets/atelier/upright_fur.svg",
+      "ink": "res://assets/atelier/upright_ink.svg"
+    },
+    {
+      "id": "lop",
+      "name": "Velvet lop",
+      "frame_version": 1,
+      "canvas": [
+        512,
+        512
+      ],
+      "feet": [
+        256,
+        461
+      ],
+      "anchors": {
+        "head": [
+          256,
+          218
+        ],
+        "eyes": [
+          256,
+          282
+        ],
+        "neck": [
+          256,
+          350
+        ],
+        "back": [
+          256,
+          390
+        ]
+      },
+      "fur": "res://assets/atelier/lop_fur.svg",
+      "ink": "res://assets/atelier/lop_ink.svg"
+    }
+  ],
+  "parts": [
+    {
+      "id": "lace_bonnet",
+      "name": "Lace bonnet",
+      "slot": "head",
+      "anchor": "head",
+      "starter": true,
+      "art_by_base": {
+        "upright": "res://assets/atelier/bonnet_upright.svg",
+        "lop": "res://assets/atelier/bonnet_lop.svg"
+      },
+      "requirements": {},
+      "unlock_familiars": 0
+    },
+    {
+      "id": "star_clip",
+      "name": "Evening star",
+      "slot": "head",
+      "anchor": "head",
+      "starter": true,
+      "art_by_base": {
+        "upright": "res://assets/atelier/star_upright.svg",
+        "lop": "res://assets/atelier/star_lop.svg"
+      },
+      "requirements": {},
+      "unlock_familiars": 0
+    },
+    {
+      "id": "spectacles",
+      "name": "Round spectacles",
+      "slot": "eyes",
+      "anchor": "eyes",
+      "starter": true,
+      "art_by_base": {
+        "upright": "res://assets/atelier/spectacles.svg",
+        "lop": "res://assets/atelier/spectacles.svg"
+      },
+      "requirements": {},
+      "unlock_familiars": 0
+    },
+    {
+      "id": "moon_bow",
+      "name": "Velvet bow",
+      "slot": "neck",
+      "anchor": "neck",
+      "starter": true,
+      "art_by_base": {
+        "upright": "res://assets/atelier/bow.svg",
+        "lop": "res://assets/atelier/bow.svg"
+      },
+      "requirements": {},
+      "unlock_familiars": 0
+    },
+    {
+      "id": "moon_pendant",
+      "name": "Crescent keepsake",
+      "slot": "neck",
+      "anchor": "neck",
+      "starter": false,
+      "art_by_base": {
+        "upright": "res://assets/atelier/pendant.svg",
+        "lop": "res://assets/atelier/pendant.svg"
+      },
+      "requirements": {
+        "botanical_2": 1,
+        "mineral_2": 1
+      },
+      "unlock_familiars": 1
+    }
+  ],
+  "eyes": [
+    {
+      "id": "amber",
+      "name": "Amber",
+      "art": "res://assets/atelier/eyes_amber.svg"
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "art": "res://assets/atelier/eyes_moss.svg"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "art": "res://assets/atelier/eyes_violet.svg"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "ivory",
+      "name": "Old lace",
+      "rgba": [
+        0.9137254901960784,
+        0.8745098039215686,
+        0.8156862745098039,
+        1.0
+      ]
+    },
+    {
+      "id": "soot",
+      "name": "Chimney soot",
+      "rgba": [
+        0.38823529411764707,
+        0.3568627450980392,
+        0.4392156862745098,
+        1.0
+      ]
+    },
+    {
+      "id": "rose",
+      "name": "Dusty rose",
+      "rgba": [
+        0.7215686274509804,
+        0.5137254901960784,
+        0.5882352941176471,
+        1.0
+      ]
+    },
+    {
+      "id": "sage",
+      "name": "Moonlit sage",
+      "rgba": [
+        0.6196078431372549,
+        0.7176470588235294,
+        0.6274509803921569,
+        1.0
+      ]
+    },
+    {
+      "id": "lilac",
+      "name": "Pressed lilac",
+      "rgba": [
+        0.6784313725490196,
+        0.5882352941176471,
+        0.7490196078431373,
+        1.0
+      ]
+    },
+    {
+      "id": "cocoa",
+      "name": "Warm cocoa",
+      "rgba": [
+        0.6745098039215687,
+        0.5254901960784314,
+        0.44313725490196076,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Development log
 
+## December 8, 2026 — Approved Atelier asset pilot
+
+Following approved roadmap and exclusive-agent foundation 144e11d, added original AI-assisted SVG source generator, fourteen transparent layers, upright/lop silhouettes, six palette colors, three eye sets, four starter accessories and one earned-part definition. Central compatibility/appearance validation and layered renderer share textures but allocate independent tint materials. Existing authored familiars/gameplay/schema remain unchanged. Headless import and 32 tests passed; a desktop Compatibility pair was captured and inspected. JSON numeric array comparison initially rejected frame sizes; fixed component validation and reran successfully. No phone/human-quality verification or acquisition/migration claim. Next: explicit save migration and durable library/unlock commands, then connect editor/crafting/display/resident.
+
 ## December 7, 2026 — Initial playable alpha
 
 Repository was empty and not under Git. Initialized Git without remote, preserved both original requests, added concise agent instructions and the release documentation. Selected and executed Godot 4.5.2 standard (6ce3de25a); engine and Android SDK binaries are local ignored tools.
