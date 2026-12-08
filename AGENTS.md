@@ -9,5 +9,21 @@ Build a cozy, gothic-cute offline Android sanctuary game as a Christmas gift for
 - Content and artwork must be replaceable independently. Mark procedural/placeholder art honestly. See asset manifest before replacing assets.
 - No ads, purchases, energy, punitive absence, timers gating progress, daily pressure, or runtime AI. No personal facts invented for the recipient.
 - Prioritize complete loop, save safety, usable mobile UI, all release content, artwork, QA, Android distribution; defer speculative expansion.
-- Do not commit credentials, keystores, engine binaries, caches, or build artifacts. Preserve unrelated work. Do not push or publish.
+- Do not commit credentials, keystores, engine binaries, caches, or unnecessary build artifacts. Preserve unrelated work. Push validated development commits regularly to the appropriate GitHub branch; publishing a release remains separate.
 - Maintain roadmap, decisions, known issues, tests, and actual verification evidence. The overall goal stays incomplete until release acceptance criteria pass.
+- All current art/audio/direction approvals are provisional for development and integration, not final release approval. Make routine creative decisions autonomously within the established aesthetic; seek input only for a fundamental direction change. Preserve exact historical feedback without promoting it to final acceptance.
+- Keep assets independently replaceable and references centralized/data-driven; retain source art, generators and parameters. Document dimensions, pivots, attachment points and rendering conventions. Music, ambience and SFX require independent volume controls. Iterate after physical Android playtesting.
+
+## Persistent Git workflow
+
+- GitHub is the central development source of truth: https://github.com/Eren-Enou/Moonburrow. At each session start check the current branch, working tree and remote state; fetch regularly and account for parallel development before integration.
+- Preserve user and other-agent changes. Never force-push, rewrite shared history or destructively resolve conflicts without explicit approval. Do not merge into main unless authorized or allowed by the established workflow. Continue feature work on a branch when that authorization is absent.
+- Commit each coherent validated feature, improvement, fix or asset integration incrementally; do not wait for the whole goal. Push completed commits regularly so GitHub reflects development. A missing remote/authentication is a synchronization issue to resolve, not a reason to discard local progress or invent a successful push.
+- Use descriptive consistent prefixes: feat:, art:, audio:, fix:, test:, balance:, docs:, refactor:, perf:. Substantial commits need a body describing implementation, rationale, validation and known limits.
+- Commit production art/audio/Godot resources and their relevant generators, prompts, parameters, sources and licenses with implementation. Keep caches, temporary files, credentials, signing keys and unnecessary builds excluded.
+
+## Synchronized development documentation
+
+Keep README.md, AGENTS.md and docs/DEVELOPMENT_LOG.md, DEVELOPMENT_PLAN.md, GAME_DESIGN.md, ARCHITECTURE.md, DECISIONS.md, ASSET_MANIFEST.md, ART_DIRECTION.md, AUDIO_DIRECTION.md, TESTING.md and KNOWN_ISSUES.md accurate. Create missing documents where needed; link shared conventions rather than duplicating them.
+
+At meaningful checkpoints document what changed, what was implemented and actually tested, what remains unverified, autonomous decisions, physical Android needs and next work. Never call untested behavior verified or incomplete work finished. Provisional integration approval is distinct from final release approval. These requirements are normal autonomous development work, not recurring approval gates.

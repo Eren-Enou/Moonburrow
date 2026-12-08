@@ -42,4 +42,4 @@ Run the complete checked suite, including injected mouse/touch input and asset a
 - [Release checklist](docs/RELEASE_CHECKLIST.md)
 - [Review build verification and checksums](docs/BUILD_VERIFICATION.md), [alpha release notes](docs/RELEASE_NOTES.md)
 
-The two full user specifications are preserved in `docs/ORIGINAL_REQUEST_PART_1.txt` and `docs/ORIGINAL_REQUEST_PART_2.txt`. No source was present before this work. No remote is configured and nothing has been published.
+The two full user specifications are preserved in `docs/ORIGINAL_REQUEST_PART_1.txt` and `docs/ORIGINAL_REQUEST_PART_2.txt`. No source was present before this work. [GitHub is the central development repository](https://github.com/Eren-Enou/Moonburrow). Validated history is pushed incrementally; feature work is reviewed separately from main. Local review builds remain ignored artifacts, and no gift release has been published. Persistent workflow and documentation rules are in [AGENTS.md](AGENTS.md).
