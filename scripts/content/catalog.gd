@@ -27,7 +27,7 @@ func validate() -> PackedStringArray:
 	var required := {"ingredients": ["id", "name", "family", "tier", "next", "harvest", "art"],
 		"recipes": ["id", "name", "requirements", "unlock", "art", "description", "category"],
 		"familiars": ["id", "name", "species", "offering", "unlock", "reward", "dialogue", "art", "portrait", "affinity", "rarity", "personality", "description"],
-		"decorations": ["id", "name", "category", "price", "art", "collection"],
+		"decorations": ["id", "name", "category", "price", "art", "collection", "description"],
 		"slots": ["id", "name", "categories", "position", "scale", "z"],
 		"milestones": ["id", "name", "count", "reward"]}
 	for key in required:
@@ -126,6 +126,11 @@ func validate() -> PackedStringArray:
 	for slot in section("slots"):
 		if not valid_position(slot.position) or not slot.categories is Array or slot.categories.is_empty() or not (slot.scale is float or slot.scale is int) or not is_finite(float(slot.scale)) or slot.scale <= 0:
 			errors.append("Invalid slot: " + slot.id)
+		if slot.has("size"):
+			if not valid_position(slot.size):
+				errors.append("Invalid slot dimensions: " + slot.id)
+			elif slot.size[0] <= 0 or slot.size[1] <= 0:
+				errors.append("Nonpositive slot dimensions: " + slot.id)
 	for milestone in section("milestones"):
 		if not nonnegative_whole(milestone.count) or milestone.count > section("familiars").size() or not nonnegative_whole(milestone.reward):
 			errors.append("Invalid milestone: " + milestone.id)

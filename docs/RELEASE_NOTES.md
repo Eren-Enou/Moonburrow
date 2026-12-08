@@ -1,4 +1,14 @@
-# Moonburrow 0.1.2 — painted offerings and portrait polish
+# Moonburrow 0.1.3 � painted sanctuary treasures
+
+December 7, 2026. Development review build, Android version code 4; save schema remains version 1.
+
+- All 18 decorations now have original painted candidates across the six existing collections, with distinct silhouettes and individual descriptions. Source PNGs, exact prompts and variant decisions are preserved; artwork approval remains pending.
+- Larger Decor previews; buying, placing and tucking away retain card focus. Placed treasures provide a direct sanctuary visit action.
+- Rectangular data-driven slot dimensions make rugs readable and improve wall/shelf/lighting scale. The rabbit plush now sits visibly in the foreground. Existing placement IDs remain valid.
+- Added 72 purchase/place/replace/visit/remove UI workflows at four portrait sizes, with 148 captures for individual and full-room inspection. Added malformed slot-dimension validation; 46 painted sprites pass alpha/coverage/import checks (28.7 MiB estimated RGBA pixels, not profiled GPU memory).
+- Prices, compatible categories, recipe/discovery conditions, saved IDs and schema remain unchanged. Supporting art, faint halo review on four decor candidates, final approvals, human pacing/audio/new-player review, Android runtime/update testing and permanent release signing remain open.
+
+## Moonburrow 0.1.2 — painted offerings and portrait polish
 
 December 7, 2026. Development review build, Android version code 3; save schema remains version 1.
 

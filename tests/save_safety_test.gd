@@ -80,5 +80,12 @@ func _initialize() -> void:
 	bad_catalog = MoonCatalog.new()
 	bad_catalog.data.ingredients[0].id = 17
 	check(not bad_catalog.validate().is_empty(), "Malformed identifier reported without crash")
+	for dimensions in [[0, 80], [-1, 80], ["wide", 80], [80], null]:
+		bad_catalog = MoonCatalog.new()
+		bad_catalog.data.slots[0]["size"] = dimensions
+		check(not bad_catalog.validate().is_empty(), "Reject invalid presentation dimensions: " + str(dimensions))
+	bad_catalog = MoonCatalog.new()
+	bad_catalog.data.decorations[0].erase("description")
+	check(not bad_catalog.validate().is_empty(), "Reject missing description required by decoration UI")
 	print("SAVE/CONTENT SAFETY: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)

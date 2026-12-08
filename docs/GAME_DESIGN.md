@@ -33,3 +33,5 @@ Complete cohesive artwork for ingredients, offerings, decorations and all famili
 ## Deferred scope
 
 Friendship, secret familiar, variants, extra species/regions/rooms, freeform placement, gardens and exploration remain deferred until essential release requirements are verified. No plans for retention pressure or monetization.
+
+Alpha 0.1.3 decoration presentation: all 18 existing treasures have distinct painted candidates and short flavor descriptions. Buy/place/remove retains card focus; placed cards link to Home. Optional positive rectangular slot sizes override the legacy 100×100 times scale box. Rug scale and foreground keepsake position/order are presentation-only changes; saved placement IDs and economic rules are unchanged. All art is pending final approval.

@@ -226,8 +226,10 @@ func home() -> void:
 			continue
 		var decor := catalog.find_entry("decorations", state.value.placements[slot.id])
 		var art := MoonUI.image(decor.art, Vector2.ZERO)
+		art.name = "Placed_" + decor.id
 		art.set_meta("room_position", Vector2(float(slot.position[0]), float(slot.position[1])))
-		art.set_meta("room_size", Vector2(100, 100) * float(slot.scale))
+		var dimensions: Array = slot.get("size", [100.0 * float(slot.scale), 100.0 * float(slot.scale)])
+		art.set_meta("room_size", Vector2(float(dimensions[0]), float(dimensions[1])))
 		art.z_index = int(slot.z)
 		room.add_child(art)
 	var index := 0
@@ -484,29 +486,54 @@ func decor_screen() -> void:
 	heading("Treasures & trinkets", "A home that feels like you. Owned treasures can be placed, moved, or tucked away.")
 	for decor in catalog.section("decorations"):
 		var card := MoonUI.card(content)
+		card.name = "Decor_" + decor.id
 		var row := HBoxContainer.new()
 		card.add_child(row)
-		row.add_child(MoonUI.image(decor.art, Vector2(64, 64)))
+		var art := MoonUI.image(decor.art, Vector2(96, 96))
+		art.name = "DecorArt"
+		row.add_child(art)
 		row.add_child(MoonUI.label(decor.name, 23, MoonUI.GOLD))
 		card.add_child(MoonUI.label(decor.collection + " · " + decor.category.capitalize(), 17))
+		card.add_child(MoonUI.label(decor.description, 18, Color("bfb0cc")))
 		if decor.id not in state.value.owned_decor:
-			card.add_child(MoonUI.button("Keep for %d Moon Dust" % int(decor.price), buy.bind(decor.id), state.value.dust >= int(decor.price)))
+			var purchase := MoonUI.button("Keep for %d Moon Dust" % int(decor.price), buy.bind(decor.id), state.value.dust >= int(decor.price))
+			purchase.name = "Buy"
+			card.add_child(purchase)
 		else:
 			var placed := false
 			for slot in catalog.section("slots"):
 				if state.value.placements.get(slot.id) == decor.id:
 					placed = true
-					card.add_child(MoonUI.button("Tuck away · " + slot.name, place.bind(slot.id, "")))
+					var remove := MoonUI.button("Tuck away · " + slot.name, place.bind(slot.id, ""))
+					remove.name = "Remove"
+					card.add_child(remove)
+					var visit := MoonUI.button("See in sanctuary", show_page.bind("Home"))
+					visit.name = "Visit"
+					card.add_child(visit)
 			if not placed:
 				for slot in catalog.section("slots"):
 					if decor.category in slot.categories:
-						card.add_child(MoonUI.button("Place · " + slot.name, place.bind(slot.id, decor.id)))
+						var placement := MoonUI.button("Place · " + slot.name, place.bind(slot.id, decor.id))
+						placement.name = "Place_" + slot.id
+						card.add_child(placement)
 
 func buy(id: String) -> void:
 	act(progression.buy(id))
+	focus_decoration(id)
 
 func place(slot: String, id: String) -> void:
+	var previous := str(state.value.placements.get(slot, ""))
 	act(progression.place(slot, id))
+	focus_decoration(id if not id.is_empty() else previous)
+
+func focus_decoration(id: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if page != "Decor":
+		return
+	var card := content.find_child("Decor_" + id, true, false) as Control
+	if card:
+		scroll.ensure_control_visible(card.get_parent())
 
 func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)

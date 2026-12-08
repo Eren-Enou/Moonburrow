@@ -464,8 +464,8 @@
       "collection": "Midnight",
       "category": "wall",
       "price": 15,
-      "art": "res://assets/decorations/crescent_mirror.svg",
-      "description": "A little midnight magic for your sanctuary."
+      "art": "res://assets/decorations/crescent_mirror-painted-v1.png",
+      "description": "For checking whether your hat is suitably mysterious."
     },
     {
       "id": "star_lantern",
@@ -473,8 +473,8 @@
       "collection": "Midnight",
       "category": "lighting",
       "price": 35,
-      "art": "res://assets/decorations/star_lantern.svg",
-      "description": "A little midnight magic for your sanctuary."
+      "art": "res://assets/decorations/star_lantern-painted-v1.png",
+      "description": "A small borrowed sky, warm enough for the lantern nook."
     },
     {
       "id": "midnight_rug",
@@ -482,8 +482,8 @@
       "collection": "Midnight",
       "category": "rug",
       "price": 75,
-      "art": "res://assets/decorations/midnight_rug.svg",
-      "description": "A little midnight magic for your sanctuary."
+      "art": "res://assets/decorations/midnight_rug-painted-v1.png",
+      "description": "Some constellations are best admired with your feet."
     },
     {
       "id": "mushroom_terrarium",
@@ -491,8 +491,8 @@
       "collection": "Woodland",
       "category": "shelf",
       "price": 15,
-      "art": "res://assets/decorations/mushroom_terrarium.svg",
-      "description": "A little woodland magic for your sanctuary."
+      "art": "res://assets/decorations/mushroom_terrarium-painted-v1.png",
+      "description": "A pocket woodland that never asks you to water it."
     },
     {
       "id": "hanging_ivy",
@@ -500,8 +500,8 @@
       "collection": "Woodland",
       "category": "botanical",
       "price": 35,
-      "art": "res://assets/decorations/hanging_ivy.svg",
-      "description": "A little woodland magic for your sanctuary."
+      "art": "res://assets/decorations/hanging_ivy-painted-v1.png",
+      "description": "A patient little tangle, reaching toward the moon."
     },
     {
       "id": "moss_cushion",
@@ -509,8 +509,8 @@
       "collection": "Woodland",
       "category": "cushion",
       "price": 75,
-      "art": "res://assets/decorations/moss_cushion.svg",
-      "description": "A little woodland magic for your sanctuary."
+      "art": "res://assets/decorations/moss_cushion-painted-v1.png",
+      "description": "Soft enough for a nap after a very important mushroom hunt."
     },
     {
       "id": "crystal_ball",
@@ -518,8 +518,8 @@
       "collection": "Arcane",
       "category": "shelf",
       "price": 15,
-      "art": "res://assets/decorations/crystal_ball.svg",
-      "description": "A little arcane magic for your sanctuary."
+      "art": "res://assets/decorations/crystal_ball-painted-v1.png",
+      "description": "The future is cloudy. The room is considerably prettier."
     },
     {
       "id": "spellbook_stack",
@@ -527,8 +527,8 @@
       "collection": "Arcane",
       "category": "shelf",
       "price": 35,
-      "art": "res://assets/decorations/spellbook_stack.svg",
-      "description": "A little arcane magic for your sanctuary."
+      "art": "res://assets/decorations/spellbook_stack-painted-v1.png",
+      "description": "Three volumes of spells, with the good corners already folded."
     },
     {
       "id": "potion_shelf",
@@ -536,8 +536,8 @@
       "collection": "Arcane",
       "category": "wall",
       "price": 75,
-      "art": "res://assets/decorations/potion_shelf.svg",
-      "description": "A little arcane magic for your sanctuary."
+      "art": "res://assets/decorations/potion_shelf-painted-v1.png",
+      "description": "A place for tiny bottles and very large possibilities."
     },
     {
       "id": "black_lace_curtain",
@@ -545,8 +545,8 @@
       "collection": "Gothic",
       "category": "wall",
       "price": 15,
-      "art": "res://assets/decorations/black_lace_curtain.svg",
-      "description": "A little gothic magic for your sanctuary."
+      "art": "res://assets/decorations/black_lace_curtain-painted-v1.png",
+      "description": "Let the moon peek through. It has come a long way."
     },
     {
       "id": "skull_candle",
@@ -554,8 +554,8 @@
       "collection": "Gothic",
       "category": "lighting",
       "price": 35,
-      "art": "res://assets/decorations/skull_candle.svg",
-      "description": "A little gothic magic for your sanctuary."
+      "art": "res://assets/decorations/skull_candle-painted-v1.png",
+      "description": "A little flicker with a surprisingly cheerful grin."
     },
     {
       "id": "velvet_cushion",
@@ -563,8 +563,8 @@
       "collection": "Gothic",
       "category": "cushion",
       "price": 75,
-      "art": "res://assets/decorations/velvet_cushion.svg",
-      "description": "A little gothic magic for your sanctuary."
+      "art": "res://assets/decorations/velvet_cushion-painted-v1.png",
+      "description": "For a familiar who considers comfort a serious art."
     },
     {
       "id": "cloud_pillow",
@@ -572,8 +572,8 @@
       "collection": "Dream",
       "category": "cushion",
       "price": 15,
-      "art": "res://assets/decorations/cloud_pillow.svg",
-      "description": "A little dream magic for your sanctuary."
+      "art": "res://assets/decorations/cloud_pillow-painted-v1.png",
+      "description": "A small cloud that has agreed to stay for a while."
     },
     {
       "id": "dreamcatcher",
@@ -581,8 +581,8 @@
       "collection": "Dream",
       "category": "wall",
       "price": 35,
-      "art": "res://assets/decorations/dreamcatcher.svg",
-      "description": "A little dream magic for your sanctuary."
+      "art": "res://assets/decorations/dreamcatcher-painted-v2.png",
+      "description": "Silver threads and little stars for the quietest corner."
     },
     {
       "id": "star_garland",
@@ -590,8 +590,8 @@
       "collection": "Dream",
       "category": "wall",
       "price": 75,
-      "art": "res://assets/decorations/star_garland.svg",
-      "description": "A little dream magic for your sanctuary."
+      "art": "res://assets/decorations/star_garland-painted-v1.png",
+      "description": "Hang a little of the Astral Wilds indoors."
     },
     {
       "id": "patchwork_rug",
@@ -599,8 +599,8 @@
       "collection": "Hearth",
       "category": "rug",
       "price": 15,
-      "art": "res://assets/decorations/patchwork_rug.svg",
-      "description": "A little hearth magic for your sanctuary."
+      "art": "res://assets/decorations/patchwork_rug-painted-v1.png",
+      "description": "Every mismatched piece has found somewhere to belong."
     },
     {
       "id": "rabbit_plush",
@@ -608,8 +608,8 @@
       "collection": "Hearth",
       "category": "floor",
       "price": 35,
-      "art": "res://assets/decorations/rabbit_plush.svg",
-      "description": "A little hearth magic for your sanctuary."
+      "art": "res://assets/decorations/rabbit_plush-painted-v1.png",
+      "description": "A tiny stitched friend for your tiny strange friends."
     },
     {
       "id": "cozy_lantern",
@@ -617,8 +617,8 @@
       "collection": "Hearth",
       "category": "lighting",
       "price": 75,
-      "art": "res://assets/decorations/cozy_lantern.svg",
-      "description": "A little hearth magic for your sanctuary."
+      "art": "res://assets/decorations/cozy_lantern-painted-v1.png",
+      "description": "Keep a warm light for whoever wanders home."
     }
   ],
   "slots": [
@@ -633,7 +633,11 @@
         165
       ],
       "scale": 0.7,
-      "z": 0
+      "z": 0,
+      "size": [
+        180,
+        140
+      ]
     },
     {
       "id": "shelf",
@@ -646,7 +650,11 @@
         158
       ],
       "scale": 0.65,
-      "z": 1
+      "z": 1,
+      "size": [
+        95,
+        95
+      ]
     },
     {
       "id": "lighting",
@@ -659,7 +667,11 @@
         247
       ],
       "scale": 0.65,
-      "z": 1
+      "z": 1,
+      "size": [
+        90,
+        90
+      ]
     },
     {
       "id": "botanical",
@@ -672,7 +684,11 @@
         375
       ],
       "scale": 0.8,
-      "z": 1
+      "z": 1,
+      "size": [
+        105,
+        150
+      ]
     },
     {
       "id": "rug",
@@ -682,10 +698,14 @@
       ],
       "position": [
         270,
-        495
+        500
       ],
       "scale": 1.6,
-      "z": 0
+      "z": 0,
+      "size": [
+        360,
+        180
+      ]
     },
     {
       "id": "cushion",
@@ -698,7 +718,11 @@
         546
       ],
       "scale": 0.8,
-      "z": 1
+      "z": 1,
+      "size": [
+        115,
+        82
+      ]
     },
     {
       "id": "floor",
@@ -707,11 +731,15 @@
         "floor"
       ],
       "position": [
-        90,
+        60,
         550
       ],
       "scale": 0.8,
-      "z": 1
+      "z": 12,
+      "size": [
+        90,
+        90
+      ]
     }
   ],
   "milestones": [
