@@ -1,6 +1,6 @@
 # Keeper portrait pilot v1 — coordinated art review
 
-**Status: original AI-assisted SVG integration pilot; coordinated human art review pending.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
+**Status: reviewed Dec 8 — revise before expansion (see Review outcome). Mass production remains gated on the revised pilot's review.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
 
 ![Six assembled source compositions](art-review/keeper-portrait-pilot-v1.png)
 
@@ -9,6 +9,17 @@ Additional evidence: [aligned layer breakdown](art-review/keeper-layers-v1.png),
 Actual Moto G evidence: [phone portrait](art-review/keeper-phone-pilot-v1.png), [independent color pair](art-review/keeper-phone-colors-v1.png), [native artifact/sampling record](art-review/keeper-native-pilot-v1.json). Six actual looks, repeated transitions and same-key updates now pass the scoped technical study described in ANDROID_QA.md. Human coordinated art-direction review is still pending; the prototype viewer does not create/save Keeper records.
 
 Saved workflow now exists (0.3.0): the pilot parts are the starter wardrobe of the Keeper Sketchbook/editor; see AGENT_HANDOFF.md. The review revision's art and source hashes are unchanged.
+
+## Review outcome — December 8
+
+Developer's answers (Dec 8, after trying QA22 on the phone):
+1. **Direction: revise the pilot first.** Do not expand in the current flat vector style. Redraw a small revised pilot (2–3 looks) with a softer painted finish closer to the sanctuary, bigger expressive eyes and strand-textured hair; then review again before mass production.
+2. **Faces: need more expression.** Larger anime-influenced eyes, more eye shapes, brows and blush, and expressions beyond mouth swaps.
+3. **Hair priorities:** long flowing styles (very long, layered, wavy rear hair) and updos/buns (buns, braided crowns, ponytails, pigtails) first.
+4. **Fashion priorities:** Velvet (vintage gothic: velvet, lace, corsets, chokers), Carnival (stripes, ruffles, masks, harlequin), and deepening the drafted Midnight/Hearth/Mosswild/Celestial. Iridescence is not prioritized.
+5. **Room fit:** answered through 1 — the portrait style moves toward the painting.
+
+The v1 parts stay the working starter wardrobe until revised parts replace them file-for-file on the same 512×640 frame; the engine, save format and slots do not change.
 
 ## Actual pilot contents
 

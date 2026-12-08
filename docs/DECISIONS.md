@@ -1,5 +1,16 @@
 # Consequential decisions
 
+## 2026-12-08 — Keeper art review: revise pilot before expansion (developer)
+
+Developer's answers (Dec 8, after trying QA22 on the phone):
+1. **Direction: revise the pilot first.** Do not expand in the current flat vector style. Redraw a small revised pilot (2–3 looks) with a softer painted finish closer to the sanctuary, bigger expressive eyes and strand-textured hair; then review again before mass production.
+2. **Faces: need more expression.** Larger anime-influenced eyes, more eye shapes, brows and blush, and expressions beyond mouth swaps.
+3. **Hair priorities:** long flowing styles (very long, layered, wavy rear hair) and updos/buns (buns, braided crowns, ponytails, pigtails) first.
+4. **Fashion priorities:** Velvet (vintage gothic: velvet, lace, corsets, chokers), Carnival (stripes, ruffles, masks, harlequin), and deepening the drafted Midnight/Hearth/Mosswild/Celestial. Iridescence is not prioritized.
+5. **Room fit:** answered through 1 — the portrait style moves toward the painting.
+
+Next art work is a revised pilot v2 of 2–3 looks, reviewed before any mass production. Recorded in KEEPER_PORTRAIT_PILOT.md.
+
 ## 2026-12-08 — Keeper schema v3, pinned preview and procedural frame (Claude)
 
 Keepers are a separate atelier.keeper_designs library with a separate draft file rather than a generalized record table: the animal contract keeps working unchanged and the second profile shares only the commit boundary, ownership and draft adapter. Migrations go directly from any validated source to v3 in memory with exact per-version backups. The editor pins its live preview in the sticky action bar because a top preview pushed options off-screen at 540×960. The sanctuary frame is a procedural gold border at a data-defined room position (content/sanctuary_frames.json) so it stays independent of decor slots and guest positions; replaceable by authored frame art later. Version bumped to 0.3.0/code 17 for the schema change.
