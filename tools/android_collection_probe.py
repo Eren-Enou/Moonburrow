@@ -181,6 +181,22 @@ class Route:
         self.capture(action+'.png')
         self.finish()
 
+    def profile(self,familiar_id,x,y):
+        # Save assertions establish acknowledgement/persistence. The capture
+        # still needs visual review to establish the opened page's identity.
+        self.report['expected_profile'] = familiar_id
+        self.report['visual_review_required'] = True
+        expected = copy.deepcopy(self.state)
+        if familiar_id in expected['new_familiars']:
+            expected['new_familiars'].remove(familiar_id)
+        self.tap(x,y)
+        self.verify(expected,'read profile '+familiar_id)
+        self.capture('profile.png')
+        self.device.foreground()
+        self.device.shell('input','keyevent','KEYCODE_BACK')
+        self.verify(expected,'close profile with Back')
+        self.finish()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -189,20 +205,22 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--brew',type=int,nargs=2,metavar=('X','Y'),help='Observed brew-button center for the recipe')
     mode.add_argument('--altar',type=int,nargs=2,metavar=('X','Y'),help='Observed altar-button center; target is a familiar ID')
+    mode.add_argument('--profile',type=int,nargs=2,metavar=('X','Y'),help='Observed journal read-button center; target is a familiar ID')
     mode.add_argument('--buy',type=int,nargs=2,metavar=('X','Y'),help='Observed purchase-button center; target is a decoration ID')
     mode.add_argument('--place',nargs=3,metavar=('SLOT','X','Y'),help='Compatible slot and observed placement-button center')
     mode.add_argument('--remove',nargs=3,metavar=('SLOT','X','Y'),help='Occupied slot and observed removal-button center')
     args = parser.parse_args()
-    section = 'decorations' if args.buy or args.place or args.remove else 'familiars' if args.altar else 'recipes'
+    section = 'decorations' if args.buy or args.place or args.remove else 'familiars' if args.altar or args.profile else 'recipes'
     if args.target not in {r['id'] for r in json.loads((ROOT/'content/catalog.json').read_text(encoding='utf-8'))[section]}:
         parser.error('Choose an existing catalogue '+section+' ID')
-    action = 'buy' if args.buy else 'place' if args.place else 'remove' if args.remove else 'altar' if args.altar else 'brew' if args.brew else 'prepare'
+    action = 'buy' if args.buy else 'place' if args.place else 'remove' if args.remove else 'altar' if args.altar else 'profile' if args.profile else 'brew' if args.brew else 'prepare'
     route = Route(Device(args.serial),action+'-'+args.target)
     if args.buy: route.decorate('buy',args.target,args.buy)
     elif args.place or args.remove:
         value = args.place or args.remove
         route.decorate(action,args.target,list(map(int,value[1:])),value[0])
     elif args.altar: route.altar(args.target,*args.altar)
+    elif args.profile: route.profile(args.target,*args.profile)
     elif args.brew: route.brew(args.target,*args.brew)
     else: route.prepare(args.target)
 

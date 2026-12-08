@@ -42,7 +42,9 @@
     "all eight familiars/eight recipes/five milestones through actual touch",
     "all 18 decorations purchased/placed and seven slots furnished",
     "button/card-origin swipes and ordinary purchase/placement taps after 0.1.12 correction",
-    "complete collection force-stop and Home/resume retention"
+    "complete collection force-stop and Home/resume retention",
+    "all eight found profiles and exact per-entry NEW acknowledgement",
+    "animated full-room ten-minute sampled performance and save/process retention"
   ],
   "activity_timings_ms": {
     "first_cold_total": 1703,
@@ -79,11 +81,10 @@
     "scope": "Recent app SurfaceFlinger ring windows sampled every 30s, not continuous frame trace. Memory queries can perturb rendering. One familiar/full board/reduced motion, not maximum-content benchmark or proof against leaks."
   },
   "unverified": [
-    "human listening, haptics, readability and enjoyment",
-    "physical all-profile and broader rapid-input/interruption checks",
-    "animated full-room sustained probe currently active, result pending",
+    "human listening, haptics, physical cutout/readability and enjoyment",
+    "broader rapid-input, external-interruption and thermal/battery checks",
     "radio-off session (wireless ADB retained; no INTERNET permission)",
-    "permanent-release-key installation/update and distribution"
+    "portable permanent-key backup and actual permanent-signature device/update acceptance"
   ],
   "raw_evidence": "Ignored .tools/android-qa contains app screenshots, saves, app-PID logs and original idle samples. Public summary deliberately omits unique device IDs, endpoints, pairing codes and personal data.",
   "full_roster_checkpoint": {
@@ -110,12 +111,41 @@
     "motion": "Reduced motion disabled through actual toggle; all other fields unchanged",
     "scrolling": "Real card/button-origin swipes visibly move Decor without progress mutation; subsequent ordinary taps succeed",
     "update": "0.1.11\u21920.1.12/code13 install-r retains complete pre-update save",
-    "performance": "Animated full-room600s run active at this checkpoint; not yet passed",
+    "performance": "Completed600.922s/21samples, same PID/full save; see animated_full_room_probe",
     "still_unverified": [
-      "physical all-profile review",
-      "broader rapid-input/interruption tests",
+      "broader rapid-input/external-interruption tests",
       "human audio/haptic/readability/pacing",
       "permanent-signature release/update"
-    ]
+    ],
+    "profiles": "All eight found profiles opened/captured/visually inspected; only each requested NEW marker cleared; Back returned to journal"
+  },
+  "animated_full_room_probe": {
+    "elapsed_seconds": 600.9219999999041,
+    "samples": 21,
+    "same_process": true,
+    "save_semantically_unchanged": true,
+    "fixture": {
+      "familiar_count": 8,
+      "owned_decor_count": 18,
+      "placement_count": 7,
+      "board_occupied": 14,
+      "settings": {
+        "ambience": 0.35,
+        "haptics": true,
+        "music": 0.2,
+        "reduced_motion": false,
+        "sfx": 0.55
+      }
+    },
+    "pss_kib_min": 223521,
+    "pss_kib_max": 233947,
+    "pss_kib_first": 233947,
+    "pss_kib_last": 225755,
+    "rss_kib_min": 333344,
+    "rss_kib_max": 341568,
+    "window_fps_min": 84.50773925999303,
+    "window_fps_max": 89.27851929075958,
+    "worst_window_interval_ms": 44.809769,
+    "scope": "Recent app-surface ring windows sampled every30s, not continuous tracing, interaction latency, thermal/battery assessment or a guarantee against leaks"
   }
 }

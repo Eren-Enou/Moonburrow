@@ -1,0 +1,40 @@
+{
+  "tag": "baseline/original-alpha-0.1.12",
+  "version": "0.1.12",
+  "android_code": 13,
+  "godot": "4.5.2 stable standard",
+  "gameplay_source_commit": "3b0466c",
+  "scope": "Implemented original playable feature baseline; final original release acceptance is NOT complete",
+  "physical_device": "Moto G 5G (2022), Android13/API33,720x1600,280dpi,Mali-G57 MC2",
+  "artifacts": [
+    {
+      "path": "build/baselines/original-alpha-0.1.12/moonburrow-debug.apk",
+      "bytes": 71327903,
+      "sha256": "6216bf298c1648044a042bdd4f2255af1efd867df47f8dca2cc92ee2de4fd3e7",
+      "physical_runtime_verified": true,
+      "status": "Validated development alpha"
+    },
+    {
+      "path": "build/baselines/original-alpha-0.1.12/Moonburrow.exe",
+      "bytes": 109115872,
+      "sha256": "9c80e8eac65c56b20bbe1b7de4be7163721284c24d2ed8855cb31d11fcbb127d",
+      "physical_runtime_verified": false,
+      "status": "Validated development alpha"
+    },
+    {
+      "path": "build/baselines/original-alpha-0.1.12/moonburrow-release-candidate.apk",
+      "bytes": 66047621,
+      "sha256": "6e9e222a89cfcacacf1bb6ca51abed192959663b8096906bbf44a82509f28763",
+      "physical_runtime_verified": false,
+      "status": "Signed candidate, inspected but not installed"
+    }
+  ],
+  "fixture": "tests/fixtures/android_complete_v1.json",
+  "fixture_provenance": "App-only physical testing progress with catalogue IDs/settings only; no personal/device identifiers",
+  "pending": [
+    "human pacing/enjoyment/readability/audio/haptics and final creative approval",
+    "broader rapid-input/external-interruption/radio-off checks",
+    "portable permanent-key backup and actual permanent-signature device/update acceptance"
+  ],
+  "expanded_features_implemented": false
+}

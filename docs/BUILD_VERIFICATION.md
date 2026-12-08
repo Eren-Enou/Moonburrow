@@ -25,3 +25,7 @@ Local ignored outputs; rebuilding can change hashes. The 0.1.10 physical-update 
 ## Remaining gates
 
 The animated full-room ten-minute probe is running at this checkpoint, not yet passed. Earlier one-familiar/full-board 600.875 s evidence remains in ANDROID_QA.md. All-profile physical review, maximum-room sustained result, broader interruption/rapid-input tests, human audio/haptics/readability/pacing and permanent-signature release/update acceptance remain open. No production catalogue/save/economy/art/audio changes in 0.1.12. Development alpha; no main integration or release publication.
+
+## Baseline closure
+
+The animated full-room run and all eight physical found-profile checks have completed; see ORIGINAL_ALPHA_BASELINE.md for final scope and limits. A sanitized complete v1 fixture adds11 passing checks to the final headless wrapper. Preserved known-good debug/desktop files and inspected signed candidate identities are in original_alpha_baseline.json. No production source or asset change followed the verified0.1.12 exports, so no further rebuild was needed for these test-only additions. The permanent candidate remains uninstalled; it is not a final gift release.

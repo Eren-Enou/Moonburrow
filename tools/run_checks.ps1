@@ -10,7 +10,7 @@ function Invoke-GodotCheck([string[]]$GodotArgs) {
     }
 }
 Invoke-GodotCheck @('--headless', '--editor', '--path', '.', '--import')
-foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd', 'touch_scroll_test.gd', 'audio_test.gd', 'audio_compatibility_test.gd', 'back_navigation_test.gd', 'launcher_icon_review.gd')) {
+foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'baseline_save_test.gd', 'asset_audit.gd', 'input_test.gd', 'touch_scroll_test.gd', 'audio_test.gd', 'audio_compatibility_test.gd', 'back_navigation_test.gd', 'launcher_icon_review.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
 }
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'write')
