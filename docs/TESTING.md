@@ -1,5 +1,11 @@
 # Verification evidence
 
+## 0.1.12 current scrolling/full-collection evidence
+
+Final headless wrapper passes with 193 touch-scroll checks. Source native and exported Windows193-case tests pass at four sizes: enabled/disabled purchase, painted card, journal, ready brew, sanctuary room/portrait, settings toggle, no unexpected actions/dialog/save writes and ordinary jitter taps. Controlled old STOP policy fails 25 checks; zero deadzone fails 11. The full -Render checkpoint used the initial 151-case test; final portrait/toggle additions have 193 plus rerun 150 effects/60 ambience UI evidence. Exported 52-texture/version and main smoke pass. Android update/button/card swipes, all 8 familiars/all 18decor and complete-state lifecycle retention are actual phone results, not desktop simulation. Full-room probe is still running at this checkpoint.
+
+`python tools/android_collection_probe.py RECIPE` prepares pantry using real input and exact saved-state assertions. `--brew X Y` / `--altar X Y` / `--buy X Y` / `--place SLOT X Y` / `--remove SLOT X Y` use observed controls; prepare/altar targets differ by recipe/familiar ID. Close overlays first, use the measured720×1600 layout only, allow swipe inertia to settle and halt shell sequences on nonzero exits. Pairing/transport remains dynamic. The PID helper treats Android pidof exit 1 with empty output as expected app absence; other failures remain errors.
+
 ## December 8 physical and three-channel checkpoint
 
 Actual Moto G results, device specs and limits are in ANDROID_QA.md and machine-readable android_device_results.json. Current headless wrapper passes, including 58 audio checks, 22 legacy-audio save checks, six Back-policy checks and separate-process restoration. Source native audio (58) and ambience UI (60 across four sizes) pass. Exported Windows independently passes 58 audio, six Back-policy, 60 ambience UI, 52 texture/version checks and first-loop/20-layout smoke. The external smoke capture path was corrected to user:// after its initial failed run. These simulated notifications/touches are distinct from the phone's actual first loop, six Back events, update/save retention and ten-minute probe.

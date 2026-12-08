@@ -265,6 +265,8 @@ func home() -> void:
 			milestone_name = milestone.name
 	heading("Your little refuge", milestone_name)
 	var room := Control.new()
+	room.name = "Room"
+	room.mouse_filter = Control.MOUSE_FILTER_PASS
 	room.custom_minimum_size.y = 440
 	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(room)
@@ -288,6 +290,7 @@ func home() -> void:
 	for id in state.value.familiars:
 		var familiar := catalog.find_entry("familiars", id)
 		var rabbit := TextureButton.new()
+		rabbit.mouse_filter = Control.MOUSE_FILTER_PASS
 		rabbit.texture_normal = MoonUI.texture(familiar.art)
 		rabbit.ignore_texture_size = true
 		rabbit.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
@@ -784,6 +787,7 @@ func show_settings() -> void:
 		slider.value_changed.connect(set_setting.bind(key))
 	for key in ["reduced_motion", "haptics"]:
 		var toggle := CheckButton.new()
+		toggle.mouse_filter = Control.MOUSE_FILTER_PASS
 		toggle.text = key.replace("_", " ").capitalize()
 		toggle.button_pressed = state.value.settings[key]
 		toggle.custom_minimum_size.y = 72

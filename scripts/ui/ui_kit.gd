@@ -56,6 +56,9 @@ static func label(text: String, size: int = 19, color: Color = IVORY) -> Label:
 
 static func button(text: String, action: Callable, enabled: bool = true) -> Button:
 	var node := Button.new()
+	# Let an ancestor ScrollContainer observe touch presses/drags. Godot
+	# cancels the button press when scrolling crosses its deadzone.
+	node.mouse_filter = Control.MOUSE_FILTER_PASS
 	node.text = text
 	node.custom_minimum_size.y = 72
 	node.add_theme_font_size_override("font_size", 24)
@@ -103,6 +106,7 @@ static func tile_style(color: Color, border: Color) -> StyleBoxFlat:
 
 static func card(parent: Node) -> VBoxContainer:
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	parent.add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)

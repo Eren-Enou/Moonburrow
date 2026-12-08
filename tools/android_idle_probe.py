@@ -20,8 +20,8 @@ def percentile(values,fraction):
 def sample(device):
     device.foreground()
 
-    pid = device.shell('pidof',PACKAGE).strip()
-    if not pid.isdigit(): raise RuntimeError('Moonburrow has no unique running process')
+    pid = device.pid()
+    if pid is None: raise RuntimeError('Moonburrow has no running process')
     memory = device.shell('dumpsys','meminfo',PACKAGE)
     values = {}
     for label in ['TOTAL PSS','TOTAL RSS','TOTAL SWAP PSS']:
@@ -67,7 +67,9 @@ def main():
     report_path = args.output/(datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')+'-'+args.label+'-idle.json')
     report = {'label':args.label,'requested_seconds':args.seconds,'samples':[],
         'scope':'Only Moonburrow foreground memory and recent app-surface frame windows; no continuous trace or full-device benchmark',
-        'fixture':{'familiar_count':len(before_state['familiars']),'board_occupied':sum(bool(x) for x in before_state['board']),
+        'fixture':{'familiar_count':len(before_state['familiars']),
+            'owned_decor_count':len(before_state['owned_decor']),'placement_count':len(before_state['placements']),
+            'board_occupied':sum(bool(x) for x in before_state['board']),
             'settings':before_state['settings']} if before_state else None}
     started = time.monotonic()
     elapsed = 0.0

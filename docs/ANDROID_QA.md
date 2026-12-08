@@ -1,5 +1,15 @@
 # Physical Android QA — December 8, 2026
 
+## 0.1.12 touch-scrolling correction and full catalogue
+
+The 0.1.11 content-swipe issue below is now fixed and physically verified: card panels, buttons, room/familiar portraits and settings toggles pass gestures to their ancestor scroller; 12 logical pixels distinguish a drag from tap jitter. Sliders retain their own input handling. Real button-origin and card-origin swipes visibly move Decor without changing the save; ordinary placement and purchasing still work.0.1.11→0.1.12/code13 install-r retained all eight familiars and existing settings exactly.
+
+All 18 decorations have now been bought and placed through actual input, with slot replacement retaining ownership. Mirror/Star Lantern removal and re-placement are also verified. The full save has 8 familiars, 8 recipes, 5 milestones, 18 owned decorations, 7 occupied slots and 16 Dust. Two coordinate misses stopped on unchanged state: repeated Star placement after a card resize, and a Terrarium purchase using a capture taken before swipe inertia settled. Re-observed coordinates succeeded. Allow inertia to settle; do not reuse positions after content height changes. No injected resources, save writes, uninstall or clear.
+
+The completed collection survives actual force-stop/absent PID/fresh process and Home/resume with exact full semantic state. Reduced motion was switched off through the real Settings toggle for the next animated-room probe; only that field changed. Activity timings COLD 809 ms / HOT 43 ms are not full game-ready measurements. The first lifecycle verifier treated pidof's expected exit 1 for an absent process as a transport failure; the helper now explicitly returns None for that exact case. Verified absence, then resumed the same test from its saved checkpoint without repeating the toggle.
+
+The animated full-room 600 s probe is currently running, not passed. Human quality, all-profile and broader device acceptance remain separate. See BUILD_VERIFICATION.md for current hashes and precise desktop regression scope.
+
 Initial native QA now passes on the authorized Moto G over paired **wireless ADB**. This is ongoing development evidence, not complete release acceptance. Public machine-readable results: [android_device_results.json](android_device_results.json). Raw screenshots, own-app saves/logs and probe samples remain ignored under `.tools/android-qa`; unique serials, endpoints and pairing codes are omitted from Git.
 
 ## Full roster continuation — 0.1.11
@@ -20,7 +30,7 @@ Pairing succeeded and `adb devices -l` confirmed authorization. Pair and connect
 |---|---|
 | Native install/start | ARM0.1.10 fresh install then0.1.11/code12 update succeed; actual Mali renderer starts. First Activity COLD TotalTime1703ms, later warm-cache COLD808ms; not full game-ready timings. |
 | Intro/tutorial | Story/field guide screenshot inspection shows readable text and pinned actions at720×1600. Human comfort/readability judgement remains separate. |
-| First loop | Real ADB taps forage twice, merge, store Moonleaf, craft Clover Biscuit, discover Button. Save confirms Button,25Dust, two milestone IDs and tutorial6. |
+| First loop | Real ADB taps forage twice, merge, store Moonleaf, craft Clover Biscuit, discover Button. Save confirms Button,25Dust, two milestone IDs and tutorial 6. |
 | Decor/Grimoire | Buy Crescent Mirror for15Dust, placewall, remove/re-place without losing ownership/currency. Found profile NEW acknowledgement persists; unknown Morel renders flat silhouette on Mali. |
 | Save/lifecycle | Mixed three-family board, pantry, unsummoned Dreamcap Tea, Button, mirror, Dust and settings retain exact semantic JSON across force-stop/relaunch. Home/resume retains process/save; HOT Activity timing47ms. |
 | APK update | Actual install -r0.1.10→0.1.11 preserves complete main save before/after install. Existing music0.2/SFX0.55, reduced-motion/haptics true remain; missing ambience loads silent without rewriting. Native slider0.35 adds only the new setting. No uninstall/data clear. |

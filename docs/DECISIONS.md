@@ -87,3 +87,7 @@ Developer clarified that all previous artwork/music/SFX/direction approvals are 
 ## December 8 — additive ambience and physical Back routing
 
 Keep schema 1 for the single optional ambience field: missing means silent for existing progress, while malformed present values remain invalid. Do not rewrite on load; preserve the original backup on the next meaningful write. Fresh games use 25%. Centralize the source path and keep original deterministic synthesis parameters. Physical testing found SceneTree quit_on_go_back bypassed the existing handler; explicitly disable it and retain the app's overlay/Home/exit-confirm policy. Disable Godot editor shutdown_adb_on_exit so normal builds preserve the authorized wireless connection. These routine decisions stay within the established aesthetic and device boundaries.
+
+## December 8 — scroll propagation and gesture slop
+
+Physical0.1.11 testing exposed blocked content/button swipes. Use inherited Godot scroll handling rather than a custom gesture engine: pass eligible child events to the parent scroller, retain modal blocking and slider handling, and set12 logical pixels of drag slop. Controlled STOP and zero-deadzone variants fail25 and11 regression checks respectively. No economy/pacing/artwork changes were made to make the QA route pass. Preserve the existing eight-familiar phone save during the0.1.12 update and retain both earlier APK fixtures.

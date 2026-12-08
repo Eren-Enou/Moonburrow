@@ -57,6 +57,15 @@ class Device:
     def shell(self,*args):
         return self.adb('shell',*args)
 
+    def pid(self):
+        result = subprocess.run([str(ADB),'-s',self.serial,'shell','pidof',PACKAGE],capture_output=True,text=True)
+        value = result.stdout.strip()
+        if result.returncode == 1 and not value:
+            return None # Android pidof uses exit 1 for an absent app process.
+        if result.returncode != 0 or not value.isdigit():
+            raise RuntimeError('Cannot identify a unique Moonburrow process: '+result.stderr.strip())
+        return int(value)
+
     def foreground(self):
         text = self.shell('dumpsys','activity','activities')
         if not any(PACKAGE in line and re.search(r'(?:topResumedActivity|mResumedActivity|ResumedActivity)\s*[:=]',line)
@@ -161,8 +170,9 @@ def main():
             print('Save SHA256:',hashlib.sha256(data).hexdigest())
     elif args.action == 'memory': record('memory.txt',device.shell('dumpsys','meminfo',PACKAGE))
     elif args.action == 'logcat':
-        pid = device.shell('pidof',PACKAGE).strip().split()[0]
-        record('app-logcat.txt',device.adb('logcat','--pid='+pid,'-d','-t','2000'))
+        pid = device.pid()
+        if pid is None: raise RuntimeError('Moonburrow is not running; no app-PID log capture attempted')
+        record('app-logcat.txt',device.adb('logcat','--pid='+str(pid),'-d','-t','2000'))
     elif args.action == 'hierarchy':
         device.foreground()
         device.shell('uiautomator','dump','/data/local/tmp/moonburrow-qa-ui.xml')

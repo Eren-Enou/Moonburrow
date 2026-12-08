@@ -1,5 +1,9 @@
 # Moonburrow development release notes
 
+## 0.1.12 — touch scrolling and full physical collection
+
+December 8, 2026; Android code 13; development alpha, schema 1. Fix blocked swipes across cards/buttons/familiar portraits/settings toggles, with 12 logical pixels of tap slop. Physical non-destructive update retains full progress; all 8 familiars and18decor are now obtained on Moto G, and complete-state force-stop/resume checks pass.193 touch regression checks and exported resources pass. Final human/performance/permanent-signature gates remain open.
+
 ## 0.1.11 — independent soundscape and physical Android fixes
 
 December 8, 2026; Android code 12; development alpha, schema 1. Adds original replaceable 24s ambience and separate music/ambience/SFX controls. Legacy saves keep the new channel silent and preserve progress. Fixes Android Back terminating the app before its own navigation/exit-confirm handler. Initial physical Moto G gameplay, save/update retention and a scoped ten-minute full-board probe pass; full-content/human/permanent-signature release gates remain open.
