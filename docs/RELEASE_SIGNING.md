@@ -1,13 +1,28 @@
 # Permanent Android identity and private backup
 
-## Cross-agent (see AGENT_HANDOFF.md) sandbox/environment requirement (December 8, Claude takeover)
+## Cross-agent environment requirement — MSIX app-data redirection (resolved December 8)
 
-Codex (sandbox_mode workspace-write, Windows sandbox "elevated") and Claude Code (its own Windows command sandbox) report the same Windows user, USERPROFILE (C:/Users/Aaron) and LOCALAPPDATA (C:/Users/Aaron/AppData/Local), but **do not see the same `%LOCALAPPDATA%/Moonburrow` contents**. From Claude's sandboxed shells the Codex-created `Signing/` directory and Codex's `AgentSession/` lock are absent; the Moonburrow folder contained only the AgentSession that Claude's own hold created. Consequences:
+Codex desktop and Claude desktop are packaged (MSIX) Windows apps. Windows redirects their child processes' writes under `%LOCALAPPDATA%` into each package's private cache, while both still report the same user, USERPROFILE (C:/Users/Aaron) and LOCALAPPDATA (C:/Users/Aaron/AppData/Local):
 
-- The OS-lock lease is **not mutually exclusive across Codex and Claude sandboxes**. A Codex orphan holder (`agent_session.py hold --agent codex`, started 10:35 Dec 8, still running after Codex's quota ended) stayed invisible to `status`. The developer confirmed Codex had stopped before Claude took the lease. Until both agents share one view, the human must confirm the other agent has stopped at every handoff; do not rely on `status` alone.
-- `release_signing.ps1 -Action BuildQA/Build/Verify` fails from Claude's sandbox with "No recorded permanent identity". **Never run -Action New** to "fix" this. The documented identity (certificate 83856845…40140a) is believed intact where Codex created it.
-- An out-of-sandbox, read-only existence check was refused by Claude Code's permission policy and was not attempted any other way. To restore permanent-key QA from Claude, the developer must either allow Claude to run the signing/build commands outside its sandbox (a permission rule for those specific commands), or run Verify/BuildQA in an ordinary user terminal (where the real lock and Codex's orphan holder are visible; release it with `release --agent codex --owner-confirmed-stopped` first). Verify the printed fingerprint equals 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a before any install.
-- ADB itself works from Claude's sandbox (the Moto G was listed); only the signing identity is unreachable.
+| Writer | Where `%LOCALAPPDATA%/Moonburrow` actually landed |
+|---|---|
+| Codex | `C:/Users/Aaron/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/Moonburrow` (holds **Signing/** and Codex's AgentSession) |
+| Claude Code (unsandboxed) | real `C:/Users/Aaron/AppData/Local/Moonburrow` (AgentSession only; no Signing) |
+
+Facts verified by Claude on Dec 8 with the developer's approval (folder names/metadata only; no key, password or keystore content read or printed):
+- The permanent identity exists only in the Codex package path above. `release_signing.ps1 -Action Verify -SigningDirectory <that path>` reports alias moonburrow-release, RSA-3072, certificate **83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a**, the documented fingerprint. DPAPI unwrap works because the Windows user is the same.
+- **Never run -Action New** because the default path looks empty. Never copy the key into the repository or another location without the developer's explicit backup decision.
+- The lease lock is therefore **not shared** between Codex and Claude: each sees only its own AgentSession. Until the lock path is unified, the human must confirm the other agent stopped at every handoff.
+
+Minimum permissions for Claude Code to use the existing identity: run these specific commands **outside Claude's command sandbox** (the sandbox cannot read the Codex package cache), with explicit `-SigningDirectory`:
+
+```powershell
+$sd = 'C:\Users\Aaron\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\Moonburrow\Signing'
+python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action Verify -SigningDirectory $sd
+python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildQA -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode N
+```
+
+Read access to that one directory is the only extra requirement; ADB, Godot and the repository work inside the sandbox. Codex needs no change (its default path resolves to the same folder). A future cleanup (developer decision) could move the identity to one explicit non-virtualized path that both agents pass, after a verified portable backup.
 
 The developer confirmed on December 8, 2026 that a new keystore was needed. A new local identity has been created and verified; it is separate from the existing debug identity. No key or password is in Git, chat, APK resources or the recorded export log.
 
