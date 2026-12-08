@@ -1,7 +1,16 @@
 class_name MoonKeeperCatalog
 extends RefCounted
 
-var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
+# Read-only content, parsed once per process and shared by every catalog
+# (each portrait owns one, so a per-instance parse dominated Sketchbook builds).
+# Never mutate `data`; copy entries before changing them.
+static var shared: Dictionary = {}
+var data: Dictionary = shared_data()
+
+static func shared_data() -> Dictionary:
+	if shared.is_empty():
+		shared = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
+	return shared
 
 func entry(section: String, id: String) -> Dictionary:
 	for item in data.get(section, []):
