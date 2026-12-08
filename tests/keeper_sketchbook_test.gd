@@ -234,6 +234,18 @@ func ui_checks() -> void:
 	app.show_page("Home")
 	check(app.page == "Atelier" and is_instance_valid(app.overlay) and app.find_child("SaveKeeperAndLeave", true, false) != null, "Leaving a dirty Keeper offers save, discard or keep editing")
 	app.close_overlay()
+	var before_surprise: Dictionary = view.draft.value.appearance.duplicate(true)
+	var surprise_ok := true
+	for i in 20:
+		view.surprise()
+		var look: Dictionary = view.draft.value.appearance
+		if not app.atelier.keeper_owned(look) or not app.atelier.keepers.valid_appearance(look, []):
+			surprise_ok = false
+	await frame()
+	check(surprise_ok and app.find_child("KeeperSurprise", true, false) != null, "Surprise me only produces valid looks from owned pieces")
+	check(app.state.value == original, "Surprise me never touches the committed world")
+	for i in 20: view.undo()
+	check(view.draft.value.appearance == before_surprise, "Surprise looks undo back to the previous design")
 	var recovered := MoonAtelierDraft.new(app.atelier, view.draft.path, "keeper")
 	check(recovered.recover() and recovered.value.notes == "Collects moth wings." and recovered.value.appearance.parts.rear_hair == "rear_curls", "Interrupted Keeper draft recovers")
 	view.save()

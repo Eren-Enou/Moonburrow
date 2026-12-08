@@ -439,7 +439,7 @@ func portrait_visit(id: String) -> void:
 	var box := dialog(view.title(record))
 	var stage := CenterContainer.new()
 	box.add_child(stage)
-	stage.add_child(view.portrait(record.appearance, 320, "PortraitVisitImage"))
+	stage.add_child(view.portrait(record.appearance, 460, "PortraitVisitImage"))
 	if not str(record.notes).is_empty(): box.add_child(MoonUI.label(record.notes, 18))
 	var open := MoonUI.button("Open in the sketchbook", func() -> void:
 		close_overlay()

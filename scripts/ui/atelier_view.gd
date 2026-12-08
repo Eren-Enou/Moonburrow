@@ -284,7 +284,7 @@ func project_card(parent: Node) -> void:
 		var keeper_names: Array = []
 		for keeper_part in domain.keepers.data.parts:
 			if keeper_part.entitlement == part.id: keeper_names.append(keeper_part.name)
-		if not keeper_names.is_empty(): card.add_child(MoonUI.label("Also unlocks for every Keeper: " + ", ".join(keeper_names), 18))
+		if not keeper_names.is_empty(): card.add_child(MoonUI.label("Made once, worn by every Keeper and familiar you create.", 18))
 		if owned: continue
 		for id in part.requirements:
 			card.add_child(MoonUI.label("%s: %d / %d in pantry" % [app.catalog.ingredient(id).name, domain.state.value.inventory.get(id, 0), part.requirements[id]], 18))

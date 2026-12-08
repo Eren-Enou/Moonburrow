@@ -46,6 +46,16 @@ class AtelierQA:
                     if control: break
                 if control: break
         if not control: raise RuntimeError('Visible control not found: '+str((name, text)))
+        # A tap during fling momentum is consumed as a scroll stop. After any
+        # swipe, wait until the control's position is stable before tapping.
+        for _ in range(6):
+            time.sleep(.5)
+            settled = self.find(name, text)
+            if settled is None: break
+            if (settled['x'], settled['y']) == (control['x'], control['y']):
+                control = settled
+                break
+            control = settled
         if not control['enabled']: raise RuntimeError('Control is disabled: '+str((name, text)))
         self.qa.device.input('tap', [control['x'], control['y']])
         time.sleep(.65)

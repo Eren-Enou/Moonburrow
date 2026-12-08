@@ -54,7 +54,8 @@ func small_button(text: String, node_name: String, action: Callable, enabled: bo
 	var result := button(text, node_name, action, enabled)
 	result.custom_minimum_size.y = 62
 	result.add_theme_font_size_override("font_size", 20)
-	result.clip_text = true
+	# Long option names wrap onto a second line instead of clipping.
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return result
 
 func refresh() -> void:
@@ -178,6 +179,7 @@ func editor() -> void:
 	for key in CATEGORIES:
 		var tab_button := small_button(("• " if tab == key else "") + key, "KeeperTab" + key, category.bind(key))
 		tabs.add_child(tab_button)
+	tabs.add_child(small_button("✦ Surprise me", "KeeperSurprise", surprise))
 	match tab:
 		"Colors": colors(appearance)
 		"Name": notes_editor()
@@ -196,6 +198,8 @@ func name_field() -> void:
 	field.add_theme_font_size_override("font_size", 25)
 	field.text_changed.connect(func(text: String) -> void:
 		draft.value.name = text
+		var heading := app.content.get_child(0) as Label
+		if heading: heading.text = title(draft.value)
 		write_timer.start())
 	field.text_submitted.connect(func(_text: String) -> void:
 		field.release_focus()
@@ -336,6 +340,33 @@ func choose_color(key: String, rgba: Array) -> void:
 
 func choose_pattern(pattern: String) -> void:
 	edit(func(appearance: Dictionary) -> void: appearance.hair_pattern = pattern)
+
+# Picrew-style random look from owned, compatible pieces and the palette.
+# Undoable like any other change; never grants or spends anything.
+func surprise() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var data: Dictionary = domain.keepers.data
+	var unlocked: Array = domain.state.value.atelier.unlocked
+	edit(func(appearance: Dictionary) -> void:
+		var parts := {}
+		for slot in data.slots:
+			var choices: Array = data.parts.filter(func(part: Dictionary) -> bool:
+				return part.slot == slot and appearance.base in part.compatible_bases and domain.keepers.owned(part, unlocked))
+			if choices.is_empty(): continue
+			# Optional extras appear sometimes, so results stay readable.
+			var chance: float = 1.0 if data.slots[slot].required or slot in ["rear_hair", "front_hair"] else (0.6 if slot == "fringe" else 0.3)
+			if rng.randf() < chance: parts[slot] = choices[rng.randi_range(0, choices.size() - 1)].id
+		for slot in parts.keys():
+			for excluded in domain.keepers.entry("parts", parts[slot]).excludes:
+				for other in parts.keys():
+					if parts[other] == excluded: parts.erase(other)
+		appearance.parts = parts
+		appearance.hair_pattern = data.hair_patterns[rng.randi_range(0, data.hair_patterns.size() - 1)]
+		for key in CHANNELS:
+			var ids := swatch_ids(key)
+			appearance.colors[key] = data.palettes[ids[rng.randi_range(0, ids.size() - 1)]].duplicate()
+		if rng.randf() < 0.7: appearance.colors.eye_right = appearance.colors.eye_left.duplicate())
 
 func undo() -> void:
 	# Undo appearance only; typed names/notes stay as written.

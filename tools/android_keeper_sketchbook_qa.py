@@ -52,14 +52,29 @@ def run(output, serial=None):
         check(event.get('page') == 'Atelier' and event.get('keeper_draft_present'), 'Keyboard Back keeps the editor and its recovery draft')
         return event
 
+    # Return to Home through real controls if an earlier run left an editor,
+    # recovery prompt or dialog open. Only unsaved QA drafts are discarded.
+    for _ in range(4):
+        names = [c['name'] for c in runner.snapshot()['ui']]
+        if 'DiscardKeeperSketch' in names: runner.click(name='DiscardKeeperSketch')
+        elif 'DiscardKeeperEdits' in names: runner.click(name='DiscardKeeperEdits')
+        elif 'CancelKeeper' in names: runner.click(name='CancelKeeper')
+        elif 'DialogAction' in names: runner.click(name='DialogAction')
+        elif 'OpenAtelier' not in names and 'Home' in names: runner.click(name='Home')
+        else: break
     before = runner.snapshot('before')
     if not before.get('has_save'): raise RuntimeError('Use the existing isolated QA save; no fixture is created here')
     source_version = int(before.get('version') or 0)
     source_byte = before['byte_sha256']
     animal_before = (before.get('atelier') or {}).get('designs')
     displays_before = (before.get('atelier') or {}).get('displays')
+    # Works from a fresh v2 source or a later v3 save that already has Keepers.
+    existing = keepers(before)
+    existing_ids = [k['id'] for k in existing]
+
+    def added(event):
+        return [k for k in keepers(event) if k['id'] not in existing_ids]
     memory('before')
-    if any(c['name'] == 'DialogAction' for c in before['ui']): runner.click(name='DialogAction')
     runner.click(name='OpenAtelier')
     hub = runner.snapshot('sketchbook-empty')
     check(any(c['name'] == 'CreateKeeper' for c in hub['ui']), 'Atelier opens on the Keeper sketchbook')
@@ -76,12 +91,14 @@ def run(output, serial=None):
     memory('editor-a')
     runner.click(name='SaveKeeper')
     saved = runner.snapshot('saved-a')
-    check(len(keepers(saved)) == 1 and keepers(saved)[0]['name'] == 'QAKeeperA', 'First Keeper commits with its typed name')
-    a = keepers(saved)[0]
+    check(len(added(saved)) == 1 and added(saved)[0]['name'] == 'QAKeeperA' and keepers(saved)[:len(existing)] == existing, 'New Keeper commits with its typed name; earlier Keepers unchanged')
+    a = added(saved)[0]
     check(a['appearance']['parts'].get('rear_hair') == 'rear_curls' and a['appearance']['hair_pattern'] == 'split'
           and a['appearance']['parts'].get('mouth') == 'mouth_fangs', 'Committed appearance matches tapped choices')
     check(a['appearance']['colors']['eye_left'] != a['appearance']['colors']['eye_right'], 'Independent eye colors persisted')
     check(int(saved.get('version')) == 3, 'Committed save is schema v3')
+    if source_version == 3:
+        check(saved.get('v2_original_byte_sha256') == before.get('v2_original_byte_sha256'), 'Existing immutable source backup is untouched by later commits')
     if source_version == 2:
         check(saved.get('v2_original_byte_sha256') == source_byte, 'Exact immutable .v2-original preserves the source bytes')
     check(saved['atelier']['designs'] == animal_before and saved['atelier']['displays'] == displays_before, 'Animal designs and guest links are untouched')
@@ -98,8 +115,8 @@ def run(output, serial=None):
     type_text('KeeperName', 'QAKeeperB')
     runner.click(name='SaveKeeper')
     two = runner.snapshot('saved-b')
-    check(len(keepers(two)) == 2 and keepers(two)[0] == a, 'Second Keeper is independent of the first')
-    b = keepers(two)[1]
+    check(len(added(two)) == 2 and added(two)[0] == a, 'Second Keeper is independent of the first')
+    b = added(two)[1]
     # Cancel an edit through the dirty prompt.
     runner.click(name='EditKeeper_' + a['id'])
     runner.click(name='KeeperTabBackdrop')
@@ -111,7 +128,8 @@ def run(output, serial=None):
     # Android Back from a dirty editor must prompt, not discard or exit.
     runner.click(name='EditKeeper_' + b['id'])
     runner.click(name='KeeperTabHair')
-    runner.click(name='KeeperPart_rear_waves')
+    # Choose a value B does not already have, so the draft is genuinely dirty.
+    runner.click(name='KeeperPart_rear_crop' if b['appearance']['parts'].get('rear_hair') != 'rear_crop' else 'KeeperPart_rear_bob')
     qa.device.foreground()
     qa.device.shell('input', 'keyevent', 'KEYCODE_BACK')
     time.sleep(.8)
@@ -140,14 +158,14 @@ def run(output, serial=None):
     # Duplicate, then confirmed delete of the copy.
     runner.click(name='DuplicateKeeper_' + a['id'])
     three = runner.snapshot('duplicated')
-    check(len(keepers(three)) == 3 and keepers(three)[2]['appearance'] == a['appearance'] and keepers(three)[2]['id'] not in (a['id'], b['id']), 'Duplicate is a new independent copy')
-    copy_id = keepers(three)[2]['id']
+    check(len(added(three)) == 3 and added(three)[2]['appearance'] == a['appearance'] and added(three)[2]['id'] not in (a['id'], b['id']), 'Duplicate is a new independent copy')
+    copy_id = added(three)[2]['id']
     runner.click(name='DeleteKeeper_' + copy_id)
     asked = runner.snapshot()
-    check(len(keepers(asked)) == 3 and any(c['name'] == 'ConfirmDeleteKeeper' for c in asked['ui']), 'Delete asks for confirmation first')
+    check(len(added(asked)) == 3 and any(c['name'] == 'ConfirmDeleteKeeper' for c in asked['ui']), 'Delete asks for confirmation first')
     runner.click(name='ConfirmDeleteKeeper')
     deleted = runner.snapshot('deleted-copy')
-    check([k['id'] for k in keepers(deleted)] == [a['id'], b['id']], 'Confirmed delete removes only the copy')
+    check([k['id'] for k in keepers(deleted)] == existing_ids + [a['id'], b['id']], 'Confirmed delete removes only the copy')
     # Framed sanctuary display.
     runner.click(name='HangKeeper_' + a['id'])
     room = runner.snapshot('room-portrait')
@@ -159,7 +177,8 @@ def run(output, serial=None):
     runner.click(name='DialogAction')
     restarted = runner.restart()
     check(restarted['semantic_sha256'] == room['semantic_sha256'], 'Whole state including Keepers and frame restores after force-stop')
-    check(restarted.get('v2_original_byte_sha256', source_byte) == source_byte, 'Immutable source backup is unchanged after later writes')
+    expected_backup = source_byte if source_version == 2 else before.get('v2_original_byte_sha256')
+    check(restarted.get('v2_original_byte_sha256') == expected_backup, 'Immutable source backup is unchanged after later writes')
     runner.snapshot('restored-room')
     memory('restored-room')
     qa.device.shell('am', 'force-stop', qa.device.package)
