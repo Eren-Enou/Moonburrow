@@ -21,15 +21,15 @@ If setting up another computer, install matching official templates, JDK and SDK
 
 Local `.tools/debug.keystore` is a conventional Android development key, excluded from Git. It is not the permanent release identity. Never regenerate a shipping key casually. A debug-to-release signer change does not install as an ordinary same-package update: do not gift the debug build as if it were the final release.
 
-## Permanent release identity — developer action
+## Permanent release identity — created locally, backup pending
 
-Create or supply a private RSA signing key in a secure directory outside this repository. Use interactive keytool prompts (do not put passwords in command history), back up the keystore and password securely, and keep the same key for all gift updates. Configure only through local editor settings or environment variables:
+A new RSA-3072 identity was created privately after the developer confirmed a new keystore was needed. Use tools/release_signing.ps1 -Action Verify or Build; do not rerun New or replace the key. Full fingerprint, DPAPI/ACL protection, candidate status and the interactive portable backup procedure are in RELEASE_SIGNING.md. Backup/recovery on separate storage and permanent-signature physical update acceptance remain open. The standard environment overrides are:
 
 - `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`
 - `GODOT_ANDROID_KEYSTORE_RELEASE_USER`
 - `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`
 
-Do not commit these values or the key. No release key has been generated for the developer, and no public release has been published.
+Do not commit these values or the key. The permanent public certificate SHA-256 is 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a. A non-debuggable signed 0.1.12 candidate was built and inspected, not installed or published. The current on-phone debug signer differs; preserve its progress and do not uninstall to bypass that boundary.
 
 ```powershell
 .tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-release Android build/moonburrow-release.apk

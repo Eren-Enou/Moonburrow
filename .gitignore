@@ -3,6 +3,10 @@
 build/
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.dpapi
+*.key
 export_credentials.cfg
 *.tmp
 __pycache__/

@@ -91,3 +91,7 @@ Keep schema 1 for the single optional ambience field: missing means silent for e
 ## December 8 — scroll propagation and gesture slop
 
 Physical0.1.11 testing exposed blocked content/button swipes. Use inherited Godot scroll handling rather than a custom gesture engine: pass eligible child events to the parent scroller, retain modal blocking and slider handling, and set12 logical pixels of drag slop. Controlled STOP and zero-deadzone variants fail25 and11 regression checks respectively. No economy/pacing/artwork changes were made to make the QA route pass. Preserve the existing eight-familiar phone save during the0.1.12 update and retain both earlier APK fixtures.
+
+## December 8 — permanent signing preparation
+
+The developer answered “A new keystore is needed.” Created a new private RSA-3072 PKCS12 identity, random password protected by current-user Windows DPAPI and a restricted local ACL, outside the repository. Preserve its public fingerprint in RELEASE_SIGNING.md and never auto-regenerate. Keytool uses password environment names; Godot receives documented process-local release overrides; captured output is redacted and caller environment restored. A portable copy uses a separately chosen recovery password and still requires human separate-storage/recovery verification. The inspected permanent candidate is not installed over the existing different-signer debug app, and no data is erased.

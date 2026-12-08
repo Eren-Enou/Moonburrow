@@ -31,3 +31,7 @@ At meaningful checkpoints document what changed, what was implemented and actual
 ## Dedicated physical Android testing
 
 The developer authorizes Moonburrow-only ADB installs/updates, launch/stop, injected touch/Back/Home, app screenshots/logs, memory/performance and lifecycle/save testing on the Motorola Moto G 5G (2022). Wireless ADB is the current transport; discover changing endpoints or accept an explicit serial, never hardcode IP/ports. Keep pairing codes, unique identifiers and raw private captures out of Git. Never factory reset, root, unlock bootloader, inspect personal files/accounts, modify unrelated apps or device-wide settings. Do not uninstall or clear Moonburrow data to test update retention. Preserve progress; use isolated fixtures for destructive recovery checks. Distinguish automated ADB observations from human visual/audio/tactile/play-quality assessment. See docs/ANDROID_QA.md.
+
+## Permanent signing identity
+
+A developer-authorized permanent local identity now exists outside Git. Use tools/release_signing.ps1 Verify/Build and docs/RELEASE_SIGNING.md; never regenerate or rotate it to resolve a build issue. New refuses existing material. Portable backup/recovery and actual permanent-signature device/update acceptance remain gates. Never print passwords, commit signing material or overwrite the existing debug-installed phone progress to test a different signer.

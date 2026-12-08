@@ -29,3 +29,7 @@ The animated full-room ten-minute probe is running at this checkpoint, not yet p
 ## Baseline closure
 
 The animated full-room run and all eight physical found-profile checks have completed; see ORIGINAL_ALPHA_BASELINE.md for final scope and limits. A sanitized complete v1 fixture adds11 passing checks to the final headless wrapper. Preserved known-good debug/desktop files and inspected signed candidate identities are in original_alpha_baseline.json. No production source or asset change followed the verified0.1.12 exports, so no further rebuild was needed for these test-only additions. The permanent candidate remains uninstalled; it is not a final gift release.
+
+## Permanent signed development candidate
+
+`build/moonburrow-release-candidate.apk`: 66,047,621 bytes, SHA-256 6e9e222a89cfcacacf1bb6ca51abed192959663b8096906bbf44a82509f28763, 0.1.12/code 13. Non-debuggable, stable package, ARM64/ARMv7, VIBRATE only; v2/v3 verify with permanent public certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a. The candidate is preserved separately from the known-good debug APK and is not installed/published. A second wrapper-verification export has SHA-256 2f96b907ee301288c7b7fffd0d6b6211fc0baf346c43a8995c913f8fe5a491de in build/signing-verification; rebuild hashes can differ. Permanent-key backup and native same-signature acceptance remain open.

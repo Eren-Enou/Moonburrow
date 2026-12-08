@@ -21,3 +21,13 @@ Overall goal is incomplete. These checks apply to the actual final build, not me
 - [ ] Developer accepts remaining documented limitations; no unresolved P0 blockers.
 
 Do not claim mobile or release verification from headless tests. No optional expansion should displace these gates.
+
+## Original-alpha preparation checkpoint (not final acceptance)
+
+- [x] Known-good 0.1.12 debug APK and complete v1 fixture preserved; physical collection/profile/lifecycle and sampled full-room cycle documented.
+- [x] Permanent identity created privately and private-key access verified; no secrets committed.
+- [x] Non-debuggable permanently signed development candidate exported and inspected.
+- [ ] User-chosen portable backup, separate-media copy and independent recovery verification.
+- [ ] Actual permanently signed device install/update while preserving the existing debug test progress.
+
+The final-build gates above remain open until tested on the accepted gift artifact. Expanded-scope requirements will be reconciled separately before implementation.
