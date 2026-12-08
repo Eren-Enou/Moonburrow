@@ -301,7 +301,7 @@
     ],
     "compiled_debug_release_qa_app_equal": true,
     "qa_update": "Actual permanent-key code14 to15, preserving committed semantic and byte hashes",
-    "qa_views": "Actual Morel ready, Hex one remaining, recipe counts1/2/6; identities remain hidden and hashes unchanged",
+    "qa_views": "Actual Morel collection requirement met, Hex one remaining, recipe counts 1/2/6; identities remain hidden and hashes unchanged",
     "main_update": "Actual debug code13 to14; snapshot saved and complete main state compared with both packages installed",
     "main_closure": {
       "version": "0.1.13",
