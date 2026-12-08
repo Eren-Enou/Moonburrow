@@ -1,0 +1,33 @@
+{
+  "approvals": [
+    {
+      "date": "2026-12-07",
+      "question": "Do you approve these four decoration designs—the lace curtain, velvet cushion, cloud pillow and patchwork rug—for Moonburrow? Phone readability remains a separate check.",
+      "answer": "Approve these four designs",
+      "scope": "Design approval for exactly these four active source files. Physical Android readability remains pending. Other art is not approved by this response.",
+      "preview": "Native imported-texture contact sheet: test-results/Decoration-alpha-backings.png (generated/ignored)",
+      "assets": [
+        {
+          "id": "decor_black_lace_curtain",
+          "path": "res://assets/decorations/black_lace_curtain-painted-v1.png",
+          "sha256": "12b3cf726eb689f42d95138b41cd919a27a557c1bb379a47552413cbf55f62ff"
+        },
+        {
+          "id": "decor_velvet_cushion",
+          "path": "res://assets/decorations/velvet_cushion-painted-v1.png",
+          "sha256": "7cca1ce4d1ce715eaf5e28dd8487b91b3ccfef68ad08e8b2069aa5bf1cfe1a7d"
+        },
+        {
+          "id": "decor_cloud_pillow",
+          "path": "res://assets/decorations/cloud_pillow-painted-v1.png",
+          "sha256": "5632f3f1a5023f0d3159f95f3bf40403b15aa716eb50ac79f570c5fe4b3c311c"
+        },
+        {
+          "id": "decor_patchwork_rug",
+          "path": "res://assets/decorations/patchwork_rug-painted-v1.png",
+          "sha256": "73a125aa50d85b3d34019fcea9c780abf8a2c40c15314a929b8a73ce8c0b66cc"
+        }
+      ]
+    }
+  ]
+}

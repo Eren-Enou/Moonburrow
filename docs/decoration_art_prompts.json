@@ -25,7 +25,8 @@
     "velvet_cushion_cutout_v2_prompt": "Use case: background-extraction. Edit target: the attached Moonburrow velvet cushion decoration image. Preserve the object design, Gothic gouache style, colors, materials, full silhouette and every attached detail. Remove ALL exterior soft glow, colored aura, ambient haze, shadow, background gradient and ground shadow. Outside the physical object must be truly transparent alpha right up to its softly antialiased contour. Do not replace the background with black, white or a checkerboard. Maintain clear complete uncropped object with transparent padding. No extra objects or text.",
     "cloud_pillow_cutout_v2_prompt": "Use case: background-extraction. Edit target: the attached Moonburrow cloud pillow decoration image. Preserve the object design, Gothic gouache style, colors, materials, full silhouette and every attached detail. Remove ALL exterior soft glow, colored aura, ambient haze, shadow, background gradient and ground shadow. Outside the physical object must be truly transparent alpha right up to its softly antialiased contour. Do not replace the background with black, white or a checkerboard. Maintain clear complete uncropped object with transparent padding. No extra objects or text.",
     "dreamcatcher_cutout_v2_prompt": "Use case: background-extraction. Edit target: attached Moonburrow dreamcatcher decoration. Extract ONLY the physical object. Delete every pixel of surrounding glow, colored aura, haze, shadow and background. The spaces between thin threads and ribbons must be completely clear alpha, not filled with white mist. Keep crescent, fine metal threads, ribbons and hanging stars. Preserve original painted Gothic design, colors and complete contour. The result must be a clean transparent PNG cutout, alpha zero outside the physical object, no broad translucent halo. No replacement backdrop, checkerboard, text or extra objects. Leave transparent padding on all sides.",
-    "patchwork_rug_cutout_v2_prompt": "Use case: background-extraction. Edit target: attached Moonburrow patchwork rug decoration. Extract ONLY the physical object. Delete every pixel of surrounding glow, colored aura, haze, shadow and background. Keep stitched patches, rug texture and all attached fringe. Preserve original painted Gothic design, colors and complete contour. The result must be a clean transparent PNG cutout, alpha zero outside the physical object, no broad translucent halo. No replacement backdrop, checkerboard, text or extra objects. Leave transparent padding on all sides."
+    "patchwork_rug_cutout_v2_prompt": "Use case: background-extraction. Edit target: attached Moonburrow patchwork rug decoration. Extract ONLY the physical object. Delete every pixel of surrounding glow, colored aura, haze, shadow and background. Keep stitched patches, rug texture and all attached fringe. Preserve original painted Gothic design, colors and complete contour. The result must be a clean transparent PNG cutout, alpha zero outside the physical object, no broad translucent halo. No replacement backdrop, checkerboard, text or extra objects. Leave transparent padding on all sides.",
+    "velvet_cushion_cutout_v3_prompt": "Use case: background-extraction. Edit target: the attached original Moonburrow velvet cushion PNG. Change only the alpha cutout: preserve exactly the painted plum velvet cushion, antique gold piping and central button, attached dusty-rose tassels, proportions, placement, and gouache texture. Remove the entire broad pink/gold glow and every exterior background pixel. Every pixel outside the physical cushion and its attached tassels must have alpha zero, including the empty regions between tassels and the cushion. Keep the complete physical object with antialiased edges and generous transparent padding. This is an inventory sprite that must layer directly over a dark room; do not draw light, haze, shadow, backdrop, black fill, checkerboard, ground, new decorations or text. Return a genuinely transparent PNG."
   },
   "assets": {
     "decor_crescent_mirror": {
@@ -85,8 +86,8 @@
     "decor_black_lace_curtain": {
       "path": "res://assets/decorations/black_lace_curtain-painted-v1.png",
       "prompt_key": "black_lace_curtain_prompt",
-      "implementation_status": "Generated / imported candidate; alpha/import limits and four-size purchase/place/visit/remove and room-bounds review passed on desktop; final approval pending",
-      "approval_status": "Pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
+      "approval_status": "Design approved 2026-12-07; phone readability pending"
     },
     "decor_skull_candle": {
       "path": "res://assets/decorations/skull_candle-painted-v1.png",
@@ -97,14 +98,14 @@
     "decor_velvet_cushion": {
       "path": "res://assets/decorations/velvet_cushion-painted-v1.png",
       "prompt_key": "velvet_cushion_prompt",
-      "implementation_status": "Generated / imported candidate; alpha/import limits and four-size purchase/place/visit/remove and room-bounds review passed on desktop; final approval pending",
-      "approval_status": "Pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
+      "approval_status": "Design approved 2026-12-07; phone readability pending"
     },
     "decor_cloud_pillow": {
       "path": "res://assets/decorations/cloud_pillow-painted-v1.png",
       "prompt_key": "cloud_pillow_prompt",
-      "implementation_status": "Generated / imported candidate; alpha/import limits and four-size purchase/place/visit/remove and room-bounds review passed on desktop; final approval pending",
-      "approval_status": "Pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
+      "approval_status": "Design approved 2026-12-07; phone readability pending"
     },
     "decor_dreamcatcher": {
       "path": "res://assets/decorations/dreamcatcher-painted-v2.png",
@@ -121,8 +122,8 @@
     "decor_patchwork_rug": {
       "path": "res://assets/decorations/patchwork_rug-painted-v1.png",
       "prompt_key": "patchwork_rug_prompt",
-      "implementation_status": "Generated / imported candidate; alpha/import limits and four-size purchase/place/visit/remove and room-bounds review passed on desktop; final approval pending",
-      "approval_status": "Pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
+      "approval_status": "Design approved 2026-12-07; phone readability pending"
     },
     "decor_rabbit_plush": {
       "path": "res://assets/decorations/rabbit_plush-painted-v1.png",
@@ -137,7 +138,7 @@
       "approval_status": "Pending"
     }
   },
-  "notes": "All originals retained. Only the dreamcatcher v2 cutout was selected; cleanup attempts for curtains, velvet/cloud cushions and patchwork rug did not sufficiently improve their original halo. Those originals remain review candidates. Final human approval is pending for every asset.",
+  "notes": "All original candidates retained. Dreamcatcher v2 is active. Earlier claims of broad visible halos on the curtain, velvet/cloud cushions and patchwork rug were based on source previews; actual alpha and native imported composites show exterior glow RGB is hidden by zero alpha at inspected probes. Four designs were approved by the developer on 2026-12-07. Native 16-background/93-check and four-size in-game reviews are documented separately from final phone readability.",
   "edit_inputs": {
     "black_lace_curtain_cutout_v2_prompt": [
       "res://assets/decorations/black_lace_curtain-painted-v1.png"
@@ -153,6 +154,21 @@
     ],
     "patchwork_rug_cutout_v2_prompt": [
       "res://assets/decorations/patchwork_rug-painted-v1.png"
+    ],
+    "velvet_cushion_cutout_v3_prompt": [
+      "res://assets/decorations/velvet_cushion-painted-v1.png"
     ]
+  },
+  "review_2026_12_07": {
+    "source_alpha_evidence": "Each of the four sources has 0.50–0.68 million colored RGB pixels with alpha exactly zero; transparent RGB must not be mistaken for visible backdrop.",
+    "native_composites": "16 imported-texture composites on Midnight/Ivory/Moss/Amethyst; 93 checks including 16 unique clear-alpha probes and 64 rendered backing-color probes.",
+    "velvet_v3_attempt": {
+      "tool": "built-in image_gen",
+      "prompt_key": "velvet_cushion_cutout_v3_prompt",
+      "generated_output_id": "01a25276-5c27-7111-8e5f-048f4683ca19/exec-2b7d473c-34da-4c00-aec6-81b554ed7a0a.png",
+      "selected": false,
+      "reason": "Retained original after native alpha review established its exterior glow is transparent at inspected regions; no runtime replacement needed."
+    },
+    "scope": "Desktop visual/alpha review; not physical phone display approval or proof of every possible edge pixel."
   }
 }
