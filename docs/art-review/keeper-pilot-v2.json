@@ -6,9 +6,9 @@
   "renderer": "tools/keeper_review_raster.gd: headless Godot 4.5.2 Image.load_svg_from_string (ThorVG) with the game's layer order and tint math; no window, audio or GPU. Room images approximate app.gd's frame layout; not device captures.",
   "catalog": {
     "path": "content/keeper_portraits_v2_pilot.json",
-    "sha256": "77f1454faa0a0f3f1db91b7bc0a6ed02f86fb67c0b1253f9230dbf883f6143f4"
+    "sha256": "30b90d30b00ef1dd0fe036b843e063d73a6e862f7ad589d84d5658d9a0e3a922"
   },
-  "generator_sha256": "4e35846e7a8569d16fc0adb92de13cd18e6d11447cef62f2e79e98d0a9a3064f",
+  "generator_sha256": "8ab5b217abdcb1ff647024991f307e22828d2ffc4e1e9578542408370c0e5220",
   "images": {
     "docs/art-review/keeper-pilot-v2-detail.png": "fea31f3e120fd79ebd8fb87d0cf7af1a9660bfca6d7092cfb398b19f09836d8a",
     "docs/art-review/keeper-pilot-v2-expressions.png": "328cf68ed8cd31a80d233c0080ba2b94ccc7698966ed5e91f039b46e6909fd95",

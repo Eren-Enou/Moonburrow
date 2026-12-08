@@ -58,7 +58,7 @@ def svg(name, body, defs=''):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / (name + '.svg')).write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="640" viewBox="0 0 512 640">'
-        f'<defs>{defs}</defs>{body}</svg>\n', encoding='utf-8')
+        f'<defs>{defs}</defs>{body}</svg>\n', encoding='utf-8', newline='\n')
     return RES + name + '.svg'
 
 
@@ -758,12 +758,12 @@ def generate():
                                           ('Wink', 'eyes_wink', 'brows_playful', 'mouth_fangs'), ('Delighted', 'eyes_happy', 'brows_worried', 'mouth_smile')]]
     data = dict(version=1, provenance='keeper-painted-pilot-v2', bases=bases, parts=PARTS, slots=slots, palettes=palettes,
                 hair_patterns=['solid', 'split', 'streaks', 'gradient'], default_appearance=default, review_looks=looks, expression_looks=expressions)
-    (ROOT / 'content/keeper_portraits_v2_pilot.json').write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+    (ROOT / 'content/keeper_portraits_v2_pilot.json').write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
     # Same texture cap as v1 once Godot has imported the files.
     for imported in OUT.glob('*.svg.import'):
         text = imported.read_text(encoding='utf-8')
         if 'process/size_limit=0' in text:
-            imported.write_text(text.replace('process/size_limit=0', 'process/size_limit=512'), encoding='utf-8')
+            imported.write_text(text.replace('process/size_limit=0', 'process/size_limit=512'), encoding='utf-8', newline='\n')
     print(f'pilot v2: {len(PARTS)} parts, {len(list(OUT.glob("*.svg")))} svg layers')
 
 
