@@ -58,6 +58,14 @@ class IsolationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'test-only save oracle'):
                 device.save_bytes()
 
+    def test_installed_presence_is_exact_with_main_and_qa_both_returned(self):
+        device = self.device(transport.PACKAGE)
+        for packages, expected in [([transport.PACKAGE, transport.QA_PACKAGE], True),
+                ([transport.QA_PACKAGE], False), ([transport.PACKAGE+'.other'], False), ([], False)]:
+            reply = '\n'.join('package:'+p for p in packages)
+            with patch.object(device, 'shell', return_value=reply):
+                self.assertEqual(device.installed(), expected)
+
     def test_oracle_empty_start_and_complete_hash(self):
         start = {'has_save': False, 'engine_debug': False}
         complete = dict(start, has_save=True, semantic_sha256='a'*64, byte_sha256='b'*64)

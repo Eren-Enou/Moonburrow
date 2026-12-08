@@ -93,7 +93,7 @@ class ReleaseQA:
         if not all(re.search(r'Verified using '+scheme+r' scheme .*: true', audit) for scheme in ['v2', 'v3']):
             raise RuntimeError('QA APK requires verified v2 and v3 signatures')
         self.guard_main()
-        installed = 'package:'+QA_PACKAGE in self.device.shell('pm', 'list', 'packages', QA_PACKAGE).splitlines()
+        installed = self.device.installed()
         before = self.oracle() if installed else None
         if before is not None:
             (self.output/'pre-update-oracle.json').write_text(json.dumps(before, indent=2)+'\n', encoding='utf-8')

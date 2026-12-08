@@ -71,6 +71,11 @@ class Device:
             raise RuntimeError('Cannot identify a unique Moonburrow process: '+result.stderr.strip())
         return int(value)
 
+    def installed(self):
+        # Android's package query is a substring filter: main and .qa can both
+        # be returned. Presence must use an exact line, not whole-output equality.
+        return 'package:'+self.package in self.shell('pm','list','packages',self.package).splitlines()
+
     def foreground(self):
         text = self.shell('dumpsys','activity','activities')
         activity_pattern = r'(?<![\w.])'+re.escape(self.package)+r'/'
@@ -190,7 +195,7 @@ def main():
         badging = subprocess.check_output([str(aapt),'dump','badging',str(args.apk)],text=True)
         if not badging.startswith("package: name='"+PACKAGE+"'"):
             raise RuntimeError('APK package is not Moonburrow; refusing install')
-        installed = device.adb('shell','pm','list','packages',PACKAGE).strip() == 'package:'+PACKAGE
+        installed = device.installed()
         before = device.save_bytes() if installed else None
         if before is not None: record('pre-update-save.json',before.decode('utf-8'))
         print(device.adb('install','-r',str(args.apk)))

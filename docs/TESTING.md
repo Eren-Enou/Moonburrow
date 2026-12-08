@@ -90,3 +90,8 @@ Two isolated permanent-key ARM QA APKs are non-debuggable and use the release en
 Normal signed Build also passes after the helper changes, to a distinct uninstalled verification artifact. Actual APK resource/project inspection finds QA entry/feature in QA artifacts and absent in normal output; three decompressed APKs/nine relevant logs contain no actual signing password or private signing filenames. Default source-version derivation, existing-QA-artifact refusal/unchanged hash and caller signing-environment restoration pass. The first code-14 combined import/export crashed on Windows during font import; separate import/export subsequently completes, with root cause still unresolved. Full details/limits: [ANDROID_RELEASE_QA.md](ANDROID_RELEASE_QA.md).
 
 Controlled host-check exit 7 stops the standard wrapper before Godot starts. The final 25 host tests were rerun after tightening the exact activity boundary and refusing credential staging; original catalogue/complete-v1 fixture, three baseline artifacts, source-document hashes and 40 local links also remain valid.
+
+
+## Exact installed-package presence follow-up
+
+The host suite now passes 26 tests. A new regression covers the Android substring-filter result containing both main and QA, plus absent/false-prefix outputs. Device.installed() uses exact package-line membership; both installers share it. Actual authorized-device queries detect both installed Moonburrow packages. This prevents the main update command from skipping its pre-update save snapshot once QA exists; no application data was modified by this query.
