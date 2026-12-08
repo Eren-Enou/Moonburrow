@@ -1,5 +1,6 @@
 """Host-only package-boundary, oracle and staging safety; no ADB/signing access."""
 import json
+import base64
 from pathlib import Path
 import sys
 import tempfile
@@ -13,6 +14,26 @@ import stage_android_release_qa as staging
 
 
 class IsolationTests(unittest.TestCase):
+    def test_chunk_transport_reassembles_unicode_and_rejects_incomplete_or_conflict(self):
+        event = dict(has_save=True, engine_debug=False, semantic_sha256='a'*64, byte_sha256='b'*64,
+                     ui=[dict(text='Keeper’s ☾ '+('layer '*400))])
+        encoded = base64.b64encode(json.dumps(event, ensure_ascii=False).encode()).decode()
+        pieces = [encoded[i:i+700] for i in range(0, len(encoded), 700)]
+        lines = ['I godot: MOONBURROW_QA_CHUNK 1 %d %d %s' % (i, len(pieces), p) for i, p in enumerate(pieces)]
+        self.assertEqual(release.oracle_from_log('\n'.join(lines)), event)
+        self.assertIsNone(release.oracle_from_log('\n'.join(lines[:-1])))
+        with self.assertRaises(RuntimeError):
+            release.oracle_from_log('\n'.join([lines[0], lines[0][:-1]+'x']))
+
+    def test_qa16_truncated_ui_retains_only_complete_save_hash_prefix(self):
+        prefix = dict(has_save=True, engine_debug=False, semantic_sha256='a'*64, byte_sha256='b'*64)
+        line = 'MOONBURROW_QA_ORACLE '+json.dumps(prefix, separators=(',', ':'))[:-1]+',"ui":[{"name":"cut'
+        parsed = release.oracle_from_log(line)
+        self.assertEqual(parsed['byte_sha256'], prefix['byte_sha256'])
+        self.assertTrue(parsed['ui_truncated'])
+        self.assertNotIn('ui', parsed)
+        self.assertNotIn('version', parsed)
+
     def test_migration_requires_explicit_flag_legacy_projection_and_exact_backup(self):
         before = dict(has_save=True, version=1, semantic_sha256='a'*64, byte_sha256='b'*64)
         after = dict(has_save=True, version=2, semantic_sha256='c'*64, byte_sha256='d'*64,

@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+Android QA diagnostics: QA16's oversized log record was truncated; QA17's bounded chunk transport and host compatibility parsing are validated. Signed QA16 build completed its audits but failed final Get-FileHash reporting; streamed .NET hash fixes that on QA17. Fresh-stage Godot font import remains intermittently unreliable (Unicode errors on one new stage, separate fresh retry passed); preserve logs and stop failed imports rather than suppressing them. Actual gameplay failure has not been inferred from that workstation importer issue.
+
 Connected source 0.2.0 supersedes the earlier domain-only checkpoint below: editor/library/draft recovery, project crafting, linked room displays and optional cat runtime are now implemented. Full headless and initial native desktop tests pass; Android migration/touch/performance, human creativity/readability and cohesion are still outstanding at this checkpoint. Cat uses the existing generic familiar SFX cue. Vector pilot assets remain visually simpler than the painted room/familiars. The sketchbook currently builds its bounded library controls together; larger libraries need phone profiling before raising limits.
 
 Earlier domain-only checkpoint: layered assets and schema2 commands preceded the connected runtime described above. Installed device builds remain 0.1.13/schema1. Unknown Atelier visual IDs currently refuse writable loading; a non-destructive in-app repair/quarantine view is not implemented. Preserve shipped IDs rather than removing definitions.

@@ -1,5 +1,13 @@
 # Isolated permanent-signature Android QA
 
+## Atelier diagnostic transport checkpoint — December 8
+
+Connected source e0e510b is packaged as 0.2.0 QA17 (permanent identity, non-debuggable, VIBRATE only), installed over QA16 with unchanged committed v1 byte/semantic hashes and unchanged protected main bytes. Its new read-only visible-control geometry drives guarded real ADB input through tools/android_atelier_qa.py; it never invokes gameplay methods or writes game state. Native expanded gameplay/migration results are recorded separately as the cycle runs.
+
+QA16 installed/launched but its enlarged JSON oracle exceeded Android's log-line limit. QA17 uses numbered bounded base64 chunks (700 characters), validates complete sequences and supports Unicode. The host can recover only QA16's complete hash prefix for a safe update; truncated UI is explicitly unavailable and no migration version is inferred. Legacy projection normalizes version as a JSON float to match the old canonical hash. Default updates still require exact hashes; --allow-v1-migration additionally permits only v1→v2 with equal legacy projection and exact .v1-original bytes.
+
+QA16 export/signature/package checks passed, but its final host checksum report failed because Get-FileHash was unavailable; the helper now streams SHA-256 through .NET. QA17 build then completed with exit0 and fingerprint/permission checks. One fresh stage import reported Unicode/font-import errors and was stopped; a separate fresh retry completed cleanly. This intermittent host importer issue is not claimed resolved. Logs/stages remain ignored and preserved. Host safety suite now has 39 passing tests, including chunk/Unicode/conflict/truncated-prefix cases; reporter parse check passes.
+
 Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
 
 December 8, 2026. **Executed original-alpha QA, not expanded gameplay or final gift acceptance.** The main debug installation and its complete collection remain intact. A separate `Moonburrow QA` application uses `org.moonburrow.sanctuary.qa`, the permanent certificate and a non-debuggable release engine. Both applications are stopped at this checkpoint.

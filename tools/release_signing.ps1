@@ -70,6 +70,14 @@ function Get-CertificateFingerprint([string]$Keystore,[string]$Alias,[string]$Pa
     $sha=[Security.Cryptography.SHA256]::Create()
     try {return ([BitConverter]::ToString($sha.ComputeHash($der))).Replace('-','').ToLowerInvariant()} finally {$sha.Dispose()}
 }
+function Get-ApkSha256([string]$Path){
+    # Native .NET also works on minimal Windows PowerShell hosts without
+    # Get-FileHash/module autoload; stream the APK rather than allocating it.
+    $sha=[Security.Cryptography.SHA256]::Create()
+    $stream=[IO.File]::OpenRead($Path)
+    try {return ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}
+    finally {$stream.Dispose();$sha.Dispose()}
+}
 function Verify-PrivateIdentity([string]$Keystore,[string]$Alias,[string]$PasswordEnvironment,[string]$ExpectedFingerprint){
     $fingerprint=Get-CertificateFingerprint $Keystore $Alias $PasswordEnvironment
     if($fingerprint -ne $ExpectedFingerprint){throw 'Certificate fingerprint differs from the recorded permanent identity.'}
@@ -185,7 +193,7 @@ try {
         if($permissions.Count -ne 1 -or $permissions[0].Groups[1].Value -ne 'android.permission.VIBRATE'){throw 'Unexpected release permissions.'}
         Write-Output "Signed development candidate: $OutputApk"
         if($Action -eq 'BuildQA'){Write-Output 'Isolated QA package with read-only test instrumentation; production project is unchanged.'}
-        Write-Output "APK SHA-256: $((Get-FileHash -LiteralPath $OutputApk -Algorithm SHA256).Hash.ToLowerInvariant())"
+        Write-Output "APK SHA-256: $(Get-ApkSha256 $OutputApk)"
         Write-Output 'No installation or release publication performed; human QA/backup/update acceptance remain separate.'
     }
     [pscustomobject]@{SigningDirectory=$moonSigning;Alias=$identity.alias;CertificateSha256=$identity.certificate_sha256;Algorithm=$identity.algorithm;PortableBackup=$identity.portable_backup}

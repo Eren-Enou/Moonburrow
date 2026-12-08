@@ -7,6 +7,7 @@ This never uninstalls, clears, grants, injects a save or reads unrelated apps.
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -37,9 +38,33 @@ def verify_update(before, after, allow_v1_migration=False):
 
 def oracle_from_log(log):
     events = []
+    chunks = {}
     for line in log.splitlines():
+        if 'MOONBURROW_QA_CHUNK ' in line:
+            frame = line.split('MOONBURROW_QA_CHUNK ', 1)[1].split(' ', 3)
+            if len(frame) != 4: raise RuntimeError('Malformed QA chunk header')
+            seq, index, count = map(int, frame[:3])
+            if not (1 <= count <= 512 and 0 <= index < count and len(frame[3]) <= 700):
+                raise RuntimeError('QA chunk is outside bounded transport limits')
+            record = chunks.setdefault(seq, {'count': count, 'parts': {}})
+            if record['count'] != count or (index in record['parts'] and record['parts'][index] != frame[3]):
+                raise RuntimeError('Conflicting QA chunk sequence')
+            record['parts'][index] = frame[3]
+            if len(record['parts']) != count: continue
+            payload = base64.b64decode(''.join(record['parts'][i] for i in range(count)), validate=True).decode('utf-8')
+            line = 'MOONBURROW_QA_ORACLE '+payload
         if 'MOONBURROW_QA_ORACLE ' in line:
-            event = json.loads(line.split('MOONBURROW_QA_ORACLE ', 1)[1])
+            payload = line.split('MOONBURROW_QA_ORACLE ', 1)[1]
+            try:
+                event = json.loads(payload)
+            except json.JSONDecodeError:
+                # QA16's UI suffix exceeded Android's per-line cap. Retain only
+                # its complete hash-bearing prefix for non-destructive update;
+                # never expose fabricated controls or infer a migration version.
+                if ',"ui":[' not in payload: raise RuntimeError('Malformed QA oracle')
+                try: event = json.loads(payload.split(',"ui":[', 1)[0]+'}')
+                except json.JSONDecodeError as error: raise RuntimeError('Malformed QA oracle prefix') from error
+                event['ui_truncated'] = True
             if not isinstance(event, dict) or event.get('engine_debug') is not False or type(event.get('has_save')) is not bool:
                 raise RuntimeError('QA oracle does not identify the release engine')
             if event.get('has_save'):

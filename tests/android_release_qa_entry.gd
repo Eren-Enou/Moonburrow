@@ -5,6 +5,7 @@ extends Control
 var app: Control
 var elapsed := 0.0
 var previous_signature := ""
+var sequence := 0
 
 func _ready() -> void:
 	if not OS.has_feature("moonburrow_qa") or OS.is_debug_build():
@@ -37,7 +38,7 @@ func report_committed_file() -> void:
 		event["byte_sha256"] = text.sha256_text()
 		var legacy: Dictionary = saved.duplicate(true)
 		legacy.erase("atelier")
-		legacy.version = 1
+		legacy.version = 1.0
 		event["legacy_semantic_sha256"] = JSON.stringify(legacy, "", true).sha256_text()
 		if FileAccess.file_exists(path + ".v1-original"):
 			event["v1_original_byte_sha256"] = FileAccess.get_file_as_string(path + ".v1-original").sha256_text()
@@ -53,7 +54,11 @@ func report_committed_file() -> void:
 	var signature := JSON.stringify(event, "", true)
 	if signature != previous_signature:
 		previous_signature = signature
-		print("MOONBURROW_QA_ORACLE " + signature)
+		sequence += 1
+		var encoded := Marshalls.raw_to_base64(signature.to_utf8_buffer())
+		var count := ceili(encoded.length() / 700.0)
+		for index in count:
+			print("MOONBURROW_QA_CHUNK %d %d %d %s" % [sequence, index, count, encoded.substr(index * 700, 700)])
 
 func visible_controls() -> Array:
 	# Read-only fixture diagnostics for real ADB input, never direct game commands.
