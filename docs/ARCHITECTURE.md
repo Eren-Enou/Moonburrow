@@ -8,7 +8,7 @@
 - `scripts/ui/app.gd`: lifecycle, navigation and screen composition. Requests domain operations; saves successes; owns no independent persistent inventory. This presentation script is a starting point; split screens when extending them, rather than adding domain rules here.
 - `scripts/ui/ui_kit.gd`: shared native Control presentation and theme.
 - `scripts/ui/effects.gd`: passive native geometry, bounded transient groups, short transitions and target-bound reveal/bounce tweens. No domain state or save access. A generation token cancels stale layout callbacks after rebuild/navigation.
-- `scripts/ui/audio.gd`: original synthesized feedback and independent music/effects players.
+- `scripts/ui/audio.gd`: original synthesized feedback and independent music/ambience/effects players.
 
 Catalogue content is read once. Screens rebuild only on navigation/actions; no filesystem polling or per-frame game simulation. The board has fixed dimensions for the release but its rules are isolated from the rest of progression. No physics or network services. Save after each meaningful action, setting change, pause/focus loss and exit; persistence never depends on a timer. `user://` is platform-local private storage.
 
@@ -26,4 +26,25 @@ MoonUI.image has an optional presentation-only silhouette flag. Unknown journal/
 
 Scrollable cards and buttons use MOUSE_FILTER_PASS; sanctuary room/TextureButtons and Settings CheckButtons follow the same convention. Sliders retain their input handling, and overlay roots still stop input reaching underlying pages. Set gui/common/default_scroll_deadzone=12 logical pixels to permit small tap jitter. Page resets already set scroll_vertical, which cancels kinetic drag. No domain/state/asset contract changes.
 
-This follows the tested engine implementation: [Godot 4.5.2 ScrollContainer](https://github.com/godotengine/godot/blob/4.5.2-stable/scene/gui/scroll_container.cpp) receives propagated press/motion, defaults its deadzone to zero and sends SCROLL_BEGIN after crossing it; [BaseButton](https://github.com/godotengine/godot/blob/4.5.2-stable/scene/gui/base_button.cpp) cancels the pending action on that notification. The193-case regression verifies visible movement within available bounds, no accidental domain actions/save writes/dialog changes and real ordinary taps. It explicitly positions the emulated pointer; physical ADB evidence remains separate.
+This follows the tested engine implementation: [Godot 4.5.2 ScrollContainer](https://github.com/godotengine/godot/blob/4.5.2-stable/scene/gui/scroll_container.cpp) receives propagated press/motion, defaults its deadzone to zero and sends SCROLL_BEGIN after crossing it; [BaseButton](https://github.com/godotengine/godot/blob/4.5.2-stable/scene/gui/base_button.cpp) cancels the pending action on that notification. The 193-case regression verifies visible movement within available bounds, no accidental domain actions/save writes/dialog changes and real ordinary taps. It explicitly positions the emulated pointer; physical ADB evidence remains separate.
+
+## Proposed expansion boundaries (not implemented)
+
+The user-authorized strategic direction is in PERSONAL_DESIGN_BIBLE_v4.md; the reconciled plan awaits review. Keep this current architecture and add focused boundaries rather than rewrite the project. Contracts and explicit state/migration rules are in ATELIER_CONTRACTS.md and SAVE_MIGRATION_PLAN.md.
+
+| Responsibility | Incremental implementation intent |
+|---|---|
+| Atelier content registry | Separate validated base/part/pattern/palette definitions and indexes; stable IDs and compatibility, no renderer dependency |
+| Atelier domain | Independent appearance instances, ownership checks, create/edit/duplicate/delete; no familiar-count/reward aliasing |
+| Draft controller + editor/library views | Ephemeral preview/Undo/dirty state, keyboard/Back handling, separate private draft recovery; no per-slider main-save mutation |
+| New command commit boundary | Candidate state → validation → safe persistence → install value → feedback; whole-operation failure leaves committed state unchanged |
+| Composition view | Legacy authored sprites and data-driven layers behind one display boundary; shared textures, independent material/color state |
+| Sanctuary adapter | Retain canonical original placements; linked custom guest references and later separate room records/skins without duplicate writable layout maps |
+| Resident controller | Bounded idle/inspect/settle, eligible anchors, species-specific poses; no per-frame autonomous world simulation or care debt |
+| Migration service | Version detection/old validation/pure transform/target validation/original-byte preservation before current save commit |
+
+Existing app.gd mutates domain memory before save(); a failed write warns but does not roll that RAM action back. The new multi-field creator/unlock/delete commands must persist a staged candidate before installing it. Preserve/refit existing algorithms and object references deliberately; do not call a generic future-version guard a completed migration.
+
+Default migrated presentation remains the original room/collection. New render/cache data is derived, not save truth. Missing visual resources need safe fallback without erasing user choices; malformed economic references retain strict protection. No cloud, ECS, new engine, skeletal conversion of all current art or free-physics furniture framework is required.
+
+Host-only release_signing.ps1 uses private local material and creates inspected candidates; it is not an app/runtime dependency. Main Android package/signature chains and app-scoped test boundaries remain protected. Keep future fresh review fixtures isolated from the complete physical baseline.

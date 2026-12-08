@@ -30,4 +30,17 @@ Do not claim mobile or release verification from headless tests. No optional exp
 - [ ] User-chosen portable backup, separate-media copy and independent recovery verification.
 - [ ] Actual permanently signed device install/update while preserving the existing debug test progress.
 
-The final-build gates above remain open until tested on the accepted gift artifact. Expanded-scope requirements will be reconciled separately before implementation.
+The final-build gates above remain open until tested on the accepted gift artifact. The expanded roadmap is proposed in EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md. Review must precede major implementation/content production; the tagged baseline does not satisfy the expanded gift scope.
+
+## Expanded gift scope — proposed, not completed
+
+- [ ] Expanded roadmap and asset-production route reviewed; chosen scope recorded.
+- [ ] Complete Atelier slice passes S1–S8/S10 in EXPANSION_ACCEPTANCE.md: two distinct bases, independent saved creations, reversible customization, normal earned reusable part, linked sanctuary display and bounded companion behavior.
+- [ ] Human creative-session gate S9 passes before large content scaling; meaningful-duration observations recorded without claiming permutations or automatic reachability prove hours.
+- [ ] Original and expanded saves migrate safely with exact original-byte protection, failed-write safeguards and actual same-signer update evidence.
+- [ ] Every selected room/activity/content extension is complete, usable and tested; omitted proposals create no unfinished promises in the gift.
+- [ ] Cockatiel actual art/motion/introduction individually approved and opt-in behavior tested, **or** bird content/invitation remains disabled/absent. General roadmap/art approval is insufficient.
+- [ ] Art provenance and the reported art-method preference addressed honestly; personal artwork/photos are not reproduced.
+- [ ] December 20 freeze honored; December 21–23 human/physical regression and December 24 final artifact preparation completed or explicit revised scope agreed.
+
+Use EXPANSION_ACCEPTANCE.md for detailed future cases rather than duplicating them here. All unchecked expanded items are pending; no new feature was implemented by the reconciliation milestone.

@@ -2,7 +2,7 @@
 
 All current artwork, audio and direction approvals are **provisional for development/integration**, not final release approval. Routine creative decisions proceed autonomously within the established aesthetic; request input for a fundamental direction change. Revisit assets through actual gameplay and physical Android testing. Exact historical feedback and reviewed source hashes remain in art_approvals.json; later provisional policy governs their interpretation.
 
-Moonburrow combines gothic-cute celestial cottagecore with original expressive rabbit familiars. The sanctuary should feel dark, intimate and inviting: pointed arches, moonlight, warm candles, lace, antique metal, mushrooms, crystals and soft fabric. Keep characters appealing and a little strange. Avoid copied characters, modern product branding, harsh horror, clutter and lighting that obscures interaction targets.
+Moonburrow combines a dark gothic-cute celestial sanctuary with original expressive rabbit familiars. This remains the calm base, while the proposed creative sanctuary adds optional natural, handmade, pastel, vivid, luminous and theatrical themes; cozy is an emotional quality rather than a muted-color restriction. The sanctuary should feel dark, intimate and inviting: pointed arches, moonlight, warm candles, lace, antique metal, mushrooms, crystals and soft fabric. Keep characters appealing and a little strange. Avoid copied characters, modern product branding, harsh horror, clutter and lighting that obscures interaction targets.
 
 | Role | Color |
 |---|---|
@@ -49,13 +49,13 @@ Decoration slots are the current runtime attachment points. Their stable IDs, co
 
 | Slot | Center x,y | Box width,height | z |
 |---|---|---|---:|
-| wall | 270,165 | 180,140 | 0 |
-| shelf | 62,158 | 95,95 | 1 |
-| lighting | 474,247 | 90,90 | 1 |
-| botanical | 54,375 | 105,150 | 1 |
-| rug | 270,500 | 360,180 | 0 |
-| cushion | 437,546 | 115,82 | 1 |
-| floor | 60,550 | 90,90 | 12 |
+| wall | 270, 165 | 180, 140 | 0 |
+| shelf | 62, 158 | 95, 95 | 1 |
+| lighting | 474, 247 | 90, 90 | 1 |
+| botanical | 54, 375 | 105, 150 | 1 |
+| rug | 270, 500 | 360, 180 | 0 |
+| cushion | 437, 546 | 115, 82 | 1 |
+| floor | 60, 550 | 90, 90 | 12 |
 
 The catalogue is authoritative if these values change. Slots without an explicit box retain the legacy 100×100 × scale fallback. Familiar z-order is 3 + collection index; the floor keepsake is deliberately in front. Saved placements contain IDs, not pixels. Hats, bows, charms and other familiar accessories are currently painted into the PNG: **no skeletal or detachable accessory attachment points are implemented**. Future cosmetic layers must add documented anchors deliberately; do not infer imaginary bones or rewrite discovery/state for an art change.
 
@@ -65,4 +65,12 @@ Unknown journal/profile portraits use a native uniform-color alpha mask (#62516F
 
 ## Review workflow
 
-`tools/create_art_review.gd -- familiars 0` (after Godot --script) renders current imported art and literal 64px references without player state. It can also show ingredients, recipes or decorations in pages of eight. It does not approve assets. Use rendered board/offering/decor/Grimoire reviews for actual contexts, source alpha audits for import budgets, and Android playtesting for readability, edge quality, composition and performance. Preserve source paths/parameters so iteration after phone testing stays independent from gameplay.
+`tools/create_art_review.gd -- familiars 0` (after Godot --script) renders current imported art and literal 64 px references without player state. It can also show ingredients, recipes or decorations in pages of eight. It does not approve assets. Use rendered board/offering/decor/Grimoire reviews for actual contexts, source alpha audits for import budgets, and Android playtesting for readability, edge quality, composition and performance. Preserve source paths/parameters so iteration after phone testing stays independent from gameplay.
+
+## Expanded production proposal
+
+PERSONAL_DESIGN_BIBLE_v4.md governs the proposed broader direction; PERSONAL_ART_DIRECTION.md indexes the supplied archives. The next modular pilot and resource/review gates are in ASSET_PRODUCTION_PLAN.md and ATELIER_CONTRACTS.md, not an already available layer library. Keep the base palette and readable UI; optional rose/teal/pumpkin/cobalt accents should not force constant neon or obscure controls.
+
+The reported dislike of AI art requires honest suitability/provenance review. Prefer appropriate original human-made/licensed work where feasible; an AI-assisted vector/procedural pilot must be labeled as such. Do not reproduce/trace/upload/train on personal artwork/photos without informed permission. Current generated assets are still provisional. No major asset batch starts before the roadmap and representative pilot gates.
+
+The cockatiel's ordinary grey/yellow/orange/white markings and neutral social presentation follow v4 §7; no personal reference files were imported here. Individual approval of actual art, motion and introduction is required for gift inclusion. No halo/ghost/memorial framing, real name or private backstory by default. Without approval it stays disabled/absent.

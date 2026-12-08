@@ -1,6 +1,6 @@
 # Moonburrow
 
-Build a cozy, gothic-cute offline Android sanctuary game as a Christmas gift for December 25, 2026. Read docs/DEVELOPMENT_PLAN.md and docs/DEVELOPMENT_LOG.md before continuing. Original requirements are preserved in docs/ORIGINAL_REQUEST_PART_*.txt.
+Build Moonburrow as an offline personal creative animal sanctuary for December 25, 2026, preserving its validated merge/familiar foundation. Read docs/DEVELOPMENT_PLAN.md, DEVELOPMENT_LOG.md, PERSONAL_DESIGN_BIBLE_v4.md and EXPANSION_RECONCILIATION.md before continuing. Original requirements remain in docs/ORIGINAL_REQUEST_PART_*.txt; canonical personal art archives are indexed in docs/PERSONAL_ART_DIRECTION.md.
 
 - Godot 4.5.2 standard, typed GDScript, native 2D and Control UI, portrait. No runtime network dependencies.
 - Keep authoritative state and gameplay rules outside presentation. Content uses stable JSON identifiers. Do not rename saved IDs casually.
@@ -8,7 +8,7 @@ Build a cozy, gothic-cute offline Android sanctuary game as a Christmas gift for
 - Save every successful meaningful action. Validate loaded data, retain backups, refuse unsupported future saves, never silently overwrite damaged progress.
 - Content and artwork must be replaceable independently. Mark procedural/placeholder art honestly. See asset manifest before replacing assets.
 - No ads, purchases, energy, punitive absence, timers gating progress, daily pressure, or runtime AI. No personal facts invented for the recipient.
-- Prioritize complete loop, save safety, usable mobile UI, all release content, artwork, QA, Android distribution; defer speculative expansion.
+- Preserve the tagged original alpha; prioritize the reviewed connected Atelier slice, save safety, usable phone controls, cohesive art/audio and final release QA. Defer unreviewed breadth/P2 systems; never silently substitute the original alpha for the expanded objective.
 - Do not commit credentials, keystores, engine binaries, caches, or unnecessary build artifacts. Preserve unrelated work. Push validated development commits regularly to the appropriate GitHub branch; publishing a release remains separate.
 - Maintain roadmap, decisions, known issues, tests, and actual verification evidence. The overall goal stays incomplete until release acceptance criteria pass.
 - All current art/audio/direction approvals are provisional for development and integration, not final release approval. Make routine creative decisions autonomously within the established aesthetic; seek input only for a fundamental direction change. Preserve exact historical feedback without promoting it to final acceptance.
@@ -35,3 +35,12 @@ The developer authorizes Moonburrow-only ADB installs/updates, launch/stop, inje
 ## Permanent signing identity
 
 A developer-authorized permanent local identity now exists outside Git. Use tools/release_signing.ps1 Verify/Build and docs/RELEASE_SIGNING.md; never regenerate or rotate it to resolve a build issue. New refuses existing material. Portable backup/recovery and actual permanent-signature device/update acceptance remain gates. Never print passwords, commit signing material or overwrite the existing debug-installed phone progress to test a different signer.
+
+
+## Expanded-direction review and tribute gate
+
+The current milestone is design reconciliation/preparation. The developer explicitly requires expanded roadmap review before major architectural implementation or mass content production. Proposed contracts/migrations/assets/tests are not implemented passes; NEXT_DEVELOPMENT_GOAL.md is not automatically started. After roadmap review, routine choices within it remain autonomous; prove complete playable slices before scaling.
+
+Keep authored familiar ownership/rewards separate from custom design instances and optional residents. Preserve all v1 progress/bytes through explicit migrations. Current accessories are baked into sprites; no detachable-layer claims without actual parts/anchors. Reported art-method preferences require honest provenance; no personal-art/photo reproduction/upload/training or identifying reference material in Git.
+
+Cockatiel gift inclusion requires individual developer approval of the actual art/motion/introduction. Concept intent/general provisional approvals do not enable it. Keep it absent/disabled in release otherwise; neutral grey/yellow/orange/white social companion, no assumed name/private story or forced reveal. No routine per-asset approval bottleneck is added for ordinary reviewed content.

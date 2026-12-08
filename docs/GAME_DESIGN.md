@@ -1,47 +1,62 @@
-# Current game design
+# Moonburrow game design
 
-## Vision
+December 8, 2026. Current implementation: original alpha 0.1.12. Expanded direction: authorized in principle; the reconciled roadmap is proposed for review. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.
 
-Keeper of a floating sanctuary in the Astral Wilds. Collect expressive familiars, restore a welcoming burrow and decorate at your own pace. Offline, no ads, purchases, energy, neglect penalties, expiring content or pressure to return. Original intellectual property. Portrait Android, 30-second to several-minute sessions. The original specification remains the release contract; this document describes implementation reality.
+## Vision and invariants
 
-## Implemented alpha
+The Keeper restores a magical floating sanctuary and makes it their own. Rabbit familiars remain primary, with original character creation, expressive fashions, rooms and optional animal residents proposed as interconnected creative activities. The dark celestial sanctuary is the calm home base; natural, handmade, spooky, pastel, bright and theatrical themes provide choice. Personal gift, offline, original IP; no ads, payments, energy, punitive absence, daily obligations, randomized paid collection, accounts or compulsory networking.
 
-Forage → merge → store in pantry → craft offering → attract familiar → buy/arrange decor. The 30 board positions store stable ingredient IDs. Three selectable trails yield one basic ingredient per action. Matching IDs merge using the content `next` reference; terminal ingredients do not merge. Moving never swaps occupied unmatched cells. Tap a selected cell again to deselect. Any tile can be stored or harvested, so full boards are recoverable without destroying resources. No drag-and-drop yet.
+Several meaningful hours and open-ended creativity are objectives, not measured current properties. Early free experimentation and clear player-chosen projects should create reasons to play. Do not inflate costs or repetition to simulate duration. Keep short interrupted sessions safe and longer creative sessions pleasant.
 
-Store transfers one tile intact into the ingredient inventory. Harvest consumes one tile for 1/2/4/8 Moon Dust by tier. Crafting consumes only pantry ingredients, atomically and immediately. Invalid/locked recipes consume nothing. Offerings stay in inventory until used. Every offering guarantees its associated familiar once collection prerequisites are met; known familiars cannot be summoned twice. No gambling or duplicate rewards.
+## Implemented original alpha
 
-Eight rabbits: Button, Morel, Hex, Wisp, Selene, Cinder, Velvet and Nyx. Species is a content field, not a domain restriction. Six named initial offerings plus Ember Truffle and Rose Curio. Nyx requires seven friends, making the eighth discovery a clear collection goal. All progression dependencies and rewards live in the catalogue.
+Forage → merge → store → craft offering → discover familiar → buy/arrange decor. Three selectable families produce tier-I ingredients on a persistent 5×6 board. Matching IDs merge through four tiers; empty-slot moves are allowed, mismatched occupied cells do not swap, terminal ingredients do not merge. Any tile can be stored intact or harvested for 1/2/4/8 Dust. Full boards can always be recovered without losing materials by storage. Board control remains tap-to-select/tap-to-merge, not drag-and-drop.
 
-Eighteen decorations in six collections; compatible slots on wall, shelf, lighting nook, garden corner, rug area, cushion corner and keepsake floor. Ownership is permanent. Placement replaces a slot's previous selection without discarding it; a treasure cannot appear in multiple slots simultaneously. Purchase prices 15/35/75, with special 150-price assets supported as future content. No active restoration purchase mechanic: the five sanctuary stages currently follow familiar collection counts 0/1/3/5/8 and award 0/10/25/50/100 Dust.
+Pantry-only crafting is deterministic. Locked/invalid/insufficient recipes consume nothing; prepared offerings persist until used. Button, Morel, Hex, Wisp, Selene, Cinder, Velvet and Nyx are eight authored discoveries with stable IDs and one-time rewards. Nyx requires seven friends. Duplicate summons cannot pay again. Five sanctuary milestones at 0/1/3/5/8 discoveries award **0/10/25/50/350** Dust. Total discovery+milestone payout is 765; the initial 18-decor catalogue costs 750. No active restoration-purchase system or care meter exists.
 
-Grimoire has profiles, silhouettes, hints, favorites, affinity, rarity, lore and new-entry flags. Familiar taps give dialogue, original sound cues and a brief bounce, disabled by reduced motion. Intro and field guide teach Button's loop; contextual hints advance from actual actions and persist. Settings control music/SFX, motion and optional haptics. Local version-1 saves include everything, with a validated temporary write and previous-save backup.
+Decor ownership is permanent. Seven compatible slots—wall, shelf, lighting, botanical, rug, cushion, floor—support replace/remove without destroying ownership; one treasure cannot occupy two slots in this one room. No wallpaper/floor skin system, extra room or free-placement editor exists yet.
 
-## Provisional assumptions
+The Grimoire has real unknown silhouettes/hints, found identity/personality/affinity/rarity/favorites and saved NEW acknowledgements. Familiar taps give short original dialogue/sound/bounce; reduced motion bypasses motion. Intro/guide/contextual stages teach the first loop. Home/Forage guidance prefers prepared offerings or stocked recipes and focuses the relevant Craft action without consuming anything. An optional provisional letter is content configuration, not invented personal history.
 
-Chosen trails replace random family spawns to reduce frustration. This makes the merge puzzle highly solvable; measured human engagement remains unknown. Pantry storage removes board pressure deliberately. Do not add timers or energy to compensate. Investigate clearer goals or batch actions only after observing repetitive play. See BALANCING.md.
+Music, ambience and SFX have independent persisted levels; reduced motion and optional haptics persist. Existing v1 saves missing ambience load silent without rewrite; new games default it to 25%. Android Back closes overlays, returns Home or asks before exit. Card/action/familiar/toggle touch drags reach their scrollers with 12 logical pixels of tap slop; sliders retain their own handling. Save/load uses schema 1, validated temp/backup/rename and corrupt/future protections.
 
-Generated painted art is candidate artwork until approved and checked in game. Prototype vectors must not ship under a final-art claim. The provisional letter is optional and contains no invented recipient details. Secret personalized familiar is disabled configuration, not an implemented collectible.
+Actual Moto G testing has completed the eight-familiar/eight-recipe/five-milestone route, all 18 decoration purchases/placements, all eight found profiles, Back/Home/force-stop and same-signer debug updates. Animated full-room sampling and preserved files are in ORIGINAL_ALPHA_BASELINE.md. Human enjoyment/pacing, physical audio/haptics/cutout quality and final release approval remain open.
 
-Alpha 0.1.1 integrates all twelve painted ingredient candidates, replacing their active SVG references without changing saved ingredient IDs. Each tier has a distinct silhouette plus a visible numeric badge. Tile padding is tuned for these sprites while preserving touch dimensions and full-board visibility at the tested portrait sizes.
+## Proposed player-directed loop
 
-Alpha 0.1.2 adds all eight painted offering candidates and clearer cauldron presentation. Available recipes precede sealed pages in content order. Recipe cards show larger offering art and pantry ingredient icons/quantities. A prepared count and highlighted altar action precede requirements; after brewing, the card is brought into view (or its prepared group on a shorter viewport). Additional valid brewing is still allowed, and known familiars still cannot consume offerings for duplicate discovery. Portrait aspect behavior now expands to use tall/wide windows, with full rendered pixel dimensions verified instead of assuming a filename describes the actual capture size.
+```mermaid
+flowchart LR
+    Goal[Choose or pin a creative project] --> Play[Forage / explore / merge]
+    Play --> Craft[Craft a reusable part or treasure]
+    Craft --> Create[Create / edit / equip freely]
+    Create --> Home[Display / arrange / observe companions]
+    Home --> Goal
+    Play --> Fam[Existing authored familiar discovery]
+    Fam --> Home
+```
 
-## Release work still required
+Projects are optional signposts. The player can preview a desired item, see owned/required resources, choose a route and resume later. Core creator access is early and not gated behind completing eight rabbits. Permanent parts/palettes are reusable; preview, recolor and equip/unequip do not consume materials. A first earned accessory connects the existing resource engine to creative expression without another currency.
 
-Complete cohesive artwork for ingredients, offerings, decorations and all familiar/background assets; audio and environmental polish; real new-player testing and tuning; save lifecycle/device performance checks; release signing and installation/update verification. See roadmap and checklist for exact evidence. No P0 requirement is waived.
+## Proposed Keeper's Atelier
 
-## Deferred scope
+Authored familiars retain identities/lore/discovery. Custom creations have independent local instance IDs, names and appearance recipes; they do not increase authored collection totals or mint rewards. The first slice needs upright/lop silhouettes, six starter colors, solid/split patterns, several eyes, four starter accessories and one earned reusable part compatible with both bases.
 
-Friendship, secret familiar, variants, extra species/regions/rooms, freeform placement, gardens and exploration remain deferred until essential release requirements are verified. No plans for retention pressure or monetization.
+Live preview is a draft; Save commits, Cancel preserves the last saved design, Duplicate makes an independent copy, and Delete requires confirmation and safe display-reference cleanup. At least two visibly different named creations must survive restart and edits without affecting each other. Bounded draft recovery/Undo and thumbnail caching support experimentation; bitmaps are not save truth. Layer/anchor/compatibility and transaction rules are in ATELIER_CONTRACTS.md.
 
-Alpha 0.1.3 decoration presentation: all 18 existing treasures have distinct painted candidates and short flavor descriptions. Buy/place/remove retains card focus; placed cards link to Home. Optional positive rectangular slot sizes override the legacy 100×100 times scale box. Rug scale and foreground keepsake position/order are presentation-only changes; saved placement IDs and economic rules are unchanged. All art is pending final approval.
+A saved design can occupy a player-chosen guest display anchor and update after committed edits. Existing authored ownership stays intact; the player can restore the previous display. Keep legacy sprite and layered rendering side by side. Baked hats/bows in current PNGs are not detachable wardrobe parts; support authored overlays only where explicitly compatible.
 
-Alpha 0.1.4 supporting presentation: three painted environment candidates are active (Home, Forage and discovery), with separate original wordmark/island opening art. Intro and guide actions stay pinned; discovery uses the stage without moving text onto the artwork. Forage text uses native dark backing panels. The engine boot wordmark has no forced minimum display timer. All artwork remains pending final approval.
+## Proposed rooms, companions and discovery
 
-Alpha 0.1.5 feedback: gentle native merge/craft/placement bursts, one-time placed-treasure highlight on Home, actual Dust totals floating at the harvested tile or discovery dais, 0.12s destination fades and target-bound familiar/discovery animations. No action is delayed, no effect changes state/rewards, reduced motion bypasses motion and all effects ignore touch. Six distinct original cues include soft placement and familiar greeting variants. Initial zero-reward milestone notification is omitted, while IDs/rewards remain unchanged. Human tactile/audio review and phone profiling are still required.
+Extend slots/layers gradually: preview/Cancel, reversible placement and later a modular studio with independent wall/floor skins. The proposed additional-room rule reuses owned decor per room, with one instance per treasure per room; review it explicitly. Existing burrow placements remain canonical and unchanged by migration. No precise pixel furniture chores or physics editor in the first slice.
 
-## Mystery views and creative iteration
+One original curious-cat idle/inspect/settle/tap behavior proves a small shared resident controller. Residents are optional and separate from authored collection, with no feeding debt, decay, illness/death or absence simulation. Bounded anchors, pause/cancel, mute and hide/show are essential. More species are conditional; avoid cats/dogs chasing birds.
 
-Undiscovered familiars appear as uniform outline silhouettes in the Grimoire and hint pages, without revealing facial/fur colors or their names/lore. Found pages show the original artwork, identity/personality and favorite offering. Reading a new page acknowledges only that familiar's NEW marker and saves immediately. All art/audio/direction approvals are provisional for development and integration; routine creative iteration is autonomous within the established aesthetic. Final release judgment follows cohesive gameplay and physical Android evaluation. Music, ambience and SFX have independent saved controls. Fresh ambience defaults to 25%; existing saves start the added channel silent. Android Back closes a profile, returns to Home or requests exit confirmation.
+The optional cockatiel is a high-priority personal candidate with ordinary grey/yellow/orange/white markings and cheerful social behavior from v4 §7. Use a neutral optional perch/invitation with decline/hide/revisit. No real name or private backstory is assumed. **Individual developer approval of the actual candidate/introduction is required before enabling it in the gift.** Otherwise it stays absent/disabled without blocking the rest of the release.
 
-Touch scrolling now works when a gesture starts on a card, action button, familiar portrait or settings toggle. A12-logical-pixel deadzone preserves ordinary small-movement taps; sliders own their input. Board merging remains tap-to-select/tap-to-merge. Full initial collection/decor reachability is now also demonstrated through physical input; it is still not a human pacing or enjoyment verdict.
+Add a region only for a distinct useful acquisition/discovery activity; a recolored forage screen is insufficient. A Mosswild material/sketch route is a conditional pilot, with a non-punitive crafting alternative. Protect deterministic access and the original loop. New chapter rewards need distinct once-only IDs; existing claimed milestones are never replayed to fund new content.
+
+## Scope and evaluation
+
+The first connected slice and its human review come before content scaling. Recommended Christmas targets and cuts are in DEVELOPMENT_PLAN.md; detailed new-system checks are in EXPANSION_ACCEPTANCE.md. Post-Christmas candidates include art import/stencil tools, humanoids/other custom species, many regions, aquarium/festival systems and free placement. No P2 breadth can displace a usable Atelier, preserved saves or final gift QA.
+
+Current art/audio approvals are provisional integration feedback. Provenance and the reported art-method preference need honest review before a larger modular asset batch. Measure human creative choices and voluntary interest; automation proves state/routes/rendering, not several hours of fun.

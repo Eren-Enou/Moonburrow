@@ -1,37 +1,55 @@
 # Development roadmap
 
-## 0.1.12 current checkpoint
+December 8, 2026. Strategic expansion authorized; **this roadmap is proposed for review**. Current production remains original alpha 0.1.12. Do not begin a major architecture rewrite or mass content production until reviewed. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is a proposal, not an automatically started goal.
 
-All8familiars/8recipes/5milestones and18decor/7slots now obtained through physical input; complete progress persists through force-stop and Home/resume. Touch-scroll regression is fixed and verified on Moto G after a non-destructive version update.193-case source/native/package and current headless checks pass; precise full-render scope is in TESTING.md. Animated full-room performance is actively being measured, not accepted yet. Next: finish that run and physical profiles/rapid-input/interruption checks, then human review and permanent-signature release gates. Developer confirmed a new permanent signing keystore is needed; prepare a private local identity and backup procedure. The broader goal remains active.
+## Protected foundation
 
-## December 8 active checkpoint — 0.1.11
+Tag baseline/original-alpha-0.1.12 at 8dcbdb5 preserves the implemented original feature set and closed current Android cycle. Known-good local artifacts/hashes and the complete physical-v1 fixture are recorded in ORIGINAL_ALPHA_BASELINE.md/original_alpha_baseline.json. All eight familiars, 18 decorations, seven slots, found profiles, lifecycle/debug updates and scoped animated full-room tests pass. Back/scroll defects are fixed. No expanded creator, room or resident feature is implemented.
 
-Implemented independently replaceable ambience with three saved volume controls and silent legacy defaults. Physical Moto G wireless ADB now works. Actual first Button loop, mixed-board/prepared-offering force-stop retention, first decor workflow, Grimoire silhouettes, same-signer 0.1.10→0.1.11 update and six fixed Back events pass. A 600.875s one-familiar/full-board idle probe completed in one process with unchanged save (21 samples). See ANDROID_QA.md for scoped performance evidence.
+Final original release acceptance remains open: human enjoyment/pacing/readability/audio/haptics, broader interruption/rapid-input/thermal/radio-off cases, portable key recovery and permanent-signature physical acceptance. The permanent identity and inspected candidate exist privately; no final gift release is published. A baseline tag does not waive these gates.
 
-Next: physical full-content/scrolling/rapid-input and maximum-room tests; human new-player pacing/listening/haptics/readability; permanent release signing/update acceptance. Keep the requested alpha pacing decision pending human play. Personal direction v2/v3 and proposed bible v4 appeared as separate untracked inputs; preserve them and safely checkpoint active testing before selecting expansion work. No expansion is represented as implemented.
+## Gates and proposed calendar
 
-Start: December 7, 2026. Target feature complete December 20; QA December 21–23; signing/release December 24; gift December 25. Status describes actual evidence, not intended quality.
+| ID | Date | Priority/status | Deliverable and exit gate |
+|---|---|---|---|
+| A0 | Dec 8 | Completed current cycle | Protected baseline, actual phone evidence, migration oracle, private signing preparation; limits documented |
+| A1 | Dec 8–9 | Active design review | Reconciled source/architecture/scope/asset/save/device plan; developer reviews roadmap and art-production approach |
+| B | Dec 9–10 | P0, not started | Two-base modular pilot + preview + migration foundation; compatible readable parts, preserved old data, no content batch |
+| C | Dec 10–12 | P0, not started | Independent design library/edit/duplicate/delete/Cancel, earned reusable part, sanctuary display, one bounded cat behavior; complete acquire→create→display route passes desktop/package/phone |
+| C-review | By Dec 12 | Required before scaling | Developer creates two wanted designs and finds a desired next project; technical and human findings recorded separately |
+| D | Dec 13–16 | Conditional P1 | Selected wardrobe/decor, one modular studio and one useful acquisition activity; high-priority bird candidate separately reviewed or kept disabled |
+| E | Dec 17–19 | P0 finish / optional cuts | Chosen routes complete, no placeholder promises, old/new save fixtures and update regression pass; reduce breadth if needed |
+| F | Dec 20 | Feature freeze | Only fixes/polish; no optional system can consume protected QA time |
+| G | Dec 21–23 | Human + physical QA | Complete chosen scope, keyboard/Back/lifecycle/offline/migration/audio/visual/performance checks and final creative review |
+| H | Dec 24 | Release preparation | Portable key recovery verified, actual permanent-signed artifact/device/update accepted, source/hash/install/backup record complete |
+| Gift | Dec 25 | Intended delivery | Approved cohesive offline game and installation guidance; no unreviewed tribute |
 
-| ID | Task | Priority | Dependencies | Status | Acceptance and references |
-|---|---|---|---|---|---|
-| M0 | Foundation and native navigation | P0 | None | Verified on Windows | Godot 4.5.2 import/launch; 20 portrait page/layout checks pass. project.godot, scenes/main.tscn, scripts/ui/. Initial native ARM install/launch now passes on Moto G; full release acceptance remains M8. |
-| M1 | Forage, merge, store, harvest, persistence | P0 | M0 | Verified domain/desktop | 5×6 board; max-tier/invalid/full-board tests pass. scripts/domain/foraging.gd, tests/test_runner.gd. Initial physical first-loop/full-board taps pass; simultaneous/rapid-input edge cases remain pending. |
-| M2 | Craft → Button → home → decor first loop | P0 | M1 | Verified automated desktop | Actual UI handlers execute loop, save and placement. tests/ui_smoke.gd. Human new-player flow pending M7. |
-| M3 | Eight familiars, recipes, milestones, journal | P0 | M2 | Domain and physical route verified | All eight obtained through normal domain actions; milestones cannot repeat. tests/progression_test.gd. Full journal/roster human review pending. |
-| M4 | Eighteen decorations and seven slots | P0 | M2 | Domain and physical route verified | All bought, placed, removed, full collection restored in progression test. Individual and full-room desktop alignment/action checks pass; human/phone review pending M6/M7. |
-| M5 | Tutorial, settings, interactions, comfort | P0/P1 | M2 | In progress | Intro/field guide/contextual stages, reduced motion, haptics toggle, letter, audio controls present. Home/Forage now derive actionable next steps from saved pantry/offerings and focus the matching recipe; 99 rendered and 75 packaged headless guidance checks pass. Initial physical Back/Home and three-channel settings pass; need human usability and broader interruption checks. |
-| M6 | Cohesive release art/audio/polish | P0/P1 | M3/M4 | In progress | Painted sanctuary, eight familiars, twelve ingredients, eight offerings and 18 decorations integrated as candidates. Alpha/size, board, cauldron and decoration workflow checks pass on desktop. The three environments, logo and opening illustration are now integrated as candidates. Native merge/craft/placement/reward/menu feedback and distinct six-cue audio now pass desktop cancellation/reduced-motion/mute checks. Versioned legacy/adaptive/themed launcher candidates pass source/desktop/exported-resource checks. The new original 80s sanctuary waltz has developer direction approval and passes source/native/package playback checks; final mix/phone listening remains open. Four decoration and eight familiar designs have provisional development/integration feedback; contrasting-backing native alpha review resolves the apparent broad source-glow concern at inspected regions. All creative approvals remain provisional. True unknown silhouettes and 64 profile views pass desktop/package review. Independent ambience player/control is now integrated and backward-compatible; native launcher/phone readability and final mix/release review remain open. ASSET_MANIFEST.md. |
-| M7 | Balancing, save lifecycle and QA | P0 | M3–M6 | In progress | Automated reachability/layout and initial physical save/update/lifecycle checks pass; require human enjoyment, full-content and maximum-room performance acceptance. TESTING.md, BALANCING.md. |
-| M8a | Debug Android feasibility | P0 | M0 | Initial physical QA verified | ARM and isolated x86_64 QA APKs verify signatures/manifests. Physical Moto G ARM install/first loop/update retention now pass. Host emulator remains unavailable; full-content device QA remains open. ANDROID_QA.md. |
-| M8b | Private signed release and update | P0 | M7/M8a | Planned; permanent identity needed | Developer-controlled permanent key, device install/full loop/offline/update preserving progress, release archive. ANDROID_BUILD.md. |
-| P2 | Friendship, secret familiar, variants | P2 | Verified P0 release | Deferred | Do not start while essential release work remains. |
+Dates are proposed checkpoints, not a promise that all content ranges fit. If the required creative slice misses a gate, report the shortfall and request a scope decision; do not silently call the original alpha the completed expanded gift. Preserve a working fallback at every stage.
 
-## Next implementation priorities
+## Recommended scope envelope
 
-1. Obtain human pacing/new-player feedback: developer chose to play the alpha before deciding. Stable 0.1.8 Windows review copy and prompts are in PLAYTEST_GUIDE.md. Compressed alpha remains shorter than the provisional 2–5 hour target; neither brevity nor a changed target is approved.
-2. Continue cohesive creative iteration autonomously within the established aesthetic; all current art/audio feedback is provisional for development/integration. Source hashes/feedback are preserved in art_approvals.json. Evaluate remaining art and final mix through gameplay/phone testing, without routine per-asset signoffs. Independent ambience playback/volume and safe older-save defaults now pass current checks; refine the mix through human device listening.
-3. Refine contextual guidance, economy and feedback after human playtesting; touch targets and pinned Forage controls already improved.
-4. Continue connected Moto G wireless ADB testing: full content, scrolling/rapid input and maximum-room performance. Initial install/first loop/Back/lifecycle/debug-update and ten-minute full-board checks pass; host emulator remains unavailable. Actual results and reusable commands are in ANDROID_QA.md.
-5. Supply permanent signing identity through local/environment settings and verify update installation. No keys or secrets in Git.
+| Area | Core before scaling | Conditional Christmas extension |
+|---|---|---|
+| Authored familiars | Existing eight, original IDs/lore/rewards | Up to two genuinely distinct new rabbits; no large roster quota |
+| Atelier | Upright/lop, six starter colors, solid/split, several eyes, four starter accessories, one earned reusable part, two independent saved designs | Patchwork, 8–12 curated palettes, about 12–16 wearable choices; more only if the slice remains good |
+| Sanctuary | Original room, linked custom display, safe preview/Cancel/remove/replace | One modular studio, independent wall/floor, simple presets; two rooms total |
+| Animals | One original curious-cat behavior | Cockatiel preview is high personal priority; gift inclusion requires individual approval. Dog can wait |
+| Acquisition | Existing loop + one part recipe + optional pinned project | One distinct Mosswild/material/sketch route with alternative access; no recolored-region filler |
+| Decor/audio | Existing 18/current original soundscape, polished |8–12 coherent decor additions; one additional track/theme if worthwhile |
 
-The goal is not complete. No mandatory Christmas requirement has been silently deferred.
+Counts guide effort; they do not prove fun or hours. All available experimentation is free. No timers/energy/upkeep debt or inflated costs. Early human creative trial precedes longer playtime observations; several-hour enjoyment remains unproven until people actually play.
+
+## Architectural and production dependencies
+
+- Read ATELIER_CONTRACTS.md and SAVE_MIGRATION_PLAN.md before schema/renderer work. Preserve complete-v1 and no-ambience fixtures, original-byte migration backup and atomic new multi-field commands.
+- Use ASSET_PRODUCTION_PLAN.md for the small pilot, provenance and Android budgets. Current painted accessories are baked; no imaginary detachable layers. Resolve the reported art-method suitability concern honestly.
+- Use EXPANSION_ACCEPTANCE.md for future technical/human gates. Its proposed tests are not existing passes. Keep fresh review profiles separate from the complete main phone state.
+- Reuse current native theme/audio/effects/input conventions and guarded ADB tools. Fetch regularly, commit/push validated slices and preserve user/parallel work. No unauthorized main merge.
+- The permanent/debug signers differ. Follow RELEASE_SIGNING.md; do not clear/uninstall the main app to force a passing update. Portable backup and final-package device acceptance require their own evidence.
+- General creative approvals remain provisional. Cockatiel release enablement needs specific approval of actual art/motion/introduction and must default disabled/absent otherwise.
+
+## Post-Christmas / stretch
+
+Humanoid avatars, more custom species, art import/freehand/stencil tools, full free-placement/physics furnishing, many regions, aquarium ecosystem, festival mini-games, extensive soundtracks and large resident/rabbit rosters. Move outfits/room presets here too if the core slice or QA needs time. No future scope introduces monetization, daily pressure or online dependencies.
+
+Next authorized work in this milestone is documentation/review preparation and independent low-risk validation. Major implementation/content scaling starts only after roadmap review.
