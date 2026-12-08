@@ -24,7 +24,8 @@ func _ready() -> void:
 		var track := load("res://assets/audio/music/moonlit_refuge.wav") as AudioStreamWAV
 		track.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		track.loop_begin = 0
-		track.loop_end = track.data.size() / 2
+		# WAV imports may use QOA/ADPCM; encoded bytes are not decoded samples.
+		track.loop_end = roundi(track.get_length() * track.mix_rate)
 		music.stream = track
 		music.play()
 

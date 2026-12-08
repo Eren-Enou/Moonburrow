@@ -61,3 +61,7 @@ Repeated familiar taps previously started bounces from the already displaced pos
 ## Original launcher family
 
 Extended the project's original crescent-and-rabbit SVG emblem with midnight/plum backing, ivory/gold details, a small star and an alpha-only monochrome variant. This is a repo-native vector system, so no raster generation was needed. Followed [Android adaptive icon guidance](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive): 108dp full layers, essential mark within the conservative 66dp safe circle, at least 48dp dimensions. Source raster ink measures 196×248px at 4px/dp with no pixels outside the safe circle. Background fills the complete layer; foreground carries no outer launcher mask. Desktop mask previews and compiled APK/pixel checks establish configuration and source fidelity, not native launcher quality or human approval. No gameplay, economy, content IDs or saves changed.
+
+## Music loop boundaries use decoded samples
+
+Godot's WAV importer compresses the song as QOA. Encoded bytes cannot be divided by two to infer decoded PCM frame count. Compute loop_end from get_length() × mix_rate, rounded to an integer. [Godot 4.5 AudioStreamWAV documentation](https://docs.godotengine.org/en/4.5/classes/class_audiostreamwav.html) defines loop boundaries in samples and QOA data as a complete encoded file. The regression test exercises real later-section playback, wrapping and pause/resume, including the built Windows package. Keep music composition/listening approval separate from playback correctness.

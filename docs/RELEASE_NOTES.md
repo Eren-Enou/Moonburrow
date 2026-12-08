@@ -1,4 +1,12 @@
-# Moonburrow 0.1.6 — gothic launcher candidates
+# Moonburrow 0.1.7 — complete music playback
+
+December 7, 2026. Development review build, Android code 8; save schema remains 1.
+
+- Fixed a compressed-audio loop bug: the 32-second music sketch previously used encoded bytes to calculate its endpoint and repeated after about 6.48 seconds. It now loops at the complete decoded track length.
+- Added regression and real playback checks for the later section, full-track wrapping, pause/resume, independent mute and shutdown. Checks pass in headless/native Windows and the actual exported Windows package.
+- ARM/x86_64 Android and Windows builds refreshed. Gameplay, saves, content, artwork and musical composition are unchanged. Phone testing, final listening/art approval and other release gates remain open.
+
+## Moonburrow 0.1.6 — gothic launcher candidates
 
 December 7, 2026. Development review build, Android code 7; save schema remains 1.
 
