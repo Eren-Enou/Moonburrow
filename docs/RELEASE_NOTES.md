@@ -1,4 +1,13 @@
-# Moonburrow 0.1.8 — Moonlit Refuge waltz
+# Moonburrow 0.1.9 — a clearer next small wish
+
+December 7, 2026. Development review build, Android code 10; save schema remains 1.
+
+- Home now notices prepared offerings and stocked recipes, taking the Keeper to the matching altar or brew action. Forage reminders use the same next visitor and stop asking for ingredients already prepared as an offering.
+- Suggestions derive from saved progress, ignore locked/discovered visitors and re-read live state. Navigation never consumes anything; no new save fields or economy changes. Actual craft feedback and stale-navigation cancellation remain intact.
+- Full rendered regression suite passes. New guidance review passes 99 rendered checks/24 views and 75 headless checks against the exported Windows package. Android packages, Windows assets/startup and signatures/manifests verify.
+- Developer chose to play the alpha before deciding pacing. Stable 0.1.8 review copy retained; collection duration is not approved or redefined. Physical phone/release gates remain open.
+
+## Moonburrow 0.1.8 — Moonlit Refuge waltz
 
 December 7, 2026. Development review build, Android code 9; save schema remains 1.
 

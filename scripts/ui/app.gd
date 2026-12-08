@@ -313,9 +313,22 @@ func home() -> void:
 	var next := next_familiar()
 	if not next.is_empty():
 		var card := MoonUI.card(content)
+		card.name = "SmallWish"
 		card.add_child(MoonUI.label("A small wish", 22, MoonUI.GOLD))
-		card.add_child(MoonUI.label("A visitor is waiting for " + catalog.find_entry("recipes", next.offering).name + "."))
-		card.add_child(MoonUI.button("Follow the trail", show_page.bind("Forage")))
+		var recipe := catalog.find_entry("recipes", next.offering)
+		var step := wish_step(next)
+		var description := "A visitor is waiting for " + str(recipe.name) + "."
+		var action := "Follow the trail"
+		if step == "altar":
+			description = str(recipe.name) + " is prepared. A little soul is ready to meet you."
+			action = "Visit the altar"
+		elif step == "brew":
+			description = "Your pantry has everything for " + str(recipe.name) + "."
+			action = "Visit the cauldron"
+		card.add_child(MoonUI.label(description))
+		var wish_action := MoonUI.button(action, follow_wish)
+		wish_action.name = "WishAction"
+		card.add_child(wish_action)
 	else:
 		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
 	if personalization.get("enabled", false):
@@ -333,10 +346,34 @@ func layout_room(room: Control) -> void:
 			child.pivot_offset = child.size * 0.5
 
 func next_familiar() -> Dictionary:
+	# Prefer an already prepared offering, then a pantry-ready recipe. Stable
+	# catalogue order breaks ties; this is a suggestion, never an action or gate.
+	var next: Dictionary = {}
+	var best_priority := -1
 	for familiar in catalog.section("familiars"):
 		if familiar.id not in state.value.familiars and state.value.familiars.size() >= int(familiar.unlock):
-			return familiar
-	return {}
+			var step := wish_step(familiar)
+			var priority := 2 if step == "altar" else (1 if step == "brew" else 0)
+			if priority > best_priority:
+				next = familiar
+				best_priority = priority
+	return next
+
+func wish_step(familiar: Dictionary) -> String:
+	if int(state.value.offerings.get(familiar.offering, 0)) > 0:
+		return "altar"
+	return "brew" if progression.can_craft(catalog.find_entry("recipes", familiar.offering)) else "gather"
+
+func follow_wish() -> void:
+	# Re-read live state so navigation never follows stale prepared/inventory data.
+	var next := next_familiar()
+	if next.is_empty():
+		return
+	if wish_step(next) == "gather":
+		show_page("Forage")
+	else:
+		show_page("Craft")
+		focus_recipe(next.offering)
 
 func forage_screen() -> void:
 	var trails := HBoxContainer.new()
@@ -395,7 +432,13 @@ func forage_screen() -> void:
 		var requirements := PackedStringArray()
 		for id in recipe.requirements:
 			requirements.append("%s %d/%d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])])
-		var wish := MoonUI.backed_label("Pantry wish · %s\n%s" % [recipe.name, " · ".join(requirements)], 16)
+		var wish_text := "Pantry wish · %s\n%s" % [recipe.name, " · ".join(requirements)]
+		var step := wish_step(visitor)
+		if step == "altar":
+			wish_text = "%s is prepared.\nVisit Craft to place it at the altar." % recipe.name
+		elif step == "brew":
+			wish_text = "Ready to brew · %s\nYour pantry is ready. Visit Craft." % recipe.name
+		var wish := MoonUI.backed_label(wish_text, 16)
 		wish.name = "PantryWish"
 		content.add_child(wish)
 	var selected_name := tutorial_hint() if int(state.value.tutorial) < 6 else forage_status
@@ -490,6 +533,7 @@ func craft_screen() -> void:
 			requirement_row.add_child(MoonUI.image(catalog.ingredient(id).art, Vector2(32, 32)))
 			requirement_row.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
 		var brew := MoonUI.button("Brew another" if owned > 0 else "Brew offering", craft.bind(recipe.id), progression.can_craft(recipe))
+		brew.name = "BrewAction"
 		brew.set_meta("recipe_id", recipe.id)
 		card.add_child(brew)
 		for familiar in catalog.section("familiars"):
@@ -500,25 +544,27 @@ func craft(id: String) -> void:
 	var result := progression.craft(id)
 	act(result)
 	if result.ok:
-		focus_prepared_offering(id)
+		focus_recipe(id, true)
 
-func focus_prepared_offering(id: String) -> void:
-	# Let deferred screen cleanup/layout finish before bringing the newly
-	# prepared offering and its action into view together.
+func focus_recipe(id: String, newly_prepared: bool = false) -> void:
+	# Let deferred cleanup/layout finish before focusing this recipe's useful
+	# action. Only an actual craft gets the preparation effect.
 	var revision := effects.generation
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if revision != effects.generation or page != "Craft" or int(state.value.offerings.get(id, 0)) < 1:
+	if revision != effects.generation or page != "Craft" or (newly_prepared and int(state.value.offerings.get(id, 0)) < 1):
 		return
 	var card := content.find_child("Recipe_" + id, true, false) as Control
 	if card:
-		var preview := card.find_child("OfferingPreview", true, false) as Control
-		if preview:
+		var target_name := "OfferingPreview" if int(state.value.offerings.get(id, 0)) > 0 else "BrewAction"
+		var target := card.find_child(target_name, true, false) as Control
+		if target:
 			var panel := card.get_parent() as Control
 			# Show the whole card with its rounded frame when it fits. On a
-			# shorter viewport, keep the prepared art/action group together.
-			scroll.ensure_control_visible(panel if panel and panel.size.y <= scroll.size.y else preview)
-			feedback_after_layout("craft", "OfferingArt", 0, "Recipe_" + id)
+			# shorter viewport, focus the brew button or prepared art/altar group.
+			scroll.ensure_control_visible(panel if panel and panel.size.y <= scroll.size.y else target)
+			if newly_prepared:
+				feedback_after_layout("craft", "OfferingArt", 0, "Recipe_" + id)
 
 func summon(id: String) -> void:
 	act(progression.summon(id))

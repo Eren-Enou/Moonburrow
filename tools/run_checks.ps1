@@ -20,6 +20,7 @@ if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--tall')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--wide')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ui_smoke.gd')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/guidance_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ingredient_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/offering_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/decoration_art_review.gd')

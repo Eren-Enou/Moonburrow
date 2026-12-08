@@ -1,0 +1,13 @@
+{
+  "pacing": {
+    "date": "2026-12-07",
+    "question": "The current eight-familiar route is 114 domain actions (an estimated 6–15 relaxed minutes, not human-timed). How should release pacing proceed relative to the original provisional 2–5 hour collection target?",
+    "answer": "Play the current alpha before deciding",
+    "interpretation": "Human playtest precedes a pacing decision. Neither compressed duration nor a changed target is approved.",
+    "status": "Awaiting playtest observations; no human timing or enjoyment result yet",
+    "review_copy": "build/review/Moonburrow-0.1.8.exe",
+    "sha256": "dfcc3f3897a48b9639111ab90b9bf1c80581556455214e1008f13635db6d3454",
+    "game_source_commit": "aeecd5c",
+    "changes_authorized_by_answer": "None to economy or collection target; continue independent clarity and release work"
+  }
+}
