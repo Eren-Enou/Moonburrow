@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import time
+from agent_session import assert_active
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'org.moonburrow.sanctuary'
@@ -23,6 +24,7 @@ ADB = ROOT/'.tools/android-sdk/platform-tools/adb.exe'
 
 
 def host(*args, binary=False, input_text=None):
+    assert_active()
     result = subprocess.run([str(ADB),*args],input=input_text,
         capture_output=True,text=not binary,check=False)
     if result.returncode:
@@ -63,6 +65,7 @@ class Device:
         return self.adb('shell',*args)
 
     def pid(self):
+        assert_active()
         result = subprocess.run([str(ADB),'-s',self.serial,'shell','pidof',self.package],capture_output=True,text=True)
         value = result.stdout.strip()
         if result.returncode == 1 and not value:

@@ -10,6 +10,10 @@ function Invoke-GodotCheck([string[]]$GodotArgs) {
     }
 }
 $null = Get-Command $Python -ErrorAction Stop
+& $Python tools/agent_session.py assert-owner
+if ($LASTEXITCODE -ne 0) {
+    throw 'Run checks under the exclusive Moonburrow agent session through agent_session.py run.'
+}
 function Invoke-HostSafetyChecks {
     # unittest writes normal progress to stderr. Windows PowerShell 5 wraps
     # that as NativeCommandError; decide success from the real exit status.

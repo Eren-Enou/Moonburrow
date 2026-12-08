@@ -1,6 +1,6 @@
 # Moonburrow
 
-Build Moonburrow as an offline personal creative animal sanctuary for December 25, 2026, preserving its validated merge/familiar foundation. Read docs/DEVELOPMENT_PLAN.md, DEVELOPMENT_LOG.md, PERSONAL_DESIGN_BIBLE_v4.md and EXPANSION_RECONCILIATION.md before continuing. Original requirements remain in docs/ORIGINAL_REQUEST_PART_*.txt; canonical personal art archives are indexed in docs/PERSONAL_ART_DIRECTION.md.
+Build Moonburrow as an offline personal creative animal sanctuary for December 25, 2026, preserving its validated merge/familiar foundation. Read docs/CURRENT_GOAL.md, AGENT_HANDOFF.md, DEVELOPMENT_PLAN.md, DEVELOPMENT_LOG.md, PERSONAL_DESIGN_BIBLE_v4.md and EXPANSION_RECONCILIATION.md before continuing; CLAUDE.md is the alternate-agent entry point. Original requirements remain in docs/ORIGINAL_REQUEST_PART_*.txt; canonical personal art archives are indexed in docs/PERSONAL_ART_DIRECTION.md.
 
 - Godot 4.5.2 standard, typed GDScript, native 2D and Control UI, portrait. No runtime network dependencies.
 - Keep authoritative state and gameplay rules outside presentation. Content uses stable JSON identifiers. Do not rename saved IDs casually.
@@ -39,7 +39,7 @@ A developer-authorized permanent local identity now exists outside Git. Use tool
 
 ## Expanded-direction review and tribute gate
 
-The current milestone is design reconciliation/preparation. The developer explicitly requires expanded roadmap review before major architectural implementation or mass content production. Proposed contracts/migrations/assets/tests are not implemented passes; NEXT_DEVELOPMENT_GOAL.md is not automatically started. After roadmap review, routine choices within it remain autonomous; prove complete playable slices before scaling.
+The developer explicitly approved the seven expanded planning documents on December 8 and authorized NEXT_DEVELOPMENT_GOAL.md. The roadmap review gate is satisfied; proceed with the complete connected Atelier slice. Contracts/migrations/assets/tests remain implementation requirements, not already passing claims. Prove complete playable slices before scaling. Christmas counts are conservative initial targets, not hard ceilings; grow content after validated systems demonstrate creative value without compromising quality, compatibility or the schedule. Do not ask again for routine decisions within this approval.
 
 Keep authored familiar ownership/rewards separate from custom design instances and optional residents. Preserve all v1 progress/bytes through explicit migrations. Current accessories are baked into sprites; no detachable-layer claims without actual parts/anchors. Reported art-method preferences require honest provenance; no personal-art/photo reproduction/upload/training or identifying reference material in Git.
 
@@ -49,3 +49,10 @@ Cockatiel gift inclusion requires individual developer approval of the actual ar
 ## Isolated release-engine QA
 
 Use tools/release_signing.ps1 BuildQA and docs/ANDROID_RELEASE_QA.md for the separate org.moonburrow.sanctuary.qa package. Stage tracked production inputs under ignored .tools; never mutate the production project/presets to build a fixture. The test-only reporter reads committed QA save hashes and must remain absent from normal gift exports. Never use the main package as a release fixture or replace its different-signer debug installation. Package foreground guards must match the exact package/activity boundary, not a shared name prefix. Keep diagnostic polling separate from shipping-performance claims. run_checks.ps1 includes host-only device-safety tests and requires Python 3.9+; these tests never contact ADB. A passing isolated permanent-key chain does not close shipping-package, portable backup or human acceptance gates.
+
+
+## Agent-independent development and exclusive ownership
+
+Codex and Claude Code alternate, never write/control the physical device concurrently. CLAUDE.md, docs/AGENT_HANDOFF.md and docs/CURRENT_GOAL.md must stay current at coherent checkpoints and before yielding, covering branch/commits, implemented/remaining work, actual tests/artifacts, environment, device procedures and approvals. Resume from the branch in CURRENT_GOAL.md; main is outdated until authorized integration. No unauthorized merge or shared-history rewrite.
+
+Before any edits/device work, check tools/agent_session.py status and keep an exclusive hold alive under the correct agent name. Its cross-checkout OS file lock is authoritative; metadata/PID alone is not ownership. Run test/build/ADB commands through agent_session.py run; SDK/build helpers require its local capability. Direct patch edits also require ownership. If another agent owns the session, stop and coordinate; never impersonate/release an active worker or delete its lock. At handoff, checkpoint/push, stop owned device work, release and confirm held=false. Recovery requires human confirmation that the former worker has stopped. Keep all capabilities/metadata outside Git; no pairing codes, signing secrets or device identifiers in handoff docs. Read AGENT_HANDOFF.md for exact commands and integration recommendations.

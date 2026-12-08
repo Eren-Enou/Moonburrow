@@ -9,6 +9,11 @@ param(
     [ValidateRange(0,2000000000)][int]$QaVersionCode=0
 )
 $ErrorActionPreference='Stop'
+if($Action -in @('Build','BuildQA')){
+    $moonSessionPython=(Get-Command python -ErrorAction Stop).Source
+    & $moonSessionPython (Join-Path $PSScriptRoot 'agent_session.py') assert-owner
+    if($LASTEXITCODE -ne 0){throw 'Claim the exclusive Moonburrow agent session and run this build through agent_session.py run.'}
+}
 if([Environment]::OSVersion.Platform -ne 'Win32NT'){throw 'This local secret store uses Windows current-user DPAPI.'}
 try {Add-Type -AssemblyName System.Security.Cryptography.ProtectedData} catch {Add-Type -AssemblyName System.Security}
 $moonRoot=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))

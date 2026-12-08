@@ -17,12 +17,14 @@ The developer confirmed on December 8, 2026 that a new keystore was needed. A ne
 
 The script supplies keytool password environment-variable names rather than literal password arguments, uses Godot's documented release environment overrides, redacts native output before writing the local export log, and restores the caller's environment in finally. The host Windows account remains the trust boundary. DPAPI protection is tied to that account; **copying password.dpapi alone is not a portable recovery plan**. See [JDK 17 keytool password modifiers](https://docs.oracle.com/en/java/javase/17/docs/specs/man/keytool.html) and [Godot 4.5 Android export variables](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_android.html).
 
+Build/BuildQA require the exclusive owner/session wrapper in AGENT_HANDOFF.md. Verify/portable Backup do not write the repository or control ADB and can be performed privately as documented.
+
 ## Normal verification and candidate build
 
 ```powershell
 $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot'
 tools/release_signing.ps1 -Action Verify
-tools/release_signing.ps1 -Action Build
+python tools/agent_session.py run --agent codex -- powershell -NoProfile -File tools/release_signing.ps1 -Action Build
 ```
 
 Build verifies the private identity, exports a non-debuggable ARM APK to ignored `build/moonburrow-release-candidate.apk`, checks v2/v3 signature and exact permanent fingerprint, checks the stable package and VIBRATE-only permissions, and reports the APK hash. It performs no installation or publication. Paths can be supplied for another workstation. All current creative approvals are provisional; a signed development candidate is not final gift acceptance.

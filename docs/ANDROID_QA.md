@@ -1,5 +1,7 @@
 # Physical Android QA — closed original-alpha cycle
 
+Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
+
 December 8, 2026; original alpha 0.1.12/code 13. Tag baseline/original-alpha-0.1.12 protects source/tooling/evidence; known-good physical-debug and inspected signed artifacts are identified in original_alpha_baseline.json. This cycle is closed and the own app is stopped with progress retained. No expanded Atelier/room/resident feature has been tested or implemented.
 
 Current installed main is now 0.1.13/code14 and isolated QA is 0.1.13/code15. The closed original-cycle evidence below remains scoped to its recorded versions; the new unlock-guidance follow-up is separate. Both apps are stopped with their prior progress retained.
@@ -75,18 +77,18 @@ Full-room fixture also has 14 occupied board cells; music 0.2/ambience 0.35/SFX 
 ## Reusable pipeline
 
 ```powershell
-python tools/android_device_qa.py discover
-python tools/android_device_qa.py devices
-python tools/android_device_qa.py pair IP:PAIR_PORT
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py discover
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py devices
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py pair IP:PAIR_PORT
 # Code is privately prompted; never put it in a command/tracked file.
-python tools/android_device_qa.py connect IP:CONNECT_PORT
-python tools/android_device_qa.py inspect
-python tools/android_device_qa.py install build/moonburrow-debug.apk
-python tools/android_device_qa.py launch
-python tools/android_device_qa.py capture checkpoint
-python tools/android_device_qa.py save
-python tools/android_device_qa.py logcat
-python tools/android_idle_probe.py --seconds 600 --interval 30 --label scenario
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py connect IP:CONNECT_PORT
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py inspect
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py install build/moonburrow-debug.apk
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py launch
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py capture checkpoint
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py save
+python tools/agent_session.py run --agent codex -- python tools/android_device_qa.py logcat
+python tools/agent_session.py run --agent codex -- python tools/android_idle_probe.py --seconds 600 --interval 30 --label scenario
 ```
 
 Main CLI accepts --serial or MOONBURROW_ADB_SERIAL; collection/idle probes accept --serial and default unique mDNS transport. Model/package/foreground/keyguard/coordinate guards restrict operations to Moonburrow. Install-r snapshots/compares the complete main save and refuses mismatches without restoring/clearing. Captures wait briefly for deferred layout; allow additional inertia settling before observing button positions. Raw app-only screenshots/saves/logs/samples remain ignored under .tools/android-qa. Tracked summaries omit serials/endpoints/codes/private data.

@@ -1,6 +1,6 @@
 # Moonburrow game design
 
-December 8, 2026. Current implementation: alpha 0.1.13, retaining the original systems. Expanded direction: authorized in principle; the reconciled roadmap is proposed for review. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.
+December 8, 2026. Current implementation: alpha 0.1.13, retaining the original systems. Expanded direction/sequence: reviewed and approved December 8; implement the connected Atelier slice after cross-agent infrastructure. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.
 
 ## Vision and invariants
 

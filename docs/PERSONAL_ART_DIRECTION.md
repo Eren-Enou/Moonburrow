@@ -1,6 +1,6 @@
 # Personal direction sources and authority
 
-The December 8 expanded-direction request makes v4 the governing proposed design direction. The reviewed implementation plan in EXPANSION_RECONCILIATION.md/DEVELOPMENT_PLAN.md must distinguish current code from proposals. No major architectural rewrite or mass asset production begins before roadmap review. Ordinary implementation/creative choices within the reviewed direction remain autonomous. Cockatiel inclusion in the gift requires individual developer approval of its candidate, behavior and introduction; otherwise it stays disabled/absent.
+The December 8 expanded-direction request makes v4 the governing proposed design direction. The reviewed implementation plan in EXPANSION_RECONCILIATION.md/DEVELOPMENT_PLAN.md must distinguish current code from proposals. The developer completed roadmap review on December 8 and authorized the connected Atelier slice. Preserve functioning systems and prove the representative pilot/creative value before broad asset growth. Ordinary implementation/creative choices within the reviewed direction remain autonomous. Cockatiel inclusion in the gift requires individual developer approval of its candidate, behavior and introduction; otherwise it stays disabled/absent.
 
 ## Supplied documents read in full
 

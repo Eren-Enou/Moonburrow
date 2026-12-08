@@ -31,11 +31,12 @@ Do not claim mobile or release verification from headless tests. No optional exp
 - [x] Isolated non-debuggable permanent-key QA install/first loop and compatible update retain QA save and main debug progress.
 - [ ] Actual final shipping-package installation/update accepted; isolated QA does not close this gate.
 
-The final-build gates above remain open until tested on the accepted gift artifact. The expanded roadmap is proposed in EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md. Review must precede major implementation/content production; the tagged baseline does not satisfy the expanded gift scope.
+The final-build gates above remain open until tested on the accepted gift artifact. The expanded roadmap is proposed in EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md. Roadmap review is complete; handoff infrastructure and complete playable slices precede substantial implementation/content scaling; the tagged baseline does not satisfy the expanded gift scope.
 
 ## Expanded gift scope — proposed, not completed
 
-- [ ] Expanded roadmap and asset-production route reviewed; chosen scope recorded.
+- [x] General expanded roadmap/architecture and production strategy reviewed/approved December 8; connected Atelier authorized.
+- [x] Cross-agent handoff/exclusive-session infrastructure validated before substantial implementation; source/app/device rules recorded.
 - [ ] Complete Atelier slice passes S1–S8/S10 in EXPANSION_ACCEPTANCE.md: two distinct bases, independent saved creations, reversible customization, normal earned reusable part, linked sanctuary display and bounded companion behavior.
 - [ ] Human creative-session gate S9 passes before large content scaling; meaningful-duration observations recorded without claiming permutations or automatic reachability prove hours.
 - [ ] Original and expanded saves migrate safely with exact original-byte protection, failed-write safeguards and actual same-signer update evidence.

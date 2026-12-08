@@ -1,6 +1,6 @@
 # Expanded feature acceptance and Android plan
 
-**Proposed tests; not executed and no expanded feature is implemented yet.** Current executed evidence is in TESTING.md, ANDROID_QA.md and the original baseline tag. This matrix defines what would prove the reviewed next slice, not a list of already passing checks.
+**Approved acceptance plan; tests not executed and no expanded feature implemented yet.** Current executed evidence is in TESTING.md, ANDROID_QA.md and the original baseline tag. This matrix defines what would prove the reviewed next slice, not a list of already passing checks.
 
 ## Gates
 

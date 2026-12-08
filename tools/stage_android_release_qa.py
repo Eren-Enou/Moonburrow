@@ -94,6 +94,8 @@ script = ExtResource("1")
 
 
 def main():
+    from agent_session import assert_active
+    assert_active()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--version-code', type=int, help='Override QA update code; defaults to production Android code')

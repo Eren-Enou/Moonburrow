@@ -1,6 +1,6 @@
 # Development roadmap
 
-December 8, 2026. Strategic expansion authorized; **this roadmap is proposed for review**. Current production is alpha 0.1.13 with a small original-system guidance fix; the protected original baseline remains 0.1.12. Do not begin a major architecture rewrite or mass content production until reviewed. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is a proposal, not an automatically started goal.
+December 8, 2026. **General roadmap/architecture approved December 8, 2026; connected Atelier implementation authorized.** Current production is alpha 0.1.13 with a small original-system guidance fix; the protected original baseline remains 0.1.12. Establish cross-agent handoff/exclusive ownership before substantial implementation; preserve functioning systems and validate the complete slice before broad content growth. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is the approved current cycle; CURRENT_GOAL.md/AGENT_HANDOFF.md track its execution.
 
 ## Protected foundation
 
@@ -15,7 +15,7 @@ Independent original-alpha follow-up now adds repeated passive-input/lifecycle, 
 | ID | Date | Priority/status | Deliverable and exit gate |
 |---|---|---|---|
 | A0 | Dec 8 | Completed current cycle | Protected baseline, actual phone evidence, migration oracle, private signing preparation; limits documented |
-| A1 | Dec 8–9 | Active design review | Reconciled source/architecture/scope/asset/save/device plan; developer reviews roadmap and art-production approach |
+| A1 | Dec 8–9 | Approved / infrastructure active | Developer reviewed seven plan documents; establish cross-agent handoff/ownership before the pilot |
 | B | Dec 9–10 | P0, not started | Two-base modular pilot + preview + migration foundation; compatible readable parts, preserved old data, no content batch |
 | C | Dec 10–12 | P0, not started | Independent design library/edit/duplicate/delete/Cancel, earned reusable part, sanctuary display, one bounded cat behavior; complete acquire→create→display route passes desktop/package/phone |
 | C-review | By Dec 12 | Required before scaling | Developer creates two wanted designs and finds a desired next project; technical and human findings recorded separately |
@@ -28,11 +28,13 @@ Independent original-alpha follow-up now adds repeated passive-input/lifecycle, 
 
 Dates are proposed checkpoints, not a promise that all content ranges fit. If the required creative slice misses a gate, report the shortfall and request a scope decision; do not silently call the original alpha the completed expanded gift. Preserve a working fallback at every stage.
 
+Content counts below are conservative initial targets, not ceilings. After systems validate and demonstrate meaningful creative value, additional content is encouraged when quality, save compatibility and the release schedule remain sound. No artificial resource grind.
+
 ## Recommended scope envelope
 
 | Area | Core before scaling | Conditional Christmas extension |
 |---|---|---|
-| Authored familiars | Existing eight, original IDs/lore/rewards | Up to two genuinely distinct new rabbits; no large roster quota |
+| Authored familiars | Existing eight, original IDs/lore/rewards | Initially two distinct new rabbits; grow only after systems/value/quality gates |
 | Atelier | Upright/lop, six starter colors, solid/split, several eyes, four starter accessories, one earned reusable part, two independent saved designs | Patchwork, 8–12 curated palettes, about 12–16 wearable choices; more only if the slice remains good |
 | Sanctuary | Original room, linked custom display, safe preview/Cancel/remove/replace | One modular studio, independent wall/floor, simple presets; two rooms total |
 | Animals | One original curious-cat behavior | Cockatiel preview is high personal priority; gift inclusion requires individual approval. Dog can wait |
@@ -54,4 +56,4 @@ Counts guide effort; they do not prove fun or hours. All available experimentati
 
 Humanoid avatars, more custom species, art import/freehand/stencil tools, full free-placement/physics furnishing, many regions, aquarium ecosystem, festival mini-games, extensive soundtracks and large resident/rabbit rosters. Move outfits/room presets here too if the core slice or QA needs time. No future scope introduces monetization, daily pressure or online dependencies.
 
-Next authorized work in this milestone is documentation/review preparation and independent low-risk validation. Major implementation/content scaling starts only after roadmap review.
+Handoff/exclusive-session validation passes. Next work is the connected Atelier pilot/definitions and save foundation. Roadmap approval is complete; do not wait for it again. Substantial content growth follows validated systems and creative value.

@@ -4,7 +4,7 @@ Current runtime: alpha 0.1.13; protected original baseline tag baseline/original
 
 ## Current headless checks
 
-Run `powershell -File tools/run_checks.ps1`; it imports the project and fails on Godot error logs as well as nonzero process exits. Tests use isolated user://test-* files, never live moonburrow.json. The final baseline run passes:
+Claim the exclusive session in AGENT_HANDOFF.md, then run `python tools/agent_session.py run --agent codex -- powershell -File tools/run_checks.ps1`; it imports the project and fails on Godot error logs as well as nonzero process exits. Tests use isolated user://test-* files, never live moonburrow.json. The final baseline run passes:
 
 | Suite | Actual scope/result |
 |---|---|
@@ -101,3 +101,10 @@ The host suite now passes 26 tests. A new regression covers the Android substrin
 Final full headless wrapper passes 26 host checks and all existing Godot suites. Additional headless Grimoire review passes 976 checks. Native source and actual exported Windows each pass 1136 checks/72 profile views/four lock-card views, including zero/met/remaining prerequisites, partial-roster singular/plural, hidden identities and read-only state. Targeted native offering32 and UI20-layout/first-loop checks pass. Windows outside-source audit loads 52 textures from version 0.1.13 and packaged main smoke exits cleanly; no full -Render rerun is claimed.
 
 Both Android APKs pass scheme/certificate/package/API/permission/feature checks and contain identical compiled app.gdc bytes despite their separate signing/engine variants. Actual QA update/hint inspection and main complete-save update/lifecycle pass with exact state retention. Agent inspected phone unknown/known/room and recipe captures; first early post-update capture was still the splash, so it is not readiness evidence. Both apps finish stopped. Preserved baseline copies and the explicit code-13 main update fixture remain intact. Full scope/artifacts: BUILD_VERIFICATION.md and ANDROID_QA.md. Catalogue/economy/schema/art/audio remain unchanged; human quality, broader physical cases and expanded features remain open.
+
+
+## Agent-independent foundation
+
+Under an exclusive Codex session, the full headless wrapper passes all existing Godot suites and 36 host-only tests (26 earlier guards plus ten ownership cases). Actual OS locking excludes a child process; controlled release invalidates capabilities; stale metadata, other agent/checkout, outdated main and missing SDK ownership are rejected. Checkout-repair ownership permits branch recovery but not main build/device work. A live second-agent claim against the real holder is refused without changing its owner record. Authorized SDK inspection succeeds and main save hash remains unchanged. No extra phone input/runtime/art change or APK export was needed for this host-only foundation.
+
+All automated test/build/ADB commands now require the session wrapper documented in AGENT_HANDOFF.md. The existing 0.1.13 device/rendered/artifact results remain separately scoped. Roadmap approval is complete, while all expanded runtime acceptance cases remain unimplemented/unrun until their actual milestones.

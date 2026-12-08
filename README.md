@@ -6,7 +6,7 @@ An offline, gothic-cute magical sanctuary and personal Christmas gift for Decemb
 
 The Moto G physical cycle exercised all eight discoveries, all eighteen decoration purchases/placements, all found profiles, touch scrolling, Back/lifecycle and two same-signature debug updates. A ten-minute animated full-room sample retained progress and one process. This establishes scoped runtime evidence, not human enjoyment, final audiovisual quality or release acceptance. See [physical evidence](docs/ANDROID_QA.md) and [test scope and limits](docs/TESTING.md).
 
-**Expanded design is ready for roadmap review; Atelier, additional rooms and residents are not implemented.** The recommendation is a complete two-silhouette Keeper's Atelier slice, independent saved creations, one earned reusable accessory, sanctuary display and one bounded companion behavior before scaling content. Major implementation and mass production await the requested roadmap review. Cockatiel gift inclusion has a separate individual approval requirement.
+**The expanded roadmap is approved and the connected Atelier slice is active; Atelier, additional rooms and residents are not implemented yet.** The recommendation is a complete two-silhouette Keeper's Atelier slice, independent saved creations, one earned reusable accessory, sanctuary display and one bounded companion behavior before scaling content. Agent-independent handoff/ownership infrastructure precedes substantial implementation; complete playable slices and creative value precede broad content production. Cockatiel gift inclusion has a separate individual approval requirement.
 
 - [Comprehensive assessment and Christmas recommendation](docs/EXPANSION_RECONCILIATION.md)
 - [Proposed roadmap](docs/DEVELOPMENT_PLAN.md) and [substantial proposed next /goal](docs/NEXT_DEVELOPMENT_GOAL.md)
@@ -28,8 +28,8 @@ Local portable review: `build/Moonburrow.exe`. The separately retained `build/re
 ## Verify
 
 ```powershell
-powershell -File tools/run_checks.ps1
-powershell -File tools/run_checks.ps1 -Render
+python tools/agent_session.py run --agent codex -- powershell -File tools/run_checks.ps1
+python tools/agent_session.py run --agent codex -- powershell -File tools/run_checks.ps1 -Render
 ```
 
 Python 3.9+ is required for the host-only Android safety tests. The wrapper runs those tests, then imports and runs isolated domain/save/input/asset checks, failing on Godot errors or nonzero exits. `-Render` opens native visual/input windows. Captures go into ignored test-results directories. It does not replace physical Android or human testing. See [testing procedures and actual results](docs/TESTING.md).
@@ -41,6 +41,10 @@ The known-good debug APK is `build/moonburrow-debug.apk`. Wireless ADB is the cu
 Git tag [`baseline/original-alpha-0.1.12`](https://github.com/Eren-Enou/Moonburrow/tree/baseline/original-alpha-0.1.12) protects the original implemented alpha and closed current QA cycle. [Baseline record](docs/ORIGINAL_ALPHA_BASELINE.md) and [artifact hashes](docs/original_alpha_baseline.json) identify preserved local builds and the complete v1 save fixture. It is not final release acceptance.
 
 A permanent signing identity now exists privately and an inspected non-debuggable candidate has been exported. A separate non-debuggable permanent-signature QA package now passes the first familiar/decor loop and same-key update retention; see [isolated release QA](docs/ANDROID_RELEASE_QA.md). Portable recovery backup and actual shipping-package device/update acceptance remain pending. Its signer differs from the installed debug build: never uninstall or clear progress to force an update. Follow [signing procedures](docs/RELEASE_SIGNING.md). No gift release has been published.
+
+## Continue development with either agent
+
+Read [CURRENT_GOAL.md](docs/CURRENT_GOAL.md), [AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md), [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md). Resume from the documented development branch, not outdated main. Claim `python tools/agent_session.py hold --agent codex` (or claude/manual) in a live terminal; run commands through `python tools/agent_session.py run --agent codex -- COMMAND`. Only one writer/device controller is allowed. The handoff records validated artifacts, current work and safe ownership transfer.
 
 ## Project guide
 

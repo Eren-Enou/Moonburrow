@@ -21,7 +21,7 @@
 
 ## Proposed expanded direction
 
-- Atelier, independent custom characters, modular wardrobe, extra rooms/surfaces, regional activity and ambient resident controllers are **not implemented**. The current milestone is design reconciliation/preparation; major implementation and mass production wait for roadmap review.
+- Atelier, independent custom characters, modular wardrobe, extra rooms/surfaces, regional activity and ambient resident controllers are **not implemented**. The roadmap is approved; agent-independent handoff/ownership must precede substantial implementation, and the complete slice/creative value precede large content growth.
 - Current familiar PNGs have baked hats/bows and cannot become interchangeable clothing through metadata alone. The two-base layered pilot, real anchors/masks, independent materials and coherent art method are new work.
 - Reported dislike of AI art is a material suitability concern. Current generated candidates retain honest provenance; no new bulk batch or private-art reproduction is authorized by their provisional status.
 - Cockatiel concept/markings are specified, but candidate art/motion/invitation and individual release approval are absent. Keep it disabled/absent until specifically approved; do not add a private story, assumed name or forced reveal.

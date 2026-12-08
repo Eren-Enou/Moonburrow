@@ -1,5 +1,7 @@
 # Isolated permanent-signature Android QA
 
+Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
+
 December 8, 2026. **Executed original-alpha QA, not expanded gameplay or final gift acceptance.** The main debug installation and its complete collection remain intact. A separate `Moonburrow QA` application uses `org.moonburrow.sanctuary.qa`, the permanent certificate and a non-debuggable release engine. Both applications are stopped at this checkpoint.
 
 ## Build boundary and provenance
@@ -40,16 +42,16 @@ The main save was read only through its authorized debug sandbox. No run-as acce
 Python 3.9+, JDK 17, existing SDK and matching Godot 4.5.2 templates are required. Use fresh observed coordinates; this tool does not locate UI controls automatically. Endpoint discovery is dynamic; `--serial` can select the current authorized transport. Pairing codes/addresses are not stored.
 
 ```powershell
-tools/release_signing.ps1 -Action BuildQA -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 13
-python tools/android_release_qa.py install build/release-qa/moonburrow-0.1.12-qa-13.apk
-python tools/android_release_qa.py launch
-python tools/android_release_qa.py capture observed-screen
-python tools/android_release_qa.py oracle
+python tools/agent_session.py run --agent codex -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildQA -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 13
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py install build/release-qa/moonburrow-0.1.12-qa-13.apk
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py launch
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py capture observed-screen
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py oracle
 # Actual touches use observed centers:
 # python tools/android_release_qa.py tap X Y
-tools/release_signing.ps1 -Action BuildQA -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 14
-python tools/android_release_qa.py install build/release-qa/moonburrow-0.1.12-qa-14.apk
-python tools/android_release_qa.py stop
+python tools/agent_session.py run --agent codex -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildQA -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 14
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py install build/release-qa/moonburrow-0.1.12-qa-14.apk
+python tools/agent_session.py run --agent codex -- python tools/android_release_qa.py stop
 ```
 
 These artifacts already exist on this workstation and the historical pair ends at QA version 14 (the subsequent 0.1.13 patch is installed as QA code 15): do not rebuild over them or attempt a downgrade to repeat this example. Choose a new version/output when appropriate. An update requires the existing QA app running and its committed oracle available; launch first. The host snapshots the main save and refuses a change without restoring/overwriting it. An existing guard directory belongs to that specific protected state; do not replace it to hide a mismatch. Keep raw evidence under .tools; `--output` refuses other locations.

@@ -1,0 +1,70 @@
+# Agent handoff — Moonburrow
+
+Updated December 8, 2026. This is the cross-agent resumption record; no conversation history is required. Update it at validated checkpoints and before handing control to Codex/Claude Code. Read CURRENT_GOAL.md for the canonical development branch and scope, AGENTS.md for shared rules, and CLAUDE.md for the Claude entry point.
+
+## Checkout and continuity
+
+- Active implementation branch: **feat/keepers-atelier**, continuing c1f4128 from fix/familiar-unlock-guidance. Fetch and inspect status before switching; preserve user changes. Do not start from outdated main (last inspected at 3063c3).
+- Validated playable predecessor: 0.1.13/main Android code 14, isolated release QA code 15. The complete main phone save has eight familiars/eighteen owned decor/seven placements/16 Dust, with all old progress retained. The separate QA save has Button/mirror/10 Dust. Both apps were stopped after the last physical test.
+- Protected tag: baseline/original-alpha-0.1.12 at 8dcbdb5; artifact identities in original_alpha_baseline.json and ignored build/baselines/original-alpha-0.1.12/. Do not move the tag or overwrite differing copies.
+- Three supplied prefixed personal-direction files remain untracked/untouched; canonical complete copies and hashes are tracked. Do not accidentally stage duplicate originals.
+
+## Exclusive owner protocol
+
+Only one agent may edit this checkout, run mutating tests/builds, or control the Android device. An OS file lock under `%LOCALAPPDATA%/Moonburrow/AgentSession` coordinates all checkouts on this computer. Its metadata is not authoritative alone: `status` attempts the OS lock. No signing data, device identifier, address or pairing code belongs there or in tracked handoff text.
+
+```powershell
+python tools/agent_session.py status
+# Keep this command alive in one terminal (choose codex, claude or manual):
+python tools/agent_session.py hold --agent claude
+# In the agent's command terminal:
+python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/run_checks.ps1
+python tools/agent_session.py run --agent claude -- python tools/android_device_qa.py devices
+```
+
+Use the corresponding owner name; never borrow/impersonate another agent's session. Run gives child commands a local session capability; ADB/build helpers reject missing/stale ownership. Direct patch edits also require holding the lease. Do not automate from another host concurrently.
+
+If an existing checkout is on main/detached, ordinary hold refuses development there. Use `hold --agent NAME --checkout-only` to acquire exclusive ownership for recovery, then use a plain, non-forced `git switch` to the documented development branch while holding that lease. Preserve dirty work; do not reset it. Build/ADB commands remain blocked until branch validation passes, after which run works normally. In a fresh clone where this tool is absent, first locate the published development ref and coordinate with the existing owner; do not start implementation from main.
+
+Before yielding: finish/stop owned app work, preserve evidence, update these docs/log/plan/issues, validate and commit/push, record the exact checkpoint, then request release through the owner:
+
+```powershell
+python tools/agent_session.py run --agent claude -- python tools/agent_session.py release --agent claude
+python tools/agent_session.py status
+```
+
+Confirm the holder exits and status reports held=false before another agent claims. Ctrl+C in the holder also releases. An orphan holder after quota/crash may be released with `release --agent NAME --owner-confirmed-stopped` **only after the human confirms the previous worker is no longer editing/controlling the device**. Do not kill arbitrary processes or delete the lock file. A stale metadata file with an available OS lock is not an active owner.
+
+## Implemented and tested
+
+Original merge/pantry/craft/collection/decor/Grimoire, story/guide, save protections, three audio levels and touch/Back fixes remain validated. 0.1.13 fixes remaining-friend guidance. Main/QA package detection uses exact membership so main updates always snapshot existing progress even when QA is installed.
+
+Most recent pre-Atelier evidence: full headless suite plus 26 host guards; Grimoire 976 headless/1136 native and packaged-Windows checks, 72 profiles/four locked-card views; offering32/UI20; package52-texture/version/main smoke; real main and permanent-key QA updates/lifecycle/hint inspection. These are scoped results, not human enjoyment/creative approval or a new thermal benchmark. Exact scope/failures: TESTING.md, ANDROID_QA.md, ANDROID_RELEASE_QA.md and BUILD_VERIFICATION.md. The original full-room ten-minute PSS/frame samples remain 0.1.12 evidence.
+
+The foundation now passes 36 host-only tests and the full headless suite. A real second-agent claim is refused; current ownership permits authorized SDK inspection and the complete main save hash remains unchanged. At this checkpoint, **Atelier, migration v2, modular room/display and resident systems are not implemented**. The layered pilot/definitions and migration foundation are next; update this statement as code lands. Do not call proposed acceptance cases passes.
+
+## Local environment and commands
+
+Workspace: `C:/Users/Aaron/CoderViber2/moonburrow`. Godot 4.5.2 standard at `.tools/godot/Godot_v4.5.2-stable_win64_console.exe`, Compatibility renderer, typed GDScript, portrait 540×960 design canvas. Python 3.9+ standard library. SDK `.tools/android-sdk`, platform/build tools 35.0.0, platform API35. JDK17: `C:/Program Files/Eclipse Adoptium/jdk-17.0.4.8-hotspot`. Dependencies/builds/caches are ignored, not downloaded by the game.
+
+Run checks/builds inside `agent_session.py run --agent OWNER -- ...`. `tools/run_checks.ps1` is the headless baseline; `-Render` adds native suites. Stop on nonzero exits/Godot error logs. Tests use isolated user://test-* paths. Production catalogue and schema must not change accidentally; baseline fixtures are tests/fixtures/android_complete_v1.json and legacy_audio_v1.json.
+
+Physical device: authorized Motorola Moto G 5G (2022), Android13/API33, ARM64/ARMv7, 720×1600/280dpi, Mali-G57 MC2, nominal 4GB RAM/64GB storage. Wireless ADB is current transport; never hardcode endpoints. Discover with android_device_qa.py discover/devices; pair privately if necessary. Respect foreground/keyguard/model/package guards; request physical unlocking rather than bypass personal screens. No reset/root/bootloader/unrelated data/settings, uninstall or main data clear.
+
+Debug main package: org.moonburrow.sanctuary. Non-debuggable permanent-key fixture: org.moonburrow.sanctuary.qa. See ANDROID_RELEASE_QA.md for BuildQA/oracle commands and actual fixture limits. It reads committed hashes through app-PID logs; it is absent from normal gift exports and is not a shipping-performance benchmark. Preserve both saves; future migration checks must explicitly distinguish valid legacy projection/additions from whole-file equality.
+
+## Artifacts and signing
+
+Current ignored playable main APK: build/moonburrow-debug.apk, 0.1.13/code14, SHA-256 f044da93583e95bffc9b1c6aa75fd546940af92f92584f9ad3d8782da9d71417. Windows build/Moonburrow.exe SHA-256 58c8ad43424945d4ddb24cfe34bf328ddddd4be384acd000191c05b327579051. Isolated release QA15: build/release-qa/moonburrow-0.1.13-qa-15.apk, SHA-256 27b54144069d70f1cf1548f4739344a8a91f29eeb41fea9ec40be8c89f3dd339. Full sizes/signatures/limits in BUILD_VERIFICATION.md; later checkpoints must update/link the current identities.
+
+Permanent identity exists outside Git in `%LOCALAPPDATA%/Moonburrow/Signing`. Use release_signing.ps1 Verify/Build/BuildQA; never regenerate New or rotate it to fix a build. No passwords/keys in chat/Git. Portable human-chosen backup/separate-media recovery remains pending. The installed main debug signer differs from the permanent one; never wipe it to manufacture update acceptance. Prior stable-package permanent candidates remain uninstalled. RELEASE_SIGNING.md is authoritative for these procedures.
+
+## Next implementation and approvals
+
+Developer approved the seven expanded plan documents on December 8 and explicitly authorized the connected Atelier cycle. Record that approval in shared instructions; do not ask for it again. Begin with the small two-base layered pilot/definitions and explicit migration/durable-command foundation, then connect the editor/library, earned reusable part, room display and one resident. Preserve existing identities/progression and avoid wholesale rewrites. No mass content before the complete slice demonstrates creative value.
+
+Christmas counts are initial targets, not ceilings. Scale validated systems/content when useful and safe; do not manufacture hours through repetitive resource costs. Keep honest AI-assisted/procedural provenance, editable sources and real anchor measurements. No personal-photo/art copying. Individual actual cockatiel art/animation/introduction approval remains outstanding; keep gift inclusion disabled/absent otherwise. Human creative-session review, final art/audio/haptics/readability/pacing, broader device/thermal/offline, portable signing recovery and final shipping-package acceptance remain open.
+
+## Integration recommendation
+
+No main merge is authorized by this handoff. Preserve linear validated commits on the development branch. The validated infrastructure is retained at fixed checkpoint/approved-atelier-foundation for a reviewable baseline/preparation/handoff PR; recommend consolidating that known-good foundation into main now **when the developer authorizes it**, while Atelier implementation continues separately. After the complete slice passes technical/device gates and human creative review, recommend another reviewed consolidation before large content growth. Do not merge unfinished editor/schema work merely to make main look current. Until authorized integration occurs, the documented development branch is the resume source of truth.

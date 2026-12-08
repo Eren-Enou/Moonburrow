@@ -1,6 +1,6 @@
 # Asset production plan for the creative sanctuary
 
-**Proposed; no new production asset batch has begun.** Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. v4 §7 governs the bird brief; ART_DIRECTION.md records existing conventions and the expanded palette policy.
+**Approved production strategy; no new asset batch has begun.** Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. v4 §7 governs the bird brief; ART_DIRECTION.md records existing conventions and the expanded palette policy.
 
 ## Method and provenance gate
 

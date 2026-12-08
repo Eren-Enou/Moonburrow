@@ -1,6 +1,6 @@
 # Keeper's Atelier contracts
 
-**Proposed; not implemented.** Requires roadmap review before implementation. These boundaries extend Godot 4.5.2 and the existing domain/state pattern; filenames and exact limits may change with evidence. Save details are in SAVE_MIGRATION_PLAN.md; asset production and device gates have their own linked plans.
+**Approved design direction; not implemented yet.** Roadmap review is complete; implement incrementally with evidence. These boundaries extend Godot 4.5.2 and the existing domain/state pattern; filenames and exact limits may change with evidence. Save details are in SAVE_MIGRATION_PLAN.md; asset production and device gates have their own linked plans.
 
 ## Identity and ownership
 

@@ -1,5 +1,7 @@
 # Android builds, signing and updates
 
+Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
+
 ## Current feasibility
 
 Godot 4.5.2 standard, prebuilt APK template export (Gradle disabled). The initial 0.1.0 debug APK exported on December 7, 2026; its apksigner check verified v2/v3, and aapt reported `org.moonburrow.sanctuary`, version 0.1.0/code 1, minimum API 24 (Android 7.0), target API 35, ARMv7 and ARM64, portrait and VIBRATE only. No INTERNET, storage, camera, microphone, contact or location permissions. A Moto G 5G (2022) is now connected through paired wireless ADB; the original full collection/decor/profile cycle and debug update retention pass. Final human/shipping-package acceptance remains outstanding. Isolated software-emulator attempts did not produce a usable Android session; see ANDROID_QA.md.
@@ -12,7 +14,7 @@ Reference: [Godot 4.5 Android export](https://docs.godotengine.org/en/4.5/tutori
 
 ```powershell
 $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot'
-.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-debug Android build/moonburrow-debug.apk
+python tools/agent_session.py run --agent codex -- .tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-debug Android build/moonburrow-debug.apk
 .tools/android-sdk/build-tools/35.0.0/apksigner.bat verify --verbose build/moonburrow-debug.apk
 .tools/android-sdk/build-tools/35.0.0/aapt.exe dump permissions build/moonburrow-debug.apk
 ```
@@ -32,7 +34,7 @@ A new RSA-3072 identity was created privately after the developer confirmed a ne
 Do not commit these values or the key. The permanent public certificate SHA-256 is 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a. A non-debuggable signed 0.1.12 candidate was built and inspected, not installed or published. The current on-phone debug signer differs; preserve its progress and do not uninstall to bypass that boundary.
 
 ```powershell
-.tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-release Android build/moonburrow-release.apk
+python tools/agent_session.py run --agent codex -- .tools/godot/Godot_v4.5.2-stable_win64_console.exe --headless --path . --export-release Android build/moonburrow-release.apk
 ```
 
 Run signature and manifest checks on the actual final APK. Archive release source commit, APK checksum, version/code and signer fingerprint in a private release record. Do not change package ID, signer or content identifiers after gifting.

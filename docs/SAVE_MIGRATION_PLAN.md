@@ -1,6 +1,6 @@
 # Expanded save and migration plan
 
-**Proposed; not implemented.** Current saves remain schema 1 and the production save service is unchanged by this design milestone. Do not bump VERSION until the migration and its fixtures are ready.
+**Approved migration plan; not implemented yet.** Current saves remain schema 1 and the production save service is unchanged by this design milestone. Do not bump VERSION until the migration and its fixtures are ready.
 
 ## Protect the actual baseline
 

@@ -30,7 +30,7 @@ This follows the tested engine implementation: [Godot 4.5.2 ScrollContainer](htt
 
 ## Proposed expansion boundaries (not implemented)
 
-The user-authorized strategic direction is in PERSONAL_DESIGN_BIBLE_v4.md; the reconciled plan awaits review. Keep this current architecture and add focused boundaries rather than rewrite the project. Contracts and explicit state/migration rules are in ATELIER_CONTRACTS.md and SAVE_MIGRATION_PLAN.md.
+The user-authorized strategic direction is in PERSONAL_DESIGN_BIBLE_v4.md; the reconciled plan was reviewed/approved December 8, with cross-agent infrastructure before substantial implementation. Keep this current architecture and add focused boundaries rather than rewrite the project. Contracts and explicit state/migration rules are in ATELIER_CONTRACTS.md and SAVE_MIGRATION_PLAN.md.
 
 | Responsibility | Incremental implementation intent |
 |---|---|

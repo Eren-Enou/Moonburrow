@@ -1,10 +1,10 @@
 # Moonburrow: expanded design reconciliation
 
-December 8, 2026. **Review proposal, not an implemented expansion.** The strategic direction is authorized; this implementation sequence and Christmas content envelope await the requested roadmap review. No Atelier architecture rewrite or bulk content production has begun.
+December 8, 2026. **General architecture/sequence approved December 8; expansion not implemented yet.** The developer reviewed all seven plans and authorized the connected Atelier cycle, with cross-agent handoff/exclusive ownership first. Counts are initial targets, not ceilings; validated creative value and quality/schedule govern growth. No Atelier architecture rewrite or bulk content production has begun.
 
 Recommendation: protect the tested game, make the Keeper's Atelier the next complete playable slice, connect it to one earned reusable part and sanctuary display, then prove one small resident behavior. Scale rooms, regions and content only after that slice works on the Moto G and is worth using by hand. The core reward should be greater creative possibility, with merging supplying useful materials.
 
-Subsequent original-system maintenance is now alpha 0.1.13 (unlock guidance and guarded update retention). See BUILD_VERIFICATION.md/TESTING.md for current evidence; this report’s protected baseline and performance figures remain the original 0.1.12 checkpoint. The proposed expanded roadmap is unchanged and still awaits review.
+Subsequent original-system maintenance is now alpha 0.1.13 (unlock guidance and guarded update retention). See BUILD_VERIFICATION.md/TESTING.md for current evidence; this report’s protected baseline and performance figures remain the original 0.1.12 checkpoint. The expanded roadmap is now approved; CURRENT_GOAL.md and AGENT_HANDOFF.md track implementation and ownership.
 
 ## 1. Current validated state
 
@@ -30,7 +30,7 @@ The current catalogue needs 114 domain actions/163 core taps for the roster; nav
 
 Read in full: supplied art-direction v2/v3 and all 414 lines of v4; canonical copies and source hashes are indexed in [PERSONAL_ART_DIRECTION.md](PERSONAL_ART_DIRECTION.md). No standalone v1 file was found. Existing game design, architecture, balancing, asset/audio conventions, AGENTS, development history and actual QA results were read against source/state, not assumed from the bible's historical snapshot. No private photos, artwork or account/wishlist pages were imported or independently researched.
 
-v4 governs proposed direction; the latest user instruction makes this milestone design/preparation and requires roadmap review before major implementation or mass production. Existing tested IDs/saves are protected. The bird's concept authorization is distinct from individual approval to enable it in the gift. The source documents' older content counts and /goal do not automatically authorize every brainstorm as Christmas scope.
+v4 governs direction. The preparation request required roadmap review; the developer has now completed that review and authorized the connected Atelier cycle after cross-agent infrastructure. Existing tested IDs/saves are protected. The bird's concept authorization is distinct from individual approval to enable it in the gift. Content counts are initial targets rather than ceilings; additional meaningful content follows validated systems, quality, compatibility and schedule constraints.
 
 ## 2. Fit with the existing game
 
@@ -93,7 +93,7 @@ Current successful domain actions mutate memory before app.gd calls store.save; 
 | QA / Dec 21–23 | Human play, physical regression, offline/signed update/recovery | Final acceptance matrix, actual findings and release checklist |
 | Release / Dec 24–25 | Backup verified, final signed APK/archive/instructions; gift | Stable permanent identity, actual artifact/device evidence, final human/creative approval |
 
-The dates are planning gates, not capacity guarantees. If the creative slice is still unusable, escalate scope/delivery choices rather than declare the old alpha satisfies the new goal. Protect the tagged fallback while fixing the slice. No major implementation begins from this proposal until roadmap review.
+The dates are planning gates, not capacity guarantees. If the creative slice is still unusable, escalate scope/delivery choices rather than declare the old alpha satisfies the new goal. Protect the tagged fallback while fixing the slice. The requested roadmap review is complete. Proceed with incremental implementation after handoff infrastructure; preserve the original working fallback.
 
 ## 5. Realistic Christmas scope
 
@@ -145,4 +145,4 @@ Detailed future cases/status are in [EXPANSION_ACCEPTANCE.md](EXPANSION_ACCEPTAN
 
 Defer humanoid creators, additional custom species, unrestricted freehand/stencil editors, user-art import, free-placement/physics furnishing, large aquarium ecosystems, festival mini-games, many regions, extensive soundtracks and large rabbit/resident counts. Room presets/outfits can move to this list if the core slice needs the time. No future expansion should introduce upkeep punishment, random paid rewards, online dependence or copied media.
 
-The substantial proposed next cycle is in [NEXT_DEVELOPMENT_GOAL.md](NEXT_DEVELOPMENT_GOAL.md): a complete two-silhouette Atelier, durable separate creations, earned reusable cosmetic, sanctuary display, one bounded companion behavior, explicit migration, device evidence and a human review build. It is a proposal for review, not an automatically started /goal. Bird release approval remains separate even after roadmap approval.
+The substantial proposed next cycle is in [NEXT_DEVELOPMENT_GOAL.md](NEXT_DEVELOPMENT_GOAL.md): a complete two-silhouette Atelier, durable separate creations, earned reusable cosmetic, sanctuary display, one bounded companion behavior, explicit migration, device evidence and a human review build. It is now approved for execution, following the cross-agent infrastructure requirement. Bird release approval remains separate even after roadmap approval.
