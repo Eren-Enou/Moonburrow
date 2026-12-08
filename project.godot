@@ -1,6 +1,9 @@
 ; Moonburrow — Godot 4.5.2
 config_version=5
 
+[editor]
+import/use_multiple_threads=false
+
 [application]
 config/name="Moonburrow"
 config/version="0.2.1"

@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — Serialize fresh resource imports and preserve failed streams
+
+Repeated fresh Windows Godot imports failed around font loading (including access violation), while warm imports/runtime checks passed. Disable project editor/import/use_multiple_threads as a conservative build workaround; [Godot's 4.5 ProjectSettings reference](https://docs.godotengine.org/en/4.5/classes/class_projectsettings.html#class-projectsettings-property-editor-import-use-multiple-threads) confirms that this controls parallel resource import. Two separate fresh serialized QA19/QA20 import/export runs completed cleanly. This is observed mitigation, not a proven engine root-cause fix or runtime threading change. The signing helper now writes redacted import/export streams before throwing on nonzero native exits, with concise failure paths; two synthetic-secret tests cover success/failure logs without accessing real credentials. Documentation review PNGs are excluded from Godot import via .gdignore.
+
 ## 2026-12-08 — Bounded editable portrait pilot before art scaling
 
 Use original AI-assisted SVG paths/neutral shading with separately rendered ink, iris and fabric/hair channels for one coordinated pilot; preserve generator, central recipes, actual human frame and rendered source identities. This establishes replaceable composition contracts without personal imagery, copied Picrew art, a bitmap for each combination or a game rewrite. It is not human-made artwork or final suitability approval. Four outfits and six study compositions demonstrate range without producing all proposed collections. All layers import at a 512px cap; actual phone behavior/memory and coordinated developer art review precede further asset growth. Keeper saves/editor/next migration remain separate implementation work.

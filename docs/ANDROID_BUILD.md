@@ -1,5 +1,9 @@
 # Android builds, signing and updates
 
+Source status: 0.2.1/code16/schema2, with a complementary animal creator and a coordinated Keeper portrait compositor/art pilot. The main phone/known-good main artifact remains 0.1.13/schema1; isolated QA19/20 add the art-only portrait viewer, not a saved Keeper editor. See BUILD_VERIFICATION.md/ANDROID_QA.md for current hashes and limits. No shipping release or main permanent-signer transition is implied.
+
+Fresh project imports now use editor/import/use_multiple_threads=false after repeated Windows font-import failures. Two separate fresh QA19/20 builds completed with that mitigation; root cause remains unproven. release_signing.ps1 retains redacted import/export output even on native nonzero exit. Do not suppress a failed import to obtain an APK, and preserve immutable artifact names. The change is editor/build configuration, not runtime thread behavior.
+
 Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
 
 ## Current feasibility

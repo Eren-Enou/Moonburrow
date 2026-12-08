@@ -1,5 +1,7 @@
 # Isolated permanent-signature Android QA
 
+Build reliability update: serialized project resource imports mitigated the observed fresh Windows font-import crash in two independent QA19/20 builds. Source .gdignore keeps documentation review images outside engine import. Redacted native import/export logs are saved before nonzero-exit throws; two synthetic credential-log tests pass without loading the private identity. See DECISIONS.md/KNOWN_ISSUES.md for evidence and remaining uncertainty.
+
 ## Atelier diagnostic transport checkpoint — December 8
 
 Connected source e0e510b is packaged as 0.2.0 QA17 (permanent identity, non-debuggable, VIBRATE only), installed over QA16 with unchanged committed v1 byte/semantic hashes and unchanged protected main bytes. Its new read-only visible-control geometry drives guarded real ADB input through tools/android_atelier_qa.py; it never invokes gameplay methods or writes game state. Native expanded gameplay/migration results are recorded separately as the cycle runs.

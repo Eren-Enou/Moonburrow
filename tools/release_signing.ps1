@@ -48,7 +48,7 @@ function Protect-Directory([string]$Path){
     }
     Set-Acl -LiteralPath $Path -AclObject $acl
 }
-function Invoke-PrivateProgram([string]$Program,[string[]]$Arguments){
+function Invoke-PrivateProgram([string]$Program,[string[]]$Arguments,[string]$LogPath=''){
     if(-not (Test-Path -LiteralPath $Program -PathType Leaf)){throw "Signing tool not found: $Program"}
     # Capture native stderr before it can be emitted as a PowerShell error.
     $ErrorActionPreference='Continue'
@@ -59,6 +59,8 @@ function Invoke-PrivateProgram([string]$Program,[string[]]$Arguments){
     foreach($secret in @($moonPassword,$moonBackupText)){
         if($secret){$message=$message.Replace($secret,'[redacted]')}
     }
+    if($LogPath){[IO.File]::WriteAllText($LogPath,$message,[Text.UTF8Encoding]::new($false))}
+    if(($null -eq $code -or $code -ne 0) -and $LogPath){throw "Native build tool failed (exit $code); redacted log: $LogPath"}
     if($null -eq $code -or $code -ne 0){throw "Native signing tool failed (exit $code): $message"}
     return $message
 }
@@ -175,12 +177,11 @@ try {
         if($Action -eq 'BuildQA'){
             # Import a fresh copied project to completion before exporting it.
             # Keep each redacted log; a failed importer must stop the build.
-            $moonImportLog=Invoke-PrivateProgram $godot @('--headless','--editor','--path',$moonBuildProject,'--import')
-            [IO.File]::WriteAllText((Join-Path $moonRoot ('.tools/release-qa-import-'+$moonQaStamp+'.log')),$moonImportLog,[Text.UTF8Encoding]::new($false))
+            $moonImportPath=Join-Path $moonRoot ('.tools/release-qa-import-'+$moonQaStamp+'.log')
+            $moonImportLog=Invoke-PrivateProgram $godot @('--headless','--editor','--path',$moonBuildProject,'--import') $moonImportPath
             if($moonImportLog -match 'ERROR:|Parse Error'){throw 'QA import reported errors; inspect the redacted local log.'}
         }
-        $log=Invoke-PrivateProgram $godot @('--headless','--path',$moonBuildProject,'--export-release',$moonBuildPreset,$OutputApk)
-        [IO.File]::WriteAllText($moonExportLog,$log,[Text.UTF8Encoding]::new($false))
+        $log=Invoke-PrivateProgram $godot @('--headless','--path',$moonBuildProject,'--export-release',$moonBuildPreset,$OutputApk) $moonExportLog
         if($log -match 'ERROR:|Export failed'){throw 'Release export reported errors; inspect the redacted local log.'}
         $signer=Join-Path $moonRoot '.tools/android-sdk/build-tools/35.0.0/apksigner.bat'
         $audit=Invoke-PrivateProgram $signer @('verify','--verbose','--print-certs',$OutputApk)
