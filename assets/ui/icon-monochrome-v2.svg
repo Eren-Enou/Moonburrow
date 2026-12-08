@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+<g transform="translate(36.8 63.68) scale(1.28)"><defs><clipPath id="details"><path d="M0 0 H256 V256 H0 Z M 105.6757 117.4004 A 6 26 -12 1 0 117.4135 114.9055 A 6 26 -12 1 0 105.6757 117.4004 ZM 149.5865 114.9055 A 6 26 12 1 0 161.3243 117.4004 A 6 26 12 1 0 149.5865 114.9055 ZM 115.5000 176.0000 A 4.5 4.5 0 1 0 124.5000 176.0000 A 4.5 4.5 0 1 0 115.5000 176.0000 ZM 143.5000 176.0000 A 4.5 4.5 0 1 0 152.5000 176.0000 A 4.5 4.5 0 1 0 143.5000 176.0000 Z M129 187 L137 187 L133 192 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath></defs>
+<g clip-path="url(#details)"><path d="M164 25 A84 84 0 1 0 192 178 A70 70 0 0 1 164 25" fill="#FFFFFF"/>
+<path d="M205 57 L208 65 L216 68 L208 71 L205 79 L202 71 L194 68 L202 65 Z" fill="#FFFFFF"/>
+<ellipse cx="113" cy="123" rx="13" ry="40" transform="rotate(-12 113 123)" fill="#FFFFFF"/>
+<ellipse cx="154" cy="123" rx="13" ry="40" transform="rotate(12 154 123)" fill="#FFFFFF"/>
+<ellipse cx="133" cy="180" rx="45" ry="36" fill="#FFFFFF"/></g></g>
+</svg>

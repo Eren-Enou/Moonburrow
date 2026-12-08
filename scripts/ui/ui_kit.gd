@@ -86,8 +86,8 @@ static func image(path: String, dimensions: Vector2) -> TextureRect:
 static func texture(path: String) -> Texture2D:
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
-	push_warning("Missing artwork; using prototype icon: " + path)
-	return load("res://assets/ui/icon.svg") as Texture2D
+	push_warning("Missing artwork; using fallback emblem: " + path)
+	return load("res://assets/ui/icon-main-v2.svg") as Texture2D
 
 static func tile_style(color: Color, border: Color) -> StyleBoxFlat:
 	var result := style(color, border)

@@ -1,4 +1,12 @@
-# Moonburrow 0.1.5 — responsive magic and interaction polish
+# Moonburrow 0.1.6 — gothic launcher candidates
+
+December 7, 2026. Development review build, Android code 7; save schema remains 1.
+
+- Original crescent-and-rabbit emblem refined in midnight/plum/gold/ivory, with separate legacy, adaptive foreground/background and themed monochrome SVG candidates. Artwork remains pending human/device approval.
+- Both Android presets now export all icon layers. Desktop 48/64/96px previews, safe-area/alpha checks and both APKs' compiled resource references/density PNGs/pixels pass. Windows package loads all 52 active referenced textures and starts cleanly.
+- Gameplay, economy, catalogue and save code are unchanged. Headless regression suite and rendered first-loop/layout smoke pass. Physical Android validation will use the identified 4 GB / 64 GB phone when connected; development continues meanwhile.
+
+## Moonburrow 0.1.5 — responsive magic and interaction polish
 
 December 7, 2026. Development review build, Android version code 6; save schema remains version 1.
 

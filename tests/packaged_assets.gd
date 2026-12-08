@@ -13,7 +13,7 @@ func _initialize() -> void:
 		printerr("FAIL: packaged catalogue missing")
 		quit(1)
 		return
-	var paths: Array = [data.presentation.environment]
+	var paths: Array = [data.presentation.environment, ProjectSettings.get_setting("application/config/icon")]
 	for key in ["forage_environment", "discovery_environment", "logo", "splash"]:
 		paths.append(data.presentation[key])
 	for section_name in ["familiars", "ingredients", "recipes", "decorations"]:

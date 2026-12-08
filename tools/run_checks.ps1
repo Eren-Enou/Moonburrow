@@ -10,12 +10,13 @@ function Invoke-GodotCheck([string[]]$GodotArgs) {
     }
 }
 Invoke-GodotCheck @('--headless', '--editor', '--path', '.', '--import')
-foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd', 'audio_test.gd')) {
+foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd', 'audio_test.gd', 'launcher_icon_review.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
 }
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'write')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'read')
 if ($Render) {
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/launcher_icon_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--tall')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--wide')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ui_smoke.gd')
