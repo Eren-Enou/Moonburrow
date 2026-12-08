@@ -1,5 +1,7 @@
 # Asset manifest
 
+Keeper pilot native update: all six assembled looks and a two-color pair are now observed on Mali/Moto G, with selected app-only images/native provenance in docs/art-review. This does not approve art, finish Keeper gameplay or permit mass production. See KEEPER_PORTRAIT_PILOT.md for pending review and exact source identities. Documentation images are intentionally ignored by Godot through .gdignore.
+
 Humanoid-primary pilot: **one coordinated portrait source/composition pilot is implemented; saved Keeper gameplay and art approval are pending.** See KEEPER_PORTRAIT_PILOT.md for 42 components/83 SVG layers, four assembled review artifacts, actual frame/anchors/masks/provenance and source identities. It is original AI-assisted procedural/vector work, not copied personal/Picrew artwork or human-made art. Animal SVGs remain separate. No mass human component batch before coordinated art review; native preview and full Keeper workflow are not inferred from desktop renders.
 
 Optional resident pilot adds three original AI-assisted procedural cat SVG poses and preserved generator/content definition. See ATELIER_ASSETS.md for dimensions, anchors, provenance and provisional audio cue. Cockatiel remains absent pending its individual approval gate.

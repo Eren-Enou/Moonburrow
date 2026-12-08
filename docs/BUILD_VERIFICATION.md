@@ -1,5 +1,14 @@
 # Alpha 0.1.13 build verification — December 8, 2026
 
+## Latest isolated portrait study artifacts
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| build/release-qa/moonburrow-0.2.1-qa-19.apk |66924234|c5f6dd9d9068c8d7417b822043db4703185fe59bc76bc98d39434ca3a8555d73|
+| build/release-qa/moonburrow-0.2.1-qa-20.apk |66924234|69a27b5d402624a4be3dbcbac0df7c5a485b33d0914b2c6ee2d6e552d055c996|
+
+Both fresh serialized imports/exports completed, audited non-debuggable isolated package, permanent certificate83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a/v2+v3 signatures and VIBRATE-only permissions. Stage manifests record51d2d08 plus the working build-only workaround; every production input/QA entry byte was subsequently verified against committed50bd2d7. Native exact-hash QA18→19→20 retention and reopened art preview pass. All six looks/color pair and qualified repeated-view PSS evidence are in ANDROID_QA.md/KEEPER_PORTRAIT_PILOT.md. The art viewer is test-only; no saved Keeper editor, new schema migration, human art acceptance or final shipping APK is claimed. Main/debug and Windows known-good builds remain0.1.13.
+
 ## Current expanded engineering checkpoint
 
 0.2.1 QA18: build/release-qa/moonburrow-0.2.1-qa-18.apk, 66,249,349 bytes, SHA-256 961dc29b0ff6a0aa32707d13cfc67f5542bd8f048e99055a71b867aba48cde6b, source e80cf46. Permanent certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a; v2/v3 signatures, non-debuggable isolated QA package and VIBRATE-only audit passed. Fresh import/export completed exit0. Same-key QA17→18 update, draft recovery, native v1→v2 commit, two independent animal designs, linked display and force-stop restore passed; see ANDROID_QA.md for exact limits. It contains QA diagnostics and is not a shipping APK/performance certification.

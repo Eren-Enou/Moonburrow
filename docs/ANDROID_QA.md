@@ -1,5 +1,17 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 8 — primary Keeper portrait art pilot on Moto G
+
+0.2.1 isolated permanent-key QA19/QA20, production input bytes verified against 50bd2d7 (art source/compositor51d2d08 plus serialized-import workaround). Main remains complete0.1.13/schema1, byte-identical4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76. QA retains the two synthetic schema2 animal designs, linked custom guest and mirror. This is a portrait art study, **not a playable saved Keeper editor or human art acceptance**.
+
+Guarded real taps opened the QA-only viewer, cycled all six coordinated looks, captured a simultaneous pair with independently different hair/iris colors, repeated12 paired look transitions, returned Home and exercised Home/force-stop/cold launch. Codex inspected all six actual phone images and the color pair: layers/backgrounds/hair/eyes/clothing/fantasy elements are visible, with distinct colors and fixed ink/whites. The committed whole-game semantic SHA remained793aa37d113b3e1a31831a7922ca6c4ef01e7a3b08695c1173453142c3a19bc5; original-v1 backup3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34 and main bytes were unchanged. App-PID oracle log checks found no script/fatal markers. Both apps were stopped at checkpoint.
+
+The112.844s instrumented run kept one process until deliberate lifecycle testing. Five sampled PSS values were184783KiB before viewing,249936 paired,252208 after six repeated transitions,255272 after twelve,221816 returned Home; corresponding RSS287288/355392/357664/360728/327272KiB. Peak sampled PSS≈249.3MiB, returned-Home≈216.6MiB. This fixture has one custom guest, not the full main eight-familiar room. These are sparse samples with diagnostic overhead, not GPU memory, frame/input latency, thermal or leak certification. No shipping-performance claim or human enjoyment/quality approval follows.
+
+Same-permanent-key QA18→19 and19→20 installs passed exact raw/semantic save-hash retention. QA20 reopened the portrait preview afterward with unchanged state/immutable backup, then both apps were verified stopped. Raw evidence remains .tools/android-release-qa/keeper-pilot-v1/. Selected visually inspected app-only images with no textual/EXIF metadata are published in docs/art-review; source/artifact/sampling identities are in keeper-native-pilot-v1.json. tools/android_keeper_pilot_qa.py repeats the bounded real-input study without direct gameplay calls, resets, grants or fixed endpoints.
+
+Synthetic source fixtures native_partial_v1.json/native_animal_atelier_v2.json now reproduce device bytes3b814e…/9b8a46… and full v2 semantic793aa3…. They were reconstructed from read-only reported fields/known synthetic NEW flag and verified against both whole-save hashes; no run-as access to non-debuggable QA occurred. Their provenance metadata and19 host assertions preserve this distinction. They support the next explicit migration; no schema3, saved Keeper or portrait acquisition/display workflow is implemented yet.
+
 ## December 8 — reusable animal Atelier engineering checkpoint
 
 Source e80cf46, 0.2.1 QA18, permanent-key non-debuggable isolated package, Moto G 5G (2022)/Android13/720×1600/Mali-G57 MC2 over discovered wireless ADB. The main debug package remains 0.1.13 with its complete original save byte-identical (SHA-256 4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76). No reset, clear or uninstall occurred.

@@ -1,0 +1,10 @@
+{
+  "source": "synthetic QA18 profiles, read-only native committed-file oracle",
+  "method": "Reconstructed from reported fields and known Button NEW flag; both whole-file byte SHA and semantic SHA match the device oracle exactly. No run-as access to the release package.",
+  "contains_personal_data": false,
+  "native_v2_byte_sha256": "9b8a469ed50d8848c9ed5ebcb2fac1c25fc9c2794fe90fd6f3777a733fdd19e2",
+  "native_v2_semantic_sha256": "793aa37d113b3e1a31831a7922ca6c4ef01e7a3b08695c1173453142c3a19bc5",
+  "native_v1_byte_sha256": "3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34",
+  "source_game": "0.2.1 QA18 / e80cf46",
+  "scope": "Exact reproducible synthetic bytes; not a Keeper portrait save or the complete main profile"
+}

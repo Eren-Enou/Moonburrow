@@ -1,0 +1,81 @@
+{
+  "art_review": "pending coordinated human review; technical tests do not approve appearance/enjoyment",
+  "device": "Motorola Moto G 5G (2022), Android13, 720x1600, Mali-G57 MC2",
+  "transport": "dynamically discovered wireless ADB; endpoint/identifier omitted",
+  "fixture": "two synthetic animal designs, one linked custom guest and mirror; not the eight-familiar main room",
+  "artifacts": [
+    {
+      "version_code": 19,
+      "apk_sha256": "c5f6dd9d9068c8d7417b822043db4703185fe59bc76bc98d39434ca3a8555d73",
+      "bytes": 66924234,
+      "staging_head": "51d2d08795a9fc775c3e628c757fb1dcf58ac88f",
+      "production_inputs_match_commit": "50bd2d76a0d01578c2d1762b0213e3e1503460a3",
+      "input_count": 485,
+      "scope": "permanent-key non-debuggable isolated QA, not shipping"
+    },
+    {
+      "version_code": 20,
+      "apk_sha256": "69a27b5d402624a4be3dbcbac0df7c5a485b33d0914b2c6ee2d6e552d055c996",
+      "bytes": 66924234,
+      "staging_head": "51d2d08795a9fc775c3e628c757fb1dcf58ac88f",
+      "production_inputs_match_commit": "50bd2d76a0d01578c2d1762b0213e3e1503460a3",
+      "input_count": 485,
+      "scope": "permanent-key non-debuggable isolated QA, not shipping"
+    }
+  ],
+  "phone_review_image_sha256": {
+    "keeper-phone-pilot-v1.png": "305e372a191cb692497700a121ff70396a9a1f716ab1b2001cc0ea540b9bf0ef",
+    "keeper-phone-colors-v1.png": "58757013db228944c8774f678f8b0e9823da12b25685bb51fd1a09199488722f"
+  },
+  "view_cycles": 12,
+  "observed_seconds": 112.844,
+  "samples": [
+    {
+      "label": "before",
+      "elapsed_seconds": 0.5,
+      "same_process": true,
+      "pss_kib": 184783,
+      "rss_kib": 287288
+    },
+    {
+      "label": "paired",
+      "elapsed_seconds": 49.781,
+      "same_process": true,
+      "pss_kib": 249936,
+      "rss_kib": 355392
+    },
+    {
+      "label": "cycle-6",
+      "elapsed_seconds": 72.313,
+      "same_process": true,
+      "pss_kib": 252208,
+      "rss_kib": 357664
+    },
+    {
+      "label": "cycle-12",
+      "elapsed_seconds": 95.266,
+      "same_process": true,
+      "pss_kib": 255272,
+      "rss_kib": 360728
+    },
+    {
+      "label": "returned-home",
+      "elapsed_seconds": 104.328,
+      "same_process": true,
+      "pss_kib": 221816,
+      "rss_kib": 327272
+    }
+  ],
+  "committed_semantic_sha256": "793aa37d113b3e1a31831a7922ca6c4ef01e7a3b08695c1173453142c3a19bc5",
+  "main_save_byte_equal": true,
+  "immutable_v1_backup_equal": true,
+  "same_key_update19_to20_hashes_equal": true,
+  "both_apps_stopped": true,
+  "provenance": "Visually inspected Moonburrow-only captures, no textual/EXIF metadata. Art source methods are separately disclosed.",
+  "limitations": [
+    "No human artistic or enjoyment acceptance",
+    "Sampled PSS/RSS, not GPU/thermal/leak certification",
+    "Instrumented QA, not shipping performance",
+    "No new Keeper record migration/editor/acquisition tested"
+  ]
+}
