@@ -12,7 +12,7 @@ Start: December 7, 2026. Target feature complete December 20; QA December 21–2
 | M5 | Tutorial, settings, interactions, comfort | P0/P1 | M2 | In progress | Intro/field guide/contextual stages, reduced motion, haptics toggle, letter, audio controls present. Need human usability and interruption checks. |
 | M6 | Cohesive release art/audio/polish | P0/P1 | M3/M4 | In progress | Painted sanctuary, eight familiars, twelve ingredients, eight offerings and 18 decorations integrated as candidates. Alpha/size, board, cauldron and decoration workflow checks pass on desktop. The three environments, logo and opening illustration are now integrated as candidates. Require final-art approval, halo cleanup/review, phone readability and audio review. ASSET_MANIFEST.md. |
 | M7 | Balancing, save lifecycle and QA | P0 | M3–M6 | In progress | Automated reachability/layout checks run; require human enjoyment, real-device performance, force-close and update tests. TESTING.md, BALANCING.md. |
-| M8a | Debug Android feasibility | P0 | M0 | Export verified | Signed debug APK generated; aapt manifest and apksigner pass. Device installation outstanding. |
+| M8a | Debug Android feasibility | P0 | M0 | Export verified | ARM and isolated x86_64 QA APKs verify signatures/manifests. No usable Android session: host hypervisor unavailable; software attempts failed. Installation outstanding. ANDROID_QA.md. |
 | M8b | Private signed release and update | P0 | M7/M8a | Planned; identity/device needed | Developer-controlled permanent key, device install/full loop/offline/update preserving progress, release archive. ANDROID_BUILD.md. |
 | P2 | Friendship, secret familiar, variants | P2 | Verified P0 release | Deferred | Do not start while essential release work remains. |
 
@@ -21,7 +21,7 @@ Start: December 7, 2026. Target feature complete December 20; QA December 21–2
 1. Obtain human pacing/new-player feedback: compressed alpha is shorter than the original provisional 2–5 hour collection target; do not treat its brevity as approved release pacing.
 2. Review darker v2 sanctuary and all familiar/ingredient/offering/decoration candidates; review supporting environment/logo/splash candidates, then record final approvals separately.
 3. Refine contextual guidance, economy and feedback after human playtesting; touch targets and pinned Forage controls already improved.
-4. Test debug APK on a physical Android device (none connected during initial work).
+4. Test debug APK on a physical phone or accelerated AVD. No phone is connected and host firmware virtualization/hypervisor is unavailable; software-emulator attempts failed. Prepared QA update pair and preflight are in ANDROID_QA.md.
 5. Supply permanent signing identity through local/environment settings and verify update installation. No keys or secrets in Git.
 
 The goal is not complete. No mandatory Christmas requirement has been silently deferred.

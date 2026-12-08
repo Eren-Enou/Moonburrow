@@ -35,3 +35,7 @@ Compared the catalogues extracted from both actual APKs: only ingredient/offerin
 ## Open gates
 
 Physical Android phone testing, permanent release signing identity and update test, final-art/launcher-icon approval and faint halo review on four decoration candidates, final soundtrack/audio listening review, unassisted new-player testing and release pacing decision. All ingredient, offering and decoration art is now integrated as unapproved painted candidates. The original 2–5 hour provisional collection duration is not achieved by the compressed alpha and has not been silently redefined. See RELEASE_CHECKLIST.md for remaining gates.
+
+## Prepared emulator QA pair
+
+Additional x86_64-only debug APKs from the 0.1.0 baseline and 0.1.4 game source verify with the same development signer and their expected versions/catalogues. They are separate from the ARM artifacts above, whose checksums remain unchanged. Native software-emulator startup failed/stalled before any app install. Exact QA hashes, setup and the unexecuted installed-update procedure are in [ANDROID_QA.md](ANDROID_QA.md); no Android runtime acceptance gate is promoted to passed.

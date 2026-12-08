@@ -1,6 +1,7 @@
 # Known issues and release gaps
 
 - No attached physical Android device; installation, real touch/back/suspension/force-close/performance and offline device behavior unverified.
+- Android emulator runtime is also unverified: hardware virtualization/hypervisor is unavailable on this host; modern and archived software attempts crashed or stalled before a usable guest. Prepared x86_64 QA artifacts do not prove Android behavior. ANDROID_QA.md records evidence and the hardware preflight.
 - Only a debug signing identity exists. Need permanent developer-controlled release key and secure backup before distribution; preserve package/signing identity for updates.
 - Original generated painted artwork is candidate art awaiting approval. All twelve ingredients, eight offerings and 18 decorations now have painted candidates; ingredients include numeric tier labels. Original SVGs are retained. Four decorations (curtain, velvet/cloud cushions and patchwork rug) retain faint surrounding glow after unsuccessful cleanup edits; check edges on the intended phone before final approval. These are not approved release-quality final assets.
 - Painted-background shelf/slot anchors and all eight familiars have had an initial desktop composition pass. Individual decor/slot alignment and full-room composition now pass desktop review with data-driven rectangular slot sizes. Final edges, human composition approval and physical phone readability remain outstanding.

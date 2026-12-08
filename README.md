@@ -31,7 +31,7 @@ Run the complete checked suite, including injected mouse/touch input and asset a
 
 ## Android
 
-`build/moonburrow-debug.apk` is the local development APK (ignored by Git). Its Android signature and manifest have been inspected. No physical device was attached during initial setup. See [Android build and update instructions](docs/ANDROID_BUILD.md) for exporting, signing and installing without losing saves. Never distribute the debug identity as the permanent gift release.
+`build/moonburrow-debug.apk` is the local development APK (ignored by Git). Its Android signature and manifest have been inspected. No physical device was attached during initial setup. See [Android build and update instructions](docs/ANDROID_BUILD.md) for exporting, signing and installing without losing saves. Never distribute the debug identity as the permanent gift release. An isolated x86_64 QA update pair and hardware preflight are prepared; software-emulator startup failed on this host, so native Android testing is still open. See [Android runtime QA evidence](docs/ANDROID_QA.md).
 
 ## Project guide
 

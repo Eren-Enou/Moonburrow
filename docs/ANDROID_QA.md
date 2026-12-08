@@ -1,0 +1,45 @@
+# Android runtime QA preparation — December 7, 2026
+
+Runtime verification is **not passed**. The workstation has no connected phone, firmware virtualization is disabled, and no usable hypervisor is installed. Google Emulator 37.3.10 software-mode attempts either exited with native access violation `0xC0000005` or stalled before ADB became usable. The stalled process had unchanged CPU time, an offline ADB transport and an unresponsive console; it was explicitly stopped. Archived stable Emulator 35.4.9 also exited with `0xC0000005`. No game installation or guest save was created. These failures establish a host test limitation, not an app defect or successful Android test.
+
+## Prepared test artifacts
+
+The new **Android Emulator QA** export preset changes only the Android ABI to x86_64, plus its preset name/runnable flag/output filename. Package, SDK settings, game content, signing identity and version match the corresponding ARM build. This preset is for an x86_64 virtual device; the ARM review APK remains the phone artifact.
+
+| Test artifact | Source | Bytes | SHA-256 |
+|---|---|---:|---|
+| `build/update-fixture/moonburrow-0.1.0-emulator-debug.apk` | isolated 688ca68 checkout, QA preset added locally | 36,626,827 | `e7b95fb1eb281d13924edbe71d33bcb2646d0d8be1c9b60a609e91accac073d6` |
+| `build/moonburrow-emulator-debug.apk` | 1fefc73 game source, QA preset added | 44,734,933 | `e15c1390049427cce871ad2b4b3531de44d78038b2a4541899ce804f75cfab51` |
+
+Both verify with the existing debug certificate SHA-256 `776f7a8de892623cbbdb36661c16cff032ad0745d76a5051ef3c55b8826b2085`, package `org.moonburrow.sanctuary`, launch activity `com.godot.game.GodotApp` and x86_64 only. Versions are 0.1.0/code 1 and 0.1.4/code 5. Extracted catalogues match their exact source revisions. The old QA catalogue also matches the preserved original ARM 0.1.0 artifact. This pair is a **rebuilt ABI variant**, not the original phone-update pair. The original ARM APKs and their hashes remain unchanged; see BUILD_VERIFICATION.md.
+
+The isolated baseline lives at ignored `.tools/android-update-baseline`. Its initial cold import ended unsuccessfully at font import. Font source hashes and import settings matched the current project; copying the matching same-engine font import cache into the isolated checkout allowed a complete import/export with exit 0. No source/artwork was substituted, and the fixture contains no fallback to the working project. It is retained for reproducibility, not committed.
+
+## Local setup
+
+`tools/bootstrap_android_emulator.py` resolves Google's stable Windows SDK metadata, downloads emulator/command-line tools/API35 default x86_64 image, verifies archive sizes and SHA-1, checks extraction paths, and installs under `.tools`. Re-running it checks installed revision identity. It does not enable firmware virtualization, install a hypervisor driver, change Windows features or alter global PATH. SDK Manager may need to register emulator metadata after direct archive extraction; this was executed successfully here.
+
+```powershell
+$env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot'
+python tools/bootstrap_android_emulator.py
+$moonSdk=(Resolve-Path .tools/android-sdk).Path
+.tools/android-sdk/cmdline-tools/latest/bin/sdkmanager.bat --sdk_root=$moonSdk emulator
+tools/start_android_qa.ps1
+```
+
+`start_android_qa.ps1` first runs the real `-accel-check` and refuses to launch without a usable hypervisor. That guard was executed and fails as expected on this host. Once acceleration is available, it creates a task-local AVD if needed and runs it in the foreground without a window, audio or snapshots. The create/start branch after the guard has not run here; the existing isolated 540×960/API35 AVD was created separately with AVD Manager. Audio listening and phone performance remain separate checks.
+
+Google's [acceleration requirements](https://developer.android.com/studio/run/emulator-acceleration) describe AMD SVM/firmware virtualization and Windows Hypervisor Platform. Current emulator help marks software CPU emulation unsupported; the explicit opt-in was tried only diagnostically. The [official archive](https://developer.android.com/studio/emulator_archive) supplied 35.4.9, with verified SHA-256 `8f0ead88560cb1841ddb38681669b33bbf71c39081b1cc0ada6c56d6aad2cb6f`. Neither firmware nor Windows features were changed. A compatible USB-debugging phone is another test path, described in [Android's device guide](https://developer.android.com/studio/run/device).
+
+## Execute when a device is ready
+
+Use an explicit device serial from `adb devices -l`. On a fresh isolated x86_64 AVD, install the old QA APK, launch, and use actual touch events to complete the first loop. Keep a mixed board, pantry ingredients, Button, a purchased/placed decoration and changed settings. Capture the private save through `run-as` on this debug build, plus screenshots/logcat and device/API/ABI information. Find the actual save under the app's private files; do not assume a path without checking.
+
+```powershell
+.tools/android-sdk/platform-tools/adb.exe -s emulator-5554 install build/update-fixture/moonburrow-0.1.0-emulator-debug.apk
+.tools/android-sdk/platform-tools/adb.exe -s emulator-5554 shell am start -W -n org.moonburrow.sanctuary/com.godot.game.GodotApp
+# Play, close/reopen, record exact progress, then update without uninstalling.
+.tools/android-sdk/platform-tools/adb.exe -s emulator-5554 install -r build/moonburrow-emulator-debug.apk
+```
+
+After updating, confirm the higher version, successful native startup and identical full save state, then exercise the new art/UI. Test Android Back, Home/resume, force-stop/reopen, offline operation, mute/settings, full board and rapid touches. Inspect startup/discovery/layout captures and errors. Never uninstall to work around a signer/version error. On a phone use the preserved ARM pair instead. An emulator pass will be recorded separately from physical touch, haptics, cutouts, thermal/battery/performance and permanent-release-key update acceptance.
