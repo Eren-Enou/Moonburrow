@@ -92,6 +92,9 @@ class Device:
         return tuple(map(int,values[-1]))
 
     def capture(self,path):
+        # Input/save completion can precede Godot's deferred layout and focus.
+        # Capture after a short settle, then recheck the foreground/keyguard.
+        time.sleep(.25)
         self.foreground()
         path.write_bytes(self.adb('exec-out','screencap','-p',binary=True))
         if not path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):

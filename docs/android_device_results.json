@@ -80,5 +80,16 @@
     "radio-off session (wireless ADB retained; APK has no INTERNET permission)",
     "permanent-release-key installation/update and distribution"
   ],
-  "raw_evidence": "Ignored .tools/android-qa contains app screenshots, saves, app-PID logs and original idle samples. Public summary deliberately omits unique device IDs, endpoints, pairing codes and personal data."
+  "raw_evidence": "Ignored .tools/android-qa contains app screenshots, saves, app-PID logs and original idle samples. Public summary deliberately omits unique device IDs, endpoints, pairing codes and personal data.",
+  "full_roster_checkpoint": {
+    "build": "0.1.11",
+    "familiar_count": 8,
+    "recipe_count": 8,
+    "milestone_count": 5,
+    "dust_after_final_discovery": 751,
+    "method": "Actual phone taps using existing board/pantry, normal forage/merge/store/brew/altar; no save writes or grants. Button on 0.1.10, remaining seven on 0.1.11. This continuation starts with Button and prepared Dreamcap Tea, not a new fresh-run timing.",
+    "new_tool": "tools/android_collection_probe.py",
+    "observed_issue": "Some content/button swipes do not scroll in 0.1.11; scrollbar moves. Source regression reproduced; correction awaiting physical rebuild verification at this checkpoint.",
+    "limits": "Not human enjoyment/pacing assessment. Full decoration catalogue, all profiles and maximum-room performance still pending."
+  }
 }
