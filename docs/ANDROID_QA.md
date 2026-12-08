@@ -2,6 +2,8 @@
 
 Runtime verification is **not passed**. The workstation has no connected phone, firmware virtualization is disabled, and no usable hypervisor is installed. Google Emulator 37.3.10 software-mode attempts either exited with native access violation `0xC0000005` or stalled before ADB became usable. The stalled process had unchanged CPU time, an offline ADB transport and an unresponsive console; it was explicitly stopped. Archived stable Emulator 35.4.9 also exited with `0xC0000005`. No game installation or guest save was created. These failures establish a host test limitation, not an app defect or successful Android test.
 
+The developer has identified a 4 GB RAM / 64 GB storage phone, currently charging after inactivity. They will enable USB debugging and connect it when operational. Continue independent development rather than waiting. Once connected, record actual Android/API/ABI/display/GPU information; check app memory at first loop and full roster/decor, repeated effects, scrolling, a ten-minute idle, sound/haptics, pause/force-stop, offline behavior and same-signer ARM update retention. Storage capacity and the desktop image estimate do not prove runtime headroom.
+
 ## Prepared test artifacts
 
 The new **Android Emulator QA** export preset changes only the Android ABI to x86_64, plus its preset name/runnable flag/output filename. Package, SDK settings, game content, signing identity and version match the corresponding ARM build. This preset is for an x86_64 virtual device; the ARM review APK remains the phone artifact.
@@ -9,9 +11,9 @@ The new **Android Emulator QA** export preset changes only the Android ABI to x8
 | Test artifact | Source | Bytes | SHA-256 |
 |---|---|---:|---|
 | `build/update-fixture/moonburrow-0.1.0-emulator-debug.apk` | isolated 688ca68 checkout, QA preset added locally | 36,626,827 | `e7b95fb1eb281d13924edbe71d33bcb2646d0d8be1c9b60a609e91accac073d6` |
-| `build/moonburrow-emulator-debug.apk` | 1fefc73 game source, QA preset added | 44,734,933 | `e15c1390049427cce871ad2b4b3531de44d78038b2a4541899ce804f75cfab51` |
+| `build/moonburrow-emulator-debug.apk` | current 0.1.5 game source, QA ABI preset | 44,739,184 | `d2e0a636488c0c805d8db7d9255894225fb5b484fddff8e8c3abeeef2161e103` |
 
-Both verify with the existing debug certificate SHA-256 `776f7a8de892623cbbdb36661c16cff032ad0745d76a5051ef3c55b8826b2085`, package `org.moonburrow.sanctuary`, launch activity `com.godot.game.GodotApp` and x86_64 only. Versions are 0.1.0/code 1 and 0.1.4/code 5. Extracted catalogues match their exact source revisions. The old QA catalogue also matches the preserved original ARM 0.1.0 artifact. This pair is a **rebuilt ABI variant**, not the original phone-update pair. The original ARM APKs and their hashes remain unchanged; see BUILD_VERIFICATION.md.
+Both verify with the existing debug certificate SHA-256 `776f7a8de892623cbbdb36661c16cff032ad0745d76a5051ef3c55b8826b2085`, package `org.moonburrow.sanctuary`, launch activity `com.godot.game.GodotApp` and x86_64 only. Versions are 0.1.0/code 1 and 0.1.5/code 6. Extracted catalogues match their exact source revisions. The old QA catalogue also matches the preserved original ARM 0.1.0 artifact. This pair is a **rebuilt ABI variant**, not the original phone-update pair. The original ARM baseline remains unchanged; the current ARM review APK is refreshed to the matching 0.1.5/code 6; see BUILD_VERIFICATION.md.
 
 The isolated baseline lives at ignored `.tools/android-update-baseline`. Its initial cold import ended unsuccessfully at font import. Font source hashes and import settings matched the current project; copying the matching same-engine font import cache into the isolated checkout allowed a complete import/export with exit 0. No source/artwork was substituted, and the fixture contains no fallback to the working project. It is retained for reproducibility, not committed.
 

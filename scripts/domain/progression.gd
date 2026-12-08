@@ -49,7 +49,10 @@ func advance_milestones() -> String:
 		if state.value.familiars.size() >= int(milestone.count) and milestone.id not in state.value.milestones:
 			state.value.milestones.append(milestone.id)
 			state.value.dust += int(milestone.reward)
-			message += "\n" + milestone.name + " · +%d Dust" % int(milestone.reward)
+			if int(milestone.count) > 0:
+				message += "\n" + milestone.name
+				if int(milestone.reward) > 0:
+					message += " · +%d Dust" % int(milestone.reward)
 	return message
 
 func buy(id: String) -> Dictionary:

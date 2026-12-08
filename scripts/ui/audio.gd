@@ -35,16 +35,21 @@ func apply_settings(settings: Dictionary) -> void:
 func play_cue(kind: String = "tap") -> void:
 	if effects.volume_db < -70:
 		return
-	var frequency: float = {"tap": 440.0, "merge": 660.0, "craft": 784.0, "discovery": 880.0}.get(kind, 520.0)
+	var frequency: float = {"tap": 440.0, "merge": 660.0, "craft": 784.0, "discovery": 880.0, "place": 392.0, "familiar": 523.25}.get(kind, 520.0)
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate = 22050
 	var samples := PackedByteArray()
-	var length := 0.22 if kind == "discovery" else 0.09
+	var length: float = {"discovery": 0.22, "place": 0.12, "familiar": 0.16}.get(kind, 0.09)
 	for i in int(length * 22050):
 		var time := float(i) / 22050.0
 		var envelope := sin(PI * time / length) * exp(-time * 10.0)
-		var amplitude := sin(TAU * frequency * time) * envelope * 0.13
+		var tone := sin(TAU * frequency * time)
+		if kind == "place":
+			tone = tone * 0.8 + sin(TAU * frequency * time * 2.0) * 0.2
+		elif kind == "familiar":
+			tone = sin(TAU * frequency * time * (1.0 + 0.08 * time / length)) * 0.8 + sin(TAU * frequency * time * 1.5) * 0.2
+		var amplitude := tone * envelope * 0.13
 		var sample := int(amplitude * 32767)
 		samples.append(sample & 255)
 		samples.append((sample >> 8) & 255)

@@ -23,6 +23,8 @@ docs/supporting_art_prompts.json. No copyrighted character references were used.
 Music sketch and sound cues are original procedural synthesis created for this
 project, with no external samples. Music source: tools/create_music.py.
 Effects source: scripts/ui/audio.gd.
+Transient visual effects are original Godot geometry/tweens:
+scripts/ui/effects.gd. No external textures or samples are used for these effects.
 
 No runtime network services, paid APIs, external accounts or cloud storage are
 required. Development tools and Android SDK are not shipped as game content.

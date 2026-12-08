@@ -41,6 +41,10 @@ func run() -> void:
 			app.show_page(destination)
 			await process_frame
 			await process_frame
+			await create_timer(0.16).timeout
+			if app.content.modulate.a < 0.99:
+				printerr("FAIL: menu transition did not settle ", destination, dimensions)
+				failures += 1
 			if app.body.size.x > app.size.x + 1:
 				printerr("FAIL: horizontal overflow ", destination, dimensions)
 				failures += 1

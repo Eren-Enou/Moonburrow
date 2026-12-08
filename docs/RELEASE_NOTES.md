@@ -1,4 +1,15 @@
-# Moonburrow 0.1.4 — the Astral Wilds and a welcome home
+# Moonburrow 0.1.5 — responsive magic and interaction polish
+
+December 7, 2026. Development review build, Android version code 6; save schema remains version 1.
+
+- Native stars/rings highlight merges, prepared offerings and placed treasures. Actual Dust gains float at the harvested tile or summoning dais. Actions save immediately and never wait for animation.
+- New effects ignore input, cap concurrent groups at three, cancel stale layout callbacks and respect reduced motion. Recipe feedback targets its own card after scrolling, and a placed treasure highlights once on its next Home visit.
+- Short destination fades, node-bound discovery reveals and familiar bounces. Rapid familiar taps now return to the original resting position rather than drifting upward.
+- Distinct original placement/familiar cues and menu sounds, with independent music/SFX settings. Removed the initial +0-Dust notification without changing milestone awards or saved IDs.
+- Added 150 rendered feedback checks across four sizes and six-cue format/headroom/mute/shutdown checks. Existing full desktop gameplay/save/art/layout tests pass; image texture estimate remains 43.2 MiB, not measured app/GPU memory.
+- A 4 GB RAM / 64 GB storage physical phone has been identified and is charging. Device testing will follow when connected; no Android runtime/performance/update result is claimed. Art/audio/enjoyment approval, pacing review and permanent release signing remain open.
+
+## Moonburrow 0.1.4 — the Astral Wilds and a welcome home
 
 December 7, 2026. Development review build, Android version code 5; save schema remains version 1.
 

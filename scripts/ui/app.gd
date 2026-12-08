@@ -6,6 +6,9 @@ var state: MoonState
 var foraging: MoonForaging
 var progression: MoonProgression
 var audio: MoonAudio
+var effects: MoonEffects
+var presented_dust := 0
+var pending_placement := ""
 var page := "Home"
 var selected := -1
 var trail := "botanical"
@@ -46,6 +49,8 @@ func _ready() -> void:
 		push_error("Invalid Moonburrow content: " + str(catalog.validate()))
 		return
 	build_shell()
+	effects = MoonEffects.new()
+	add_child(effects)
 	show_page("Home")
 	if not store.notice.is_empty():
 		show_message("A note about your save", store.notice)
@@ -160,6 +165,9 @@ func clear_content() -> void:
 
 func show_page(destination: String, preserve_scroll: bool = false) -> void:
 	var position := scroll.scroll_vertical if preserve_scroll else 0
+	var changed := page != destination
+	effects.clear()
+	effects.enabled = not state.value.settings.reduced_motion
 	page = destination
 	forage_background.visible = page == "Forage"
 	dust_label.add_theme_stylebox_override("normal", MoonUI.text_backing() if page == "Forage" else StyleBoxEmpty.new())
@@ -169,6 +177,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		navigation_buttons[key].add_theme_stylebox_override("normal", MoonUI.style(Color("493b58"), MoonUI.GOLD) if key == page else MoonUI.style(MoonUI.PLUM, Color("56465f")))
 	clear_content()
 	dust_label.text = "✦ %d Moon Dust     ·     %d / %d friends home" % [int(state.value.dust), state.value.familiars.size(), catalog.section("familiars").size()]
+	presented_dust = int(state.value.dust)
 	match page:
 		"Home": home()
 		"Forage": forage_screen()
@@ -177,8 +186,16 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Decor": decor_screen()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status
+	if changed:
+		effects.enter(content)
+		audio.play_cue("tap")
+	if page == "Home" and not pending_placement.is_empty():
+		var id := pending_placement
+		pending_placement = ""
+		feedback_after_layout("place", "Placed_" + id)
 
 func act(result: Dictionary) -> void:
+	var gained := int(state.value.dust) - presented_dust
 	status = result.message
 	if page == "Forage":
 		forage_status = result.message
@@ -192,6 +209,29 @@ func act(result: Dictionary) -> void:
 	show_page(page, true)
 	if result.has("discovered"):
 		show_discovery(result.discovered)
+	if result.ok and gained > 0:
+		feedback_after_layout("reward", "DiscoveryStage" if result.has("discovered") else str(result.get("feedback_target", "")), gained)
+
+func feedback_after_layout(kind: String, target_name: String, amount: int = 0, scope_name: String = "") -> void:
+	var revision := effects.generation
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if revision != effects.generation or not effects.enabled:
+		return
+	var scope: Node = self if scope_name.is_empty() else find_child(scope_name, true, false)
+	if not is_instance_valid(scope): return
+	var target: Control = dust_label if target_name.is_empty() else scope.find_child(target_name, true, false) as Control
+	if not is_instance_valid(target) or not target.is_visible_in_tree(): return
+	var origin := target.get_global_rect().get_center()
+	var ancestor := target.get_parent()
+	while ancestor:
+		if ancestor is ScrollContainer and not ancestor.get_global_rect().has_point(origin): return
+		ancestor = ancestor.get_parent()
+	if kind == "reward":
+		var reward_origin := target.get_global_rect().end - Vector2(70, 28) if target_name == "DiscoveryStage" else origin + Vector2(0, 8)
+		effects.reward(reward_origin, amount)
+	else:
+		effects.burst(origin, kind)
 
 func advance_tutorial() -> void:
 	var step := 1
@@ -286,8 +326,10 @@ func layout_room(room: Control) -> void:
 	var origin := (room.size - Vector2(540, 600) * scale_factor) * 0.5
 	for child in room.get_children():
 		if child.has_meta("room_position"):
+			effects.cancel_bounce(child)
 			child.size = child.get_meta("room_size") * scale_factor
 			child.position = origin + child.get_meta("room_position") * scale_factor - child.size * 0.5
+			child.set_meta("rest_position", child.position)
 			child.pivot_offset = child.size * 0.5
 
 func next_familiar() -> Dictionary:
@@ -390,9 +432,13 @@ func tile_pressed(index: int) -> void:
 		var result := foraging.move(selected, index)
 		selected = -1
 		act(result)
+		if result.ok and result.get("merged", false):
+			feedback_after_layout("merge", "Tile%d" % index)
 
 func collect_selected(harvest: bool) -> void:
 	var result := foraging.collect(selected, harvest)
+	if result.ok and harvest:
+		result["feedback_target"] = "Tile%d" % selected
 	selected = -1
 	act(result)
 
@@ -459,9 +505,10 @@ func craft(id: String) -> void:
 func focus_prepared_offering(id: String) -> void:
 	# Let deferred screen cleanup/layout finish before bringing the newly
 	# prepared offering and its action into view together.
+	var revision := effects.generation
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if page != "Craft" or int(state.value.offerings.get(id, 0)) < 1:
+	if revision != effects.generation or page != "Craft" or int(state.value.offerings.get(id, 0)) < 1:
 		return
 	var card := content.find_child("Recipe_" + id, true, false) as Control
 	if card:
@@ -471,6 +518,7 @@ func focus_prepared_offering(id: String) -> void:
 			# Show the whole card with its rounded frame when it fits. On a
 			# shorter viewport, keep the prepared art/action group together.
 			scroll.ensure_control_visible(panel if panel and panel.size.y <= scroll.size.y else preview)
+			feedback_after_layout("craft", "OfferingArt", 0, "Recipe_" + id)
 
 func summon(id: String) -> void:
 	act(progression.summon(id))
@@ -534,8 +582,14 @@ func buy(id: String) -> void:
 
 func place(slot: String, id: String) -> void:
 	var previous := str(state.value.placements.get(slot, ""))
-	act(progression.place(slot, id))
+	var result := progression.place(slot, id)
+	if result.ok:
+		pending_placement = id
+		result["cue"] = "place"
+	act(result)
 	focus_decoration(id if not id.is_empty() else previous)
+	if result.ok and not id.is_empty():
+		feedback_after_layout("place", "DecorArt", 0, "Decor_" + id)
 
 func focus_decoration(id: String) -> void:
 	await get_tree().process_frame
@@ -550,12 +604,8 @@ func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)
 	status = familiar.name + ": “" + str(familiar.dialogue.pick_random()) + "”"
 	toast.text = status
-	audio.play_cue()
-	if not state.value.settings.reduced_motion:
-		var origin := rabbit.position
-		var tween := create_tween()
-		tween.tween_property(rabbit, "position:y", origin.y - 10, 0.13).set_trans(Tween.TRANS_SINE)
-		tween.tween_property(rabbit, "position:y", origin.y, 0.2).set_trans(Tween.TRANS_BOUNCE)
+	audio.play_cue("familiar")
+	effects.bounce(rabbit)
 
 func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
 	close_overlay()
@@ -589,6 +639,7 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	return inner
 
 func close_overlay() -> void:
+	effects.clear()
 	if is_instance_valid(overlay):
 		overlay.hide()
 		overlay.queue_free()
@@ -664,10 +715,10 @@ func show_discovery(id: String) -> void:
 	box.add_child(MoonUI.label(familiar.name, 42, MoonUI.GOLD))
 	box.add_child(MoonUI.label(familiar.description, 23))
 	box.add_child(MoonUI.label("“" + familiar.dialogue[0] + "”", 22))
-	box.add_child(MoonUI.label(status, 18, MoonUI.GOLD))
-	if not state.value.settings.reduced_motion:
-		art.modulate.a = 0
-		create_tween().tween_property(art, "modulate:a", 1.0, 0.8)
+	var reward_text := MoonUI.label(status, 18, MoonUI.GOLD)
+	reward_text.name = "DiscoveryReward"
+	box.add_child(reward_text)
+	effects.reveal(art)
 
 func show_letter() -> void:
 	if personalization.get("enabled", false):
@@ -727,6 +778,7 @@ func reset_game() -> void:
 	state.value = MoonState.new().value
 	store.save(state)
 	selected = -1
+	pending_placement = ""
 	status = "A new beginning, beneath the same moon."
 	close_overlay()
 	show_page("Home")

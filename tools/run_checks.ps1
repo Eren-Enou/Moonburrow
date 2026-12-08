@@ -10,7 +10,7 @@ function Invoke-GodotCheck([string[]]$GodotArgs) {
     }
 }
 Invoke-GodotCheck @('--headless', '--editor', '--path', '.', '--import')
-foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd')) {
+foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'asset_audit.gd', 'input_test.gd', 'audio_test.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
 }
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'write')
@@ -23,5 +23,6 @@ if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/offering_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/decoration_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/supporting_art_review.gd')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/effects_review.gd')
 }
 Write-Output 'All requested Moonburrow checks passed without Godot error logs.'
