@@ -1,5 +1,9 @@
 # Development log
 
+## December 8, 2026 — Safe physical checkpoint before humanoid amendment
+
+0.2.1 QA18 built/audited/installed over QA17 with exact committed v1 retention and unfinished draft intact. Real inputs resumed and saved PilotLop, previewed/removed a locked part, duplicated/edited the second silhouette independently, linked the first design to the sanctuary and restored whole committed state after Home/force-stop/cold launch. Eleven assertions pass; exact original v1 backup and full legacy semantic projection match, main complete save remains byte-identical and both apps stopped. Actual phone captures inspected. ANDROID_QA.md/BUILD_VERIFICATION.md record hashes and unverified cases. The incoming humanoid-primary amendment now redirects the next creative milestone; existing animal work remains a reusable complementary system, not discarded or misrepresented as humanoid acceptance.
+
 ## December 8, 2026 — Repeated editor refresh correction (0.2.1 source)
 
 Real QA17 taps entered PilotLop and selected lop/split/sage/lilac/star. Automation could not find later stable control names because hidden queue-free sibling names caused automatic replacement names on rerender; the draft/committed v1 remained intact. Retire old direct sibling names before deferred deletion. An initial detach approach triggered existing bound-tween checks and was replaced, not shipped. Repeated-refresh regression and full headless suite pass (39 host, UI19); native UI19/effects150 pass. Repeated selection no longer consumes Undo history. Palette labels keep readable default text with color chips, and fur shader applies source tint/modulation once. Source version0.2.1/code16, next QA18; Android recovery/update validation remains in progress.

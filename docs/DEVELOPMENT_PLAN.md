@@ -1,5 +1,7 @@
 # Development roadmap
 
+Native checkpoint completed before the new amendment: source e80cf46 / QA18 passes eleven physical persistence/identity/draft/display assertions; original main remains v1/0.1.13 untouched. Native animal acquisition/resident/performance coverage remains partial. Next priority is the developer's humanoid-primary amendment, not additional animal catalogue production; see HUMANOID_ATELIER_PLAN.md.
+
 Connected 0.2.0 source now implements the editor/library/draft, earned reusable part/project, linked display and optional cat. Full headless and desktop render checks are the current technical evidence; actual Android update/migration/control/persistence/performance checks and human creative session remain exit gates. Do not scale production from source-only completion.
 
 Execution checkpoint December 8: exclusive-agent foundation completed/pushed; layered pilot 0800239 implemented (32 checks/desktop pair). Schema2 migration/durable Atelier commands now pass 44 additional checks and full headless regression. Installed artifacts remain 0.1.13/schema1. Editor, draft recovery, connected crafting/display, cat runtime and native migration are active next; broad expanded acceptance is open.

@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+QA18 safe checkpoint now verifies the refresh correction, retained draft, actual v2 migration/original bytes, independent animal designs, linked display and process-death restore. Main remains complete v1. Expanded native earned-part/resident/performance/delete-cancel breadth is still open; primary humanoid creation is not implemented. Preserve this engineering checkpoint while reconciling the new amendment; do not call the whole old or new slice complete.
+
 0.2.1 source fixes repeated-refresh control renaming caught by QA17 real inputs. New UI19/full headless/native effects150 pass; QA18 verification is next. The phone still retains the unfinished PilotLop draft and original QA v1 file; do not clear it to bypass recovery. Main has not been updated. Earlier connected 0.2.0 source descriptions below are historical checkpoints.
 
 Android QA diagnostics: QA16's oversized log record was truncated; QA17's bounded chunk transport and host compatibility parsing are validated. Signed QA16 build completed its audits but failed final Get-FileHash reporting; streamed .NET hash fixes that on QA17. Fresh-stage Godot font import remains intermittently unreliable (Unicode errors on one new stage, separate fresh retry passed); preserve logs and stop failed imports rather than suppressing them. Actual gameplay failure has not been inferred from that workstation importer issue.

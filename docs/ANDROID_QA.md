@@ -1,5 +1,17 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 8 — reusable animal Atelier engineering checkpoint
+
+Source e80cf46, 0.2.1 QA18, permanent-key non-debuggable isolated package, Moto G 5G (2022)/Android13/720×1600/Mali-G57 MC2 over discovered wireless ADB. The main debug package remains 0.1.13 with its complete original save byte-identical (SHA-256 4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76). No reset, clear or uninstall occurred.
+
+Real guarded ADB taps entered a synthetic name, changed lop/split coat/colors/head accessory, and dismissed the keyboard with Back while retaining the editor. QA17 exposed unstable replacement control names; source 0.2.1 fixed them. QA17→QA18 preserved the committed v1 file and separate unfinished draft. Native QA18 then resumed that draft, previewed a locked pendant (Save disabled), removed it, saved the recovered character, duplicated it, changed the duplicate to upright without changing the original, and explicitly linked the original to Button's room spot. Authored Button ownership, original resources/rewards and mirror placement were retained.
+
+Eleven checkpoint assertions passed using read-only committed-file hashes/summary and actual inputs, not direct gameplay method calls. The first natural v2 commit has unchanged full legacy semantic projection and an exact .v1-original hash, both 3b814e362aa712a0d0a8fa12153038436b00d9eae5a226e55822f6827a032d34. All committed v2 state survived Home → force-stop → cold launch: semantic SHA-256 793aa37d113b3e1a31831a7922ca6c4ef01e7a3b08695c1173453142c3a19bc5. The immutable v1 backup survived subsequent edits/restart. Both app processes were verified stopped at the end. Codex inspected actual phone screenshots of the editor/library/room; this is not human creative-quality approval.
+
+Raw evidence stays ignored at .tools/android-release-qa/atelier-v2/ (safe-checkpoint checks/console, numbered input record, QA18 screenshots and committed-state oracles). tools/android_atelier_qa.py provides reusable dynamic selectors, bounded scrolling, synthetic text entry, captures and lifecycle controls without fixed endpoints or direct state writes. A failed earlier automatic selector run is retained; do not claim it completed the full cycle.
+
+The new humanoid-primary amendment changes the next priority. This is a safe reusable engineering checkpoint, **not completed animal-slice or humanoid acceptance**. Native earned-part acquisition/reuse, delete/cancel/Undo breadth, resident behavior/motion/audio and matched memory/frame sampling remain unverified for this build. No main-package v2 migration was performed; its v1 state is intentionally preserved for the eventual portrait update. These remaining cases follow the amended roadmap rather than delaying its primary portrait pilot.
+
 Before automated device/build commands, claim the exclusive session described in [AGENT_HANDOFF.md](AGENT_HANDOFF.md). Examples use the codex owner; substitute claude/manual for your actual owner. Never overlap agents.
 
 December 8, 2026; original alpha 0.1.12/code 13. Tag baseline/original-alpha-0.1.12 protects source/tooling/evidence; known-good physical-debug and inspected signed artifacts are identified in original_alpha_baseline.json. This cycle is closed and the own app is stopped with progress retained. No expanded Atelier/room/resident feature has been tested or implemented.

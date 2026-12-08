@@ -1,5 +1,13 @@
 # Alpha 0.1.13 build verification — December 8, 2026
 
+## Current expanded engineering checkpoint
+
+0.2.1 QA18: build/release-qa/moonburrow-0.2.1-qa-18.apk, 66,249,349 bytes, SHA-256 961dc29b0ff6a0aa32707d13cfc67f5542bd8f048e99055a71b867aba48cde6b, source e80cf46. Permanent certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a; v2/v3 signatures, non-debuggable isolated QA package and VIBRATE-only audit passed. Fresh import/export completed exit0. Same-key QA17→18 update, draft recovery, native v1→v2 commit, two independent animal designs, linked display and force-stop restore passed; see ANDROID_QA.md for exact limits. It contains QA diagnostics and is not a shipping APK/performance certification.
+
+QA17 (0.2.0) SHA-256 34004c9d15d1d3fa68e00201952bfc7a26949ab61e4e3e34637ee82b69499f1c remains local historical evidence. QA16's final host report failed after signature/package verification; QA17 corrected it. One fresh stage font import failed and a separate retry passed, preserving both logs. No claim that the intermittent importer problem is resolved.
+
+Main phone and known-good main/Windows artifacts remain 0.1.13 as recorded below. Source normal Android preset is now 0.2.1/code16, but that main APK has not been installed or called verified. An intermediate 0.2.0/code15 debug export exists locally and is uninstalled; it is not the corrected review candidate. Protected original-alpha tag/artifacts are unchanged. The humanoid-primary amendment now governs the next build milestone.
+
 Development alpha; main Android code 14, isolated release QA code 15, save schema 1. No expanded feature or gift release is claimed. Original tag/artifact identities remain protected under baseline/original-alpha-0.1.12.
 
 | Current local ignored artifact | Android code | Bytes | SHA-256 |
