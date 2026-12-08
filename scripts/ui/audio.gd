@@ -2,17 +2,17 @@ class_name MoonAudio
 extends Node
 
 const MUSIC_PATH := "res://assets/audio/music/moonlit-refuge-v2.wav"
+const AMBIENCE_PATH := "res://assets/audio/ambience/astral-air-v1.wav"
 
 var effects: AudioStreamPlayer
 var music: AudioStreamPlayer
+var ambience: AudioStreamPlayer
 
 func stop_all() -> void:
-	if is_instance_valid(effects):
-		effects.stop()
-		effects.stream = null
-	if is_instance_valid(music):
-		music.stop()
-		music.stream = null
+	for player in [effects, music, ambience]:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
 
 func _exit_tree() -> void:
 	stop_all()
@@ -20,20 +20,37 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	effects = AudioStreamPlayer.new()
 	music = AudioStreamPlayer.new()
+	ambience = AudioStreamPlayer.new()
 	add_child(effects)
 	add_child(music)
-	if ResourceLoader.exists(MUSIC_PATH):
-		var track := load(MUSIC_PATH) as AudioStreamWAV
-		track.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		track.loop_begin = 0
-		# WAV imports may use QOA/ADPCM; encoded bytes are not decoded samples.
-		track.loop_end = roundi(track.get_length() * track.mix_rate)
-		music.stream = track
-		music.play()
+	add_child(ambience)
+	start_loop(music, MUSIC_PATH)
+	start_loop(ambience, AMBIENCE_PATH)
+
+func start_loop(player: AudioStreamPlayer, path: String) -> void:
+	if not ResourceLoader.exists(path):
+		push_warning("Missing soundscape track: " + path)
+		return
+	var track := load(path) as AudioStreamWAV
+	track.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	track.loop_begin = 0
+	# WAV imports may use QOA/ADPCM; encoded bytes are not decoded samples.
+	track.loop_end = roundi(track.get_length() * track.mix_rate)
+	player.stream = track
+	player.play()
+
+func set_paused(paused: bool) -> void:
+	for player in [music, ambience]:
+		player.stream_paused = paused
+	if paused:
+		# A short interface cue should not resume long after its action.
+		effects.stop()
+		effects.stream = null
 
 func apply_settings(settings: Dictionary) -> void:
 	effects.volume_db = linear_to_db(float(settings.sfx))
 	music.volume_db = linear_to_db(float(settings.music))
+	ambience.volume_db = linear_to_db(float(settings.get("ambience", 0.0)))
 
 func play_cue(kind: String = "tap") -> void:
 	if effects.volume_db < -70:

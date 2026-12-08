@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "dust": 123,
+  "board": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "mineral_4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "botanical_3"
+  ],
+  "inventory": {
+    "fungal_2": 7
+  },
+  "offerings": {
+    "dreamcap_tea": 2
+  },
+  "familiars": [
+    "button"
+  ],
+  "new_familiars": [
+    "button"
+  ],
+  "owned_decor": [
+    "crescent_mirror"
+  ],
+  "placements": {
+    "wall": "crescent_mirror"
+  },
+  "milestones": [
+    "sanctuary_0",
+    "sanctuary_1"
+  ],
+  "recipes": [
+    "clover_biscuit"
+  ],
+  "tutorial": 6,
+  "settings": {
+    "music": 0.45,
+    "sfx": 0.65,
+    "reduced_motion": true,
+    "haptics": false
+  }
+}

@@ -92,8 +92,7 @@ func run() -> void:
 		failures += 1
 		printerr("FAIL: pointer/touch first loop did not discover Button correctly")
 	print("INPUT TEST: %d failures; first loop via window mouse/touch events at %dx%d" % [failures, root.size.x, root.size.y])
-	app.audio.music.stop()
-	app.audio.effects.stop()
+	app.audio.stop_all()
 	# Let the audio thread release playback resources even in fast headless runs.
 	await create_timer(0.1).timeout
 	app.queue_free()

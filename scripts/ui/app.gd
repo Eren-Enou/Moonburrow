@@ -73,9 +73,9 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		store.save(state)
 	if what == NOTIFICATION_APPLICATION_PAUSED:
-		audio.music.stream_paused = true
+		audio.set_paused(true)
 	if what == NOTIFICATION_APPLICATION_RESUMED:
-		audio.music.stream_paused = false
+		audio.set_paused(false)
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if is_instance_valid(overlay):
 			close_overlay()
@@ -771,9 +771,10 @@ func show_letter() -> void:
 
 func show_settings() -> void:
 	var box := dialog("A quieter kind of magic")
-	for key in ["music", "sfx"]:
-		box.add_child(MoonUI.label("Music" if key == "music" else "Sound effects", 22))
+	for key in ["music", "ambience", "sfx"]:
+		box.add_child(MoonUI.label({"music":"Music", "ambience":"Ambience", "sfx":"Sound effects"}[key], 22))
 		var slider := HSlider.new()
+		slider.name = "Volume_" + key
 		slider.min_value = 0
 		slider.max_value = 1
 		slider.step = 0.05

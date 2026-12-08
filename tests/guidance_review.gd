@@ -24,6 +24,7 @@ func reset() -> void:
 	app.state.value.tutorial = 6
 	app.state.value.settings.reduced_motion = true
 	app.state.value.settings.music = 0.0
+	app.state.value.settings.ambience = 0.0
 	app.state.value.settings.sfx = 0.0
 	app.state.value.familiars = ["button"]
 	app.audio.apply_settings(app.state.value.settings)

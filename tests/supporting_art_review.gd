@@ -82,6 +82,7 @@ func run() -> void:
 		root.size = dimensions
 		app.state.value.settings.reduced_motion = true
 		app.state.value.settings.music = 0.0
+		app.state.value.settings.ambience = 0.0
 		app.state.value.settings.sfx = 0.0
 		app.audio.apply_settings(app.state.value.settings)
 		app.state.value.tutorial = 0

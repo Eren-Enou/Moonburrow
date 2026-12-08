@@ -63,6 +63,7 @@
     "music": 0.45,
     "sfx": 0.65,
     "reduced_motion": true,
-    "haptics": false
+    "haptics": false,
+    "ambience": 0.25
   }
 }

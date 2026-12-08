@@ -1,80 +1,80 @@
 extends SceneTree
 
+var checks := 0
+var failures := 0
+
 func _initialize() -> void:
 	call_deferred("run")
+
+func check(value: bool, message: String) -> void:
+	checks += 1
+	if not value:
+		printerr("FAIL: ",message)
+		failures += 1
 
 func run() -> void:
 	var audio := MoonAudio.new()
 	root.add_child(audio)
 	await process_frame
-	var failures := 0
+	var players: Array[AudioStreamPlayer] = [audio.music,audio.ambience]
+	for player in players:
+		var stream := player.stream as AudioStreamWAV
+		check(stream != null,"both replaceable soundscape streams load")
+		if stream == null: continue
+		check(stream.loop_mode == AudioStreamWAV.LOOP_FORWARD and stream.loop_begin == 0 and stream.loop_end == roundi(stream.get_length()*stream.mix_rate),"compressed loops span decoded samples, not bytes")
+		player.seek(stream.get_length()*0.6)
+	await create_timer(0.2).timeout
+	for player in players:
+		check(player.playing and player.get_playback_position() > player.stream.get_length()*0.5,"both later track sections actually play")
+	check(audio.music.stream != audio.ambience.stream,"ambience is not baked into or aliased to music")
+	audio.apply_settings({"music":0.5,"ambience":0.5,"sfx":0.5})
+	audio.play_cue("merge")
+	audio.set_paused(true)
+	var positions := [audio.music.get_playback_position(),audio.ambience.get_playback_position()]
+	await create_timer(0.2).timeout
+	for index in players.size():
+		check(absf(players[index].get_playback_position()-positions[index]) < 0.05,"both loops stay paused")
+	check(not audio.effects.playing and audio.effects.stream == null,"pause discards short cues instead of replaying them later")
+	audio.set_paused(false)
+	await create_timer(0.2).timeout
+	for index in players.size():
+		check(players[index].get_playback_position() > positions[index],"both loops resume advancing")
+		players[index].seek(players[index].stream.get_length()-0.1)
+	await create_timer(0.4).timeout
+	for player in players:
+		check(player.playing and player.get_playback_position() >= 0.0 and player.get_playback_position() < 1.0,"each full track wraps and continues")
+		var stream := player.stream as AudioStreamWAV
+		print("SOUNDSCAPE PLAYBACK: ",stream.resource_path,"; format ",stream.format,"; frames ",stream.loop_end,"; wrap ",player.get_playback_position())
 	var unique: Array[int] = []
-	var music_stream := audio.music.stream as AudioStreamWAV
-	if music_stream == null or music_stream.loop_mode != AudioStreamWAV.LOOP_FORWARD or music_stream.loop_begin != 0 or music_stream.loop_end != roundi(music_stream.get_length() * music_stream.mix_rate):
-		printerr("FAIL: music loop must span the decoded track, independently of compression")
-		failures += 1
-	if music_stream != null:
-		# Seeking makes this exercise both halves and the boundary without waiting
-		# a complete song. It catches an encoded-byte endpoint even in playback.
-		audio.music.seek(music_stream.get_length() * 0.6)
-		await create_timer(0.2).timeout
-		var later_position := audio.music.get_playback_position()
-		if not audio.music.playing or later_position < music_stream.get_length() * 0.5:
-			printerr("FAIL: music cannot play the later section: ",later_position)
-			failures += 1
-		audio.music.stream_paused = true
-		var paused_position := audio.music.get_playback_position()
-		await create_timer(0.2).timeout
-		if absf(audio.music.get_playback_position()-paused_position) > 0.05:
-			printerr("FAIL: paused music advances")
-			failures += 1
-		audio.music.stream_paused = false
-		await create_timer(0.2).timeout
-		if audio.music.get_playback_position() <= paused_position:
-			printerr("FAIL: resumed music does not advance")
-			failures += 1
-		audio.music.seek(music_stream.get_length()-0.1)
-		await create_timer(0.4).timeout
-		var wrapped_position := audio.music.get_playback_position()
-		if not audio.music.playing or wrapped_position < 0.0 or wrapped_position > 1.0:
-			printerr("FAIL: music does not wrap and keep playing: ",wrapped_position)
-			failures += 1
-		print("MUSIC PLAYBACK: format ",music_stream.format,"; ",music_stream.loop_end," decoded frames; later section ",later_position,"s; wrap ",wrapped_position,"s; pause/resume checked")
-	audio.apply_settings({"music":0.5,"sfx":0.5})
 	for kind in ["tap","merge","craft","discovery","place","familiar"]:
 		audio.play_cue(kind)
 		var stream := audio.effects.stream as AudioStreamWAV
-		if stream == null or stream.format != AudioStreamWAV.FORMAT_16_BITS or stream.stereo or stream.mix_rate != 22050:
-			printerr("FAIL: invalid original interaction audio: ",kind)
-			failures += 1
-			continue
-		var hash_value: int = hash(stream.data)
-		var duration := stream.get_length()
+		check(stream != null and stream.format == AudioStreamWAV.FORMAT_16_BITS and not stream.stereo and stream.mix_rate == 22050,"valid original PCM cue: "+kind)
+		if stream == null: continue
 		var peak := 0
 		for index in range(0,stream.data.size(),2):
 			var sample := int(stream.data[index]) | (int(stream.data[index+1]) << 8)
 			if sample >= 32768: sample -= 65536
 			peak = maxi(peak,absi(sample))
-		if hash_value in unique or duration < 0.05 or duration > 0.3 or peak < 1 or peak > 8192:
-			printerr("FAIL: duplicate, silent, overlong or low-headroom cue: ",kind)
-			failures += 1
-		unique.append(hash_value)
-	var previous := audio.effects.stream
-	audio.apply_settings({"music":0.5,"sfx":0.0})
-	audio.play_cue("merge")
-	if audio.effects.stream != previous or audio.effects.volume_db > -70 or audio.music.volume_db < -10:
-		printerr("FAIL: sound mute affects music or allocates another cue")
-		failures += 1
-	audio.apply_settings({"music":0.0,"sfx":0.5})
-	if audio.music.volume_db > -70 or audio.effects.volume_db < -10:
-		printerr("FAIL: music mute affects sound-effect volume")
-		failures += 1
+		var signature := hash(stream.data)
+		check(signature not in unique and stream.get_length() >= 0.05 and stream.get_length() <= 0.3 and peak > 0 and peak <= 8192,"distinct bounded cue with peak headroom: "+kind)
+		unique.append(signature)
+	for mask in 8:
+		var settings := {"music":0.5 if mask&1 else 0.0,"ambience":0.5 if mask&2 else 0.0,"sfx":0.5 if mask&4 else 0.0}
+		audio.apply_settings(settings)
+		for entry in [[audio.music,"music"],[audio.ambience,"ambience"],[audio.effects,"sfx"]]:
+			check(absf(db_to_linear(entry[0].volume_db)-settings[entry[1]]) < 0.0001,"independent music/ambience/SFX mix and mute")
+		if settings.sfx == 0.0:
+			var previous := audio.effects.stream
+			audio.play_cue("craft")
+			check(audio.effects.stream == previous,"muted cue allocates no replacement stream")
+	audio.apply_settings({"music":0.5,"sfx":0.5})
+	check(db_to_linear(audio.ambience.volume_db) == 0.0,"legacy two-channel settings keep new ambience silent")
 	audio.stop_all()
-	await create_timer(0.1).timeout
-	if audio.effects.playing or audio.music.playing or audio.effects.stream != null or audio.music.stream != null:
-		printerr("FAIL: audio shutdown retains playback/streams")
-		failures += 1
-	print("AUDIO CHECK: %d failures; full-track music loop/playback/pause, six distinct bounded PCM cues, independent mute and shutdown" % failures)
+	await create_timer(0.12).timeout
+	for player in [audio.music,audio.ambience,audio.effects]:
+		check(not player.playing and player.stream == null,"shutdown releases every channel")
+	print("AUDIO CHECK: %d checks; %d failures; two decoded loops, six cues, eight independent mix combinations, pause/resume and shutdown" % [checks,failures])
 	audio.queue_free()
 	await process_frame
 	quit(1 if failures else 0)

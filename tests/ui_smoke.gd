@@ -2,6 +2,7 @@ extends SceneTree
 
 var app: Control
 var failures := 0
+var capture_base := "res://test-results"
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -31,8 +32,10 @@ func run() -> void:
 	app.close_overlay()
 	app.buy("crescent_mirror")
 	app.place("wall", "crescent_mirror")
-	DirAccess.make_dir_recursive_absolute("res://test-results")
-	var ignore_file := FileAccess.open("res://test-results/.gdignore", FileAccess.WRITE)
+	if not FileAccess.file_exists("res://tests/test_runner.gd"):
+		capture_base = "user://test-ui-captures"
+	DirAccess.make_dir_recursive_absolute(capture_base)
+	var ignore_file := FileAccess.open(capture_base.path_join(".gdignore"), FileAccess.WRITE)
 	ignore_file.close()
 	var layouts := 0
 	for dimensions in [Vector2i(540, 960), Vector2i(360, 640), Vector2i(432, 960), Vector2i(600, 800)]:
@@ -58,7 +61,7 @@ func run() -> void:
 				if capture.get_size() != dimensions:
 					printerr("FAIL: rendered frame does not fill requested window ", destination, capture.get_size(), dimensions)
 					failures += 1
-				capture.save_png("res://test-results/%s-%dx%d.png" % [destination, dimensions.x, dimensions.y])
+				capture.save_png(capture_base.path_join("%s-%dx%d.png" % [destination, dimensions.x, dimensions.y]))
 	app.show_profile("button")
 	await process_frame
 	app.close_overlay()
@@ -80,7 +83,7 @@ func run() -> void:
 	await process_frame
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://test-results/Home-full-collection.png")
+		root.get_texture().get_image().save_png(capture_base.path_join("Home-full-collection.png"))
 	print("UI SMOKE: %d failures; first loop and %d page/layout combinations executed" % [failures, layouts])
 	app.audio.stop_all()
 	await create_timer(0.1).timeout

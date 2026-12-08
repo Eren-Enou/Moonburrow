@@ -24,6 +24,8 @@ Moonlit Refuge and sound cues are original synthesis created for this project,
 with no external samples. Active 80-second music score and renderer:
 tools/create_sanctuary_music.py. Archived 32-second sketch: tools/create_music.py.
 Music direction approval and candidate status: docs/audio_candidates.json.
+Astral Air ambience is original deterministic filtered-noise synthesis with no
+external samples. Source and generation parameters: tools/create_ambience.py.
 Effects source: scripts/ui/audio.gd.
 Transient visual effects are original Godot geometry/tweens:
 scripts/ui/effects.gd. No external textures or samples are used for these effects.

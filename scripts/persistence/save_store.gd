@@ -50,8 +50,10 @@ func valid(data: Variant) -> bool:
 		if slot.is_empty() or decor.is_empty() or id not in data.owned_decor or id in used or decor.category not in slot.categories:
 			return false
 		used.append(id)
-	for key in ["music", "sfx"]:
-		var level = data.settings.get(key)
+	for key in ["music", "ambience", "sfx"]:
+		# Ambience is an additive optional v1 setting. Missing is silent for
+		# existing players; a malformed present value must still be rejected.
+		var level = data.settings.get(key, 0.0 if key == "ambience" else null)
 		if not (level is int or level is float) or not is_finite(float(level)) or level < 0 or level > 1:
 			return false
 	for key in ["reduced_motion", "haptics"]:
@@ -80,16 +82,23 @@ func load_state() -> MoonState:
 		return state
 	if valid(data):
 		state.value = data
+		add_audio_defaults(state)
 		return state
 	data = read_file(base_path + ".bak")
 	if valid(data):
 		state.value = data
+		add_audio_defaults(state)
 		notice = "Your last safe save was recovered. The damaged file has been preserved."
 		preserve_file(base_path)
 		return state
 	writable = false
 	notice = "Your save could not be read. Your files are untouched. Saving is paused; see the save recovery guide."
 	return state
+
+func add_audio_defaults(state: MoonState) -> void:
+	if not state.value.settings.has("ambience"):
+		# Do not rewrite the original file on load or unexpectedly unmute it.
+		state.value.settings["ambience"] = 0.0
 
 func preserve_file(path: String) -> void:
 	if FileAccess.file_exists(path):

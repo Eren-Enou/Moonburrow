@@ -47,5 +47,38 @@
     "status": "Integrated candidate; final mix and phone listening pending",
     "final_approval": "Pending"
   },
-  "approval_policy": "All art/audio/direction approvals are provisional development/integration approvals; final release listening and Android evaluation remain pending."
+  "approval_policy": "All art/audio/direction approvals are provisional development/integration approvals; final release listening and Android evaluation remain pending.",
+  "ambience_astral_air_v1": {
+    "title": "Astral Air",
+    "path": "assets/audio/ambience/astral-air-v1.wav",
+    "generator": "tools/create_ambience.py",
+    "duration_seconds": 24,
+    "sample_rate": 22050,
+    "channels": 1,
+    "source_encoding": "PCM16 WAV",
+    "godot_import_encoding": "QOA",
+    "seed": 25122026,
+    "filters_hz": [
+      85,
+      1100
+    ],
+    "loop": "Settled periodic filter state and integer-period gain envelopes; no global fade",
+    "external_samples": false,
+    "source_audit": {
+      "path": "assets\\audio\\ambience\\astral-air-v1.wav",
+      "sha256": "9ab5d4b66154a0e9f0cabfdd546e0ab20932944c382873e1d0e5587c08b98c30",
+      "seconds": 24.0,
+      "sample_rate": 22050,
+      "frames": 529200,
+      "peak_dbfs": -17.721,
+      "rms_dbfs": -31.477,
+      "mean_pcm": -0.0,
+      "loop_join_delta_pcm": 812,
+      "ordinary_step_rms_pcm": 541.747,
+      "minimum_one_second_rms_dbfs": -34.12,
+      "result": "Numerical source checks pass; listening/device review pending"
+    },
+    "status": "Autonomous provisional development/integration candidate; final mix/device review pending",
+    "final_approval": "Pending"
+  }
 }
