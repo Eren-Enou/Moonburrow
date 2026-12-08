@@ -750,7 +750,7 @@ func show_settings() -> void:
 
 func show_credits() -> void:
 	var box := dialog("Made beneath the moon")
-	box.add_child(MoonUI.label("Moonburrow\nA little world to call your own.\n\nBuilt with Godot Engine.\nType: Cormorant Garamond & Nunito Sans.\nOriginal procedural music and sound.\n\nMay your lantern always find a friend.", 22))
+	box.add_child(MoonUI.label("Moonburrow\nA little world to call your own.\n\nBuilt with Godot Engine.\nType: Cormorant Garamond & Nunito Sans.\nMusic: Moonlit Refuge.\nOriginal music and sound.\n\nMay your lantern always find a friend.", 22))
 	box.add_child(MoonUI.button("Licenses", show_licenses))
 
 func show_licenses() -> void:

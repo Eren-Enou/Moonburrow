@@ -1,6 +1,8 @@
 class_name MoonAudio
 extends Node
 
+const MUSIC_PATH := "res://assets/audio/music/moonlit-refuge-v2.wav"
+
 var effects: AudioStreamPlayer
 var music: AudioStreamPlayer
 
@@ -20,8 +22,8 @@ func _ready() -> void:
 	music = AudioStreamPlayer.new()
 	add_child(effects)
 	add_child(music)
-	if ResourceLoader.exists("res://assets/audio/music/moonlit_refuge.wav"):
-		var track := load("res://assets/audio/music/moonlit_refuge.wav") as AudioStreamWAV
+	if ResourceLoader.exists(MUSIC_PATH):
+		var track := load(MUSIC_PATH) as AudioStreamWAV
 		track.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		track.loop_begin = 0
 		# WAV imports may use QOA/ADPCM; encoded bytes are not decoded samples.

@@ -1,4 +1,12 @@
-# Moonburrow 0.1.7 — complete music playback
+# Moonburrow 0.1.8 — Moonlit Refuge waltz
+
+December 7, 2026. Development review build, Android code 9; save schema remains 1.
+
+- Original 80-second sanctuary music candidate: darker music-box/organ waltz with sparse plucked accompaniment, a contrasting middle section and returning melody. Note tails and quiet delays carry across the loop. Original 32-second sketch retained for comparison.
+- Developer approved continuing this musical direction after preview. Final mix, loop listening and phone playback still need review; source checks and working playback are recorded separately from approval.
+- Headroom/source-join/coverage checks, headless/native/exported music playback, pause/resume, mute, six-cue checks, first loop and 20 layouts pass. Windows and both Android review builds refreshed. Gameplay, economy, saves and artwork are unchanged.
+
+## Moonburrow 0.1.7 — complete music playback
 
 December 7, 2026. Development review build, Android code 8; save schema remains 1.
 
