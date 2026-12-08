@@ -1,0 +1,20 @@
+{
+  "artifact": "keeper-painted-pilot-v2",
+  "status": "review pending; not approved for production; live game still uses v1",
+  "requested_by_review": "docs/DECISIONS.md 2026-12-08 Keeper art review",
+  "method": "Original AI-assisted procedural SVG (tools/create_keeper_portrait_art_v2.py), standard library only. No external images, Picrew parts, private artwork or photographs.",
+  "renderer": "tools/keeper_review_raster.gd: headless Godot 4.5.2 Image.load_svg_from_string (ThorVG) with the game's layer order and tint math; no window, audio or GPU. Room images approximate app.gd's frame layout; not device captures.",
+  "catalog": {
+    "path": "content/keeper_portraits_v2_pilot.json",
+    "sha256": "77f1454faa0a0f3f1db91b7bc0a6ed02f86fb67c0b1253f9230dbf883f6143f4"
+  },
+  "generator_sha256": "4e35846e7a8569d16fc0adb92de13cd18e6d11447cef62f2e79e98d0a9a3064f",
+  "images": {
+    "docs/art-review/keeper-pilot-v2-detail.png": "fea31f3e120fd79ebd8fb87d0cf7af1a9660bfca6d7092cfb398b19f09836d8a",
+    "docs/art-review/keeper-pilot-v2-expressions.png": "328cf68ed8cd31a80d233c0080ba2b94ccc7698966ed5e91f039b46e6909fd95",
+    "docs/art-review/keeper-pilot-v2-looks.png": "a75bcc2a68c5d3104e623a078fc38c242c7178599b42e648b99376b947e1332b",
+    "docs/art-review/keeper-pilot-v2-room.png": "34f90b5c09dca0263e155cf3d7e4ffa11f8cc7fad9e1befbb420ea1ea5df6877",
+    "docs/art-review/keeper-pilot-v2-thumbnails-looks.png": "ad2c226722840802ce7ed28432b3f8b00ad9ca9777e6fee78a779a99a4ffc4f6",
+    "docs/art-review/keeper-pilot-v2-thumbnails.png": "b33f9442f66895eceb2cf822ddf8c73311a9d8f00dcbed6a862e81f0c0cd393d"
+  }
+}

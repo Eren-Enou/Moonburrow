@@ -1,6 +1,6 @@
 # Keeper portrait pilot v1 — coordinated art review
 
-**Status: reviewed Dec 8 — revise before expansion (see Review outcome). Mass production remains gated on the revised pilot's review.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
+**Status: v1 reviewed Dec 8 (revise); painted pilot v2 produced Dec 8 and awaiting review. Mass production remains gated on v2 approval.** This implements portrait definitions/composition, not the saved Keeper editor/Sketchbook or final release art. Animal gameplay and save VERSION2 remain unchanged. The QA-only art viewer cannot save a Keeper, spend resources or unlock cosmetics. The [amendment](ATELIER_CREATIVE_AMENDMENT.md) requires review of the actual coordinated direction before mass production; generic past approvals do not close that gate.
 
 ![Six assembled source compositions](art-review/keeper-portrait-pilot-v1.png)
 
@@ -9,6 +9,18 @@ Additional evidence: [aligned layer breakdown](art-review/keeper-layers-v1.png),
 Actual Moto G evidence: [phone portrait](art-review/keeper-phone-pilot-v1.png), [independent color pair](art-review/keeper-phone-colors-v1.png), [native artifact/sampling record](art-review/keeper-native-pilot-v1.json). Six actual looks, repeated transitions and same-key updates now pass the scoped technical study described in ANDROID_QA.md. Human coordinated art-direction review is still pending; the prototype viewer does not create/save Keeper records.
 
 Saved workflow now exists (0.3.0): the pilot parts are the starter wardrobe of the Keeper Sketchbook/editor; see AGENT_HANDOFF.md. The review revision's art and source hashes are unchanged.
+
+## Painted pilot v2 — December 8 (review pending)
+
+Answers the review: redrawn with a painted finish, larger anime-influenced eyes with sparkle highlights, expressions beyond mouth swaps, and strand-textured hair built from tapered locks that radiate from the parting, with an angel-ring highlight. Three looks cover the priorities: **Velvet reverie** (long flowing layers, curtain locks, wispy fringe, velvet bodice, cameo choker, rose), **Carnival star** (twin buns with tails, tucked crown, blunt hime fringe, harlequin top with pleated ruff, wink with fangs) and **Celestial dusk** (long waves with streaks, redrawn Celestial drape, elf ears, horns, heterochromia). An expression sheet shows six face combinations on one Keeper: new wink, happy-closed eyes, worried brows and cat smile.
+
+![Pilot v2 looks](art-review/keeper-pilot-v2-looks.png)
+
+Evidence: [expressions](art-review/keeper-pilot-v2-expressions.png), [full-size detail](art-review/keeper-pilot-v2-detail.png), [128×160 card thumbnails](art-review/keeper-pilot-v2-thumbnails.png) and [looks](art-review/keeper-pilot-v2-thumbnails-looks.png), [framed in the painted burrow](art-review/keeper-pilot-v2-room.png), [identities](art-review/keeper-pilot-v2.json).
+
+How it is built: `tools/create_keeper_portrait_art_v2.py` writes `assets/keepers/pilot-v2/` and the review catalog `content/keeper_portraits_v2_pilot.json`. Tinted layers are grayscale so shading and line work become shades of the chosen color (colored line art); untinted shine/shadow layers add highlights on dark hair and cast shadows on any skin. Brows draw above the fringe so expressions always read. Godot's SVG rasterizer has no blur, so softness comes from clipped fading gradients.
+
+Swap contract: same base `keeper_bust_v1`, 512×640 frame, slots, channels and dye modes; every shared part keeps its ID, slot and ownership (`tests/keeper_pilot_v2_test.gd`). **The live game still uses v1.** Before a swap, the 14 remaining v1 parts must be redrawn (rear_bob, rear_crop, rear_curls, front_swept, fringe_curl, midnight_lace, hearth_sweater, mosswild_collar, cat_ears, round_glasses, hoop_earrings, crescent_piercing, back_moss, back_prism), then the catalog switches in one change with no save migration. Review images come from `tools/keeper_review_raster.gd` (headless, no window/audio); room images approximate the Home layout and are not phone captures.
 
 ## Review outcome — December 8
 

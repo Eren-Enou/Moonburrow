@@ -1,0 +1,2031 @@
+{
+  "version": 1,
+  "provenance": "keeper-painted-pilot-v2",
+  "bases": [
+    {
+      "id": "keeper_bust_v1",
+      "name": "Keeper portrait",
+      "frame_version": 1,
+      "canvas": [
+        512,
+        640
+      ],
+      "anchors": {
+        "frame": [
+          0,
+          0
+        ],
+        "crown": [
+          256,
+          118
+        ],
+        "eye_left": [
+          212,
+          292
+        ],
+        "eye_right": [
+          300,
+          292
+        ],
+        "nose": [
+          256,
+          334
+        ],
+        "cheek_left": [
+          196,
+          330
+        ],
+        "cheek_right": [
+          316,
+          330
+        ],
+        "mouth": [
+          256,
+          366
+        ],
+        "ear_left": [
+          166,
+          306
+        ],
+        "ear_right": [
+          346,
+          306
+        ],
+        "neck": [
+          256,
+          440
+        ],
+        "shoulders": [
+          256,
+          512
+        ]
+      },
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/body_color.svg",
+          "order": 20,
+          "channel": "skin",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/head_color.svg",
+          "order": 50,
+          "channel": "skin",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/face_blush.svg",
+          "order": 59,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "ears_human",
+      "name": "Round ears",
+      "slot": "ears",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/ears_human_color.svg",
+          "order": 40,
+          "channel": "skin",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "ear_left",
+        "ear_right"
+      ]
+    },
+    {
+      "id": "ears_elf",
+      "name": "Woodland ears",
+      "slot": "ears",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/ears_elf_color.svg",
+          "order": 40,
+          "channel": "skin",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "ear_left",
+        "ear_right"
+      ]
+    },
+    {
+      "id": "eyes_soft",
+      "name": "Sparkling gaze",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_soft_whites.svg",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_soft_left.svg",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_soft_right.svg",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_soft_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "eyes_almond",
+      "name": "Cat-eye gaze",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_almond_whites.svg",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_almond_left.svg",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_almond_right.svg",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_almond_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "eyes_dreamy",
+      "name": "Dreamy gaze",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_dreamy_whites.svg",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_dreamy_left.svg",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_dreamy_right.svg",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_dreamy_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "eyes_round",
+      "name": "Wide-eyed",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_round_whites.svg",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_round_left.svg",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_round_right.svg",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_round_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "eyes_wink",
+      "name": "Wink",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_wink_whites.svg",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_wink_left.svg",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_wink_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "eyes_happy",
+      "name": "Happy closed eyes",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/eyes_happy_details.svg",
+          "order": 72,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "brows_soft",
+      "name": "Gentle brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/brows_soft.svg",
+          "order": 112,
+          "channel": "hair_primary",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "brows_playful",
+      "name": "Raised brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/brows_playful.svg",
+          "order": 112,
+          "channel": "hair_primary",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "brows_bold",
+      "name": "Determined brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/brows_bold.svg",
+          "order": 112,
+          "channel": "hair_primary",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "brows_worried",
+      "name": "Worried brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/brows_worried.svg",
+          "order": 112,
+          "channel": "hair_primary",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "nose_soft",
+      "name": "Soft nose",
+      "slot": "nose",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/nose_soft.svg",
+          "order": 80,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "nose"
+      ]
+    },
+    {
+      "id": "nose_angular",
+      "name": "Angular nose",
+      "slot": "nose",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/nose_angular.svg",
+          "order": 80,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "nose"
+      ]
+    },
+    {
+      "id": "mouth_smile",
+      "name": "Bright smile",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_smile_color.svg",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_smile.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "mouth_fangs",
+      "name": "Playful fangs",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_fangs_color.svg",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_fangs.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "mouth_calm",
+      "name": "Quiet",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_calm.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "mouth_smirk",
+      "name": "Wry smile",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_smirk.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "mouth_cat",
+      "name": "Cat smile",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/mouth_cat.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "freckles",
+      "name": "Scattered freckles",
+      "slot": "markings",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/freckles.svg",
+          "order": 88,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "cheek_left",
+        "cheek_right"
+      ]
+    },
+    {
+      "id": "star_marks",
+      "name": "Starlit cheeks",
+      "slot": "markings",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/star_marks.svg",
+          "order": 88,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "cheek_left",
+        "cheek_right"
+      ]
+    },
+    {
+      "id": "rear_flowing",
+      "name": "Long flowing layers",
+      "slot": "rear_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/rear_flowing_color.svg",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "rear_waves",
+      "name": "Long waves",
+      "slot": "rear_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/rear_waves_color.svg",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "updo_buns",
+      "name": "Twin buns with tails",
+      "slot": "rear_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/updo_buns_color.svg",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/updo_buns_shine.svg",
+          "order": 11,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "front_parted",
+      "name": "Curtain locks",
+      "slot": "front_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/front_parted_shade.svg",
+          "order": 52,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/front_parted_color.svg",
+          "order": 100,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/front_parted_shine.svg",
+          "order": 101,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "front_short",
+      "name": "Tucked crown",
+      "slot": "front_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/front_short_shade.svg",
+          "order": 52,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/front_short_color.svg",
+          "order": 100,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/front_short_shine.svg",
+          "order": 101,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "fringe_wisps",
+      "name": "Face-framing wisps",
+      "slot": "fringe",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_wisps_shade.svg",
+          "order": 52,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_wisps_color.svg",
+          "order": 110,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_wisps_shine.svg",
+          "order": 111,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "fringe_blunt",
+      "name": "Blunt fringe",
+      "slot": "fringe",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_blunt_shade.svg",
+          "order": 52,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_blunt_color.svg",
+          "order": 110,
+          "channel": "hair_primary",
+          "hair_pattern": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/fringe_blunt_shine.svg",
+          "order": 111,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "velvet_bodice",
+      "name": "Velvet reverie bodice",
+      "slot": "clothing",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/velvet_bodice_color.svg",
+          "order": 30,
+          "channel": "cloth_primary",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/velvet_bodice_details.svg",
+          "order": 32,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Velvet",
+      "requires_anchors": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "carnival_ruff",
+      "name": "Midnight carnival ruff",
+      "slot": "clothing",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/carnival_ruff_color.svg",
+          "order": 30,
+          "channel": "cloth_primary",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/carnival_ruff_details.svg",
+          "order": 32,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Carnival",
+      "requires_anchors": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "celestial_drape",
+      "name": "Celestial drape",
+      "slot": "clothing",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/celestial_drape_color.svg",
+          "order": 30,
+          "channel": "cloth_primary",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v2/celestial_drape_details.svg",
+          "order": 32,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Celestial",
+      "requires_anchors": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "velvet_choker",
+      "name": "Velvet cameo choker",
+      "slot": "choker",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/velvet_choker.svg",
+          "order": 146,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Velvet",
+      "requires_anchors": [
+        "neck"
+      ]
+    },
+    {
+      "id": "rose_clip",
+      "name": "Velvet rose",
+      "slot": "hair_clip",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/rose_clip.svg",
+          "order": 130,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Velvet",
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "evening_clip",
+      "name": "Evening star clips",
+      "slot": "hair_clip",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/evening_clip.svg",
+          "order": 130,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "little_horns",
+      "name": "Crescent horns",
+      "slot": "head_feature",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/little_horns.svg",
+          "order": 120,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "keeper_keepsake",
+      "name": "Crescent keepsake",
+      "slot": "necklace",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/keeper_keepsake.svg",
+          "order": 150,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": false,
+      "frame_version": 1,
+      "entitlement": "moon_pendant",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "neck"
+      ]
+    },
+    {
+      "id": "back_midnight",
+      "name": "Midnight window",
+      "slot": "background",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/back_midnight.svg",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "frame"
+      ]
+    },
+    {
+      "id": "back_velvet",
+      "name": "Velvet curtain",
+      "slot": "background",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/back_velvet.svg",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Velvet",
+      "requires_anchors": [
+        "frame"
+      ]
+    },
+    {
+      "id": "back_carnival",
+      "name": "Carnival tent",
+      "slot": "background",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v2/back_carnival.svg",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "frame_version": 1,
+      "entitlement": "",
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "collection": "Carnival",
+      "requires_anchors": [
+        "frame"
+      ]
+    }
+  ],
+  "slots": {
+    "ears": {
+      "required": true
+    },
+    "eyes": {
+      "required": true
+    },
+    "brows": {
+      "required": true
+    },
+    "nose": {
+      "required": true
+    },
+    "mouth": {
+      "required": true
+    },
+    "markings": {
+      "required": false
+    },
+    "rear_hair": {
+      "required": false
+    },
+    "front_hair": {
+      "required": false
+    },
+    "fringe": {
+      "required": false
+    },
+    "clothing": {
+      "required": true
+    },
+    "choker": {
+      "required": false
+    },
+    "hair_clip": {
+      "required": false
+    },
+    "head_feature": {
+      "required": false
+    },
+    "necklace": {
+      "required": false
+    },
+    "background": {
+      "required": true
+    }
+  },
+  "palettes": {
+    "ink": [
+      0.1647,
+      0.1412,
+      0.2,
+      1.0
+    ],
+    "ivory": [
+      0.9176,
+      0.8667,
+      0.7765,
+      1.0
+    ],
+    "rose": [
+      0.851,
+      0.5608,
+      0.6824,
+      1.0
+    ],
+    "teal": [
+      0.3098,
+      0.702,
+      0.6824,
+      1.0
+    ],
+    "lilac": [
+      0.7176,
+      0.6039,
+      0.8392,
+      1.0
+    ],
+    "copper": [
+      0.8,
+      0.502,
+      0.3451,
+      1.0
+    ],
+    "cobalt": [
+      0.3608,
+      0.5255,
+      0.8392,
+      1.0
+    ],
+    "moss": [
+      0.5529,
+      0.6667,
+      0.4706,
+      1.0
+    ],
+    "cream_skin": [
+      0.949,
+      0.8039,
+      0.7412,
+      1.0
+    ],
+    "tan_skin": [
+      0.7882,
+      0.5647,
+      0.4745,
+      1.0
+    ],
+    "deep_skin": [
+      0.5412,
+      0.3608,
+      0.3137,
+      1.0
+    ],
+    "violet_skin": [
+      0.7765,
+      0.651,
+      0.8392,
+      1.0
+    ],
+    "blue_skin": [
+      0.651,
+      0.7686,
+      0.8627,
+      1.0
+    ],
+    "amber": [
+      0.8392,
+      0.6039,
+      0.2431,
+      1.0
+    ],
+    "forest": [
+      0.3098,
+      0.6039,
+      0.4784,
+      1.0
+    ],
+    "lip": [
+      0.8314,
+      0.4824,
+      0.5765,
+      1.0
+    ],
+    "blond": [
+      0.9098,
+      0.8,
+      0.5725,
+      1.0
+    ],
+    "plum": [
+      0.4196,
+      0.2902,
+      0.5216,
+      1.0
+    ],
+    "chocolate": [
+      0.4314,
+      0.2902,
+      0.251,
+      1.0
+    ],
+    "snow": [
+      0.9451,
+      0.9255,
+      0.9569,
+      1.0
+    ],
+    "wine": [
+      0.5412,
+      0.1725,
+      0.298,
+      1.0
+    ],
+    "crimson": [
+      0.7608,
+      0.2275,
+      0.3451,
+      1.0
+    ],
+    "violet": [
+      0.4627,
+      0.3176,
+      0.7098,
+      1.0
+    ],
+    "candy": [
+      0.8784,
+      0.4784,
+      0.651,
+      1.0
+    ],
+    "charcoal": [
+      0.2275,
+      0.2,
+      0.251,
+      1.0
+    ],
+    "gold": [
+      0.8784,
+      0.698,
+      0.3529,
+      1.0
+    ]
+  },
+  "hair_patterns": [
+    "solid",
+    "split",
+    "streaks",
+    "gradient"
+  ],
+  "default_appearance": {
+    "version": 1,
+    "base": "keeper_bust_v1",
+    "hair_pattern": "gradient",
+    "parts": {
+      "background": "back_midnight",
+      "rear_hair": "rear_flowing",
+      "front_hair": "front_parted",
+      "fringe": "fringe_wisps",
+      "clothing": "velvet_bodice",
+      "ears": "ears_human",
+      "eyes": "eyes_soft",
+      "brows": "brows_soft",
+      "nose": "nose_soft",
+      "mouth": "mouth_smile"
+    },
+    "colors": {
+      "skin": [
+        0.949,
+        0.8039,
+        0.7412,
+        1.0
+      ],
+      "hair_primary": [
+        0.1647,
+        0.1412,
+        0.2,
+        1.0
+      ],
+      "hair_secondary": [
+        0.851,
+        0.5608,
+        0.6824,
+        1.0
+      ],
+      "eye_left": [
+        0.8392,
+        0.6039,
+        0.2431,
+        1.0
+      ],
+      "eye_right": [
+        0.8392,
+        0.6039,
+        0.2431,
+        1.0
+      ],
+      "cloth_primary": [
+        0.5412,
+        0.1725,
+        0.298,
+        1.0
+      ],
+      "lip": [
+        0.8314,
+        0.4824,
+        0.5765,
+        1.0
+      ]
+    }
+  },
+  "review_looks": [
+    {
+      "name": "Velvet reverie",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "gradient",
+        "parts": {
+          "background": "back_velvet",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_smirk",
+          "choker": "velvet_choker",
+          "hair_clip": "rose_clip"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.1647,
+            0.1412,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.5412,
+            0.1725,
+            0.298,
+            1.0
+          ],
+          "eye_left": [
+            0.7608,
+            0.2275,
+            0.3451,
+            1.0
+          ],
+          "eye_right": [
+            0.7608,
+            0.2275,
+            0.3451,
+            1.0
+          ],
+          "cloth_primary": [
+            0.5412,
+            0.1725,
+            0.298,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Carnival star",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "split",
+        "parts": {
+          "background": "back_carnival",
+          "rear_hair": "updo_buns",
+          "front_hair": "front_short",
+          "fringe": "fringe_blunt",
+          "clothing": "carnival_ruff",
+          "ears": "ears_human",
+          "eyes": "eyes_wink",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_fangs",
+          "markings": "star_marks",
+          "hair_clip": "evening_clip"
+        },
+        "colors": {
+          "skin": [
+            0.5412,
+            0.3608,
+            0.3137,
+            1.0
+          ],
+          "hair_primary": [
+            0.8784,
+            0.4784,
+            0.651,
+            1.0
+          ],
+          "hair_secondary": [
+            0.3098,
+            0.702,
+            0.6824,
+            1.0
+          ],
+          "eye_left": [
+            0.8784,
+            0.698,
+            0.3529,
+            1.0
+          ],
+          "eye_right": [
+            0.8784,
+            0.698,
+            0.3529,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4627,
+            0.3176,
+            0.7098,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Celestial dusk",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "streaks",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "front_hair": "front_parted",
+          "clothing": "celestial_drape",
+          "ears": "ears_elf",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "head_feature": "little_horns",
+          "markings": "freckles",
+          "necklace": "keeper_keepsake"
+        },
+        "colors": {
+          "skin": [
+            0.651,
+            0.7686,
+            0.8627,
+            1.0
+          ],
+          "hair_primary": [
+            0.9451,
+            0.9255,
+            0.9569,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7176,
+            0.6039,
+            0.8392,
+            1.0
+          ],
+          "eye_left": [
+            0.3608,
+            0.5255,
+            0.8392,
+            1.0
+          ],
+          "eye_right": [
+            0.851,
+            0.5608,
+            0.6824,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "expression_looks": [
+    {
+      "name": "Sparkling smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_soft",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_smile"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cat-eye smirk",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_smirk"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dreamy calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Surprised",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_cat"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Wink",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_wink",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_fangs"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delighted",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_flowing",
+          "front_hair": "front_parted",
+          "fringe": "fringe_wisps",
+          "clothing": "velvet_bodice",
+          "ears": "ears_human",
+          "eyes": "eyes_happy",
+          "brows": "brows_worried",
+          "nose": "nose_soft",
+          "mouth": "mouth_smile"
+        },
+        "colors": {
+          "skin": [
+            0.949,
+            0.8039,
+            0.7412,
+            1.0
+          ],
+          "hair_primary": [
+            0.4314,
+            0.2902,
+            0.251,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.502,
+            0.3451,
+            1.0
+          ],
+          "eye_left": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "eye_right": [
+            0.3098,
+            0.6039,
+            0.4784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4196,
+            0.2902,
+            0.5216,
+            1.0
+          ],
+          "lip": [
+            0.8314,
+            0.4824,
+            0.5765,
+            1.0
+          ]
+        }
+      }
+    }
+  ]
+}

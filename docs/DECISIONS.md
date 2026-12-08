@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — Painted pilot v2 as a review-only catalog with the same IDs (Claude)
+
+v2 lives beside v1 (assets/keepers/pilot-v2, content/keeper_portraits_v2_pilot.json) instead of replacing it, so the developer can compare and reject without a rollback. It keeps base keeper_bust_v1, the 512×640 frame, slots, channels and every shared part ID/slot/ownership, so approval becomes a single catalog switch with no save migration once the remaining v1 parts are redrawn. Line art lives in the tinted layers (shades of each color) and brows draw above the fringe so expressions are never hidden. Review images are rasterized headless through Godot's own SVG loader to avoid visible windows and audio on the developer's PC.
+
 ## 2026-12-08 — Keeper art review: revise pilot before expansion (developer)
 
 Developer's answers (Dec 8, after trying QA22 on the phone):

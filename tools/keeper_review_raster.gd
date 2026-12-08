@@ -1,0 +1,154 @@
+extends SceneTree
+
+# Headless Keeper portrait review renderer: no window, no audio, no GPU.
+# Rasterizes each SVG layer with Godot's own SVG loader (ThorVG, the same
+# rasterizer the importer uses) and composes it like MoonKeeperPortrait and
+# portrait_tint.gdshader: ascending layer order, RGB multiply tint, UV-based
+# split/streak/gradient masks. Review evidence only, not device proof.
+#
+# Usage (from the repo root):
+#   godot --headless --audio-driver Dummy --path . --script tools/keeper_review_raster.gd -- OUTPUT.png [scale] [columns] [catalog=res://….json] [section=review_looks] [look names…]
+# scale 0.5 renders 256×320 cells. With no names, every look in the section is drawn.
+# catalog= renders a review catalog (e.g. a pilot) instead of the live one.
+
+var registry := MoonKeeperCatalog.new()
+var cache := {}
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func raster(path: String, scale: float) -> Image:
+	var key := "%s@%s" % [path, scale]
+	if cache.has(key): return cache[key]
+	var text := FileAccess.get_file_as_string(path)
+	var image := Image.new()
+	var error := image.load_svg_from_string(text, scale)
+	if error != OK:
+		push_error("Could not rasterize " + path)
+		return null
+	image.convert(Image.FORMAT_RGBA8)
+	cache[key] = image
+	return image
+
+func pattern_mask(mode: int, u: float, v: float) -> float:
+	match mode:
+		1: return smoothstep(0.495, 0.505, u)
+		2: return (smoothstep(0.32, 0.33, u) - smoothstep(0.39, 0.40, u)) + (smoothstep(0.65, 0.66, u) - smoothstep(0.69, 0.70, u))
+		3: return smoothstep(0.12, 0.88, v)
+	return 0.0
+
+func color_of(value: Array) -> Color:
+	return Color(value[0], value[1], value[2], value[3])
+
+func tinted(source: Image, primary: Color, secondary: Color, mode: int) -> Image:
+	var width := source.get_width()
+	var height := source.get_height()
+	var bytes := source.get_data()
+	var out := bytes.duplicate()
+	for y in height:
+		var v := (y + 0.5) / height
+		for x in width:
+			var i := (y * width + x) * 4
+			if bytes[i + 3] == 0: continue
+			var tint := primary
+			if mode != 0: tint = primary.lerp(secondary, pattern_mask(mode, (x + 0.5) / width, v))
+			out[i] = int(bytes[i] * tint.r)
+			out[i + 1] = int(bytes[i + 1] * tint.g)
+			out[i + 2] = int(bytes[i + 2] * tint.b)
+	return Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, out)
+
+func portrait(appearance: Dictionary, scale: float) -> Image:
+	var frame: Array = registry.entry("bases", appearance.base).canvas
+	var size := Vector2i(int(frame[0] * scale), int(frame[1] * scale))
+	var canvas := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for contribution in registry.layers(appearance):
+		var layer := raster(contribution.art, scale)
+		if layer == null: continue
+		if contribution.channel != "":
+			var mode := 0
+			var secondary := Color.WHITE
+			if contribution.hair_pattern:
+				mode = registry.data.hair_patterns.find(appearance.hair_pattern)
+				secondary = color_of(appearance.colors.hair_secondary)
+			layer = tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode)
+		canvas.blend_rect(layer, Rect2i(Vector2i.ZERO, layer.get_size()), Vector2i.ZERO)
+	return canvas
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty():
+		printerr("Usage: -- OUTPUT.png [scale] [columns] [look names…]")
+		quit(1)
+		return
+	var output: String = args[0]
+	var scale := float(args[1]) if args.size() > 1 else 0.5
+	var columns := int(args[2]) if args.size() > 2 else 3
+	var wanted: Array = []
+	var section := "review_looks"
+	var room_path := ""
+	for arg in args.slice(3):
+		if arg.begins_with("catalog="): registry.data = JSON.parse_string(FileAccess.get_file_as_string(arg.trim_prefix("catalog=")))
+		elif arg.begins_with("section="): section = arg.trim_prefix("section=")
+		elif arg.begins_with("room="): room_path = arg.trim_prefix("room=")
+		else: wanted.append(arg)
+	var looks: Array = []
+	for look in registry.data.get(section, []):
+		if wanted.is_empty() or look.name in wanted: looks.append(look)
+	if looks.is_empty():
+		printerr("No matching review looks")
+		quit(1)
+		return
+	if not room_path.is_empty():
+		rooms(output, room_path, looks, scale)
+		return
+	var frame: Array = registry.entry("bases", looks[0].appearance.base).canvas
+	var cell := Vector2i(int(frame[0] * scale), int(frame[1] * scale))
+	var gap := 12
+	var rows := int(ceil(looks.size() / float(columns)))
+	var sheet := Image.create_empty(columns * (cell.x + gap) + gap, rows * (cell.y + gap) + gap, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color("1c1724"))
+	for index in looks.size():
+		var start := Time.get_ticks_msec()
+		var image := portrait(looks[index].appearance, scale)
+		var at := Vector2i(gap + (index % columns) * (cell.x + gap), gap + (index / columns) * (cell.y + gap))
+		sheet.blend_rect(image, Rect2i(Vector2i.ZERO, image.get_size()), at)
+		print("rendered ", looks[index].name, " in ", Time.get_ticks_msec() - start, " ms")
+	var error := sheet.save_png(output)
+	print("KEEPER REVIEW RASTER: ", output, " ", sheet.get_size(), " error ", error)
+	quit(0 if error == OK else 1)
+
+# Room composite in the Home page's 540×600 placement space, using the first
+# entry of content/sanctuary_frames.json: gold 3px border, 5px inset, portrait
+# fitted like MoonKeeperPortrait. Approximates app.gd's layout; not a capture.
+func rooms(output: String, room_path: String, looks: Array, zoom: float) -> void:
+	var frames: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json"))
+	var spot: Dictionary = frames.frames[0]
+	var k := maxf(zoom, 1.0)
+	var room_size := Vector2i(int(540 * k), int(600 * k))
+	var gap := 12
+	var sheet := Image.create_empty(looks.size() * (room_size.x + gap) + gap, room_size.y + 2 * gap, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color("1c1724"))
+	var environment := Image.load_from_file(room_path)
+	environment.convert(Image.FORMAT_RGBA8)
+	var fit := minf(room_size.x / float(environment.get_width()), room_size.y / float(environment.get_height()))
+	environment.resize(int(environment.get_width() * fit), int(environment.get_height() * fit), Image.INTERPOLATE_LANCZOS)
+	for index in looks.size():
+		var room := Image.create_empty(room_size.x, room_size.y, false, Image.FORMAT_RGBA8)
+		room.fill(Color("1c1724"))
+		room.blend_rect(environment, Rect2i(Vector2i.ZERO, environment.get_size()), (room_size - environment.get_size()) / 2)
+		var box_size := Vector2(float(spot.size[0]), float(spot.size[1])) * k
+		var box_at := Vector2(float(spot.position[0]), float(spot.position[1])) * k - box_size * 0.5
+		room.fill_rect(Rect2i(Vector2i(box_at + Vector2(2, 4) * k), Vector2i(box_size)), Color(0, 0, 0, 0.45))
+		room.fill_rect(Rect2i(Vector2i(box_at), Vector2i(box_size)), MoonUI.GOLD)
+		room.fill_rect(Rect2i(Vector2i(box_at + Vector2(3, 3) * k), Vector2i(box_size - Vector2(6, 6) * k)), Color("241d2e"))
+		var inner := box_size - Vector2(10, 10) * k
+		var picture := portrait(looks[index].appearance, 1.0)
+		var pfit := minf(inner.x / picture.get_width(), inner.y / picture.get_height())
+		picture.resize(int(picture.get_width() * pfit), int(picture.get_height() * pfit), Image.INTERPOLATE_LANCZOS)
+		var picture_at := box_at + Vector2(5, 5) * k + (inner - Vector2(picture.get_size())) * 0.5
+		room.blend_rect(picture, Rect2i(Vector2i.ZERO, picture.get_size()), Vector2i(picture_at))
+		sheet.blend_rect(room, Rect2i(Vector2i.ZERO, room.get_size()), Vector2i(gap + index * (room_size.x + gap), gap))
+		print("room ", looks[index].name)
+	var error := sheet.save_png(output)
+	print("KEEPER REVIEW RASTER: ", output, " ", sheet.get_size(), " error ", error)
+	quit(0 if error == OK else 1)

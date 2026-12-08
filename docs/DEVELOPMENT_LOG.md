@@ -1,5 +1,9 @@
 # Development log
 
+## December 8, 2026 — Painted Keeper pilot v2
+
+Developer reviewed v1: revise first. Built tools/create_keeper_portrait_art_v2.py: tapered hair locks radiating from the parting with sparse strands and an angel-ring highlight, colored line art in tinted layers, untinted shine and cast shadows, 15% larger sparkling eyes, wink/happy eyes, four brows drawn above the fringe, five mouths. New Velvet bodice/choker/rose, Carnival ruff, twin buns, long flowing hair, painted backgrounds. Three looks plus six expressions. Iterated by eye with a new headless renderer (tools/keeper_review_raster.gd) that composes layers like the game; fixed plank-like locks, visible fringe roots, locks covering eyes and the ruff shape along the way. tests/keeper_pilot_v2_test.gd (375 checks) guards the swap contract. Live game unchanged.
+
 ## December 8, 2026 — Keeper Sketchbook passes on the phone
 
 Signing reached from Claude via -SigningDirectory outside the sandbox (fingerprint verified, never regenerated). QA21 installed over QA20 with exact hashes and performed the actual device v2→v3 commit with an exact `.v2-original`. Device-driver fixes (scroll-settle taps, Home preamble, rerunnable from v3, genuine dirty edit, correct backup expectation) were test bugs only. Added Surprise me (random owned look, undoable), live name heading and wrapping labels. Found each portrait re-parsed keeper_portraits.json; sharing the parse cut a 64-Keeper Sketchbook build from 253 to 147 ms on the host. The new timing review previously hung because one review look wears the locked keepsake. QA22 updated over QA21 with exact retention, then passed all 27 real-tap Sketchbook checks end to end. Sampled PSS 227.5 MiB before → 251.5 editor → 243.9 room portrait → 236.2 restored over 428 s (sparse samples, not GPU/thermal/leak certification).
