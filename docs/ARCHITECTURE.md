@@ -17,3 +17,7 @@ Version 1 is the first schema; no older shipped migration exists. Any future mig
 Tests instantiate RefCounted domain classes without presentation. Rendered smoke tests use the actual main scene and separate test save names. No test should use the live `moonburrow.json` path.
 
 Visual feedback runs after actions resolve and save. New layouts invalidate pending callbacks; targets are looked up within their own recipe/decor cards after layout and scroll settle. The effects layer ignores input and stops transient work for reduced motion. Familiar bounce uses the recorded layout origin and replaces an active interaction tween, preventing repeated taps from drifting its position.
+
+## Replaceable artwork and mystery rendering
+
+MoonUI.image has an optional presentation-only silhouette flag. Unknown journal/profile art gets a native ShaderMaterial using scripts/ui/silhouette.gdshader; it substitutes a uniform RGB color while retaining the incoming fragment alpha (source coverage plus inherited opacity). Discovered art receives no material. The shader does not participate in discovery rules, state or saves and adds no raster texture. Source art/portrait paths remain independent catalogue fields, currently sharing each familiar's PNG. See ART_DIRECTION.md for dimensions, center pivots, slot attachment boxes and rendering conventions. Audio's current two players and missing independent ambience path/control are documented in AUDIO_DIRECTION.md; do not describe that requirement as already implemented.

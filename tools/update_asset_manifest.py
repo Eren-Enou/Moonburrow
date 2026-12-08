@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,struct
+import json,struct,hashlib
 D=json.loads(Path('content/catalog.json').read_text(encoding='utf8'))
 ingredient_art=json.loads(Path('docs/ingredient_art_prompts.json').read_text(encoding='utf8'))
 offering_art=json.loads(Path('docs/offering_art_prompts.json').read_text(encoding='utf8'))
@@ -13,10 +13,20 @@ if manifest.exists():
   if not line.startswith('| '):continue
   columns=[value.strip() for value in line.strip().strip('|').split('|')]
   if len(columns)==11:previous_approvals[(columns[0],columns[6])]=columns[10]
+# Recorded provisional approvals are scoped to the exact reviewed source bytes.
+scoped_approvals={}
+approval_records=Path('docs/art_approvals.json')
+if approval_records.exists():
+ for record in json.loads(approval_records.read_text(encoding='utf8'))['approvals']:
+  for asset in record['assets']:
+   path=Path(asset['path'].removeprefix('res://'))
+   unchanged=path.exists() and hashlib.sha256(path.read_bytes()).hexdigest()==asset['sha256']
+   scoped_approvals[(asset['id'],asset['path'])]=record['approval_status'] if unchanged else 'Source changed; provisional review superseded; final release pending'
 style='Original gothic-cute celestial storybook gouache, delicate plum ink, midnight/plum/amethyst/moss/rose/moon-gold/ivory palette; darker Gothic architectural mood approved as direction, not final image approval. Clear mobile silhouette, no text, no logos, no watermark.'
 rows=[]
 def add(id,cat,desc,use,size,alpha,path,prompt,status='Prompt prepared',approval='Pending',ref='Darker sanctuary candidate v2; shared style'):
- if approval=='Pending':approval=previous_approvals.get((id,path),approval)
+ if (id,path) in scoped_approvals:approval=scoped_approvals[(id,path)]
+ elif approval=='Pending':approval=previous_approvals.get((id,path),approval)
  rows.append([id,cat,desc,use,size,alpha,path,prompt,ref,status,approval])
 add('env_burrow','Environment','Dark moonlit Gothic burrow interior','Home','1080x1200','No',D['presentation']['environment'],'Exact prompt: art_generation_prompts.json environment_v2_prompt','Generated / imported; desktop composition checked; final approval pending')
 def add_support(id,category,description,use,alpha,path):
@@ -27,7 +37,7 @@ def add_support(id,category,description,use,alpha,path):
 add_support('env_wilds','Environment','Moonlit Astral Wilds foraging clearing','Forage background','No',D['presentation']['forage_environment'])
 add_support('env_altar','Environment','Quiet candlelit summoning alcove','Discovery stage','No',D['presentation']['discovery_environment'])
 for f in D['familiars']:
- add('familiar_'+f['id'],'Familiar',f['description'],'Home / discovery / Grimoire','512x512 import; source 1254x1254','Yes',f['art'],'Exact prompt: art_generation_prompts.json '+f['id']+'_prompt','Generated / imported; alpha corners and desktop composition checked; final edge/readability review pending')
+ add('familiar_'+f['id'],'Familiar',f['description'],'Home / discovery / Grimoire','512x512 import; source 1254x1254','Yes',f['art'],'Exact prompt: art_generation_prompts.json '+f['id']+'_prompt','Generated / imported; alpha and desktop composition checked; all-eight design review provisional; phone edge/readability and final release pending')
 for i in D['ingredients']:
  asset_id='ingredient_'+i['id'];record=ingredient_art.get('assets',{}).get(asset_id,{})
  if record and record['path']==i['art']:
@@ -57,7 +67,8 @@ for id in ['home','forage','craft','grimoire','decor','settings']:
 add('music_refuge','Audio','Moonlit Refuge: original 80-second sanctuary waltz candidate','Background music','22050Hz mono PCM16 source; QOA import','N/A','assets/audio/music/moonlit-refuge-v2.wav','Original 32-bar score at 72 BPM in 3/4; music box, organ, pluck and bass; tools/create_sanctuary_music.py; no external samples','Integrated v2 candidate; source headroom/join/coverage and decoded playback/pause/wrap pass; final mix/device listening pending',ref='Developer: Continue with this musical direction; direction approved, final approval pending')
 add('sfx_procedural','Audio','Six distinct original synthesized interaction cues','Interface/merge/craft/discovery/place/familiar','22050Hz mono PCM16','N/A','scripts/ui/audio.gd','Original sine-envelope tones; placement uses a soft octave harmonic and familiar greeting uses a short pitch glide; no external assets','Implemented; distinct-clip/headroom/mute/shutdown checks pass; listening review pending',ref='Original synthesis, no source samples')
 add('vfx_celestial','Procedural VFX','Six-star bursts, thin rings, Dust badges and short transitions','Merge/craft/placement/rewards/navigation','Native design-space geometry; no texture','Yes','scripts/ui/effects.gd','Original Godot geometry and tweens; three concurrent groups maximum, passive input, reduced-motion bypass; no raster generation','Implemented; responsive action/cancellation/reduced-motion tests pass; human motion review pending',ref='Original native geometry, no external assets')
-text='# Asset manifest\n\n'+style+'\n\nArtwork approval is recorded per row. Generation or importing does not imply final approval. Original SVG assets are kept for comparison and fallback. The initial lighter burrow candidate `assets/environments/burrow-painted-v1.png` is archived after the user requested darker/more gothic; v2 is active. Generated images use the built-in image_gen tool, exact prompts in [art_generation_prompts.json](art_generation_prompts.json), [ingredient_art_prompts.json](ingredient_art_prompts.json), [offering_art_prompts.json](offering_art_prompts.json), [decoration_art_prompts.json](decoration_art_prompts.json), and [supporting_art_prompts.json](supporting_art_prompts.json). Source files are retained at project paths.\n\nReference sizes define intended use; Godot import size limits can reduce runtime resolution. Transparent PNGs must pass alpha and in-game edge/readability inspection before final approval. Do not silently promote imported candidates to final assets. Ingredient, offering, decoration and supporting-art generation/integration records are in their corresponding prompt JSON files; regenerating this manifest preserves existing human approvals only when both asset ID and path are unchanged.\n\n'
+add('ui_silhouette','UI shader','Uniform outline mask for undiscovered familiar portraits','Grimoire / unknown profiles','Reuses source texture alpha; no new texture','Yes','scripts/ui/silhouette.gdshader','Original native CanvasItem shader; replace RGB with #62516F while preserving texture/inherited alpha','Integrated; rendered interior-color checks and mystery/profile workflows pass; Android GPU review pending',ref='Native shader; provisional source artwork remains replaceable and unchanged')
+text='# Asset manifest\n\n'+style+'\n\nAll current art/audio/direction approvals are provisional for development and integration, not final release approval. Routine creative iteration is autonomous within the established aesthetic. Exact feedback and source hashes are in art_approvals.json; recorded approvals are not carried across changed source bytes. See ART_DIRECTION.md and AUDIO_DIRECTION.md for production conventions. Generation or importing does not imply final approval. Original SVG assets are kept for comparison and fallback. The initial lighter burrow candidate `assets/environments/burrow-painted-v1.png` is archived after the user requested darker/more gothic; v2 is active. Generated images use the built-in image_gen tool, exact prompts in [art_generation_prompts.json](art_generation_prompts.json), [ingredient_art_prompts.json](ingredient_art_prompts.json), [offering_art_prompts.json](offering_art_prompts.json), [decoration_art_prompts.json](decoration_art_prompts.json), and [supporting_art_prompts.json](supporting_art_prompts.json). Source files are retained at project paths.\n\nReference sizes define intended use; Godot import size limits can reduce runtime resolution. Transparent PNGs must pass alpha and in-game edge/readability inspection before final approval. Do not silently promote imported candidates to final assets. Ingredient, offering, decoration and supporting-art generation/integration records are in their corresponding prompt JSON files; regenerating this manifest preserves existing human approvals only when both asset ID and path are unchanged.\n\n'
 text+='| Asset ID | Category | Description | Use | Required dimensions | Transparency | Path | Generation prompt | Visual reference | Implementation status | Approval |\n'
 text+='|'+'---|'*11+'\n'
 for row in rows:text+='| '+' | '.join(str(v).replace('|','/') for v in row)+' |\n'

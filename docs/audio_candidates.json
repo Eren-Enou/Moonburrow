@@ -21,7 +21,12 @@
     "meter": "3/4",
     "bars": 32,
     "note_events": 285,
-    "instruments": ["Additive music box", "Soft organ", "Plucked accompaniment", "Bass"],
+    "instruments": [
+      "Additive music box",
+      "Soft organ",
+      "Plucked accompaniment",
+      "Bass"
+    ],
     "composition": "Original D minor A/A-variation/B/A-return sanctuary waltz; dominant resolves across loop",
     "loop_rendering": "Finite note releases and three quiet delay taps accumulate circularly; starts near a zero crossing; no global fade",
     "external_samples": false,
@@ -37,9 +42,10 @@
       "date": "2026-12-07",
       "question": "How does this sanctuary music candidate fit Moonburrow’s darker gothic direction?",
       "answer": "Continue with this musical direction",
-      "interpretation": "Direction approved; does not establish final mix or physical-device listening approval"
+      "interpretation": "Provisional direction approval for development/integration; not final release or physical-device mix/loop approval."
     },
     "status": "Integrated candidate; final mix and phone listening pending",
     "final_approval": "Pending"
-  }
+  },
+  "approval_policy": "All art/audio/direction approvals are provisional development/integration approvals; final release listening and Android evaluation remain pending."
 }

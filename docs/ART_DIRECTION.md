@@ -1,0 +1,68 @@
+# Moonburrow art direction and rendering conventions
+
+All current artwork, audio and direction approvals are **provisional for development/integration**, not final release approval. Routine creative decisions proceed autonomously within the established aesthetic; request input for a fundamental direction change. Revisit assets through actual gameplay and physical Android testing. Exact historical feedback and reviewed source hashes remain in art_approvals.json; later provisional policy governs their interpretation.
+
+Moonburrow combines gothic-cute celestial cottagecore with original expressive rabbit familiars. The sanctuary should feel dark, intimate and inviting: pointed arches, moonlight, warm candles, lace, antique metal, mushrooms, crystals and soft fabric. Keep characters appealing and a little strange. Avoid copied characters, modern product branding, harsh horror, clutter and lighting that obscures interaction targets.
+
+| Role | Color |
+|---|---|
+| Midnight | #201C2C |
+| Deep Plum | #362C44 |
+| Amethyst | #927BBF |
+| Moss | #819B83 |
+| Dusty Rose | #AC829E |
+| Moon Gold | #D6BA85 |
+| Ivory | #E9DFD0 |
+
+Painted art uses storybook gouache texture and delicate plum contours. Native UI uses the same palette, readable typography, dark text backing where needed and restrained gold highlights. Prefer clean silhouettes and attached details over floating particles baked into PNGs. Preserve transparency and inspect real composites; hidden colored RGB under alpha zero is not visible glow.
+
+## Source and reference ownership
+
+`content/catalog.json` owns familiar art/portrait, ingredient, offering, decoration and environment/title paths. Changing an image must not change saved IDs or gameplay logic. Current art/portrait for each familiar reference the same PNG; separate paths are supported. `project.godot` owns native boot/application icon, Android presets own launcher layers, and MoonUI owns the fallback emblem and mystery shader. Keep duplicated platform-specific references synchronized when changing those assets.
+
+Keep versioned PNG sources, SVG sources, import settings, exact image_gen prompts and discarded-variant decisions. See ASSET_MANIFEST.md and the corresponding *_art_prompts.json files. Original SVGs and earlier candidates remain for comparison. Generation is not final approval. Scoped provisional approval records are checked against source hashes when regenerating the manifest; changed bytes require a new review interpretation rather than inheriting acceptance.
+
+## Dimensions and display boxes
+
+Source dimensions are not gameplay constants. Import caps limit the longest edge, preserving aspect ratio; native display boxes use logical pixels and keep aspect centered. Current representative sources and uses are:
+
+| Asset | Current source | Import cap | Native presentation |
+|---|---|---:|---|
+| Eight familiars | 1254×1254 PNG | 512 | Home 118×118 × sanctuary_scale; journal 78×90; profile 240×260 |
+| Twelve ingredients | 1254×1254 PNG | 256 | Board icon max 64, tier badge separate; recipe icon 32×32 |
+| Eight offerings | 1254×1254 PNG | 256 | Cauldron art 112×112 |
+| Decorations | Versioned PNG, often 1536×1024; check manifest | 512 | Shop 96×96; room uses category slot box |
+| Home interior | 1189×1323 PNG | 1024 | Fitted within a room control using the 540×600 reference |
+| Forage scenery | 1122×1402 PNG | 1024 | Passive background beneath native board/UI |
+| Discovery altar | 1448×1086 PNG | 1024 | Passive stage behind separate familiar art |
+| Wordmark | 1774×887 PNG | 1024 | Intro and native boot, no forced wait |
+| Island opening art | 1024×1536 PNG | 1024 | Intro illustration |
+| Launcher SVG family | Legacy 512; adaptive 432 | Rasterized per platform density | Independent legacy/foreground/background/monochrome sources |
+
+Use the manifest and current file headers after replacing art. Keep original source pixels and Godot import settings in Git. Runtime image-memory estimates exclude the engine/UI/fonts and are not device profiles.
+
+## Pivots, attachment points and drawing order
+
+The project uses 540×960 logical portrait UI with expanding aspect, and a **540×600 room coordinate space**. `sanctuary_position` is a familiar's center; its actual top-left is room_origin + position × fit_scale − display_size / 2. `sanctuary_scale` adjusts its 118×118 display box. Layout sets the animation pivot to the display-box center and records its rest position. Breathing and bounce are procedural, cancelled/restored correctly on resize; reduced motion bypasses them.
+
+Decoration slots are the current runtime attachment points. Their stable IDs, compatible categories, center position, box size and z-order live in catalogue data. Current values are:
+
+| Slot | Center x,y | Box width,height | z |
+|---|---|---|---:|
+| wall | 270,165 | 180,140 | 0 |
+| shelf | 62,158 | 95,95 | 1 |
+| lighting | 474,247 | 90,90 | 1 |
+| botanical | 54,375 | 105,150 | 1 |
+| rug | 270,500 | 360,180 | 0 |
+| cushion | 437,546 | 115,82 | 1 |
+| floor | 60,550 | 90,90 | 12 |
+
+The catalogue is authoritative if these values change. Slots without an explicit box retain the legacy 100×100 × scale fallback. Familiar z-order is 3 + collection index; the floor keepsake is deliberately in front. Saved placements contain IDs, not pixels. Hats, bows, charms and other familiar accessories are currently painted into the PNG: **no skeletal or detachable accessory attachment points are implemented**. Future cosmetic layers must add documented anchors deliberately; do not infer imaginary bones or rewrite discovery/state for an art change.
+
+Preserve framing and transparent padding when replacing a sprite. Trimming or moving the subject within its canvas changes its apparent anchor. Adjust presentation data when necessary and recheck the complete roster, every compatible decoration slot and the smallest phone-shaped view.
+
+Unknown journal/profile portraits use a native uniform-color alpha mask (#62516F), preserving the existing outline and inherited opacity while hiding facial/fur colors. Discovered artwork is unfiltered. The shader adds no raster asset or gameplay state.
+
+## Review workflow
+
+`tools/create_art_review.gd -- familiars 0` (after Godot --script) renders current imported art and literal 64px references without player state. It can also show ingredients, recipes or decorations in pages of eight. It does not approve assets. Use rendered board/offering/decor/Grimoire reviews for actual contexts, source alpha audits for import budgets, and Android playtesting for readability, edge quality, composition and performance. Preserve source paths/parameters so iteration after phone testing stays independent from gameplay.

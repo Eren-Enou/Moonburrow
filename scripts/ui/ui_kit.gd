@@ -74,13 +74,17 @@ static func backed_label(text: String, size: int = 19, color: Color = GOLD) -> L
 	node.add_theme_stylebox_override("normal", text_backing())
 	return node
 
-static func image(path: String, dimensions: Vector2) -> TextureRect:
+static func image(path: String, dimensions: Vector2, silhouette: bool = false) -> TextureRect:
 	var node := TextureRect.new()
 	node.texture = texture(path)
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	node.custom_minimum_size = dimensions
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if silhouette:
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://scripts/ui/silhouette.gdshader")
+		node.material = material
 	return node
 
 static func texture(path: String) -> Texture2D:

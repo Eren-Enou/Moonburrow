@@ -1,4 +1,12 @@
-# Moonburrow 0.1.9 — a clearer next small wish
+# Moonburrow 0.1.10 — mysterious Grimoire silhouettes
+
+December 8, 2026. Development review build, Android code 11; save schema remains 1.
+
+- Unknown journal/profile portraits now use true single-color silhouettes instead of exposing facial/fur colors through dimming. Discovered artwork, lore, hints and rewards are unchanged.
+- All-eight design feedback and previous approvals are explicitly provisional for development/integration. Routine creative decisions proceed autonomously; source hashes, generators, rendering/attachment conventions and audio direction are documented. Independent ambience control remains the next unfinished audio requirement.
+- 64 found/unknown profile views pass source and exported-Windows rendering, with pixel checks, saved NEW acknowledgements and scrolling/close behavior. Headless regression, 20-layout smoke, 150 effects checks and both APK signature/resource audits pass. Android GPU/readability and final release evaluation remain open.
+
+## Moonburrow 0.1.9 — a clearer next small wish
 
 December 7, 2026. Development review build, Android code 10; save schema remains 1.
 

@@ -576,9 +576,7 @@ func grimoire_screen() -> void:
 		var card := MoonUI.card(content)
 		var row := HBoxContainer.new()
 		card.add_child(row)
-		var art := MoonUI.image(familiar.portrait, Vector2(78, 90))
-		if not found:
-			art.modulate = Color(0.16, 0.13, 0.21, 0.8)
+		var art := MoonUI.image(familiar.portrait, Vector2(78, 90), not found)
 		row.add_child(art)
 		var text := VBoxContainer.new()
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -727,9 +725,7 @@ func show_profile(id: String) -> void:
 		store.save(state)
 		show_page("Grimoire", true)
 	var box := dialog(familiar.name if found else "A whisper in the margins")
-	var art := MoonUI.image(familiar.portrait, Vector2(240, 260))
-	if not found:
-		art.modulate = Color(0.16, 0.13, 0.21, 0.8)
+	var art := MoonUI.image(familiar.portrait, Vector2(240, 260), not found)
 	box.add_child(art)
 	if found:
 		box.add_child(MoonUI.label(familiar.affinity + " · " + familiar.rarity + " · " + familiar.species.capitalize(), 20, MoonUI.GOLD))

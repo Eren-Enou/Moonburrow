@@ -4,7 +4,7 @@
       "date": "2026-12-07",
       "question": "Do you approve these four decoration designs—the lace curtain, velvet cushion, cloud pillow and patchwork rug—for Moonburrow? Phone readability remains a separate check.",
       "answer": "Approve these four designs",
-      "scope": "Design approval for exactly these four active source files. Physical Android readability remains pending. Other art is not approved by this response.",
+      "scope": "Provisional development/integration approval for exactly these source files; final release and physical Android readability remain pending.",
       "preview": "Native imported-texture contact sheet: test-results/Decoration-alpha-backings.png (generated/ignored)",
       "assets": [
         {
@@ -27,7 +27,59 @@
           "path": "res://assets/decorations/patchwork_rug-painted-v1.png",
           "sha256": "73a125aa50d85b3d34019fcea9c780abf8a2c40c15314a929b8a73ce8c0b66cc"
         }
+      ],
+      "approval_status": "Provisional development/integration approval; final release pending"
+    },
+    {
+      "date": "2026-12-07",
+      "question": "Do you approve the eight familiar designs shown above—Button, Morel, Hex, Wisp, Selene, Cinder, Velvet and Nyx? Physical-phone readability remains a separate check.",
+      "answer": "Approve all eight designs",
+      "approval_status": "Provisional development/integration approval; final release pending",
+      "scope": "Provisional development/integration design approval only, under the subsequent global clarification; no final release approval. Art and portrait paths currently reference the same source files.",
+      "preview": "Native imported-art contact sheet test-results/Art-review-familiars-0.png, large/64px views",
+      "assets": [
+        {
+          "id": "familiar_button",
+          "path": "res://assets/familiars/button-painted-v1.png",
+          "sha256": "c95ad87939932b608b8deb37cb2c709abd75c37403357e518f2588a222935fb6"
+        },
+        {
+          "id": "familiar_morel",
+          "path": "res://assets/familiars/morel-painted-v1.png",
+          "sha256": "1d29715117a73682e064a01698914b22ce95672e9273e4db5555a66226400515"
+        },
+        {
+          "id": "familiar_hex",
+          "path": "res://assets/familiars/hex-painted-v1.png",
+          "sha256": "5eda7d586efe289e5cc1ff609830b93e5c352e9a2e5c557297c0af68b4fbb7a3"
+        },
+        {
+          "id": "familiar_wisp",
+          "path": "res://assets/familiars/wisp-painted-v1.png",
+          "sha256": "990e10278f1df6a9b26a555544aade1ab9c9bf11a333ae68fee8293a86f96c38"
+        },
+        {
+          "id": "familiar_selene",
+          "path": "res://assets/familiars/selene-painted-v1.png",
+          "sha256": "a52e4cc50bb274f3d997fba14d092d0a1866d861a44d843b83e1f35f75183975"
+        },
+        {
+          "id": "familiar_cinder",
+          "path": "res://assets/familiars/cinder-painted-v1.png",
+          "sha256": "84e19648ebc25d58c42c564ff15f59c43469913097281d8982eb71e74112add6"
+        },
+        {
+          "id": "familiar_velvet",
+          "path": "res://assets/familiars/velvet-painted-v1.png",
+          "sha256": "555844152c9f58d965f8bfbfd8acb178e42f6d8b559837553b48ae649d17e221"
+        },
+        {
+          "id": "familiar_nyx",
+          "path": "res://assets/familiars/nyx-painted-v1.png",
+          "sha256": "505ba41103483faa968fc9707a089a98ad9d7f42e6c2129d34bbe13db8d186a2"
+        }
       ]
     }
-  ]
+  ],
+  "policy": "All current artwork/audio/direction approvals are provisional for development and integration, not final release approval. Routine creative decisions proceed autonomously within the established aesthetic."
 }

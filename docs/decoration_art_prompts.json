@@ -86,8 +86,8 @@
     "decor_black_lace_curtain": {
       "path": "res://assets/decorations/black_lace_curtain-painted-v1.png",
       "prompt_key": "black_lace_curtain_prompt",
-      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
-      "approval_status": "Design approved 2026-12-07; phone readability pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; provisionally reviewed for development/integration",
+      "approval_status": "Provisional development/integration approval; final release pending"
     },
     "decor_skull_candle": {
       "path": "res://assets/decorations/skull_candle-painted-v1.png",
@@ -98,14 +98,14 @@
     "decor_velvet_cushion": {
       "path": "res://assets/decorations/velvet_cushion-painted-v1.png",
       "prompt_key": "velvet_cushion_prompt",
-      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
-      "approval_status": "Design approved 2026-12-07; phone readability pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; provisionally reviewed for development/integration",
+      "approval_status": "Provisional development/integration approval; final release pending"
     },
     "decor_cloud_pillow": {
       "path": "res://assets/decorations/cloud_pillow-painted-v1.png",
       "prompt_key": "cloud_pillow_prompt",
-      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
-      "approval_status": "Design approved 2026-12-07; phone readability pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; provisionally reviewed for development/integration",
+      "approval_status": "Provisional development/integration approval; final release pending"
     },
     "decor_dreamcatcher": {
       "path": "res://assets/decorations/dreamcatcher-painted-v2.png",
@@ -122,8 +122,8 @@
     "decor_patchwork_rug": {
       "path": "res://assets/decorations/patchwork_rug-painted-v1.png",
       "prompt_key": "patchwork_rug_prompt",
-      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; developer design approved",
-      "approval_status": "Design approved 2026-12-07; phone readability pending"
+      "implementation_status": "Original retained; native contrasting-backing alpha review and four-size purchase/place/remove pass; provisionally reviewed for development/integration",
+      "approval_status": "Provisional development/integration approval; final release pending"
     },
     "decor_rabbit_plush": {
       "path": "res://assets/decorations/rabbit_plush-painted-v1.png",
@@ -138,7 +138,7 @@
       "approval_status": "Pending"
     }
   },
-  "notes": "All original candidates retained. Dreamcatcher v2 is active. Earlier claims of broad visible halos on the curtain, velvet/cloud cushions and patchwork rug were based on source previews; actual alpha and native imported composites show exterior glow RGB is hidden by zero alpha at inspected probes. Four designs were approved by the developer on 2026-12-07. Native 16-background/93-check and four-size in-game reviews are documented separately from final phone readability.",
+  "notes": "All original candidates retained. Dreamcatcher v2 is active. Earlier claims of broad visible halos on the curtain, velvet/cloud cushions and patchwork rug were based on source previews; actual alpha and native imported composites show exterior glow RGB is hidden by zero alpha at inspected probes. Four designs were approved by the developer on 2026-12-07. Native 16-background/93-check and four-size in-game reviews are documented separately from final phone readability. All approvals are provisional development/integration approvals under the developer’s later clarification, not final release acceptance. Routine aesthetic iteration is autonomous.",
   "edit_inputs": {
     "black_lace_curtain_cutout_v2_prompt": [
       "res://assets/decorations/black_lace_curtain-painted-v1.png"
