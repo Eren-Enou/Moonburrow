@@ -31,6 +31,9 @@ var personalization: Dictionary = {}
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	# Mobile Back otherwise quits at SceneTree level before our overlay/page
+	# navigation can keep the app open. Window-close policy is separate.
+	get_tree().quit_on_go_back = false
 	smoke_test = OS.is_debug_build() and "--smoke-test" in OS.get_cmdline_user_args()
 	if smoke_test:
 		save_path = "user://test-packaged-smoke.json"
