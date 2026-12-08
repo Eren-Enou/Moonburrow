@@ -1,5 +1,11 @@
 # Expanded save and migration plan
 
+## Amended Keeper requirements — next migration, not implemented
+
+Actual QA18 now contains schema2 animal designs and a display; main remains complete schema1. Preserve both genuine sources. Next Keeper schema should add separate atelier.keeper_designs/portrait_displays and optional bounded notes through explicit v1→v2→v3 transforms; do not reinterpret atelier.designs or existing guest references. Keep atelier.unlocked as the canonical entitlement set, validated against actual content, with separate profile-specific art IDs mapping to shared entitlements where appropriate. Avoid duplicate writable ownership/maps.
+
+VERSION remains2 until the next source-version validators/fixtures/transforms are ready. Direct v1→v3 performs no intermediate disk write and retains exact v1 bytes; actual v2→v3 retains a separate exact immutable v2 source backup. Preserve original migration backups across later saves, all old animal records/revisions/projects/resident preferences and every authored/economic field. Keep future/corrupt and failed-candidate protections. Distinct keeper draft/profile/path must never reinterpret or overwrite an old animal draft. Detailed priorities/contracts: HUMANOID_ATELIER_PLAN.md. This is not a claimed v3 implementation or phone test.
+
 **Approved migration plan; domain implementation in progress.** Source now uses schema 2 with explicit validated v1 loading and immutable .v1-original preservation before the first committed replacement. The installed 0.1.13 phone builds remain schema 1; no native migration claim yet. Migration and Atelier command tests accompany this change. Whole-slice/device acceptance below remains required.
 
 ## Protect the actual baseline

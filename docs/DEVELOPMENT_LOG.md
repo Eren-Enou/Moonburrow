@@ -1,5 +1,11 @@
 # Development log
 
+## December 8, 2026 — Humanoid-primary creative amendment reconciled
+
+Archived the developer's full amendment with supplied-byte hash in PERSONAL_ART_DIRECTION.md. It supersedes rabbit-first creator/deferred-human scope while retaining animals. Updated shared agent instructions/current goal/authorized goal, portrait-specific contracts, architecture/migration strategy, art production/review gate, acceptance and Christmas priorities. Detailed reuse/risks/sequence are in HUMANOID_ATELIER_PLAN.md. Established fixed checkpoint/atelier-reusable-foundation-0.2.1 at 0fedc62 for scoped native/host evidence, retaining the original-alpha tag. Main remains complete schema1 and QA18 retains two synthetic schema2 animal designs; both apps stopped. Next: a small coordinated original humanoid portrait/composition pilot, then shared record/draft integration and explicit v1/v2 migration. No major architecture rewrite, human art generation/approval or mass batch has occurred.
+
+Documentation validation: supplied amendment identity/newline-normalized full archive, 70 local Markdown links, correct active/fixed branches and untouched canonical v2/v3/v4 source archives passed; git diff whitespace check clean. No runtime change in this reconciliation commit, so earlier host/device evidence remains scoped to the animal checkpoint.
+
 ## December 8, 2026 — Safe physical checkpoint before humanoid amendment
 
 0.2.1 QA18 built/audited/installed over QA17 with exact committed v1 retention and unfinished draft intact. Real inputs resumed and saved PilotLop, previewed/removed a locked part, duplicated/edited the second silhouette independently, linked the first design to the sanctuary and restored whole committed state after Home/force-stop/cold launch. Eleven assertions pass; exact original v1 backup and full legacy semantic projection match, main complete save remains byte-identical and both apps stopped. Actual phone captures inspected. ANDROID_QA.md/BUILD_VERIFICATION.md record hashes and unverified cases. The incoming humanoid-primary amendment now redirects the next creative milestone; existing animal work remains a reusable complementary system, not discarded or misrepresented as humanoid acceptance.

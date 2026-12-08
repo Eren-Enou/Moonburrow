@@ -1,5 +1,7 @@
 # Moonburrow
 
+**Latest governing creative amendment:** read docs/ATELIER_CREATIVE_AMENDMENT.md and HUMANOID_ATELIER_PLAN.md before older rabbit-first plans. Humanoid shoulder-up Keeper Creation is the primary Atelier system; Familiar Creation remains distinct and complementary. The amendment supersedes v4's deferred-humanoid/release scope decisions. Preserve the implemented animal creator and all authored progress. Routine engineering/pilot work is authorized; coordinated humanoid art must be reviewed before mass component production. Do not resume animal catalogue expansion as the primary goal or force human anatomy into the rabbit frame.
+
 Build Moonburrow as an offline personal creative animal sanctuary for December 25, 2026, preserving its validated merge/familiar foundation. Read docs/CURRENT_GOAL.md, AGENT_HANDOFF.md, DEVELOPMENT_PLAN.md, DEVELOPMENT_LOG.md, PERSONAL_DESIGN_BIBLE_v4.md and EXPANSION_RECONCILIATION.md before continuing; CLAUDE.md is the alternate-agent entry point. Original requirements remain in docs/ORIGINAL_REQUEST_PART_*.txt; canonical personal art archives are indexed in docs/PERSONAL_ART_DIRECTION.md.
 
 - Godot 4.5.2 standard, typed GDScript, native 2D and Control UI, portrait. No runtime network dependencies.

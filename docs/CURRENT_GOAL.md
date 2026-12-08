@@ -2,41 +2,43 @@
 development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
+creative_amendment: humanoid-primary-2026-12-08
 ---
 
-# Current goal — connected Keeper's Atelier
+# Current goal — primary humanoid Keeper Creation
 
-The developer reviewed the repository, original-alpha baseline, 0.1.13 evidence and seven expanded planning documents, and approved the general architecture/sequence on December 8. Proceed with [NEXT_DEVELOPMENT_GOAL.md](NEXT_DEVELOPMENT_GOAL.md); that approval gate is closed. This does not approve final gift assets or cockatiel inclusion.
+The developer's [Atelier amendment](ATELIER_CREATIVE_AMENDMENT.md) supersedes earlier rabbit-first/deferred-humanoid decisions. Read it with [reconciliation](HUMANOID_ATELIER_PLAN.md), NEXT_DEVELOPMENT_GOAL.md, AGENTS.md and AGENT_HANDOFF.md. General engineering is authorized; the specific coordinated humanoid art direction must be reviewed before mass component production. Do not ask again for routine roadmap approval or silently substitute animal recoloring for this objective.
 
-Resume from **origin/feat/keepers-atelier**, not main. Before edits, fetch, inspect branch/status, read AGENTS/CLAUDE/handoff and claim the exclusive agent session. Latest validated playable predecessor: fix/familiar-unlock-guidance at c1f4128 (0.1.13, main code 14, QA code 15). Original tag baseline/original-alpha-0.1.12 remains protected at 8dcbdb5. See [build verification](BUILD_VERIFICATION.md) and [live handoff](AGENT_HANDOFF.md).
+Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline tag baseline/original-alpha-0.1.12 and known-good artifacts remain protected. Source e80cf46 implements the complementary animal creator; physical evidence commit 0fedc62 records QA18's safe engineering checkpoint. Neither is a humanoid creator. Main phone remains the complete original 0.1.13/schema1 save; isolated permanent-key QA18 is schema2 with two synthetic animal designs. Both apps were stopped at the checkpoint.
 
-## Ordered completion criteria
+## Completed reusable work
 
-- [x] Preserve validated original game, complete phone save/fixtures and known-good build identities.
-- [x] Receive expanded roadmap approval, preserving separate personal-content gates.
-- [x] Establish and validate cross-agent handoff/exclusive-session infrastructure before substantial implementation (36 host tests/full headless pass).
-- [ ] Prove a cohesive layered pilot: upright/lop bodies, six starter colors, solid/split coats, several eyes, four starter accessories and one earned compatible part.
-- [ ] Implement explicit original-byte-safe migration and durable candidate commits; preserve every actual legacy field/reward and future/corrupt protection.
+- [x] Approved original expansion, cross-agent CLAUDE/handoff/goal documents and exclusive writer/device lease.
+- [x] Central replaceable animal layers, independent materials, stable instances and durable candidate commits.
+- [x] Host-tested library/edit/duplicate/delete, Undo/Cancel/recovery, acquisition/project/display and optional cat source.
+- [x] Actual QA18 APK-retained draft, locked preview, v1-to-v2 commit/exact original backup, independent animal duplication/edit, linked display and whole-state force-stop restore; complete main bytes untouched.
+- [x] Safely checkpoint active phone work before the new primary direction.
 
-Domain checkpoint: schema2 migration/durable commands implemented and host-validated (44 new checks, full suite). Keep the migration item open until the actual phone update passes. Layered pilot is pushed at 0800239; editor and connected runtime still pending.
+Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality and matched performance remain partial, as recorded in ANDROID_QA.md. Preserve functioning code and those limitations; do not spend the next cycle expanding the animal catalogue ahead of the portrait pilot.
 
-Connected source checkpoint: 0.2.0 now implements the editor/library, Undo/reset/dirty navigation, separate recovery draft, earned project/crafting, linked display and optional cat. Headless asset32/state44/UI18/resident10 plus 37 host guards pass. Desktop UI inspected. Keep native lifecycle/migration/performance and human creative acceptance open; next work is actual QA/main Android updates without losing existing progress.
-- [ ] Deliver independent named designs, gallery, edit/save, deep-copy duplication, confirmed deletion, Undo/reset/Cancel and interrupted-draft recovery.
-- [ ] Connect normal crafting-based permanent unlock, optional pinned project and sanctuary display, without repurchase or artificial repetition.
-- [ ] Add one bounded original animal resident behavior with eligible anchors, pause/reduced motion and visibility/sound controls.
-- [ ] Prove the complete acquire → create → display loop through actual phone controls, keyboard/Back/lifecycle/update/save cases and matched performance measurements.
-- [ ] Prepare a stable human review build and complete creative-session review before large content scaling.
+## Active ordered objectives
 
-These are one connected slice, not permission to stop at a recolor mockup or disconnected domain prototype. Keep runnable incremental checkpoints. Preserve authored discoveries separately from custom designs and residents; do not retrofit all baked familiar art or rewrite working systems unnecessarily.
+- [x] Reconcile amendment throughout shared instructions, contracts, architecture, saves, assets, roadmap and acceptance.
+- [ ] Establish a distinct original shoulder-up Keeper portrait base/compositor with data-defined layers/overrides, profile-specific anatomy and actual measured art anchors.
+- [ ] Produce a small coordinated pilot: meaningful hair silhouettes/front/rear/fringe choices, primary/secondary masks, independent eyes/expressions/skin, several outfits/accessories/fantasy options/backgrounds. Preserve editable source/provenance; no private art/photo copying.
+- [ ] Present assembled contact sheet, layer/alignment and literal phone previews; obtain coordinated art-direction review before mass production. Keep this gate pending until actual feedback.
+- [ ] Extend shared record/draft/ownership infrastructure incrementally; keep animal and Keeper appearance contracts distinct. Implement explicit v1/v2 migration and exact source backups before VERSION changes.
+- [ ] Deliver primary Keeper editor/Sketchbook with independent A/B characters, optional notes, live preview, Undo/Cancel/recovery, edit/duplicate/confirmed delete and generated portrait previews.
+- [ ] Connect one permanently earned reusable cosmetic and an appropriate framed sanctuary portrait display, preserving authored discoveries, decor and animal guest references.
+- [ ] Prove actual Moto G touch/keyboard/scroll/Back, layer/color isolation, repeated edits/thumbnails, lifecycle/process death, v1/v2 updates and measured memory/frame behavior; preserve offline operation.
+- [ ] Provide a stable playable review build and human creative session, then expand coordinated content when it adds value safely.
 
-## Scope and schedule
+## Scope and release gates
 
-Christmas counts in DEVELOPMENT_PLAN.md are conservative initial targets, **not hard ceilings**. Additional content is encouraged after systems validate and demonstrate meaningful creative value, provided quality, save compatibility and the schedule remain sound. Never extend duration through inflated recipe costs, energy, timers, chores or punitive absence. Several-hour enjoyment requires actual human evidence.
+The portrait creator is the primary creative system. Familiar Creation remains complementary; the authored rabbit collection remains intact. Generous free personal expression comes first; no gender locks, scoring/rarity of creations, per-equip cost or resource grind. Christmas content quantities are flexible starting targets, not ceilings or acceptance substitutes.
 
-December 20 feature freeze; December 21–23 human/regression play; December 24 final preparation; December 25 intended gift. Prioritize the complete expressive slice and protect QA time. No final release until actual acceptance, signing recovery and shipping-package requirements pass.
+Prioritize a smaller coherent, enjoyable portrait creator over broad inconsistent parts. Defer full-body humanoids/physics, extensive outfits/personality/companion assignment, export/import/freehand tools, many regions/rooms/species and mass collections. Preserve Dec20 freeze, Dec21–23 human/regression, Dec24 preparation and Dec25 gift. Human enjoyment/art/audio/haptics/readability, portable signing recovery and actual shipping-package acceptance remain open.
 
-Cockatiel is high priority but stays absent/disabled in the gift until individual approval of its actual art, animations and introduction. Preserve honest provenance; do not copy personal photographs/artwork. Routine reviewed-direction decisions need no individual approval.
+Cockatiel stays absent/disabled until individual approval of actual artwork, animation and introduction. All general creative approvals remain provisional integration approvals. No main merge, destructive Git/device action or shared-history rewrite is authorized.
 
-## Checkpoint discipline
-
-Keep this completion list synchronized with implemented evidence. Record current branch, exact commits, tests and artifacts in AGENT_HANDOFF.md at each coherent milestone. A green unit suite is not phone/human acceptance. No unauthorized main merge, force push or destructive recovery. The broader gift objective remains active beyond this slice.
+Maintain incremental validated commits/pushes and current handoff. Hold the exclusive lease while writing/using ADB; at a real handoff stop owned work, checkpoint/push, release and confirm held=false. The broader gift goal remains active beyond this milestone.

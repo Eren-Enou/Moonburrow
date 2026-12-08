@@ -1,5 +1,9 @@
 # Personal direction sources and authority
 
+**Latest authority:** the December 8 [Keeper's Atelier amendment](ATELIER_CREATIVE_AMENDMENT.md) supersedes conflicting v4 decisions, particularly rabbit-first customization and post-Christmas humanoids. Humanoid shoulder-up Keeper Creation is primary; Familiar Creation remains complementary. [HUMANOID_ATELIER_PLAN.md](HUMANOID_ATELIER_PLAN.md) reconciles implementation and priorities. Preserve the canonical v2/v3/v4 archives unchanged. Coordinated humanoid art review precedes mass production; the separate cockatiel gate remains.
+
+The supplied amendment is archived in full (canonical Git text may normalize newlines). SHA-256 of supplied bytes: c690ddfed64c94443e1c66d26f99af20e4838146c8c56aca11ff9c60a376847f. No personal artwork/photos were supplied or imported by this amendment.
+
 The December 8 expanded-direction request makes v4 the governing proposed design direction. The reviewed implementation plan in EXPANSION_RECONCILIATION.md/DEVELOPMENT_PLAN.md must distinguish current code from proposals. The developer completed roadmap review on December 8 and authorized the connected Atelier slice. Preserve functioning systems and prove the representative pilot/creative value before broad asset growth. Ordinary implementation/creative choices within the reviewed direction remain autonomous. Cockatiel inclusion in the gift requires individual developer approval of its candidate, behavior and introduction; otherwise it stays disabled/absent.
 
 ## Supplied documents read in full
@@ -23,4 +27,4 @@ The archives contain generalized motifs and developer-reported interests, not im
 - Keep authored familiar IDs/progression, custom design instances and optional residents distinct. No custom-design duplication may mint discovery rewards.
 - Confirmed bird concept/markings do not constitute final approval to enable its release appearance or invitation. Use the neutral brief in v4§7 and the dedicated review gate.
 
-The source documents' ready-to-use /goal is not automatically executed. NEXT_DEVELOPMENT_GOAL.md is the reconciled proposal for the next cycle, pending the required roadmap review.
+The historical source documents' ready-to-use goals are not separately executed. NEXT_DEVELOPMENT_GOAL.md is now the authorized, amended humanoid-primary cycle. The earlier general roadmap review is complete; only the actual coordinated art-direction/mass-production gate and separate release gates remain.

@@ -1,6 +1,19 @@
 # Keeper's Atelier contracts
 
-**Approved design direction; not implemented yet.** Roadmap review is complete; implement incrementally with evidence. These boundaries extend Godot 4.5.2 and the existing domain/state pattern; filenames and exact limits may change with evidence. Save details are in SAVE_MIGRATION_PLAN.md; asset production and device gates have their own linked plans.
+**Amended authority:** ATELIER_CREATIVE_AMENDMENT.md and HUMANOID_ATELIER_PLAN.md supersede rabbit-first scope below. The existing animal implementation/source 0.2.1 is reusable and partly native-validated; humanoid Keeper Creation is the primary next system and is not implemented yet. Roadmap engineering approval is complete; actual coordinated humanoid art review precedes mass production. Preserve distinct appearance/art contracts and source-version migration.
+
+## Keeper portrait profile — normative new requirements
+
+- Separate Keeper portrait and familiar appearance definitions/validators/renderers. Shared independent record lifecycle, ownership, draft/Undo/cancellation and atomic persistence do not imply identical anatomy or layer order.
+- A Keeper record has stable random ID, optional bounded name/notes, independent versioned appearance and revision. Portrait previews derive from that recipe; no single-avatar restriction or quality/rarity score. Optional outfits/personalities/companion assignment/export remain later investigations.
+- Data-defined ordered contributions support background/effects/rear hair/rear fantasy/body/clothes/head/ears/markings/eyes/brows/nose/mouth/makeup/front hair/fringe/horns/headwear/glasses/piercings/jewelry/foreground/frame, with genuine compatibility/exclusion rules and explicit overrides. These are supported responsibilities, not a requirement to ship every layer in the pilot.
+- Independent front/rear/fringe hair choices and primary/secondary channels must support distinct silhouettes, split dye/streak/highlights without tinting ink/skin/eyes. Separate eye colors/heterochromia, expressive brows/mouths, skin options and ungendered clothing/accessories are required architectural capabilities.
+- Derive the human frame, proportions, pose, facial alignment and anchors from actual coordinated pilot drawings. Existing animal 512×512 anchors are not human measurements. Preserve padding, neutral shading/color masks, source, frame/revision metadata and material isolation. Thumbnail/visible-layer budgets must be measured on the phone.
+- Preserve atelier.designs and animal display references; add separate keeper_designs and portrait_displays only through explicit validated migration. Keep one canonical entitlement set and map profile-specific rendered components to it. Reusable ownership never charges per character/equip/recolor.
+- Keep legacy animal recovery profile/path unambiguous; Keeper drafts have a separate bounded profile/path. Save/Cancel/delete use the same durable guarantees without cross-profile mutations. Framed sanctuary portraits are appropriate; full-body humanoid animation is deferred.
+- A coordinated contact sheet, real assembled combinations and phone previews require developer art-direction review before large batches. Human quality/enjoyment cannot be certified by automation. See HUMANOID_ATELIER_PLAN.md for the pilot and scope.
+
+The remainder records still-valid animal/shared contracts from the first approved slice; references to two rabbit bases do not define completion of the amended primary creator.
 
 ## Identity and ownership
 

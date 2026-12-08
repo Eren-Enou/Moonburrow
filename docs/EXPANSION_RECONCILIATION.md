@@ -1,5 +1,7 @@
 # Moonburrow: expanded design reconciliation
 
+**Superseding amendment:** the developer now requires humanoid shoulder-up Keeper Creation as the primary creative system. See ATELIER_CREATIVE_AMENDMENT.md and HUMANOID_ATELIER_PLAN.md for the current assessment/sequence. Animal creator/source and authored progression are preserved as complementary/reusable work; old rabbit-first and deferred-human scope below is historical. Source 0.2.1/QA18 is safely checkpointed at 0fedc62, with scoped actual native evidence. No humanoid implementation or art approval is implied by that checkpoint.
+
 December 8, 2026. **General architecture/sequence approved December 8; expansion not implemented yet.** The developer reviewed all seven plans and authorized the connected Atelier cycle, with cross-agent handoff/exclusive ownership first. Counts are initial targets, not ceilings; validated creative value and quality/schedule govern growth. No Atelier architecture rewrite or bulk content production has begun.
 
 Recommendation: protect the tested game, make the Keeper's Atelier the next complete playable slice, connect it to one earned reusable part and sanctuary display, then prove one small resident behavior. Scale rooms, regions and content only after that slice works on the Moto G and is worth using by hand. The core reward should be greater creative possibility, with merging supplying useful materials.

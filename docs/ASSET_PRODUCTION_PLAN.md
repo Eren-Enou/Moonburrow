@@ -1,6 +1,12 @@
 # Asset production plan for the creative sanctuary
 
-**Approved production strategy; no new asset batch has begun.** Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. v4 §7 governs the bird brief; ART_DIRECTION.md records existing conventions and the expanded palette policy.
+**Amended production strategy:** original animal pilot sources are implemented and preserved. The next priority is the coordinated humanoid shoulder-up pilot in ATELIER_CREATIVE_AMENDMENT.md/HUMANOID_ATELIER_PLAN.md. This supersedes rabbit-first and deferred-human production below. Current available/integrated/provisional assets remain in ASSET_MANIFEST.md. No humanoid components or coordinated human art approval exist yet. v4 §7 and the individual tribute gate remain applicable.
+
+## Primary coordinated humanoid pilot and review gate
+
+Begin one expressive original base, distinct front/rear/fringe hair combinations and mask channels preserving ink/shading, several facial/eye/expression choices, natural/fantasy skin, a small compatible outfit/accessory/fantasy set and contrasting portrait backgrounds. Suggested amendment counts are flexible quality/variety targets. Demonstrate feminine, masculine, androgynous and fantasy presentations from ungendered components. Do not produce all seven proposed fashion collections at once. Establish actual human canvas/proportions/anchors/padding/order/masks/version from the drawings and validate assembled combinations/phone thumbnails before multiplying assets.
+
+Deliver an actual assembled contact sheet and layer/alignment views, phone-size and in-room framed examples, source/provenance/known weak combinations. **Developer review of coordinated humanoid art direction is required before mass component production.** Routine engineering, this small pilot and its iterations may proceed. Earlier rabbit/painted art approvals do not satisfy this gate. Reuse stable registries/texture practices; preserve all animal source and archived prompts without claiming it is humanoid art. Keep honest method/provenance and respect the reported art-method preference; no copied Picrew, personal photo/art or recognizable franchise material. See HUMANOID_ATELIER_PLAN.md for sequence/budgets/deferrals.
 
 ## Method and provenance gate
 

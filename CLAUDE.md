@@ -2,7 +2,7 @@
 
 Read [AGENTS.md](AGENTS.md), [current goal](docs/CURRENT_GOAL.md) and [handoff](docs/AGENT_HANDOFF.md) before changing files or using ADB. These instructions apply to both Claude Code and Codex. The repository must explain the work without access to either agent's chats.
 
-The approved next milestone is the complete Keeper's Atelier slice. Do not resume from the outdated main branch; use the development branch recorded in CURRENT_GOAL.md and fetch first. Preserve the original-alpha tag, builds, existing progress and unrelated user files.
+The active milestone is **primary humanoid portrait Keeper Creation**, per [the governing amendment](docs/ATELIER_CREATIVE_AMENDMENT.md) and [reconciliation](docs/HUMANOID_ATELIER_PLAN.md). These supersede older rabbit-first/deferred-human instructions. Preserve the working animal creator as a distinct companion system. Coordinated humanoid art review is required before mass production, not before routine engineering or the small pilot. Do not resume from outdated main; use the branch in CURRENT_GOAL.md and fetch first. Preserve the original-alpha tag/builds, existing progress and unrelated user files.
 
 Only one agent may write the working tree or control the phone. Check `python tools/agent_session.py status`, then keep `python tools/agent_session.py hold --agent claude` running in a terminal. If another owner holds the OS lock, stop and coordinate a handoff; do not impersonate it or delete a lock file. Use `python tools/agent_session.py run --agent claude -- COMMAND` for commands that write/test/build or access ADB. See AGENT_HANDOFF.md for release/recovery. Manual patch edits also require ownership.
 

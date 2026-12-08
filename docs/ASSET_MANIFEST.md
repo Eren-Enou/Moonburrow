@@ -1,5 +1,7 @@
 # Asset manifest
 
+Humanoid-primary amendment: **Keeper portrait assets are missing/not implemented**, and no coordinated humanoid art review has occurred. Next production is one small base/hair/face/clothing/accessory/fantasy/background pilot with actual masks/anchors/source/provenance and assembled contact sheet, per ATELIER_CREATIVE_AMENDMENT.md/HUMANOID_ATELIER_PLAN.md. Animal SVGs are retained as the complementary creator and cannot be counted as humanoid deliverables. No mass human component batch before its explicit review gate.
+
 Optional resident pilot adds three original AI-assisted procedural cat SVG poses and preserved generator/content definition. See ATELIER_ASSETS.md for dimensions, anchors, provenance and provisional audio cue. Cockatiel remains absent pending its individual approval gate.
 
 Atelier vector pilot: see [ATELIER_ASSETS.md](ATELIER_ASSETS.md) for fourteen integrated source SVGs, generator, provenance, frame/pivot/anchor conventions and validation limits. These are provisional development candidates; authored familiar PNGs are retained.

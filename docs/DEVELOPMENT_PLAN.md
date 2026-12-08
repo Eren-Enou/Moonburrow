@@ -1,5 +1,23 @@
 # Development roadmap
 
+## Governing amended sequence — humanoid primary
+
+The developer's ATELIER_CREATIVE_AMENDMENT.md supersedes the rabbit-first/deferred-human scope in older tables below. HUMANOID_ATELIER_PLAN.md is the current detailed reconciliation. Preserve the original game and animal engineering checkpoint; do not restart or erase them.
+
+| Priority | Next milestone | Exit evidence |
+|---|---|---|
+| 0 | Safe existing checkpoint | Completed 0fedc62 / fixed checkpoint/atelier-reusable-foundation-0.2.1; original main untouched, QA18 native save/draft/identity/display/restore evidence, both apps stopped |
+| 1 | Distinct Keeper portrait architecture and coordinated pilot | Data-driven layers, actual measured frame/masks/hair/face/clothing/fantasy compatibility and multiple assembled looks |
+| 2 | Coordinated human art-direction review | Actual contact sheet, layer and phone-size/in-room previews, honest provenance; approval before mass components |
+| 3 | Complete primary Keeper editor/Sketchbook | Independent A/B records/notes/previews, edit/duplicate/delete/Undo/Cancel/recovery, explicit v1/v2 migration |
+| 4 | Creative progression and sanctuary | One earned permanent reusable cosmetic, generous free choices, appropriate framed portrait display preserving old room/animals |
+| 5 | Physical/human slice review | Actual phone input/render/lifecycle/update/memory/thumbnail evidence plus human creative-quality evaluation |
+| 6 | Selected expansion then freeze/polish | Grow approved coherent wardrobe where meaningful; familiar/room exploration afterward, no artificial grind |
+
+Conservative Christmas core: one polished shoulder-up base with distinct hair/expressions/colors, several compatible outfits/accessories/fantasy/backgrounds, independent Sketchbook, earned reusable piece and framed display, plus the preserved familiar game. Amendment quantities are flexible initial targets, not hard ceilings. Prioritize quality over simultaneous fashion collections. Full-body/physics, extensive outfits/personality/companion assignment, export/import/freehand, many species/regions/rooms and mass art are deferred. Cockatiel actual art/motion/introduction retains its individual gate. Keep Dec20 freeze, Dec21–23 human/regression, Dec24 preparation, Dec25 gift; signing recovery and shipping-package acceptance remain open.
+
+The following entries preserve earlier implementation/planning history; conflicting rabbit-first/deferred-human priorities are superseded.
+
 Native checkpoint completed before the new amendment: source e80cf46 / QA18 passes eleven physical persistence/identity/draft/display assertions; original main remains v1/0.1.13 untouched. Native animal acquisition/resident/performance coverage remains partial. Next priority is the developer's humanoid-primary amendment, not additional animal catalogue production; see HUMANOID_ATELIER_PLAN.md.
 
 Connected 0.2.0 source now implements the editor/library/draft, earned reusable part/project, linked display and optional cat. Full headless and desktop render checks are the current technical evidence; actual Android update/migration/control/persistence/performance checks and human creative session remain exit gates. Do not scale production from source-only completion.

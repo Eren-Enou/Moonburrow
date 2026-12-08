@@ -1,6 +1,21 @@
 # Expanded feature acceptance and Android plan
 
-**Approved acceptance plan; tests not executed and no expanded feature implemented yet.** Current executed evidence is in TESTING.md, ANDROID_QA.md and the original baseline tag. This matrix defines what would prove the reviewed next slice, not a list of already passing checks.
+**Governing amended acceptance:** ATELIER_CREATIVE_AMENDMENT.md/HUMANOID_ATELIER_PLAN.md make Keeper humanoid portrait creation primary. Existing animal infrastructure is implemented/partly native-validated; no humanoid case below is passing yet. Actual evidence is in TESTING.md/ANDROID_QA.md. Older S-series animal cases remain useful regression coverage but cannot satisfy the amended primary objective.
+
+## Primary Keeper gates
+
+| ID | Required observation | Acceptance evidence |
+|---|---|---|
+| H0 | Genuine v1 and actual v2 progress/animal library/displays/ownership preserved; exact source backups; failure/future/corrupt protections | Headless fixtures/failure tests plus real non-destructive same-signer updates, full semantic comparisons |
+| H1 | Coherent original shoulder-up base; distinct front/rear/fringe hair with preserved ink/shading and independent colors; expressive faces/eye colors; compatible ungendered clothes/fantasy/backgrounds | Assembled layer/contact sheet and packaged/phone preview, explicit compatible/excluded variants |
+| H2 | Stable independent named Keeper A/B with optional notes/previews; edit/duplicate/confirmed delete; Undo/Cancel/dirty Back and interruption recovery | Domain/file assertions and actual phone keyboard/touch/Back/lifecycle, no cross-character color/state changes |
+| H3 | Generous free expression plus one meaningful earned piece; permanent reusable ownership across Keepers without repeated charge | Ordinary acquisition route and rejected/repeated-command checks, actual UI use on A/B |
+| H4 | Saved portrait shown in an appropriate chosen sanctuary frame; edits link, Cancel does not; deletion cleans references | Real phone room views and persisted refs, unchanged original decor/guest/collection state |
+| H5 | Comfortable portrait editing, bounded texture/thumbnail work, measured repeated-edit/room memory and sampled rendering | Matched Moto G method/results, limits stated; no shipping certification from instrumented fixture alone |
+| H6 | Coordinated humanoid art direction approved before mass production; creative session finds characters attractive/meaningful to keep | Actual developer feedback against contact sheet/playable revision, not automated assertions or old generic approval |
+| H7 | Cohesive frozen release with offline/minimal permissions, save/update safety, human audiovisual/tactile/readability acceptance and recoverable signing identity | Final shipping artifact/checklist; no unapproved tribute or unfinished promise |
+
+Suggested pilot counts are adjustable; differences must be meaningful rather than nominal. A smaller cohesive creator is preferable to inconsistent breadth. No gender restrictions, character rarity/quality scores or per-equip resource cost. Full-body animation/physics and extensive optional systems are not required.
 
 ## Gates
 
