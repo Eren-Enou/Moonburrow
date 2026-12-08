@@ -16,7 +16,10 @@ foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_te
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'write')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/persistence_process.gd', '--', 'read')
 if ($Render) {
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--tall')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/input_test.gd', '--', '--wide')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ui_smoke.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ingredient_art_review.gd')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/offering_art_review.gd')
 }
 Write-Output 'All requested Moonburrow checks passed without Godot error logs.'

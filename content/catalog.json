@@ -143,7 +143,7 @@
       "unlock": 0,
       "description": "A warm crumb and a welcome.",
       "category": "Treat",
-      "art": "res://assets/offerings/clover_biscuit.svg"
+      "art": "res://assets/offerings/clover_biscuit-painted-v1.png"
     },
     {
       "id": "dreamcap_tea",
@@ -155,7 +155,7 @@
       "unlock": 1,
       "description": "A woodland brew that smells of rain.",
       "category": "Treat",
-      "art": "res://assets/offerings/dreamcap_tea.svg"
+      "art": "res://assets/offerings/dreamcap_tea-painted-v1.png"
     },
     {
       "id": "midnight_macaron",
@@ -167,7 +167,7 @@
       "unlock": 2,
       "description": "Sweet mischief under a lavender shell.",
       "category": "Treat",
-      "art": "res://assets/offerings/midnight_macaron.svg"
+      "art": "res://assets/offerings/midnight_macaron-painted-v1.png"
     },
     {
       "id": "ghostlight_elixir",
@@ -179,7 +179,7 @@
       "unlock": 2,
       "description": "A lantern for a wandering soul.",
       "category": "Potion",
-      "art": "res://assets/offerings/ghostlight_elixir.svg"
+      "art": "res://assets/offerings/ghostlight_elixir-painted-v1.png"
     },
     {
       "id": "lunar_incense",
@@ -191,7 +191,7 @@
       "unlock": 3,
       "description": "A silver thread leading to the moon.",
       "category": "Incense",
-      "art": "res://assets/offerings/lunar_incense.svg"
+      "art": "res://assets/offerings/lunar_incense-painted-v1.png"
     },
     {
       "id": "ember_truffle",
@@ -203,7 +203,7 @@
       "unlock": 1,
       "description": "A little warmth for a sleepy visitor.",
       "category": "Treat",
-      "art": "res://assets/offerings/ember_truffle.svg"
+      "art": "res://assets/offerings/ember_truffle-painted-v1.png"
     },
     {
       "id": "rose_curio",
@@ -215,7 +215,7 @@
       "unlock": 2,
       "description": "A ribbon of rose and a glint of theatre.",
       "category": "Curiosity",
-      "art": "res://assets/offerings/rose_curio.svg"
+      "art": "res://assets/offerings/rose_curio-painted-v1.png"
     },
     {
       "id": "eclipse_charm",
@@ -228,7 +228,7 @@
       "unlock": 7,
       "description": "A promise kept in the deepest dark.",
       "category": "Charm",
-      "art": "res://assets/offerings/eclipse_charm.svg"
+      "art": "res://assets/offerings/eclipse_charm-painted-v1.png"
     }
   ],
   "familiars": [

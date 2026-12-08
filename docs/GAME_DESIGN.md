@@ -24,6 +24,8 @@ Generated painted art is candidate artwork until approved and checked in game. P
 
 Alpha 0.1.1 integrates all twelve painted ingredient candidates, replacing their active SVG references without changing saved ingredient IDs. Each tier has a distinct silhouette plus a visible numeric badge. Tile padding is tuned for these sprites while preserving touch dimensions and full-board visibility at the tested portrait sizes.
 
+Alpha 0.1.2 adds all eight painted offering candidates and clearer cauldron presentation. Available recipes precede sealed pages in content order. Recipe cards show larger offering art and pantry ingredient icons/quantities. A prepared count and highlighted altar action precede requirements; after brewing, the card is brought into view (or its prepared group on a shorter viewport). Additional valid brewing is still allowed, and known familiars still cannot consume offerings for duplicate discovery. Portrait aspect behavior now expands to use tall/wide windows, with full rendered pixel dimensions verified instead of assuming a filename describes the actual capture size.
+
 ## Release work still required
 
 Complete cohesive artwork for ingredients, offerings, decorations and all familiar/background assets; audio and environmental polish; real new-player testing and tuning; save lifecycle/device performance checks; release signing and installation/update verification. See roadmap and checklist for exact evidence. No P0 requirement is waived.

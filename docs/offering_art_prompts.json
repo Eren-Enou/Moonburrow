@@ -1,0 +1,65 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-07",
+  "approval": "Unapproved candidates",
+  "prompts": {
+    "clover_biscuit_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Clover Biscuit. One warm golden round biscuit with gently scalloped edges, a clearly embossed four-leaf clover at its center and a delicate ivory crescent icing accent. Slightly crumbly hand-baked texture, sweet and welcoming. No plate, no wrapping, no extra biscuits.",
+    "dreamcap_tea_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Dreamcap Tea. One petite round dusty-plum ceramic teacup with an ivory handle and a small matching saucer, warm amber tea with a tiny moss-green leaf floating inside. A simple ivory mushroom motif on the cup. Front three-quarter view so tea is visible, cozy woodland brew. One attached pale steam curl stays within the object's silhouette area. No separate mushrooms, no scenery.",
+    "midnight_macaron_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Midnight Macaron. One round deep-amethyst French-style macaron in a front three-quarter view, lavender cream filling visible between its two shells. A small ivory crescent and three tiny moon-gold stars are painted onto the top shell in edible icing. Rich dusk-purple patisserie, clear compact sandwich silhouette. No plate, no extra macarons.",
+    "lunar_incense_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Lunar Incense. One small dark-plum ceramic incense burner shaped like an upward-facing crescent bowl, fine gold rim, a single slender incense stick rising at a diagonal. One pale-lavender S-shaped smoke curl rises from its tip and stays connected visually within the padded composition. Restrained occult elegance, clearly incense rather than a teacup. No loose sticks, no other objects.",
+    "ghostlight_elixir_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Ghostlight Elixir. One small teardrop-shaped glass potion bottle with a cork stopper and a tiny ivory ribbon tied at its neck. Pale spectral blue-violet elixir inside, an ivory crescent-shaped glow visible within the liquid. Cool glass facets, delicate plum outlines, gentle ghostly light contained inside the bottle, no face. Clearly a potion bottle, no separate objects.",
+    "eclipse_charm_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Eclipse Charm. One small round near-black plum gemstone medallion with a thin antique moon-gold rim, a luminous silver crescent across its face suggesting an eclipse. A short dusty-plum ribbon loop is attached at the top, ending completely within the padded canvas. Restrained Gothic magical keepsake, bold circle-and-loop silhouette. No long chain, no lettering, no loose particles.",
+    "ember_truffle_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Ember Truffle. One round dark-cocoa chocolate truffle nestled in a small fluted antique-gold paper cup. Warm caramel-orange crackle across the top and three tiny ember-orange sugar flecks attached to its surface, a subtle creamy highlight. Cozy baked warmth, clearly an edible chocolate treat. No flames, no smoke, no plate, no extra truffles.",
+    "rose_curio_prompt": "Use case: stylized-concept. Asset type: one original transparent magical offering inventory sprite for Moonburrow, a cozy dark Gothic-cute witch familiar-collecting game. Elegant hand-painted storybook gouache, delicate dark-plum ink contour, subtle painted texture, softly lit edges. Palette deep plum #362C44, amethyst #927BBF, moss #819B83, dusty rose #AC829E, moon gold #D6BA85 and ivory #E9DFD0. Distinct clear silhouette readable at 64 pixels, simple uncluttered shading. Single assembled offering, centered square composition, complete object with at least 12 percent transparent padding on all sides. No environment, no ground plane, no cast shadow outside the object, no loose particles, no frame, no UI, no text, no numbers, no logos, no watermark. Truly transparent alpha background. Subject: Rose Curio. One small preserved dusty-rose pink rose arranged as a Gothic keepsake with a black-plum lace ribbon bow and a tiny antique-gold crescent brooch at its base. Clearly layered rose petals, two small dark moss leaves, elegant theatrical charm, a compact assembled flower-and-bow silhouette. No vase, no glass dome, no long stems, no lettering."
+  },
+  "assets": {
+    "offering_clover_biscuit": {
+      "path": "res://assets/offerings/clover_biscuit-painted-v1.png",
+      "prompt_key": "clover_biscuit_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_dreamcap_tea": {
+      "path": "res://assets/offerings/dreamcap_tea-painted-v1.png",
+      "prompt_key": "dreamcap_tea_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_midnight_macaron": {
+      "path": "res://assets/offerings/midnight_macaron-painted-v1.png",
+      "prompt_key": "midnight_macaron_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_lunar_incense": {
+      "path": "res://assets/offerings/lunar_incense-painted-v1.png",
+      "prompt_key": "lunar_incense_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_ghostlight_elixir": {
+      "path": "res://assets/offerings/ghostlight_elixir-painted-v1.png",
+      "prompt_key": "ghostlight_elixir_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_eclipse_charm": {
+      "path": "res://assets/offerings/eclipse_charm-painted-v1.png",
+      "prompt_key": "eclipse_charm_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_ember_truffle": {
+      "path": "res://assets/offerings/ember_truffle-painted-v1.png",
+      "prompt_key": "ember_truffle_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "offering_rose_curio": {
+      "path": "res://assets/offerings/rose_curio-painted-v1.png",
+      "prompt_key": "rose_curio_prompt",
+      "implementation_status": "Generated / imported candidate; alpha/import budget and responsive brew/auto-focus/altar review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    }
+  }
+}

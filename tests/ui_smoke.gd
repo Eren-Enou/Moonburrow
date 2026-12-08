@@ -34,7 +34,8 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results")
 	var ignore_file := FileAccess.open("res://test-results/.gdignore", FileAccess.WRITE)
 	ignore_file.close()
-	for dimensions in [Vector2i(540, 960), Vector2i(360, 640), Vector2i(432, 960)]:
+	var layouts := 0
+	for dimensions in [Vector2i(540, 960), Vector2i(360, 640), Vector2i(432, 960), Vector2i(600, 800)]:
 		root.size = dimensions
 		for destination in ["Home", "Forage", "Craft", "Grimoire", "Decor"]:
 			app.show_page(destination)
@@ -43,9 +44,17 @@ func run() -> void:
 			if app.body.size.x > app.size.x + 1:
 				printerr("FAIL: horizontal overflow ", destination, dimensions)
 				failures += 1
+			if absf(app.size.x / app.size.y - float(dimensions.x) / dimensions.y) > 0.002:
+				printerr("FAIL: logical layout does not match window aspect ", destination, dimensions)
+				failures += 1
+			layouts += 1
 			if DisplayServer.get_name() != "headless":
 				await RenderingServer.frame_post_draw
-				root.get_texture().get_image().save_png("res://test-results/%s-%dx%d.png" % [destination, dimensions.x, dimensions.y])
+				var capture := root.get_texture().get_image()
+				if capture.get_size() != dimensions:
+					printerr("FAIL: rendered frame does not fill requested window ", destination, capture.get_size(), dimensions)
+					failures += 1
+				capture.save_png("res://test-results/%s-%dx%d.png" % [destination, dimensions.x, dimensions.y])
 	app.show_profile("button")
 	await process_frame
 	app.close_overlay()
@@ -68,7 +77,7 @@ func run() -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://test-results/Home-full-collection.png")
-	print("UI SMOKE: %d failures; first loop and 15 page/layout combinations executed" % failures)
+	print("UI SMOKE: %d failures; first loop and %d page/layout combinations executed" % [failures, layouts])
 	app.audio.stop_all()
 	await create_timer(0.1).timeout
 	app.queue_free()

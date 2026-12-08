@@ -1,4 +1,14 @@
-# Moonburrow 0.1.1 — painted ingredients alpha
+# Moonburrow 0.1.2 — painted offerings and portrait polish
+
+December 7, 2026. Development review build, Android version code 3; save schema remains version 1.
+
+- Eight original painted offering candidates replace the shared cup-style placeholders. Exact prompts/statuses and source PNGs are preserved; final approval is pending.
+- Cauldron cards prioritize available pages, display larger offering art and pantry ingredient icons/counts, and highlight the altar action for prepared stock. Brewing brings the prepared card into view automatically; the short-viewport fallback keeps its art and action together.
+- Fixed letterboxing on taller portrait windows. Old filename-based captures did not prove full window coverage; new checks verify actual pixel dimensions and logical aspect. Four tested sizes: 540×960, 360×640, 432×960 and 600×800.
+- Verification includes 28 painted-sprite audits, three injected input configurations, 20 destination/layout combinations, 120 populated board tiles and 32 brew/auto-focus/altar workflows, plus existing gameplay/save/progression/restart checks.
+- Recipe costs, discovery conditions, saved IDs and save schema are unchanged. Decoration and supporting environment/logo/splash art, approvals, pacing/new-player/audio review, Android runtime/update testing and permanent signing remain open.
+
+## Moonburrow 0.1.1 — painted ingredients alpha
 
 December 7, 2026. Development review build, Android version code 2; save schema stays at version 1.
 

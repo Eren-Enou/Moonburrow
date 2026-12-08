@@ -28,7 +28,9 @@ func tap(control: Control, touch: bool = false) -> void:
 		ancestor = ancestor.get_parent()
 	await process_frame
 	await process_frame
-	var point := control.get_global_rect().get_center()
+	# Input.parse_input_event receives window pixels; controls use the logical
+	# canvas. Include project stretching when testing non-design dimensions.
+	var point := root.get_stretch_transform() * control.get_global_rect().get_center()
 	if touch:
 		var press := InputEventScreenTouch.new()
 		press.index = 0
@@ -61,6 +63,10 @@ func tap(control: Control, touch: bool = false) -> void:
 
 func run() -> void:
 	root.size = Vector2i(540, 960)
+	if "--tall" in OS.get_cmdline_user_args():
+		root.size = Vector2i(432, 960)
+	elif "--wide" in OS.get_cmdline_user_args():
+		root.size = Vector2i(600, 800)
 	app = load("res://scenes/main.tscn").instantiate()
 	app.save_path = "user://test-input.json"
 	for suffix in ["", ".bak", ".tmp"]:
@@ -85,7 +91,7 @@ func run() -> void:
 	if "button" not in app.state.value.familiars or app.state.value.board[0] != "" or app.state.value.board[1] != "" or int(app.state.value.tutorial) != 6:
 		failures += 1
 		printerr("FAIL: pointer/touch first loop did not discover Button correctly")
-	print("INPUT TEST: %d failures; first loop via viewport mouse/touch events" % failures)
+	print("INPUT TEST: %d failures; first loop via window mouse/touch events at %dx%d" % [failures, root.size.x, root.size.y])
 	app.audio.music.stop()
 	app.audio.effects.stop()
 	# Let the audio thread release playback resources even in fast headless runs.

@@ -385,31 +385,79 @@ func collect_selected(harvest: bool) -> void:
 
 func craft_screen() -> void:
 	heading("The cauldron", "Store board ingredients in your pantry. Every offering calls one particular friend.")
+	var ordered_recipes: Array = []
+	var locked_recipes: Array = []
 	for recipe in catalog.section("recipes"):
+		if progression.available(recipe):
+			ordered_recipes.append(recipe)
+		else:
+			locked_recipes.append(recipe)
+	ordered_recipes.append_array(locked_recipes)
+	for recipe in ordered_recipes:
 		var card := MoonUI.card(content)
+		card.name = "Recipe_" + recipe.id
 		var unlocked := progression.available(recipe)
-		card.add_child(MoonUI.label(recipe.name if unlocked else "A sealed page", 24, MoonUI.GOLD))
 		if not unlocked:
+			card.add_child(MoonUI.label("A sealed page", 24, MoonUI.GOLD))
 			card.add_child(MoonUI.label("Welcome %d friends to unseal this recipe." % int(recipe.unlock)))
 			continue
+		var preview := VBoxContainer.new()
+		preview.name = "OfferingPreview"
+		card.add_child(preview)
 		var row := HBoxContainer.new()
-		card.add_child(row)
-		row.add_child(MoonUI.image(recipe.art, Vector2(64, 64)))
-		row.add_child(MoonUI.label(recipe.description, 18))
-		for id in recipe.requirements:
-			card.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
+		preview.add_child(row)
+		var art := MoonUI.image(recipe.art, Vector2(112, 112))
+		art.name = "OfferingArt"
+		row.add_child(art)
+		var description := VBoxContainer.new()
+		description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(description)
+		description.add_child(MoonUI.label(recipe.name, 24, MoonUI.GOLD))
+		description.add_child(MoonUI.label(recipe.description, 18))
 		var owned := int(state.value.offerings.get(recipe.id, 0))
-		card.add_child(MoonUI.button("Brew offering" + (" · %d ready" % owned if owned > 0 else ""), craft.bind(recipe.id), progression.can_craft(recipe)))
+		if owned > 0:
+			preview.add_child(MoonUI.label("%d offering%s prepared" % [owned, "" if owned == 1 else "s"], 18, MoonUI.GOLD))
+			for familiar in catalog.section("familiars"):
+				if familiar.offering == recipe.id and familiar.id not in state.value.familiars:
+					var altar := MoonUI.button("Place at the altar", summon.bind(familiar.id), state.value.familiars.size() >= int(familiar.unlock))
+					altar.add_theme_stylebox_override("normal", MoonUI.style(Color("493b58"), MoonUI.GOLD))
+					altar.add_theme_color_override("font_color", MoonUI.GOLD)
+					altar.set_meta("summon_id", familiar.id)
+					preview.add_child(altar)
+		card.add_child(MoonUI.label("In your pantry", 16, Color("bfb0cc")))
+		for id in recipe.requirements:
+			var requirement_row := HBoxContainer.new()
+			card.add_child(requirement_row)
+			requirement_row.add_child(MoonUI.image(catalog.ingredient(id).art, Vector2(32, 32)))
+			requirement_row.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
+		var brew := MoonUI.button("Brew another" if owned > 0 else "Brew offering", craft.bind(recipe.id), progression.can_craft(recipe))
+		brew.set_meta("recipe_id", recipe.id)
+		card.add_child(brew)
 		for familiar in catalog.section("familiars"):
-			if familiar.offering == recipe.id:
-				if familiar.id in state.value.familiars:
-					card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
-				else:
-					card.add_child(MoonUI.button("Place at the altar", summon.bind(familiar.id), owned > 0))
+			if familiar.offering == recipe.id and familiar.id in state.value.familiars:
+				card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
 
 func craft(id: String) -> void:
 	var result := progression.craft(id)
 	act(result)
+	if result.ok:
+		focus_prepared_offering(id)
+
+func focus_prepared_offering(id: String) -> void:
+	# Let deferred screen cleanup/layout finish before bringing the newly
+	# prepared offering and its action into view together.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if page != "Craft" or int(state.value.offerings.get(id, 0)) < 1:
+		return
+	var card := content.find_child("Recipe_" + id, true, false) as Control
+	if card:
+		var preview := card.find_child("OfferingPreview", true, false) as Control
+		if preview:
+			var panel := card.get_parent() as Control
+			# Show the whole card with its rounded frame when it fits. On a
+			# shorter viewport, keep the prepared art/action group together.
+			scroll.ensure_control_visible(panel if panel and panel.size.y <= scroll.size.y else preview)
 
 func summon(id: String) -> void:
 	act(progression.summon(id))

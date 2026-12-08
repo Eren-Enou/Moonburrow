@@ -2,7 +2,7 @@
 
 A cozy, gothic-cute offline creature collection and sanctuary game for portrait Android phones. Christmas target: December 25, 2026.
 
-**Current build: 0.1.1 playable alpha, not the Christmas release.** Forage, move, merge, store and harvest on a persistent 5×6 board; craft eight offerings; discover eight deterministic rabbit familiars; browse the Grimoire; buy and place 18 decorations; earn five sanctuary milestones. Intro, contextual first-loop guidance, a letter, settings, save recovery and synthesized interaction sounds are integrated. The sanctuary, eight familiars and twelve ingredients use painted candidates. Offering and decoration SVGs remain prototypes. Physical Android testing, release signing, final-art approval, presentation polish and human playtesting remain outstanding.
+**Current build: 0.1.2 playable alpha, not the Christmas release.** Forage, move, merge, store and harvest on a persistent 5×6 board; craft eight offerings; discover eight deterministic rabbit familiars; browse the Grimoire; buy and place 18 decorations; earn five sanctuary milestones. Intro, contextual first-loop guidance, a letter, settings, save recovery and synthesized interaction sounds are integrated. The sanctuary, eight familiars, twelve ingredients and eight offerings use painted candidates. Decoration SVGs remain prototypes. The cauldron prioritizes available recipes and brings prepared offerings into view; portrait layouts expand to fill tall and wide windows. Physical Android testing, release signing, final-art approval, presentation polish and human playtesting remain outstanding.
 
 ## Run
 

@@ -20,12 +20,14 @@ func run() -> void:
 	var ignore_file := FileAccess.open("res://test-results/.gdignore", FileAccess.WRITE)
 	ignore_file.close()
 	var failures := 0
-	for dimensions in [Vector2i(540, 960), Vector2i(360, 640), Vector2i(432, 960)]:
+	var tile_checks := 0
+	for dimensions in [Vector2i(540, 960), Vector2i(360, 640), Vector2i(432, 960), Vector2i(600, 800)]:
 		root.size = dimensions
 		app.show_page("Forage")
 		await process_frame
 		await process_frame
 		for index in 30:
+			tile_checks += 1
 			var tile: Button = app.content.find_child("Tile%d" % index, true, false)
 			var badge: Label = tile.get_node("Tier")
 			if badge.text != str(int(ingredients[index % ingredients.size()].tier)):
@@ -35,8 +37,12 @@ func run() -> void:
 				failures += 1
 		if DisplayServer.get_name() != "headless":
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png("res://test-results/Ingredients-%dx%d.png" % [dimensions.x, dimensions.y])
-	print("INGREDIENT REVIEW: %d failures; 90 populated tiles checked for visibility and tier labels" % failures)
+			var capture := root.get_texture().get_image()
+			if capture.get_size() != dimensions:
+				printerr("FAIL: ingredient review does not fill requested window: ", dimensions)
+				failures += 1
+			capture.save_png("res://test-results/Ingredients-%dx%d.png" % [dimensions.x, dimensions.y])
+	print("INGREDIENT REVIEW: %d failures; %d populated tiles checked for visibility and tier labels" % [failures, tile_checks])
 	app.queue_free()
 	await process_frame
 	quit(1 if failures else 0)
