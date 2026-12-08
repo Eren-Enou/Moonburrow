@@ -4,6 +4,7 @@ var app: Control
 var checks := 0
 var failures := 0
 var views := 0
+var unlock_card_views := 0
 var capture_base := "res://test-results"
 
 func _initialize() -> void:
@@ -84,6 +85,10 @@ func run() -> void:
 					check(familiar.name not in shown and familiar.description not in shown and familiar.personality not in shown,"undiscovered page preserves mysterious identity/lore")
 					check(pictures[0].material is ShaderMaterial,"undiscovered profile uses its outline mask")
 					check(app.state.value == before,"reading an unknown page never discovers or changes progress")
+					if int(familiar.unlock) == 0:
+						check("The way is open" in shown and "Welcome 0" not in shown,"first unknown familiar does not ask for an already-met zero threshold")
+					elif int(familiar.unlock) == 1:
+						check("Welcome 1 more friend to reveal the way." in shown,"one remaining discovery uses singular wording")
 				var recipe: Dictionary = app.catalog.find_entry("recipes",familiar.offering)
 				check("Favorite offering: "+str(recipe.name) in shown,"every profile includes its useful offering hint")
 				var footer := app.overlay.find_child("DialogAction",true,false) as Button
@@ -108,12 +113,54 @@ func run() -> void:
 				check(not is_instance_valid(app.overlay),"profile closes through its real action")
 			if discovered:
 				check("NEW" not in texts(app.content),"all read profiles clear their NEW journal indicators")
-	print("GRIMOIRE REVIEW: %d checks; %d failures; %d found/unknown profile views across four sizes" % [checks,failures,views])
+		await review_partial_unlocks(dimensions)
+	print("GRIMOIRE REVIEW: %d checks; %d failures; %d found/unknown profile views and %d lock-card views across four sizes" % [checks,failures,views,unlock_card_views])
 	app.audio.stop_all()
 	await create_timer(0.12).timeout
 	app.queue_free()
 	await process_frame
 	quit(1 if failures else 0)
+
+func review_partial_unlocks(dimensions: Vector2i) -> void:
+	app.state.value = MoonState.new().value
+	app.state.value.familiars = ["button"]
+	app.state.value.tutorial = 6
+	app.state.value.settings.reduced_motion = true
+	for channel in ["music", "ambience", "sfx"]: app.state.value.settings[channel] = 0.0
+	app.audio.apply_settings(app.state.value.settings)
+	app.show_page("Grimoire")
+	await settle()
+	var before: Dictionary = app.state.value.duplicate(true)
+	for sample in [{"id":"morel", "hint":"The way is open. Its favorite offering can call it home."}, {"id":"hex", "hint":"Welcome 1 more friend to reveal the way."}]:
+		app.show_profile(sample.id)
+		await settle()
+		var shown := texts(app.overlay)
+		check(sample.hint in shown,"partial roster profile gives the actual remaining prerequisite")
+		if sample.id == "morel": check("Welcome" not in shown,"met prerequisite does not ask for another discovery")
+		check(app.catalog.find_entry("familiars",sample.id).name not in shown,"meeting a threshold does not reveal undiscovered identity")
+		var pictures := controls(app.overlay,"TextureRect")
+		check(pictures.size() == 1 and pictures[0].material is ShaderMaterial,"partial-roster unknown profile retains its silhouette")
+		check(app.state.value == before,"unlock guidance never grants or changes saved progress")
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(capture_base.path_join("Grimoire-partial-%s-%dx%d.png" % [sample.id,dimensions.x,dimensions.y]))
+		views += 1
+		app.overlay.find_child("DialogAction",true,false).pressed.emit()
+		await settle()
+	app.show_page("Craft")
+	await settle()
+	for sample in [{"id":"midnight_macaron", "hint":"Welcome 1 more friend to unseal this recipe."}, {"id":"eclipse_charm", "hint":"Welcome 6 more friends to unseal this recipe."}]:
+		var card: Node = app.content.find_child("Recipe_"+sample.id,true,false)
+		check(card != null,"expected locked recipe card exists for the partial roster")
+		if card != null: check(sample.hint in texts(card),"recipe uses remaining count and matching singular/plural")
+	check(app.state.value == before,"locked-recipe guidance is read-only")
+	var first_locked: Control = app.content.find_child("Recipe_midnight_macaron",true,false)
+	if first_locked != null: app.scroll.ensure_control_visible(first_locked)
+	await settle()
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(capture_base.path_join("Craft-unlock-count-%dx%d.png" % [dimensions.x,dimensions.y]))
+	unlock_card_views += 1
 
 func check_silhouette(capture: Image, portrait: TextureRect) -> void:
 	var source := portrait.texture.get_image()

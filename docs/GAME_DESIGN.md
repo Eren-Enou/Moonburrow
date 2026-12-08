@@ -1,6 +1,6 @@
 # Moonburrow game design
 
-December 8, 2026. Current implementation: original alpha 0.1.12. Expanded direction: authorized in principle; the reconciled roadmap is proposed for review. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.
+December 8, 2026. Current implementation: alpha 0.1.13, retaining the original systems. Expanded direction: authorized in principle; the reconciled roadmap is proposed for review. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.
 
 ## Vision and invariants
 
@@ -16,7 +16,7 @@ Pantry-only crafting is deterministic. Locked/invalid/insufficient recipes consu
 
 Decor ownership is permanent. Seven compatible slots—wall, shelf, lighting, botanical, rug, cushion, floor—support replace/remove without destroying ownership; one treasure cannot occupy two slots in this one room. No wallpaper/floor skin system, extra room or free-placement editor exists yet.
 
-The Grimoire has real unknown silhouettes/hints, found identity/personality/affinity/rarity/favorites and saved NEW acknowledgements. Familiar taps give short original dialogue/sound/bounce; reduced motion bypasses motion. Intro/guide/contextual stages teach the first loop. Home/Forage guidance prefers prepared offerings or stocked recipes and focuses the relevant Craft action without consuming anything. An optional provisional letter is content configuration, not invented personal history.
+The Grimoire has real unknown silhouettes/hints (remaining discovery counts, or offering-ready guidance once the count is met), found identity/personality/affinity/rarity/favorites and saved NEW acknowledgements. Familiar taps give short original dialogue/sound/bounce; reduced motion bypasses motion. Intro/guide/contextual stages teach the first loop. Home/Forage guidance prefers prepared offerings or stocked recipes and focuses the relevant Craft action without consuming anything. An optional provisional letter is content configuration, not invented personal history.
 
 Music, ambience and SFX have independent persisted levels; reduced motion and optional haptics persist. Existing v1 saves missing ambience load silent without rewrite; new games default it to 25%. Android Back closes overlays, returns Home or asks before exit. Card/action/familiar/toggle touch drags reach their scrollers with 12 logical pixels of tap slop; sliders retain their own handling. Save/load uses schema 1, validated temp/backup/rename and corrupt/future protections.
 

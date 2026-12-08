@@ -3,7 +3,7 @@
 **For review. Do not start this /goal until the expanded roadmap has been reviewed.** This cycle delivers the complete creative slice and review evidence, not every optional Christmas brainstorm. It preserves the broader gift objective and does not redefine final release acceptance.
 
 ```text
-/goal Develop Moonburrow's connected Keeper's Atelier vertical slice from the preserved original-alpha baseline, following the reviewed docs/EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md, canonical PERSONAL_DESIGN_BIBLE_v4.md, ATELIER_CONTRACTS.md, SAVE_MIGRATION_PLAN.md, ASSET_PRODUCTION_PLAN.md and EXPANSION_ACCEPTANCE.md.
+/goal Develop Moonburrow's connected Keeper's Atelier vertical slice from the latest validated development checkout while preserving the original-alpha baseline, following the reviewed docs/EXPANSION_RECONCILIATION.md and DEVELOPMENT_PLAN.md, canonical PERSONAL_DESIGN_BIBLE_v4.md, ATELIER_CONTRACTS.md, SAVE_MIGRATION_PLAN.md, ASSET_PRODUCTION_PLAN.md and EXPANSION_ACCEPTANCE.md.
 
 Read current AGENTS, source, Git/remote status, known issues and actual Android/build results first. Preserve tag baseline/original-alpha-0.1.12, known-good artifacts, the complete physical-v1 fixture, all existing authored familiar/content IDs and current phone progress. Do not restart the engine/project, discard working systems, overwrite user changes or claim historical tests cover new behavior. Work on an appropriate branch with incremental validated commits/pushes, no force or unauthorized main merge.
 

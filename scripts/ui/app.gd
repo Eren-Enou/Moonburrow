@@ -507,7 +507,7 @@ func craft_screen() -> void:
 		var unlocked := progression.available(recipe)
 		if not unlocked:
 			card.add_child(MoonUI.label("A sealed page", 24, MoonUI.GOLD))
-			card.add_child(MoonUI.label("Welcome %d friends to unseal this recipe." % int(recipe.unlock)))
+			card.add_child(MoonUI.label("Welcome %s to unseal this recipe." % remaining_friend_phrase(int(recipe.unlock))))
 			continue
 		var preview := VBoxContainer.new()
 		preview.name = "OfferingPreview"
@@ -738,7 +738,14 @@ func show_profile(id: String) -> void:
 		box.add_child(MoonUI.label(familiar.description + "\n\n" + familiar.personality, 22))
 	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if not found:
-		box.add_child(MoonUI.label("Welcome %d friends to reveal the way." % int(familiar.unlock), 20))
+		var hint := "The way is open. Its favorite offering can call it home."
+		if state.value.familiars.size() < int(familiar.unlock):
+			hint = "Welcome %s to reveal the way." % remaining_friend_phrase(int(familiar.unlock))
+		box.add_child(MoonUI.label(hint, 20))
+
+func remaining_friend_phrase(required: int) -> String:
+	var remaining := maxi(0, required - state.value.familiars.size())
+	return "%d more %s" % [remaining, "friend" if remaining == 1 else "friends"]
 
 func show_discovery(id: String) -> void:
 	var familiar := catalog.find_entry("familiars", id)

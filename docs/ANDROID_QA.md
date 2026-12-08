@@ -2,6 +2,8 @@
 
 December 8, 2026; original alpha 0.1.12/code 13. Tag baseline/original-alpha-0.1.12 protects source/tooling/evidence; known-good physical-debug and inspected signed artifacts are identified in original_alpha_baseline.json. This cycle is closed and the own app is stopped with progress retained. No expanded Atelier/room/resident feature has been tested or implemented.
 
+Current installed main is now 0.1.13/code14 and isolated QA is 0.1.13/code15. The closed original-cycle evidence below remains scoped to its recorded versions; the new unlock-guidance follow-up is separate. Both apps are stopped with their prior progress retained.
+
 ## Device and transport
 
 | Property | Observed value |
@@ -98,3 +100,11 @@ Broader rapid/multitouch, lock/external audio interruption, native launcher/cuto
 ## Historical host limitation
 
 The earlier x86_64 emulator path did not reach a usable guest: hardware virtualization/hypervisor unavailable, modern/archived software attempts crashed/stalled. No emulator game runtime result is claimed. API 35 x86_64 fixtures/preflight remain available, with historical details in DEVELOPMENT_LOG.md and the baseline tag. This does not block the current physical resource or prove any new expanded feature.
+
+## Alpha 0.1.13: accurate remaining unlock guidance
+
+Before the patch, actual one-familiar QA Morel profile said “Welcome 1 friends” although Button already met the requirement. After the same-key QA 14→15 update, Morel says the way is open; unknown Hex says one more friend is needed. Craft scrolling shows remaining counts 1, 2 and 6 with correct singular/plural. Agent inspected the corresponding phone captures; identity/lore remain hidden and complete QA save hashes are unchanged. This is functional/agent visual evidence, not human quality approval.
+
+Main debug install-r 0.1.12/code13→0.1.13/code14 now correctly detects the existing app even with QA installed, retaining its pre-update snapshot and full semantic save. All eight familiars, eighteen decor, seven placements, sixteen Dust, board/pantry/offerings/settings/milestones/acknowledgements persist. Actual found Button page/Back, Home/resume and force-stop/relaunch retain state; final save bytes match the original checkpoint. Both processes are absent at closure. App-PID logs in the checked processes have no script/fatal markers; no new thermal/performance/radio-off or human play result is claimed.
+
+An initial post-install capture showed the boot splash, not Home. Later found-profile and restarted full-room captures were inspected. Use actual ready content to select controls; am start-W and the capture helper's short layout delay do not prove startup readiness. Current hashes/test scope are in BUILD_VERIFICATION.md; sanitized results are in android_device_results.json. Source/assets/baseline preservation and the no-clear/no-uninstall boundaries remain intact.

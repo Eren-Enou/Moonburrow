@@ -1,12 +1,34 @@
-# Alpha 0.1.12 build verification — December 8, 2026
+# Alpha 0.1.13 build verification — December 8, 2026
+
+Development alpha; main Android code 14, isolated release QA code 15, save schema 1. No expanded feature or gift release is claimed. Original tag/artifact identities remain protected under baseline/original-alpha-0.1.12.
+
+| Current local ignored artifact | Android code | Bytes | SHA-256 |
+|---|---:|---:|---|
+| `build/moonburrow-debug.apk` | 14 | 71,327,903 | `f044da93583e95bffc9b1c6aa75fd546940af92f92584f9ad3d8782da9d71417` |
+| `build/release-qa/moonburrow-0.1.13-qa-15.apk` | 15 | 66,052,076 | `27b54144069d70f1cf1548f4739344a8a91f29eeb41fea9ec40be8c89f3dd339` |
+| `build/Moonburrow.exe` | — | 109,116,336 | `58c8ad43424945d4ddb24cfe34bf328ddddd4be384acd000191c05b327579051` |
+
+Current patch: unknown Grimoire pages report a met collection prerequisite instead of asking for already-welcomed friends. Locked profiles/recipes show the actual remaining count with singular/plural wording. Collection, rewards, recipes, save schema, art/audio and discovery secrecy are unchanged.
+
+- Final full headless wrapper passes 26 host safety tests and all existing Godot checks; additional Grimoire headless review passes 976 checks.
+- Targeted native source and exported-Windows Grimoire each pass 1,136 checks over 72 profiles/four locked-card views; native offering review passes 32 workflows and UI smoke passes 20 layouts/first loop. Windows package audit loads 52 textures from 0.1.13 outside source resources; packaged main smoke exits cleanly. No blanket full -Render rerun or new performance benchmark is claimed.
+- Debug and release-QA APKs verify v2/v3 with their existing respective certificates, correct package/version, API 24/35 and VIBRATE only. Main is debuggable; isolated QA is not. Their actual compiled app.gdc bytes match (SHA-256 `868e607e3a79d3a07da60ae944ac7abf51d37225d9141bbf3573f27861399943`); QA feature is absent from main.
+- Actual same-key QA 14→15 update retains both committed-save hashes. Phone inspection confirms Morel's met prerequisite, Hex's one remaining friend, and recipe counts 1/2/6; mystery silhouettes/identities stay hidden and saved progress is unchanged.
+- Actual main debug 0.1.12/code13→0.1.13/code14 install-r snapshots and retains the entire eight-familiar/eighteen-decor/seven-slot/16-Dust save. Found Button page, Back/Home/resume and force-stop/restart retain exact state and final bytes (`4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76`). Both apps finish stopped; scoped final logs have no script/fatal markers.
+
+The initial post-update screenshot still showed the boot splash; later found-profile and restored-room captures were inspected. Activity completion/early capture is not interactive-ready timing. Permanent shipping-package transition, portable key recovery, human audiovisual/play acceptance and expanded roadmap review remain pending.
+
+The x86 emulator APK was not rebuilt for this patch; its preserved 0.1.12 identity appears below. It has no emulator runtime acceptance. Prior signed main candidates remain 0.1.12 and uninstalled; the new release-engine verification is the isolated QA package above.
+
+## Historical alpha 0.1.12 verification — December 8, 2026
 
 Development alpha, Android code 13; not the Christmas release. The original physical collection/profile/full-room cycle is closed; final human acceptance and permanent-signature device/update validation remain open. Historical milestones are preserved in DEVELOPMENT_LOG.md and Git history.
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| `build/moonburrow-debug.apk` | 71,327,903 | `6216bf298c1648044a042bdd4f2255af1efd867df47f8dca2cc92ee2de4fd3e7` |
-| `build/Moonburrow.exe` | 109,115,872 | `9c80e8eac65c56b20bbe1b7de4be7163721284c24d2ed8855cb31d11fcbb127d` |
-| `build/moonburrow-emulator-debug.apk` | 45,662,202 | `814a7bec995ac8c420ed2c8b834967bedeac90e6212a9f208ca4ba66ebc22fb2` |
+| `build/baselines/original-alpha-0.1.12/moonburrow-debug.apk` | 71,327,903 | `6216bf298c1648044a042bdd4f2255af1efd867df47f8dca2cc92ee2de4fd3e7` |
+| `build/baselines/original-alpha-0.1.12/Moonburrow.exe` | 109,115,872 | `9c80e8eac65c56b20bbe1b7de4be7163721284c24d2ed8855cb31d11fcbb127d` |
+| `build/update-fixture/moonburrow-emulator-0.1.12-code13-debug.apk` | 45,662,202 | `814a7bec995ac8c420ed2c8b834967bedeac90e6212a9f208ca4ba66ebc22fb2` |
 | `build/update-fixture/moonburrow-0.1.11-debug.apk` | 71,327,903 | `b68100bf396ac2d32b3038dad5f7339684fcd670011aeab787ad1e7bfd32db23` |
 | `build/update-fixture/moonburrow-0.1.10-debug.apk` | 71,114,686 | `b86051c0a8aafa22c3b219b59f489f4ae03268de16490e5a70993de4e45a595b` |
 | `build/update-fixture/moonburrow-0.1.0-debug.apk` | 62,292,528 | `060bff76dec93314adc2234b7e06d5203d40127267257cd382d3e04f6e8ced37` |

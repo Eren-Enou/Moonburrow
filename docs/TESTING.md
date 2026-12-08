@@ -1,6 +1,6 @@
 # Verification evidence and procedures
 
-Current runtime baseline: original alpha 0.1.12, tag baseline/original-alpha-0.1.12. Expanded features are proposed, not implemented. EXPANSION_ACCEPTANCE.md defines their future cases; none are passing claims today. Detailed historical test evolution remains in DEVELOPMENT_LOG.md and the tagged prior TESTING.md.
+Current runtime: alpha 0.1.13; protected original baseline tag baseline/original-alpha-0.1.12. Expanded features are proposed, not implemented. EXPANSION_ACCEPTANCE.md defines their future cases; none are passing claims today. Detailed historical test evolution remains in DEVELOPMENT_LOG.md and the tagged prior TESTING.md.
 
 ## Current headless checks
 
@@ -31,7 +31,7 @@ Current catalogue totals are 114 domain actions/163 core taps for collection, no
 |---|---|
 | ui_smoke.gd | First-loop handlers and 20 destination/layout combinations across 540×960, 360×640, 432×960, 600×800; actual captured pixel sizes/aspect |
 | guidance_review.gd |99 checks/24 views (75 headless), readiness priority, real routing/focus/save/live-state cancellation |
-| grimoire_review.gd |1068 checks/64 found/unknown profile views, real NEW acknowledgements, lore/hints, flat silhouette pixels, scrolling/pinned close |
+| grimoire_review.gd |1136 checks/72 found/unknown profile views plus four partial-roster locked-card views, real NEW acknowledgements, lore/hints, flat silhouette pixels, scrolling/pinned close |
 | ingredient_art_review.gd |120 populated tile rectangles/tier badges fit and remain readable in rendered captures |
 | offering_art_review.gd |32 actual brew/auto-focus/altar workflows with exact consumption and available/locked ordering |
 | decoration_art_review.gd |72 purchase/place/replace/visit/remove workflows, 148 shop/room/full-composition captures |
@@ -95,3 +95,9 @@ Controlled host-check exit 7 stops the standard wrapper before Godot starts. The
 ## Exact installed-package presence follow-up
 
 The host suite now passes 26 tests. A new regression covers the Android substring-filter result containing both main and QA, plus absent/false-prefix outputs. Device.installed() uses exact package-line membership; both installers share it. Actual authorized-device queries detect both installed Moonburrow packages. This prevents the main update command from skipping its pre-update save snapshot once QA exists; no application data was modified by this query.
+
+## Alpha 0.1.13 guidance verification
+
+Final full headless wrapper passes 26 host checks and all existing Godot suites. Additional headless Grimoire review passes 976 checks. Native source and actual exported Windows each pass 1136 checks/72 profile views/four lock-card views, including zero/met/remaining prerequisites, partial-roster singular/plural, hidden identities and read-only state. Targeted native offering32 and UI20-layout/first-loop checks pass. Windows outside-source audit loads 52 textures from version 0.1.13 and packaged main smoke exits cleanly; no full -Render rerun is claimed.
+
+Both Android APKs pass scheme/certificate/package/API/permission/feature checks and contain identical compiled app.gdc bytes despite their separate signing/engine variants. Actual QA update/hint inspection and main complete-save update/lifecycle pass with exact state retention. Agent inspected phone unknown/known/room and recipe captures; first early post-update capture was still the splash, so it is not readiness evidence. Both apps finish stopped. Preserved baseline copies and the explicit code-13 main update fixture remain intact. Full scope/artifacts: BUILD_VERIFICATION.md and ANDROID_QA.md. Catalogue/economy/schema/art/audio remain unchanged; human quality, broader physical cases and expanded features remain open.

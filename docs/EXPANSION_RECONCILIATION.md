@@ -4,6 +4,8 @@ December 8, 2026. **Review proposal, not an implemented expansion.** The strateg
 
 Recommendation: protect the tested game, make the Keeper's Atelier the next complete playable slice, connect it to one earned reusable part and sanctuary display, then prove one small resident behavior. Scale rooms, regions and content only after that slice works on the Moto G and is worth using by hand. The core reward should be greater creative possibility, with merging supplying useful materials.
 
+Subsequent original-system maintenance is now alpha 0.1.13 (unlock guidance and guarded update retention). See BUILD_VERIFICATION.md/TESTING.md for current evidence; this report’s protected baseline and performance figures remain the original 0.1.12 checkpoint. The proposed expanded roadmap is unchanged and still awaits review.
+
 ## 1. Current validated state
 
 The original implemented feature baseline is tagged **baseline/original-alpha-0.1.12**, commit 8dcbdb5. It records a playable alpha, not completed final release acceptance. Production game code in the preserved APK is 3b0466c; later baseline commits add QA evidence, fixtures and signing tooling. [Baseline record](ORIGINAL_ALPHA_BASELINE.md), [artifact identities](original_alpha_baseline.json), [build verification](BUILD_VERIFICATION.md).

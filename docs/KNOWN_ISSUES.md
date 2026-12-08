@@ -11,7 +11,7 @@
 - Tap-to-select/merge and slot-based decor are implemented; furniture drag/free placement is not. Scrolling across cards/buttons/portraits/toggles is fixed in 0.1.12 with a 12-logical-pixel deadzone and physical evidence.
 - Host emulator could not produce a usable guest; physical Moto G is the ongoing test resource. The custom editor configuration helper can emit editor-only exit warnings; normal current imports/game tests/exports are clean. Godot ADB shutdown-on-exit is disabled to preserve wireless sessions.
 
-- Minor wording polish remains: locked recipes currently say “Welcome 1 friends”; isolated release QA confirmed it. This is not a critical runtime defect.
+- The former singular/stale unlock-hint defect is fixed and physically verified in 0.1.13: remaining counts and met prerequisites are accurate. Original 0.1.12 archives retain their historical wording.
 - One fresh Windows Godot QA export exited 0xC0000005 during font import. Separate import/export then passed and now fails explicitly on importer errors, but root cause/repeatability remains unresolved; preserve logs rather than claim the host crash fixed.
 
 ## Signing and delivery

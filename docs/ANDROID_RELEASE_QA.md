@@ -52,7 +52,7 @@ python tools/android_release_qa.py install build/release-qa/moonburrow-0.1.12-qa
 python tools/android_release_qa.py stop
 ```
 
-These artifacts already exist on this workstation and the installed QA version is 14: do not rebuild over them or attempt a downgrade to repeat this example. Choose a new version/output when appropriate. An update requires the existing QA app running and its committed oracle available; launch first. The host snapshots the main save and refuses a change without restoring/overwriting it. An existing guard directory belongs to that specific protected state; do not replace it to hide a mismatch. Keep raw evidence under .tools; `--output` refuses other locations.
+These artifacts already exist on this workstation and the historical pair ends at QA version 14 (the subsequent 0.1.13 patch is installed as QA code 15): do not rebuild over them or attempt a downgrade to repeat this example. Choose a new version/output when appropriate. An update requires the existing QA app running and its committed oracle available; launch first. The host snapshots the main save and refuses a change without restoring/overwriting it. An existing guard directory belongs to that specific protected state; do not replace it to hide a mismatch. Keep raw evidence under .tools; `--output` refuses other locations.
 
 Installer preflight rejects main/foreign/debuggable packages, a different certificate or missing v2/v3 verification. The transport allows only the main and isolated QA IDs; package-scoped PID, capture and input never authorize an unrelated app. Save-oracle parsing refuses debug engine, missing hashes and script/fatal markers. It is a test observation mechanism, not a player save-export feature.
 
@@ -67,3 +67,7 @@ When integrating Python host tests into run_checks.ps1, Windows PowerShell 5 ini
 A controlled host-check exit 7 makes the wrapper fail before Godot starts. Final targeted host tests also pass after the last exact-boundary/credential-staging checks. Forty local documentation links, original source hashes, untouched production inputs and all three protected baseline artifact hashes were checked during this milestone.
 
 This verifies an **isolated permanent-key update chain**, not the final org.moonburrow.sanctuary package transition, full expanded migration, recipient enjoyment, listening/haptics, radio-off, thermal/battery or whole-game release approval. The shipping package remains on its protected debug signer on this phone. Portable key backup/recovery and final shipping-artifact installation/update still require their documented evidence. The expanded roadmap remains pending review; no Atelier/room/resident implementation began.
+
+## Subsequent 0.1.13 guidance patch
+
+QA code 14→15 (game version 0.1.12→0.1.13) retains both committed-save hashes. Real unknown Morel/Hex pages and sealed recipes show met/remaining prerequisites correctly, retaining mystery silhouettes and progress. Main debug code 13→14 separately preserves its complete collection and exact final save bytes. Both apps are stopped. See BUILD_VERIFICATION.md and ANDROID_QA.md for current artifacts/evidence; the original 0.1.12 pair above remains historical. This update does not close final shipping-package, human or expanded-feature gates.

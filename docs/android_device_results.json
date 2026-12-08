@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-12-08",
-  "build": "0.1.12",
-  "android_version_code": 13,
+  "build": "0.1.13",
+  "android_version_code": 14,
   "transport": "paired wireless ADB; dynamic endpoints; unique IDs and pairing codes omitted",
   "device": {
     "model": "Motorola Moto G 5G (2022)",
@@ -50,7 +50,8 @@
     "first_cold_total": 1703,
     "subsequent_warm_cache_cold_total": 808,
     "hot_resume_total": 47,
-    "scope": "am start -W Activity timing, not full game-ready latency"
+    "scope": "am start -W Activity timing, not full game-ready latency",
+    "tested_build_scope": "Historical original cycle (0.1.10–0.1.12), not a new 0.1.13 readiness measurement"
   },
   "idle_probe": {
     "label": "full-board-one-familiar",
@@ -78,7 +79,8 @@
     "window_fps_min": 82.66793701405282,
     "window_fps_max": 86.513318911277,
     "worst_window_interval_ms": 55.996077,
-    "scope": "Recent app SurfaceFlinger ring windows sampled every 30s, not continuous frame trace. Memory queries can perturb rendering. One familiar/full board/reduced motion, not maximum-content benchmark or proof against leaks."
+    "scope": "Recent app SurfaceFlinger ring windows sampled every 30s, not continuous frame trace. Memory queries can perturb rendering. One familiar/full board/reduced motion, not maximum-content benchmark or proof against leaks.",
+    "tested_build": "0.1.11"
   },
   "unverified": [
     "human listening, haptics, physical cutout/readability and enjoyment",
@@ -117,7 +119,8 @@
       "human audio/haptic/readability/pacing",
       "permanent-signature release/update"
     ],
-    "profiles": "All eight found profiles opened/captured/visually inspected; only each requested NEW marker cleared; Back returned to journal"
+    "profiles": "All eight found profiles opened/captured/visually inspected; only each requested NEW marker cleared; Back returned to journal",
+    "build": "0.1.12"
   },
   "animated_full_room_probe": {
     "elapsed_seconds": 600.9219999999041,
@@ -146,7 +149,8 @@
     "window_fps_min": 84.50773925999303,
     "window_fps_max": 89.27851929075958,
     "worst_window_interval_ms": 44.809769,
-    "scope": "Recent app-surface ring windows sampled every30s, not continuous tracing, interaction latency, thermal/battery assessment or a guarantee against leaks"
+    "scope": "Recent app-surface ring windows sampled every30s, not continuous tracing, interaction latency, thermal/battery assessment or a guarantee against leaks",
+    "tested_build": "0.1.12"
   },
   "passive_input_followup": {
     "build": "0.1.12",
@@ -260,5 +264,73 @@
     "host_checks": "25 host-only tests (16 isolation + 9 passive input); final PowerShell 5 headless wrapper and all existing Godot checks pass; no blanket full -Render rerun",
     "host_failure": "First code-14 fresh combined import/export exited 0xC0000005 during font import; separate import/export subsequently passes. Root cause unresolved; logs/stage preserved.",
     "limits": "Isolated instrumented release engine and update chain, not final shipping-package transition, expanded migration, performance benchmark or human gift acceptance. Normal focus-loss save can rewrite bytes without semantic change."
+  },
+  "verified_cases_build_scope": "Historical original-cycle cases across 0.1.10–0.1.12; 0.1.13 follow-up is explicit below, not a blanket rerun.",
+  "unlock_guidance_patch": {
+    "main_version": "0.1.13",
+    "main_code": 14,
+    "qa_code": 15,
+    "fix": "Met prerequisites no longer ask for additional friends; locked profiles/recipes show remaining counts and singular/plural",
+    "artifacts": [
+      {
+        "path": "build/moonburrow-debug.apk",
+        "package": "org.moonburrow.sanctuary",
+        "version": "0.1.13",
+        "code": 14,
+        "bytes": 71327903,
+        "sha256": "f044da93583e95bffc9b1c6aa75fd546940af92f92584f9ad3d8782da9d71417",
+        "certificate_sha256": "776f7a8de892623cbbdb36661c16cff032ad0745d76a5051ef3c55b8826b2085",
+        "compiled_app_sha256": "868e607e3a79d3a07da60ae944ac7abf51d37225d9141bbf3573f27861399943"
+      },
+      {
+        "path": "build/release-qa/moonburrow-0.1.13-qa-15.apk",
+        "package": "org.moonburrow.sanctuary.qa",
+        "version": "0.1.13",
+        "code": 15,
+        "bytes": 66052076,
+        "sha256": "27b54144069d70f1cf1548f4739344a8a91f29eeb41fea9ec40be8c89f3dd339",
+        "certificate_sha256": "83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a",
+        "compiled_app_sha256": "868e607e3a79d3a07da60ae944ac7abf51d37225d9141bbf3573f27861399943"
+      },
+      {
+        "path": "build/Moonburrow.exe",
+        "version": "0.1.13",
+        "bytes": 109116336,
+        "sha256": "58c8ad43424945d4ddb24cfe34bf328ddddd4be384acd000191c05b327579051"
+      }
+    ],
+    "compiled_debug_release_qa_app_equal": true,
+    "qa_update": "Actual permanent-key code14 to15, preserving committed semantic and byte hashes",
+    "qa_views": "Actual Morel ready, Hex one remaining, recipe counts1/2/6; identities remain hidden and hashes unchanged",
+    "main_update": "Actual debug code13 to14; snapshot saved and complete main state compared with both packages installed",
+    "main_closure": {
+      "version": "0.1.13",
+      "android_code": 14,
+      "full_save_semantically_equal": true,
+      "save_byte_equal": true,
+      "final_sha256": "4ec175b5931cc4342bbb684ed9164de0cfc1217b1481a5f397243dbf87ed0c76",
+      "found_profile_back_home_resume": true,
+      "force_stop_restart": true,
+      "both_apps_stopped": true,
+      "script_fatal_log_markers": false,
+      "main_fields": {
+        "familiars": 8,
+        "owned_decor": 18,
+        "placements": 7,
+        "dust": 16
+      }
+    },
+    "tests": {
+      "host": 26,
+      "grimoire_headless": 976,
+      "grimoire_native_source": 1136,
+      "grimoire_packaged_windows": 1136,
+      "profile_views_per_native_run": 72,
+      "lock_card_views_per_native_run": 4,
+      "offering_native_workflows": 32,
+      "ui_native_layouts": 20,
+      "packaged_textures": 52
+    },
+    "scope": "Targeted UI/regression/update evidence, no full new Render/performance/human acceptance. Initial main capture was splash; later ready profile/room inspected. Catalogue/economy/schema/art/audio unchanged."
   }
 }

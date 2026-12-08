@@ -1,6 +1,6 @@
 # Development roadmap
 
-December 8, 2026. Strategic expansion authorized; **this roadmap is proposed for review**. Current production remains original alpha 0.1.12. Do not begin a major architecture rewrite or mass content production until reviewed. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is a proposal, not an automatically started goal.
+December 8, 2026. Strategic expansion authorized; **this roadmap is proposed for review**. Current production is alpha 0.1.13 with a small original-system guidance fix; the protected original baseline remains 0.1.12. Do not begin a major architecture rewrite or mass content production until reviewed. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is a proposal, not an automatically started goal.
 
 ## Protected foundation
 

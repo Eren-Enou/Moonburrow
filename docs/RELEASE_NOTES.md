@@ -1,5 +1,9 @@
 # Moonburrow development release notes
 
+## 0.1.13 — truthful remaining unlock hints
+
+December 8, 2026; main Android code 14, isolated QA code 15; development alpha, schema 1. Unknown profiles distinguish met prerequisites from remaining discoveries. Locked profiles/recipes show the remaining count and correct singular/plural, without revealing undiscovered identities or changing progression. Physical QA hint review and both same-signer update chains preserve progress; the complete main save remains byte-identical. Headless, targeted source/packaged Grimoire, offering/UI and resource audits pass. Earlier tag/build copies remain preserved. No expanded system, final gift acceptance or full new performance claim.
+
 ## 0.1.12 — touch scrolling and full physical collection
 
 December 8, 2026; Android code 13; development alpha, schema 1. Fix blocked swipes across cards/buttons/familiar portraits/settings toggles, with 12 logical pixels of tap slop. Physical non-destructive update retains full progress; all 8 familiars and18decor are now obtained on Moto G, and complete-state force-stop/resume checks pass.193 touch regression checks and exported resources pass. Final human/performance/permanent-signature gates remain open.
