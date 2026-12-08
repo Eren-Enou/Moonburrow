@@ -1,6 +1,15 @@
 # Alpha 0.1.13 build verification — December 8, 2026
 
-## Latest isolated portrait study artifacts
+## Latest isolated Keeper Sketchbook artifacts (0.3.0)
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| build/release-qa/moonburrow-0.3.0-qa-21.apk | 66,949,055 | a61b8f4ed84882d350cc42ffc311c4612469e510c2d36fdfcf50dfe253b72e9a |
+| build/release-qa/moonburrow-0.3.0-qa-22.apk | 66,949,055 | 7e471b44d15552755eebea5bcc4eb78c543dc26615adcd800ed883615ef13efe |
+
+Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory <Codex package cache>` outside the sandbox; certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a verified each time. QA22 source is 70a60bb. Same-key updates QA20→21→22 kept exact save hashes; QA22 passed the full real-tap Sketchbook run (ANDROID_QA.md). Not a shipping APK.
+
+## Earlier isolated portrait study artifacts
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|

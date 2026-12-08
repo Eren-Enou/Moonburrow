@@ -1,6 +1,6 @@
 # Development roadmap
 
-Saved Keeper slice (schema v3, editor/Sketchbook, earned keepsake, framed display) is implemented and host/desktop validated at 0.3.0. Next: QA21 (signing located and verified) install over QA20 and run tools/android_keeper_sketchbook_qa.py (actual v2→v3, real input, lifecycle, memory); then a playable review build for the developer's creative session. Art expansion still waits for coordinated review answers.
+Saved Keeper slice (schema v3, editor/Sketchbook, Surprise me, earned keepsake, framed display) is implemented at 0.3.0 and passes on the Moto G: actual v2→v3 device migration (QA21) and the complete 27-check real-tap Sketchbook run on QA22. Next: a playable review build for the developer's creative session. Art expansion still waits for coordinated review answers.
 
 Primary portrait source/Android study is ready for coordinated art review: six assembled looks, actual phone color isolation, bounded repeated-view/lifecycle and exact-hash QA updates now pass (KEEPER_PORTRAIT_PILOT.md/ANDROID_QA.md). Do not infer the saved Keeper workflow or human approval. Next independent engineering: shared record/draft adapter, explicit source-v1/v2 migration and primary editor/Sketchbook; asset expansion waits for actual art feedback. Byte-proven synthetic v1/v2 fixtures and41host/portrait192/fixture19 checks are available.
 

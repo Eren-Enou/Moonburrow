@@ -23,6 +23,8 @@ Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality an
 
 ## Active ordered objectives
 
+Checkpoint Dec 8: branch feat/keepers-atelier at 70a60bb+docs. QA22 passes the full 27-check real-tap Keeper Sketchbook run on the Moto G (ANDROID_QA.md); actual device v2→v3 migration verified in run 1. Remaining: art-review answers, developer creative/enjoyment session, expansion of approved art, freeze Dec 20.
+
 - [x] Reconcile amendment throughout shared instructions, contracts, architecture, saves, assets, roadmap and acceptance.
 - [x] Establish a distinct original shoulder-up Keeper portrait base/compositor with data-defined layers/overrides, profile-specific anatomy and actual measured art anchors (portrait192 headless/196 native; pilot review still pending).
 - [x] Produce a small coordinated pilot: meaningful hair silhouettes/front/rear/fringe choices, primary/secondary masks, independent eyes/expressions/skin, several outfits/accessories/fantasy options/backgrounds. Preserve editable source/provenance; no private art/photo copying.
