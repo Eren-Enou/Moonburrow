@@ -41,6 +41,20 @@ The full roster continuation was not a fresh-run human timing measurement. No re
 
 Two tool-coordinate misses stopped safely on unchanged state: Star Lantern re-placement after a card shrank, and Terrarium purchase before swipe inertia settled. Fresh observed coordinates succeeded. The first lifecycle verifier treated pidof's expected exit 1 as failure; the helper was corrected and the saved stopped-process checkpoint verified before continuing. These are distinct from game defects. Apparent leading-letter omissions in repeated visual previews were disproved by identical actual glyph pixel patches; no font correction was made.
 
+## December 8 follow-up: repeated passive input and lifecycle
+
+On unchanged 0.1.12, completed two runs of 74 serialized ADB taps (50 navigation, 24 Button interactions each), plus three Home/resume and force-stop/restart cycles per run. Every input phase retained the same process and complete semantic save; each Home/resume retained its process, each stop verified absence, and every restart retained progress. The second run captured four app-PID logs before planned stops/after restart; no script/fatal markers were found. Final post-modal app log also has no such markers; nonfatal OEM messages are not called clean application diagnostics.
+
+Second-run tap-start intervals were 0.203–0.547 s, with phase medians 0.289–0.359 s. Restart Activity TotalTime values were 778/806/806 ms, not interactive-ready measurements. Another 12 guarded taps at the underlying Morel read-button and Settings header positions left Button's profile open; one Back returned to Grimoire. The modal footer was avoided because it legitimately closes the profile.
+
+Agent inspected all nine first-run endpoints, three representative logged-run endpoints and modal before/after/Back captures. Sampled settled compositions show no visible familiar drift; this is not human aesthetic/readability approval. Final own-app stop verified absent PID and byte-identical original save. No grants, main-save injection, restoration/clear/uninstall or unrelated device operations occurred.
+
+Reusable probe: `python tools/android_passive_input_probe.py tests/fixtures/android_passive_0_1_12_720x1600.json --cycles 2 --lifecycle-cycles 3`. Launch and visually confirm the ready game and passive targets first; the supplied coordinate profile is observed only for this exact version/layout and must be rechecked before reuse. Version/screen mismatch refuses input. `--serial` selects a current transport; no fixed endpoint is stored. `--validate-only` checks a plan without contacting ADB. Raw reports/screens/save/logs default to ignored .tools/android-qa and remain pending visual review by design.
+
+The probe permits only bounded tap plans, uses foreground/keyguard/bounds guards before every tap, checks complete save equality after each phase and stops on unexpected state/process/log errors without restoring or overwriting progress. A caller must choose passive controls, not economic actions. Nine host-only safety tests cover malformed plans, boundaries, wrong build/layout/foreground, changed-save stop, script-error rejection and the retained visual-review gate.
+
+Limits: serialized input does not prove simultaneous multitouch, human response latency, purchase/craft double-submit, lock/external interruptions or sustained interactive thermal quality. A historical phase label leave-during-feedback overstated its timing: the navigation followed a settle, so the committed profile now calls it return-navigation. Existing native effects tests cover callback cancellation; this follow-up does not invent physical interruption evidence.
+
 ## Timing and sampled performance
 
 Activity start-W: first COLD 1703 ms, later warm-cache COLD 808 ms,0.1.12 COLD 809 ms/HOT 43 ms. These are Activity timings, not interactive-ready/full-game latency.

@@ -8,6 +8,8 @@ Tag baseline/original-alpha-0.1.12 at 8dcbdb5 preserves the implemented original
 
 Final original release acceptance remains open: human enjoyment/pacing/readability/audio/haptics, broader interruption/rapid-input/thermal/radio-off cases, portable key recovery and permanent-signature physical acceptance. The permanent identity and inspected candidate exist privately; no final gift release is published. A baseline tag does not waive these gates.
 
+Independent original-alpha follow-up now adds repeated passive-input/lifecycle and modal-shield evidence; see ANDROID_QA.md. This does not begin the unreviewed expanded implementation or satisfy its future acceptance gates.
+
 ## Gates and proposed calendar
 
 | ID | Date | Priority/status | Deliverable and exit gate |

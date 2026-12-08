@@ -82,7 +82,7 @@
   },
   "unverified": [
     "human listening, haptics, physical cutout/readability and enjoyment",
-    "broader rapid-input, external-interruption and thermal/battery checks",
+    "simultaneous multitouch, broader gesture/economic-action bursts, external-interruption and thermal/battery checks",
     "radio-off session (wireless ADB retained; no INTERNET permission)",
     "portable permanent-key backup and actual permanent-signature device/update acceptance"
   ],
@@ -110,7 +110,7 @@
     "lifecycle": "Exact semantic full-state retention across force-stop/absent PID/fresh launch and Home/resume",
     "motion": "Reduced motion disabled through actual toggle; all other fields unchanged",
     "scrolling": "Real card/button-origin swipes visibly move Decor without progress mutation; subsequent ordinary taps succeed",
-    "update": "0.1.11\u21920.1.12/code13 install-r retains complete pre-update save",
+    "update": "0.1.11→0.1.12/code13 install-r retains complete pre-update save",
     "performance": "Completed600.922s/21samples, same PID/full save; see animated_full_room_probe",
     "still_unverified": [
       "broader rapid-input/external-interruption tests",
@@ -147,5 +147,47 @@
     "window_fps_max": 89.27851929075958,
     "worst_window_interval_ms": 44.809769,
     "scope": "Recent app-surface ring windows sampled every30s, not continuous tracing, interaction latency, thermal/battery assessment or a guarantee against leaks"
+  },
+  "passive_input_followup": {
+    "build": "0.1.12",
+    "date_utc": "2026-12-08",
+    "tool": "tools/android_passive_input_probe.py",
+    "profile": "tests/fixtures/android_passive_0_1_12_720x1600.json",
+    "method": "Fresh observed controls, dynamic authorized transport, foreground/keyguard guard before every tap; complete save and process checks after each input phase",
+    "runs": 2,
+    "taps_per_run": 74,
+    "navigation_taps_per_run": 50,
+    "familiar_taps_per_run": 24,
+    "home_resume_and_force_stop_restart_cycles_per_run": 3,
+    "logged_run_tap_start_intervals_s": {
+      "min": 0.203,
+      "max": 0.547,
+      "phase_medians": [
+        0.29,
+        0.359,
+        0.312,
+        0.289,
+        0.359,
+        0.297
+      ]
+    },
+    "logged_run_activity_total_ms": [
+      778,
+      806,
+      806
+    ],
+    "logged_run_app_pid_logs": 4,
+    "script_fatal_markers_found": false,
+    "overlay_case": {
+      "taps": 12,
+      "targets": "Underlying Morel read-button and Settings header positions, avoiding the modal footer",
+      "observed": "Button profile remains visible; one Android Back returns to Grimoire",
+      "same_process_and_complete_save": true
+    },
+    "agent_visual_review": "All nine first-run endpoints, three representative logged-run endpoints, and modal before/after/Back captures inspected; sampled settled compositions show no visible familiar drift. Not human quality approval.",
+    "final_save_semantically_equal": true,
+    "final_save_byte_equal": true,
+    "own_app_stopped": true,
+    "limits": "Serialized ADB taps, not simultaneous multitouch or human input latency. Raw reports retain a visual-review gate; navigation phase formerly named leave-during-feedback does not prove an interruption during a live animation. Tracked profile uses the accurate label return-navigation. No purchase/craft double-submit or lock/external-interruption claim."
   }
 }

@@ -37,3 +37,7 @@ The animated full-room run and all eight physical found-profile checks have comp
 ## Expanded-design preparation checkpoint
 
 Tag `baseline/original-alpha-0.1.12` resolves to `8dcbdb5a06b36ff9e9858ce4210e565edfcf56f2`. The reconciliation documents add proposals, not expanded runtime features. No production source/assets or artifact identities changed during this documentation milestone. Future Atelier/migration/resident cases are explicitly unrun in EXPANSION_ACCEPTANCE.md; they require new builds and evidence after roadmap review.
+
+## Original-alpha passive-input follow-up
+
+The unchanged installed 0.1.12 subsequently passed two 74-tap guarded navigation/familiar runs, six total Home/resume + force-stop/restart cycles, and a 12-tap modal shielding case. Exact complete state and final save bytes are retained; app-specific logs in the logged repeat/final modal check have no script/fatal markers. ANDROID_QA.md records methods, visual sampling and limits. This adds QA tooling/evidence only: preserved artifact hashes, production source/assets and the original baseline tag remain unchanged; no new export or release approval is claimed.
