@@ -1,5 +1,7 @@
 # Moonburrow art direction and rendering conventions
 
+December 8 Atelier integration: original AI-assisted procedural SVG pilot and cat sources are preserved with measured full-frame conventions in ATELIER_ASSETS.md. These are replaceable integration candidates; the desktop editor/room were inspected, while aesthetic cohesion and phone readability remain review requirements. No new human-made provenance or final asset approval is claimed.
+
 All current artwork, audio and direction approvals are **provisional for development/integration**, not final release approval. Routine creative decisions proceed autonomously within the established aesthetic; request input for a fundamental direction change. Revisit assets through actual gameplay and physical Android testing. Exact historical feedback and reviewed source hashes remain in art_approvals.json; later provisional policy governs their interpretation.
 
 Moonburrow combines a dark gothic-cute celestial sanctuary with original expressive rabbit familiars. This remains the calm base, while the proposed creative sanctuary adds optional natural, handmade, pastel, vivid, luminous and theatrical themes; cozy is an emotional quality rather than a muted-color restriction. The sanctuary should feel dark, intimate and inviting: pointed arches, moonlight, warm candles, lace, antique metal, mushrooms, crystals and soft fabric. Keep characters appealing and a little strange. Avoid copied characters, modern product branding, harsh horror, clutter and lighting that obscures interaction targets.

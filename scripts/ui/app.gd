@@ -28,6 +28,8 @@ var exiting := false
 var smoke_test := false
 var navigation_buttons: Dictionary = {}
 var personalization: Dictionary = {}
+var atelier: MoonAtelier
+var atelier_view: MoonAtelierView
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -45,6 +47,8 @@ func _ready() -> void:
 	state = store.load_state()
 	foraging = MoonForaging.new(state, catalog)
 	progression = MoonProgression.new(state, catalog)
+	atelier = MoonAtelier.new(state, store)
+	atelier_view = MoonAtelierView.new(self, atelier)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -71,12 +75,18 @@ func _notification(what: int) -> void:
 	if not is_node_ready():
 		return
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		atelier_view.flush()
 		store.save(state)
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		audio.set_paused(true)
 	if what == NOTIFICATION_APPLICATION_RESUMED:
 		audio.set_paused(false)
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if DisplayServer.virtual_keyboard_get_height() > 0:
+			var field := get_viewport().gui_get_focus_owner()
+			if field: field.release_focus()
+			DisplayServer.virtual_keyboard_hide()
+			return
 		if is_instance_valid(overlay):
 			close_overlay()
 		elif page != "Home":
@@ -167,6 +177,9 @@ func clear_content() -> void:
 		child.queue_free()
 
 func show_page(destination: String, preserve_scroll: bool = false) -> void:
+	if page == "Atelier" and destination != "Atelier" and atelier_view and not atelier_view.draft.value.is_empty():
+		atelier_view.request_leave(destination)
+		return
 	var position := scroll.scroll_vertical if preserve_scroll else 0
 	var changed := page != destination
 	effects.clear()
@@ -187,6 +200,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Craft": craft_screen()
 		"Grimoire": grimoire_screen()
 		"Decor": decor_screen()
+		"Atelier": atelier_view.render()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status
 	if changed:
@@ -264,6 +278,9 @@ func home() -> void:
 		if state.value.familiars.size() >= int(milestone.count):
 			milestone_name = milestone.name
 	heading("Your little refuge", milestone_name)
+	var atelier_entry := MoonUI.button("Keeper’s Atelier · create & dress", show_page.bind("Atelier"))
+	atelier_entry.name = "OpenAtelier"
+	content.add_child(atelier_entry)
 	var room := Control.new()
 	room.name = "Room"
 	room.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -287,25 +304,49 @@ func home() -> void:
 		art.z_index = int(slot.z)
 		room.add_child(art)
 	var index := 0
-	for id in state.value.familiars:
+	for familiar_entry in catalog.section("familiars"):
+		var id: String = familiar_entry.id
+		var custom_id: String = state.value.atelier.displays.get(id, "")
+		if id not in state.value.familiars and custom_id.is_empty(): continue
 		var familiar := catalog.find_entry("familiars", id)
-		var rabbit := TextureButton.new()
+		var rabbit: BaseButton
+		if custom_id.is_empty():
+			var original := TextureButton.new()
+			original.texture_normal = MoonUI.texture(familiar.art)
+			original.ignore_texture_size = true
+			original.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			rabbit = original
+			rabbit.pressed.connect(interact.bind(id, rabbit))
+		else:
+			rabbit = Button.new()
+			for style_name in ["normal", "hover", "pressed", "focus"]: rabbit.add_theme_stylebox_override(style_name, StyleBoxEmpty.new())
+			var actor := MoonLayeredActor.new()
+			actor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			rabbit.add_child(actor)
+			actor.set_appearance(atelier.design(custom_id).appearance)
+			rabbit.name = "CustomGuest_" + id
+			rabbit.pressed.connect(atelier_guest.bind(custom_id))
 		rabbit.mouse_filter = Control.MOUSE_FILTER_PASS
-		rabbit.texture_normal = MoonUI.texture(familiar.art)
-		rabbit.ignore_texture_size = true
-		rabbit.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		var position_data: Array = familiar.get("sanctuary_position", [155 + (index % 3) * 112, 410 + (index / 3) * 60])
 		rabbit.set_meta("room_position", Vector2(float(position_data[0]), float(position_data[1])))
 		rabbit.set_meta("room_size", Vector2(118, 118) * float(familiar.get("sanctuary_scale", 1.0)))
 		rabbit.z_index = 3 + index
-		rabbit.tooltip_text = familiar.name
-		rabbit.pressed.connect(interact.bind(id, rabbit))
+		rabbit.tooltip_text = familiar.name if custom_id.is_empty() else atelier_view.title(atelier.design(custom_id))
 		room.add_child(rabbit)
 		if not state.value.settings.reduced_motion:
 			var breathing := rabbit.create_tween().set_loops()
 			breathing.tween_property(rabbit, "scale:y", 1.025, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
 			breathing.tween_property(rabbit, "scale:y", 1.0, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
 		index += 1
+	if state.value.atelier.resident.visible:
+		var resident := MoonResident.new()
+		resident.z_index = 12
+		resident.configure(state.value.placements, state.value.settings.reduced_motion)
+		resident.greeted.connect(func() -> void:
+			status = "The little cat leans into your hand, then returns to its quiet exploring."
+			toast.text = status
+			if state.value.atelier.resident.sound: audio.play_resident_cue())
+		room.add_child(resident)
 	if not state.value.settings.reduced_motion:
 		for star_position in [Vector2(223, 103), Vector2(305, 236), Vector2(332, 290)]:
 			var star := MoonUI.label("✧", 13, MoonUI.GOLD)
@@ -337,6 +378,11 @@ func home() -> void:
 		card.add_child(wish_action)
 	else:
 		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
+	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
+	var companion := MoonUI.card(content)
+	companion.add_child(MoonUI.label("A curious visitor", 24, MoonUI.GOLD))
+	companion.add_child(MoonUI.button("Invite the little cat" if not state.value.atelier.resident.visible else "Let the cat rest elsewhere", toggle_resident))
+	companion.add_child(MoonUI.button("Cat sounds: on" if state.value.atelier.resident.sound else "Cat sounds: off", toggle_resident_sound))
 	if personalization.get("enabled", false):
 		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
 
@@ -350,6 +396,26 @@ func layout_room(room: Control) -> void:
 			child.position = origin + child.get_meta("room_position") * scale_factor - child.size * 0.5
 			child.set_meta("rest_position", child.position)
 			child.pivot_offset = child.size * 0.5
+
+func atelier_guest(id: String) -> void:
+	var design := atelier.design(id)
+	var box := dialog(atelier_view.title(design))
+	box.add_child(MoonUI.label("A character from your sketchbook, at home beneath the moon."))
+	box.add_child(MoonUI.button("Visit the Atelier", func() -> void:
+		close_overlay()
+		atelier_view.open_design(id)))
+
+func toggle_resident() -> void:
+	var preference: Dictionary = state.value.atelier.resident
+	var result := atelier.resident(not preference.visible, preference.sound)
+	status = result.message
+	show_page("Home", true)
+
+func toggle_resident_sound() -> void:
+	var preference: Dictionary = state.value.atelier.resident
+	var result := atelier.resident(preference.visible, not preference.sound)
+	status = result.message
+	show_page("Home", true)
 
 func next_familiar() -> Dictionary:
 	# Prefer an already prepared offering, then a pantry-ready recipe. Stable
@@ -501,7 +567,11 @@ func craft_screen() -> void:
 		else:
 			locked_recipes.append(recipe)
 	ordered_recipes.append_array(locked_recipes)
+	var projects_added := false
 	for recipe in ordered_recipes:
+		if not projects_added and not progression.available(recipe):
+			atelier_view.project_card(content)
+			projects_added = true
 		var card := MoonUI.card(content)
 		card.name = "Recipe_" + recipe.id
 		var unlocked := progression.available(recipe)
@@ -545,6 +615,7 @@ func craft_screen() -> void:
 		for familiar in catalog.section("familiars"):
 			if familiar.offering == recipe.id and familiar.id in state.value.familiars:
 				card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
+	if not projects_added: atelier_view.project_card(content)
 
 func craft(id: String) -> void:
 	var result := progression.craft(id)
@@ -576,6 +647,9 @@ func summon(id: String) -> void:
 	act(progression.summon(id))
 
 func grimoire_screen() -> void:
+	var sketchbook := MoonUI.button("Your Atelier sketchbook", show_page.bind("Atelier"))
+	sketchbook.name = "OpenSketchbook"
+	content.add_child(sketchbook)
 	heading("The familiar grimoire", "%d of %d friends · %d%% of a little constellation" % [state.value.familiars.size(), catalog.section("familiars").size(), roundi(float(state.value.familiars.size()) / catalog.section("familiars").size() * 100)])
 	for familiar in catalog.section("familiars"):
 		var found: bool = familiar.id in state.value.familiars
@@ -850,6 +924,7 @@ func exit_game() -> void:
 	if exiting:
 		return
 	exiting = true
+	atelier_view.flush()
 	store.save(state)
 	audio.stop_all()
 	# Release mixer playback before engine resource teardown.

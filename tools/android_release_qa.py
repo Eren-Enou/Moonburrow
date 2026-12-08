@@ -20,6 +20,21 @@ PERMANENT_CERT = '83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc4014
 FATAL = r'SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|godot\s*:\s*ERROR:'
 
 
+def verify_update(before, after, allow_v1_migration=False):
+    """Default exact hashes; explicit v1→v2 requires unchanged legacy + exact backup."""
+    if before.get('has_save') != after.get('has_save'):
+        raise RuntimeError('Isolated QA save presence changed during update')
+    if not before.get('has_save'):
+        return 'no_save'
+    if all(before[k] == after[k] for k in ['semantic_sha256', 'byte_sha256']):
+        return 'exact_hashes'
+    if (allow_v1_migration and before.get('version') == 1 and after.get('version') == 2
+            and after.get('legacy_semantic_sha256') == before['semantic_sha256']
+            and after.get('v1_original_byte_sha256') == before['byte_sha256']):
+        return 'v1_migration_with_exact_original'
+    raise RuntimeError('Isolated QA update changed save without matching migration evidence; no restore/clear attempted')
+
+
 def oracle_from_log(log):
     events = []
     for line in log.splitlines():
@@ -76,7 +91,7 @@ class ReleaseQA:
             time.sleep(.3)
         raise RuntimeError('No test-only save oracle in this isolated QA process')
 
-    def install(self, apk):
+    def install(self, apk, allow_v1_migration=False):
         sdk = ROOT/'.tools/android-sdk/build-tools/35.0.0'
         badging = subprocess.check_output([str(sdk/'aapt.exe'), 'dump', 'badging', str(apk)], text=True)
         if not badging.startswith("package: name='"+QA_PACKAGE+"'") or 'application-debuggable' in badging:
@@ -106,11 +121,9 @@ class ReleaseQA:
             self.device.shell('am', 'start', '-W', '-n', self.device.activity)
             time.sleep(2)
             after = self.oracle()
-            if before.get('has_save') != after.get('has_save') or (
-                before.get('has_save') and any(before[k] != after[k] for k in ['semantic_sha256', 'byte_sha256'])):
-                raise RuntimeError('Isolated QA committed-save hashes changed during update; no restore/clear attempted')
+            receipt['retention_verification'] = verify_update(before, after, allow_v1_migration)
             receipt['post_update_oracle'] = after
-            receipt['qa_save_hashes_equal'] = True
+            receipt['qa_save_hashes_equal'] = receipt['retention_verification'] == 'exact_hashes'
         self.guard_main()
         stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
         (self.output/(stamp+'-install.json')).write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
@@ -122,7 +135,9 @@ def main():
     parser.add_argument('--serial')
     parser.add_argument('--output', type=Path, default=ROOT/'.tools/android-release-qa/device')
     commands = parser.add_subparsers(dest='action', required=True)
-    commands.add_parser('install').add_argument('apk', type=Path)
+    install = commands.add_parser('install')
+    install.add_argument('apk', type=Path)
+    install.add_argument('--allow-v1-migration', action='store_true')
     for action in ['launch', 'stop', 'oracle', 'back', 'home', 'logcat']:
         commands.add_parser(action)
     commands.add_parser('capture').add_argument('label')
@@ -130,7 +145,7 @@ def main():
     args = parser.parse_args()
     qa = ReleaseQA(args.serial, args.output)
     if args.action == 'install':
-        print(json.dumps(qa.install(args.apk), indent=2))
+        print(json.dumps(qa.install(args.apk, args.allow_v1_migration), indent=2))
     elif args.action == 'launch':
         print(qa.device.shell('am', 'start', '-W', '-n', qa.device.activity))
     elif args.action == 'stop':

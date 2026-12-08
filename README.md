@@ -1,12 +1,14 @@
 # Moonburrow
 
+**Development source: 0.2.0 Atelier candidate (schema2).** The connected editor/library, recoverable drafts, earned reusable accessory/project, linked sanctuary display and optional curious cat are implemented and host-tested. APK/native acceptance is in progress; the last known-good installed artifacts described below remain 0.1.13 until the next build-verification checkpoint. Follow docs/CURRENT_GOAL.md and AGENT_HANDOFF.md on feat/keepers-atelier; main remains outdated.
+
 An offline, gothic-cute magical sanctuary and personal Christmas gift for December 25, 2026. The expanded direction connects familiar companionship, character creation, expressive fashion, decorating, crafting and discovery. It builds on the existing merge game.
 
 **Current playable build: alpha 0.1.13, not the Christmas release.** Unknown profiles now distinguish met prerequisites from remaining discoveries, and sealed recipes use the remaining count with correct singular/plural wording. It contains a persistent 5×6 merge board, three gathering trails, twelve ingredients, eight offerings/eight rabbit familiars, a Grimoire, eighteen decorations/seven placement slots, five milestones, opening story/guide, save recovery, independent music/ambience/SFX, haptics and reduced motion. Painted artwork and original procedural audio are integrated candidates; all creative approvals remain provisional.
 
 The Moto G physical cycle exercised all eight discoveries, all eighteen decoration purchases/placements, all found profiles, touch scrolling, Back/lifecycle and two same-signature debug updates. A ten-minute animated full-room sample retained progress and one process. This establishes scoped runtime evidence, not human enjoyment, final audiovisual quality or release acceptance. See [physical evidence](docs/ANDROID_QA.md) and [test scope and limits](docs/TESTING.md).
 
-**The expanded roadmap is approved and the connected Atelier slice is active.** Source now contains the two-base layered pilot and explicit schema2/durable Atelier command foundation. The editor, connected room display and companion runtime remain in progress; the installed/playable artifacts above remain 0.1.13/schema1. See [current goal](docs/CURRENT_GOAL.md) and [handoff](docs/AGENT_HANDOFF.md). Complete playable slices and creative value precede broad content production. Cockatiel gift inclusion has a separate individual approval requirement.
+**The expanded roadmap is approved and the connected Atelier slice is active.** Source now contains the connected Atelier/editor/display/cat candidate described above; native and human acceptance remain in progress; the installed/playable artifacts above remain 0.1.13/schema1. See [current goal](docs/CURRENT_GOAL.md) and [handoff](docs/AGENT_HANDOFF.md). Complete playable slices and creative value precede broad content production. Cockatiel gift inclusion has a separate individual approval requirement.
 
 - [Comprehensive assessment and Christmas recommendation](docs/EXPANSION_RECONCILIATION.md)
 - [Proposed roadmap](docs/DEVELOPMENT_PLAN.md) and [substantial proposed next /goal](docs/NEXT_DEVELOPMENT_GOAL.md)

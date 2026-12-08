@@ -7,6 +7,13 @@ const AMBIENCE_PATH := "res://assets/audio/ambience/astral-air-v1.wav"
 var effects: AudioStreamPlayer
 var music: AudioStreamPlayer
 var ambience: AudioStreamPlayer
+var last_resident_cue := -1000
+
+func play_resident_cue() -> void:
+	var now := Time.get_ticks_msec()
+	if now - last_resident_cue < 600: return
+	last_resident_cue = now
+	play_cue("familiar")
 
 func stop_all() -> void:
 	for player in [effects, music, ambience]:

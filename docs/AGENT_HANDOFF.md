@@ -37,6 +37,8 @@ Confirm the holder exits and status reports held=false before another agent clai
 
 ## Implemented and tested
 
+Connected 0.2.0 source checkpoint follows d7ff255: editor/library, dirty navigation, Undo/reset, separate recoverable draft, reusable project/crafting, linked guest displays and optional bounded cat now run together. New desktop UI18/resident10 checks pass, as do full headless regression/37 host guards. Native desktop editor/room inspected. Source schema2; installed main/QA remain 0.1.13/schema1 until next documented APK update. Next: compile/install QA16 and main15 non-destructively, prove v1 retention/backup plus actual controls/lifecycle/performance, then prepare human review. Earlier domain-only statements below are historical.
+
 Atelier first asset checkpoint (after 144e11d): fourteen original AI-assisted SVG layers, two distinct bases, central definitions, independent per-actor fur shader, compatibility/ownership-aware appearance validation. See ATELIER_ASSETS.md. Headless import and 32 asset tests pass; desktop rendered pair inspected. No game UI, acquisition, v2 migration or Android asset validation yet. Continue the connected slice; this checkpoint is not its completion.
 
 Original merge/pantry/craft/collection/decor/Grimoire, story/guide, save protections, three audio levels and touch/Back fixes remain validated. 0.1.13 fixes remaining-friend guidance. Main/QA package detection uses exact membership so main updates always snapshot existing progress even when QA is installed.

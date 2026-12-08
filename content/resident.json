@@ -1,0 +1,45 @@
+{
+  "id": "curious_cat",
+  "provenance": "resident-vector-pilot-v1",
+  "frame": [
+    512,
+    512
+  ],
+  "feet": [
+    256,
+    427
+  ],
+  "poses": {
+    "idle": "res://assets/residents/idle.svg",
+    "inspect": "res://assets/residents/inspect.svg",
+    "settle": "res://assets/residents/settle.svg"
+  },
+  "home": [
+    330,
+    470
+  ],
+  "fallback": [
+    300,
+    490
+  ],
+  "room_size": [
+    105,
+    105
+  ],
+  "prop_targets": {
+    "rug": [
+      270,
+      475
+    ],
+    "cushion": [
+      405,
+      520
+    ],
+    "floor": [
+      95,
+      520
+    ]
+  },
+  "interval_seconds": 5.0,
+  "move_seconds": 2.0
+}

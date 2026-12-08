@@ -1,5 +1,7 @@
 # Asset manifest
 
+Optional resident pilot adds three original AI-assisted procedural cat SVG poses and preserved generator/content definition. See ATELIER_ASSETS.md for dimensions, anchors, provenance and provisional audio cue. Cockatiel remains absent pending its individual approval gate.
+
 Atelier vector pilot: see [ATELIER_ASSETS.md](ATELIER_ASSETS.md) for fourteen integrated source SVGs, generator, provenance, frame/pivot/anchor conventions and validation limits. These are provisional development candidates; authored familiar PNGs are retained.
 
 Original gothic-cute celestial storybook gouache, delicate plum ink, midnight/plum/amethyst/moss/rose/moon-gold/ivory palette; darker Gothic architectural mood approved as direction, not final image approval. Clear mobile silhouette, no text, no logos, no watermark.

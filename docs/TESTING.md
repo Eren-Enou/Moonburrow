@@ -1,10 +1,14 @@
 # Verification evidence and procedures
 
+Connected native desktop regression: .tools/atelier-render-checks.log completes successfully, including full headless suites and native first-loop input, 20 layouts, guidance99, Grimoire1136, ambience60, ingredients120, offerings32, decoration/edge checks, supporting44 and effects150. Recipe-order regression now scopes recipe panels and keeps projects below available offerings. Subsequent QA reporter parse check, UI18 and audio58 pass after adding a shared 600ms resident-cue burst limit. These are workstation results; Android and human evidence remain separate.
+
+Connected source 0.2.0 checkpoint: full headless wrapper passes in .tools/atelier-pre-device-checks.log (37 host safety tests, asset32/state44/UI18/resident10 plus prior suites). Desktop Compatibility UI18 also passed and captures were inspected. Original touch suite now executes 204 passing checks due to longer connected pages. Regression initially caught duplicate guest signal wiring, removed; rerun has no error markers. Android QA update verifier has an explicit v1 migration option requiring unchanged legacy projection plus exact original-byte backup; default remains exact hash comparison. Actual native migration is upcoming, not implied by these host checks.
+
 December 8 v2/domain checkpoint: full headless wrapper passes in .tools/atelier-state-checks.log, including 36 host guards, 32 asset and 44 new Atelier state checks. Complete physical-v1 migration, exact immutable source backup, subsequent-write retention, independent duplication/editing, linked deletion, reusable once-only craft, malformed sections and failed writes/backup conflicts are covered. Legacy audio and separate-process restore assertions now expect explicit v2 additions; original v1 fixtures are retained. Native migration, editor, draft recovery and resident behavior are not yet verified.
 
 December 8 approved Atelier pilot: full headless wrapper (36 host safety tests plus existing Godot suites and new 32-check atelier_assets_test.gd) passed in .tools/atelier-assets-checks.log. Desktop Compatibility pair rendered/inspected at .tools/atelier-pilot.png. Definitions, both-base accessory support, locked-preview distinction, invalid RGBA and material isolation are covered. No phone or human creative-quality claim; see ATELIER_ASSETS.md. Complete expanded acceptance remains pending.
 
-Current runtime: alpha 0.1.13; protected original baseline tag baseline/original-alpha-0.1.12. Expanded features are proposed, not implemented. EXPANSION_ACCEPTANCE.md defines their future cases; none are passing claims today. Detailed historical test evolution remains in DEVELOPMENT_LOG.md and the tagged prior TESTING.md.
+Current runtime: alpha 0.1.13; protected original baseline tag baseline/original-alpha-0.1.12. Expanded source and its scoped host evidence are recorded above. EXPANSION_ACCEPTANCE.md defines remaining native/human gates; do not treat every proposed case as passing. Detailed historical test evolution remains in DEVELOPMENT_LOG.md and the tagged prior TESTING.md.
 
 ## Current headless checks
 

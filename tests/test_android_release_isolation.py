@@ -13,6 +13,19 @@ import stage_android_release_qa as staging
 
 
 class IsolationTests(unittest.TestCase):
+    def test_migration_requires_explicit_flag_legacy_projection_and_exact_backup(self):
+        before = dict(has_save=True, version=1, semantic_sha256='a'*64, byte_sha256='b'*64)
+        after = dict(has_save=True, version=2, semantic_sha256='c'*64, byte_sha256='d'*64,
+                     legacy_semantic_sha256='a'*64, v1_original_byte_sha256='b'*64)
+        self.assertEqual(release.verify_update(before, after, True), 'v1_migration_with_exact_original')
+        with self.assertRaises(RuntimeError): release.verify_update(before, after)
+        for field, value in [('version', 3), ('legacy_semantic_sha256', 'c'*64),
+                             ('v1_original_byte_sha256', None), ('has_save', False)]:
+            changed = dict(after, **{field: value})
+            with self.subTest(field=field), self.assertRaises(RuntimeError):
+                release.verify_update(before, changed, True)
+        self.assertEqual(release.verify_update(before, before), 'exact_hashes')
+
     def device(self, package):
         device = object.__new__(transport.Device)
         device.package = package

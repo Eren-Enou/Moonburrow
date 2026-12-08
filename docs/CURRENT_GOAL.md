@@ -19,6 +19,8 @@ Resume from **origin/feat/keepers-atelier**, not main. Before edits, fetch, insp
 - [ ] Implement explicit original-byte-safe migration and durable candidate commits; preserve every actual legacy field/reward and future/corrupt protection.
 
 Domain checkpoint: schema2 migration/durable commands implemented and host-validated (44 new checks, full suite). Keep the migration item open until the actual phone update passes. Layered pilot is pushed at 0800239; editor and connected runtime still pending.
+
+Connected source checkpoint: 0.2.0 now implements the editor/library, Undo/reset/dirty navigation, separate recovery draft, earned project/crafting, linked display and optional cat. Headless asset32/state44/UI18/resident10 plus 37 host guards pass. Desktop UI inspected. Keep native lifecycle/migration/performance and human creative acceptance open; next work is actual QA/main Android updates without losing existing progress.
 - [ ] Deliver independent named designs, gallery, edit/save, deep-copy duplication, confirmed deletion, Undo/reset/Cancel and interrupted-draft recovery.
 - [ ] Connect normal crafting-based permanent unlock, optional pinned project and sanctuary display, without repurchase or artificial repetition.
 - [ ] Add one bounded original animal resident behavior with eligible anchors, pause/reduced motion and visibility/sound controls.

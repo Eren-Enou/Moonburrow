@@ -1,5 +1,7 @@
 # Moonburrow game design
 
+Connected source 0.2.0 now exposes the Atelier early from Home and Grimoire: independent names/characters, layered editing, Undo/Reset, Save/Cancel/dirty navigation, recovery, duplicate/delete confirmation, project pin/craft and linked display. Original familiars retain discovery/lore/rewards. Optional curious cat has idle/inspect/settle/tap behavior, visibility and sound preference; reduced motion keeps a static companion. This implementation still requires native and human creative acceptance before content scaling.
+
 Atelier implementation checkpoint: two layered bases, solid/split coats, six colors, three eyes and five compatible part definitions now exist. New durable domain operations support independent designs, duplication, deletion/reference cleanup, reusable crafting unlock, pinning and resident preferences; editor and connected room gameplay remain upcoming. Crescent keepsake costs one Moonleaf and one Crystal Shard after one authored discovery, then equips freely across designs. Custom creations grant no familiar/milestone reward.
 
 December 8, 2026. Current implementation: alpha 0.1.13, retaining the original systems. Expanded direction/sequence: reviewed and approved December 8; implement the connected Atelier slice after cross-agent infrastructure. See EXPANSION_RECONCILIATION.md and the full canonical PERSONAL_DESIGN_BIBLE_v4.md. Do not confuse a planned system with playable functionality.

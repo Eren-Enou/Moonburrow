@@ -1,6 +1,8 @@
 # Known issues, limits and open gates
 
-Atelier source checkpoint: layered assets/appearance validation and schema2/domain commands are implemented and undergoing host regression. Editor/library UI, draft interruption recovery, crafting/display integration, actual cat behavior and native schema migration are still pending. Installed device builds remain 0.1.13/schema1. Unknown Atelier visual IDs currently refuse writable loading; a non-destructive in-app repair/quarantine view is not implemented. Preserve shipped IDs rather than removing definitions.
+Connected source 0.2.0 supersedes the earlier domain-only checkpoint below: editor/library/draft recovery, project crafting, linked room displays and optional cat runtime are now implemented. Full headless and initial native desktop tests pass; Android migration/touch/performance, human creativity/readability and cohesion are still outstanding at this checkpoint. Cat uses the existing generic familiar SFX cue. Vector pilot assets remain visually simpler than the painted room/familiars. The sketchbook currently builds its bounded library controls together; larger libraries need phone profiling before raising limits.
+
+Earlier domain-only checkpoint: layered assets and schema2 commands preceded the connected runtime described above. Installed device builds remain 0.1.13/schema1. Unknown Atelier visual IDs currently refuse writable loading; a non-destructive in-app repair/quarantine view is not implemented. Preserve shipped IDs rather than removing definitions.
 
 ## Current original-alpha implementation
 

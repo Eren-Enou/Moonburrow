@@ -111,6 +111,7 @@ func run() -> void:
 		if not panel is PanelContainer:
 			continue
 		var card: Control = panel.get_child(0)
+		if not str(card.name).begins_with("Recipe_"): continue
 		var id := str(card.name).trim_prefix("Recipe_")
 		var recipe: Dictionary = app.catalog.find_entry("recipes", id)
 		if not app.progression.available(recipe):

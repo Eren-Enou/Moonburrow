@@ -1,6 +1,10 @@
 # Atelier vector pilot v1
 
-Integration candidates, not final release artwork. Original AI-assisted procedural SVG paths authored in tools/create_atelier_art.py, with no external images, personal artwork, photographs or third-party character references. Repository project license applies. Preserve the generator and content/atelier.json with the exports; regenerate with Python from the repository root under the active agent session. No raster-generation prompt was used.
+The connected editor now renders these layers in previews, the sketchbook and chosen sanctuary guest spots. Phone verification is tracked separately in ANDROID_QA.md. The small SVG style remains a provisional cohesion/readability candidate alongside painted legacy assets.
+
+Optional cat: tools/create_resident_art.py preserves original AI-assisted procedural SVG source for idle, leaning-inspect and settled poses; no external source material. All three frames are 512×512, top-left origin, feet reference (256,427). content/resident.json centralizes pose paths, home/fallback, eligible existing rug/cushion/floor anchors, size and bounded timing. The generic existing familiar sound is a provisional interaction cue, not a recorded cat voice. No cockatiel art/invitation is enabled.
+
+Integration candidates, not final release artwork. Original AI-assisted procedural SVG paths authored in tools/create_atelier_art.py, with no external images, personal artwork, photographs or third-party character references. No external asset license is required by those source inputs; this record grants no separate public redistribution license. Preserve the generator and content/atelier.json with the exports; regenerate with Python from the repository root under the active agent session. No raster-generation prompt was used.
 
 Fourteen transparent 512×512 SVGs: two fur silhouettes, two ink overlays, three eye sets, two bonnet variants, two star variants, spectacles, bow and pendant. The two silhouettes are upright and lop; the small vector pilot is intentionally limited pending cohesive-art and physical-phone review. This does not replace the eight painted authored familiars.
 

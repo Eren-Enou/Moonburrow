@@ -35,11 +35,42 @@ func report_committed_file() -> void:
 		event["has_save"] = true
 		event["semantic_sha256"] = JSON.stringify(saved, "", true).sha256_text()
 		event["byte_sha256"] = text.sha256_text()
+		var legacy: Dictionary = saved.duplicate(true)
+		legacy.erase("atelier")
+		legacy.version = 1
+		event["legacy_semantic_sha256"] = JSON.stringify(legacy, "", true).sha256_text()
+		if FileAccess.file_exists(path + ".v1-original"):
+			event["v1_original_byte_sha256"] = FileAccess.get_file_as_string(path + ".v1-original").sha256_text()
+		event["atelier"] = saved.get("atelier")
 		# Small synthetic-fixture summary; full state is covered by the hashes.
-		for key in ["version", "dust", "familiars", "recipes", "milestones", "owned_decor", "placements", "tutorial", "settings", "inventory", "offerings"]:
+		for key in ["version", "dust", "board", "familiars", "recipes", "milestones", "owned_decor", "placements", "tutorial", "settings", "inventory", "offerings"]:
 			event[key] = saved.get(key)
 		event["board_occupied"] = 30 - saved.get("board", []).count("")
+	event["page"] = app.page
+	var resident := app.find_child("CuriousCat", true, false)
+	if resident and resident.is_visible_in_tree(): event["resident_phase"] = resident.phase
+	event["ui"] = visible_controls()
 	var signature := JSON.stringify(event, "", true)
 	if signature != previous_signature:
 		previous_signature = signature
 		print("MOONBURROW_QA_ORACLE " + signature)
+
+func visible_controls() -> Array:
+	# Read-only fixture diagnostics for real ADB input, never direct game commands.
+	var controls: Array = []
+	var scope: Control = app.overlay if is_instance_valid(app.overlay) else app
+	var transform := get_viewport().get_stretch_transform()
+	for node in scope.find_children("*", "Control", true, false):
+		if not (node is BaseButton or node is LineEdit) or not node.is_visible_in_tree(): continue
+		var rect: Rect2 = node.get_global_rect()
+		var visible := Rect2(Vector2.ZERO, app.size)
+		var parent: Node = node.get_parent()
+		while parent:
+			if parent is ScrollContainer: visible = visible.intersection(parent.get_global_rect())
+			parent = parent.get_parent()
+		if not visible.grow(-4).has_point(rect.get_center()): continue
+		var center: Vector2 = transform * rect.get_center()
+		controls.append({"name": str(node.name), "text": node.text if node is Button or node is LineEdit else node.tooltip_text,
+			"x": roundi(center.x), "y": roundi(center.y), "enabled": not node.disabled if node is BaseButton else true})
+		if controls.size() >= 96: break
+	return controls

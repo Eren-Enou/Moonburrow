@@ -1,16 +1,18 @@
 # Development roadmap
 
+Connected 0.2.0 source now implements the editor/library/draft, earned reusable part/project, linked display and optional cat. Full headless and desktop render checks are the current technical evidence; actual Android update/migration/control/persistence/performance checks and human creative session remain exit gates. Do not scale production from source-only completion.
+
 Execution checkpoint December 8: exclusive-agent foundation completed/pushed; layered pilot 0800239 implemented (32 checks/desktop pair). Schema2 migration/durable Atelier commands now pass 44 additional checks and full headless regression. Installed artifacts remain 0.1.13/schema1. Editor, draft recovery, connected crafting/display, cat runtime and native migration are active next; broad expanded acceptance is open.
 
 December 8, 2026. **General roadmap/architecture approved December 8, 2026; connected Atelier implementation authorized.** Current production is alpha 0.1.13 with a small original-system guidance fix; the protected original baseline remains 0.1.12. Establish cross-agent handoff/exclusive ownership before substantial implementation; preserve functioning systems and validate the complete slice before broad content growth. The full assessment is EXPANSION_RECONCILIATION.md; NEXT_DEVELOPMENT_GOAL.md is the approved current cycle; CURRENT_GOAL.md/AGENT_HANDOFF.md track its execution.
 
 ## Protected foundation
 
-Tag baseline/original-alpha-0.1.12 at 8dcbdb5 preserves the implemented original feature set and closed current Android cycle. Known-good local artifacts/hashes and the complete physical-v1 fixture are recorded in ORIGINAL_ALPHA_BASELINE.md/original_alpha_baseline.json. All eight familiars, 18 decorations, seven slots, found profiles, lifecycle/debug updates and scoped animated full-room tests pass. Back/scroll defects are fixed. No expanded creator, room or resident feature is implemented.
+Tag baseline/original-alpha-0.1.12 at 8dcbdb5 preserves the implemented original feature set and closed current Android cycle. Known-good local artifacts/hashes and the complete physical-v1 fixture are recorded in ORIGINAL_ALPHA_BASELINE.md/original_alpha_baseline.json. All eight familiars, 18 decorations, seven slots, found profiles, lifecycle/debug updates and scoped animated full-room tests pass. Back/scroll defects are fixed. That protected original tag predates the expanded source checkpoints above.
 
 Final original release acceptance remains open: human enjoyment/pacing/readability/audio/haptics, broader interruption/rapid-input/thermal/radio-off cases, portable key recovery and permanent-signature physical acceptance. The permanent identity and inspected candidate exist privately; no final gift release is published. A baseline tag does not waive these gates.
 
-Independent original-alpha follow-up now adds repeated passive-input/lifecycle, modal-shield and isolated permanent-key release-engine/update evidence; see ANDROID_QA.md. This does not begin the unreviewed expanded implementation or satisfy its future acceptance gates.
+Independent original-alpha follow-up now adds repeated passive-input/lifecycle, modal-shield and isolated permanent-key release-engine/update evidence; see ANDROID_QA.md. This historical original-alpha follow-up preceded roadmap approval and does not satisfy expanded acceptance gates.
 
 ## Gates and proposed calendar
 
