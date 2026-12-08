@@ -1,0 +1,38 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-07",
+  "approval": "Unapproved candidates",
+  "prompts": {
+    "wilds_prompt": "Use case: stylized-concept. Asset type: supporting Forage background, portrait 4:5 composition, for Moonburrow. Original Moonburrow cozy dark Gothic-cute sanctuary game environment, hand-painted storybook gouache with delicate charcoal-plum linework and fine textured surfaces. Deep midnight #201C2C and charcoal/plum #362C44 shadows, moss #819B83, muted amethyst #927BBF, dusty rose #AC829E, antique moon gold #D6BA85 and moon ivory #E9DFD0 accents. More Gothic than whimsical pastel: pointed arches, restrained celestial ornament, elegant weathered details. Quiet welcoming mystery, not horror, no characters, no text, lettering, UI, numbers, logos or watermark. Opaque complete illustrated background, clear readable forms, no blur. Scene: a small mossy woodland clearing on a floating island in the Astral Wilds, drifting beneath a silver crescent moon and deep endless night. Gnarled dark trees frame the left and right edges like Gothic arches; a few purple mushrooms, small pale crystal clusters and silver-edged leaves gather only near outer corners. A quiet dark central clearing, slightly lit by moonlight, must remain spacious and visually simple because a five-column ingredient board will cover the middle. Far beyond the clearing edge, a few distant floating rock silhouettes and fine stars suggest the magical sky. Soft directional moonlight at edges, mostly dark central values for mobile UI readability. No buildings, creatures or interactive objects baked into the central area.",
+    "altar_prompt": "Use case: stylized-concept. Asset type: static familiar discovery stage background for Moonburrow, wide 4:3 composition. Original Moonburrow cozy dark Gothic-cute sanctuary game environment, hand-painted storybook gouache with delicate charcoal-plum linework and fine textured surfaces. Deep midnight #201C2C and charcoal/plum #362C44 shadows, moss #819B83, muted amethyst #927BBF, dusty rose #AC829E, antique moon gold #D6BA85 and moon ivory #E9DFD0 accents. More Gothic than whimsical pastel: pointed arches, restrained celestial ornament, elegant weathered details. Quiet welcoming mystery, not horror, no characters, no text, lettering, UI, numbers, logos or watermark. Opaque complete illustrated background, clear readable forms, no blur. Scene: a quiet small Gothic stone summoning alcove with a pointed arch and a round silver moon window high in the background, dark black-plum lace at the side edges and two restrained ivory candles near the far corners. A broad low circular stone dais occupies the lower third, with a faint antique-gold crescent engraved near its edge. Central open space above the dais must be EMPTY and dark plum, reserved for a separate familiar sprite. Front-facing room perspective, intimate scale, simple strong composition, tiny moss and crystals only at outer edges. No animals, no summoned creatures, no glowing magic circle across the character-safe center.",
+    "splash_prompt": "Use case: stylized-concept. Asset type: Moonburrow opening splash illustration, tall portrait 9:16 composition. Original Moonburrow cozy dark Gothic-cute sanctuary game environment, hand-painted storybook gouache with delicate charcoal-plum linework and fine textured surfaces. Deep midnight #201C2C and charcoal/plum #362C44 shadows, moss #819B83, muted amethyst #927BBF, dusty rose #AC829E, antique moon gold #D6BA85 and moon ivory #E9DFD0 accents. More Gothic than whimsical pastel: pointed arches, restrained celestial ornament, elegant weathered details. Quiet welcoming mystery, not horror, no characters, no text, lettering, UI, numbers, logos or watermark. Opaque complete illustrated background, clear readable forms, no blur. Scene: one small floating moss-covered island with a single abandoned but welcoming Gothic witch cottage sanctuary, a tall pointed moon window, steep charcoal roof, tiny brass lantern at its front door and a little winding stone path. The island floats in an endless deep plum night sky beneath a very large silver moon, with a few tiny distant island silhouettes and fine stars. Its rocky underside tapers downward with trailing roots and ivy. Main island and cottage occupy the middle half of the composition and remain fully visible with generous night sky around them, so the illustration can crop gently on phones. Soft gold window light promises a home; dark elegant architecture and lace-like carved trim echo the Gothic sanctuary. Keep top quarter quiet dark sky for separate native title art. No creatures or people, no words or UI.",
+    "logo_prompt": "Use case: logo-brand. Asset type: original transparent painted Moonburrow wordmark, wide 2:1 composition. Exact text: \"Moonburrow\". Spell M-o-o-n-b-u-r-r-o-w exactly once, one line, large beautifully readable original Gothic storybook serif lettering in antique moon gold #D6BA85 with softly textured gouache highlights. Deep-plum #362C44 fine contour, restrained decorative pointed serifs; legibility first, not ornate blackletter. A small crescent nestled above the first two o letters and two subtle long rabbit ears rising beside the final w create a quiet celestial familiar motif. Center the complete word and attached small ornaments with generous transparent padding on all sides. No separate emblem, no border, no banner, no illustration, no background, no shadow or glow beyond the contours. Truly transparent alpha background. No other words, logos or watermark."
+  },
+  "assets": {
+    "env_wilds": {
+      "path": "res://assets/environments/wilds-painted-v1.png",
+      "prompt_key": "wilds_prompt",
+      "implementation_status": "Generated / imported candidate; 1024px limit and four-size opening/guide/Forage/discovery review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "env_altar": {
+      "path": "res://assets/environments/altar-painted-v1.png",
+      "prompt_key": "altar_prompt",
+      "implementation_status": "Generated / imported candidate; 1024px limit and four-size opening/guide/Forage/discovery review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "splash": {
+      "path": "res://assets/ui/splash-painted-v1.png",
+      "prompt_key": "splash_prompt",
+      "implementation_status": "Generated / imported candidate; 1024px limit and four-size opening/guide/Forage/discovery review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    },
+    "logo": {
+      "path": "res://assets/ui/logo-painted-v1.png",
+      "prompt_key": "logo_prompt",
+      "implementation_status": "Generated / imported candidate; 1024px limit and four-size opening/guide/Forage/discovery review passed on desktop; final approval pending",
+      "approval_status": "Pending"
+    }
+  },
+  "notes": "Wordmark spelling visually checked. Three active environments are burrow v2, Astral Wilds v1 and altar v1. Intro/guide actions remain pinned. Forage labels use native dark backing panels; final visual approval and phone/engine-boot presentation verification remain separate."
+}

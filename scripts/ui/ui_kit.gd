@@ -64,6 +64,16 @@ static func button(text: String, action: Callable, enabled: bool = true) -> Butt
 	node.pressed.connect(action)
 	return node
 
+static func text_backing() -> StyleBoxFlat:
+	var backing := StyleBoxFlat.new()
+	backing.bg_color = Color(INK, 0.92)
+	return backing
+
+static func backed_label(text: String, size: int = 19, color: Color = GOLD) -> Label:
+	var node := label(text, size, color)
+	node.add_theme_stylebox_override("normal", text_backing())
+	return node
+
 static func image(path: String, dimensions: Vector2) -> TextureRect:
 	var node := TextureRect.new()
 	node.texture = texture(path)

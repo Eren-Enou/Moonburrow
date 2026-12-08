@@ -779,6 +779,10 @@
     "reference_size": [
       540,
       600
-    ]
+    ],
+    "forage_environment": "res://assets/environments/wilds-painted-v1.png",
+    "discovery_environment": "res://assets/environments/altar-painted-v1.png",
+    "logo": "res://assets/ui/logo-painted-v1.png",
+    "splash": "res://assets/ui/splash-painted-v1.png"
   }
 }

@@ -54,6 +54,9 @@ func validate() -> PackedStringArray:
 	if not data.get("presentation") is Dictionary or not data.presentation.get("environment") is String:
 		errors.append("Missing environment presentation configuration")
 		return errors
+	for key in ["forage_environment", "discovery_environment", "logo", "splash"]:
+		if not data.presentation.get(key) is String or str(data.presentation.get(key, "")).is_empty():
+			errors.append("Missing presentation path: " + key)
 	for key in ["ingredients", "recipes", "familiars", "decorations", "slots", "milestones"]:
 		var ids: Array = []
 		for entry in section(key):

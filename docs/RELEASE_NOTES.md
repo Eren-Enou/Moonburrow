@@ -1,4 +1,15 @@
-# Moonburrow 0.1.3 � painted sanctuary treasures
+# Moonburrow 0.1.4 — the Astral Wilds and a welcome home
+
+December 7, 2026. Development review build, Android version code 5; save schema remains version 1.
+
+- Painted Astral Wilds for Forage, an altar backdrop for every discovery, a floating sanctuary island illustration and original Moonburrow wordmark. Source PNGs/exact prompts preserved; final artwork approval remains pending.
+- The opening and field guide have pinned, explicit actions. Introduction includes the island and wordmark; every familiar now appears on the painted summoning dais. Dialogs use an opaque dark backdrop to keep underlying UI from showing through.
+- Gold Forage labels now have native dark backing panels. Pixel sampling across their backing regions passes 4.5:1, with measured minima of 7.84–8.22:1 at four portrait sizes.
+- Configured the PNG wordmark for native engine boot with no forced display timer. Actual Android boot presentation remains a device review item.
+- Added 44 supporting-scene layout/action views, five supporting texture audits, four contrast checks and malformed presentation-path validation. Existing gameplay/save/UI/art checks remain in the suite; no economic, discovery-condition, saved-ID or schema changes.
+- Final art/launcher-icon approval, four decoration halos, animation/audio polish, human pacing/new-player review, Android runtime/update QA and permanent release signing remain outstanding.
+
+## Moonburrow 0.1.3 — painted sanctuary treasures
 
 December 7, 2026. Development review build, Android version code 4; save schema remains version 1.
 

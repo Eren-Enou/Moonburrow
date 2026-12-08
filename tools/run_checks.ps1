@@ -22,5 +22,6 @@ if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/ingredient_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/offering_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/decoration_art_review.gd')
+    Invoke-GodotCheck @('--path', '.', '--script', 'tests/supporting_art_review.gd')
 }
 Write-Output 'All requested Moonburrow checks passed without Godot error logs.'

@@ -14,6 +14,7 @@ var body: VBoxContainer
 var action_bar: VBoxContainer
 var dust_label: Label
 var header: HBoxContainer
+var forage_background: TextureRect
 var toast: Label
 var overlay: Control
 var scroll: ScrollContainer
@@ -83,6 +84,12 @@ func build_shell() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
+	forage_background = MoonUI.image(catalog.data.presentation.forage_environment, Vector2.ZERO)
+	forage_background.name = "ForageBackground"
+	forage_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	forage_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	forage_background.modulate.a = 0.65
+	add_child(forage_background)
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right"]:
@@ -154,6 +161,8 @@ func clear_content() -> void:
 func show_page(destination: String, preserve_scroll: bool = false) -> void:
 	var position := scroll.scroll_vertical if preserve_scroll else 0
 	page = destination
+	forage_background.visible = page == "Forage"
+	dust_label.add_theme_stylebox_override("normal", MoonUI.text_backing() if page == "Forage" else StyleBoxEmpty.new())
 	header.visible = page != "Forage"
 	toast.visible = page != "Forage"
 	for key in navigation_buttons:
@@ -344,12 +353,14 @@ func forage_screen() -> void:
 		var requirements := PackedStringArray()
 		for id in recipe.requirements:
 			requirements.append("%s %d/%d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])])
-		content.add_child(MoonUI.label("Pantry wish · %s\n%s" % [recipe.name, " · ".join(requirements)], 16, MoonUI.GOLD))
+		var wish := MoonUI.backed_label("Pantry wish · %s\n%s" % [recipe.name, " · ".join(requirements)], 16)
+		wish.name = "PantryWish"
+		content.add_child(wish)
 	var selected_name := tutorial_hint() if int(state.value.tutorial) < 6 else forage_status
 	if selected >= 0 and not state.value.board[selected].is_empty():
 		var item := catalog.ingredient(state.value.board[selected])
 		selected_name = "%s · Tier %d · Harvest +%d Dust" % [item.name, int(item.tier), int(item.harvest)]
-	action_bar.add_child(MoonUI.label(selected_name, 17, MoonUI.GOLD))
+	action_bar.add_child(MoonUI.backed_label(selected_name, 17))
 	var actions := HBoxContainer.new()
 	action_bar.add_child(actions)
 	actions.add_child(MoonUI.button("Forage +1", do_forage))
@@ -546,14 +557,14 @@ func interact(id: String, rabbit: Control) -> void:
 		tween.tween_property(rabbit, "position:y", origin.y - 10, 0.13).set_trans(Tween.TRANS_SINE)
 		tween.tween_property(rabbit, "position:y", origin.y, 0.2).set_trans(Tween.TRANS_BOUNCE)
 
-func dialog(title: String) -> VBoxContainer:
+func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
 	close_overlay()
 	overlay = Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.z_index = 30
 	add_child(overlay)
 	var veil := ColorRect.new()
-	veil.color = Color(0.04, 0.03, 0.07, 0.94)
+	veil.color = Color(0.04, 0.03, 0.07, 1.0)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(veil)
 	var margin := MarginContainer.new()
@@ -571,7 +582,10 @@ func dialog(title: String) -> VBoxContainer:
 	var inner := VBoxContainer.new()
 	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroller.add_child(inner)
-	column.add_child(MoonUI.button("Carry on", close_overlay))
+	var action := footer_action if footer_action.is_valid() else close_overlay
+	var footer := MoonUI.button(footer_text, action)
+	footer.name = "DialogAction"
+	column.add_child(footer)
 	return inner
 
 func close_overlay() -> void:
@@ -584,10 +598,14 @@ func show_message(title: String, text: String) -> void:
 	dialog(title).add_child(MoonUI.label(text, 22))
 
 func show_intro() -> void:
-	var box := dialog("A little island waits")
-	box.add_child(MoonUI.image("res://assets/ui/icon.svg", Vector2(160, 160)))
+	var box := dialog("A little island waits", "Become the Keeper", begin_tutorial)
+	var logo := MoonUI.image(catalog.data.presentation.logo, Vector2(0, 140))
+	logo.name = "OpeningLogo"
+	box.add_child(logo)
+	var island := MoonUI.image(catalog.data.presentation.splash, Vector2(0, 340))
+	island.name = "OpeningIsland"
+	box.add_child(island)
 	box.add_child(MoonUI.label("Somewhere beyond the waking world, where forgotten things drift beneath an endless moon, a little island waits.\n\nIts lanterns have gone dark.\nIts gardens have fallen quiet.\nAnd something small is scratching at the door.\n\nPerhaps all it needs is someone to call it home.", 22))
-	box.add_child(MoonUI.button("Become the Keeper", begin_tutorial))
 
 func begin_tutorial() -> void:
 	state.value.tutorial = 1
@@ -595,9 +613,8 @@ func begin_tutorial() -> void:
 	show_tutorial()
 
 func show_tutorial() -> void:
-	var box := dialog("Keeper’s field guide")
+	var box := dialog("Keeper’s field guide", "Into the wilds", finish_guide)
 	box.add_child(MoonUI.label("1. Choose Leaves and Forage twice.\n\n2. Tap one sprout, then the other. Together they become Moonleaf.\n\n3. Select the Moonleaf and Store in pantry.\n\n4. Visit Craft. Brew a Clover Biscuit, then place it at the altar.\n\n5. Meet Button. Their welcome gift can buy your first decoration.\n\nHarvest any tile for Moon Dust when you need room. Nothing expires, and there is no hurry.", 22))
-	box.add_child(MoonUI.button("Into the wilds", finish_guide))
 
 func finish_guide() -> void:
 	state.value.tutorial = maxi(int(state.value.tutorial), 1)
@@ -627,8 +644,23 @@ func show_profile(id: String) -> void:
 func show_discovery(id: String) -> void:
 	var familiar := catalog.find_entry("familiars", id)
 	var box := dialog("A new soul finds you")
-	var art := MoonUI.image(familiar.art, Vector2(280, 310))
-	box.add_child(art)
+	var stage := Control.new()
+	stage.name = "DiscoveryStage"
+	stage.custom_minimum_size.y = 320
+	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage.clip_contents = true
+	box.add_child(stage)
+	var backdrop := MoonUI.image(catalog.data.presentation.discovery_environment, Vector2.ZERO)
+	backdrop.name = "DiscoveryBackground"
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	stage.add_child(backdrop)
+	var art := MoonUI.image(familiar.art, Vector2.ZERO)
+	art.name = "DiscoveryFamiliar"
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.offset_top = 16
+	art.offset_bottom = -8
+	stage.add_child(art)
 	box.add_child(MoonUI.label(familiar.name, 42, MoonUI.GOLD))
 	box.add_child(MoonUI.label(familiar.description, 23))
 	box.add_child(MoonUI.label("“" + familiar.dialogue[0] + "”", 22))

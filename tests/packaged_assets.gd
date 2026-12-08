@@ -14,6 +14,8 @@ func _initialize() -> void:
 		quit(1)
 		return
 	var paths: Array = [data.presentation.environment]
+	for key in ["forage_environment", "discovery_environment", "logo", "splash"]:
+		paths.append(data.presentation[key])
 	for section_name in ["familiars", "ingredients", "recipes", "decorations"]:
 		for entry in data[section_name]:
 			paths.append(entry.art)

@@ -87,5 +87,9 @@ func _initialize() -> void:
 	bad_catalog = MoonCatalog.new()
 	bad_catalog.data.decorations[0].erase("description")
 	check(not bad_catalog.validate().is_empty(), "Reject missing description required by decoration UI")
+	for key in ["forage_environment", "discovery_environment", "logo", "splash"]:
+		bad_catalog = MoonCatalog.new()
+		bad_catalog.data.presentation[key] = null
+		check(not bad_catalog.validate().is_empty(), "Reject malformed presentation path: " + key)
 	print("SAVE/CONTENT SAFETY: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)
