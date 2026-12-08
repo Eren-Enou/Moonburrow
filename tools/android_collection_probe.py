@@ -194,7 +194,7 @@ def main():
     mode.add_argument('--remove',nargs=3,metavar=('SLOT','X','Y'),help='Occupied slot and observed removal-button center')
     args = parser.parse_args()
     section = 'decorations' if args.buy or args.place or args.remove else 'familiars' if args.altar else 'recipes'
-    if args.target not in {r['id'] for r in json.loads((ROOT/'content/catalog.json').read_text()) [section]}:
+    if args.target not in {r['id'] for r in json.loads((ROOT/'content/catalog.json').read_text(encoding='utf-8'))[section]}:
         parser.error('Choose an existing catalogue '+section+' ID')
     action = 'buy' if args.buy else 'place' if args.place else 'remove' if args.remove else 'altar' if args.altar else 'brew' if args.brew else 'prepare'
     route = Route(Device(args.serial),action+'-'+args.target)

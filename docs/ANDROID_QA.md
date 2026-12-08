@@ -2,6 +2,12 @@
 
 Initial native QA now passes on the authorized Moto G over paired **wireless ADB**. This is ongoing development evidence, not complete release acceptance. Public machine-readable results: [android_device_results.json](android_device_results.json). Raw screenshots, own-app saves/logs and probe samples remain ignored under `.tools/android-qa`; unique serials, endpoints and pairing codes are omitted from Git.
 
+## Full roster continuation — 0.1.11
+
+All eight familiars and eight recipes are now obtained through actual phone forage/merge/store/brew/altar input, with all five milestones and751Dust after Nyx (includes earlier mirror purchase and1Dust harvest). Button came from the prior fresh0.1.10 first loop; this continuation started with Button/prepared Dreamcap Tea, so it is not a new fresh-run timing. Captured the completed Home. `android_collection_probe.py` checks full save state after every saved action and retains app-only evidence. Run `python tools/android_collection_probe.py midnight_macaron` to prepare an unlocked recipe's pantry through input; `--brew X Y`, `--altar X Y` and decor actions require newly observed button coordinates, not assumed fixed scroll positions. The measured Forage profile refuses displays other than720×1600; ADB addresses remain dynamic.
+
+Full decoration and profile checks continue. Content/button drag scrolling exposed a0.1.11 regression; source correction is in progress and needs a physical update/retest. A test-coordinate miss on repeated Star Lantern placement stopped safely with unchanged progress. Do not call either issue a passed workflow.
+
 ## Connected device
 
 Motorola Moto G 5G (2022), device austin, Android13/API33, security patch2025-02-01; hardware mt6833; ABI arm64-v8a/armeabi-v7a/armeabi. Actual Godot Compatibility renderer reports ARM Mali-G57 MC2/OpenGL ES3.2. Display720×1600 at280dpi, nominal90Hz (11111111ns). Physical memory3748440KiB; available1267864KiB at inspection. Data filesystem52074464KiB, available31211880KiB. These free values fluctuate and do not prove runtime headroom.
