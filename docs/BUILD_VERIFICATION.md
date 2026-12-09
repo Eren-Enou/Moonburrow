@@ -47,7 +47,9 @@ Playtest 23 is from source 64eb52e: dye masks, the audit fixes, and the ×10 lar
 
 **Playtest 30 (SHA-256 `4c84d201…5c670b8`) is invalid.** The build stages Git-tracked files only, and 30 carried the edited wanderings content without its untracked images, so the game refused the content. Add new assets to Git before building.
 
-**Playtest 31 is the one to playtest.** It carries the afterword wording fix, the gallery and the new art. Playtest 24–29 are superseded.
+**Playtest 32** is from source `cbf5012`: 31 plus the keyboard fix (the focused text field is scrolled above the on-screen keyboard). SHA-256 `d77ca3b6b4a1f7f5cb3fd55561e09116bc836631172a702454c89a92a1fe25fb`, 74,555,171 bytes; same checks and install guarantees.
+
+**Playtest 32 is the one to playtest.** It carries the afterword wording fix, the gallery, the new art and the keyboard fix. Playtest 24–31 are superseded.
 
 Playtest 23: a second build of the same inputs had byte-identical contents and a different APK hash (RELEASE_PREPARATION.md §6). It was deleted after the comparison.
 

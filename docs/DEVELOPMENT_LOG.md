@@ -7,7 +7,8 @@
 - **Touch** (`1ff6cf3`): the thumbnail opened on any release, so a scroll that began on a portrait opened the viewer (found on playtest 29). It is now a flat button, which the scroller cancels on a drag like every other button.
 - **Art** (`e3d4d72`): the developer's inbox delivery. Mosswild, Moonwater and Starfall have their own paintings instead of tinted crops; five finale icons and three secret icons replace reused decoration paintings. The icons' background-removal halo is recoloured by `tools/import_art_inbox.gd`. Every point and visitor in the three places was moved onto a matching feature. Provisional, not approved.
 - **Phone:** playtest 28–31 (ANDROID_QA.md). 30 was an invalid build: the build stages Git-tracked files only, and the new images were not yet added.
-- **Tests:** keeper_gallery_test (40 checks); touch_scroll_test covers the thumbnail (232). Full suite passes.
+- **Keyboard** (`cbf5012`): Godot does not resize the screen for the Android keyboard, so fields near the bottom sat under it. The app now scrolls the focused text field above the keyboard (with room added at the end of the list), only when the keyboard opens or focus moves. Verified on playtest 32.
+- **Tests:** keeper_gallery_test (47 checks, including the keyboard lift); touch_scroll_test covers the thumbnail (232). Full suite passes.
 
 ## December 9, 2026 — Familiar Tales: expressive interactions and narrative presentation
 

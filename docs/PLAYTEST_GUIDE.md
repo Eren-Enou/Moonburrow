@@ -66,7 +66,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 **Keepers' gallery and details** (playtest 28+)
 - Do they find "About them" in the Name tab? Do they fill in a title or pronouns, or skip it? Does "only for you" reassure them?
 - Do they open a portrait full screen, and page through with Next? Does the gallery feel like a collection worth looking at?
-- Does the keyboard hide what they are typing? (Known; note how much it bothers them.)
+- Can they always see what they are typing? (The keyboard fix is in playtest 32.)
 
 **The new places** (playtest 31): do Mosswild, Moonwater and Starfall feel like different places now? Do the glimmers sit where they would expect to look?
 
@@ -89,7 +89,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 31 is the build for a human session.** It adds the Keeper gallery and details and the new Wanderings paintings to playtest 27. Do not install playtest 30 (an invalid build).
+- **Playtest 32 is the build for a human session.** It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
 - Earlier: **Playtest 27 was the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
 - Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 

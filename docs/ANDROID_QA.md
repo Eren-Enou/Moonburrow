@@ -20,7 +20,16 @@
 
 **Playtest 30 is invalid; do not install it.** The build stages Git-tracked files only. 30 was built with the new `content/wanderings.json` edited in the working tree but the new image files not yet added to Git. Choosing a sanctuary showed a blank screen, and the log read "Invalid Wanderings content: Missing point icon…": the game refused the content rather than misusing it. The main app was untouched. 31 is the same work committed.
 
-**Not done on the phone:** the identity fields with a long title; the keyboard covering a field (seen, not fixed; KNOWN_ISSUES.md); the other seven new find icons (checked in a headless composite on dark and mid-tone ground).
+**Playtest 32** (source `cbf5012`, SHA-256 `d77ca3b6…2fe25fb`), the keyboard fix, same install checks:
+
+| Area | Result |
+|---|---|
+| **Keyboard and the Title field** (Fresh, editing Wren, Name tab) | **Pass.** Tapping Title near the bottom raises the page: the field sits just above the keyboard, with its text and caret visible |
+| Keyboard closed (Back) | **Pass.** The keyboard hides, the added room goes, and the page settles without a jump |
+| **Notes, the lowest field** | **Pass.** Tapping it raises the whole box above the keyboard; "Keeps a lantern lit" typed with the keyboard shows as it is typed. Then discarded with Cancel → Discard these edits |
+| Log and memory | No errors; PSS 239,875 KiB |
+
+**Not done on the phone:** the identity fields with a long title; text fields in dialogs (outfit rename), which use the same code and are not checked; the other seven new find icons (checked in a headless composite on dark and mid-tone ground).
 
 ## December 9 — Expressive Familiar Tales on Moto G (playtest 25–27)
 

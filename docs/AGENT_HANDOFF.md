@@ -7,7 +7,8 @@
 - cb41492: centred viewer, captions above the identity fields;
 - 1ff6cf3: a scroll that starts on a Keeper thumbnail no longer opens it;
 - e3d4d72: the developer's art inbox delivery (three places, eight find icons);
-- then these docs.
+- 67f8cce: these docs;
+- cbf5012: the on-screen keyboard no longer hides the field being typed in (`lift_above_keyboard` in app.gd; keeper_gallery_test 47).
 
 The full `run_checks.ps1` passed at e3d4d72's content (new: keeper_gallery_test, 40 checks; touch_scroll_test now 232 with the thumbnail).
 
@@ -20,7 +21,7 @@ The full `run_checks.ps1` passed at e3d4d72's content (new: keeper_gallery_test,
 **What is provisional (not approved):** all eleven paintings. The developer supplied them in `../Moonburrow-Art-Inbox` (outside Git, no prompts recorded). Two mappings are interpretive: the pond (`water_story`) shows one reflection, not two; the burrow door (`meadow_arrow`) has no carved arrow.
 
 **Phone (Moto G):**
-- Playtest 31 (`e3d4d72`, SHA-256 104093a9…2ced5b85) is installed. Playtest 30 is invalid (BUILD_VERIFICATION.md). The main app and QA24 are untouched; the main save was byte-equal at every install.
+- Playtest 32 (`cbf5012`, SHA-256 d77ca3b6…2fe25fb) is installed, the one to playtest. Playtest 30 is invalid (BUILD_VERIFICATION.md). The main app and QA24 are untouched; the main save was byte-equal at every install.
 - The playtest profiles hold test data: Fresh has two Keepers ("Wren", hanging, and "Wren (copy)", both titled "Lantern bearers"); Established and Tale rehearsal are as at the previous checkpoint. **Restart Fresh and Established from the chooser before a human session.**
 
 **Build note:** `BuildPlaytest` stages Git-tracked files only. `git add` new assets before building, or the build mixes new content with missing files (that is what made 30 invalid).
@@ -30,8 +31,8 @@ The full `run_checks.ps1` passed at e3d4d72's content (new: keeper_gallery_test,
 - everything under the previous checkpoints (Button's narrative and table art, the Hex and Velvet proposals, signing backup, makeup approval, a human playtest).
 
 **Next for an agent:**
-1. The on-screen keyboard covers Atelier text fields (KNOWN_ISSUES.md): scroll the focused field into view.
-2. Integrate art and narrative as they arrive; re-run the candidate check when Codex publishes.
+1. Integrate art and narrative as they arrive; re-run the candidate check when Codex publishes.
+2. Optionally check a dialog text field (outfit rename) with the real keyboard.
 3. Keep scope small before the Dec 20 freeze.
 
 ## Expressive Familiar Tales checkpoint — December 9, 2026

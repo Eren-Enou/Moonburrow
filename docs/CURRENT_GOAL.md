@@ -99,9 +99,9 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - Validated headless (tale_expression_test 128, full suite) and walked on the phone by automated taps (playtest 25–27, ANDROID_QA.md). **No human evidence yet.**
   - M7, Keeper identity and gallery (b47c302, cb41492, 1ff6cf3): optional title and pronouns, a full-screen viewer and gallery. Export not built (optional). keeper_gallery_test 40; walked on the phone (playtest 28–31). **No human evidence yet.**
   - Art: the developer's inbox delivery is integrated as provisional (e3d4d72): Mosswild, Moonwater and Starfall paintings, five finale and three secret icons. Placement re-checked, phone-verified on playtest 31. Not approved.
-  - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; art approval, and the two missing secret icons; the keyboard covering Atelier fields.
+  - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; art approval, and the two missing secret icons. (The keyboard covering Atelier fields is fixed in cbf5012, playtest 32.)
 - [ ] **Next:**
-  - a human playtest with playtest 31 (PLAYTEST_GUIDE.md);
+  - a human playtest with playtest 32 (PLAYTEST_GUIDE.md);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);
