@@ -1,5 +1,33 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9 — Creative Atelier refinement on Moto G (playtest 22 and 23)
+
+**Builds.**
+- Playtest 22 (source `37f5961`) for the creator walkthrough.
+- Playtest 23 (source `64eb52e`, SHA-256 `c07e73f3…cdde1fe`, permanent certificate), installed over 22 as a same-key update.
+
+The tool's guard reported the main save byte-equal and the QA app unchanged after every action. Captures are in `.tools/android-playtest/p22/` and `p23/` (ignored). **Automated taps and screenshots, not human usability or enjoyment acceptance.**
+
+| Area | Result |
+|---|---|
+| First session (fresh) | Intro, then "Who keeps this island?" (4 looks and "Decide later"), Celestial, then Home with the portrait hung |
+| Keeper creator | Every tab; colour and dye changes; Undo; the name updates the title live; Back with unsaved edits gives the save/discard/keep prompt. Findings and fixes: KEEPER_CREATOR_AUDIT.md (the outfit rail was broken, now fixed) |
+| Wardrobe | Saved an outfit to the rail; previewed a locked look on the player's Keeper; Back closed it with the draft unchanged |
+| Interruption | Home for 20 s, then relaunch: the draft, name and keyboard state kept, same process |
+| Process death | Force-stop mid-edit, then relaunch: "A Keeper sketch was left open". Resume restored the name and colours; Save updated the sanctuary portrait |
+| Playtest 23 fixes | The centred leave dialog with new wording, and "recolour", seen on the device |
+| **Dye masks on the GPU** | Rehearsal samples, pure red and blue. Masked middle band at the crown: R/B 120–125 / 121–125 against ends of about 246, an exact 0.50 weight. Numbers, not sRGB (sRGB would give about 193/53). No mask: a red/blue split. Solid: all red |
+| Large catalogue ×10 | Opened on its own fresh copy of the established sanctuary. Tap timings in LARGE_CATALOG_READINESS.md: worst frame 22–56 ms, against 11–34 ms at ×1; p95 11.2 ms |
+| Offline | By construction: VIBRATE is the only permission, verified at install. No network path to test |
+| Long session | Established Home, 15 min, 15 samples, one process. PSS 252,782 at first, 249,111–256,806, 251,073 at last (KiB): flat. 80.3–87.9 fps; p95 interval at most 22.4 ms; worst 67.2 ms |
+| Logs | 0 `SCRIPT ERROR` / `ERROR:` lines afterwards |
+
+**Not covered on the phone this cycle:**
+- a human session;
+- lock-screen or call interruption, and audio focus;
+- rapid multitouch;
+- the B3f art (not integrable: KEEPER_ART_INTEGRATION.md §8).
+
 ## December 8 — Living World cycle on Moto G (playtest 20)
 
 **Build.** Playtest 20 (`org.moonburrow.sanctuary.playtest`, 0.3.0 code 20) from source `8c62274`, SHA-256 `e719a0c5…dd54`, permanent certificate. Installed over playtest 19 as a same-key update. The tool reported the main save byte-equal and the QA app unchanged. The established playtest save from 19 survived the update.

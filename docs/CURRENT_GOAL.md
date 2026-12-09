@@ -65,7 +65,27 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - Phone: playtest 20, real taps across every new feature (ANDROID_QA.md). One defect found and fixed ("Next" pointed at the farthest colour). Performance measured; no caching warranted.
   - Art readiness: a stricter replacement check (colour channels, hair patterns), visible-but-safe compositor fallbacks, and an Art swap rehearsal screen in the playtest app.
   - Release: RELEASE_PREPARATION.md, including the open blockers (portable key backup, the debug-signed main install).
-- [ ] **Next:** a human playtest with playtest 21 (PLAYTEST_GUIDE.md); the portable signing backup (developer); Pilot v3 review; then polish from what they show, within the Dec 20 freeze.
+- [x] **Pre-art stabilisation** (fourth /goal, Dec 8–9; 37f5961). Phone-verified the story ending and the light secret on playtest 21. Two-tap reset for playtest profiles. 31 edge cases. ART_INVENTORY.md. Validator hardening. B3f contract review.
+- [x] **Creative Atelier refinement, art integration readiness and release hardening** (fifth /goal, Dec 9). Commits 85a3942, debe213, 64eb52e, 797cfa1, 6c33a52 and the checkpoint docs.
+  - M1: ART_COORDINATION.md covers the agreed interfaces, open decisions and ownership. The pipeline draw order is reconciled; the ingest launcher was already fixed.
+  - M2: optional per-hairstyle `dye_masks`, drawn by the shader and the review renderer from one selection rule. Validated in game and by the pack check (including import settings). **Verified on the phone's GPU:** a mid-gray weight gives an exact 50/50 mix. No saved fields changed.
+  - M3: KEEPER_CREATOR_AUDIT.md, a phone walkthrough. Fixed:
+    - the broken outfit rail (Remove was squeezed; rows now show a picture);
+    - larger first-look portraits;
+    - clearer leave-dialog wording;
+    - recovery that shows the sketch;
+    - British spellings.
+  - M4: LARGE_CATALOG_READINESS.md. Scale is linear with no leaks; ×10 on the phone costs one or two more frames per tap. No optimisation needed.
+  - M5: WARDROBE_REWARDS.md, an assessment plus proposals P1–P5 needing approval.
+  - M6: phone coverage of the first-session Keeper choice, the creator, the wardrobe, Back, Home/resume, a kill mid-edit with recovery, and a long session (ANDROID_QA.md, Dec 9).
+  - M7: `tools/keeper_candidate_check.gd` with ten objective criteria and the swap procedure (KEEPER_ART_INTEGRATION.md §8). B3f is **NOT READY** (12 missing IDs; the live default and 10 looks depend on them).
+  - M8: ART_CONTRIBUTOR_GUIDE.md, ANDROID_BENCHMARK.md, SAVE_PORTABILITY.md, and RELEASE_PREPARATION §6 (tested content-reproducibility) and §9 (candidate and regression procedures).
+- [ ] **Next:**
+  - a human playtest with playtest 23 (PLAYTEST_GUIDE.md);
+  - the portable signing backup (developer);
+  - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
+  - decisions on WARDROBE_REWARDS P1/P2 and on cosmetics (after the gift unless prioritised);
+  - then polish, within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.
 

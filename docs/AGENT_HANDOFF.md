@@ -1,6 +1,33 @@
 # Agent handoff — Moonburrow
 
-## Living World checkpoint — December 8, 2026 (latest)
+## Creative Atelier refinement and integration readiness checkpoint — December 9, 2026 (latest)
+
+**Branch** feat/keepers-atelier: commits 85a3942 (dye masks), debe213 (creator audit fixes, coordination), 64eb52e (large-catalogue review and ×10 profile), 797cfa1 (candidate check, reward assessment), 6c33a52 (release docs) and the checkpoint docs. All pushed. The full `run_checks.ps1` passed at debe213. New tests since then: dye_mask_test, large_catalog_review, keeper_candidate_check_test. The full suite passed again at 6c33a52 with all three ("All requested Moonburrow checks and host Android safety tests passed without Godot error logs").
+
+**Phone (Moto G).** Playtest 23 (`org.moonburrow.sanctuary.playtest`, SHA-256 c07e73f3…cdde1fe, see BUILD_VERIFICATION.md, source 64eb52e) is installed as a same-key update. The main app (complete 0.1.13 v1 save, byte-equal at every step) and QA24 are untouched. Playtest saves now hold test actions:
+- Fresh: Wren, "Outfit 1".
+- Established: an unsaved test edit was discarded.
+- The large-catalogue profile is rebuilt fresh on every open.
+
+Restart from the chooser for a clean human session.
+
+**For the art workstream (Codex):** read ART_COORDINATION.md. Dye masks are implemented as proposed. Jewellery at 95 is accepted. B3f is NOT READY: 12 missing IDs, and the live default wears `fringe_wisps`. Run `set_import_cap.py --masks` on the mask folders. Check candidates with `tools/keeper_candidate_check.gd` (KEEPER_ART_INTEGRATION.md §8).
+
+**Open, needing the developer:**
+- the portable signing backup;
+- the Moto G debug-install path (SAVE_PORTABILITY.md);
+- missing IDs: paint them, or approve per-ID retirement with a migration;
+- WARDROBE_REWARDS P1/P2;
+- whether cosmetics (B3g, a schema change) wait until after the gift;
+- a human playtest of playtest 23.
+
+**Next for an agent:**
+- re-run the candidate check when the art branch publishes;
+- polish from the playtest;
+- P1/P2 only on approval;
+- keep the Dec 20 freeze.
+
+## Living World checkpoint — December 8, 2026
 
 Branch feat/keepers-atelier, commits 2c8b0d4, 8c62274, 16318c5 and the docs commit after them, all pushed. The full `tools/run_checks.ps1` passes. New tests: living_sanctuary, aspirations, sanctuary_expression, interface_polish and route_probe; keeper_integration and playtest_entry were extended. What changed is listed in CURRENT_GOAL.md (third /goal).
 

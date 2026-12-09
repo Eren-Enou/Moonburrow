@@ -1,5 +1,28 @@
 # Development log
 
+## December 9, 2026 — Creative Atelier refinement, art integration readiness, release hardening
+
+- **Coordination:** ART_COORDINATION.md records each art-branch request and the app's answer, the open decisions and who owns what. The pipeline's draw order is now a convention.
+- **Dye masks:** optional per-hairstyle masks, with one selection rule shared by the shader and the CPU review renderer. Validated in game and by the pack check, including import settings. The phone's GPU mixes a mid-gray weight exactly 50/50.
+- **Creator audit on the phone:**
+  - the outfit rail rows were broken; they are fixed and show a picture;
+  - first-look portraits enlarged;
+  - clearer leave dialog;
+  - recovery shows the sketch;
+  - British spellings.
+
+  Draft recovery after a process kill works.
+- **Scale:** synthetic catalogues up to ×20 on the host and ×10 on the phone. Linear, no leaks, one or two extra frames per tap at ×10.
+- **Integration:** a ten-criterion candidate check and the swap procedure. B3f: NOT READY (12 missing IDs).
+- **Rewards:** an assessment and proposals for approval; nothing re-locked.
+- **Release:** a contributor guide, a repeatable benchmark, save portability, tested content-reproducibility, and candidate and regression procedures.
+- **Builds:** playtest 22 (37f5961) and 23 (64eb52e).
+
+## December 8–9, 2026 — Pre-art stabilisation
+
+- Phone: the story ending, the frog-choir light secret and the second-stone secret on playtest 21. The two-tap reset of one playtest profile on playtest 22.
+- 31 edge cases (edge_cases_test). Validator hardening for companions and Keeper layers. ART_INVENTORY.md. The B3f contract review (KEEPER_ART_INTEGRATION.md §7).
+
 ## December 8, 2026 — Living magical world, creative depth and release foundation
 
 - **Identity:** WORLD_GUIDE.md and COLLECTIONS.md; the island's story now closes by handing the player the blank line in the ruins' stone.

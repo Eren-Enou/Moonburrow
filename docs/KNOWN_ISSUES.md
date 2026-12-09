@@ -1,6 +1,10 @@
 # Known issues, limits and open gates
 
-- **Living World changes (Dec 8) are verified headless, by the journey bot (623 taps: every find, secret, note and all 16 projects) and on the phone** (playtest 20 and 21, ANDROID_QA.md). Treat sharing, look previews, ideas tap-throughs, follow and unfollow are now device-verified. Not tapped on the device: the full five-page story with its ending, and finding a secret by changing the light. No human has played any of it.
+- **Painted art is not integrable yet (Dec 9).** The B3f candidate is NOT READY under `tools/keeper_candidate_check.gd`. It lacks 12 shipped IDs, including `fringe_wisps`, which the live default and so every existing Keeper wears. Ten of the 16 wardrobe looks depend on them. Its 48 mask `.import` files also need `detect_3d/compress_to=0`. See ART_COORDINATION.md. No art was substituted or integrated.
+- **Phone timings are single samples by automated taps** (`tapprobe`, LARGE_CATALOG_READINESS.md). They show the order of size (one or two frames per tap), not a distribution. No human has judged responsiveness.
+- **Every editor choice rebuilds the whole page.** This is fine to at least 10× today's catalogue on the Moto G; past about 400 pieces, update in place instead (LARGE_CATALOG_READINESS.md).
+
+- **Living World changes (Dec 8) are verified headless, by the journey bot (623 taps: every find, secret, note and all 16 projects) and on the phone** (playtest 20 and 21, ANDROID_QA.md). Treat sharing, look previews, ideas tap-throughs, follow and unfollow are now device-verified. The full five-page story with its ending and the frog-choir light secret were tapped on playtest 21 (Dec 8–9). No human has played any of it.
 - **The welcome and ambient lines can briefly cover back-row familiars** (the bubble sits above the speaker for about 6.6 s). Kept because it is short and never blocks input; revisit if a playtester finds it intrusive.
 - **A secret's clue shows before its prerequisite find.** In the ruins, for example, the candle clue appears before the candle stubs are found. That is intended as a nudge; whether it reads well is for a playtest.
 - **Secret icons reuse other paintings** (ART_REQUESTS.md, Island secrets).
@@ -9,15 +13,15 @@
 - **The established playtest sanctuary is synthetic** (the complete v1 fixture). It has no Keepers and may differ from the recipient's real decorations and settings.
 - **Thumbnail caching is not built.** Nothing measured shows that composing Keepers is slow; revisit only if the Sketchbook measures badly with many Keepers.
 
-- **M1–M6 are verified headless and by a scripted phone walk (QA24).** There has been no human playtest yet, and the 1–2 hour target is an estimate. The first-session Keeper choice has not been seen on a device, because that needs a fresh save. Find and reward dialogs leave empty space below short text.
+- **M1–M6 are verified headless and by a scripted phone walk (QA24).** There has been no human playtest yet, and the 1–2 hour target is an estimate. The first-session Keeper choice was walked on the phone on Dec 9 (playtest 22, fresh profile; ANDROID_QA.md). Find and reward dialogs leave empty space below short text.
 
 - **Looks reuse the 42 existing pieces**, so collections differ mostly in combinations and colours until Pilot v3 or later art adds pieces. Earning a look gives a styled preset and its earned colours, not a piece that could not be picked by hand.
-- **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). Renaming is not built yet.
+- **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). Renaming is not built; it is proposal P1 in WARDROBE_REWARDS.md. Since Dec 9 each rail entry shows a picture, which makes them easier to tell apart.
 
 - **Atmosphere is a tint plus glow over the painted room**, not relit art. The glow has been reviewed only as code; the review raster shows the tint alone. Check it on the phone.
 - **Undo lasts only for the session.** A restart clears it, by design.
 
-- **Journal rewards are colours only for now.** Atmosphere (M4) and earned Keeper pieces (M5) are planned as further project rewards. The journal page has not been seen on a device.
+- **Journal rewards are colours only for now.** Atmosphere (M4) and earned Keeper pieces (M5) are planned as further project rewards. The journal page was seen on the phone in playtest 20.
 - **The default Keeper's dusky hair counts as both violet and ink**, so two journal ideas are met by an unchanged default Keeper. This is intentionally generous.
 
 - **Companionship is untested on the phone.** Bubble placement was checked headless at the default window size only.

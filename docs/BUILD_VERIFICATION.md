@@ -20,8 +20,18 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-19.apk | 67,058,052 | a85da64c2d237b40078a2ddd664716dc3a8bcc640164cfaecdc0ff05d9180959 |
 | build/release-qa/moonburrow-0.3.0-playtest-20.apk | 67,074,436 | e719a0c5836d475f56dce0d5632f8a149cff833044b55a24aef10140bd39dd54 |
 | build/release-qa/moonburrow-0.3.0-playtest-21.apk | 67,078,532 | 1f1acaab0661f4269db3b7111c0300ffad5d5884cda34f87f8cb9f2a6898f237 |
+| build/release-qa/moonburrow-0.3.0-playtest-22.apk | 67,078,532 | 289014bdac25d225dd50974a98a55b218ccee1b7f026ac61003bb2a4b2898878 |
+| build/release-qa/moonburrow-0.3.0-playtest-23.apk | 67,086,901 | c07e73f3e30c8f0e4147818d61c124d328a08ee058d244c0d57930b14cdde1fe |
 
-Playtest 20 is from source 8c62274 and playtest 21 from 16318c5 (the Living World cycle); both have the permanent certificate and passed the same build checks. Each installed as a same-key update with the main save byte-equal and the QA app unchanged. 20 passed the real-tap walk in ANDROID_QA.md. On 21, the centred reward moment with its title and the Art swap rehearsal screen (verdict "no gaps", every look, both error cases) were verified on the phone. **Playtest 21 is the one to playtest.**
+Playtest 20 is from source 8c62274 and playtest 21 from 16318c5 (the Living World cycle); both have the permanent certificate and passed the same build checks. Each installed as a same-key update with the main save byte-equal and the QA app unchanged. 20 passed the real-tap walk in ANDROID_QA.md. On 21, the centred reward moment with its title and the Art swap rehearsal screen (verdict "no gaps", every look, both error cases) were verified on the phone. Playtest 22 is from source 37f5961 (pre-art stabilisation). The two-tap profile reset was verified on it, and the Keeper creator audit (KEEPER_CREATOR_AUDIT.md) was walked on it.
+
+Playtest 23 is from source 64eb52e: dye masks, the audit fixes, and the ×10 large-catalogue profile. Same certificate and checks; installed as a same-key update with the main save byte-equal and the QA app unchanged. Verified on the phone:
+- the dye-mask GPU samples;
+- the large-catalogue profile;
+- the centred leave dialog and "recolour";
+- tap timings and a long idle (ANDROID_QA.md, Dec 9).
+
+A second build of the same inputs had byte-identical contents and a different APK hash (RELEASE_PREPARATION.md §6). It was deleted after the comparison. **Playtest 23 is the one to playtest.**
 
 Built by Claude with `release_signing.ps1 -Action BuildPlaytest`; permanent certificate, v2/v3 signatures, non-debuggable and VIBRATE-only checks passed for each. 17 showed the chooser wider than the screen; 18 fixed it; 19 adds the visitor-placement fix and is the one to playtest. Each install by `tools/android_playtest.py` reported the main save byte-equal and the QA app unchanged. On 19, real taps verified: both sanctuaries open (established migrates from the complete v1 fixture), the map's Feeds lines, a colour find on the meadow painting, all four meadow finds, the finale appearing and opening as page 1 of 5, the island's story button and Button's untold-story hint in Craft. PSS 216–221 MiB (220,770 and 226,232 KiB).
 
