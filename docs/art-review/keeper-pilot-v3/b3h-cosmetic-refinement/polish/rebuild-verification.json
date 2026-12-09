@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checked_files": 227,
+  "changed": [],
+  "scope": "repeatable preparation from preserved PNG originals on documented Windows/Python/Godot environment; generation seed not exposed"
+}

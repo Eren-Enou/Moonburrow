@@ -1,0 +1,18 @@
+{
+  "cell": [
+    484,
+    430
+  ],
+  "count": 12,
+  "crop_source": [
+    270,
+    435,
+    484,
+    430
+  ],
+  "scope": "Actual shared CPU composition + art-only eye-variant/opacity adapter; no live/GPU/device approval",
+  "section": "selected_looks",
+  "used_masks": {
+
+  }
+}

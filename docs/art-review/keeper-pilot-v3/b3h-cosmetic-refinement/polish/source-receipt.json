@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "targeted edit of unapproved B3g feature source only",
+  "source": "assets/keepers/pilot-v3/b3h-cosmetics/polish/source/feature-polish.png",
+  "edit_target": "assets/keepers/pilot-v3/facial-options-v1/source/feature-study.png",
+  "style_reference": "docs/art-review/keeper-pilot-v3/b3f-production/proportions/portraits/portrait-03.png",
+  "prompt": "Targeted art-cohesion edit. Image1 is the EDIT TARGET: an original transparent 3-column by 2-row nose/lip feature atlas. Image2 is STYLE REFERENCE ONLY: Moonburrow's established assembled Keeper. Edit only the six isolated features of image1, keep the same 1536x1024 atlas arrangement, their positions and relative scale, all three distinct nose silhouettes and three distinct full adult lip contours/expressions. Keep real transparency and wide clear gutters. Make their rendering substantially more cohesive with the softly painted stylized adult Keeper in image2. Remove photorealistic pores, noisy stippling, lip-grain speckles and sharp glossy pinpoint highlights. Use restrained matte gouache-like planes, smooth soft painterly transitions with very selective brush character. Noses: retain readable bridge, tip, nostril wings and underside but soften photographic sculpting and luminous skin patches; no surrounding face. Lips: retain adult fullness/cupid bow/asymmetry, softly defined edges and natural central crease, muted rose/berry color, subtle broad matte highlights instead of glitter or tiny texture. Lip components must have transparent edges without a surrounding patch of flesh/blush; preserve the lip silhouette, do not add makeup to a face. Romanticized adulthood, sophisticated adult fantasy, not youthful anime, doll lips, 3D, plastic shine or photorealism. Do NOT create any heads, eyes, hairstyles, bodies, clothes, text or labels. No new facial anatomy redesign, only painterly integration of the existing unapproved component study.",
+  "model_seed": "not exposed",
+  "approval": "candidate, not production final"
+}

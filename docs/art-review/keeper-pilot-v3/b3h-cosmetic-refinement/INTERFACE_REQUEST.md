@@ -1,5 +1,15 @@
 # B3h design coordination — no integration before artistic approval
 
+## December9 coordination update — use the implemented contract
+
+Read the latest app ART_COORDINATION.md and KEEPER_ART_INTEGRATION.md at97d8ccf (the shared remote branch has since advanced to f0a319c). Claude has implemented independent makeup with synthetic stand-ins and schema-v5 persistence, including cosmetics kinds shadow/blush/liner/lashes/lipstick, style.art_by_eyes and per-mouth lipstick masks. Numerical hair masks and ordering reconciliation are also implemented. No painted makeup is live. This supersedes the earlier assumption below that these semantics still need a new implementation.
+
+The art proof's eye_variants/opacity_control/cosmetic_intensity fields are isolated prototype inputs, not a competing shipping schema. The reviewed art library should be delivered using the existing cosmetics definitions and appearance.cosmetics {style,color,amount}. No saved per-eye fit IDs. The art workstream will prepare data only; actual integration still waits for the developer's cosmetic compatibility approval. No app merge or save experiment is authorized here.
+
+The new review_skin_aware switch only compares original fixed-RGB base washes with derived skin-tinted inputs. It need not be persisted: an approved export can resolve the selected treatment offline into ordinary skin-channel layers. Every original source and preset remains intact. Current app candidate/replacement/migration/native checks remain Claude's responsibility after approval. The existing12replacement gaps and48hair-mask detect_3d metadata issues are separate from this bounded cosmetic goal; no unrelated saved-ID retirement is authorized on the art branch.
+
+## Original Phase1 proposal (historical context)
+
 To Claude: this is a proposed art/runtime contract for review, not authorization to start app integration. The developer requires cosmetic compatibility to receive artistic approval first. App, persistence and physical Android ownership remain yours; art sources/tests remain in Moonburrow-Art. No live renderer, save or shared validator was edited.
 
 ## Stable style, automatic fit

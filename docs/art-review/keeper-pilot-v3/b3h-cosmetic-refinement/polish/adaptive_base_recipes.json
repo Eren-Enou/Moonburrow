@@ -1,0 +1,85 @@
+{
+  "records": [
+    {
+      "base": "keeper_bust_v1",
+      "order": 58,
+      "source": "res://assets/keepers/pilot-v3/production-v1/base/keeper_bust_v1_warm_polish.png",
+      "source_sha256": "909da415640b7b6f3b2777eda93f4fc233457f280c20a9d2b8b62175863c63c1",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_v1_58_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_v1",
+      "order": 59,
+      "source": "res://assets/keepers/pilot-v3/b3f/base/keeper_bust_v1_painted_warmth.png",
+      "source_sha256": "cbcab19c408881d5bf7382521e0b7b9116e8d62b501999360fa4aa0a8a65ffe9",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_v1_59_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3_round",
+      "order": 58,
+      "source": "res://assets/keepers/pilot-v3/production-v1/base/keeper_bust_b3_round_warm_polish.png",
+      "source_sha256": "60d3445bd873851a777ea45fd5583d14176f011279d806faf63961a58bb27a2d",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3_round_58_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3_round",
+      "order": 59,
+      "source": "res://assets/keepers/pilot-v3/b3f/base/keeper_bust_b3_round_painted_warmth.png",
+      "source_sha256": "cbcab19c408881d5bf7382521e0b7b9116e8d62b501999360fa4aa0a8a65ffe9",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3_round_59_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3f_heart",
+      "order": 58,
+      "source": "res://assets/keepers/pilot-v3/production-v1/base/keeper_bust_b3f_heart_warm_polish.png",
+      "source_sha256": "b288f360dd710ddd9945803a43751f24165eff125d5f01a37d2256535ea38c68",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3f_heart_58_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3f_heart",
+      "order": 59,
+      "source": "res://assets/keepers/pilot-v3/b3f/base/keeper_bust_b3f_heart_painted_warmth.png",
+      "source_sha256": "cbcab19c408881d5bf7382521e0b7b9116e8d62b501999360fa4aa0a8a65ffe9",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3f_heart_59_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3f_tapered",
+      "order": 58,
+      "source": "res://assets/keepers/pilot-v3/production-v1/base/keeper_bust_b3f_tapered_warm_polish.png",
+      "source_sha256": "7fea9f8fc0e6aee32e3401c2cb7b77e217795934c42f6f37c247e3ce9e69024a",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3f_tapered_58_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    },
+    {
+      "base": "keeper_bust_b3f_tapered",
+      "order": 59,
+      "source": "res://assets/keepers/pilot-v3/b3f/base/keeper_bust_b3f_tapered_painted_warmth.png",
+      "source_sha256": "cbcab19c408881d5bf7382521e0b7b9116e8d62b501999360fa4aa0a8a65ffe9",
+      "derived": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/base_tones/keeper_bust_b3f_tapered_59_adaptive.png",
+      "alpha_policy": "same source coverage, shared sub-10 cleanup only",
+      "value": "clamp(.5 + (source_luminance - visible_median)*.30, .43, .57)",
+      "mode": "review-only optional; original contribution remains default"
+    }
+  ],
+  "policy": "No source head regenerated or overwritten. Optional render treatment changes pigment to follow skin, not anatomy or coverage. Export can resolve the chosen treatment offline into ordinary existing skin-channel contributions; no review flag need enter saved data."
+}

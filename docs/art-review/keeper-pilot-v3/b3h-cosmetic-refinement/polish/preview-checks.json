@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "outcomes": [
+    "KEEPER COMPONENT PACKS: 35 checks; 0 failures",
+    "PRODUCTION RECIPES: 879 recipes; 0 failures. Not artistic acceptance.",
+    "B3H REVIEW: 12 face composites; cell (484, 430); error 0",
+    "B3H REVIEW: 12 face composites; cell (484, 430); error 0"
+  ],
+  "bases_rendered": [
+    "keeper_bust_v1"
+  ],
+  "scope": "source CPU art + isolated variant/opacity adapter; no live/GPU/phone verification"
+}

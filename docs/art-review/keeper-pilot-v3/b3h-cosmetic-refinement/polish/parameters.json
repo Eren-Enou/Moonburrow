@@ -1,0 +1,130 @@
+{
+  "feature_source_sha256": "7c4dfba2670025efa11bd72d3bd303a0f2aab17c29dbde39726eff5d855dc46b",
+  "archived_unselected_nose_source_sha256": "388c5948f183a893003245ccc8ca38038d8d6aa9717f9ecfc59f8430181db7f5",
+  "nose_registration": [
+    {
+      "id": "nose_straight_polished_b3h",
+      "registered_width": 150,
+      "center": [
+        512,
+        635
+      ],
+      "source": "feature-polish.png top-row painting",
+      "alpha": "source_alpha * (clamp((.5-v)*4,0,1) + clamp((v-.52)*.45,0,.08)); v is registered source value, .7px low-pass",
+      "value": "shadow .30 / restrained highlight .60; neutral skin fill has no coverage",
+      "no_parameterized_nose_outline": true
+    },
+    {
+      "id": "nose_round_polished_b3h",
+      "registered_width": 150,
+      "center": [
+        512,
+        635
+      ],
+      "source": "feature-polish.png top-row painting",
+      "alpha": "source_alpha * (clamp((.5-v)*4,0,1) + clamp((v-.52)*.45,0,.08)); v is registered source value, .7px low-pass",
+      "value": "shadow .30 / restrained highlight .60; neutral skin fill has no coverage",
+      "no_parameterized_nose_outline": true
+    },
+    {
+      "id": "nose_sculpted_polished_b3h",
+      "registered_width": 150,
+      "center": [
+        512,
+        635
+      ],
+      "source": "feature-polish.png top-row painting",
+      "alpha": "source_alpha * (clamp((.5-v)*4,0,1) + clamp((v-.52)*.45,0,.08)); v is registered source value, .7px low-pass",
+      "value": "shadow .30 / restrained highlight .60; neutral skin fill has no coverage",
+      "no_parameterized_nose_outline": true
+    }
+  ],
+  "mouth_registration": [
+    {
+      "id": "mouth_cupid_polished_b3h",
+      "reference_core_width": 166,
+      "registered_width": 166,
+      "mask": "spatially closed/soft hue field + alpha coverage; no stippled B-G alpha"
+    },
+    {
+      "id": "mouth_plush_polished_b3h",
+      "reference_core_width": 165,
+      "registered_width": 165,
+      "mask": "spatially closed/soft hue field + alpha coverage; no stippled B-G alpha"
+    },
+    {
+      "id": "mouth_asymmetric_polished_b3h",
+      "reference_core_width": 165,
+      "registered_width": 165,
+      "mask": "spatially closed/soft hue field + alpha coverage; no stippled B-G alpha"
+    }
+  ],
+  "mouth_center": [
+    512,
+    790
+  ],
+  "shade_source": "res://assets/keepers/pilot-v3/proportion-experiment/markings/localized_planes_exp.png",
+  "shade_source_sha256": "8293c4c17310289e65d7a2ad9a9b639165700b2d78d7754f169f2f9870b9584f",
+  "shade_value_range": [
+    0.38,
+    0.58
+  ],
+  "shade_channel": "skin",
+  "skin_cases": [
+    [
+      "Porcelain",
+      [
+        0.92,
+        0.77,
+        0.68,
+        1.0
+      ]
+    ],
+    [
+      "Olive",
+      [
+        0.6,
+        0.48,
+        0.32,
+        1.0
+      ]
+    ],
+    [
+      "Deep",
+      [
+        0.28,
+        0.16,
+        0.12,
+        1.0
+      ]
+    ],
+    [
+      "Moon blue",
+      [
+        0.3,
+        0.48,
+        0.72,
+        1.0
+      ]
+    ],
+    [
+      "Lilac",
+      [
+        0.64,
+        0.48,
+        0.72,
+        1.0
+      ]
+    ],
+    [
+      "Moss",
+      [
+        0.36,
+        0.55,
+        0.4,
+        1.0
+      ]
+    ]
+  ],
+  "existing_base_warmth": "Original bytes/default legacy treatment preserved; review_skin_aware opts into source-derived skin-tinted alternatives."
+}

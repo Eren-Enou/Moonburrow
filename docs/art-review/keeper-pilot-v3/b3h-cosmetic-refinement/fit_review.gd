@@ -9,6 +9,7 @@ class EyeFitCatalog:
 	func valid_appearance(value: Variant, entitlements: Array, preview: bool = false) -> bool:
 		if not super.valid_appearance(value, entitlements, preview): return false
 		var strengths: Variant = value.get("cosmetic_intensity", {})
+		if value.has("review_skin_aware") and not value.review_skin_aware is bool: return false
 		if not strengths is Dictionary: return false
 		for key in strengths:
 			if key not in ["makeup_liner", "makeup_shadow", "makeup_lashes", "makeup_blush", "facial_shading"]: return false
@@ -22,6 +23,10 @@ class EyeFitCatalog:
 	func layers(appearance: Dictionary) -> Array[Dictionary]:
 		var result := super.layers(appearance)
 		for layer in result:
+			if appearance.get("review_skin_aware", false) and layer.has("adaptive_art"):
+				layer.art = layer.adaptive_art
+				layer.channel = "skin"
+				layer.tint = "ramp"
 			if layer.has("eye_variants"):
 				layer.art = layer.eye_variants[appearance.parts.eyes]
 			if layer.has("opacity_control"):
