@@ -169,6 +169,7 @@ Used in `requires` (all must hold) and in gather stages (any `need` of them).
 | `familiar` | `id` | That familiar lives here |
 | `found` | `ids`, optional `count` (default 1) | That many of these wander finds are found |
 | `tale` | `id` | That tale is finished (tales may follow each other; loops are refused) |
+| `grown` | `family` (`botanical`, `fungal`, `mineral`), optional `tier` (default 1) | An ingredient of that family, of that tier or higher, is on the Forage board or in the basket now. Nothing is spent. (Morel's brief) |
 | `keeper_changed` | — | A Keeper was created, or saved again, after this stage began. Only inside a stage. Nothing about the Keeper is judged |
 
 **Every Moon Journal idea kind also works** (see `content/projects.json` for examples):

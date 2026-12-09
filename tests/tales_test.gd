@@ -24,6 +24,7 @@ func run() -> void:
 	content_checks()
 	validator_checks()
 	button_checks()
+	grown_checks()
 	hex_checks()
 	velvet_checks()
 	save_checks()
@@ -85,6 +86,25 @@ func validator_checks() -> void:
 		d.tales[0].requires.append({"kind": "tale", "id": d.tales[1].id})
 		d.tales[1].requires.append({"kind": "tale", "id": d.tales[0].id})), "requires itself"), "Requirement cycles are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[0].go = "Moon"), "unknown go destination"), "Unknown guidance destinations are caught")
+
+# Morel's brief: something grown on the Forage board (or kept) counts.
+func grown_checks() -> void:
+	var world := fresh(["morel"])
+	var tales: MoonTales = world.tales
+	var state: MoonState = world.state
+	var fungal_3 := {"kind": "grown", "family": "fungal", "tier": 3}
+	check(not tales.met(fungal_3), "Nothing grown yet")
+	state.value.board = ["fungal_2", "botanical_4", ""]
+	check(not tales.met(fungal_3), "A lower tier, or another family, does not count")
+	state.value.board = ["", "fungal_3"]
+	check(tales.met(fungal_3), "A tier 3 mushroom growing on the board counts")
+	state.value.board = []
+	state.value.inventory = {"fungal_4": 1}
+	check(tales.met(fungal_3), "A higher tier kept in the basket counts too")
+	state.value.inventory = {"fungal_4": 0}
+	check(not tales.met(fungal_3), "An empty basket entry does not")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "crystal", "text": "x"}), "unknown ingredient family"), "An unknown family is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "fungal", "tier": 9, "text": "x"}), "reaches tier 9"), "An unreachable tier is caught")
 
 func button_checks() -> void:
 	var world := fresh([])

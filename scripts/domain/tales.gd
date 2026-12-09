@@ -24,7 +24,7 @@ const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper"]
 const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done"]
 const PLACEHOLDER := "\\{(choice|scene|keeper):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
 # Conditions only tales use. Every Moon Journal idea kind works too.
-const TALE_KINDS := ["familiar", "found", "keeper_changed", "tale"]
+const TALE_KINDS := ["familiar", "found", "grown", "keeper_changed", "tale"]
 const DESTINATIONS := ["Home", "Wander", "Craft", "Decor", "Atelier", "Grimoire", "Journal", "Collections"]
 const MAX_PICKS := 16
 
@@ -110,7 +110,19 @@ func met(condition: Dictionary, progress: Dictionary = {}) -> bool:
 		"found": return condition.ids.filter(func(point: String) -> bool: return point in state.value.wander.found).size() >= count
 		"tale": return done(str(condition.id))
 		"keeper_changed": return keeper_changed(progress.get("seen", {}))
+		"grown": return grown(str(condition.family), int(condition.get("tier", 1)))
 	return journal.met(condition)
+
+# Something of that family, of that tier or higher, is growing on the
+# Forage board or kept in the basket now. Nothing is spent by asking.
+func grown(family: String, tier: int) -> bool:
+	var held: Array = state.value.board.duplicate()
+	for ingredient_id in state.value.inventory:
+		if int(state.value.inventory[ingredient_id]) > 0: held.append(ingredient_id)
+	for ingredient_id in held:
+		var ingredient: Dictionary = catalog.find_entry("ingredients", str(ingredient_id))
+		if not ingredient.is_empty() and str(ingredient.family) == family and int(ingredient.tier) >= tier: return true
+	return false
 
 # A Keeper saved since the stage began: a new one, or a new revision of one
 # that already existed. Any change counts; nothing about it is judged.
@@ -921,6 +933,11 @@ func check_condition(condition: Variant, where: String, cat: MoonCatalog, wander
 			if int(condition.get("count", 1)) > points.size(): errors.append(where + ": count is more than the finds listed")
 			for point in points:
 				if wandering.point(str(point)).is_empty(): errors.append(where + ": unknown find " + str(point))
+		"grown":
+			var family := str(condition.get("family", ""))
+			var tiers: Array = cat.section("ingredients").filter(func(ingredient: Dictionary) -> bool: return ingredient.family == family).map(func(ingredient: Dictionary) -> int: return int(ingredient.tier))
+			if tiers.is_empty(): errors.append(where + ": unknown ingredient family " + family)
+			elif int(condition.get("tier", 1)) < 1 or int(condition.get("tier", 1)) > tiers.max(): errors.append(where + ": no %s ingredient reaches tier %d" % [family, int(condition.get("tier", 1))])
 		"tale": if not data.tales.any(func(item: Dictionary) -> bool: return item.get("id") == condition.get("id")): errors.append(where + ": unknown tale " + str(condition.get("id", "")))
 		"placed":
 			if condition.has("category") and not cat.section("decorations").any(func(decor: Dictionary) -> bool: return decor.category == condition.category): errors.append(where + ": unknown treasure category " + str(condition.category))
