@@ -105,11 +105,11 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 				var recipe: Dictionary = app.catalog.find_entry("recipes", offering)
 				add_button(box, "Give a %s (%d brewed)" % [recipe.name, int(app.state.value.offerings[offering])], advance.bind(item.id, offering), "TaleGive_%s_%s" % [item.id, offering])
 			if ready.is_empty():
-				box.add_child(MoonUI.label(str(current.get("hint", "")), 17, Color("bfb0cc")))
+				box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 				guide(box, item, current)
 		"choose", "talk", "conversation":
 			add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
-			if current.has("hint"): box.add_child(MoonUI.label(str(current.hint), 17, Color("bfb0cc")))
+			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 		"arrange":
 			box.add_child(picture(item.id, str(current.scene), 170))
 			add_button(box, str(current.title), open.bind(item.id), "TaleArrange_" + item.id)
@@ -217,7 +217,7 @@ func begin(id: String) -> void:
 	var first := MoonUI.label("First: " + str(domain.stage(id).title), 21, MoonUI.GOLD)
 	first.name = "TaleFirstStep"
 	box.add_child(first)
-	if domain.stage(id).has("hint"): box.add_child(MoonUI.label(str(domain.stage(id).hint), 18, Color("d8cce4")))
+	if domain.stage(id).has("hint"): box.add_child(MoonUI.label(domain.hint(id, domain.stage(id)), 18, Color("d8cce4")))
 	# A first part that happens with the familiar can carry straight on.
 	if str(domain.stage(id).type) in MoonTales.TALK_TYPES:
 		add_button(box, "Carry on", open.bind(id), "TaleOnward_" + id)
@@ -235,7 +235,7 @@ func talk(item: Dictionary, current: Dictionary) -> void:
 func choose(item: Dictionary, current: Dictionary, reply: String = "") -> void:
 	var box := scene(item, "Not now")
 	if current.has("picture"): box.add_child(picture(item.id, "", 220, str(current.picture)))
-	lines(box, [current.prompt])
+	lines(box, domain.say(item.id, MoonTales.as_lines(current.prompt)))
 	if not reply.is_empty():
 		var answer := MoonUI.label(reply, 20, Color("e7a3c0"))
 		answer.name = "TaleReply"
@@ -251,6 +251,15 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	var current := domain.stage(id)
 	var beats: Array = current.get("beats", [])
 	if index >= beats.size():
+		# A conversation that ends on a question: the reply first, then on.
+		if not reply.is_empty():
+			var last := scene(item, "Not now")
+			for line in reply:
+				var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
+				answer.name = "TaleReply"
+				last.add_child(answer)
+			add_button(last, "Carry on", advance.bind(id, ""), "TaleBeatNext_" + id)
+			return
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
@@ -290,7 +299,7 @@ func arrange(id: String, reaction: String = "") -> void:
 	var box := scene(item, "Done" if practising else "Not now", Callable(), 120)
 	if practising: box.get_parent().name = "TalePracticeView"
 	var prompt := str(item.practice.prompt) if practising else str(domain.stage(id).prompt)
-	if reaction.is_empty(): lines(box, [domain.format_line(id, prompt)])
+	if reaction.is_empty(): lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
 	box.add_child(picture(id, scene_data.id, 250))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
@@ -373,7 +382,7 @@ func cast(id: String) -> void:
 	var current := domain.stage(id)
 	var box := scene(item, "Not now")
 	if current.has("picture"): box.add_child(picture(id, "", 220, str(current.picture)))
-	lines(box, [current.prompt])
+	lines(box, domain.say(id, MoonTales.as_lines(current.prompt)))
 	var keepers: Array = app.state.value.atelier.get("keeper_designs", [])
 	if keepers.is_empty():
 		box.add_child(MoonUI.label("Make a Keeper in the Atelier first; any Keeper will do.", 18, Color("d8cce4")))
@@ -477,7 +486,7 @@ func show_result(id: String, result: Dictionary) -> void:
 		if next.type in MoonTales.TALK_TYPES:
 			add_button(box, "Carry on talking", open.bind(id), "TaleOnward_" + id)
 		elif next.has("hint"):
-			box.add_child(MoonUI.label(str(next.hint), 18, Color("d8cce4")))
+			box.add_child(MoonUI.label(domain.hint(id, next), 18, Color("d8cce4")))
 
 # Home: tapping a familiar with something to tell opens it, unless the
 # player already said "Not now" to that familiar this session.

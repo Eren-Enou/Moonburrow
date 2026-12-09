@@ -52,6 +52,11 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 
 **Adding a stage to a tale already in players' saves** is safe: anyone already past it simply carries on. Write later lines so the tale still reads well for them: every line that mentions an earlier answer must be conditional on it.
 
+**Retiring ids** (rewriting a tale that is already in saves). Never delete an id a save may hold; retire it:
+- tale `"retired": {"stages": {"<old stage>": "<current stage to resume at>"}, "questions": [{"id", "options": [{"id", "text", "word", "remember"}]}]}`. A record saved at a retired stage resumes at the mapped stage (the record is rewritten only when it moves on); a retired answer stays valid, and its `remember` line still appears in the memory, but nothing new is recorded against it and no current line may depend on it;
+- scene category `"retired_options"` (full options, with layers, so an old arrangement still draws) and `"retired_colors"`. They are never offered; choosing anew drops a retired colour.
+- Do not reuse an id with a different meaning. Button's mapping: `docs/tales/BUTTON_IMPLEMENTATION_NOTES.md`.
+
 ## Lines
 
 Everywhere a tale has lines (opening, stage lines, replies, ending, memory, afterwards), a line is either text or an object:
@@ -97,6 +102,8 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
 | `give` | `offerings` (recipe ids) | A button per listed treat the player has brewed. Giving spends one; treats can always be brewed again |
 | `talk` | `lines` | A single line of conversation with "Listen". Prefer `conversation` |
+
+**Prompts** (`choose`, `arrange`, `keeper`) may be one line or a list of lines, said in order before the question. **A give stage** may add `"remembers": true` (the offering actually given is kept in `picks` under the stage id, so lines can test `{"choice": "<stage id>", "is": "<recipe id>"}`) and `"chosen_by": "<question id>"` (a question whose answer ids are recipe ids: that treat is offered first and named by `{choice:…}` in the hint; any listed treat may still be given, and if the chosen one is not in Craft yet the hint says when it will be). A **conversation may end on a question**: the reply is shown with "Carry on".
 | `keeper` | `prompt` | The player brings one of their Keepers: every Keeper is offered with its portrait, and any choice moves on. With no Keepers yet, the card points to the Atelier and the stage waits. The tale **remembers that Keeper as they were then** (TALE_KEEPER_MEMORY.md). Precede it with a `gather` stage using `keeper_changed` to have the player make or change one for the occasion |
 
 **Question and option ids** are unique within a tale (a `choose` stage's id is its question id). Make every `gather` stage finishable in more than one way (`need` smaller than the number of conditions).
@@ -196,207 +203,15 @@ Future painted pieces (`part` rewards) need art approval and are not supported y
 | Lights | `content/sanctuary.json` → `atmospheres` |
 | Wardrobe collections | `content/wardrobe.json` → `collections` |
 
-## A complete example: Button's tale (provisional)
+## The reference tale: Button's "A Place at the Table" (approved)
 
-This is the shipped tale, word for word. It shows:
-- a conversation with a question;
-- conditional cameos (`home`);
-- callbacks to an answer (`choice`) and to the arrangement (`scene`);
-- placeholders;
-- an arrangement stage;
-- an ending scene, a memory and afterwords, including friends' (`by`).
-
-```json
-    {
-      "id": "button_table",
-      "familiar": "button",
-      "name": "A Place at the Table",
-      "status": "provisional: the developer's final narrative will replace this text",
-      "offer": "Button has been counting something, and keeps losing count.",
-      "requires": [
-        {"kind": "familiar", "id": "button"}
-      ],
-      "opening": [
-        "Button has counted everything in the burrow. Twice. Then once more, in case anything moved.",
-        "There is a place for the lantern, a place for the moon window and a place for the good spoon. There is no place for you to sit.",
-        "Button would like to fix that. Nothing grand: a small table, and you at it."
-      ],
-      "accept": "Help Button",
-      "stages": [
-        {
-          "id": "invitation",
-          "type": "conversation",
-          "title": "Hear Button's plan",
-          "hint": "Tap Button at Home, or carry on here.",
-          "beats": [
-            {"lines": [
-              "Button produces a list. It is written very small, and the crossings-out are so neat they still look like a list."
-            ]},
-            {
-              "id": "table_for",
-              "ask": "Before anything else, Button would like to know: what is a table for?",
-              "options": [
-                {"id": "talking", "text": "For talking with someone", "word": "talking",
-                 "reply": ["Button writes “talking” at the top and underlines it. Then adds, smaller: “and listening”."],
-                 "remember": "You said a table is for talking, and Button listened to every word."},
-                {"id": "tea", "text": "For tea, obviously", "word": "tea",
-                 "reply": ["Button nods, as if you have passed a test that did not exist. “Tea” goes on the list twice."],
-                 "remember": "You said a table is for tea, and Button made sure there was plenty."},
-                {"id": "sitting", "text": "For sitting together and doing nothing much", "word": "sitting together",
-                 "reply": ["Button considers this for a long time. It seems to be a new idea, and a slightly alarming one. It goes on the list anyway."],
-                 "remember": "You said a table is for sitting together, and Button learned how."}
-              ]
-            },
-            {"lines": [
-              "“It will be a very small gathering,” Button says. “Very small. You, mostly.”",
-              {"text": "Hex is already asking whether there will be candles. Button writes “candles?” in the margin, question mark and all.", "if": {"home": "hex"}},
-              {"text": "Cinder has lain down where the table will go, to keep the place warm.", "if": {"home": "cinder"}},
-              "First, somewhere soft to sit."
-            ]}
-          ]
-        },
-        {
-          "id": "a_place",
-          "type": "gather",
-          "title": "Make a place to sit together",
-          "hint": "Treasures are kept in Decor. Anything soft on the floor will do.",
-          "go": "Decor",
-          "need": 2,
-          "conditions": [
-            {"kind": "placed", "category": "rug", "text": "Lay a rug down"},
-            {"kind": "placed", "category": "cushion", "text": "Put out a cushion"},
-            {"kind": "placed", "collection": "Hearth", "text": "Bring a Hearth treasure home"},
-            {"kind": "placed", "category": "lighting", "text": "Light a lamp nearby"}
-          ],
-          "lines": [
-            "Button walks around it three times and straightens a corner that was already straight.",
-            "It will do. It will more than do. Button sits down very briefly, to check."
-          ]
-        },
-        {
-          "id": "the_table",
-          "type": "arrange",
-          "title": "Set the table with Button",
-          "hint": "Tap Button at Home, or carry on here.",
-          "scene": "button_table_setting",
-          "prompt": "Button has laid out everything it owns that could possibly go on a table, in rows. Choose whatever you like. Button will pretend not to have a favourite.",
-          "lines": [
-            "Button steps back. Steps forward. Adjusts nothing. “Yes,” Button says. “That is a table someone would like to sit at.”",
-            {"text": "Button touches the lace edge once, to make sure it is real.", "if": {"scene": "button_table_setting", "category": "cloth", "is": "lace"}},
-            {"text": "Button checks the candles are exactly the same height, and they are, because Button cut them.", "if": {"scene": "button_table_setting", "category": "centre", "is": "candles"}}
-          ]
-        },
-        {
-          "id": "on_the_table",
-          "type": "give",
-          "title": "Put something on the table",
-          "hint": "Any treat from Craft will do: a biscuit, a tea, a truffle or a macaron.",
-          "go": "Craft",
-          "offerings": ["clover_biscuit", "dreamcap_tea", "ember_truffle", "midnight_macaron"],
-          "lines": [
-            "Button places it in the exact centre. Then a little to the left. Then back to the exact centre, which was correct the first time."
-          ]
-        },
-        {
-          "id": "seats",
-          "type": "choose",
-          "title": "Decide where you sit",
-          "prompt": "Button has set a place for you and a place for Button, and is quietly agonising about where they go. Where would you like to sit?",
-          "options": [
-            {"id": "lantern", "text": "Nearest the lantern", "word": "by the lantern",
-             "reply": "The lantern seat is the best seat. Button has been saving it, and is relieved somebody finally asked.", "advance": true},
-            {"id": "window", "text": "By the moon window", "word": "by the moon window",
-             "reply": "Button moves your cushion so the moon can see you properly. Then moves it back one whisker.", "advance": true},
-            {"id": "anywhere", "text": "Wherever Button thinks best", "word": "right beside Button",
-             "reply": "Button goes pink to the ears, which is a sort of thank you, and puts you right beside Button's own cushion.", "advance": true}
-          ]
-        }
-      ],
-      "ending": [
-        "The table is laid with the {scene:button_table_setting.cloth} cloth, the {scene:button_table_setting.tea} tea things and {scene:button_table_setting.centre} in the middle. You sit {choice:seats}.",
-        "Button sits down. Stands up to straighten a napkin. Sits down again, and this time stays.",
-        {"text": "Hex arrives late with a candle that was not on the list. Button allows it.", "if": {"home": "hex"}},
-        {"text": "Velvet drifts in, admires the {scene:button_table_setting.cloth} cloth at length, and leaves before anyone can offer a chair.", "if": {"home": "velvet"}},
-        {"text": "Cinder is asleep underneath the table, which Button decides counts as attending.", "if": {"home": "cinder"}},
-        {"text": "Wisp turns up halfway through, not sure how, and is given a biscuit without questions.", "if": {"home": "wisp"}},
-        {"text": "For a while nobody does anything much. Button discovers that this is allowed.", "if": {"choice": "table_for", "is": "sitting"}},
-        {"text": "You talk about small things. Button listens to all of them, and remembers the spoon.", "if": {"choice": "table_for", "is": "talking"}},
-        {"text": "The tea is exactly right. Button says so twice.", "if": {"choice": "table_for", "is": "tea"}},
-        "Button counts again. Everyone who matters is here. Button does not say anything for a while, which is how you know."
-      ],
-      "ending_scene": "button_table_setting",
-      "memory": [
-        "The evening Button set a table for you."
-      ],
-      "afterwards": [
-        "Button has kept the table just as you left it. Nobody is allowed to move the {scene:button_table_setting.centre}.",
-        "“We could sit at the table again,” Button says. “Not for any reason. Just to sit.”",
-        {"text": "Button has started a second list. It is titled “Next time”.", "if": {"choice": "table_for", "is": ["talking", "tea"]}},
-        {"text": "Button sat down for a whole minute today, on purpose, and did nothing at all.", "if": {"choice": "table_for", "is": "sitting"}},
-        {"by": "hex", "text": "Hex says the candle at Button's table was the best spell Hex has cast all month, and nobody argues."},
-        {"by": "velvet", "text": "Velvet says Button's table was the best-dressed thing in the burrow, after Velvet."}
-      ],
-      "reward": {"light": "supper_lamps", "note": "button_supper"}
-    }
-```
-
-And its scene, from the `scenes` list (placeholder art, `assets/tales/placeholder/button_table/`):
-
-```json
-  "scenes": [
-    {
-      "id": "button_table_setting",
-      "name": "Button's table",
-      "status": "placeholder art: assets/tales/placeholder/button_table/README.md",
-      "base": [{"art": "res://assets/tales/placeholder/button_table/table.svg", "order": 0}],
-      "categories": [
-        {
-          "id": "cloth",
-          "name": "Tablecloth",
-          "color_reaction": "Button holds the colour up to the lantern, and nods.",
-          "colors": [
-            {"id": "oat", "name": "Oat", "rgba": [0.93, 0.86, 0.72, 1]},
-            {"id": "rose", "name": "Rose", "rgba": [0.9, 0.66, 0.72, 1]},
-            {"id": "moss", "name": "Moss", "rgba": [0.62, 0.74, 0.56, 1]},
-            {"id": "midnight", "name": "Midnight", "rgba": [0.42, 0.44, 0.68, 1]}
-          ],
-          "options": [
-            {"id": "linen", "name": "Plain linen", "word": "plain linen", "reaction": "Button smooths it flat. “Plain is honest,” Button says, approvingly.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_plain.svg", "order": 10, "tint": true}]},
-            {"id": "gingham", "name": "Gingham", "word": "gingham", "reaction": "Button counts the squares. There are the right number.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_gingham.svg", "order": 10, "tint": true}]},
-            {"id": "lace", "name": "Lace-edged", "word": "lace-edged", "reaction": "Button lifts a corner to check that the lace underneath is just as good. It is.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_lace.svg", "order": 10, "tint": true}]}
-          ]
-        },
-        {
-          "id": "tea",
-          "name": "Tea set",
-          "options": [
-            {"id": "moon", "name": "Moon-glazed pot", "word": "moon-glazed", "reaction": "Button turns the teapot so the moon on it faces you.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_moon.svg", "order": 20}]},
-            {"id": "mismatched", "name": "Mismatched cups", "word": "mismatched", "reaction": "None of the cups match. Button says this is on purpose, and lines them up by height.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_mismatched.svg", "order": 20}]},
-            {"id": "thimbles", "name": "Thimble cups", "word": "thimble-sized", "reaction": "The cups are very small. Button says this means more tea, more often.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_thimble.svg", "order": 20}]}
-          ]
-        },
-        {
-          "id": "centre",
-          "name": "Centrepiece",
-          "options": [
-            {"id": "candles", "name": "Three candles", "word": "three short candles", "reaction": "Three candles: one for you, one for Button, and one in case.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_candles.svg", "order": 30}]},
-            {"id": "flowers", "name": "Wildflowers", "word": "a jar of wildflowers", "reaction": "Button arranges the wildflowers so that none of them is at the back.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_flowers.svg", "order": 30}]},
-            {"id": "moss", "name": "Glowing moss", "word": "a bowl of glowing moss", "reaction": "The moss glows a little brighter when Button pats it.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_moss.svg", "order": 30}]}
-          ]
-        }
-      ]
-    }
-  ]
-```
+The approved narrative is `docs/tales/BUTTON_A_PLACE_AT_THE_TABLE.md` (authoritative); the live data is `button_table` and the scene `button_table_setting` in `content/tales.json`. Read them side by side. It shows:
+- a conversation that opens on a question, and one that **ends** on a question (the reply is shown, then "Carry on" ends the tale);
+- a `choose` stage with a several-line `prompt`;
+- a `give` stage that `remembers` the treat actually shared and offers the `chosen_by` treat first (any of the four may be shared instead);
+- an arrangement of 3 × 3 × 3 options with no colours, shown in the ending and memory;
+- memory and afterword lines conditional on the treat shared, the centrepiece and the moment chosen; a friend's cameo (`by`);
+- `retired` ids, so records from the provisional version still load (below).
 
 ### Writing a new tale, step by step
 
@@ -455,7 +270,7 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 
 | Tale | Requires | Parts | What the player does | Status |
 |---|---|---|---|---|
-| A Place at the Table (Button) | Button | 5 | A conversation with one question; any 2 of 4 placements; set the table (3 categories, 9 options, 4 cloth colours); give 1 treat; choose a seat | Reference tale. **Text and art provisional** |
+| A Place at the Table (Button) | Button | 5 | A conversation with one question; choose a treat (4); share one made in Craft (any of the 4); set the table (3 × 3 × 3); one moment together (3) | **Narrative approved** (Dec 9). Placeholder art; UI labels and memory lines need review |
 | An Unfinished Spell (Hex) | Hex | 4 | Any 2 of 4 clues; 1 inference (free misses); give 1 ghostlight elixir; 1 choice of 3 | Unchanged; see TALE_REVIEW_HEX_VELVET.md |
 | The Forgotten Masquerade (Velvet) | Velvet | 4 | Any 2 of 4 ruins finds; any 2 of 4 room ideas; change any Keeper; 1 choice of 4 | Unchanged; see TALE_REVIEW_HEX_VELVET.md |
 

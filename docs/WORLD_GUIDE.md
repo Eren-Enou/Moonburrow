@@ -74,7 +74,7 @@ Each familiar must be recognisable without their name. Test a new line by coveri
 
 | Familiar | Voice | Notices | Never |
 |---|---|---|---|
-| Button | Fussy, tidy, quietly devoted. Counts, straightens, re-ranks. Relief is Button's strongest emotion. | Cushions, rugs, lanterns, neatness, who lived here before. | Messy, sarcastic. |
+| Button | The little curator of ordinary pleasures (approved Dec 9, docs/tales/BUTTON_A_PLACE_AT_THE_TABLE.md): meticulous, hospitable, sentimental about ordinary objects, gently humorous and quietly affectionate. Counts things more than necessary, has preferred spoons, tells good cups from particularly good ones, and enjoys preparations others would call excessive. Seeks the Keeper's company; likes doing things for them and alongside them. Tidiness is a pleasure, not a worry. | Tableware, folded fabrics, cushions, rugs, lanterns, little collections, recipes, hosting, practical uses for forgotten things. | Anxious, compulsive, lonely, submissive or desperate for approval; messy, sarcastic. Other people's preferences are interesting, never inconvenient. |
 | Morel | Cheerful, generous, confidently wrong about mushrooms. "Probably fine." | Things to eat, things that grow, sharing. | Cautious. |
 | Hex | Chaotic apprentice: big plans, small sparkles, undimmed confidence. | Spells, crystal balls, anything to enchant; other friends to prank. | Competent on purpose. |
 | Wisp | Quiet, drifting, half-present; gentle non-sequiturs about time and doors. | Dreams, books, reflections, quiet company. | Loud, precise about time. |

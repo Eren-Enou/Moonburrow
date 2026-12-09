@@ -6,66 +6,115 @@
       "id": "button_table",
       "familiar": "button",
       "name": "A Place at the Table",
-      "status": "provisional: the developer's final narrative will replace this text",
-      "offer": "Button has been counting something, and keeps losing count.",
+      "status": "approved narrative (docs/tales/BUTTON_A_PLACE_AT_THE_TABLE.md, Dec 9 2026); placeholder art; UI labels, memory and remember lines are Claude's and need review",
+      "offer": "Button has been setting something aside for a special occasion. Apparently, today will do.",
       "requires": [
-        {"kind": "familiar", "id": "button"}
+        {
+          "kind": "familiar",
+          "id": "button"
+        }
       ],
       "opening": [
-        "Button has counted everything in the burrow. Twice. Then once more, in case anything moved.",
-        "There is a place for the lantern, a place for the moon window and a place for the good spoon. There is no place for you to sit.",
-        "Button would like to fix that. Nothing grand: a small table, and you at it."
+        "Button is holding a neatly folded napkin.",
+        "“Oh, good. I was hoping to find you.”",
+        "“I've been considering having someone over. Of course, you already live here, which makes the arrangements considerably easier.”",
+        "Button unfolds the napkin, examines it, and folds it again."
       ],
-      "accept": "Help Button",
+      "accept": "Listen",
       "stages": [
         {
           "id": "invitation",
           "type": "conversation",
-          "title": "Hear Button's plan",
+          "title": "Answer Button's invitation",
           "hint": "Tap Button at Home, or carry on here.",
           "beats": [
-            {"lines": [
-              "Button produces a list. It is written very small, and the crossings-out are so neat they still look like a list."
-            ]},
             {
-              "id": "table_for",
-              "ask": "Before anything else, Button would like to know: what is a table for?",
+              "id": "join",
+              "ask": "“Would you care to join me for a little something? Just the two of us.”",
               "options": [
-                {"id": "talking", "text": "For talking with someone", "word": "talking",
-                 "reply": ["Button writes “talking” at the top and underlines it. Then adds, smaller: “and listening”."],
-                 "remember": "You said a table is for talking, and Button listened to every word."},
-                {"id": "tea", "text": "For tea, obviously", "word": "tea",
-                 "reply": ["Button nods, as if you have passed a test that did not exist. “Tea” goes on the list twice."],
-                 "remember": "You said a table is for tea, and Button made sure there was plenty."},
-                {"id": "sitting", "text": "For sitting together and doing nothing much", "word": "sitting together",
-                 "reply": ["Button considers this for a long time. It seems to be a new idea, and a slightly alarming one. It goes on the list anyway."],
-                 "remember": "You said a table is for sitting together, and Button learned how."}
+                {
+                  "id": "love",
+                  "text": "I'd love to, Button.",
+                  "reply": "“Wonderful. I shall unfold the other napkin.”"
+                },
+                {
+                  "id": "occasion",
+                  "text": "What's the occasion?",
+                  "reply": "“Well, there isn't one yet. I thought we might make one.”"
+                },
+                {
+                  "id": "sit_with_me",
+                  "text": "Only if you'll sit with me.",
+                  "reply": "“Naturally. I've even put aside a cushion for myself.”"
+                }
               ]
             },
-            {"lines": [
-              "“It will be a very small gathering,” Button says. “Very small. You, mostly.”",
-              {"text": "Hex is already asking whether there will be candles. Button writes “candles?” in the margin, question mark and all.", "if": {"home": "hex"}},
-              {"text": "Cinder has lain down where the table will go, to keep the place warm.", "if": {"home": "cinder"}},
-              "First, somewhere soft to sit."
-            ]}
+            {
+              "lines": [
+                "“Now, there are a few things to prepare. Nothing terribly elaborate.”",
+                "Button produces a surprisingly long list.",
+                "“I've already crossed off most of it.”"
+              ]
+            }
           ]
         },
         {
-          "id": "a_place",
-          "type": "gather",
-          "title": "Make a place to sit together",
-          "hint": "Treasures are kept in Decor. Anything soft on the floor will do.",
-          "go": "Decor",
-          "need": 2,
-          "conditions": [
-            {"kind": "placed", "category": "rug", "text": "Lay a rug down"},
-            {"kind": "placed", "category": "cushion", "text": "Put out a cushion"},
-            {"kind": "placed", "collection": "Hearth", "text": "Bring a Hearth treasure home"},
-            {"kind": "placed", "category": "lighting", "text": "Light a lamp nearby"}
+          "id": "treat",
+          "type": "choose",
+          "title": "Prepare something to share with Button",
+          "prompt": [
+            "Button has spread an old recipe page across the table. Its corners are curled, and a small floury pawprint covers part of the instructions.",
+            "“I found this tucked inside an old teapot. An unusual place to keep a recipe, but a very sensible place to keep it dry.”",
+            "“It calls for twelve spoonfuls. It doesn't specify which spoon.”",
+            "Button holds up two considerably different spoons.",
+            "“I think we might do better choosing something ourselves.”",
+            "What shall we prepare?"
           ],
+          "options": [
+            {
+              "id": "clover_biscuit",
+              "text": "Clover Biscuit: something familiar and comforting.",
+              "word": "Clover Biscuit",
+              "reply": "“An excellent choice. Biscuits are wonderfully dependable, provided one remembers where one has put them.”"
+            },
+            {
+              "id": "dreamcap_tea",
+              "text": "Dreamcap Tea: something warm and fragrant.",
+              "word": "Dreamcap Tea",
+              "reply": "“Oh, lovely. I'll fetch the teapot with the good handle. The other one has rather strong opinions about pouring.”"
+            },
+            {
+              "id": "ember_truffle",
+              "text": "Ember Truffle: a little indulgence.",
+              "word": "Ember Truffle",
+              "reply": "“How splendid. We'll cut it in half. Or perhaps prepare two, to avoid any unfortunate arithmetic.”"
+            },
+            {
+              "id": "midnight_macaron",
+              "text": "Midnight Macaron: something particularly fancy.",
+              "word": "Midnight Macaron",
+              "reply": "“Then we'll need the little plates. It would be a shame to put something so pretty on an ordinary saucer.”"
+            }
+          ]
+        },
+        {
+          "id": "on_the_table",
+          "type": "give",
+          "title": "Share a little something with Button",
+          "hint": "Make the {choice:treat} in Craft. If you change your mind, any of the four will do; one is shared when you give it.",
+          "go": "Craft",
+          "offerings": [
+            "clover_biscuit",
+            "dreamcap_tea",
+            "ember_truffle",
+            "midnight_macaron"
+          ],
+          "remembers": true,
+          "chosen_by": "treat",
           "lines": [
-            "Button walks around it three times and straightens a corner that was already straight.",
-            "It will do. It will more than do. Button sits down very briefly, to check."
+            "“There we are. Something lovely to eat, and someone lovely to share it with.”",
+            "Button carefully sets the treat aside.",
+            "“Now comes my favorite part.”"
           ]
         },
         {
@@ -74,64 +123,257 @@
           "title": "Set the table with Button",
           "hint": "Tap Button at Home, or carry on here.",
           "scene": "button_table_setting",
-          "prompt": "Button has laid out everything it owns that could possibly go on a table, in rows. Choose whatever you like. Button will pretend not to have a favourite.",
+          "prompt": [
+            "Button opens a little cupboard containing folded fabrics, chipped porcelain, candles and assorted decorations.",
+            "“I've been collecting these for quite some time. Most of them don't belong to the same set.”",
+            "“I used to think that was a problem. Then I realized it meant I could make a different table every time.”",
+            "Button pulls a small table into place.",
+            "“Would you help me choose?”"
+          ],
           "lines": [
-            "Button steps back. Steps forward. Adjusts nothing. “Yes,” Button says. “That is a table someone would like to sit at.”",
-            {"text": "Button touches the lace edge once, to make sure it is real.", "if": {"scene": "button_table_setting", "category": "cloth", "is": "lace"}},
-            {"text": "Button checks the candles are exactly the same height, and they are, because Button cut them.", "if": {"scene": "button_table_setting", "category": "centre", "is": "candles"}}
+            "Button takes a small step back.",
+            "“You know, I wouldn't have thought to put everything together quite like that.”",
+            "“I'm glad I asked you.”",
+            "Button reaches for a napkin, hesitates, and leaves it exactly where it is."
           ]
         },
         {
-          "id": "on_the_table",
-          "type": "give",
-          "title": "Put something on the table",
-          "hint": "Any treat from Craft will do: a biscuit, a tea, a truffle or a macaron.",
-          "go": "Craft",
-          "offerings": ["clover_biscuit", "dreamcap_tea", "ember_truffle", "midnight_macaron"],
-          "lines": [
-            "Button places it in the exact centre. Then a little to the left. Then back to the exact centre, which was correct the first time."
-          ]
-        },
-        {
-          "id": "seats",
-          "type": "choose",
-          "title": "Decide where you sit",
-          "prompt": "Button has set a place for you and a place for Button, and is quietly agonising about where they go. Where would you like to sit?",
-          "options": [
-            {"id": "lantern", "text": "Nearest the lantern", "word": "by the lantern",
-             "reply": "The lantern seat is the best seat. Button has been saving it, and is relieved somebody finally asked.", "advance": true},
-            {"id": "window", "text": "By the moon window", "word": "by the moon window",
-             "reply": "Button moves your cushion so the moon can see you properly. Then moves it back one whisker.", "advance": true},
-            {"id": "anywhere", "text": "Wherever Button thinks best", "word": "right beside Button",
-             "reply": "Button goes pink to the ears, which is a sort of thank you, and puts you right beside Button's own cushion.", "advance": true}
+          "id": "moment",
+          "type": "conversation",
+          "title": "Sit down with Button",
+          "hint": "Tap Button at Home, or carry on here.",
+          "beats": [
+            {
+              "lines": [
+                "Button brings over the treat and carefully turns the handles of both cups toward their respective seats.",
+                "“There. The table is set, the cups are clean, and nothing appears to be missing.”",
+                "Button remains standing for a moment."
+              ]
+            },
+            {
+              "lines": [
+                "“Oh. Yes. Sitting down.”",
+                "Button climbs onto the cushion."
+              ]
+            },
+            {
+              "id": "together",
+              "ask": "“I've rather been looking forward to this.”",
+              "options": [
+                {
+                  "id": "cupboard",
+                  "text": "Ask Button about the little cupboard.",
+                  "remember": "You asked Button about the little cupboard.",
+                  "reply": [
+                    "“Oh, I've found all sorts of things while wandering. A saucer beneath a fern, a teaspoon in the roots of a tree. The blue cup was sitting on a stone all by itself.”",
+                    "“I like to imagine what sort of tables they might have belonged to.”",
+                    "Button turns a cup over to examine its underside.",
+                    "“But I think this table suits them rather well.”"
+                  ]
+                },
+                {
+                  "id": "adventure",
+                  "text": "Share a little imaginary adventure.",
+                  "remember": "You told Button about the little traveling merchant.",
+                  "reply": [
+                    "You tell Button about a tiny traveling merchant who journeys from star to star, trading teaspoons for stories.",
+                    "“What a wonderful profession. Although I hope they keep a careful inventory.”",
+                    "Button listens until the story ends.",
+                    "“You must tell me where they travel next, sometime. I've become rather invested in their business.”"
+                  ]
+                },
+                {
+                  "id": "quiet",
+                  "text": "Enjoy the quiet together.",
+                  "remember": "You and Button enjoyed the quiet together.",
+                  "reply": [
+                    "For a little while, neither of you says anything.",
+                    "The lanterns glow. Button takes a small sip and watches the moonlight move across the table.",
+                    "“This is nice, isn't it?”",
+                    "Button settles a little deeper into the cushion."
+                  ]
+                }
+              ]
+            }
           ]
         }
       ],
       "ending": [
-        "The table is laid with the {scene:button_table_setting.cloth} cloth, the {scene:button_table_setting.tea} tea things and {scene:button_table_setting.centre} in the middle. You sit {choice:seats}.",
-        "Button sits down. Stands up to straighten a napkin. Sits down again, and this time stays.",
-        {"text": "Hex arrives late with a candle that was not on the list. Button allows it.", "if": {"home": "hex"}},
-        {"text": "Velvet drifts in, admires the {scene:button_table_setting.cloth} cloth at length, and leaves before anyone can offer a chair.", "if": {"home": "velvet"}},
-        {"text": "Cinder is asleep underneath the table, which Button decides counts as attending.", "if": {"home": "cinder"}},
-        {"text": "Wisp turns up halfway through, not sure how, and is given a biscuit without questions.", "if": {"home": "wisp"}},
-        {"text": "For a while nobody does anything much. Button discovers that this is allowed.", "if": {"choice": "table_for", "is": "sitting"}},
-        {"text": "You talk about small things. Button listens to all of them, and remembers the spoon.", "if": {"choice": "table_for", "is": "talking"}},
-        {"text": "The tea is exactly right. Button says so twice.", "if": {"choice": "table_for", "is": "tea"}},
-        "Button counts again. Everyone who matters is here. Button does not say anything for a while, which is how you know."
+        "The gathering draws to a close. A few crumbs remain on the plates, and the moonlight has moved across the floor.",
+        "Button begins to gather the cups.",
+        "“I had intended to make everything rather special.”",
+        "Button pauses.",
+        "“Though I suppose it already was. You were coming.”",
+        "Button looks at the little table.",
+        "“We could do this again sometime. Without quite so much preparation, perhaps.”",
+        "A moment later, Button adds:",
+        "“Although I do rather enjoy the preparation.”",
+        "An ordinary moment, made into an occasion."
       ],
       "ending_scene": "button_table_setting",
       "memory": [
-        "The evening Button set a table for you."
+        {
+          "text": "You shared a Clover Biscuit with Button.",
+          "if": {
+            "choice": "on_the_table",
+            "is": "clover_biscuit"
+          }
+        },
+        {
+          "text": "You shared a Dreamcap Tea with Button.",
+          "if": {
+            "choice": "on_the_table",
+            "is": "dreamcap_tea"
+          }
+        },
+        {
+          "text": "You shared an Ember Truffle with Button.",
+          "if": {
+            "choice": "on_the_table",
+            "is": "ember_truffle"
+          }
+        },
+        {
+          "text": "You shared a Midnight Macaron with Button.",
+          "if": {
+            "choice": "on_the_table",
+            "is": "midnight_macaron"
+          }
+        }
       ],
       "afterwards": [
-        "Button has kept the table just as you left it. Nobody is allowed to touch {scene:button_table_setting.centre}.",
-        "“We could sit at the table again,” Button says. “Not for any reason. Just to sit.”",
-        {"text": "Button has started a second list. It is titled “Next time”.", "if": {"choice": "table_for", "is": ["talking", "tea"]}},
-        {"text": "Button sat down for a whole minute today, on purpose, and did nothing at all.", "if": {"choice": "table_for", "is": "sitting"}},
-        {"by": "hex", "text": "Hex says the candle at Button's table was the best spell Hex has cast all month, and nobody argues."},
-        {"by": "velvet", "text": "Velvet says Button's table was the best-dressed thing in the burrow, after Velvet."}
+        "“I haven't put the cups away. No particular reason.”",
+        "“I've decided we don't need special occasions nearly as often as we need good cups.”",
+        {
+          "text": "“I've put aside another biscuit. I remembered.”",
+          "if": {
+            "choice": "on_the_table",
+            "is": "clover_biscuit"
+          }
+        },
+        {
+          "text": "“The good teapot is clean, should you ever feel inclined.”",
+          "if": {
+            "choice": "on_the_table",
+            "is": "dreamcap_tea"
+          }
+        },
+        {
+          "text": "“I've been practising dividing things equally. Purely recreational arithmetic.”",
+          "if": {
+            "choice": "on_the_table",
+            "is": "ember_truffle"
+          }
+        },
+        {
+          "text": "“I've found another little plate. We might need it someday.”",
+          "if": {
+            "choice": "on_the_table",
+            "is": "midnight_macaron"
+          }
+        },
+        {
+          "text": "“I wonder which flowers we ought to use next time.”",
+          "if": {
+            "scene": "button_table_setting",
+            "category": "centre",
+            "is": "flowers"
+          }
+        },
+        {
+          "text": "“Not everyone can say they've had tea beneath a star of their own.”",
+          "if": {
+            "scene": "button_table_setting",
+            "category": "centre",
+            "is": "fallen_star"
+          }
+        },
+        {
+          "text": "“I wonder how our little traveling merchant is getting along.”",
+          "if": {
+            "choice": "together",
+            "is": "adventure"
+          }
+        },
+        {
+          "text": "“You're welcome to sit with me, you know. We needn't be doing anything.”",
+          "if": {
+            "choice": "together",
+            "is": "quiet"
+          }
+        },
+        {
+          "by": "cinder",
+          "text": "“Good cushions. Keeper has excellent judgment. Button talks a great deal, though.”"
+        }
       ],
-      "reward": {"light": "supper_lamps", "note": "button_supper"}
+      "reward": {
+        "light": "supper_lamps",
+        "note": "button_supper"
+      },
+      "retired": {
+        "stages": {
+          "a_place": "treat",
+          "seats": "moment"
+        },
+        "questions": [
+          {
+            "id": "table_for",
+            "options": [
+              {
+                "id": "talking",
+                "text": "For talking with someone",
+                "word": "talking",
+                "reply": [
+                  "Button writes “talking” at the top and underlines it. Then adds, smaller: “and listening”."
+                ],
+                "remember": "You said a table is for talking, and Button listened to every word."
+              },
+              {
+                "id": "tea",
+                "text": "For tea, obviously",
+                "word": "tea",
+                "reply": [
+                  "Button nods, as if you have passed a test that did not exist. “Tea” goes on the list twice."
+                ],
+                "remember": "You said a table is for tea, and Button made sure there was plenty."
+              },
+              {
+                "id": "sitting",
+                "text": "For sitting together and doing nothing much",
+                "word": "sitting together",
+                "reply": [
+                  "Button considers this for a long time. It seems to be a new idea, and a slightly alarming one. It goes on the list anyway."
+                ],
+                "remember": "You said a table is for sitting together, and Button learned how."
+              }
+            ]
+          },
+          {
+            "id": "seats",
+            "options": [
+              {
+                "id": "lantern",
+                "text": "Nearest the lantern",
+                "word": "by the lantern",
+                "reply": "The lantern seat is the best seat. Button has been saving it, and is relieved somebody finally asked."
+              },
+              {
+                "id": "window",
+                "text": "By the moon window",
+                "word": "by the moon window",
+                "reply": "Button moves your cushion so the moon can see you properly. Then moves it back one whisker."
+              },
+              {
+                "id": "anywhere",
+                "text": "Wherever Button thinks best",
+                "word": "right beside Button",
+                "reply": "Button goes pink to the ears, which is a sort of thank you, and puts you right beside Button's own cushion."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hex_spell",
@@ -307,49 +549,272 @@
       "id": "button_table_setting",
       "name": "Button's table",
       "status": "placeholder art: assets/tales/placeholder/button_table/README.md",
-      "base": [{"art": "res://assets/tales/placeholder/button_table/table.svg", "order": 0}],
+      "base": [
+        {
+          "art": "res://assets/tales/placeholder/button_table/table.svg",
+          "order": 0
+        }
+      ],
       "categories": [
         {
           "id": "cloth",
           "name": "Tablecloth",
-          "color_reaction": "Button holds the colour up to the lantern, and nods.",
-          "colors": [
-            {"id": "oat", "name": "Oat", "rgba": [0.93, 0.86, 0.72, 1]},
-            {"id": "rose", "name": "Rose", "rgba": [0.9, 0.66, 0.72, 1]},
-            {"id": "moss", "name": "Moss", "rgba": [0.62, 0.74, 0.56, 1]},
-            {"id": "midnight", "name": "Midnight", "rgba": [0.42, 0.44, 0.68, 1]}
-          ],
           "options": [
-            {"id": "linen", "name": "Plain linen", "word": "plain linen", "reaction": "Button smooths it flat. “Plain is honest,” Button says, approvingly.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_plain.svg", "order": 10, "tint": true}]},
-            {"id": "gingham", "name": "Gingham", "word": "gingham", "reaction": "Button counts the squares. There are the right number.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_gingham.svg", "order": 10, "tint": true}]},
-            {"id": "lace", "name": "Lace-edged", "word": "lace-edged", "reaction": "Button lifts a corner to check that the lace underneath is just as good. It is.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/cloth_lace.svg", "order": 10, "tint": true}]}
+            {
+              "id": "rose_velvet",
+              "name": "Rose velvet",
+              "word": "rose velvet",
+              "reaction": "“Oh, that one feels rather grand. I shall try to behave accordingly.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_rose_velvet.svg",
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "moss_linen",
+              "name": "Moss linen",
+              "word": "moss linen",
+              "reaction": "“A sensible choice. Very forgiving of crumbs, too.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_moss_linen.svg",
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "midnight_blue",
+              "name": "Midnight blue",
+              "word": "midnight blue",
+              "reaction": "“It looks as though we've spread a little piece of the sky across the table.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_midnight_blue.svg",
+                  "order": 10
+                }
+              ]
+            }
+          ],
+          "retired_options": [
+            {
+              "id": "linen",
+              "name": "Plain linen",
+              "word": "plain linen",
+              "reaction": "Button smooths it flat. “Plain is honest,” Button says, approvingly.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_plain.svg",
+                  "order": 10,
+                  "tint": true
+                }
+              ]
+            },
+            {
+              "id": "gingham",
+              "name": "Gingham",
+              "word": "gingham",
+              "reaction": "Button counts the squares. There are the right number.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_gingham.svg",
+                  "order": 10,
+                  "tint": true
+                }
+              ]
+            },
+            {
+              "id": "lace",
+              "name": "Lace-edged",
+              "word": "lace-edged",
+              "reaction": "Button lifts a corner to check that the lace underneath is just as good. It is.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/cloth_lace.svg",
+                  "order": 10,
+                  "tint": true
+                }
+              ]
+            }
+          ],
+          "retired_colors": [
+            {
+              "id": "oat",
+              "name": "Oat",
+              "rgba": [
+                0.93,
+                0.86,
+                0.72,
+                1
+              ]
+            },
+            {
+              "id": "rose",
+              "name": "Rose",
+              "rgba": [
+                0.9,
+                0.66,
+                0.72,
+                1
+              ]
+            },
+            {
+              "id": "moss",
+              "name": "Moss",
+              "rgba": [
+                0.62,
+                0.74,
+                0.56,
+                1
+              ]
+            },
+            {
+              "id": "midnight",
+              "name": "Midnight",
+              "rgba": [
+                0.42,
+                0.44,
+                0.68,
+                1
+              ]
+            }
           ]
         },
         {
           "id": "tea",
           "name": "Tea set",
           "options": [
-            {"id": "moon", "name": "Moon-glazed pot", "word": "moon-glazed", "reaction": "Button turns the teapot so the moon on it faces you.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_moon.svg", "order": 20}]},
-            {"id": "mismatched", "name": "Mismatched cups", "word": "mismatched", "reaction": "None of the cups match. Button says this is on purpose, and lines them up by height.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_mismatched.svg", "order": 20}]},
-            {"id": "thimbles", "name": "Thimble cups", "word": "thimble-sized", "reaction": "The cups are very small. Button says this means more tea, more often.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/tea_thimble.svg", "order": 20}]}
+            {
+              "id": "wildflower",
+              "name": "Wildflower porcelain",
+              "word": "wildflower porcelain",
+              "reaction": "“These flowers never wilt. I've always appreciated that about porcelain.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/tea_wildflower.svg",
+                  "order": 20
+                }
+              ]
+            },
+            {
+              "id": "mismatched",
+              "name": "Mismatched china",
+              "word": "mismatched china",
+              "reaction": "“I like these together. They look as though they've had very different adventures.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/tea_mismatched.svg",
+                  "order": 20
+                }
+              ]
+            },
+            {
+              "id": "celestial",
+              "name": "Celestial porcelain",
+              "word": "celestial porcelain",
+              "reaction": "“The moon on this cup is slightly crooked. I've grown rather fond of it.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/tea_celestial.svg",
+                  "order": 20
+                }
+              ]
+            }
+          ],
+          "retired_options": [
+            {
+              "id": "moon",
+              "name": "Moon-glazed pot",
+              "word": "moon-glazed",
+              "reaction": "Button turns the teapot so the moon on it faces you.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/tea_moon.svg",
+                  "order": 20
+                }
+              ]
+            },
+            {
+              "id": "thimbles",
+              "name": "Thimble cups",
+              "word": "thimble-sized",
+              "reaction": "The cups are very small. Button says this means more tea, more often.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/tea_thimble.svg",
+                  "order": 20
+                }
+              ]
+            }
           ]
         },
         {
           "id": "centre",
-          "name": "Centrepiece",
+          "name": "Centerpiece",
           "options": [
-            {"id": "candles", "name": "Three candles", "word": "three short candles", "reaction": "Three candles: one for you, one for Button, and one in case.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_candles.svg", "order": 30}]},
-            {"id": "flowers", "name": "Wildflowers", "word": "a jar of wildflowers", "reaction": "Button arranges the wildflowers so that none of them is at the back.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_flowers.svg", "order": 30}]},
-            {"id": "moss", "name": "Glowing moss", "word": "a bowl of glowing moss", "reaction": "The moss glows a little brighter when Button pats it.",
-             "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_moss.svg", "order": 30}]}
+            {
+              "id": "lantern",
+              "name": "Little lantern",
+              "word": "the little lantern",
+              "reaction": "“There. A little light makes everything feel more intentional.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/centre_lantern.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Wildflowers",
+              "word": "wildflowers",
+              "reaction": "“How lovely. I'll turn them a little so you can see the prettiest ones.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/centre_flowers.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "fallen_star",
+              "name": "Fallen star",
+              "word": "a fallen star",
+              "reaction": "“Imagine that. Having a star over for tea.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/centre_fallen_star.svg",
+                  "order": 30
+                }
+              ]
+            }
+          ],
+          "retired_options": [
+            {
+              "id": "candles",
+              "name": "Three candles",
+              "word": "three short candles",
+              "reaction": "Three candles: one for you, one for Button, and one in case.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/centre_candles.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "moss",
+              "name": "Glowing moss",
+              "word": "a bowl of glowing moss",
+              "reaction": "The moss glows a little brighter when Button pats it.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/button_table/centre_moss.svg",
+                  "order": 30
+                }
+              ]
+            }
           ]
         }
       ]
