@@ -1,5 +1,17 @@
 # Pilot v3 art workstream status
 
+## Active production cycle — accepted B3f family
+
+The developer has accepted the four B3f bases as the working foundation and authorized facial polish, source-painted dye-mask architecture, ten distinct personalized hairstyle additions and progress toward safe replacement coverage. This supersedes the historical stop-expansion wording below. It is not final art approval or permission to switch the live catalogue. Preserve582fdbd and the existing four registered anatomical bases; no restarted head investigation or active broad masculine jaw production.
+
+Current work is under [production plan](art-review/keeper-pilot-v3/b3f-production/PLAN.md), with the exact [developer brief](art-review/keeper-pilot-v3/b3f-production/DEVELOPER_BRIEF.md). The same24 random recipes and28 controls remain frozen for before/after testing. No aesthetic filtering or gender locks. Shared hair/clothes/eyes must work on all four bases. Keep the broader coily/short/general-purpose catalogue alongside ten original additions from the written personal aesthetic; no personal likeness/photo references.
+
+First validated [production checkpoint](art-review/keeper-pilot-v3/b3f-production/CHECKPOINT_01.md):4 bases/34 parts/98 layers, five new eye treatments and refined mouths, nine proposed painted masks across existing waves/coils/shag, two additional rear/front hairstyle prototypes. Shared pack35,125 recipes,57 CPU mask checks,265 asset assertions and isolated host suite pass. All24 frozen results are visible in random-mask.png. Remaining ten-style production and coverage work is active; this is not a completed catalogue or runtime dye integration.
+
+**Request to Claude:** [HAIR_DYE_INTERFACE.md](art-review/keeper-pilot-v3/b3f-production/HAIR_DYE_INTERFACE.md) proposes optional full-frame numerical dye_masks per existing pattern name, with identical no-mask fallback and no saved schema change. A labeled art-only CPU proof can proceed while app shader/validator integration remains app-owned. Candidate jewelry order95 also needs explicit contract reconciliation. Read the current app KEEPER_ART_INTEGRATION.md: palette preservation and no newly excluded shipped combinations are required, not just part IDs/ownership.
+
+Worktree/branch remain Moonburrow-Art/art/keeper-pilot-v3. Codex holds only this writer lease; Claude retains its checkout/device. Current app branch was fetched/read without merging. No live renderer, catalogue, saves, signing or Android changes are authorized here. Incremental source/pack/evidence checkpoints will follow as phases validate.
+
 ## Active amendment — feminine-first B3f
 
 The developer's latest feminine-first amendment supersedes equal masculine/feminine anatomical coverage. Continue only the isolated [B3f direction](art-review/keeper-pilot-v3/b3f/DIRECTION.md). Four soft adult bases (oval, rounded, heart-shaped, tapered) share all hair, eyes, brows, noses, mouths, clothing and accessories. Short/shaggy hair, strong brows, reserved expressions and fantasy/alternative styling remain unrestricted. Historical broad-jaw B3 is preserved at5315e8e, not an active production target. Live v1 and all saves remain intact.

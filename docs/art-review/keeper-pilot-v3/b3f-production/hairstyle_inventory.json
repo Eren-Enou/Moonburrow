@@ -1,0 +1,65 @@
+{
+  "targets": [
+    {
+      "key": "moonwater_waves",
+      "name": "Moonwater Waves"
+    },
+    {
+      "key": "copper_reverie",
+      "name": "Copper Reverie"
+    },
+    {
+      "key": "rose_tousle",
+      "name": "Rose Tousle"
+    },
+    {
+      "key": "velvet_sweep",
+      "name": "Velvet Sweep"
+    },
+    {
+      "key": "hearth_layers",
+      "name": "Hearth Layers"
+    },
+    {
+      "key": "carnival_buns",
+      "name": "Carnival Buns"
+    },
+    {
+      "key": "dreamtide_half_up",
+      "name": "Dreamtide Half-Up"
+    },
+    {
+      "key": "wildflower_shag",
+      "name": "Wildflower Shag"
+    },
+    {
+      "key": "ribbon_waves",
+      "name": "Ribbon Waves"
+    },
+    {
+      "key": "astral_cascade",
+      "name": "Astral Cascade"
+    }
+  ],
+  "prepared": [
+    {
+      "id": "hair_moonwater_waves",
+      "name": "Moonwater Waves",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_moonwater_waves.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_copper_reverie",
+      "name": "Copper Reverie",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_copper_reverie.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    }
+  ],
+  "pattern_complete": [
+    "rear_waves",
+    "rear_curls",
+    "rear_crop"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Proposed-mask CPU proof; unchanged shared composition/ramp; not live renderer/GPU/export/Android evidence",
+  "used_masks": {
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_gradient.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_split.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_streaks.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_gradient.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_split.png": [
+      256,
+      320
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_streaks.png": [
+      256,
+      320
+    ]
+  }
+}

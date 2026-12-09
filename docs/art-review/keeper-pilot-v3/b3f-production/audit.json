@@ -1,0 +1,1148 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "random_looks exactly preserves B3f appearances/colors/order",
+      "passed": true
+    },
+    {
+      "check": "controlled_looks exactly preserves B3f appearances/colors/order",
+      "passed": true
+    },
+    {
+      "check": "registered anatomy keeper_bust_v1",
+      "passed": true
+    },
+    {
+      "check": "unchanged head silhouette keeper_bust_v1",
+      "passed": true
+    },
+    {
+      "check": "registered anatomy keeper_bust_b3_round",
+      "passed": true
+    },
+    {
+      "check": "unchanged head silhouette keeper_bust_b3_round",
+      "passed": true
+    },
+    {
+      "check": "registered anatomy keeper_bust_b3f_heart",
+      "passed": true
+    },
+    {
+      "check": "unchanged head silhouette keeper_bust_b3f_heart",
+      "passed": true
+    },
+    {
+      "check": "registered anatomy keeper_bust_b3f_tapered",
+      "passed": true
+    },
+    {
+      "check": "unchanged head silhouette keeper_bust_b3f_tapered",
+      "passed": true
+    },
+    {
+      "check": "preserved palettes",
+      "passed": true
+    },
+    {
+      "check": "preserved slots",
+      "passed": true
+    },
+    {
+      "check": "preserved hair_patterns",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash back_midnight_painting.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash back_moss_painting.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3_round_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3_round_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3_round_painted_warmth.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3_round_soft_ink.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_heart_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3f_heart_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_heart_painted_warmth.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_heart_soft_ink.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_tapered_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3f_tapered_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_tapered_painted_warmth.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_tapered_soft_ink.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_v1_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_v1_body_skin.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_v1_painted_warmth.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_v1_soft_ink.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash brows_bold_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale brows_bold_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash brows_playful_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale brows_playful_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash brows_soft_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale brows_soft_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hearth_sweater_back.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hearth_sweater_back.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hearth_sweater_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hearth_sweater_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash midnight_lace_back_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale midnight_lace_back_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash midnight_lace_back_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash midnight_lace_front_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale midnight_lace_front_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash midnight_lace_front_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash patchwork_cardigan_b3_back_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash patchwork_cardigan_b3_front_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale patchwork_cardigan_b3_front_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash patchwork_cardigan_b3_front_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hoop_earrings_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash ears_human_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale ears_human_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash round_glasses_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash round_glasses_piece1.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_crop_front_primary.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_crop_front_primary.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_crop_front_secondary.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_crop_front_secondary.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_crop_rear_primary.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_crop_rear_primary.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_curls_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_curls_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_curls_piece1.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_curls_piece1.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_waves_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_waves_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_waves_piece1.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale rear_waves_piece1.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash evening_clip_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash little_horns_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash beauty_marks_b3f_paint.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash freckles_b3f_paint.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rose_blush_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash smoky_pendant_v3_piece0.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash nose_broad_b3_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale nose_broad_b3_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash nose_soft_color.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale nose_soft_color.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3_round_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3_round_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3_round_warm_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_heart_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3f_heart_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_heart_warm_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_tapered_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_b3f_tapered_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_b3f_tapered_warm_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_v1_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale keeper_bust_v1_head_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_bust_v1_warm_polish.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_0_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_almond_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_almond_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_1_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_almond_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_almond_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_almond_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_0_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_dreamy_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_dreamy_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_1_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_dreamy_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_dreamy_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_dreamy_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_0_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_liner_prod_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_liner_prod_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_1_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_liner_prod_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_liner_prod_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_liner_prod_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_0_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_round_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_round_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_1_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_round_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_round_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_round_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_0_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_soft_0_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_soft_0_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_1_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_soft_1_iris.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash eyes_soft_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale eyes_soft_1_lid.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_copper_reverie_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_copper_reverie_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_copper_reverie_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_copper_reverie_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_copper_reverie_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_moonwater_waves_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_moonwater_waves_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_moonwater_waves_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_moonwater_waves_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_moonwater_waves_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_crop_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_curls_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_waves_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_beam_b3_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_beam_b3_lip.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale mouth_beam_b3_lip.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_calm_lip.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale mouth_calm_lip.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_smile_lip.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale mouth_smile_lip.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_smirk_detail.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash mouth_smirk_lip.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale mouth_smirk_lip.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_curls_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_curls_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_curls_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_curls_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_curls_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_curls_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_curls_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_curls_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_curls_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_crop_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_crop_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_crop_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_crop_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_crop_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_crop_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_crop_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_crop_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_crop_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_curls/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_crop/gradient",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_eyes",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_mouths",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_waves",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_coils",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_shag",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_moonwater_waves",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_copper_reverie",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership rear_waves",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations rear_waves",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership rear_crop",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations rear_crop",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership rear_curls",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations rear_curls",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership ears_human",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations ears_human",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership eyes_soft",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations eyes_soft",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership eyes_almond",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations eyes_almond",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership eyes_round",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations eyes_round",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership eyes_dreamy",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations eyes_dreamy",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership brows_soft",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations brows_soft",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership brows_bold",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations brows_bold",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership brows_playful",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations brows_playful",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership nose_soft",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations nose_soft",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership mouth_smile",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations mouth_smile",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership mouth_calm",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations mouth_calm",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership mouth_smirk",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations mouth_smirk",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership freckles",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations freckles",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership midnight_lace",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations midnight_lace",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership hearth_sweater",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations hearth_sweater",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership little_horns",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations little_horns",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership round_glasses",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations round_glasses",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership evening_clip",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations evening_clip",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership hoop_earrings",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations hoop_earrings",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership back_midnight",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations back_midnight",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership back_moss",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations back_moss",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "bases": 4,
+    "parts": 34,
+    "layers": 98,
+    "masks": 9
+  },
+  "missing_shipped_parts": [
+    "rear_bob",
+    "front_parted",
+    "front_swept",
+    "front_short",
+    "fringe_blunt",
+    "fringe_wisps",
+    "fringe_curl",
+    "ears_elf",
+    "nose_angular",
+    "mouth_fangs",
+    "star_marks",
+    "mosswild_collar",
+    "celestial_drape",
+    "cat_ears",
+    "velvet_choker",
+    "crescent_piercing",
+    "keeper_keepsake",
+    "back_prism"
+  ],
+  "wardrobe_missing_by_look": {
+    "hearthside": [],
+    "midnight_lace": [
+      "velvet_choker"
+    ],
+    "moss_wanderer": [
+      "mosswild_collar"
+    ],
+    "celestial": [
+      "back_prism",
+      "celestial_drape",
+      "crescent_piercing"
+    ],
+    "velvet_rose_gown": [
+      "velvet_choker"
+    ],
+    "frog_lantern": [
+      "mosswild_collar"
+    ],
+    "starfall_drape": [
+      "back_prism",
+      "celestial_drape",
+      "crescent_piercing"
+    ],
+    "hollow_witch": [],
+    "moth_salon": [
+      "cat_ears",
+      "celestial_drape",
+      "velvet_choker"
+    ],
+    "carnival_star": [
+      "back_prism",
+      "cat_ears"
+    ],
+    "dawn_ribbon": [
+      "back_prism",
+      "celestial_drape"
+    ],
+    "neon_tide": [
+      "back_prism",
+      "cat_ears",
+      "celestial_drape",
+      "crescent_piercing"
+    ],
+    "comet_runner": [
+      "back_prism",
+      "mosswild_collar"
+    ],
+    "patchwork_painter": [],
+    "keepsake_keeper": [
+      "keeper_keepsake"
+    ],
+    "lantern_evening": [
+      "back_prism"
+    ]
+  },
+  "mask_scope": "art-owned proposed CPU interface, not live/GPU/Android support"
+}

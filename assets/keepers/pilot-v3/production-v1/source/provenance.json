@@ -1,0 +1,56 @@
+{
+  "tool": "built-in image_gen",
+  "status": "candidate; B3f foundation approved for development only",
+  "personal_material": "none",
+  "files": [
+    {
+      "id": "prod_eyes",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_eyes.png",
+      "reference_roles": "prior eyes sheet for paint/registration only",
+      "tool_output": "exec-d793b29d-4e18-43c2-92a1-cd9087084baf.png",
+      "sha256": "5b06a323101f385d9c63ba8d6054897fb6e945fecd072ff2ce01ba6df8c6003a"
+    },
+    {
+      "id": "prod_mouths",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_mouths.png",
+      "reference_roles": "none",
+      "tool_output": "exec-773e983d-a388-4e52-ad7f-bd513253959f.png",
+      "sha256": "aebb369229fc3a4bc1e8b492bbc9434ea310ce790a612fe96581d77373028e3a"
+    },
+    {
+      "id": "prod_masks_waves",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
+      "reference_roles": "B3f painted waves front source for exact hairstyle/lock flow",
+      "tool_output": "exec-6fac73b8-6877-4b17-87b9-b55ac09d7f39.png",
+      "sha256": "0e1447654b9b0c2c0d384bb356c422870bd0fe16c021c417e5c892a706902833"
+    },
+    {
+      "id": "prod_masks_coils",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
+      "reference_roles": "composite of B3f coily painting layers",
+      "tool_output": "exec-be6af2f2-54d4-4d4f-a1c3-392ff2c07028.png",
+      "sha256": "4d2fc0989065a5dd75708f8cb37d78f5d6aee0e7d6c49bb3114a4c9eb4e13032"
+    },
+    {
+      "id": "prod_masks_shag",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
+      "reference_roles": "composite of B3f shag painting layers",
+      "tool_output": "exec-a374a223-dfb2-4f2a-905b-8b939cc79de8.png",
+      "sha256": "bb007a96ba1b699048e83c7190de0d9d1ce34bee3474a79b18cfd2c080afd149"
+    },
+    {
+      "id": "prod_hair_moonwater_waves",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_moonwater_waves.png",
+      "reference_roles": "accepted B3f feature-free oval for skull/frame registration only",
+      "tool_output": "exec-ab66dde2-b36a-45ab-86d8-81514a15e42f.png",
+      "sha256": "9570d40ead41b895d3188506cb9661b4fc9e4c3a4bf4823fd769a3f5a8c50d35"
+    },
+    {
+      "id": "prod_hair_copper_reverie",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_copper_reverie.png",
+      "reference_roles": "accepted B3f feature-free oval for skull/frame registration only",
+      "tool_output": "exec-d9ff19e1-cc44-4d8e-a0fa-db280e02fead.png",
+      "sha256": "a0ce2520dee81e398fc2ce8bf169c781ef850cfe5277c5383d3d8378ce3f94bc"
+    }
+  ]
+}

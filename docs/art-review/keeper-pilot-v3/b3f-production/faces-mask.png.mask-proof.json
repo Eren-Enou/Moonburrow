@@ -1,0 +1,9 @@
+{
+  "scope": "Proposed-mask CPU proof; unchanged shared composition/ramp; not live renderer/GPU/export/Android evidence",
+  "used_masks": {
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png": [
+      512,
+      640
+    ]
+  }
+}

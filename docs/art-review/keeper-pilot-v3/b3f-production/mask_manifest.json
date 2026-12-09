@@ -1,0 +1,239 @@
+{
+  "files": [
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_split.png",
+      "sha256": "ed40c12aa8084a28d8cec1bd44c8bc7e406a72b48949abefe424a5d265226647",
+      "style": "rear_waves",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
+      "source_panel": 0,
+      "crop": [
+        17,
+        152,
+        503,
+        870
+      ],
+      "target_bounds": [
+        69,
+        150,
+        937,
+        1271
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_streaks.png",
+      "sha256": "f8cf8daf250a03a3f3d4fee22a7474b2fc6650b36d569e58b41758efe719a5bd",
+      "style": "rear_waves",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
+      "source_panel": 1,
+      "crop": [
+        13,
+        153,
+        499,
+        870
+      ],
+      "target_bounds": [
+        69,
+        150,
+        937,
+        1271
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_gradient.png",
+      "sha256": "f166b18d70478e114d452a5ede41d60be1755055e42103893be936790b113957",
+      "style": "rear_waves",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
+      "source_panel": 2,
+      "crop": [
+        12,
+        152,
+        501,
+        872
+      ],
+      "target_bounds": [
+        69,
+        150,
+        937,
+        1271
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
+      "sha256": "ae75244e2c9cdfbe30147248d5de0d8cffd6d2bd617f089fbe3b4cb1606e5780",
+      "style": "rear_curls",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
+      "source_panel": 0,
+      "crop": [
+        16,
+        134,
+        583,
+        665
+      ],
+      "target_bounds": [
+        172,
+        50,
+        852,
+        629
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
+      "sha256": "8a60e6ef2191338d7da7ce37a503b1563ad9c04dabe010e620bd57ba485d3eea",
+      "style": "rear_curls",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
+      "source_panel": 1,
+      "crop": [
+        15,
+        133,
+        583,
+        665
+      ],
+      "target_bounds": [
+        172,
+        50,
+        852,
+        629
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png",
+      "sha256": "aed394e7788e4e190b8090ad5196cda1bec3389f73e3f3d5d3b1495c772f81f5",
+      "style": "rear_curls",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
+      "source_panel": 2,
+      "crop": [
+        14,
+        134,
+        583,
+        665
+      ],
+      "target_bounds": [
+        172,
+        50,
+        852,
+        629
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_split.png",
+      "sha256": "0b07436fbccacace2fb7bfd95807c18721f654a88097a776f42d7d91afe0506a",
+      "style": "rear_crop",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
+      "source_panel": 0,
+      "crop": [
+        17,
+        82,
+        579,
+        778
+      ],
+      "target_bounds": [
+        62,
+        115,
+        957,
+        1135
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_streaks.png",
+      "sha256": "77648f264b9f4555c9e7e3164a842634a02c44de9276a76d70bb97c22cdd3e4c",
+      "style": "rear_crop",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
+      "source_panel": 1,
+      "crop": [
+        18,
+        82,
+        579,
+        778
+      ],
+      "target_bounds": [
+        62,
+        115,
+        957,
+        1135
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_gradient.png",
+      "sha256": "5b0038c6404e8f3770db3299fe90987333b18fbfe5784d3796be5787baae2a92",
+      "style": "rear_crop",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
+      "source_panel": 2,
+      "crop": [
+        16,
+        82,
+        579,
+        778
+      ],
+      "target_bounds": [
+        62,
+        115,
+        957,
+        1135
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    }
+  ],
+  "interface": "proposed dye_masks; no live shader support"
+}
