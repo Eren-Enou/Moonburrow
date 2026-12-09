@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "provenance": "wanderings-v1 · authored text; scenes reuse painted environments (functional until dedicated location paintings exist)",
+  "palettes": {
+    "starglass": {"name": "Starglass", "rgba": [0.78, 0.86, 0.95, 1.0], "skin": false},
+    "candlelight": {"name": "Candlelight", "rgba": [0.95, 0.80, 0.52, 1.0], "skin": false},
+    "velvet_rose": {"name": "Velvet rose", "rgba": [0.62, 0.22, 0.36, 1.0], "skin": false},
+    "frog_glow": {"name": "Frog glow", "rgba": [0.55, 0.85, 0.45, 1.0], "skin": false},
+    "lichen": {"name": "Lichen", "rgba": [0.66, 0.74, 0.58, 1.0], "skin": true},
+    "sea_glass": {"name": "Sea glass", "rgba": [0.48, 0.78, 0.74, 1.0], "skin": false},
+    "pearl": {"name": "Pearl", "rgba": [0.93, 0.90, 0.95, 1.0], "skin": true},
+    "astral": {"name": "Astral", "rgba": [0.34, 0.30, 0.70, 1.0], "skin": false},
+    "comet": {"name": "Comet", "rgba": [0.85, 0.42, 0.62, 1.0], "skin": false},
+    "dusk_violet": {"name": "Dusk violet", "rgba": [0.62, 0.52, 0.82, 1.0], "skin": true}
+  },
+  "notes": [
+    {"id": "button_sweeping", "familiar": "button", "text": "Button sweeps the doorstep every evening with one ear, whether or not it needs sweeping."},
+    {"id": "button_cushions", "familiar": "button", "text": "Button keeps a private ranking of every cushion in the burrow. The ranking changes daily. Nobody is allowed to see it."},
+    {"id": "morel_patch", "familiar": "morel", "text": "Morel has a secret mushroom patch and has told everyone about it, one at a time, in strict confidence."},
+    {"id": "morel_labels", "familiar": "morel", "text": "Morel labels mushrooms “probably fine”, “fine-ish” and “for decorative purposes”."},
+    {"id": "hex_scorch", "familiar": "hex", "text": "Hex practises spells on pebbles. Most of the pebbles are now slightly purple and a little smug about it."},
+    {"id": "wisp_books", "familiar": "wisp", "text": "Wisp reads through the covers of closed books. They say the endings are quieter that way."},
+    {"id": "wisp_door", "familiar": "wisp", "text": "Wisp forgets doors are for opening. The doors have stopped minding."},
+    {"id": "selene_pool", "familiar": "selene", "text": "Selene visits the Mirror Pool to confirm that the moon is, in fact, looking at her."},
+    {"id": "cinder_warmth", "familiar": "cinder", "text": "Cinder knows every warm stone on the island and naps on them in order of temperature."},
+    {"id": "velvet_lace", "familiar": "velvet", "text": "Velvet considers lace a personality trait. Hers is excellent."},
+    {"id": "nyx_watch", "familiar": "nyx", "text": "Nyx keeps watch over the clearing at night. If you look straight at her, she was never there. If you look away, she is closer."}
+  ],
+  "locations": [
+    {
+      "id": "meadow",
+      "name": "Moonlit Meadow",
+      "blurb": "The wild hollow beside the burrow, where leaves, mushrooms and moonstones are always waiting to be gathered.",
+      "art": "res://assets/environments/wilds-painted-v1.png",
+      "tint": "#ffffff",
+      "forage": true,
+      "unlock_familiars": 0,
+      "visitors": [
+        {"familiar": "button", "at": [150, 470], "line": "Button is arranging fallen leaves by size. “Somebody has to.”"},
+        {"familiar": "hex", "at": [395, 455], "line": "Hex points a paw at a dandelion. It does not turn into anything. Hex insists this was the plan."}
+      ],
+      "points": [
+        {"id": "meadow_signpost", "name": "A leaning signpost", "at": [270, 300], "icon": "res://assets/ingredients/botanical_2-painted-v1.png",
+         "text": "Somebody carved arrows into this post long ago. One points home. One points toward old stone arches. The third has been nibbled into a question mark.",
+         "reward": {"dust": 10, "opens": "ruins"}},
+        {"id": "meadow_sporering", "name": "A ring of sporecaps", "at": [110, 380], "icon": "res://assets/ingredients/fungal_1-painted-v1.png",
+         "text": "A perfect circle of little caps, each politely facing the middle. You take only the ones leaning outward, as if they wanted to leave.",
+         "reward": {"ingredients": {"fungal_2": 1}}},
+        {"id": "meadow_starglass", "name": "Fallen star-glass", "at": [430, 200], "icon": "res://assets/ingredients/mineral_2-painted-v1.png",
+         "text": "Splinters of pale glass catch the moon and hold onto it. The colour is too lovely to leave in the grass, so you remember it instead.",
+         "reward": {"palette": "starglass"}},
+        {"id": "meadow_hollow", "name": "A burrow-shaped hollow", "at": [380, 520], "icon": "res://assets/ingredients/botanical_1-painted-v1.png",
+         "text": "A neat little hollow, swept very clean. A tiny broom of grass leans beside it. Someone takes great care of this spot.",
+         "after_familiar": "button",
+         "reward": {"note": "button_sweeping"}}
+      ]
+    },
+    {
+      "id": "ruins",
+      "name": "Moon Altar Ruins",
+      "blurb": "Old arches and lace-hung pillars where the island first learned to call little souls home.",
+      "art": "res://assets/environments/altar-painted-v1.png",
+      "tint": "#ffffff",
+      "unlock_familiars": 1,
+      "visitors": [
+        {"familiar": "velvet", "at": [395, 430], "line": "Velvet is posing beneath the rose window. The light is, apparently, finally adequate."},
+        {"familiar": "hex", "at": [175, 425], "line": "Hex is reading the carvings aloud, badly, with great enthusiasm."}
+      ],
+      "points": [
+        {"id": "ruins_window", "name": "The rose window", "at": [270, 110], "icon": "res://assets/ingredients/mineral_3-painted-v1.png",
+         "text": "Moonlight falls through the quatrefoil and lands in four soft petals on the floor. For a moment the whole ruin feels like it is holding its breath for you.",
+         "reward": {"dust": 15}},
+        {"id": "ruins_candles", "name": "Candle stubs", "at": [70, 360], "icon": "res://assets/decorations/skull_candle-painted-v1.png",
+         "text": "Somebody keeps these candles lit. Nobody admits to it. The flame is the exact gold of a good evening.",
+         "reward": {"palette": "candlelight"}},
+        {"id": "ruins_lace", "name": "Lace caught on a pillar", "at": [470, 230], "icon": "res://assets/decorations/black_lace_curtain-painted-v1.png",
+         "text": "A ribbon of deep rose lace has snagged on the stone, arranged — not dropped — in a perfect drape.",
+         "reward": {"palette": "velvet_rose", "note": "velvet_lace"}},
+        {"id": "ruins_crystals", "name": "An amethyst cluster", "at": [475, 545], "icon": "res://assets/ingredients/mineral_2-painted-v1.png",
+         "text": "Crystals grow from the cracks like they were invited. One shard has already broken free and is waiting to be useful.",
+         "reward": {"ingredients": {"mineral_2": 1}}},
+        {"id": "ruins_chart", "name": "A star chart under the dais", "at": [285, 530], "icon": "res://assets/ingredients/mineral_4-painted-v1.png",
+         "text": "Scratched into the underside of the altar: a map of the sky, with one clearing marked by a careful little star. The ink is new.",
+         "after": "ruins_window",
+         "reward": {"opens": "starfall"}},
+        {"id": "ruins_scorch", "name": "Purple scorch marks", "at": [80, 545], "icon": "res://assets/offerings/midnight_macaron-painted-v1.png",
+         "text": "A row of pebbles, each a little more purple than the last. The final pebble is smoking gently and looks pleased with itself.",
+         "after_familiar": "hex",
+         "reward": {"note": "hex_scorch"}}
+      ]
+    },
+    {
+      "id": "mosswild",
+      "name": "Mosswild Grove",
+      "blurb": "A deep green hush of moss, frogs and mushrooms that grow a little bigger when nobody is watching.",
+      "art": "res://assets/environments/wilds-painted-v1.png",
+      "tint": "#b8d9a8",
+      "region": [0, 640, 690, 762],
+      "unlock_familiars": 2,
+      "visitors": [
+        {"familiar": "morel", "at": [140, 480], "line": "Morel offers you a mushroom. You decline. Morel eats it. “Probably fine.”"},
+        {"familiar": "cinder", "at": [410, 500], "line": "Cinder has found the one warm stone in the whole grove and will not be discussing it."}
+      ],
+      "points": [
+        {"id": "moss_frogs", "name": "Frog-light lanterns", "at": [420, 300], "icon": "res://assets/decorations/star_lantern-painted-v1.png",
+         "text": "Tiny frogs sit in a row on a branch, each glowing a soft spring green. When you wave, they glow a little brighter, very politely.",
+         "reward": {"palette": "frog_glow"}},
+        {"id": "moss_patch", "name": "A secret mushroom patch", "at": [110, 330], "icon": "res://assets/ingredients/fungal_3-painted-v1.png",
+         "text": "A sign made of a leaf says SECRET. Under it, the plumpest witchcaps on the island. You take one and leave the sign exactly as it was.",
+         "after_familiar": "morel",
+         "reward": {"ingredients": {"fungal_3": 1}, "note": "morel_patch"}},
+        {"id": "moss_loom", "name": "A loom of moss", "at": [270, 220], "icon": "res://assets/decorations/hanging_ivy-painted-v1.png",
+         "text": "Somebody has woven moss between two branches into something like cloth. It is soft, sage-grey and smells of rain.",
+         "reward": {"palette": "lichen"}},
+        {"id": "moss_log", "name": "A hollow log full of books", "at": [270, 470], "icon": "res://assets/decorations/spellbook_stack-painted-v1.png",
+         "text": "The log is lined with tiny books, all closed, all faintly warm, as though someone has only just finished reading them without opening a single one.",
+         "after_familiar": "wisp",
+         "reward": {"note": "wisp_books"}},
+        {"id": "moss_sprouts", "name": "Silverleaf saplings", "at": [460, 150], "icon": "res://assets/ingredients/botanical_3-painted-v1.png",
+         "text": "Silver-veined leaves turn to face you as you pass. One drops into your hand like a handshake.",
+         "reward": {"ingredients": {"botanical_3": 1}}}
+      ]
+    },
+    {
+      "id": "moonwater",
+      "name": "Moonwater Shallows",
+      "blurb": "Still, shallow water where the moon sees itself twice and the snails take their time.",
+      "art": "res://assets/environments/wilds-painted-v1.png",
+      "tint": "#9fcbd6",
+      "region": [380, 420, 742, 824],
+      "unlock_familiars": 3,
+      "visitors": [
+        {"familiar": "selene", "at": [270, 470], "line": "Selene gazes into the water. The moon gazes back. Both seem satisfied."},
+        {"familiar": "wisp", "at": [430, 430], "line": "Wisp is standing slightly inside the pond, and slightly not."}
+      ],
+      "points": [
+        {"id": "water_mirror", "name": "The Mirror Pool", "at": [270, 360], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png",
+         "text": "The water is so still it forgets to move. Your reflection waves a moment after you do, as if being polite.",
+         "after_familiar": "selene",
+         "reward": {"note": "selene_pool", "dust": 15}},
+        {"id": "water_glass", "name": "Sea-glass pebbles", "at": [120, 470], "icon": "res://assets/ingredients/mineral_1-painted-v1.png",
+         "text": "Smooth pebbles of frosted glass, green as shallow water. You keep the colour and leave the pebbles for the snails.",
+         "reward": {"palette": "sea_glass"}},
+        {"id": "water_pearl", "name": "A shy clam", "at": [440, 520], "icon": "res://assets/ingredients/mineral_3-painted-v1.png",
+         "text": "The clam opens just long enough to show you a pearl, then closes, delighted with itself. You will remember the shimmer.",
+         "reward": {"palette": "pearl"}},
+        {"id": "water_bubbles", "name": "Rising bubbles", "at": [420, 250], "icon": "res://assets/decorations/cloud_pillow-painted-v1.png",
+         "text": "Bubbles drift up from somewhere deep and pop into tiny notes of music. One of them sounds like your name, probably.",
+         "reward": {"ingredients": {"mineral_3": 1}}},
+        {"id": "water_door", "name": "A door standing in the reeds", "at": [130, 230], "icon": "res://assets/decorations/dreamcatcher-painted-v2.png",
+         "text": "A door with no wall, closed, in the middle of the reeds. Something walked straight through it recently and left it exactly as it was.",
+         "after_familiar": "wisp",
+         "reward": {"note": "wisp_door"}}
+      ]
+    },
+    {
+      "id": "starfall",
+      "name": "Starfall Clearing",
+      "blurb": "A high, quiet clearing at the edge of the island, close enough to the sky to borrow a little of it.",
+      "art": "res://assets/environments/wilds-painted-v1.png",
+      "tint": "#b2a6e0",
+      "region": [180, 0, 900, 1000],
+      "unlock_familiars": 5,
+      "visitors": [
+        {"familiar": "nyx", "at": [440, 250], "line": "There is a shape at the edge of the clearing. When you look again, it is a little closer, and purring."},
+        {"familiar": "selene", "at": [150, 470], "line": "Selene has brought a cushion so that she can be closer to the moon in comfort."}
+      ],
+      "points": [
+        {"id": "star_constellation", "name": "A fallen constellation", "at": [270, 200], "icon": "res://assets/decorations/star_garland-painted-v1.png",
+         "text": "Seven stars have fallen into the grass in the exact shape they had in the sky. You trace them with a finger and the colour stays with you.",
+         "reward": {"palette": "astral"}},
+        {"id": "star_comet", "name": "A comet’s tail", "at": [420, 120], "icon": "res://assets/ingredients/mineral_4-painted-v1.png",
+         "text": "A ribbon of rose-pink light is still drifting down long after its comet has gone. You catch the very end of it.",
+         "reward": {"palette": "comet"}},
+        {"id": "star_stone", "name": "A warm watch-stone", "at": [430, 470], "icon": "res://assets/offerings/eclipse_charm-painted-v1.png",
+         "text": "A flat stone at the edge of the clearing is still warm, as though someone has only just stopped sitting on it. Someone who watches over things.",
+         "after_familiar": "nyx",
+         "reward": {"note": "nyx_watch", "dust": 25}},
+        {"id": "star_moth", "name": "A moon-moth", "at": [130, 300], "icon": "res://assets/decorations/dreamcatcher-painted-v2.png",
+         "text": "A moth the colour of dusk lands on your sleeve and stays for a while. When it leaves, the sleeve keeps a little of its colour.",
+         "reward": {"palette": "dusk_violet"}},
+        {"id": "star_bloom", "name": "Moonblooms in the grass", "at": [270, 520], "icon": "res://assets/ingredients/botanical_4-painted-v1.png",
+         "text": "Flowers that only open when they are sure the moon is watching. Tonight they are very sure.",
+         "reward": {"ingredients": {"botanical_4": 1}}}
+      ]
+    }
+  ]
+}

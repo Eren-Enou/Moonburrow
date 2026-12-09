@@ -96,8 +96,10 @@ def run(output, serial=None):
     check(a['appearance']['parts'].get('rear_hair') == 'rear_curls' and a['appearance']['hair_pattern'] == 'split'
           and a['appearance']['parts'].get('mouth') == 'mouth_fangs', 'Committed appearance matches tapped choices')
     check(a['appearance']['colors']['eye_left'] != a['appearance']['colors']['eye_right'], 'Independent eye colors persisted')
-    check(int(saved.get('version')) == 3, 'Committed save is schema v3')
+    check(int(saved.get('version')) == 4, 'Committed save is schema v4')
     if source_version == 3:
+        check(saved.get('v3_original_byte_sha256') == source_byte, 'Exact immutable .v3-original preserves the source bytes')
+    if source_version >= 3:
         check(saved.get('v2_original_byte_sha256') == before.get('v2_original_byte_sha256'), 'Existing immutable source backup is untouched by later commits')
     if source_version == 2:
         check(saved.get('v2_original_byte_sha256') == source_byte, 'Exact immutable .v2-original preserves the source bytes')

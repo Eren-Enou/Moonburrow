@@ -30,6 +30,8 @@ var navigation_buttons: Dictionary = {}
 var personalization: Dictionary = {}
 var atelier: MoonAtelier
 var atelier_view: MoonAtelierView
+var wandering: MoonWandering
+var wander_view: MoonWanderView
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -49,11 +51,16 @@ func _ready() -> void:
 	progression = MoonProgression.new(state, catalog)
 	atelier = MoonAtelier.new(state, store)
 	atelier_view = MoonAtelierView.new(self, atelier)
+	wandering = MoonWandering.new(state, catalog)
+	wander_view = MoonWanderView.new(self, wandering)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
 	if not catalog.validate().is_empty():
 		push_error("Invalid Moonburrow content: " + str(catalog.validate()))
+		return
+	if not wandering.validate(catalog).is_empty():
+		push_error("Invalid Wanderings content: " + str(wandering.validate(catalog)))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -89,6 +96,8 @@ func _notification(what: int) -> void:
 			return
 		if is_instance_valid(overlay):
 			close_overlay()
+		elif page == "Place" or (page == "Forage" and int(state.value.tutorial) >= 6):
+			show_page("Wander")
 		elif page != "Home":
 			show_page("Home")
 		else:
@@ -148,8 +157,8 @@ func build_shell() -> void:
 	var navigation := HBoxContainer.new()
 	navigation.add_theme_constant_override("separation", 6)
 	body.add_child(navigation)
-	for destination in ["Home", "Forage", "Craft", "Grimoire", "Decor"]:
-		var button := MoonUI.button("", show_page.bind(destination))
+	for destination in ["Home", "Wander", "Craft", "Grimoire", "Decor"]:
+		var button := MoonUI.button("", navigate.bind(destination))
 		button.name = destination
 		button.tooltip_text = destination
 		button.custom_minimum_size.y = 84
@@ -160,7 +169,8 @@ func build_shell() -> void:
 		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_theme_constant_override("separation", 4)
 		button.add_child(column)
-		column.add_child(MoonUI.image("res://assets/ui/" + destination.to_lower() + ".svg", Vector2(30, 30)))
+		var icon_name: String = {"Wander": "forage"}.get(destination, destination.to_lower())
+		column.add_child(MoonUI.image("res://assets/ui/" + icon_name + ".svg", Vector2(30, 30)))
 		var caption := MoonUI.label(destination, 16)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -194,7 +204,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 	header.visible = page != "Forage"
 	toast.visible = page != "Forage"
 	for key in navigation_buttons:
-		navigation_buttons[key].add_theme_stylebox_override("normal", MoonUI.style(Color("493b58"), MoonUI.GOLD) if key == page else MoonUI.style(MoonUI.PLUM, Color("56465f")))
+		navigation_buttons[key].add_theme_stylebox_override("normal", MoonUI.style(Color("493b58"), MoonUI.GOLD) if key == nav_key(page) else MoonUI.style(MoonUI.PLUM, Color("56465f")))
 	clear_content()
 	dust_label.text = "✦ %d Moon Dust     ·     %d / %d friends home" % [int(state.value.dust), state.value.familiars.size(), catalog.section("familiars").size()]
 	presented_dust = int(state.value.dust)
@@ -204,6 +214,8 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Craft": craft_screen()
 		"Grimoire": grimoire_screen()
 		"Decor": decor_screen()
+		"Wander": wander_view.map()
+		"Place": wander_view.scene()
 		"Atelier": atelier_view.render()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status
@@ -275,6 +287,17 @@ func tutorial_hint() -> String:
 func heading(title: String, subtitle: String) -> void:
 	content.add_child(MoonUI.label(title, 32, MoonUI.IVORY))
 	content.add_child(MoonUI.label(subtitle, 18, Color("bfb0cc")))
+
+# The Wander tab leads straight to the meadow board until the first friend
+# arrives (the guided first minutes), then to the map of places.
+func navigate(destination: String) -> void:
+	if destination == "Wander" and int(state.value.tutorial) < 6:
+		show_page("Forage")
+	else:
+		show_page(destination)
+
+func nav_key(destination: String) -> String:
+	return "Wander" if destination in ["Wander", "Place", "Forage"] else destination
 
 func home() -> void:
 	var milestone_name := "The Forgotten Burrow"
@@ -701,7 +724,12 @@ func focus_recipe(id: String, newly_prepared: bool = false) -> void:
 				feedback_after_layout("craft", "OfferingArt", 0, "Recipe_" + id)
 
 func summon(id: String) -> void:
-	act(progression.summon(id))
+	var closed: Array = wandering.data.locations.filter(func(item: Dictionary) -> bool: return not wandering.open(item.id))
+	var result := progression.summon(id)
+	if result.ok:
+		for item in closed:
+			if wandering.open(item.id): result.message += "\nA new path opens: " + item.name + " (Wander)"
+	act(result)
 
 func grimoire_screen() -> void:
 	var sketchbook := MoonUI.button("Your Atelier sketchbook", show_page.bind("Atelier"))
@@ -867,6 +895,16 @@ func show_profile(id: String) -> void:
 	if found:
 		box.add_child(MoonUI.label(familiar.affinity + " · " + familiar.rarity + " · " + familiar.species.capitalize(), 20, MoonUI.GOLD))
 		box.add_child(MoonUI.label(familiar.description + "\n\n" + familiar.personality, 22))
+		var noticed: Array = wandering.data.notes.filter(func(entry: Dictionary) -> bool: return entry.familiar == id)
+		var known: Array = noticed.filter(func(entry: Dictionary) -> bool: return entry.id in state.value.wander.notes)
+		if not noticed.is_empty():
+			box.add_child(MoonUI.label("Things you have noticed · %d of %d" % [known.size(), noticed.size()], 20, MoonUI.GOLD))
+			for entry in known:
+				var line := MoonUI.label("✎ " + entry.text, 19)
+				line.name = "FamiliarNote"
+				box.add_child(line)
+			if known.size() < noticed.size():
+				box.add_child(MoonUI.label("Wander the island, and spend time with " + familiar.name + ", to learn more.", 17, Color("bfb0cc")))
 	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if not found:
 		var hint := "The way is open. Its favorite offering can call it home."

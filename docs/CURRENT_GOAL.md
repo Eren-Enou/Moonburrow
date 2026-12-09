@@ -25,6 +25,19 @@ Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality an
 
 The developer approved painted modular raster art on master templates, produced by Codex image generation. Codex works in `C:\Users\Aaron\CoderViber2\Moonburrow-Art` on `art/keeper-pilot-v3` per CODEX_PILOT_V3_BRIEF.md and KEEPER_V3_ART_PIPELINE.md. v1 stays the functional live art and v2 is the historical fallback. Claude continues game development here; the only dependency on the art workstream is the final visual switch, after approval.
 
+## Creative sanctuary goal (Dec 8 onward)
+
+The developer's /goal is to turn the systems into a connected, replayable creative sanctuary. See GAMEPLAY_ASSESSMENT.md for the measured baseline and milestones.
+
+- [x] **M1: Wanderings.** Five authored places with 25 one-time finds: ingredients, ten earnable Keeper colours, familiar notes, new paths. Familiars visit. The Wander tab opens the map; schema v4.
+- [ ] **M2:** familiar companionship (preferences, contextual lines, notes, Keeper companion association).
+- [ ] **M3:** creative projects.
+- [ ] **M4:** sanctuary expression (more nooks, atmosphere, preview).
+- [ ] **M5:** cosmetic acquisition (earned Keeper and animal pieces, keeping saved Keepers valid).
+- [ ] **M6:** merge quality of life and first-session flow.
+
+Freeze is Dec 20. Reduce scope rather than destabilize.
+
 ## Active ordered objectives
 
 Checkpoint Dec 8: branch feat/keepers-atelier at 70a60bb+docs. QA22 passes the full 27-check real-tap Keeper Sketchbook run on the Moto G (ANDROID_QA.md); actual device v2→v3 migration verified in run 1. Remaining: art-review answers, developer creative/enjoyment session, expansion of approved art, freeze Dec 20.

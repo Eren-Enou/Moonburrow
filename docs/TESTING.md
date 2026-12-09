@@ -1,5 +1,10 @@
 # Verification evidence and procedures
 
+Player journeys:
+
+- `tests/player_journey_review.gd` plays a fresh save through the button handlers, counts taps and prints a progression report. It checks that every familiar and every Wanderings find is reachable through normal play. It measures effort and structure, not enjoyment.
+- `tests/wander_test.gd` covers content rules, the v4 record and its migration (v3 and the genuine v1 phone save), one-time rewards, colours in the Keeper swatches, map → place → find, Back, and notes in the Grimoire.
+
 Component-pack contract: tests/keeper_component_pack_test.gd (in run_checks.ps1) checks every Keeper catalog's layers. Each must decode, align to the 512×640 frame (raster at exact multiples, never smaller), be non-empty, have transparency unless it is a background, and keep recolorable layers grayscale. It also checks ramp tint math and validation, and synthetic 1024×1280 PNG accept/refuse cases. To check a new pack: `--script tests/keeper_component_pack_test.gd -- res://content/<pack>.json`.
 
 Painted pilot v2: tests/keeper_pilot_v2_test.gd (375 checks, in run_checks.ps1) validates every v2 look with the real catalog rules, rasterizes all 70 layers and guards the swap contract against the live v1 catalog; full suite passes. Review renders: `godot --headless --audio-driver Dummy --path . --script tools/keeper_review_raster.gd -- OUT.png SCALE COLUMNS catalog=res://content/keeper_portraits_v2_pilot.json section=review_looks|expression_looks [room=res://assets/environments/burrow-painted-v2.png]`. Host evidence and art review material only; v2 is not on the phone.

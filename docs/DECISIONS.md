@@ -1,5 +1,16 @@
 # Consequential decisions
 
+## 2026-12-08 — Wanderings and schema v4 (Claude, under the developer's creative-sanctuary /goal)
+
+Exploration is a map of authored places (meadow, ruins, Mosswild, Moonwater, Starfall). Each place has one-time, free points of interest. A find gives pantry ingredients, a little Moon Dust, a Keeper colour, a familiar note or a new path.
+
+- No timers, energy or repeat obligations.
+- Places open by friend count, or earlier through an in-world find: the ruins signpost and the star chart.
+- Keeper colours live in content/wanderings.json, not the portrait catalog, so the Pilot v3 art contract is unchanged. Saves store colour values, so swatch availability never invalidates a Keeper.
+- Schema v4 adds a validated `wander` record. v1, v2 and v3 sources migrate in memory, with an exact `.v3-original` backup.
+- The Forage tab became Wander. During the first-friend guide it still leads straight to the meadow board; afterwards it opens the map, and Back from a place or the board returns to the map.
+- Scenes reuse existing paintings with per-place crop and tint. They are labelled functional; dedicated paintings are requested in ART_REQUESTS.md.
+
 ## 2026-12-08 — Painted modular raster approved; parallel worktrees authorized (developer)
 
 The developer approved the recommended production method: painted modular raster components on coordinated master templates, made with Codex image generation once usage returns. v1 remains the functional art; v2 is the historical fallback; neither is the final direction. The developer also authorized two simultaneous workstreams: Claude (game/app, this checkout, feat/keepers-atelier, phone) and Codex (Pilot v3 art, worktree ../Moonburrow-Art, art/keeper-pilot-v3). The single-owner lease is deliberately adapted, not disabled: one exclusive lease per working directory plus one shared Android device lease. Locks moved from %LOCALAPPDATA% (which MSIX redirected per app, so they never excluded each other) into the shared git directory. Lease tests cover parallel worktrees, device exclusivity and lease location. Contract: KEEPER_V3_ART_PIPELINE.md. Brief: CODEX_PILOT_V3_BRIEF.md.

@@ -1,5 +1,22 @@
 # Development log
 
+## December 8, 2026 — Gameplay baseline and M1 Wanderings
+
+Measured a fresh save with tests/player_journey_review.gd, a greedy player driving the button handlers. All eight familiars are home in about 200 taps, every decoration is affordable straight away, and nothing remains to earn. Written up in GAMEPLAY_ASSESSMENT.md.
+
+M1 added:
+- MoonWandering (domain and validation), MoonWanderView (map, painted place scenes, finds, visiting familiars) and content/wanderings.json: five places, 25 finds, ten colours and eleven familiar notes.
+- Earned colours in the Keeper swatches.
+- Familiar notes on Grimoire pages.
+- New-path messages on summon.
+- The Wander nav, and Back from a place returning to the map.
+- Schema v4 migration.
+- tools/wander_review_raster.gd for composition review.
+
+The journey now reaches all 25 finds, all ten colours and 8 of 11 notes through normal play (253 taps). The three remaining notes are reserved for M2.
+
+Tests: tests/wander_test.gd (44 checks) and the journey review (both in run_checks). The phone QA reporter now drops `wander` from its legacy hash and reports `.v3-original`; the Sketchbook phone QA expects v4. Not yet phone-tested.
+
 ## December 8, 2026 — Pilot v3 production package and parallel worktrees
 
 - Added `MoonKeeperIngest` and `tools/keeper_ingest.gd`: fit, extract an edit from its template, region mask, ramp normalization, alpha clean. 9 synthetic checks.

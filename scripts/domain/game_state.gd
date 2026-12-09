@@ -1,7 +1,7 @@
 class_name MoonState
 extends RefCounted
 
-const VERSION := 3
+const VERSION := 4
 var value: Dictionary
 
 func _init() -> void:
@@ -10,6 +10,7 @@ func _init() -> void:
 		"milestones": [], "recipes": [], "tutorial": 0,
 		"atelier": {"designs": [], "unlocked": [], "displays": {}, "project": "", "resident": {"visible": false, "sound": true},
 			"keeper_designs": [], "portrait_displays": {}},
+		"wander": {"found": [], "opened": [], "palettes": [], "notes": []},
 		"settings": {"music": 0.45, "ambience": 0.25, "sfx": 0.65, "reduced_motion": false, "haptics": false}}
 	value.board.resize(30)
 	value.board.fill("")

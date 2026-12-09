@@ -44,9 +44,10 @@ func report_committed_file() -> void:
 		event["byte_sha256"] = text.sha256_text()
 		var legacy: Dictionary = saved.duplicate(true)
 		legacy.erase("atelier")
+		legacy.erase("wander")
 		legacy.version = 1.0
 		event["legacy_semantic_sha256"] = JSON.stringify(legacy, "", true).sha256_text()
-		for source_version in [1, 2]:
+		for source_version in [1, 2, 3]:
 			var original := path + ".v%d-original" % source_version
 			if FileAccess.file_exists(original):
 				event["v%d_original_byte_sha256" % source_version] = FileAccess.get_file_as_string(original).sha256_text()

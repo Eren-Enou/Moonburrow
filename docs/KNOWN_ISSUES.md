@@ -1,5 +1,9 @@
 # Known issues, limits and open gates
 
+- **Wanderings scenes reuse three paintings** (Moonwater shows no water). They are functional until the ART_REQUESTS.md paintings exist.
+- **Not yet tested by hand.** Wanderings has no human or phone verification yet. Composition was reviewed only through the headless raster.
+- **Exploration content is front-loaded.** In the journey, 12 finds come in the first 47 taps; later milestones add longer-term reasons to return.
+
 Keeper art direction is open: v1 is live but unapproved, v2 was rejected as the direction and is kept as a fallback, and Pilot v3 needs raster illustration that Claude cannot produce (Codex image generation or an illustrator; see KEEPER_ART_PRODUCTION.md). Ramp tint is implemented and validated but has no real painted components yet. Raster portrait layers will cost more texture memory than SVG; measure on the Moto G before scaling.
 
 Painted pilot v2 awaits review and is not in the live game; 14 v1 parts still need v2 redraws before a swap. v2 hair is procedural and can still look regular in long straight styles; Carnival ruff and horns are simple. Review room images approximate the Home layout rather than device captures.

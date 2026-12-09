@@ -249,9 +249,9 @@ func colors(appearance: Dictionary) -> void:
 	swatches.columns = 3
 	app.content.add_child(swatches)
 	for id in swatch_ids(channel):
-		var rgba: Array = domain.keepers.data.palettes[id]
+		var rgba: Array = swatch_color(id)
 		var selected: bool = JSON.stringify(appearance.colors[channel]) == JSON.stringify(rgba)
-		var swatch := small_button(("✓ " if selected else "    ") + id.trim_suffix("_skin").capitalize(), "KeeperSwatch_" + channel + "_" + id, choose_color.bind(channel, rgba))
+		var swatch := small_button(("✓ " if selected else "    ") + swatch_name(id), "KeeperSwatch_" + channel + "_" + id, choose_color.bind(channel, rgba))
 		swatch.alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		var chip := ColorRect.new()
 		chip.color = Color(rgba[0], rgba[1], rgba[2])
@@ -260,13 +260,30 @@ func colors(appearance: Dictionary) -> void:
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		swatch.add_child(chip)
 		swatches.add_child(swatch)
+	var unfound: int = app.wandering.data.palettes.size() - app.state.value.wander.palettes.size()
+	if unfound > 0:
+		var hint := MoonUI.label("✧ %d more %s to discover while wandering the island." % [unfound, "colour" if unfound == 1 else "colours"], 17, Color("bfb0cc"))
+		hint.name = "KeeperPaletteHint"
+		app.content.add_child(hint)
 	if channel in ["eye_left", "eye_right"]:
 		var other := "eye_right" if channel == "eye_left" else "eye_left"
 		app.content.add_child(small_button("Match " + CHANNELS[other].to_lower() + " to this", "KeeperMatchEyes", choose_color.bind(other, appearance.colors[channel])))
 
+# Starter swatches from the portrait catalog, then colours found while
+# wandering (permanent, shared by every Keeper). Saves store the colour values
+# themselves, so a swatch list never invalidates an existing Keeper.
 func swatch_ids(key: String) -> Array:
-	if key == "skin": return SKIN_SWATCHES.filter(func(id: String) -> bool: return domain.keepers.data.palettes.has(id))
-	return domain.keepers.data.palettes.keys().filter(func(id: String) -> bool: return not id.ends_with("_skin"))
+	var earned: Array = app.wander_view.palettes(key == "skin")
+	if key == "skin": return SKIN_SWATCHES.filter(func(id: String) -> bool: return domain.keepers.data.palettes.has(id)) + earned
+	return domain.keepers.data.palettes.keys().filter(func(id: String) -> bool: return not id.ends_with("_skin")) + earned
+
+func swatch_color(id: String) -> Array:
+	if domain.keepers.data.palettes.has(id): return domain.keepers.data.palettes[id]
+	return app.wandering.data.palettes[id].rgba
+
+func swatch_name(id: String) -> String:
+	if domain.keepers.data.palettes.has(id): return id.trim_suffix("_skin").capitalize()
+	return "✧ " + app.wandering.data.palettes[id].name
 
 func notes_editor() -> void:
 	app.content.add_child(MoonUI.label("Name", 24, MoonUI.GOLD))
@@ -365,7 +382,7 @@ func surprise() -> void:
 		appearance.hair_pattern = data.hair_patterns[rng.randi_range(0, data.hair_patterns.size() - 1)]
 		for key in CHANNELS:
 			var ids := swatch_ids(key)
-			appearance.colors[key] = data.palettes[ids[rng.randi_range(0, ids.size() - 1)]].duplicate()
+			appearance.colors[key] = swatch_color(ids[rng.randi_range(0, ids.size() - 1)]).duplicate()
 		if rng.randf() < 0.7: appearance.colors.eye_right = appearance.colors.eye_left.duplicate())
 
 func undo() -> void:

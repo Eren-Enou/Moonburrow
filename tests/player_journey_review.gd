@@ -1,0 +1,177 @@
+extends SceneTree
+
+# Fresh-save player journey, measured. A deterministic "reasonable player"
+# drives the same handlers the on-screen buttons call (intro, trail choice,
+# Forage +1, tile taps, Store, Harvest, page navigation, Brew, altar, Decor,
+# Place) and counts every tap. It plays until every familiar is home, then
+# keeps/places what Moon Dust allows, and prints a progression report.
+# Measures structure and effort only; it says nothing about enjoyment.
+
+var app: Control
+var taps := 0
+var log_lines: Array = []
+var timeline: Array = []
+var checks := 0
+var failures := 0
+
+func check(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		printerr("FAIL: " + label)
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func tap(callable: Callable) -> void:
+	taps += 1
+	callable.call()
+
+func navigate(page: String) -> void:
+	if app.page != page: tap(app.show_page.bind(page))
+
+func board() -> Array:
+	return app.state.value.board
+
+func ingredient(id: String) -> Dictionary:
+	return app.catalog.ingredient(id)
+
+func needed() -> Dictionary:
+	var target: Dictionary = app.next_familiar()
+	if target.is_empty(): return {}
+	var recipe: Dictionary = app.catalog.find_entry("recipes", target.offering)
+	var result := {}
+	for id in recipe.requirements:
+		var missing := int(recipe.requirements[id]) - int(app.state.value.inventory.get(id, 0))
+		if missing > 0: result[id] = missing
+	return result
+
+func make_room(keep: Dictionary) -> bool:
+	# Harvest the lowest-tier tile the current wish does not use.
+	var best := -1
+	for i in 30:
+		var id: String = board()[i]
+		if id.is_empty() or keep.has(id): continue
+		if best < 0 or int(ingredient(id).tier) < int(ingredient(board()[best]).tier): best = i
+	if best < 0: best = board().find(board().filter(func(x): return not x.is_empty())[0])
+	tap(app.tile_pressed.bind(best))
+	tap(app.collect_selected.bind(true))
+	return true
+
+func gather_step(want: Dictionary) -> void:
+	var id: String = want.keys()[0]
+	var item: Dictionary = ingredient(id)
+	var at: int = board().find(id)
+	if at >= 0:
+		tap(app.tile_pressed.bind(at))
+		tap(app.collect_selected.bind(false))
+		return
+	for tier in range(int(item.tier) - 1, 0, -1):
+		var lower := "%s_%d" % [item.family, tier]
+		var first: int = board().find(lower)
+		if first >= 0:
+			var second: int = board().find(lower, first + 1)
+			if second >= 0:
+				tap(app.tile_pressed.bind(first))
+				tap(app.tile_pressed.bind(second))
+				return
+	if board().find("") < 0:
+		make_room(want)
+		return
+	if app.trail != item.family: tap(app.choose_trail.bind(item.family))
+	tap(app.do_forage)
+
+# A curious player wanders whenever a glimmer is waiting somewhere open.
+var finds := 0
+func wander_if_new() -> void:
+	if int(app.state.value.tutorial) < 6: return
+	for place in app.wandering.data.locations:
+		if not app.wandering.open(place.id): continue
+		var waiting: Array = app.wandering.visible_points(place.id).filter(func(e): return not app.wandering.found(e.id))
+		if waiting.is_empty(): continue
+		navigate("Wander")
+		tap(app.wander_view.visit.bind(place.id))
+		for entry in waiting:
+			if not app.wandering.visible(entry.id): continue
+			tap(app.wander_view.look.bind(entry.id))
+			tap(app.close_overlay)
+			finds += 1
+		events.append("%4d taps · found %d in %s" % [taps, waiting.size(), place.name])
+	# Points revealed by a find in the same place.
+	for place in app.wandering.data.locations:
+		if app.wandering.open(place.id) and app.wandering.visible_points(place.id).any(func(e): return not app.wandering.found(e.id)):
+			wander_if_new()
+			return
+
+var events: Array = []
+
+func run() -> void:
+	app = load("res://scenes/main.tscn").instantiate()
+	app.save_path = "user://test-journey.json"
+	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(app.save_path + suffix)
+	root.add_child(app)
+	await process_frame
+	app.state.value.settings.reduced_motion = true
+	for key in ["music", "ambience", "sfx"]: app.state.value.settings[key] = 0.0
+	app.audio.apply_settings(app.state.value.settings)
+	app.audio.stop_all()
+	# Intro and field guide: two real dialog buttons.
+	tap(app.begin_tutorial)
+	tap(app.finish_guide)
+	var guard := 0
+	while not app.next_familiar().is_empty() and guard < 5000:
+		guard += 1
+		wander_if_new()
+		if app.next_familiar().is_empty(): break
+		var want := needed()
+		if want.is_empty():
+			var target: Dictionary = app.next_familiar()
+			navigate("Craft")
+			if int(app.state.value.offerings.get(target.offering, 0)) < 1: tap(app.craft.bind(target.offering))
+			var before := taps
+			tap(app.summon.bind(target.id))
+			tap(app.close_overlay)
+			timeline.append({"familiar": target.name, "taps": taps, "dust": int(app.state.value.dust), "familiars": app.state.value.familiars.size()})
+			navigate("Forage")
+			continue
+		navigate("Forage")
+		gather_step(want)
+	wander_if_new()
+	check(app.state.value.familiars.size() == app.catalog.section("familiars").size(), "Every familiar reachable from a fresh save")
+	var total_points := 0
+	for place in app.wandering.data.locations: total_points += place.points.size()
+	check(app.state.value.wander.found.size() == total_points, "Every Wanderings find reached through normal play")
+	var familiar_taps := taps
+	# Spend Moon Dust in catalogue order; place every kept treasure.
+	navigate("Decor")
+	var kept := 0
+	var placed := 0
+	for decor in app.catalog.section("decorations"):
+		if int(app.state.value.dust) >= int(decor.price):
+			tap(app.buy.bind(decor.id))
+			kept += 1
+			for slot in app.catalog.section("slots"):
+				if decor.category in slot.categories and not app.state.value.placements.has(slot.id):
+					tap(app.place.bind(slot.id, decor.id))
+					placed += 1
+					break
+	var unaffordable: int = app.catalog.section("decorations").size() - kept
+	# Keeper wardrobe: what is locked, and the one keepsake craft.
+	var keeper_parts: Array = app.atelier.keepers.data.parts
+	var locked: Array = keeper_parts.filter(func(p): return not p.starter)
+	print("PLAYER JOURNEY — fresh save, greedy reasonable player (taps = button presses)")
+	for entry in timeline:
+		print("  %-8s home after %4d taps · %4d Dust · %d friends" % [entry.familiar, entry.taps, entry.dust, entry.familiars])
+	print("  All familiars home after %d taps (~%d min at 2 s/tap)" % [familiar_taps, familiar_taps * 2 / 60])
+	print("  Decor: kept %d/%d, placed %d in %d fixed slots; %d unaffordable; %d Dust left" % [kept, app.catalog.section("decorations").size(), placed, app.catalog.section("slots").size(), unaffordable, int(app.state.value.dust)])
+	print("  Keeper wardrobe: %d parts, %d locked (%s)" % [keeper_parts.size(), locked.size(), ", ".join(locked.map(func(p): return p.id))])
+	for line in events: print("  wander " + line)
+	print("  Wanderings: %d/%d finds, %d/%d Keeper colours, %d/%d familiar notes" % [app.state.value.wander.found.size(), total_points, app.state.value.wander.palettes.size(), app.wandering.data.palettes.size(), app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
+	print("  Total taps %d" % taps)
+	print("PLAYER JOURNEY: %d checks; %d failures" % [checks, failures])
+	var saved: String = app.save_path
+	app.audio.stop_all()
+	app.queue_free()
+	for frame in 4: await process_frame
+	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(saved + suffix)
+	quit(1 if failures > 0 else 0)

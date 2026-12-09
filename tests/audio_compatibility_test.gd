@@ -30,11 +30,12 @@ func _initialize() -> void:
 	expected.settings.ambience = 0.0
 	expected.version = MoonState.VERSION
 	expected["atelier"] = MoonState.new().value.atelier.duplicate(true)
+	expected["wander"] = MoonWandering.empty_record()
 	check(state.value == expected,"all legacy board, pantry, offerings, collection, decor, settings and progress survive")
 	check(store.save(state),"normalized old state saves successfully on next meaningful write")
 	check(FileAccess.get_file_as_string(path+".bak") == original,"backup retains exact legacy source bytes")
-	check(store.read_file(path) == JSON.parse_string(JSON.stringify(expected)),"only explicit Atelier migration and optional silent ambience are added")
-	check(MoonState.VERSION == 3,"Explicit v3 Atelier/Keeper migration; ambience remains a silent legacy default")
+	check(store.read_file(path) == JSON.parse_string(JSON.stringify(expected)),"only explicit Atelier/Wanderings migration and optional silent ambience are added")
+	check(MoonState.VERSION == 4,"Explicit v4 Wanderings migration; ambience remains a silent legacy default")
 	check(MoonState.new().value.settings.ambience == 0.25,"new games get a quiet independent default")
 	state.value.settings.ambience = 0.6
 	check(store.save(state) and store.load_state().value.settings.ambience == 0.6,"explicit ambience level persists")

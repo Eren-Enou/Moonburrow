@@ -1,0 +1,165 @@
+class_name MoonWandering
+extends RefCounted
+
+# Wanderings: authored places around the island. Each place has points of
+# interest that are investigated once, for free, at the player's pace. A find
+# can give pantry ingredients, a little Moon Dust, a Keeper colour, a familiar
+# note, or open another place. No timers, energy or repeat obligations.
+
+static var shared: Dictionary = {}
+var data: Dictionary = shared_data()
+var state: MoonState
+var catalog: MoonCatalog
+
+static func shared_data() -> Dictionary:
+	if shared.is_empty():
+		shared = JSON.parse_string(FileAccess.get_file_as_string("res://content/wanderings.json"))
+	return shared
+
+func _init(s: MoonState = null, c: MoonCatalog = null) -> void:
+	state = s
+	catalog = c
+
+static func empty_record() -> Dictionary:
+	return {"found": [], "opened": [], "palettes": [], "notes": []}
+
+func location(id: String) -> Dictionary:
+	for item in data.locations:
+		if item.id == id: return item
+	return {}
+
+func point(id: String) -> Dictionary:
+	for item in data.locations:
+		for entry in item.points:
+			if entry.id == id: return entry
+	return {}
+
+func location_of(point_id: String) -> Dictionary:
+	for item in data.locations:
+		for entry in item.points:
+			if entry.id == point_id: return item
+	return {}
+
+func note(id: String) -> Dictionary:
+	for item in data.notes:
+		if item.id == id: return item
+	return {}
+
+func record() -> Dictionary:
+	return state.value.wander
+
+func open(location_id: String) -> bool:
+	var place := location(location_id)
+	if place.is_empty(): return false
+	return state.value.familiars.size() >= int(place.unlock_familiars) or location_id in record().opened
+
+func unlock_hint(location_id: String) -> String:
+	var place := location(location_id)
+	var remaining: int = int(place.unlock_familiars) - state.value.familiars.size()
+	for other in data.locations:
+		for entry in other.points:
+			if entry.get("reward", {}).get("opens", "") == location_id and open(other.id):
+				return "Welcome %d more %s, or look for a sign of the way in %s." % [remaining, "friend" if remaining == 1 else "friends", other.name]
+	return "Welcome %d more %s to find the way." % [remaining, "friend" if remaining == 1 else "friends"]
+
+# A point can be seen once its place is open, its preceding point is found,
+# and the familiar it concerns lives in the burrow.
+func visible(point_id: String) -> bool:
+	var entry := point(point_id)
+	if entry.is_empty() or not open(location_of(point_id).id): return false
+	if entry.has("after") and entry.after not in record().found: return false
+	if entry.has("after_familiar") and entry.after_familiar not in state.value.familiars: return false
+	return true
+
+func found(point_id: String) -> bool:
+	return point_id in record().found
+
+func visible_points(location_id: String) -> Array:
+	return location(location_id).points.filter(func(entry: Dictionary) -> bool: return visible(entry.id))
+
+func progress(location_id: String) -> Vector2i:
+	var points: Array = location(location_id).points
+	return Vector2i(points.filter(func(entry: Dictionary) -> bool: return found(entry.id)).size(), points.size())
+
+func visitors(location_id: String) -> Array:
+	return location(location_id).get("visitors", []).filter(func(entry: Dictionary) -> bool: return entry.familiar in state.value.familiars)
+
+func investigate(point_id: String) -> Dictionary:
+	if not visible(point_id): return {"ok": false, "message": "That path is not open yet."}
+	if found(point_id): return {"ok": false, "message": "You remember this place fondly."}
+	var entry := point(point_id)
+	var reward: Dictionary = entry.get("reward", {})
+	var lines := PackedStringArray()
+	var wander := record()
+	wander.found.append(point_id)
+	for id in reward.get("ingredients", {}):
+		var amount := int(reward.ingredients[id])
+		state.value.inventory[id] = int(state.value.inventory.get(id, 0)) + amount
+		lines.append("%s ×%d to your pantry" % [catalog.ingredient(id).name, amount])
+	if int(reward.get("dust", 0)) > 0:
+		state.value.dust += int(reward.dust)
+		lines.append("+%d Moon Dust" % int(reward.dust))
+	var palette: String = reward.get("palette", "")
+	if palette != "" and palette not in wander.palettes:
+		wander.palettes.append(palette)
+		lines.append("A new colour for your Keepers: " + data.palettes[palette].name)
+	var note_id: String = reward.get("note", "")
+	if note_id != "" and note_id not in wander.notes:
+		wander.notes.append(note_id)
+		lines.append("Something new about %s, in the Grimoire" % catalog.find_entry("familiars", note(note_id).familiar).name)
+	var opens: String = reward.get("opens", "")
+	if opens != "" and opens not in wander.opened:
+		var was_open := open(opens)
+		wander.opened.append(opens)
+		if not was_open: lines.append("A new path: " + location(opens).name)
+	return {"ok": true, "message": entry.name + " · " + (" · ".join(lines) if not lines.is_empty() else "a quiet memory"), "point": point_id, "rewards": lines, "cue": "craft"}
+
+# Content rules for every place, point and reward (run by tests and at load).
+func validate(cat: MoonCatalog) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var ids: Array = []
+	var location_ids: Array = data.locations.map(func(item: Dictionary) -> String: return item.id)
+	for item in data.locations:
+		if not ResourceLoader.exists(item.art): errors.append("Missing location art: " + item.id)
+		for visitor in item.get("visitors", []):
+			if cat.find_entry("familiars", visitor.familiar).is_empty(): errors.append("Unknown visitor: " + item.id)
+		for entry in item.points:
+			if entry.id in ids: errors.append("Duplicate point: " + entry.id)
+			ids.append(entry.id)
+			if not ResourceLoader.exists(entry.icon): errors.append("Missing point icon: " + entry.id)
+			var reward: Dictionary = entry.get("reward", {})
+			if reward.is_empty(): errors.append("Point without a find: " + entry.id)
+			for ingredient in reward.get("ingredients", {}):
+				if cat.ingredient(ingredient).is_empty(): errors.append("Unknown ingredient reward: " + entry.id)
+			if reward.has("palette") and not data.palettes.has(reward.palette): errors.append("Unknown palette reward: " + entry.id)
+			if reward.has("note") and note(reward.note).is_empty(): errors.append("Unknown note reward: " + entry.id)
+			if reward.has("opens") and reward.opens not in location_ids: errors.append("Unknown opened place: " + entry.id)
+			if entry.has("after_familiar") and cat.find_entry("familiars", entry.after_familiar).is_empty(): errors.append("Unknown familiar gate: " + entry.id)
+	for item in data.locations:
+		for entry in item.points:
+			if entry.has("after") and (entry.after not in ids or location_of(entry.after).id != item.id): errors.append("Bad sequence: " + entry.id)
+	for item in data.notes:
+		if cat.find_entry("familiars", item.familiar).is_empty(): errors.append("Note for unknown familiar: " + item.id)
+	for id in data.palettes:
+		var rgba: Array = data.palettes[id].rgba
+		if rgba.size() != 4 or float(rgba[3]) != 1.0: errors.append("Bad palette: " + id)
+	return errors
+
+# Save validation for the v4 "wander" record.
+func valid_record(value: Variant) -> bool:
+	if not value is Dictionary or value.size() != 4: return false
+	var points: Array = []
+	for item in data.locations:
+		for entry in item.points: points.append(entry.id)
+	var rules := {
+		"found": func(id: String) -> bool: return id in points,
+		"opened": func(id: String) -> bool: return not location(id).is_empty(),
+		"palettes": func(id: String) -> bool: return data.palettes.has(id),
+		"notes": func(id: String) -> bool: return not note(id).is_empty()}
+	for key in rules:
+		if not value.get(key) is Array: return false
+		var seen: Array = []
+		for id in value[key]:
+			if not id is String or id in seen or not rules[key].call(id): return false
+			seen.append(id)
+	return true

@@ -7,6 +7,7 @@ var notice := ""
 var catalog: MoonCatalog
 var atelier := MoonAtelierCatalog.new()
 var keepers := MoonKeeperCatalog.new()
+var wandering := MoonWandering.new()
 var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json")).frames
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
@@ -28,6 +29,7 @@ func valid(data: Variant) -> bool:
 # sources are only ever read, migrated in memory and backed up byte-for-byte.
 func valid_version(data: Variant, version: int) -> bool:
 	if not valid_base(data, version): return false
+	if version >= 4 and not wandering.valid_record(data.get("wander")): return false
 	return version == 1 or valid_atelier(data.get("atelier"), version)
 
 func valid_source(data: Variant) -> bool:
@@ -62,7 +64,8 @@ func valid_base(data: Variant, version: int) -> bool:
 		return false
 	var defaults := MoonState.new().value
 	for key in defaults:
-		if key == "atelier": continue
+		# Records added by later schemas are validated by their own rules.
+		if key == "atelier" or key == "wander": continue
 		if not data.has(key) or typeof(data[key]) != typeof(defaults[key]):
 			# JSON stores all numbers as floats.
 			if not data.has(key) or not (defaults[key] is int and (data[key] is float or data[key] is int)):
@@ -145,7 +148,7 @@ func valid_atelier(value: Variant, version: int = MoonState.VERSION) -> bool:
 		if frame_entry(frame).is_empty() or not value.portrait_displays[frame] is String or value.portrait_displays[frame] not in keeper_ids: return false
 	return true
 
-# Pure in-memory transform from any validated source version. Direct v1->v3
+# Pure in-memory transform from any validated source version. Direct v1->v4
 # writes no intermediate schema; every legacy and animal field is retained.
 func migrated(data: Dictionary) -> Dictionary:
 	var candidate := data.duplicate(true)
@@ -156,6 +159,7 @@ func migrated(data: Dictionary) -> Dictionary:
 		candidate["atelier"] = defaults.duplicate(true)
 	for key in ["keeper_designs", "portrait_displays"]:
 		if not candidate.atelier.has(key): candidate.atelier[key] = defaults[key].duplicate(true)
+	if not candidate.has("wander"): candidate["wander"] = MoonWandering.empty_record()
 	candidate.version = MoonState.VERSION
 	return candidate
 
