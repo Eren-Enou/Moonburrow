@@ -154,6 +154,10 @@ func run() -> void:
 	for key in MoonKeeperView.CATEGORIES:
 		app.atelier_view.keeper_view.category(key)
 		await sweep("Keeper editor · " + key, app.content)
+	app.atelier_view.keeper_view.preview_look("moth_salon")
+	await centred("A look preview")
+	await sweep("A look preview")
+	app.close_overlay()
 	app.atelier_view.keeper_view.flush()
 	print("INTERFACE POLISH: %d checks; %d failures" % [checks, failures])
 	app.audio.stop_all()

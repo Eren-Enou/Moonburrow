@@ -147,14 +147,15 @@ func preview_lights(selected: String) -> void:
 	var item := domain.atmosphere(selected)
 	var box: VBoxContainer = app.dialog("Compare the lights", "Keep the current light")
 	box.name = "LightsDialog"
-	var room := preview_room(app.state.value.placements)
+	# Larger than the nook preview: the whole point is seeing the light.
+	var room := preview_room(app.state.value.placements, 420.0)
 	box.add_child(room)
 	apply_atmosphere(room, item)
 	var name_line := MoonUI.label(str(item.name) + " · " + str(item.description), 19, MoonUI.IVORY)
 	name_line.name = "LightShowing"
 	box.add_child(name_line)
 	var lovers := light_lovers(selected)
-	if not lovers.is_empty(): box.add_child(MoonUI.label("♥ " + " and ".join(lovers) + (" loves" if lovers.size() == 1 else " love") + " this light.", 17, Color("e7a3c0")))
+	if not lovers.is_empty(): box.add_child(MoonUI.label("♥ " + MoonUI.names(Array(lovers)) + (" loves" if lovers.size() == 1 else " love") + " this light.", 17, Color("e7a3c0")))
 	var lights := HFlowContainer.new()
 	box.add_child(lights)
 	for other in domain.data.atmospheres:
@@ -199,7 +200,7 @@ func open_nook(slot_id: String, selected: String) -> void:
 	if not selected.is_empty():
 		var fans := admirers(selected)
 		if not fans.is_empty():
-			var loved := MoonUI.label("♥ A favourite of " + " and ".join(fans) + ".", 17, Color("e7a3c0"))
+			var loved := MoonUI.label("♥ A favourite of " + MoonUI.names(Array(fans)) + ".", 17, Color("e7a3c0"))
 			loved.name = "NookAdmirers"
 			box.add_child(loved)
 	var options := fits(slot)

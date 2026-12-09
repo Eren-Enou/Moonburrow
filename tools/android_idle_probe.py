@@ -22,13 +22,13 @@ def sample(device):
 
     pid = device.pid()
     if pid is None: raise RuntimeError('Moonburrow has no running process')
-    memory = device.shell('dumpsys','meminfo',PACKAGE)
+    memory = device.shell('dumpsys','meminfo',device.package)
     values = {}
     for label in ['TOTAL PSS','TOTAL RSS','TOTAL SWAP PSS']:
         match = re.search(re.escape(label)+r':\s*(\d+)',memory)
         values[label.lower().replace(' ','_')+'_kib'] = int(match[1]) if match else None
     surfaces = [name for name in device.shell('dumpsys','SurfaceFlinger','--list').splitlines()
-        if name.startswith('SurfaceView['+PACKAGE) and '(BLAST)' in name]
+        if name.startswith('SurfaceView['+device.package+'/') and '(BLAST)' in name]
     frame = {'available':False}
     if len(surfaces) == 1:
         data = device.shell('dumpsys','SurfaceFlinger','--latency',shlex.quote(surfaces[0]))

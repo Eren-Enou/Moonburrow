@@ -13,7 +13,14 @@ func _init() -> void:
 	resized.connect(layout)
 
 func set_appearance(recipe: Dictionary) -> void:
-	if not registry.valid_appearance(recipe, [], true): return
+	# A recipe the catalogue cannot draw (for example after an art swap went
+	# wrong) shows the default Keeper, marked, rather than a blank or stale
+	# frame. Missing layer files already fall back to a visible emblem.
+	var fallback := not registry.valid_appearance(recipe, [], true)
+	if fallback:
+		push_warning("Keeper portrait cannot draw this recipe; showing the default")
+		recipe = registry.default_appearance()
+	set_meta("fallback", fallback)
 	appearance = recipe.duplicate(true)
 	for child in canvas.get_children():
 		canvas.remove_child(child)

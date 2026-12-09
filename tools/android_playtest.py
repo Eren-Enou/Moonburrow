@@ -14,6 +14,7 @@ import json
 import os
 import re
 import subprocess
+import time
 
 from android_device_qa import ROOT, QA_PACKAGE, PLAYTEST_PACKAGE, Device
 from android_release_qa import PERMANENT_CERT
@@ -85,7 +86,10 @@ def main():
         commands.add_parser(action)
     commands.add_parser('capture').add_argument('label')
     commands.add_parser('tap').add_argument('point', type=int, nargs=2)
-    commands.add_parser('swipe').add_argument('points', type=int, nargs=4)
+    commands.add_parser('swipe').add_argument('points', type=int, nargs='+', help='x1 y1 x2 y2 [milliseconds]; a slow drag does not fling')
+    probe = commands.add_parser('probe', help='sample playtest memory and recent frame windows')
+    probe.add_argument('--seconds', type=int, default=60)
+    probe.add_argument('--interval', type=int, default=10)
     args = parser.parse_args()
     play = Playtest(args.serial, args.output)
     if args.action == 'install':
@@ -96,7 +100,22 @@ def main():
         play.device.shell('am', 'force-stop', PLAYTEST_PACKAGE)
     elif args.action == 'tap':
         play.device.input('tap', args.point)
+    elif args.action == 'probe':
+        from android_idle_probe import sample
+        if not (1 <= args.interval <= 60 and 1 <= args.seconds <= 1800): raise ValueError('Use 1-1800 s and a 1-60 s interval')
+        rows, started = [], time.monotonic()
+        while time.monotonic() - started < args.seconds:
+            rows.append(sample(play.device))
+            time.sleep(args.interval)
+        frames = [row['frame_window'] for row in rows if row['frame_window'].get('available')]
+        pss = [row['memory']['total_pss_kib'] for row in rows]
+        print(json.dumps({'samples': len(rows), 'pids': sorted({row['pid'] for row in rows}),
+            'pss_kib_first_min_max_last': [pss[0], min(pss), max(pss), pss[-1]],
+            'fps_min_max': [round(min(f['present_fps'] for f in frames), 1), round(max(f['present_fps'] for f in frames), 1)] if frames else None,
+            'worst_interval_ms': round(max(f['max_interval_ms'] for f in frames), 1) if frames else None,
+            'p95_interval_ms_max': round(max(f['interval_p95_ms'] for f in frames), 1) if frames else None}, indent=2))
     elif args.action == 'swipe':
+        if len(args.points) not in (4, 5): raise ValueError('swipe takes x1 y1 x2 y2 [milliseconds]')
         play.device.input('swipe', args.points)
     elif args.action == 'back':
         play.device.foreground()

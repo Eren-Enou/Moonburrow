@@ -45,6 +45,11 @@ func _ready() -> void:
 		again.custom_minimum_size.y = 56
 		again.disabled = not FileAccess.file_exists(entry[2])
 		chooser.add_child(again)
+	var rehearse := MoonUI.button("Art swap rehearsal", rehearsal)
+	rehearse.name = "PlaytestRehearsal"
+	rehearse.custom_minimum_size.y = 56
+	chooser.add_child(rehearse)
+	chooser.add_child(MoonUI.label("A developer check: every look drawn through a stand-in repaint. Saves nothing.", 17, Color("bfb0cc")))
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -69,6 +74,84 @@ func open(path: String) -> void:
 	app = preload("res://scenes/main.tscn").instantiate()
 	app.save_path = path
 	add_child(app)
+
+# The art integration rehearsal on the phone's own renderer: every wardrobe
+# look, in unusual colours, through a stand-in repaint that keeps every ID
+# and re-orders each piece's layers, then the two error cases. Reads
+# shipped content only and writes nothing.
+func rehearsal() -> void:
+	print("PLAYTEST_REHEARSAL")
+	for child in get_children(): child.queue_free()
+	var backdrop := ColorRect.new()
+	backdrop.color = MoonUI.INK
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
+	var scroll := ScrollContainer.new()
+	scroll.name = "RehearsalScroll"
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side in ["left", "right"]: margin.add_theme_constant_override("margin_" + side, 24)
+	margin.add_theme_constant_override("margin_top", 60)
+	margin.add_theme_constant_override("margin_bottom", 60)
+	scroll.add_child(margin)
+	var column := VBoxContainer.new()
+	column.name = "Rehearsal"
+	column.add_theme_constant_override("separation", 12)
+	margin.add_child(column)
+	column.add_child(MoonUI.label("Art swap rehearsal", 30, MoonUI.GOLD))
+	var back := MoonUI.button("Back to the chooser", get_tree().reload_current_scene)
+	back.custom_minimum_size.y = 56
+	column.add_child(back)
+	var live: Dictionary = MoonKeeperCatalog.shared_data().duplicate(true)
+	var painted: Dictionary = live.duplicate(true)
+	for part in painted.parts: part.layers.reverse()
+	var gaps := MoonKeeperPackCheck.new().check_replacement(live, painted)
+	var verdict := MoonUI.label("Replacement check: " + ("no gaps." if gaps.is_empty() else "; ".join(gaps)), 18, Color("b9cbb9") if gaps.is_empty() else Color("e7a3c0"))
+	verdict.name = "RehearsalVerdict"
+	column.add_child(verdict)
+	column.add_child(MoonUI.label("Each look below is drawn through the stand-in, in colours nobody would choose, so a piece that loses its colour or order shows at once.", 17, Color("d8cce4")))
+	var grid := GridContainer.new()
+	grid.name = "RehearsalLooks"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	column.add_child(grid)
+	var wardrobe := MoonWardrobe.new(MoonState.new(), MoonCatalog.new())
+	var registry := MoonKeeperCatalog.new()
+	registry.data = painted
+	for item in wardrobe.data.looks:
+		var recipe: Dictionary = wardrobe.apply(registry.default_appearance(), item)
+		for channel in wardrobe.data.outfit_channels: recipe.colors[channel] = [0.14, 0.72, 0.58, 1.0] if channel.ends_with("primary") else [0.85, 0.32, 0.5, 1.0]
+		sample(grid, str(item.name), painted, recipe)
+	column.add_child(MoonUI.label("How errors look", 24, MoonUI.GOLD))
+	var errors := GridContainer.new()
+	errors.name = "RehearsalErrors"
+	errors.columns = 2
+	column.add_child(errors)
+	var broken: Dictionary = registry.default_appearance()
+	broken.parts["clothing"] = "no_such_piece"
+	sample(errors, "Undrawable recipe: the default Keeper", painted, broken)
+	var missing: Dictionary = painted.duplicate(true)
+	var piece: Dictionary = missing.parts.filter(func(part: Dictionary) -> bool: return part.slot == "clothing")[0]
+	piece.layers[0].art = "res://assets/keepers/missing-in-rehearsal.png"
+	var wearing: Dictionary = registry.default_appearance()
+	wearing.parts["clothing"] = piece.id
+	sample(errors, "Missing file: the emblem shows", missing, wearing)
+
+func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictionary) -> void:
+	var cell := VBoxContainer.new()
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(cell)
+	var view := MoonKeeperPortrait.new()
+	view.registry.data = data
+	view.custom_minimum_size = Vector2(0, 280)
+	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cell.add_child(view)
+	view.set_appearance(recipe)
+	cell.add_child(MoonUI.label(title, 16, Color("d8cce4")))
 
 # Only ever this package's own playtest files.
 func restart(path: String) -> void:

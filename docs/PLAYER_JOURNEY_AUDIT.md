@@ -89,3 +89,18 @@ The following need human play to judge:
 - whether collections create *personal* aims;
 - whether familiars feel like individuals;
 - whether she wants to return tomorrow.
+
+## 5. Routes through the game (December 8, 2026, Living World cycle)
+
+Measured by `tests/route_probe.gd` (registered in run_checks) and the journey bot. These numbers are technical evidence, not evidence of enjoyment.
+
+| Route | What it reaches | Finding |
+|---|---|---|
+| Familiars first (journey bot) | first friend at 12 taps, all eight at 320, all 35 finds at 337, all 16 projects at 623 taps; 93 reward moments; longest gap 56 taps | No defect. The five secrets and six longer dreams add about 40 taps and 11 reward moments. |
+| Creation first | 4 looks and 41 starter parts at once; no earned colours until a find or project | Fine: the first friend (12 taps) opens the journal. |
+| Exploration first | Meadow at once, Ruins with one friend, Mosswild 2, Moonwater 3, Starfall 5 (or by a find that opens it) | Fine: never stuck. Secrets point across places and to lights at home, which sends an explorer back to Decor. |
+| Fashion first | 16 looks: 4 starter, 2 familiar, 3 find, 6 project, 1 crafted part | Neon Menagerie has no starter or familiar look, so a fashion player reaches it last (proposal P1). |
+| Decorating first | all treasures cost 750 Dust; finds give 220 | The rest comes from the board and crafting, as designed. No change. |
+| Established original-game save | 8 friends, 18 treasures, 0/35 finds, 16 journal pages shown, 4 ready at once, 6 longer dreams with none ready, 5 secrets waiting | Good: an established player has real new goals and nothing is taken away. Four pages ready at once was recorded earlier and is unchanged. |
+
+No evidence-backed defect needed a code change in this cycle. Proposals are in `docs/PROGRESSION_PROPOSALS.md` and are not implemented.

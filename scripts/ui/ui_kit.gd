@@ -40,6 +40,12 @@ static func theme() -> Theme:
 	result.set_constant("separation", "HBoxContainer", 10)
 	return result
 
+# "Wisp", "Wisp and Nyx", "Wisp, Selene and Nyx".
+static func names(items: Array) -> String:
+	var words: Array = items.map(func(item: Variant) -> String: return str(item))
+	if words.size() <= 1: return "".join(words)
+	return ", ".join(words.slice(0, -1)) + " and " + str(words[-1])
+
 static func label(text: String, size: int = 19, color: Color = IVORY) -> Label:
 	var node := Label.new()
 	node.text = text

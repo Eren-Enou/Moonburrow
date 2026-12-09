@@ -134,6 +134,16 @@ func check_layer(owner: String, path: String, tinted: bool, background: bool, ca
 # shipped base and part ID (saved Keepers reference IDs, and a save with an
 # unknown ID is refused). Same slot, same entitlement and starter flag, still
 # compatible with every base it supported, same frame. New IDs are additive.
+static func channels_of(part: Dictionary) -> Array:
+	var found: Array = []
+	for layer in part.get("layers", []):
+		var channel := str(layer.get("channel", ""))
+		if not channel.is_empty() and channel not in found: found.append(channel)
+	return found
+
+static func patterned(part: Dictionary) -> bool:
+	return part.get("layers", []).any(func(layer: Dictionary) -> bool: return layer.get("hair_pattern", false))
+
 func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 	var found := PackedStringArray()
 	var bases := {}
@@ -152,6 +162,15 @@ func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 		if next.entitlement != part.entitlement or next.starter != part.starter: found.append("Replacement changes ownership of: " + part.id)
 		for base_id in part.compatible_bases:
 			if base_id not in next.compatible_bases: found.append("Replacement drops base compatibility: %s/%s" % [part.id, base_id])
+		# Colours are chosen per channel and kept in saves and outfits. A
+		# repaint may add layers but must keep every channel a piece could be
+		# recoloured on, and a hair-pattern layer if it had one; otherwise a
+		# player's chosen colour on that piece silently disappears.
+		var had := channels_of(part)
+		var has := channels_of(next)
+		for channel in had:
+			if channel not in has: found.append("Replacement drops a colour channel from %s: %s" % [part.id, channel])
+		if patterned(part) and not patterned(next): found.append("Replacement drops the hair-pattern layer from: " + part.id)
 		# A new exclusion between shipped parts could make a saved Keeper,
 		# a saved outfit or a wardrobe look an invalid combination.
 		for excluded in next.get("excludes", []):

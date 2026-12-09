@@ -1033,7 +1033,7 @@ func arrange(slot: String, id: String) -> void:
 	# Say who it made happy, so arranging has somebody in it.
 	var delighted: Array = wistful.filter(func(friend: String) -> bool: return companions.content(friend))
 	if not delighted.is_empty():
-		status += "  " + " and ".join(delighted.map(func(friend: String) -> String: return str(catalog.find_entry("familiars", friend).name))) + (" is" if delighted.size() == 1 else " are") + " delighted."
+		status += " " + MoonUI.names(delighted.map(func(friend: String) -> String: return str(catalog.find_entry("familiars", friend).name))) + (" is" if delighted.size() == 1 else " are") + " delighted."
 		toast.text = status
 
 func undo_placement() -> void:
@@ -1172,6 +1172,16 @@ func moment(box: VBoxContainer) -> VBoxContainer:
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.set_meta("moment", true)
+	# The title joins the centred group, so the moment reads as one piece
+	# rather than a heading stranded at the top of an empty screen.
+	var column := box.get_parent().get_parent()
+	var title := column.get_child(0) as Label
+	if title != null:
+		column.remove_child(title)
+		title.name = "MomentTitle"
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(title)
+		box.move_child(title, 0)
 	return box
 
 func close_overlay() -> void:

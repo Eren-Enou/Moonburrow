@@ -301,7 +301,7 @@ func preview_look(id: String) -> void:
 	var item: Dictionary = app.wardrobe.look(id)
 	if item.is_empty(): return
 	var group: Dictionary = app.wardrobe.collection(item.collection)
-	var box: VBoxContainer = app.dialog(str(item.name), "Back to your Keeper")
+	var box: VBoxContainer = app.moment(app.dialog(str(item.name), "Back to your Keeper"))
 	box.name = "LookPreview"
 	var holder := CenterContainer.new()
 	box.add_child(holder)

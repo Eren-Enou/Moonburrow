@@ -75,6 +75,35 @@ func run() -> void:
 	var starter: Dictionary = regated.parts.filter(func(part: Dictionary) -> bool: return part.starter)[0]
 	starter.starter = false
 	check(" ".join(pack.check_replacement(live, regated)).contains("ownership"), "Taking away a free piece is refused")
+	var recoloured: Dictionary = live.duplicate(true)
+	var tinted: Dictionary = recoloured.parts.filter(func(part: Dictionary) -> bool: return not MoonKeeperPackCheck.channels_of(part).is_empty() and part.slot == "clothing")[0]
+	for layer in tinted.layers: layer.channel = ""
+	check(" ".join(pack.check_replacement(live, recoloured)).contains("drops a colour channel"), "Losing a piece's recolour channel is refused")
+	var unpatterned: Dictionary = live.duplicate(true)
+	var hair: Dictionary = unpatterned.parts.filter(func(part: Dictionary) -> bool: return MoonKeeperPackCheck.patterned(part))[0]
+	for layer in hair.layers: layer.hair_pattern = false
+	check(" ".join(pack.check_replacement(live, unpatterned)).contains("hair-pattern"), "Losing a hair-pattern layer is refused")
+	var reentitled: Dictionary = live.duplicate(true)
+	var crafted: Dictionary = reentitled.parts.filter(func(part: Dictionary) -> bool: return not str(part.entitlement).is_empty())[0]
+	crafted.entitlement = str(crafted.entitlement) + "_v3"
+	check(" ".join(pack.check_replacement(live, reentitled)).contains("ownership"), "Renaming an entitlement is refused")
+	# Saved Keepers and saved outfits, with independent recolours, survive
+	# the repaint: every look worn in odd colours, captured to the rail.
+	var odd := [0.12, 0.81, 0.33, 1.0]
+	var outfits: Array = []
+	var keepers_ok := 0
+	for item in wardrobe.data.looks:
+		var worn: Dictionary = wardrobe.apply(catalog.default_appearance(), item)
+		for channel in wardrobe.data.outfit_channels: worn.colors[channel] = odd.duplicate()
+		if catalog.valid_appearance(worn, all_entitlements, true): keepers_ok += 1
+		var record: Dictionary = wardrobe.capture(worn)
+		record["id"] = ("%032x" % outfits.size())
+		record["name"] = str(item.name)
+		outfits.append(record)
+	check(keepers_ok == wardrobe.data.looks.size(), "Every look, recoloured, stays a valid saved Keeper after the repaint: %d/%d" % [keepers_ok, wardrobe.data.looks.size()])
+	wardrobe.keepers.data = painted
+	check(wardrobe.valid_outfits(outfits.slice(0, MoonWardrobe.MAX_OUTFITS), all_entitlements), "Saved outfits stay valid after the repaint")
+	wardrobe.keepers.data = live
 	# Composition with the repainted catalogue.
 	var view := MoonKeeperPortrait.new()
 	view.size = Vector2(256, 320)
@@ -82,6 +111,27 @@ func run() -> void:
 	view.set_appearance(catalog.default_appearance())
 	await settle()
 	check(view.get_child_count() > 0, "A portrait composes")
+	check(not view.get_meta("fallback", true), "A valid recipe is drawn as itself")
+	# Errors stay visible but safe: an undrawable recipe shows the default
+	# Keeper, marked; a missing layer file shows the fallback emblem.
+	var broken: Dictionary = catalog.default_appearance()
+	broken.parts["clothing"] = "no_such_piece"
+	view.set_appearance(broken)
+	await settle()
+	check(view.get_meta("fallback", false) and view.canvas.get_child_count() > 0, "An undrawable recipe falls back to a visible default Keeper")
+	var missing := MoonKeeperPortrait.new()
+	missing.registry.data = live.duplicate(true)
+	var first: Dictionary = missing.registry.data.parts.filter(func(part: Dictionary) -> bool: return part.slot == "clothing")[0]
+	first.layers[0].art = "res://assets/keepers/does-not-exist.png"
+	var wearing: Dictionary = missing.registry.default_appearance()
+	wearing.parts["clothing"] = first.id
+	missing.size = Vector2(256, 320)
+	root.add_child(missing)
+	missing.set_appearance(wearing)
+	await settle()
+	var emblem: Array = missing.canvas.get_children().filter(func(node: Node) -> bool: return node.get_meta("source_art", "") == "res://assets/keepers/does-not-exist.png")
+	check(emblem.size() == 1 and (emblem[0] as TextureRect).texture != null, "A missing layer file draws a visible fallback emblem, not a crash or a hole")
+	missing.queue_free()
 	view.queue_free()
 	# Exports carry only Keeper art the live catalogue uses.
 	var used := {}

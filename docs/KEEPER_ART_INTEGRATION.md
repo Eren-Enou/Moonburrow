@@ -15,8 +15,12 @@ Saves, saved outfits, wardrobe looks and the first-look choice store **IDs**, ne
 | A slot, hair pattern or colour channel missing | Saved appearances name them. |
 | **New:** a Keeper palette ID missing | Wardrobe looks and saved outfits name palettes. |
 | **New:** a new exclusion between two shipped parts | A saved Keeper, outfit or look wearing both becomes invalid. |
+| **New (Dec 8, Living World cycle):** a part loses a colour channel it could be recoloured on | Players recolour each piece independently. Their chosen colour is saved per channel, and on that piece it would silently disappear. |
+| **New (Dec 8):** a part loses its hair-pattern layer | Saved two-tone and streaked hair would draw plain. |
 
-Names, layer files and layer order may change freely: art is replaced behind IDs.
+Names, layer files and layer order may change freely: art is replaced behind IDs. A repaint may **add** layers or channels.
+
+**Coordination note for the art workstream.** The last two rows tighten the contract. Pilot v3 pieces that replace a shipped ID must keep at least the colour channels and hair-pattern layers of the piece they replace. New IDs are unaffected. Why: independent recolouring and hair patterns are saved player choices (ATELIER_CONTRACTS.md). This was added without changing any shipped content and is recorded in AGENT_HANDOFF.md for Codex to read before the next pack.
 
 ## 2. Coverage today
 
@@ -29,7 +33,11 @@ The rejected Pilot v2 pack already covers 28 of the 42 live IDs. Its test report
 - the replacement check reports 0 gaps and the catalogue validates;
 - the default look, every wardrobe look and every review look stay valid;
 - a portrait still composes;
-- each breaking change in the table above is refused.
+- each breaking change in the table above is refused, including a dropped colour channel, a dropped hair-pattern layer and a renamed entitlement;
+- every wardrobe look, recoloured in unusual colours, stays a valid saved Keeper, and saved outfits stay valid under the repainted catalogue;
+- errors are visible but safe. A recipe the catalogue cannot draw shows the default Keeper, marked `fallback` and with a warning, instead of a blank frame. A missing layer file draws the fallback emblem instead of a hole or a crash.
+
+**On the phone:** the isolated playtest app's chooser has an "Art swap rehearsal" screen (`tests/android_playtest_entry.gd`, never in the gift). It draws every look through the same stand-in repaint on the Moto G's own renderer, shows the replacement-check verdict and both error cases, and writes nothing. When approved art arrives, the same screen can be pointed at the candidate catalogue before anything replaces live content.
 
 It also checks that every folder under `assets/keepers/` is either used by the live catalogue or excluded from exports.
 

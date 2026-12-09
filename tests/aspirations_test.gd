@@ -72,6 +72,20 @@ func domain_checks() -> void:
 	check(not journal.met({"kind": "collection_complete", "count": 1}) or wardrobe.data.collections.any(func(group: Dictionary) -> bool: return wardrobe.progress(group.id).x == wardrobe.progress(group.id).y), "A complete collection is counted only when complete")
 	for group in wardrobe.data.collections:
 		check(not str(group.get("about", "")).is_empty(), "%s has an identity" % group.id)
+	# "Next" follows each collection's palette order, so the long-term
+	# colours (longer dreams and secrets) come after the nearer ones.
+	var far: Array = []
+	for item in dreams: far.append(item.reward.palette)
+	for place in wander.data.locations:
+		for entry in place.points:
+			if entry.get("secret", false) and entry.get("reward", {}).has("palette"): far.append(entry.reward.palette)
+	for group in wardrobe.data.collections:
+		var seen_far := false
+		var ordered := true
+		for id in group.palettes:
+			if id in far: seen_far = true
+			elif seen_far: ordered = false
+		check(ordered, "%s lists its far colours last: %s" % [group.id, str(group.palettes)])
 
 func ui_checks() -> void:
 	var path := "user://test-aspirations.json"
