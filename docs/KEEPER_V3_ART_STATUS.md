@@ -1,6 +1,20 @@
 # Pilot v3 art workstream status
 
-## Active production cycle — accepted B3f family
+## Latest checkpoint — ten hairstyles; Larger preferred
+
+December8,2026. [Current production report](art-review/keeper-pilot-v3/b3f-production/REPORT.md), [offline review gallery](art-review/keeper-pilot-v3/b3f-production/index.html), [template/reproduction](art-review/keeper-pilot-v3/b3f-production/TEMPLATE.md), [facial inventory](art-review/keeper-pilot-v3/b3f-production/FACIAL_FEATURE_INVENTORY.md). These supersede earlier progress counts/stop wording below, which remain historical checkpoints.
+
+Ten personally inspired modular hairstyles plus a general-purpose bob are complete as candidates. Four preserved heads,48parts/134layers/48 numerical masks. Five eye treatments, refined mouths/warmth, independent front_parted/fringe_blunt and three new accessories. Original24 random and28 control recipes unchanged; all stress decks published unfiltered. Shared pack35,470recipe validations,59CPU mask assertions,548asset/continuity assertions pass. Repeat preparation186files byte-identical. Actual imported-pixel CPU tests observe105textures including42masks at409×512. Isolated unchanged application host suite passes including43host safety tests; see host-checks.json for exact baseline/scope. No device/GPU/live-switch acceptance.
+
+The [additive proportions](art-review/keeper-pilot-v3/b3f-production/proportions/REPORT.md) introduce9new candidate parts without changing any of1,837existing asset files: taller eyes, stronger existing nose marks, fuller lips, localized glaze.28single-change/combined and24eye/base comparisons,12source-size actual composites; shared35checks,510valid recipes,163layers audited. All four heads/anchors and existing production defaults remain unchanged.
+
+**Latest developer feedback:** very happy with hairstyle expansion and preservation; **Larger is the preferred facial direction**. Preserve Current/Balanced/Larger as options. Romanticized adult fantasy, not strict realism or youthful anime exaggeration. The next authorized art phase explores varied defined noses, fuller distinctive lips, localized shading and independent eyeliner/eyeshadow/lashes/lipstick/blush with recolor/intensity where practical. Finish current review/regressions first. Reuse approved heads/hair/clothes; avoid unnecessary regeneration. Existing baseline makeup is not independently stackable; see the facial inventory before designing that interface. Provisional integration direction remains distinct from final gift approval.
+
+Worktree Moonburrow-Art, branch art/keeper-pilot-v3, baseline1beb8de. Source checkpoints23667f9 andd303089 are pushed; current review/feature checkpoint is the latest commit containing the report above. App37f5961 was fetched/read, never merged. Its integration note acknowledges masks but explicitly ignores them at runtime and detects unsupported fields. Layer95 is allowed by the app; older pipeline ordering docs still need reconciliation. Current coverage12missing shippedIDs/10of16wardrobe looks with gaps; no drop-in replacement claim. Masks/GPU/import support and eventual save/look/native acceptance remain Claude's app work. No gameplay, production saves, signing or Android changes here.
+
+Next session: check/fetch Git; read this section/reports and latest remote integration note; acquire this worktree's Codex writer lease. Headless Godot4.5.2/Dummy, Python3.12/Pillow13/numpy2.5 in ignored art dependencies. Art deliverables are sources/layers/recipes/review evidence, not APKs. Reacquire ownership before edits; never request/release Claude's device lease. No merge authorization. See mask interface request and replacement gaps before any app adoption.
+
+## Historical production cycle — accepted B3f family
 
 The developer has accepted the four B3f bases as the working foundation and authorized facial polish, source-painted dye-mask architecture, ten distinct personalized hairstyle additions and progress toward safe replacement coverage. This supersedes the historical stop-expansion wording below. It is not final art approval or permission to switch the live catalogue. Preserve582fdbd and the existing four registered anatomical bases; no restarted head investigation or active broad masculine jaw production.
 

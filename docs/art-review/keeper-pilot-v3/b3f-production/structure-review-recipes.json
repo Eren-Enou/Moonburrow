@@ -1,0 +1,684 @@
+[
+  {
+    "name": "Moonwater Waves",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_moonwater_waves",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Copper Reverie",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_copper_reverie",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Rose Tousle",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_rose_tousle",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Velvet Sweep",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_velvet_sweep",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Hearth Layers",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_hearth_layers",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Carnival Buns",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_carnival_buns",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Dreamtide Half-Up",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_dreamtide_half_up",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Wildflower Shag",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_wildflower_shag",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Ribbon Waves",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_ribbon_waves",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "Astral Cascade",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "hair_astral_cascade",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  },
+  {
+    "name": "General-purpose soft bob",
+    "appearance": {
+      "version": 1,
+      "base": "keeper_bust_v1",
+      "hair_pattern": "solid",
+      "colors": {
+        "skin": [
+          0.7372549019607844,
+          0.5333333333333333,
+          0.4627450980392157,
+          1.0
+        ],
+        "hair_primary": [
+          0.807843137254902,
+          0.5686274509803921,
+          0.6745098039215687,
+          1.0
+        ],
+        "hair_secondary": [
+          0.40784313725490196,
+          0.7019607843137254,
+          0.7137254901960784,
+          1.0
+        ],
+        "eye_left": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "eye_right": [
+          0.35294117647058826,
+          0.5568627450980392,
+          0.47843137254901963,
+          1.0
+        ],
+        "cloth_primary": [
+          0.4588235294117647,
+          0.3568627450980392,
+          0.5294117647058824,
+          1.0
+        ],
+        "lip": [
+          0.59,
+          0.32,
+          0.36,
+          1.0
+        ]
+      },
+      "parts": {
+        "ears": "ears_human",
+        "eyes": "eyes_almond",
+        "brows": "brows_soft",
+        "nose": "nose_soft",
+        "mouth": "mouth_smile",
+        "rear_hair": "rear_bob",
+        "clothing": "midnight_lace",
+        "background": "back_midnight"
+      }
+    }
+  }
+]

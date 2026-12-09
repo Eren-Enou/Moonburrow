@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checked_files": 186,
+  "changed": [],
+  "scope": "deterministic preparation from preserved generated originals; generation itself is not seed-reproducible"
+}

@@ -1,0 +1,103 @@
+{
+  "variants": [
+    {
+      "id": "eyes_almond_taller_exp",
+      "source_part": "eyes_almond",
+      "scale_xy": [
+        1.04,
+        1.14
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "eyes_round_taller_exp",
+      "source_part": "eyes_round",
+      "scale_xy": [
+        1.04,
+        1.14
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "eyes_dreamy_taller_exp",
+      "source_part": "eyes_dreamy",
+      "scale_xy": [
+        1.04,
+        1.14
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "eyes_almond_larger_exp",
+      "source_part": "eyes_almond",
+      "scale_xy": [
+        1.06,
+        1.22
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "nose_soft_defined_exp",
+      "source_part": "nose_soft",
+      "scale_xy": [
+        1,
+        1
+      ],
+      "alpha_gain": 1.25,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "nose_broad_b3_defined_exp",
+      "source_part": "nose_broad_b3",
+      "scale_xy": [
+        1,
+        1
+      ],
+      "alpha_gain": 1.25,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "mouth_smile_fuller_exp",
+      "source_part": "mouth_smile",
+      "scale_xy": [
+        1.1,
+        1.12
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    },
+    {
+      "id": "mouth_calm_fuller_exp",
+      "source_part": "mouth_calm",
+      "scale_xy": [
+        1.1,
+        1.12
+      ],
+      "alpha_gain": 1,
+      "registration": "existing iris/mouth/nose anchor fixed"
+    }
+  ],
+  "presets": [
+    "current",
+    "eyes",
+    "nose",
+    "lips",
+    "shade",
+    "balanced",
+    "larger"
+  ],
+  "new_parts": 9,
+  "head_policy": "all four heads/anchors unchanged; no baseline part replaced; current remains default",
+  "shade": "new generated source, two localized145px cheek glazes at20% source alpha; existing markings slot so not stackable",
+  "source_provenance": {
+    "file": "res://assets/keepers/pilot-v3/proportion-experiment/source/local_shading_original.png",
+    "sha256": "76daf415f50a47473ad72150c1c783745d8329d3924d8df70daa3074f9d7b5a0",
+    "tool": "built-in image_gen",
+    "prompt_id": "proportion_local_shading",
+    "model_seed": "not exposed"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "existing_files_preserved": 1837,
+  "changed_existing_files": [],
+  "manifest_layers": 163,
+  "grayscale_layers": 96,
+  "new_parts": 9,
+  "single_change_and_combined_comparisons": 28,
+  "eye_base_comparisons": 24,
+  "scope": "source/CPU desktop only; no runtime sliders or default replacement"
+}

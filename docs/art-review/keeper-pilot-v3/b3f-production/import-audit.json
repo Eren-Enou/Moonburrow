@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "textures_observed": 105,
+  "mask_textures_observed": 42,
+  "sizes": [
+    [
+      409,
+      512
+    ]
+  ],
+  "scope": "actual imported Texture2D pixels composed on CPU; no shader/GPU/export/Android proof"
+}
