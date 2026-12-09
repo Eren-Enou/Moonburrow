@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+- `tests/journal_test.gd` covers content rules (each project finishable more than one way, each colour with one source), visibility by friends, colour families (skin excluded), readiness, one-time permanent rewards, save validation and early-v4 loading, and the UI: the Home entry and ready count, the ready announcement on placement, idea marks, Finish only when ready, the reward dialog, the colour in Keeper swatches, the remembered reward, and Back.
+
 - `tests/companions_test.gd` covers content validation, contextual lines and hints, one-time notes, favourite matching, Keeper companion links (validation, reload, clearing, early v4 documents, removal) and the UI: hearts, the bubble's in-room placement, Grimoire "Loves", the Sketchbook companion choice and the portrait badge.
 
 Player journeys:

@@ -33,6 +33,10 @@ var atelier_view: MoonAtelierView
 var wandering: MoonWandering
 var wander_view: MoonWanderView
 var companions: MoonCompanions
+var journal: MoonJournal
+var journal_view: MoonJournalView
+# Journal projects already announced as ready (session only).
+var journal_ready_seen := 0
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -55,6 +59,9 @@ func _ready() -> void:
 	wandering = MoonWandering.new(state, catalog)
 	wander_view = MoonWanderView.new(self, wandering)
 	companions = MoonCompanions.new(state, catalog)
+	journal = MoonJournal.new(state, catalog, companions)
+	journal_view = MoonJournalView.new(self, journal)
+	journal_ready_seen = journal.ready_count()
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -66,6 +73,9 @@ func _ready() -> void:
 		return
 	if not companions.validate(catalog, wandering).is_empty():
 		push_error("Invalid companionship content: " + str(companions.validate(catalog, wandering)))
+		return
+	if not journal.validate(catalog, wandering).is_empty():
+		push_error("Invalid journal content: " + str(journal.validate(catalog, wandering)))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -221,6 +231,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Decor": decor_screen()
 		"Wander": wander_view.map()
 		"Place": wander_view.scene()
+		"Journal": journal_view.render()
 		"Atelier": atelier_view.render()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status
@@ -241,6 +252,10 @@ func act(result: Dictionary) -> void:
 		advance_tutorial()
 		if not store.save(state):
 			status += "  Saving is paused; check Settings."
+		var ready := journal.ready_count()
+		if ready > journal_ready_seen and not state.value.familiars.is_empty():
+			status += "  ✦ A Moon Journal project is ready to finish."
+		journal_ready_seen = ready
 		audio.play_cue("discovery" if result.has("discovered") else ("merge" if result.get("merged", false) else result.get("cue", "tap")))
 		if state.value.settings.haptics and OS.get_name() == "Android":
 			Input.vibrate_handheld(20)
@@ -313,6 +328,13 @@ func home() -> void:
 	var atelier_entry := MoonUI.button("Keeper’s Atelier · create & dress", show_page.bind("Atelier"))
 	atelier_entry.name = "OpenAtelier"
 	content.add_child(atelier_entry)
+	if not state.value.familiars.is_empty():
+		var journal_entry := MoonUI.button(journal_view.entry_text(), show_page.bind("Journal"))
+		journal_entry.name = "OpenJournal"
+		journal_entry.icon = MoonUI.texture("res://assets/ui/grimoire.svg")
+		journal_entry.expand_icon = true
+		journal_entry.add_theme_constant_override("icon_max_width", 40)
+		content.add_child(journal_entry)
 	var room := Control.new()
 	room.name = "Room"
 	room.mouse_filter = Control.MOUSE_FILTER_PASS

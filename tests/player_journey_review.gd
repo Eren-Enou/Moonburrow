@@ -96,7 +96,7 @@ func wander_if_new() -> void:
 			tap(app.wander_view.look.bind(entry.id))
 			tap(app.close_overlay)
 			finds += 1
-		events.append("%4d taps · found %d in %s" % [taps, waiting.size(), place.name])
+		events.append("%4d taps · wandered: %d finds in %s" % [taps, waiting.size(), place.name])
 	# Points revealed by a find in the same place.
 	for place in app.wandering.data.locations:
 		if app.wandering.open(place.id) and app.wandering.visible_points(place.id).any(func(e): return not app.wandering.found(e.id)):
@@ -104,6 +104,16 @@ func wander_if_new() -> void:
 			return
 
 var events: Array = []
+
+# A player glances at the journal when Home says something is ready.
+func finish_ready() -> void:
+	if app.journal.ready_count() == 0: return
+	navigate("Journal")
+	for item in app.journal.visible_projects():
+		if app.journal.progress(item).ready:
+			tap(app.journal_view.finish_project.bind(item.id))
+			tap(app.close_overlay)
+			events.append("%4d taps · journal: finished %s" % [taps, item.name])
 
 func visit_friends() -> int:
 	navigate("Home")
@@ -143,6 +153,7 @@ func run() -> void:
 			tap(app.summon.bind(target.id))
 			tap(app.close_overlay)
 			timeline.append({"familiar": target.name, "taps": taps, "dust": int(app.state.value.dust), "familiars": app.state.value.familiars.size()})
+			finish_ready()
 			navigate("Forage")
 			continue
 		navigate("Forage")
@@ -167,6 +178,7 @@ func run() -> void:
 					placed += 1
 					break
 	var unaffordable: int = app.catalog.section("decorations").size() - kept
+	finish_ready()
 	# Spend time at home: tap each contented friend, then rearrange to delight
 	# the ones still wistful (a player following the Grimoire hints).
 	var delighted := visit_friends()
@@ -195,8 +207,24 @@ func run() -> void:
 	print("  All familiars home after %d taps (~%d min at 2 s/tap)" % [familiar_taps, familiar_taps * 2 / 60])
 	print("  Decor: kept %d/%d, placed %d in %d fixed slots; %d unaffordable; %d Dust left" % [kept, app.catalog.section("decorations").size(), placed, app.catalog.section("slots").size(), unaffordable, int(app.state.value.dust)])
 	print("  Keeper wardrobe: %d parts, %d locked (%s)" % [keeper_parts.size(), locked.size(), ", ".join(locked.map(func(p): return p.id))])
-	for line in events: print("  wander " + line)
 	print("  Wanderings: %d/%d finds, %d/%d Keeper colours, %d/%d familiar notes" % [app.state.value.wander.found.size(), total_points, app.state.value.wander.palettes.size(), app.wandering.data.palettes.size(), app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
+	# Creative play: draw a Keeper, hang them, give them a companion, and
+	# design a familiar look (each a handful of real taps in the Atelier).
+	var look: Dictionary = app.atelier.keepers.default_appearance()
+	look.colors.cloth_primary = [0.25, 0.55, 0.60, 1.0]
+	var drawn: Dictionary = app.atelier.save_keeper("", "Juniper", "", look)
+	taps += 12
+	tap(app.atelier.hang_portrait.bind(drawn.id, app.store.frames[0].id))
+	tap(app.atelier.set_companion.bind(drawn.id, "nyx"))
+	var design: Dictionary = app.atelier.save_design("", "Moss Button", app.atelier.registry.default_appearance())
+	taps += 10
+	tap(app.atelier.display.bind(design.id, "button"))
+	app.show_page("Home", true)
+	finish_ready()
+	finish_ready()
+	check(app.journal.record().done.size() == app.journal.data.projects.size(), "Every journal project can be finished through play")
+	for line in events: print("  " + line)
+	print("  Journal: %d/%d projects finished" % [app.journal.record().done.size(), app.journal.data.projects.size()])
 	print("  Home: %d friends revealed something by spending time with them; %d rearrangements to delight the rest" % [delighted, rearranged])
 	print("  Total taps %d" % taps)
 	print("PLAYER JOURNEY: %d checks; %d failures" % [checks, failures])

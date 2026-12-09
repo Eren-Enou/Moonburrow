@@ -66,7 +66,14 @@ func domain_checks() -> void:
 				if not wander.visible(entry.id): wander.investigate(entry.get("after", ""))
 				wander.investigate(entry.id)
 	check(state.value.wander.found.size() == all, "Every discovery is reachable with every friend home")
-	check(state.value.wander.palettes.size() == wander.data.palettes.size(), "Every colour is findable")
+	var from_finds: Array = []
+	for item in wander.data.locations:
+		for entry in item.points:
+			if entry.reward.has("palette"): from_finds.append(entry.reward.palette)
+	from_finds.sort()
+	var earned: Array = state.value.wander.palettes.duplicate()
+	earned.sort()
+	check(earned == from_finds and from_finds.size() >= 10, "Every colour given by a find is findable (the rest come from the Moon Journal)")
 	check(store.valid(state.value), "A complete record validates")
 
 func migration_checks() -> void:

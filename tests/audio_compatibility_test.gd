@@ -31,6 +31,7 @@ func _initialize() -> void:
 	expected.version = MoonState.VERSION
 	expected["atelier"] = MoonState.new().value.atelier.duplicate(true)
 	expected["wander"] = MoonWandering.empty_record()
+	expected["journal"] = MoonJournal.empty_record()
 	check(state.value == expected,"all legacy board, pantry, offerings, collection, decor, settings and progress survive")
 	check(store.save(state),"normalized old state saves successfully on next meaningful write")
 	check(FileAccess.get_file_as_string(path+".bak") == original,"backup retains exact legacy source bytes")

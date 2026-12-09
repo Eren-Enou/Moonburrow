@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "provenance": "journal-v1 · authored optional creative projects for the Moon Journal",
+  "families": {
+    "violet": "a violet or purple colour",
+    "blue": "a blue or sea-green colour",
+    "green": "a green colour",
+    "rose": "a rose or red colour",
+    "gold": "a golden or amber colour",
+    "pale": "a pale, moonlit colour",
+    "ink": "a deep, inky colour"
+  },
+  "projects": [
+    {
+      "id": "cosy_corner",
+      "name": "A Cosy Corner",
+      "icon": "res://assets/decorations/cozy_lantern-painted-v1.png",
+      "friends": 1,
+      "blurb": "Somewhere to curl up when the moon is too bright to sleep.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Something that glows",
+          "kind": "placed",
+          "category": "lighting",
+          "count": 1
+        },
+        {
+          "text": "Something soft to sit on",
+          "kind": "placed",
+          "category": "cushion",
+          "count": 1
+        },
+        {
+          "text": "A rug underfoot",
+          "kind": "placed",
+          "category": "rug",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "palette": "hearth_amber"
+      },
+      "done_text": "The corner smells faintly of toast and lantern-oil. Someone has already fallen asleep in it."
+    },
+    {
+      "id": "keeper_of_your_own",
+      "name": "A Keeper of Your Own",
+      "icon": "res://assets/decorations/crescent_mirror-painted-v1.png",
+      "friends": 1,
+      "blurb": "Draw someone to look after this place: yourself, a friend, or someone new.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Save a Keeper in the sketchbook",
+          "kind": "keepers",
+          "count": 1
+        },
+        {
+          "text": "Hang their portrait in the sanctuary",
+          "kind": "hung",
+          "count": 1
+        },
+        {
+          "text": "Give a Keeper a familiar companion",
+          "kind": "companions",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "palette": "gilded"
+      },
+      "done_text": "The burrow feels watched over now, in the nicest possible way."
+    },
+    {
+      "id": "grove_at_home",
+      "name": "Bring the Grove Home",
+      "icon": "res://assets/decorations/hanging_ivy-painted-v1.png",
+      "friends": 2,
+      "blurb": "A little of the Mosswild, indoors, where the frogs can't object.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Two woodland treasures placed at once",
+          "kind": "placed",
+          "collection": "Woodland",
+          "count": 2
+        },
+        {
+          "text": "Three things found in Mosswild Grove",
+          "kind": "finds",
+          "location": "mosswild",
+          "count": 3
+        },
+        {
+          "text": "A Keeper wearing green",
+          "kind": "keeper_color",
+          "family": "green"
+        }
+      ],
+      "reward": {
+        "palette": "fern_shadow"
+      },
+      "done_text": "Moss has begun, very politely, to grow on the bookshelf."
+    },
+    {
+      "id": "familiar_fashion",
+      "name": "Familiar Fashion",
+      "icon": "res://assets/decorations/rabbit_plush-painted-v1.png",
+      "friends": 2,
+      "blurb": "Every friend deserves a look of their own.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Design a familiar in the Atelier",
+          "kind": "designs",
+          "count": 1
+        },
+        {
+          "text": "Let a design visit the sanctuary",
+          "kind": "guests",
+          "count": 1
+        },
+        {
+          "text": "Two designs in your sketchbook",
+          "kind": "designs",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "palette": "lavender_frost"
+      },
+      "done_text": "There has been some admiring of reflections. Mostly by Selene, but still."
+    },
+    {
+      "id": "midnight_salon",
+      "name": "A Midnight Salon",
+      "icon": "res://assets/decorations/skull_candle-painted-v1.png",
+      "friends": 3,
+      "blurb": "Candles, lace and long conversations about nothing in particular.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Two Midnight treasures placed",
+          "kind": "placed",
+          "collection": "Midnight",
+          "count": 2
+        },
+        {
+          "text": "Two pieces of Gothic finery placed",
+          "kind": "placed",
+          "collection": "Gothic",
+          "count": 2
+        },
+        {
+          "text": "A Keeper dressed in deep, inky colours",
+          "kind": "keeper_color",
+          "family": "ink"
+        }
+      ],
+      "reward": {
+        "palette": "midnight_ink"
+      },
+      "done_text": "Velvet has declared the salon open. Nobody is sure what happens at a salon, but everyone is invited."
+    },
+    {
+      "id": "violet_hour",
+      "name": "The Violet Hour",
+      "icon": "res://assets/decorations/dreamcatcher-painted-v2.png",
+      "friends": 3,
+      "blurb": "That moment just after dusk when everything turns purple and quiet.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "A Keeper wearing violet",
+          "kind": "keeper_color",
+          "family": "violet"
+        },
+        {
+          "text": "Something dreamy placed",
+          "kind": "placed",
+          "collection": "Dream",
+          "count": 1
+        },
+        {
+          "text": "Something arcane placed",
+          "kind": "placed",
+          "collection": "Arcane",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "palette": "amethyst"
+      },
+      "done_text": "For a moment the whole burrow is the colour of a held breath."
+    },
+    {
+      "id": "sea_glass_study",
+      "name": "A Sea-Glass Study",
+      "icon": "res://assets/ingredients/mineral_2-painted-v1.png",
+      "friends": 3,
+      "blurb": "A collection of cool, clear things, and someone dressed to match.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Three things found at Moonwater Shallows",
+          "kind": "finds",
+          "location": "moonwater",
+          "count": 3
+        },
+        {
+          "text": "A Keeper wearing blue or sea-green",
+          "kind": "keeper_color",
+          "family": "blue"
+        },
+        {
+          "text": "A Keeper with pale, moonlit colouring",
+          "kind": "keeper_color",
+          "family": "pale"
+        }
+      ],
+      "reward": {
+        "palette": "tidepool"
+      },
+      "done_text": "Lined up on the sill, the sea-glass throws little blue moons across the floor."
+    },
+    {
+      "id": "delighted_household",
+      "name": "A Delighted Household",
+      "icon": "res://assets/decorations/velvet_cushion-painted-v1.png",
+      "friends": 4,
+      "blurb": "Learn what everyone loves, and make room for it.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Three friends delighted at once",
+          "kind": "content",
+          "count": 3
+        },
+        {
+          "text": "Notice something about four friends",
+          "kind": "notes",
+          "count": 4
+        },
+        {
+          "text": "Five friends living here",
+          "kind": "friends",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "palette": "rose_quartz"
+      },
+      "done_text": "Somebody is humming. Several somebodies, actually, slightly out of tune."
+    },
+    {
+      "id": "naturalists_notebook",
+      "name": "The Naturalist's Notebook",
+      "icon": "res://assets/decorations/spellbook_stack-painted-v1.png",
+      "friends": 5,
+      "blurb": "Every leaf, footprint and odd little glimmer, written down.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Fifteen finds anywhere on the island",
+          "kind": "finds",
+          "count": 15
+        },
+        {
+          "text": "Eight things noticed about friends",
+          "kind": "notes",
+          "count": 8
+        },
+        {
+          "text": "All eight friends welcomed home",
+          "kind": "friends",
+          "count": 8
+        }
+      ],
+      "reward": {
+        "palette": "aurora"
+      },
+      "done_text": "The notebook is full, and a little muddy, and exactly right."
+    },
+    {
+      "id": "lived_in",
+      "name": "The Whole Burrow, Lived In",
+      "icon": "res://assets/decorations/patchwork_rug-painted-v1.png",
+      "friends": 6,
+      "blurb": "Not finished, exactly. Burrows are never finished. Just properly home.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Every nook holding something",
+          "kind": "placed",
+          "count": 7
+        },
+        {
+          "text": "Five friends delighted at once",
+          "kind": "content",
+          "count": 5
+        },
+        {
+          "text": "Three Keepers in the sketchbook",
+          "kind": "keepers",
+          "count": 3
+        },
+        {
+          "text": "Five journal projects finished",
+          "kind": "projects",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "palette": "moonstone"
+      },
+      "done_text": "You stand in the doorway for a while, just looking. It is home."
+    }
+  ]
+}

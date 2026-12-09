@@ -8,6 +8,7 @@ var catalog: MoonCatalog
 var atelier := MoonAtelierCatalog.new()
 var keepers := MoonKeeperCatalog.new()
 var wandering := MoonWandering.new()
+var journal := MoonJournal.new()
 var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json")).frames
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
@@ -30,6 +31,8 @@ func valid(data: Variant) -> bool:
 func valid_version(data: Variant, version: int) -> bool:
 	if not valid_base(data, version): return false
 	if version >= 4 and not wandering.valid_record(data.get("wander")): return false
+	# The journal record is additive within v4; the earliest v4 builds lack it.
+	if version >= 4 and data.has("journal") and not journal.valid_record(data.journal): return false
 	return version == 1 or valid_atelier(data.get("atelier"), version, data.get("familiars", []))
 
 func valid_source(data: Variant) -> bool:
@@ -65,7 +68,7 @@ func valid_base(data: Variant, version: int) -> bool:
 	var defaults := MoonState.new().value
 	for key in defaults:
 		# Records added by later schemas are validated by their own rules.
-		if key == "atelier" or key == "wander": continue
+		if key in ["atelier", "wander", "journal"]: continue
 		if not data.has(key) or typeof(data[key]) != typeof(defaults[key]):
 			# JSON stores all numbers as floats.
 			if not data.has(key) or not (defaults[key] is int and (data[key] is float or data[key] is int)):
@@ -164,6 +167,7 @@ func migrated(data: Dictionary) -> Dictionary:
 	# apart from the companion record that the first v4 builds did not write.
 	if int(candidate.version) == MoonState.VERSION:
 		if not candidate.atelier.has("keeper_companions"): candidate.atelier["keeper_companions"] = {}
+		if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()
 		return candidate
 	var defaults: Dictionary = MoonState.new().value.atelier
 	if int(candidate.version) == 1:
@@ -171,6 +175,7 @@ func migrated(data: Dictionary) -> Dictionary:
 	for key in ["keeper_designs", "portrait_displays", "keeper_companions"]:
 		if not candidate.atelier.has(key): candidate.atelier[key] = defaults[key].duplicate(true)
 	if not candidate.has("wander"): candidate["wander"] = MoonWandering.empty_record()
+	if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()
 	candidate.version = MoonState.VERSION
 	return candidate
 

@@ -1,0 +1,86 @@
+class_name MoonJournalView
+extends RefCounted
+
+# The Moon Journal page: optional projects with flexible ideas. It shows what
+# is already true, never what is wrong, and finishing is always the player's
+# choice.
+
+var app
+var domain: MoonJournal
+
+func _init(host, journal: MoonJournal) -> void:
+	app = host
+	domain = journal
+
+func entry_text() -> String:
+	var ready := domain.ready_count()
+	return "Moon Journal · " + ("%d ready to finish" % ready if ready > 0 else "creative projects")
+
+func render() -> void:
+	var shown := domain.visible_projects()
+	var finished: int = domain.record().done.size()
+	app.heading("Moon Journal", "Little projects, whenever you feel like one. Finish any of them in your own way; nothing expires. %d finished." % finished)
+	# Ready first, then in progress, then finished.
+	var order := shown.duplicate()
+	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a) < rank(b))
+	for item in order: card(item)
+	var waiting: int = domain.data.projects.size() - shown.size()
+	if waiting > 0:
+		app.content.add_child(MoonUI.label("%d more pages fill in as friends arrive." % waiting, 18, Color("bfb0cc")))
+
+func rank(item: Dictionary) -> int:
+	if domain.done(item.id): return 2
+	return 0 if domain.progress(item).ready else 1
+
+func card(item: Dictionary) -> void:
+	var box := MoonUI.card(app.content)
+	box.get_parent().name = "Project_" + item.id
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	row.add_child(MoonUI.image(item.icon, Vector2(78, 78)))
+	var text := VBoxContainer.new()
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	var finished := domain.done(item.id)
+	text.add_child(MoonUI.label(item.name + ("  ✦" if finished else ""), 24, MoonUI.GOLD))
+	text.add_child(MoonUI.label(item.done_text if finished else item.blurb, 18, Color("d8cce4")))
+	var palette: Dictionary = MoonWandering.shared_data().palettes[item.reward.palette]
+	if finished:
+		var kept := MoonUI.label("Yours to keep: the Keeper colour " + str(palette.name), 17, Color("e7a3c0"))
+		kept.name = "ProjectKept_" + item.id
+		box.add_child(kept)
+		return
+	for idea in item.ideas:
+		var met := domain.met(idea)
+		var line := MoonUI.label(("✓ " if met else "○ ") + str(idea.text), 19, MoonUI.IVORY if met else Color("bfb0cc"))
+		line.name = "Idea_%s_%d" % [item.id, item.ideas.find(idea)]
+		box.add_child(line)
+	var state := domain.progress(item)
+	if state.ready:
+		var finish := MoonUI.button("Finish · earn the colour " + str(palette.name), finish_project.bind(item.id), app.store.writable)
+		finish.name = "FinishProject_" + item.id
+		box.add_child(finish)
+	else:
+		box.add_child(MoonUI.label("Any %d of these, in any way you like. A colour waits at the end." % int(item.need), 17, Color("bfb0cc")))
+
+func finish_project(id: String) -> void:
+	var result := domain.finish(id)
+	if not result.ok:
+		app.status = result.message
+		app.toast.text = result.message
+		return
+	result["cue"] = "discovery"
+	app.act(result)
+	var item := domain.project(id)
+	var box: VBoxContainer = app.dialog(item.name, "Back to the journal")
+	box.name = "ProjectDialog"
+	var art := MoonUI.image(item.icon, Vector2(0, 150))
+	box.add_child(art)
+	box.add_child(MoonUI.label(item.done_text, 21))
+	for line in result.rewards:
+		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
+		reward.name = "ProjectReward"
+		box.add_child(reward)
+	box.add_child(MoonUI.label("Try it on any Keeper in the Atelier.", 17, Color("bfb0cc")))
+	app.effects.reveal(art)

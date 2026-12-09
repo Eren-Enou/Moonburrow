@@ -45,6 +45,7 @@ func report_committed_file() -> void:
 		var legacy: Dictionary = saved.duplicate(true)
 		legacy.erase("atelier")
 		legacy.erase("wander")
+		legacy.erase("journal")
 		legacy.version = 1.0
 		event["legacy_semantic_sha256"] = JSON.stringify(legacy, "", true).sha256_text()
 		for source_version in [1, 2, 3]:

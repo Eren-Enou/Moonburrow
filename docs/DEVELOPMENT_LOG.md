@@ -1,5 +1,18 @@
 # Development log
 
+## December 8, 2026 — M3 Moon Journal
+
+Added:
+- MoonJournal (domain and validation), MoonJournalView (Journal page and finish dialog) and content/projects.json: ten projects plus ten more Keeper colours (20 in all).
+- A Home entry that shows the ready count, and a one-time status line when an action makes a project ready.
+- Back from the Journal returns Home.
+- The Keeper colour hint now mentions the journal.
+
+Tests:
+- tests/journal_test.gd (54 checks) is in run_checks.
+- save_safety_test accepts an absent journal; wander_test's colour check now covers only colours from finds.
+- The journey finishes all 10 projects: 5 during ordinary play and decorating, then 5 after drawing a Keeper with a sea-green dress, hanging her, choosing Nyx as companion and designing a familiar guest. 320 taps in total.
+
 ## December 8, 2026 — M2 Companionship
 
 Added:

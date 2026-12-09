@@ -266,7 +266,7 @@ func colors(appearance: Dictionary) -> void:
 		swatches.add_child(swatch)
 	var unfound: int = app.wandering.data.palettes.size() - app.state.value.wander.palettes.size()
 	if unfound > 0:
-		var hint := MoonUI.label("✧ %d more %s to discover while wandering the island." % [unfound, "colour" if unfound == 1 else "colours"], 17, Color("bfb0cc"))
+		var hint := MoonUI.label("✧ %d more %s to discover by wandering the island and finishing Moon Journal projects." % [unfound, "colour" if unfound == 1 else "colours"], 17, Color("bfb0cc"))
 		hint.name = "KeeperPaletteHint"
 		app.content.add_child(hint)
 	if channel in ["eye_left", "eye_right"]:

@@ -1,5 +1,8 @@
 # Known issues, limits and open gates
 
+- **Journal rewards are colours only for now.** Atmosphere (M4) and earned Keeper pieces (M5) are planned as further project rewards. The journal page has not been seen on a device.
+- **The default Keeper's dusky hair counts as both violet and ink**, so two journal ideas are met by an unchanged default Keeper. This is intentionally generous.
+
 - **Companionship is untested on the phone.** Bubble placement was checked headless at the default window size only.
 
 - **Wanderings scenes reuse three paintings** (Moonwater shows no water). They are functional until the ART_REQUESTS.md paintings exist.

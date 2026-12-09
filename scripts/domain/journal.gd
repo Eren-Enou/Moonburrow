@@ -1,0 +1,172 @@
+class_name MoonJournal
+extends RefCounted
+
+# The Moon Journal: optional creative projects. Each lists a few ideas and is
+# ready once enough of them (any of them) are true at the same time. Ideas are
+# read from the live sanctuary, never graded, and several projects can be in
+# progress at once. Finishing one keeps its reward forever, even if the room
+# is later rearranged.
+
+static var shared: Dictionary = {}
+var data: Dictionary = shared_data()
+var state: MoonState
+var catalog: MoonCatalog
+var companions: MoonCompanions
+
+const KINDS := ["placed", "keepers", "hung", "companions", "finds", "keeper_color", "designs", "guests", "content", "notes", "friends", "projects"]
+
+static func shared_data() -> Dictionary:
+	if shared.is_empty():
+		shared = JSON.parse_string(FileAccess.get_file_as_string("res://content/projects.json"))
+	return shared
+
+static func empty_record() -> Dictionary:
+	return {"done": []}
+
+func _init(s: MoonState = null, c: MoonCatalog = null, bonds: MoonCompanions = null) -> void:
+	state = s
+	catalog = c
+	companions = bonds
+
+func project(id: String) -> Dictionary:
+	for item in data.projects:
+		if item.id == id: return item
+	return {}
+
+func record() -> Dictionary:
+	if not state.value.has("journal"): state.value["journal"] = empty_record()
+	return state.value.journal
+
+func done(id: String) -> bool:
+	return id in record().done
+
+# Projects appear as friends arrive, so the journal never opens as a wall.
+func visible(item: Dictionary) -> bool:
+	return done(item.id) or state.value.familiars.size() >= int(item.get("friends", 0))
+
+func visible_projects() -> Array:
+	return data.projects.filter(visible)
+
+# Colour families are broad on purpose: "a Keeper wearing violet" accepts any
+# violet-ish hair, eye, clothing or accessory colour.
+static func family_of(color: Color) -> PackedStringArray:
+	var found := PackedStringArray()
+	var h := color.h
+	if color.v < 0.32 and color.s < 0.75: found.append("ink")
+	if color.v > 0.78 and color.s < 0.22: found.append("pale")
+	if color.s >= 0.18 and color.v >= 0.2:
+		if h >= 0.70 and h < 0.93: found.append("violet")
+		elif h >= 0.45 and h < 0.70: found.append("blue")
+		elif h >= 0.18 and h < 0.45: found.append("green")
+		elif h >= 0.06 and h < 0.18: found.append("gold")
+		else: found.append("rose")
+	return found
+
+func keeper_wears(family: String) -> bool:
+	for keeper in state.value.atelier.keeper_designs:
+		var colors: Dictionary = keeper.appearance.get("colors", {})
+		for channel in colors:
+			# Skin is never a costume choice; every other colour counts.
+			if channel == "skin": continue
+			var rgba: Array = colors[channel]
+			if family in family_of(Color(rgba[0], rgba[1], rgba[2], rgba[3])): return true
+	return false
+
+func placed_count(idea: Dictionary) -> int:
+	var total := 0
+	for slot in state.value.placements:
+		var decor := catalog.find_entry("decorations", state.value.placements[slot])
+		if idea.has("category") and decor.category != idea.category: continue
+		if idea.has("collection") and decor.collection != idea.collection: continue
+		total += 1
+	return total
+
+func finds_count(location: String) -> int:
+	var total := 0
+	for place in MoonWandering.shared_data().locations:
+		if not location.is_empty() and place.id != location: continue
+		for entry in place.points:
+			if entry.id in state.value.wander.found: total += 1
+	return total
+
+func met(idea: Dictionary) -> bool:
+	var count := int(idea.get("count", 1))
+	var atelier: Dictionary = state.value.atelier
+	match str(idea.kind):
+		"placed": return placed_count(idea) >= count
+		"keepers": return atelier.keeper_designs.size() >= count
+		"hung": return atelier.portrait_displays.size() >= count
+		"companions": return atelier.get("keeper_companions", {}).size() >= count
+		"finds": return finds_count(idea.get("location", "")) >= count
+		"keeper_color": return keeper_wears(idea.family)
+		"designs": return atelier.designs.size() >= count
+		"guests": return atelier.displays.size() >= count
+		"content": return state.value.familiars.filter(func(id: String) -> bool: return companions.content(id)).size() >= count
+		"notes": return state.value.wander.notes.size() >= count
+		"friends": return state.value.familiars.size() >= count
+		"projects": return record().done.size() >= count
+	return false
+
+func progress(item: Dictionary) -> Dictionary:
+	var hits := 0
+	for idea in item.ideas:
+		if met(idea): hits += 1
+	return {"met": hits, "need": int(item.need), "ready": not done(item.id) and hits >= int(item.need)}
+
+func ready_count() -> int:
+	return visible_projects().filter(func(item: Dictionary) -> bool: return progress(item).ready).size()
+
+# Applies the reward once. The caller saves.
+func finish(id: String) -> Dictionary:
+	var item := project(id)
+	if item.is_empty() or not visible(item): return {"ok": false, "message": "That page of the journal is still blank."}
+	if done(id): return {"ok": false, "message": "You finished this one already. It is yours to keep."}
+	if not progress(item).ready: return {"ok": false, "message": "Not quite yet. Any %d of these ideas will do, in any way you like." % int(item.need)}
+	record().done.append(id)
+	var gained := PackedStringArray()
+	var palette: String = item.reward.get("palette", "")
+	if not palette.is_empty() and palette not in state.value.wander.palettes:
+		state.value.wander.palettes.append(palette)
+		gained.append("A new Keeper colour: " + MoonWandering.shared_data().palettes[palette].name)
+	return {"ok": true, "message": item.name + " — finished.", "text": item.done_text, "rewards": gained}
+
+func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var ids: Array = []
+	var place_ids: Array = wandering.data.locations.map(func(place: Dictionary) -> String: return place.id)
+	var collections: Array = []
+	var categories: Array = []
+	for decor in cat.section("decorations"):
+		if decor.collection not in collections: collections.append(decor.collection)
+		if decor.category not in categories: categories.append(decor.category)
+	for item in data.projects:
+		if item.id in ids: errors.append("Duplicate project: " + item.id)
+		ids.append(item.id)
+		if not ResourceLoader.exists(item.icon): errors.append("Missing project icon: " + item.id)
+		if int(item.need) < 1 or int(item.need) > item.ideas.size(): errors.append("Need must be between 1 and the number of ideas: " + item.id)
+		var palette: String = item.get("reward", {}).get("palette", "")
+		if palette.is_empty() or not wandering.data.palettes.has(palette): errors.append("Project without a known colour reward: " + item.id)
+		for idea in item.ideas:
+			if idea.kind not in KINDS: errors.append("Unknown idea kind: " + item.id)
+			if idea.has("collection") and idea.collection not in collections: errors.append("Unknown collection: " + item.id)
+			if idea.has("category") and idea.category not in categories: errors.append("Unknown category: " + item.id)
+			if idea.has("location") and idea.location not in place_ids: errors.append("Unknown place: " + item.id)
+			if idea.kind == "keeper_color" and not data.families.has(idea.get("family", "")): errors.append("Unknown colour family: " + item.id)
+	# A palette is earned in exactly one way: a find or a project.
+	var sources: Array = []
+	for place in wandering.data.locations:
+		for entry in place.points:
+			if entry.get("reward", {}).has("palette"): sources.append(entry.reward.palette)
+	for item in data.projects: sources.append(item.get("reward", {}).get("palette", ""))
+	for id in wandering.data.palettes:
+		if sources.count(id) != 1: errors.append("Palette must have exactly one source: " + id)
+	return errors
+
+# Save validation for the v4 "journal" record (absent in early v4 documents).
+func valid_record(value: Variant) -> bool:
+	if not value is Dictionary or value.size() != 1 or not value.get("done") is Array: return false
+	var seen: Array = []
+	for id in value.done:
+		if not id is String or id in seen or project(id).is_empty(): return false
+		seen.append(id)
+	return true

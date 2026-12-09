@@ -1,5 +1,14 @@
 # Consequential decisions
 
+## 2026-12-08 — Moon Journal projects (Claude, creative-sanctuary /goal)
+
+- Projects live in content/projects.json. Each lists ideas of generic kinds: placed decor by category or collection, Keepers, hung portraits, companions, finds, Keeper colour families, animal designs, guests, contented friends, notes, friends and finished projects.
+- A project is ready when `need` of its ideas are true at once, and `need` is always fewer than the number of ideas, so each can be finished more than one way.
+- Ideas show ✓ or ○ with no scores or failure wording.
+- Finishing is a tap. The reward is a Keeper colour from the shared palette registry, and the content validator requires every colour to have exactly one source (a find or a project).
+- Colour families are broad HSV bands over every Keeper colour except skin. Skin is never treated as a costume choice, and no realistic skin tone is gated; the only earned skin colours are fantasy ones.
+- The `journal` record (`{done: []}`) is additive within v4, like `keeper_companions`. It is optional at validation, added in memory on load, and finished projects stay finished whatever changes later.
+
 ## 2026-12-08 — Familiar companionship without upkeep (Claude, creative-sanctuary /goal)
 
 - Each familiar loves one collection, category or piece, in content/companions.json.
