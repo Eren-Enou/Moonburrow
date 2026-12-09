@@ -121,6 +121,59 @@ func run_smoke_test() -> void:
 	print("PACKAGED SMOKE: catalogue, save schema, fonts, art, audio and main scene loaded")
 	await exit_game()
 
+# The on-screen keyboard covers the bottom of the screen; Godot does not
+# resize the viewport for it. When it opens, or focus moves, with a text
+# field focused inside a scroller, scroll that field into the space above
+# it, with room added at the end of the list so the last fields can rise
+# too. Only on a change, so the player can still scroll freely meanwhile.
+var keyboard_pixels := 0
+var keyboard_focus: Control
+var keyboard_room: Control
+
+var keyboard_supported := DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD)
+
+func _process(_delta: float) -> void:
+	if not keyboard_supported: return
+	var pixels := DisplayServer.virtual_keyboard_get_height()
+	var focus := get_viewport().gui_get_focus_owner()
+	if pixels == keyboard_pixels and focus == keyboard_focus: return
+	keyboard_pixels = pixels
+	keyboard_focus = focus
+	var visible := get_viewport().get_visible_rect().size.y
+	var window := float(DisplayServer.window_get_size().y)
+	lift_above_keyboard(visible - pixels * visible / window if pixels > 0 and window > 0 else INF)
+
+func lift_above_keyboard(keyboard_top: float) -> void:
+	var field := get_viewport().gui_get_focus_owner()
+	var scroller: Node = field
+	while scroller and not scroller is ScrollContainer: scroller = scroller.get_parent()
+	var list: Node = scroller.get_child(0) if scroller and scroller.get_child_count() else null
+	while list and not list is VBoxContainer: list = list.get_child(0) if list.get_child_count() else null
+	var area := (scroller as Control).get_global_rect() if scroller else Rect2()
+	var overlap := area.end.y - keyboard_top
+	if not (field is LineEdit or field is TextEdit) or list == null or overlap <= 0:
+		if is_instance_valid(keyboard_room): keyboard_room.get_parent().remove_child(keyboard_room); keyboard_room.queue_free()
+		keyboard_room = null
+		return
+	if is_instance_valid(keyboard_room) and keyboard_room.get_parent() != list:
+		keyboard_room.get_parent().remove_child(keyboard_room); keyboard_room.queue_free()
+	if not is_instance_valid(keyboard_room):
+		keyboard_room = Control.new()
+		keyboard_room.name = "KeyboardRoom"
+		keyboard_room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		list.add_child(keyboard_room)
+	list.move_child(keyboard_room, -1)
+	keyboard_room.custom_minimum_size.y = overlap
+	for frame in 2: await get_tree().process_frame
+	if not is_instance_valid(field) or not is_instance_valid(scroller) or not field.is_visible_in_tree(): return
+	var rect := field.get_global_rect()
+	var low := area.position.y + 8
+	var high := keyboard_top - 12
+	var shift := 0.0
+	if rect.end.y > high: shift = rect.end.y - high
+	if rect.position.y - shift < low: shift = rect.position.y - low
+	(scroller as ScrollContainer).scroll_vertical += int(ceil(shift)) if shift > 0 else int(floor(shift))
+
 func _notification(what: int) -> void:
 	if not is_node_ready():
 		return

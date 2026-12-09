@@ -140,6 +140,31 @@ func ui_checks() -> void:
 	pronouns_field.text = "they/them"
 	pronouns_field.text_changed.emit(pronouns_field.text)
 	check(view.draft.dirty(), "Typing details makes the sketch unsaved")
+	# The on-screen keyboard (a stand-in top edge here) never hides the field
+	# being typed in, and the player can still scroll while it is open.
+	var keyboard_top := app.get_viewport().get_visible_rect().size.y * 0.55
+	app.scroll.scroll_vertical = 0
+	await frame()
+	var notes_field := app.content.find_child("KeeperNotes", true, false) as Control
+	check(notes_field.get_global_rect().end.y > keyboard_top, "Notes start where the keyboard would cover them")
+	for field_name in ["KeeperName", "KeeperIdentity_pronouns", "KeeperNotes"]:
+		var field := app.content.find_child(field_name, true, false) as Control
+		app.scroll.scroll_vertical = 0
+		field.grab_focus()
+		await frame()
+		await app.lift_above_keyboard(keyboard_top)
+		await frame()
+		var rect := field.get_global_rect()
+		check(rect.end.y <= keyboard_top - 11 and rect.position.y >= app.scroll.get_global_rect().position.y, "%s rises above the keyboard" % field_name)
+	check(app.content.find_child("KeyboardRoom", true, false) != null, "Room is added beneath the last fields")
+	app.scroll.scroll_vertical = 0
+	await frame()
+	await frame()
+	check(app.scroll.scroll_vertical == 0, "The player can still scroll while the keyboard is open")
+	app.lift_above_keyboard(INF)
+	await frame()
+	check(app.content.find_child("KeyboardRoom", true, false) == null, "The room goes when the keyboard closes")
+	notes_field.release_focus()
 	view.save()
 	await frame()
 	var saved: Dictionary = app.atelier.keeper(ids[2])
