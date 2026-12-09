@@ -1,5 +1,15 @@
 # Development log
 
+## December 9, 2026 — Adventure readiness: Button's approved tale, Keepers in tales, Hex's cauldron
+
+- **Keepers in tales** (`0eebdc0`): a `keeper` stage; the Keeper is kept as they were when chosen, so later edits or removal never break a memory. Options and tradeoffs: TALE_KEEPER_MEMORY.md.
+- **Hex** (`93689d1`): a practice cauldron on the finished tale; 27 mixtures, 12 with a small extra effect. Data-driven (`practice`, scene `effects`), so other tales can use it.
+- **Button** (`cc979cd`): the approved narrative. The treat really shared is recorded, so no line names one that was not. Retired stages, answers, options and colours still load and draw.
+- **Morel** (`daa573e`): the `grown` condition. The other four briefs need no engine work, apart from Cinder's optional treat if it is wanted.
+- **Portrait export** (`3fcad1e`): Godot's Android file picker was considered and rejected: in 4.5 it turns the chosen document into a path, deletes the document, and fails where no path exists. Writing one new file to Pictures or Downloads needs no permission on Android 11+. The file is read back before it is called saved. Not yet proven on the phone.
+- **Candidate check** (`3fcad1e`): it reported 83 missing makeup files for B3h because it never looked for makeup in the extracted folder. Fixed and tested; the real result is 0.
+- **Playtest 33 and 34** built; only 33 is installed, and neither has been walked (the phone left the network).
+
 ## December 9, 2026 — Keeper gallery, identity details and the Wanderings paintings
 
 - **Identity** (`b47c302`): an optional title and pronouns for each Keeper, in the Name tab under "About them" ("only for you"). Trimmed, one line, 40 and 24 characters; empty fields are dropped. Saved as an optional `identity` on the Keeper record (still save v5). Duplicate keeps it; old drafts recover without it.

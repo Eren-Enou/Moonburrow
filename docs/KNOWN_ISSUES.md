@@ -1,14 +1,18 @@
 # Known issues, limits and open gates
 
+- **Playtest 33 and 34 have not been walked on the phone** (Dec 9; it left the network after 33 installed). Button's approved tale, the Keeper stage, Hex's cauldron and the portrait export rest on headless tests only. Steps: AGENT_HANDOFF.md.
+- **"Save as a picture" is unproven on Android.** Drawing and writing are tested separately on the host; the phone decides whether it stays. It is expected to need Android 11 or later; an older phone is told kindly that it could not save.
+- **Button's table art is placeholder.** The teapot crowds the centrepiece, and the celestial set is hard to see on midnight blue (docs/art-review/button-table-27-placeholder.png). BUTTON_ART_SPEC.md asks the painted set to avoid both.
+
 - **Fixed in playtest 32: the on-screen keyboard covered the Atelier's text fields.** The focused field in any scrolling page or dialog is now raised above the keyboard. Verified on the phone for Title and Notes; dialog fields (outfit rename) use the same code but were not checked on the phone.
-- **Keeper identity is free text, only for the player.** No pronoun list, no use in other text, no length beyond 40/24 characters. **There is no export** of a Keeper portrait (optional in the goal; not built).
+- **Keeper identity is free text, only for the player.** No pronoun list, no use in other text, no length beyond 40/24 characters. The saved picture's file name uses the Keeper's name (plain letters and digits only).
 - **The Wanderings paintings (Dec 9) are integrated, not approved.** Mosswild, Moonwater, Starfall and eight find icons came from the developer's art inbox with no recorded prompts (ASSET_MANIFEST.md). `water_otherside` and `star_second_stone` still use stand-in icons. The pond icon shows one reflection where the text speaks of two.
 - **Playtest builds stage Git-tracked files only.** New assets must be added to Git before `BuildPlaytest`, or the build mixes content with missing files (playtest 30). The game then refuses the content and shows a blank screen.
 - **Familiar Tales (Dec 9) are verified headless, and Button's rebuilt tale was played end to end on the phone by automated taps** (playtest 25–27: conversation, interruption, arrangement and its restoration, ending, memory, afterwords; ANDROID_QA.md). No human has judged the writing, pacing or enjoyment.
-- **Button's new text and the table art are provisional placeholders** written and drawn by Claude (`"status": "provisional…"` in content/tales.json; assets/tales/placeholder/README.md). The developer's narrative and approved art replace them. On the midnight cloth, the placeholder moon pot is hard to see.
-- **Hex's and Velvet's tales are unchanged.** Proposals only, in TALE_REVIEW_HEX_VELVET.md, awaiting the developer.
+- **Superseded Dec 9 for the text (the approved narrative is in). Button's earlier text and the table art were provisional placeholders** written and drawn by Claude (`"status": "provisional…"` in content/tales.json; assets/tales/placeholder/README.md). The developer's narrative and approved art replace them. On the midnight cloth, the placeholder moon pot is hard to see.
+- **Hex's and Velvet's narratives are unchanged**, apart from Hex's practice cauldron and Velvet's guest stage (a technical reference whose words need review). The narrative proposals are in TALE_REVIEW_HEX_VELVET.md, awaiting the developer.
 - **Tale framework limits** (TALE_AUTHORING.md, "Current limitations"): one test per line; answers change lines, not the order of parts; scenes are fixed categories of full-frame layers, with no free placement. In the journey bot, Velvet's tale takes 292 taps from beginning to end, mostly waiting on the bot's own unrelated progress.
-- **Only three familiars have a tale.** Briefs for the other five are in TALE_BRIEFS.md; Morel's needs a new condition kind.
+- **Only three familiars have a tale.** Briefs for the other five are in TALE_BRIEFS.md; Morel's new condition (`grown`) is in; none is written.
 - **Makeup has no live styles.** The system, save field (v5) and editor are built and validated with synthetic stand-ins. Players see nothing until painted makeup is approved and added to the catalogue (ART_COORDINATION.md).
 - **Neon Menagerie is still the only collection without an early look** (route_probe).
 - **Older builds cannot open a v5 save.** Playtest 23 and earlier refuse it, rather than misreading it. That is intended; the original main app is never given a v5 save.

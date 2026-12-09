@@ -84,6 +84,23 @@ The proposal's semantics are accepted. Painted makeup plugs in as catalogue data
 
 **On the phone:** the playtest app's Art swap rehearsal now shows three dye samples (mask/split, no mask/split, solid) in pure red and blue. Their measured colours are in ANDROID_QA.md, which records whether the phone's GPU reads the weights as numbers.
 
+### Checked against the art branch at `bc04989` (B3h, December 9)
+
+Codex's handoff says B3h is a review package, **not** a drop-in catalogue, and that the next step is the developer's cosmetic-compatibility review. Checked read only: `styles/catalog.json` with its `cosmetics` replaced by `styles/cosmetics-library.json`, and every file extracted outside the project.
+
+| Criterion | Result |
+|---|---|
+| **Makeup library against the live contract** | **Fits.** 5 kinds, orders, colours, the nine eye fits and twelve lipstick masks validate (C3); every makeup file is present, registered and grayscale (C4) |
+| C1 Fields the app reads | Fail: `adaptive_art` (8 layers), `eye_variants` (3), `opacity_control` (5). These are the prototype fields Codex's note describes. They must be resolved offline before an integration export |
+| C2 Replacement | Fail: the same 12 shipped IDs are missing |
+| C6 Saved looks | Fail: the live default, 13 wardrobe looks and 6 review looks, all because of those IDs |
+| C9 Memory | Pass: at most 32 files for one Keeper, including one of every makeup kind |
+| C5, C7, C8, C10 | Not run: they need the art inside the project |
+
+An early run listed 83 missing makeup files. That was an error in the app's checker, now fixed; **no action for Codex**. Shadow at order 71.5 is accepted: orders are data.
+
+**Open:** the developer's approval of the painted makeup. After it, the makeup alone still cannot go live: it is fitted to B3h's eyes and mouths, so it ships with the painted faces, not onto the Pilot v1 placeholders.
+
 ## Open: needs the developer or a joint decision
 
 1. **The 12 missing IDs.** The front and fringe IDs matter most: every saved Keeper made from the default wears `fringe_wisps` (and the default `front_parted`, which B3f now has). Options:

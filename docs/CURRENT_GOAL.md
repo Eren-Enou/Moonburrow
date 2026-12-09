@@ -100,8 +100,16 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - M7, Keeper identity and gallery (b47c302, cb41492, 1ff6cf3): optional title and pronouns, a full-screen viewer and gallery. Export not built (optional). keeper_gallery_test 40; walked on the phone (playtest 28–31). **No human evidence yet.**
   - Art: the developer's inbox delivery is integrated as provisional (e3d4d72): Mosswild, Moonwater and Starfall paintings, five finale and three secret icons. Placement re-checked, phone-verified on playtest 31. Not approved.
   - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; art approval, and the two missing secret icons. (The keyboard covering Atelier fields is fixed in cbf5012, playtest 32.)
+- [ ] **Adventure content readiness and creative integration** (eighth /goal, Dec 9). Commits 0eebdc0, 93689d1, cc979cd, daa573e, 3fcad1e.
+  - [x] A tale can bring a Keeper: `keeper` stage, remembered as they were, in the ending and memory (TALE_KEEPER_MEMORY.md).
+  - [x] Hex's practice cauldron: every combination works, nothing scored or saved.
+  - [x] Button's **approved** narrative, five acts, with older records still loading (docs/tales/BUTTON_IMPLEMENTATION_NOTES.md). Table art is still placeholder; BUTTON_ART_SPEC.md answers the art workspace.
+  - [x] Readiness of Morel, Wisp, Selene, Cinder and Nyx; Morel's `grown` condition (docs/tales/ADVENTURE_READINESS.md). Narratives not written.
+  - [x] Codex's B3h candidate checked read only; not integrated (ART_COORDINATION.md).
+  - [ ] Keeper portrait export: built and host-tested; **kept only if the phone check passes**.
+  - [ ] Phone verification and the presentation review at real size (playtest 33 and 34; the phone was unreachable; steps in AGENT_HANDOFF.md).
 - [ ] **Next:**
-  - a human playtest with playtest 32 (PLAYTEST_GUIDE.md);
+  - a human playtest with playtest 34, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 32);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);

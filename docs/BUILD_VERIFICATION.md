@@ -26,6 +26,10 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-25.apk | 67,208,428 | 6ce7dac0e84071f869ed6b72b1aa195cd80412cf5f05e527d1f35c2b46dfc648 |
 | build/release-qa/moonburrow-0.3.0-playtest-26.apk | 67,208,428 | 31b3de258eab25869dd22fcc9bed98c68676ea50678743e9f81ed8b0cdd20e79 |
 | build/release-qa/moonburrow-0.3.0-playtest-27.apk | 67,208,428 | 450baec918265ce8ed0ae888c1309721cbae3acb0e0cf28c6135027ae3ab2637 |
+| build/release-qa/moonburrow-0.3.0-playtest-33.apk | 75,339,149 | 2ddf2bbf850b2c9a360347b37df366af7dce3c3080c28bd4b3bc33a5e98d50d6 |
+| build/release-qa/moonburrow-0.3.0-playtest-34.apk | 75,343,416 | 82d60cd27bcd17661adc93effa1e23b6751c242b431993ea2386dffb62508dca |
+
+**Playtest 33** is from source `daa573e` (Button's approved tale, Keepers in tales, Hex's cauldron). Permanent certificate; installed as a same-key update with the main save byte-equal and the QA app unchanged. Only its chooser has been seen. **Playtest 34** is from source `3fcad1e` (portrait export, the full tale rehearsal). Built with the same certificate; **not installed yet**.
 
 Playtest 20 is from source 8c62274 and playtest 21 from 16318c5 (the Living World cycle); both have the permanent certificate and passed the same build checks. Each installed as a same-key update with the main save byte-equal and the QA app unchanged. 20 passed the real-tap walk in ANDROID_QA.md. On 21, the centred reward moment with its title and the Art swap rehearsal screen (verdict "no gaps", every look, both error cases) were verified on the phone. Playtest 22 is from source 37f5961 (pre-art stabilisation). The two-tap profile reset was verified on it, and the Keeper creator audit (KEEPER_CREATOR_AUDIT.md) was walked on it.
 
