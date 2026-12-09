@@ -57,11 +57,11 @@ func _ready() -> void:
 	large.name = "PlaytestLargeCatalog"
 	large.custom_minimum_size.y = 56
 	chooser.add_child(large)
-	var tale := MoonUI.button("Tale rehearsal · Button's table", tale_rehearsal)
+	var tale := MoonUI.button("Tale rehearsal · Button's table" + (" · continue" if FileAccess.file_exists(TALE) and not tale_finished(TALE) else ""), tale_rehearsal)
 	tale.name = "PlaytestTale"
 	tale.custom_minimum_size.y = 56
 	chooser.add_child(tale)
-	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's tale begun at the table. Each starts from its own copy of the established sanctuary.", 17, Color("bfb0cc")))
+	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's tale at the table, kept until finished. Each uses its own copy of the established sanctuary.", 17, Color("bfb0cc")))
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -89,9 +89,14 @@ func open(path: String) -> void:
 
 # Tale check on the phone: the established sanctuary (all eight friends, so
 # every cameo shows), copied afresh into its own save, with Button's tale
-# begun at the table and "tea" answered, as a player would have it.
+# begun at the table and "tea" answered, as a player would have it. An
+# unfinished rehearsal continues where it was left (to check restoration
+# after closing the app); a finished one begins again.
 func tale_rehearsal() -> void:
 	print("PLAYTEST_TALE")
+	if FileAccess.file_exists(TALE) and not tale_finished(TALE):
+		open(TALE)
+		return
 	var seed := FileAccess.get_file_as_string(SEED)
 	if seed.is_empty():
 		push_error("Playtest seed is missing")
@@ -105,6 +110,11 @@ func tale_rehearsal() -> void:
 	app.tales.record().active["button_table"] = {"stage": "the_table", "picks": {"table_for": "tea"}}
 	app.store.save(app.state)
 	app.show_page("Journal", true)
+
+static func tale_finished(path: String) -> bool:
+	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not saved is Dictionary: return true
+	return saved.get("tales", {}).get("done", {}).has("button_table")
 
 # Scale measurement on the phone (M4): the established sanctuary, copied
 # afresh into its own save, with an in-memory catalogue of ten copies of

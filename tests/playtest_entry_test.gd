@@ -54,6 +54,14 @@ func run() -> void:
 	wide = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
 	check(wide.is_empty(), "Nothing in the rehearsal runs past the screen edge: " + str(wide.slice(0, 3).map(func(node: Node) -> String: return str(node.name))))
 	check(DirAccess.get_files_at("user://").size() == before, "The rehearsal writes nothing")
+	# The tale rehearsal continues until Button's tale is finished.
+	var probe := "user://playtest-tale-probe.json"
+	for case in [[{"tales": {"active": {"button_table": {"stage": "the_table", "picks": {}}}, "done": {}}}, false], [{"tales": {"active": {}, "done": {"button_table": {"picks": {}}}}}, true], ["not a save", true]]:
+		var probe_file := FileAccess.open(probe, FileAccess.WRITE)
+		probe_file.store_string(JSON.stringify(case[0]))
+		probe_file.close()
+		check(entry.tale_finished(probe) == case[1], "Tale rehearsal sees finished = %s" % case[1])
+	DirAccess.remove_absolute(probe)
 	# Restarting clears one profile and its sidecars, and nothing else.
 	var folder := "user://playtest-reset-check"
 	DirAccess.make_dir_recursive_absolute(folder)
