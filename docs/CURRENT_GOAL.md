@@ -54,7 +54,18 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - Looks still to find can be previewed on your own Keeper and followed from there; project rewards show the colour on your Keeper.
   - Painted-art integration prep without integrating art: KEEPER_ART_INTEGRATION.md, stricter replacement check, swap rehearsal test, rejected v2 pilot excluded from exports.
   - Isolated **playtest app** (`org.moonburrow.sanctuary.playtest`) with Fresh and Established sanctuaries, installed on the Moto G; see PLAYTEST_GUIDE.md.
-- [ ] **Next:** a human playtest with the playtest app (PLAYTEST_GUIDE.md), then polish from what it shows, within the Dec 20 freeze.
+- [x] **Living magical world, creative depth and release foundation** (third /goal, Dec 8). Commits 2c8b0d4, 8c62274, 16318c5 and the docs checkpoint.
+  - Identity: WORLD_GUIDE.md (the island, the Keeper, the familiars' voices, writing rules) and COLLECTIONS.md (eight collection identities and future art briefs). The island's story now closes once all five pages are found.
+  - Living sanctuary: a welcome home once per session that notices accomplishments. Up to three unprompted lines while you linger. Each familiar reacts to particular treasures, finds and friends (66 new lines). No needs, decay, timers or obligations.
+  - Exploration: five clue-led secrets, one per place, that point across places or to a light at home. Three new colours. "Colours remembered here" on each place.
+  - Aspirations: six longer dreams in the journal (any two of several ideas, never one exact look). Six colours, one per thinner collection.
+  - Expression: Compare the lights; whose favourite a treasure is; who it delighted; treasures out and put away.
+  - Interface: reward and story moments centred as one piece; compact buttons at 56 px. interface_polish_test sweeps every screen for touch targets, contrast and centring.
+  - Progression: route_probe.gd and PLAYER_JOURNEY_AUDIT section 5; proposals separated into PROGRESSION_PROPOSALS.md.
+  - Phone: playtest 20, real taps across every new feature (ANDROID_QA.md). One defect found and fixed ("Next" pointed at the farthest colour). Performance measured; no caching warranted.
+  - Art readiness: a stricter replacement check (colour channels, hair patterns), visible-but-safe compositor fallbacks, and an Art swap rehearsal screen in the playtest app.
+  - Release: RELEASE_PREPARATION.md, including the open blockers (portable key backup, the debug-signed main install).
+- [ ] **Next:** a human playtest with playtest 21 (PLAYTEST_GUIDE.md); the portable signing backup (developer); Pilot v3 review; then polish from what they show, within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.
 

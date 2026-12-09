@@ -1,6 +1,22 @@
 # Agent handoff — Moonburrow
 
-## Depth and player experience checkpoint — December 8, 2026 (latest)
+## Living World checkpoint — December 8, 2026 (latest)
+
+Branch feat/keepers-atelier, commits 2c8b0d4, 8c62274, 16318c5 and the docs commit after them, all pushed. The full `tools/run_checks.ps1` passes. New tests: living_sanctuary, aspirations, sanctuary_expression, interface_polish and route_probe; keeper_integration and playtest_entry were extended. What changed is listed in CURRENT_GOAL.md (third /goal).
+
+**Phone (Moto G).** Playtest 21 is installed (`org.moonburrow.sanctuary.playtest`, SHA-256 1f1acaab…f237, source 16318c5) as a same-key update over 20. The main app (complete 0.1.13 v1 save, byte-equal at every install) and QA24 are untouched. ANDROID_QA.md has the real-tap results and the performance measurements. The playtest saves now hold test actions: Cosy Corner and Violet Hour finished, a Keeper, the curtain placed, deep night, Button's treat story, candle stubs found and a fresh Celestial start. Restart either sanctuary from the chooser for a clean human session.
+
+**For the art workstream (Codex): contract tightened.** `MoonKeeperPackCheck.check_replacement` now also refuses a replacement that drops a colour channel or a hair-pattern layer from a shipped part (KEEPER_ART_INTEGRATION.md §1). Pilot v3 pieces replacing shipped IDs must keep those; new IDs are unaffected. No shipped content changed.
+
+**Open, needing the developer:**
+- the portable signing backup (RELEASE_SIGNING.md; never run);
+- how the gift reaches the Moto G's debug-signed main install (RELEASE_PREPARATION.md §3);
+- Pilot v3 art review;
+- a human playtest of playtest 21 (PLAYTEST_GUIDE.md).
+
+**Next for an agent:** polish from the playtest; the art swap once art is approved (KEEPER_ART_INTEGRATION.md §6); ART_REQUESTS for secret icons; proposals in PROGRESSION_PROPOSALS.md only on the developer's word.
+
+## Depth and player experience checkpoint — December 8, 2026
 
 Branch feat/keepers-atelier; see CURRENT_GOAL.md for what changed and PLAYER_JOURNEY_AUDIT.md for why. The full `tools/run_checks.ps1` passes. New tests: ideas_test, familiar_depth_test, exploration_depth_test, collection_preview_test, keeper_integration_test and playtest_entry_test, plus a host test for playtest staging.
 

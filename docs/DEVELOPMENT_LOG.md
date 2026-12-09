@@ -1,5 +1,17 @@
 # Development log
 
+## December 8, 2026 — Living magical world, creative depth and release foundation
+
+- **Identity:** WORLD_GUIDE.md and COLLECTIONS.md; the island's story now closes by handing the player the blank line in the ruins' stone.
+- **Living sanctuary:** a once-per-session welcome that recognises accomplishments; up to three unprompted lines while you linger; each familiar's own reactions to treasures, finds and friends. Words only: nothing saved, owed or timed.
+- **Exploration:** five secrets with clues, one per place, gated by finds elsewhere or a light at home. Three colours. "Colours remembered here."
+- **Aspirations:** six longer dreams (any two ideas), each with one colour.
+- **Expression:** Compare the lights, favourites and delight when placing, and the treasure tally.
+- **Interface:** centred reward moments and 56 px compact buttons; a sweep test of every screen.
+- **Phone:** playtest 20 and 21; one defect found ("Next" pointed at the farthest colour) and fixed; performance measured (ANDROID_QA.md).
+- **Art readiness:** colour-channel and hair-pattern preservation in the replacement check; visible fallbacks; an on-phone rehearsal screen.
+- **Release:** RELEASE_PREPARATION.md.
+
 ## December 8, 2026 — Depth, progression and player experience
 
 Audit first (PLAYER_JOURNEY_AUDIT.md): the board and Dust lost their purpose after Nyx; Home had no next objective; exploration was a list; collections were passive; the opening had friction; reward pop-ups were half empty; familiar lines repeated.

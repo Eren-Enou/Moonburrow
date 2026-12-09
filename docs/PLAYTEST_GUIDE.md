@@ -10,6 +10,7 @@ Automated runs show that everything is reachable. They cannot show whether it is
   - **Fresh start**: a brand-new player, from the opening scene.
   - **Established sanctuary**: a finished original game (all eight friends home, every original decoration). On first open it migrates, exactly as the gift recipient's real save will, then meets the Creative Sanctuary features for the first time.
 - Close the app (swipe it away) to return to the chooser. "Restart the … sanctuary" deletes only that playtest save, inside this app.
+- **Art swap rehearsal** (from playtest 21) is a developer check, not part of the game. It draws every wardrobe look through a stand-in repaint and shows how drawing errors look. It saves nothing.
 
 ## Building and installing (agent or developer)
 
@@ -66,7 +67,7 @@ Write down what happens, not what you think it means. These questions are prompt
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- Phone validation covered the chooser, both sanctuaries opening, and the save and package isolation. It did not cover a full human session; that is what this build is for.
+- Phone validation (playtest 20 and 21) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 
 ## Earlier: the 0.1.8 Windows alpha playtest (historical)
 

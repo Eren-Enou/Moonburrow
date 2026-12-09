@@ -1,5 +1,43 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 8 — Living World cycle on Moto G (playtest 20)
+
+**Build.** Playtest 20 (`org.moonburrow.sanctuary.playtest`, 0.3.0 code 20) from source `8c62274`, SHA-256 `e719a0c5…dd54`, permanent certificate. Installed over playtest 19 as a same-key update. The tool reported the main save byte-equal and the QA app unchanged. The established playtest save from 19 survived the update.
+
+**Verified with real taps** (captures in `.tools/android-playtest/p20/`, ignored):
+
+| Feature | Result |
+|---|---|
+| Welcome home | Button's all-friends line appears inside the room, about 0.6 s after Home opens. |
+| Ambient line | Wisp spoke unprompted after resume, inside the room. |
+| Longer dreams | Own section at the end of the journal; ideas readable at phone width. |
+| Reward moment | Finishing A Cosy Corner: content centred. The title was still stranded at the top; fixed after this build (title now in the centred group). |
+| Decor tally | Showed 18 kept, 7 out, 11 put away, then updated to 8 out and 10 put away after placing. |
+| Nook admirers and delight | "♥ A favourite of Velvet." Placing it: "Velvet is delighted." A double space and the "X and Y and Z" lists were fixed after this build. |
+| Compare the lights | Moonlit, then Deep night, with who loves each. "Use this light" saved; Home re-lit; deep night survived restart. |
+| Ideas tap-through | "5 glimmers are waiting at Moon Altar Ruins" opened the ruins; the secret's clue shows. |
+| Find moment | Candle stubs: centred, colour swatch shown. |
+| Treat share and story | Gathered and merged on the board, stored, brewed, shared with Button. The story dialog showed the note. After a full restart the note is on Button's Grimoire page. (Repeat sharing gives no second note: domain-tested, not repeated on the phone, as it needs another brew.) |
+| Follow and unfollow | Velvet Reverie: "✓ Following", then "No longer following". Collection identity lines show. **Defect found:** "Next" suggested the farthest colour. Fixed in 16318c5. |
+| Locked-look preview on an existing Keeper | Created and saved a Keeper, then previewed Moth salon (locked). The preview shows how to earn it and offers Follow. Back left the Keeper unchanged (Undo still disabled, scroll position kept). |
+| Fresh start | Intro, then "Who keeps this island?", Celestial, then Home with the portrait hung, a small wish and no welcome (no friends yet), as designed. |
+| Established transition | Migrated complete v1 save: 8/8 friends, journal 4 ready. |
+
+**Not verified on the phone this cycle:** the full five-page story dialog and its ending (headless-tested; it needs all 35 finds by hand), secret discovery by light (headless-tested), and playtest 21's fixes (built after this run).
+
+**Performance (playtest 20, established save, motion on).** These are measurements, not a leak certification.
+
+| Measure | Result |
+|---|---|
+| Cold start to first frame (`am start -W`, three runs) | 382, 386, 355 ms (chooser frame; the game itself loads after the choice) |
+| Established Home after cold start | PSS 232,374 KiB |
+| Five full tab cycles (Wander, Craft, Grimoire, Decor, Home), PSS after each | 263,517 / 260,726 / 263,084 / 261,200 / 261,376 KiB: rises on the first cycle as each page's art loads, then flat |
+| Background 10 s, then resume | State intact (light, curtain, journal count); PSS 264,640 KiB; same process |
+| Idle at Home, 120 s, 9 samples | 82.6–85.8 fps presented; p95 interval at most 22.4 ms; worst 56.0 ms; PSS 260,403–264,583 KiB |
+| Logcat after the session | 0 `SCRIPT ERROR` / `ERROR:` lines |
+
+No caching change was made: nothing measured called for one. Editor, large-Sketchbook and outfit-switching timings were not re-measured this cycle; the QA24 Sketchbook run remains the latest for those.
+
 ## December 8 — creative sanctuary M1–M6 on Moto G (QA23/QA24)
 
 **Builds.** Both are 0.3.0 isolated permanent-key QA builds, installed over wireless ADB. Throughout, the main debug package keeps its complete 0.1.13 v1 save.

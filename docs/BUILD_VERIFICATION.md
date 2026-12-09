@@ -18,6 +18,10 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-17.apk | 67,053,956 | 9e3397ee2805afed9d2a2466578ba65729cfb89ad1d9457604e4756795b395fe |
 | build/release-qa/moonburrow-0.3.0-playtest-18.apk | 67,058,052 | 45ac2cc194f46a120f5ffe67c6d7f3530b63f67dd02a1feb58de51f79a2fe577 |
 | build/release-qa/moonburrow-0.3.0-playtest-19.apk | 67,058,052 | a85da64c2d237b40078a2ddd664716dc3a8bcc640164cfaecdc0ff05d9180959 |
+| build/release-qa/moonburrow-0.3.0-playtest-20.apk | 67,074,436 | e719a0c5836d475f56dce0d5632f8a149cff833044b55a24aef10140bd39dd54 |
+| build/release-qa/moonburrow-0.3.0-playtest-21.apk | 67,078,532 | 1f1acaab0661f4269db3b7111c0300ffad5d5884cda34f87f8cb9f2a6898f237 |
+
+Playtest 20 is from source 8c62274 and playtest 21 from 16318c5 (the Living World cycle); both have the permanent certificate and passed the same build checks. Each installed as a same-key update with the main save byte-equal and the QA app unchanged. 20 passed the real-tap walk in ANDROID_QA.md. On 21, the centred reward moment with its title and the Art swap rehearsal screen (verdict "no gaps", every look, both error cases) were verified on the phone. **Playtest 21 is the one to playtest.**
 
 Built by Claude with `release_signing.ps1 -Action BuildPlaytest`; permanent certificate, v2/v3 signatures, non-debuggable and VIBRATE-only checks passed for each. 17 showed the chooser wider than the screen; 18 fixed it; 19 adds the visitor-placement fix and is the one to playtest. Each install by `tools/android_playtest.py` reported the main save byte-equal and the QA app unchanged. On 19, real taps verified: both sanctuaries open (established migrates from the complete v1 fixture), the map's Feeds lines, a colour find on the meadow painting, all four meadow finds, the finale appearing and opening as page 1 of 5, the island's story button and Button's untold-story hint in Craft. PSS 216–221 MiB (220,770 and 226,232 KiB).
 

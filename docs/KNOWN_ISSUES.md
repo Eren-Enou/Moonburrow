@@ -1,6 +1,9 @@
 # Known issues, limits and open gates
 
-- **Depth changes (Dec 8) are verified headless, by the journey bot (558 taps, every find, note and project) and partly on the phone** (playtest 19: chooser, both sanctuaries, map, finds, the meadow finale and story button, Craft's story hint). Actually sharing a treat, reading the story dialog, look previews and the ideas card's tap-throughs were not tapped on the device. No human has played them.
+- **Living World changes (Dec 8) are verified headless, by the journey bot (623 taps: every find, secret, note and all 16 projects) and on the phone** (playtest 20 and 21, ANDROID_QA.md). Treat sharing, look previews, ideas tap-throughs, follow and unfollow are now device-verified. Not tapped on the device: the full five-page story with its ending, and finding a secret by changing the light. No human has played any of it.
+- **The welcome and ambient lines can briefly cover back-row familiars** (the bubble sits above the speaker for about 6.6 s). Kept because it is short and never blocks input; revisit if a playtester finds it intrusive.
+- **A secret's clue shows before its prerequisite find.** In the ruins, for example, the candle clue appears before the candle stubs are found. That is intended as a nudge; whether it reads well is for a playtest.
+- **Secret icons reuse other paintings** (ART_REQUESTS.md, Island secrets).
 - **The island-story finds use decoration icons** until the five paintings in ART_REQUESTS.md exist.
 - **Treat stories are one-time.** Sharing again is a pleasant moment with no new content. That is deliberate (no grind), but it means gathering has no new reward after the eight stories.
 - **The established playtest sanctuary is synthetic** (the complete v1 fixture). It has no Keepers and may differ from the recipient's real decorations and settings.
