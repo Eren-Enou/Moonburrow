@@ -1,5 +1,13 @@
 # Consequential decisions
 
+## 2026-12-08 — Merge helpers and the first creative choice (Claude, creative-sanctuary /goal)
+
+- **Tidy** only sorts.
+- **Pair up** merges each matching pair exactly once at its current tier, never in a chain, so lower tiers a recipe needs are not swept away. It only does what tapping each pair would do: nothing is spent, skipped or timed, and there is no cost.
+- **Wish markers** (✦) cover the wished ingredients and every lower tier that makes them, unless the pantry already holds enough.
+- **First Keeper:** after the intro, a fresh save offers the free looks on the default Keeper. Choosing one saves the Keeper (unnamed) and hangs the portrait. "Decide later" goes straight to the unchanged field guide. Existing saves never see it.
+- **Side effect:** saving and hanging that first Keeper meets two ideas of "A Keeper of Your Own", so a player can finish their first journal project within about 15 taps. This is intended: an early creative reward.
+
 ## 2026-12-08 — Wardrobe without re-locking pieces (Claude, creative-sanctuary /goal)
 
 The goal asks for earned cosmetics with a generous starter wardrobe and no mass-produced Keeper art. The current wardrobe has only four outfits and three backdrops, and new humanoid art belongs to Codex's Pilot v3, so locking existing pieces would shrink the starter wardrobe. Instead:

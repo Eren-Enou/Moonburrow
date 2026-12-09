@@ -74,6 +74,8 @@ func run() -> void:
 	root.add_child(app)
 	await process_frame
 	await tap(find_button(app, "Become the Keeper"))
+	# The first-Keeper choice is optional; this test covers the merge loop.
+	await tap(find_button(app, "Decide later"))
 	await tap(find_button(app, "Into the wilds"))
 	await tap(find_button(app, "Forage +1"))
 	await tap(find_button(app, "Forage +1"))

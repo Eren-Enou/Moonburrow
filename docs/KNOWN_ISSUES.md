@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+- **M1–M6 are verified only headless.** No phone or human playtest yet. GAMEPLAY_ASSESSMENT.md lists what to check on the device. The 1–2 hour target is an estimate.
+
 - **Looks reuse the 42 existing pieces**, so collections differ mostly in combinations and colours until Pilot v3 or later art adds pieces. Earning a look gives a styled preset and its earned colours, not a piece that could not be picked by hand.
 - **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). Renaming is not built yet.
 

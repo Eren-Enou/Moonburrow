@@ -26,6 +26,32 @@ func _initialize() -> void:
 func tap(callable: Callable) -> void:
 	taps += 1
 	callable.call()
+	note_marks()
+
+# When each progression moment first happens (taps; minutes at ~2 s per tap
+# plus reading and creative time are estimated in GAMEPLAY_ASSESSMENT.md).
+var marks := {}
+func mark(key: String, reached: bool) -> void:
+	if reached and not marks.has(key): marks[key] = taps
+
+func note_marks() -> void:
+	if app == null or app.journal == null: return
+	var value: Dictionary = app.state.value
+	var points := 0
+	for place in app.wandering.data.locations: points += place.points.size()
+	var earned_looks: int = app.wardrobe.data.looks.filter(func(item: Dictionary) -> bool: return not item.source.has("starter") and app.wardrobe.available(item)).size()
+	var earned_total: int = app.wardrobe.data.looks.filter(func(item: Dictionary) -> bool: return not item.source.has("starter")).size()
+	mark("first Keeper", not value.atelier.keeper_designs.is_empty())
+	mark("first friend", value.familiars.size() >= 1)
+	mark("first find", value.wander.found.size() >= 1)
+	mark("first treasure placed", not value.placements.is_empty())
+	mark("first journal project", value.journal.done.size() >= 1)
+	mark("first earned look", earned_looks >= 1)
+	mark("four friends", value.familiars.size() >= 4)
+	mark("all friends", value.familiars.size() == app.catalog.section("familiars").size())
+	mark("all finds", value.wander.found.size() == points)
+	mark("all projects", value.journal.done.size() == app.journal.data.projects.size())
+	mark("all looks", earned_looks == earned_total)
 
 func navigate(page: String) -> void:
 	if app.page != page: tap(app.show_page.bind(page))
@@ -105,6 +131,18 @@ func wander_if_new() -> void:
 
 var events: Array = []
 
+# Spend Moon Dust as it arrives, in catalogue order, and place each new
+# treasure in a free nook that suits it.
+func shop() -> void:
+	for decor in app.catalog.section("decorations"):
+		if decor.id in app.state.value.owned_decor or int(app.state.value.dust) < int(decor.price): continue
+		navigate("Decor")
+		tap(app.buy.bind(decor.id))
+		for slot in app.catalog.section("slots"):
+			if decor.category in slot.categories and not app.state.value.placements.has(slot.id):
+				tap(app.place.bind(slot.id, decor.id))
+				break
+
 # A player glances at the journal when Home says something is ready.
 func finish_ready() -> void:
 	if app.journal.ready_count() == 0: return
@@ -136,8 +174,10 @@ func run() -> void:
 	for key in ["music", "ambience", "sfx"]: app.state.value.settings[key] = 0.0
 	app.audio.apply_settings(app.state.value.settings)
 	app.audio.stop_all()
-	# Intro and field guide: two real dialog buttons.
+	# Intro, a first look for the Keeper, and the field guide: real buttons.
 	tap(app.begin_tutorial)
+	check(is_instance_valid(app.overlay) and app.overlay.find_child("FirstKeeper", true, false) != null, "Minute one offers a creative choice")
+	tap(app.choose_first_keeper.bind("midnight_lace"))
 	tap(app.finish_guide)
 	var guard := 0
 	while not app.next_familiar().is_empty() and guard < 5000:
@@ -154,6 +194,7 @@ func run() -> void:
 			tap(app.close_overlay)
 			timeline.append({"familiar": target.name, "taps": taps, "dust": int(app.state.value.dust), "familiars": app.state.value.familiars.size()})
 			finish_ready()
+			shop()
 			navigate("Forage")
 			continue
 		navigate("Forage")
@@ -164,19 +205,9 @@ func run() -> void:
 	for place in app.wandering.data.locations: total_points += place.points.size()
 	check(app.state.value.wander.found.size() == total_points, "Every Wanderings find reached through normal play")
 	var familiar_taps := taps
-	# Spend Moon Dust in catalogue order; place every kept treasure.
-	navigate("Decor")
-	var kept := 0
-	var placed := 0
-	for decor in app.catalog.section("decorations"):
-		if int(app.state.value.dust) >= int(decor.price):
-			tap(app.buy.bind(decor.id))
-			kept += 1
-			for slot in app.catalog.section("slots"):
-				if decor.category in slot.categories and not app.state.value.placements.has(slot.id):
-					tap(app.place.bind(slot.id, decor.id))
-					placed += 1
-					break
+	shop()
+	var kept: int = app.state.value.owned_decor.size()
+	var placed: int = app.state.value.placements.size()
 	var unaffordable: int = app.catalog.section("decorations").size() - kept
 	finish_ready()
 	# Spend time at home: tap each contented friend, then rearrange to delight
@@ -248,6 +279,9 @@ func run() -> void:
 	for group in app.wardrobe.data.collections:
 		var count: Vector2i = app.wardrobe.progress(group.id)
 		shelf.append("%s %d/%d" % [group.name, count.x, count.y])
+	var order: Array = marks.keys()
+	order.sort_custom(func(a: String, b: String) -> bool: return marks[a] < marks[b])
+	print("  Moments (taps): " + ", ".join(order.map(func(key: String) -> String: return "%s %d" % [key, marks[key]])))
 	print("  Wardrobe: %d/%d looks; collections: %s" % [looks_owned.size(), app.wardrobe.data.looks.size(), ", ".join(shelf)])
 	print("  Journal: %d/%d projects finished" % [app.journal.record().done.size(), app.journal.data.projects.size()])
 	print("  Home: %d friends revealed something by spending time with them; %d rearrangements to delight the rest" % [delighted, rearranged])

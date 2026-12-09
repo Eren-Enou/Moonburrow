@@ -52,7 +52,7 @@ Updated December 8, 2026. This is the cross-agent resumption record; no conversa
 | Game/app development | Claude | `C:\Users\Aaron\CoderViber2\moonburrow` | `feat/keepers-atelier` | Holds the Android device lease |
 | Pilot v3 painted art | Codex | `C:\Users\Aaron\CoderViber2\Moonburrow-Art` (git worktree) | `art/keeper-pilot-v3` | None unless the developer coordinates a handoff |
 
-- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 to M5 are done: Wanderings, Companionship, Moon Journal, Sanctuary expression and Wardrobe. Schema v4 gained additive `atelier.keeper_companions`, `atelier.keeper_outfits`, `journal` and `atmosphere`. Next is M6 merge quality of life; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
+- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 to M6 are done: Wanderings, Companionship, Moon Journal, Sanctuary expression, Wardrobe, and Merge QoL with the first session. Schema v4 gained additive `atelier.keeper_companions`, `atelier.keeper_outfits`, `journal` and `atmosphere`. Next is phone validation of M1–M6 under the device lease (signed QA build; see the release and QA sections), then a review with the developer; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
 - **Interface note for the art workstream (M5, Dec 8). Read this, Codex.**
   - Keeper part ownership is **unchanged**: every `starter`/`entitlement` flag in keeper_portraits.json is as at the baseline.
   - The new content/wardrobe.json (authored looks), and saved outfits in players' saves, **refer to Keeper part IDs** (clothing, extras, backgrounds), palette IDs and the `hair_patterns` names.

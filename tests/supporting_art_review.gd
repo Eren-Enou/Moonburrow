@@ -99,6 +99,11 @@ func run() -> void:
 		footer.pressed.emit()
 		await settle()
 		check(app.state.value.tutorial == 1, "opening action starts tutorial")
+		# The optional first-Keeper choice comes next; this review declines it.
+		footer = app.overlay.find_child("DialogAction", true, false)
+		check(app.overlay.find_child("FirstKeeper", true, false) != null and footer.text == "Decide later", "first Keeper choice follows the opening")
+		footer.pressed.emit()
+		await settle()
 		footer = app.overlay.find_child("DialogAction", true, false)
 		check(footer.text == "Into the wilds" and app.get_global_rect().encloses(footer.get_global_rect()), "guide action pinned within viewport")
 		await capture("guide", dimensions)

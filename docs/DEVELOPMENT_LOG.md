@@ -1,5 +1,20 @@
 # Development log
 
+## December 8, 2026 — M6 Merge quality of life and first session
+
+Added:
+- `MoonForaging.tidy`, `pair_up` and `wanted`.
+- Board highlights and Tidy/Pair up buttons.
+- Recipe routes and `gather_for`.
+- `show_first_keeper` and `choose_first_keeper`.
+- The journey shops as Dust arrives, picks a first look and records progression moments (351 taps to everything; first friend at 12, first find at 23).
+- GAMEPLAY_ASSESSMENT.md gained the measured journey, progression targets and usability review.
+
+Tests:
+- tests/merge_flow_test.gd (30 checks) is in run_checks.
+- input_test and supporting_art_review press "Decide later". supporting_art_review runs only with -Render, and no windowed check was run.
+- A first suite run hung in input_test on the new dialog. It was stopped, fixed, and rerun green.
+
 ## December 8, 2026 — M5 Wardrobe and collections
 
 Added:

@@ -81,3 +81,73 @@ Each milestone must connect at least two of exploration, crafting, Keepers, fami
 Not planned before freeze (P2): free placement, a second fully painted room, new familiar species art, mini-games.
 
 **Art dependencies, requested from the art workstream:** paintings for new locations and new decorations. Until they exist, locations use the existing wilds, altar and island paintings with per-place grading, and are labelled functional.
+
+## After M1–M6: measured journey, progression targets and usability review (Dec 8)
+
+### What the journey bot now measures
+
+`tests/player_journey_review.gd` plays a fresh save through the real button handlers. It plays as a reasonable player would:
+
+- picks a first look;
+- follows the wish;
+- wanders when a glimmer is waiting;
+- buys decor as Dust arrives;
+- finishes ready journal projects;
+- draws and hangs a Keeper with a companion;
+- designs a familiar guest;
+- crafts the keepsake;
+- visits contented friends;
+- rearranges for the rest.
+
+It reaches everything in 351 taps. The first time each moment happens:
+
+| Moment | Taps |
+|---|---|
+| First Keeper (first-look choice) | 2 |
+| First friend (Button) | 12 |
+| First journal project, first earned look | 15 |
+| First treasure placed | 19 |
+| First Wanderings find | 23 |
+| Four friends | 117 |
+| All eight friends | 267 |
+| All 25 finds | 285 |
+| All 10 projects (the final one needs creative play) | 333 |
+
+At the end: all 16 looks, all 16 notes, every collection, and all ten nooks filled.
+
+Taps are only the minimum effort. They do not count reading 25 find vignettes, 16 notes and 10 project endings, designing Keepers and outfits, choosing lights, or arranging the room. Those are most of a relaxed player's time and cannot be measured by a bot.
+
+### Progression targets (estimates, to confirm with a real player)
+
+- **First 10 minutes:** the intro, choosing a Keeper's first look (her portrait hangs at home), Button, a finished journal project with a new colour and look, a first treasure, and the meadow with its first finds and a path to the ruins. ✓ in structure: all of this is reached within about 25 taps.
+- **30 minutes:** three or four friends; the ruins, Mosswild and Moonwater open; first notes from contented friends; two or three journal projects; the first atmosphere choice; a second Keeper or a saved outfit. Plausible: four friends come at about 117 taps, plus reading and creating.
+- **1–2 hours:** all friends and places, most projects, most looks and colours, a fully arranged room with a chosen light. The guided content alone is likely around an hour for a relaxed player. The rest depends on how much she enjoys creating. **Not verified with a person.**
+- **Long term (no pressure, nothing expires):**
+  - designing more Keepers, outfits and familiar looks;
+  - rearranging the room and changing its light;
+  - completing collections;
+  - re-reading notes.
+  - There are no dailies, timers, energy or streaks. Returning is motivated only by things she wants to make.
+
+### Usability review (code and headless tests; confirm on the phone)
+
+- **First session.** The intro, an optional first-look choice ("Decide later" is the footer button) and the field guide. The guided loop is unchanged. Wander leads straight to the board until Button arrives.
+- **Navigation.**
+  - Five bottom tabs: Home, Wander, Craft, Grimoire, Decor.
+  - The Journal and Atelier are entered from Home; Collections from the Journal.
+  - Back always steps toward Home: Place → Wander, Forage → Wander after the guide, Collections → Journal, everything else → Home.
+- **Locked-item clarity.**
+  - Journal ideas show ✓/○.
+  - Locked lights, looks and collection members each give one plain sentence on how to get them.
+  - Locked places show a hint, not a door.
+- **Board.**
+  - ✦ marks tiles the wish can use, and a gold edge shows merge partners.
+  - Tidy and Pair up recover a full basket, and the full-basket message points to Pair up.
+  - Recipe cards give a gathering route for each missing ingredient and a "Gather on the board" shortcut.
+- **Decor.** The Arrange card at the top previews before placing and has Undo. The 18 treasure cards below are still long; acceptable because they are now mainly for buying.
+- **Needs a device check.**
+  - The Forage action bar is now taller (a second row for Tidy and Pair up), which may crowd small screens.
+  - The Looks tab is a long list of buttons.
+  - Speech bubble placement in portrait.
+  - The atmosphere glow.
+  - Journal and Collections text sizes.

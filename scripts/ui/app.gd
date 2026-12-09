@@ -637,6 +637,14 @@ func forage_screen() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	content.add_child(grid)
+	# Gentle guidance: ✦ on tiles the current wish can use, and a gold edge on
+	# every tile the selected one can merge with.
+	var wish_ids: Array = []
+	var wish_visitor := next_familiar()
+	if not wish_visitor.is_empty() and wish_step(wish_visitor) not in ["altar", "brew"]:
+		wish_ids = foraging.wanted(catalog.find_entry("recipes", wish_visitor.offering).requirements)
+	var selected_id: String = state.value.board[selected] if selected >= 0 else ""
+	var can_merge: bool = not selected_id.is_empty() and not str(catalog.ingredient(selected_id).get("next", "")).is_empty()
 	for i in 30:
 		var id: String = state.value.board[i]
 		var tile := Button.new()
@@ -670,6 +678,20 @@ func forage_screen() -> void:
 			tier_badge.add_theme_constant_override("outline_size", 4)
 			tier_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tile.add_child(tier_badge)
+			if id in wish_ids:
+				var mark := Label.new()
+				mark.name = "WishMark"
+				mark.text = "✦"
+				mark.position = Vector2(5, 1)
+				mark.add_theme_font_size_override("font_size", 18)
+				mark.add_theme_color_override("font_color", Color("e7a3c0"))
+				mark.add_theme_color_override("font_outline_color", MoonUI.INK)
+				mark.add_theme_constant_override("outline_size", 4)
+				mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tile.add_child(mark)
+			if can_merge and i != selected and id == selected_id:
+				tile.set_meta("merge_partner", true)
+				tile.add_theme_stylebox_override("normal", MoonUI.tile_style(Color("4a3d57"), Color("e7c56f")))
 		else:
 			tile.text = "·"
 		grid.add_child(tile)
@@ -702,6 +724,18 @@ func forage_screen() -> void:
 	var harvest_button := MoonUI.button("Harvest", collect_selected.bind(true), selected >= 0)
 	harvest_button.tooltip_text = "Consume selected ingredient for Moon Dust"
 	actions.add_child(harvest_button)
+	var helpers := HBoxContainer.new()
+	action_bar.add_child(helpers)
+	var tidy := MoonUI.button("Tidy", tidy_board)
+	tidy.name = "TidyBoard"
+	tidy.tooltip_text = "Put like ingredients side by side"
+	tidy.custom_minimum_size.y = 56
+	helpers.add_child(tidy)
+	var pairs := MoonUI.button("Pair up", pair_up)
+	pairs.name = "PairUp"
+	pairs.tooltip_text = "Merge every matching pair once, as if you tapped each"
+	pairs.custom_minimum_size.y = 56
+	helpers.add_child(pairs)
 
 func choose_trail(family: String) -> void:
 	trail = family
@@ -724,6 +758,14 @@ func tile_pressed(index: int) -> void:
 		act(result)
 		if result.ok and result.get("merged", false):
 			feedback_after_layout("merge", "Tile%d" % index)
+
+func tidy_board() -> void:
+	selected = -1
+	act(foraging.tidy())
+
+func pair_up() -> void:
+	selected = -1
+	act(foraging.pair_up())
 
 func collect_selected(harvest: bool) -> void:
 	var result := foraging.collect(selected, harvest)
@@ -783,14 +825,41 @@ func craft_screen() -> void:
 			card.add_child(requirement_row)
 			requirement_row.add_child(MoonUI.image(catalog.ingredient(id).art, Vector2(32, 32)))
 			requirement_row.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
+			if int(state.value.inventory.get(id, 0)) < int(recipe.requirements[id]):
+				var route := MoonUI.label("    " + route_text(id), 16, Color("bfb0cc"))
+				route.name = "Route_" + id
+				card.add_child(route)
 		var brew := MoonUI.button("Brew another" if owned > 0 else "Brew offering", craft.bind(recipe.id), progression.can_craft(recipe))
 		brew.name = "BrewAction"
 		brew.set_meta("recipe_id", recipe.id)
 		card.add_child(brew)
+		if not progression.can_craft(recipe):
+			var gather := MoonUI.button("Gather on the board", gather_for.bind(recipe.id))
+			gather.name = "GatherFor_" + recipe.id
+			gather.custom_minimum_size.y = 56
+			card.add_child(gather)
 		for familiar in catalog.section("familiars"):
 			if familiar.offering == recipe.id and familiar.id in state.value.familiars:
 				card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
 	if not projects_added: atelier_view.project_card(content)
+
+# How to make an ingredient, in one line: forage the first tier, merge two of
+# the tier below for the rest.
+func route_text(id: String) -> String:
+	var item := catalog.ingredient(id)
+	var trail_name: String = {"botanical": "Leaves", "fungal": "Mushrooms", "mineral": "Crystals"}.get(item.family, str(item.family).capitalize())
+	if int(item.tier) <= 1: return "Forage the %s trail on the board" % trail_name
+	var below := catalog.ingredient("%s_%d" % [item.family, int(item.tier) - 1])
+	return "Merge two %s (%s trail), then Store" % [below.name, trail_name]
+
+# Opens the board on the trail of the first ingredient still needed.
+func gather_for(recipe_id: String) -> void:
+	var recipe := catalog.find_entry("recipes", recipe_id)
+	for id in recipe.requirements:
+		if int(state.value.inventory.get(id, 0)) < int(recipe.requirements[id]):
+			trail = catalog.ingredient(id).family
+			break
+	show_page("Forage")
 
 func craft(id: String) -> void:
 	var result := progression.craft(id)
@@ -1019,6 +1088,39 @@ func show_intro() -> void:
 func begin_tutorial() -> void:
 	state.value.tutorial = 1
 	store.save(state)
+	if state.value.atelier.keeper_designs.is_empty(): show_first_keeper()
+	else: show_tutorial()
+
+# A first creative choice in minute one: who keeps this island? Optional,
+# and everything stays changeable in the Atelier.
+func show_first_keeper() -> void:
+	var box := dialog("Who keeps this island?", "Decide later", show_tutorial)
+	box.name = "FirstKeeper"
+	box.add_child(MoonUI.label("Choose a first look for your Keeper. Their face, hair, name and everything else are yours to change in the Atelier, any time.", 21))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	box.add_child(grid)
+	var base := atelier.keepers.default_appearance()
+	for item in wardrobe.data.looks:
+		if not wardrobe.available(item): continue
+		var look: Dictionary = wardrobe.apply(base, item)
+		var column := VBoxContainer.new()
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(column)
+		var picture := CenterContainer.new()
+		column.add_child(picture)
+		picture.add_child(atelier_view.keeper_view.portrait(look, 190))
+		var choose := MoonUI.button(str(item.name), choose_first_keeper.bind(item.id))
+		choose.name = "FirstLook_" + item.id
+		choose.custom_minimum_size.y = 56
+		column.add_child(choose)
+
+func choose_first_keeper(look_id: String) -> void:
+	var look: Dictionary = wardrobe.apply(atelier.keepers.default_appearance(), wardrobe.look(look_id))
+	var made := atelier.save_keeper("", "", "", look)
+	if made.ok and not store.frames.is_empty(): atelier.hang_portrait(made.id, store.frames[0].id)
+	status = "Your Keeper’s portrait hangs at home. Name them in the Atelier whenever you like." if made.ok else made.message
+	toast.text = status
 	show_tutorial()
 
 func show_tutorial() -> void:

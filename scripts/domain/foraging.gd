@@ -11,7 +11,7 @@ func _init(s: MoonState, c: MoonCatalog) -> void:
 func forage(family: String) -> Dictionary:
 	var slot: int = state.value.board.find("")
 	if slot < 0:
-		return {"ok": false, "message": "Your basket is full. Store or harvest a tile to make room."}
+		return {"ok": false, "message": "Your basket is full. Pair up, store or harvest a tile to make room."}
 	for ingredient in catalog.section("ingredients"):
 		if ingredient.family == family and int(ingredient.tier) == 1:
 			state.value.board[slot] = ingredient.id
@@ -47,3 +47,57 @@ func collect(index: int, harvest: bool) -> Dictionary:
 		return {"ok": true, "message": "+%d Moon Dust" % amount}
 	state.value.inventory[id] = int(state.value.inventory.get(id, 0)) + 1
 	return {"ok": true, "message": item.name + " tucked into your pantry."}
+
+# Congestion helpers. Both only do what tapping could do, all at once; nothing
+# is spent, lost or skipped.
+
+# Sort: like ingredients side by side (by trail, highest tier first), empty
+# spaces gathered at the end.
+func tidy() -> Dictionary:
+	var families: Array = []
+	for item in catalog.section("ingredients"):
+		if item.family not in families: families.append(item.family)
+	var filled: Array = state.value.board.filter(func(id: String) -> bool: return not id.is_empty())
+	filled.sort_custom(func(a: String, b: String) -> bool:
+		var x := catalog.ingredient(a)
+		var y := catalog.ingredient(b)
+		if x.family != y.family: return families.find(x.family) < families.find(y.family)
+		return int(x.tier) > int(y.tier))
+	var board: Array = filled.duplicate()
+	while board.size() < 30: board.append("")
+	if board == state.value.board: return {"ok": false, "message": "Your basket is already tidy."}
+	state.value.board = board
+	return {"ok": true, "message": "Everything tucked neatly side by side."}
+
+# Merge every matching pair once, at the tier it is now (a new Moonleaf does
+# not merge again in the same pass), so lower tiers a recipe needs are never
+# swept away in a chain.
+func pair_up() -> Dictionary:
+	var counts := {}
+	for id in state.value.board:
+		if not id.is_empty(): counts[id] = int(counts.get(id, 0)) + 1
+	var merged := 0
+	var board: Array = state.value.board.duplicate()
+	for id in counts:
+		var next: String = catalog.ingredient(id).get("next", "")
+		if next.is_empty(): continue
+		for pair in int(counts[id]) / 2:
+			var first := board.find(id)
+			var second := board.find(id, first + 1)
+			board[first] = next
+			board[second] = ""
+			merged += 1
+	if merged == 0: return {"ok": false, "message": "No matching pairs right now. Forage, store or harvest instead."}
+	state.value.board = board
+	return {"ok": true, "message": "%d pair%s blossomed together." % [merged, "" if merged == 1 else "s"], "merged": true, "pairs": merged}
+
+# Which board tiles the current wish could use (for gentle highlighting).
+func wanted(requirements: Dictionary) -> Array:
+	var result: Array = []
+	for id in requirements:
+		var item := catalog.ingredient(id)
+		var have := int(state.value.inventory.get(id, 0))
+		if have >= int(requirements[id]): continue
+		result.append(id)
+		for tier in range(int(item.tier) - 1, 0, -1): result.append("%s_%d" % [item.family, tier])
+	return result

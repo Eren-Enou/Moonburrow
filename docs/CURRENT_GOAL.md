@@ -37,7 +37,12 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - A Looks tab in the Keeper editor: an outfit rail (save the outfit, wear it on any Keeper, up to 12) and 16 authored looks in 8 collections (Velvet Reverie, Mosswild Grove, Astral Reverie, Hollowveil, Dreamtide Carnival, Neon Menagerie, Patchwork Atelier, Hearth). Four looks are free; twelve come from finds, friends, journal projects and the crafted keepsake.
   - A Collections page groups looks, colours, treasures and lights, with plain how-to text for everything not yet found.
   - No Keeper piece was re-locked and no new portrait art was made.
-- [ ] **M6:** merge quality of life and first-session flow.
+- [x] **M6: Merge quality of life and first session.**
+  - The board gains Tidy, Pair up (each pair merges once, with no chains), ✦ wish markers and gold merge-partner edges.
+  - Recipe cards give gathering routes and a "Gather on the board" shortcut.
+  - Minute one offers an optional choice of the first Keeper's look; her portrait hangs at home.
+  - The journey bot records progression moments, and GAMEPLAY_ASSESSMENT.md now has the progression targets and usability review.
+- [ ] **Next:** phone validation of M1–M6 under the device lease, then a review with the developer. After that, polish from what the device shows, within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.
 
