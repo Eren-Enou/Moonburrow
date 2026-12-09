@@ -1,6 +1,16 @@
 # Pilot v3 art workstream status
 
-## Current bounded study — B3g adult features / independent cosmetic proof
+## Active B3h goal — compatibility first, not production-final approval
+
+December9,2026. The developer set B3h Cosmetic Refinement as the active goal after reviewing378b88f. Full scope/order is in [B3h plan](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/PLAN.md): correct all supported eye-specific fits; refine lip/nose/skin shading; only then bounded genuinely distinct cosmetic styles; full large-crop/off/intensity/skin/mobile/curated/unfiltered review. The goal remains incomplete until all requested evidence exists. No production-final cosmetic approval, no app integration until separate artistic approval.
+
+[Phase1 checkpoint](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/CHECKPOINT_01.md): nine preserved eye variants,27source-derived fitted cosmetic textures reused across4heads/all intensities; same style ID resolves geometry automatically. Nonlinear source-contact-to-lid mapping preserves painted wing/fan designs, not global positioning/scaling alone. New art-only opacity input uses continuous0..1; no new intensity texture copies. Existing heads/hair/clothes/facial definitions unchanged. Three parent B3g sources reused; no new generation in Phase1.
+
+Actual checks: shared35,815valid recipes,2,519source/preservation/contact assertions,503adapter/import assertions (27actual409×512textures);2,075existing asset/catalogue files preserved. Real CPU plain/off/selected-style-zero outputs byte-identical,0.13/0.73changes confined to cosmetic support. All144eye/base/intensity and27single-layer cases rendered with fit_review.gd; large-eyes-<base>.png labels every row/column. shared-contract vanilla images ignore new metadata and are not fitted-art evidence. No shader/Android/human approval claim.
+
+Next work remains Phase2 cohesion/skin tests, then bounded distinct styles and complete review. [Interface design request](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/INTERFACE_REQUEST.md) coordinates proposed variant/opacity/persistence semantics with Claude; it explicitly defers app implementation pending art approval. Worktree/branchMoonburrow-Art/art/keeper-pilot-v3; start378b88f, protected shared baseline1beb8de. Codex holds only the art writer lease, Claude retains device/gameplay checkout. No merge/saves/signing/device work. Re-read this section and authoritative lease status at any handoff.
+
+## Previous bounded study — B3g adult features / independent cosmetic proof
 
 The preceding review/regression package was completed and pushed at **bdae262** before this authorized next phase began. The developer explicitly prefers Larger, retains Current/Balanced/Larger and requests romanticized adult fantasy nose/lip/shading/independent-makeup development. Preserve established art; no youthful-anime/anatomy restart or unnecessary regeneration.
 

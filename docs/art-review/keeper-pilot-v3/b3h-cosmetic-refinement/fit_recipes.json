@@ -1,0 +1,1058 @@
+{
+  "method": "per-column source contact -> measured target lid; premultiplied inverse bilinear warp; original geometry untouched",
+  "records": [
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            365,
+            450
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            575,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            356,
+            456
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            568,
+            665
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            365,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            570,
+            652
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            365,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            568,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            372,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            573,
+            650
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            363,
+            452
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            573,
+            659
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            354,
+            458
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            566,
+            667
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            361,
+            451
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            568,
+            654
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "liner_contact_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_liner/makeup_liner_100_b3g.png",
+      "source_sha256": "c7e20c34dc465e63039b5abeeea60d062d64acd057d06e5d27ba8d5e45f7dcdd",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_liner/liner_contact_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            350.84,
+            495.26
+          ],
+          "target_eye_x": [
+            362,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            526.74,
+            671.16
+          ],
+          "target_eye_x": [
+            573,
+            660
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 1.0,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            365,
+            450
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            575,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            356,
+            456
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            568,
+            665
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            365,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            570,
+            652
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            365,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            568,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            372,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            573,
+            650
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            363,
+            452
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            573,
+            659
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            354,
+            458
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            566,
+            667
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            361,
+            451
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            568,
+            654
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "lashes_contact_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+      "source_sha256": "e23ccfcd2cc671c7f969aca732e35596fc1565e3fe355bbf4e739c8206aa31ee",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_lashes/lashes_contact_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            344.12,
+            495.48
+          ],
+          "target_eye_x": [
+            362,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            528.5,
+            679.0
+          ],
+          "target_eye_x": [
+            573,
+            660
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.8,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": 0.75
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            365,
+            450
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            575,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            356,
+            456
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            568,
+            665
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            365,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            570,
+            652
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            365,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            568,
+            657
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            372,
+            449
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            573,
+            650
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            363,
+            452
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            573,
+            659
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            354,
+            458
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            566,
+            667
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            361,
+            451
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            568,
+            654
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    },
+    {
+      "style": "shadow_contact_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_shadow/makeup_shadow_100_b3g.png",
+      "source_sha256": "9f691f7553dacd5810a3a9922105ac9b9ed5a0f1576d9d3b781b4c8684170762",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/makeup_shadow/shadow_contact_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            338.84,
+            484.15999999999997
+          ],
+          "target_eye_x": [
+            362,
+            453
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            539.76,
+            684.24
+          ],
+          "target_eye_x": [
+            573,
+            660
+          ],
+          "source_contact": "per-column alpha>12 lower pigment envelope within lid body; fixed corner reference outside to preserve authored wings",
+          "vertical_source_scale": 0.55,
+          "target": "measured painted upper-lid inner edge",
+          "below_contact_limit": -1.0
+        }
+      ]
+    }
+  ]
+}

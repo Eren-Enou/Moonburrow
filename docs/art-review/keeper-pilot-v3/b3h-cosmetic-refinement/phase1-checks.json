@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "outcomes": [
+    "KEEPER COMPONENT PACKS: 35 checks; 0 failures",
+    "PRODUCTION RECIPES: 815 recipes; 0 failures. Not artistic acceptance.",
+    "B3H REVIEW: 36 eyes composites; cell (484, 165); error 0",
+    "B3H REVIEW: 36 eyes composites; cell (484, 165); error 0",
+    "B3H REVIEW: 36 eyes composites; cell (484, 165); error 0",
+    "B3H REVIEW: 36 eyes composites; cell (484, 165); error 0",
+    "B3H REVIEW: 27 eyes composites; cell (484, 165); error 0"
+  ],
+  "scope": "shared source contract plus isolated variant/opacity input adapter; no app integration/artistic acceptance"
+}

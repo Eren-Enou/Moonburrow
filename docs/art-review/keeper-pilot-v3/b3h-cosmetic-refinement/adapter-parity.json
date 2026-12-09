@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "legacy_plain_equals_adapter_off": true,
+  "selected_styles_zero_equals_legacy": true,
+  "fractional_intensities": [
+    0.13,
+    0.73
+  ],
+  "changed_pixel_counts": [
+    1000,
+    1122
+  ],
+  "outside_cosmetic_support_changes": 0,
+  "scope": "actual source CPU outputs; not GPU/live save evidence"
+}
