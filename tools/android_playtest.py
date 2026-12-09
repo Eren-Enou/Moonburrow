@@ -86,6 +86,7 @@ def main():
         commands.add_parser(action)
     commands.add_parser('capture').add_argument('label')
     commands.add_parser('tap').add_argument('point', type=int, nargs=2)
+    commands.add_parser('tapprobe', help='tap, then read the frames presented since (SurfaceFlinger keeps only ~1.5 s)').add_argument('point', type=int, nargs=2)
     commands.add_parser('text', help='type plain letters, digits and spaces into the focused field').add_argument('words')
     commands.add_parser('swipe').add_argument('points', type=int, nargs='+', help='x1 y1 x2 y2 [milliseconds]; a slow drag does not fling')
     probe = commands.add_parser('probe', help='sample playtest memory and recent frame windows')
@@ -101,6 +102,14 @@ def main():
         play.device.shell('am', 'force-stop', PLAYTEST_PACKAGE)
     elif args.action == 'tap':
         play.device.input('tap', args.point)
+    elif args.action == 'tapprobe':
+        from android_idle_probe import sample
+        play.device.input('tap', args.point)
+        time.sleep(0.8)
+        row = sample(play.device)
+        window = row['frame_window']
+        print(json.dumps({'worst_interval_ms': window.get('max_interval_ms'), 'p95_interval_ms': window.get('interval_p95_ms'),
+            'present_fps': window.get('present_fps'), 'pss_kib': row['memory']['total_pss_kib']}))
     elif args.action == 'probe':
         from android_idle_probe import sample
         if not (1 <= args.interval <= 60 and 1 <= args.seconds <= 1800): raise ValueError('Use 1-1800 s and a 1-60 s interval')

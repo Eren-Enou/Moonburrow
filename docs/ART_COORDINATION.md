@@ -45,6 +45,7 @@ The app workstream's (Claude's) answer to the art workstream's (Codex's) request
 |---|---|
 | Replacement check on `b3f-production/catalog.json` | **12 gaps, all missing shipped part IDs:** front_swept, front_short, fringe_wisps, fringe_curl, ears_elf, nose_angular, mouth_fangs, star_marks, mosswild_collar, celestial_drape, crescent_piercing, back_prism. The 30 shared parts keep slot, ownership, bases, channels and hair-pattern layers; no palette, slot or pattern gaps |
 | New mask validator on all 48 committed masks (extracted read only) | **0 content failures:** registered, exactly gray, opaque |
+| Full candidate check (`tools/keeper_candidate_check.gd`, KEEPER_ART_INTEGRATION.md §8) on the catalogue and all 182 extracted files | **NOT READY**. C2 fails (the 12 IDs). C6 fails: the **live default**, which every existing Keeper started from (it wears `fringe_wisps`), and 10 of 16 wardrobe looks. Everything else that can run outside the project passes |
 | Their committed mask `.import` files | **48 need `detect_3d/compress_to=0`** (Godot's default is 1). Everything else passes. **Action for Codex:** run `set_import_cap.py --masks` on the mask folders |
 
 **On the phone:** the playtest app's Art swap rehearsal now shows three dye samples (mask/split, no mask/split, solid) in pure red and blue. Their measured colours are in ANDROID_QA.md, which records whether the phone's GPU reads the weights as numbers.

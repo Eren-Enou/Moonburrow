@@ -1,0 +1,79 @@
+extends SceneTree
+
+# The candidate acceptance check (tools/keeper_candidate.gd) on controlled
+# fixtures: the live catalogue, a stand-in repaint behind the same IDs, a
+# candidate missing a shipped piece, and a candidate whose art is outside the
+# project. READY must need every criterion to pass; nothing is waived.
+
+const SAVE := "user://test-candidate-check.json"
+
+var checks := 0
+var failures := 0
+
+func check(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		printerr("FAIL: " + label)
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func status(report: Dictionary, id: String) -> String:
+	for item in report.criteria:
+		if item.id == id: return item.status
+	return "missing"
+
+func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -> Dictionary:
+	return preload("res://tools/keeper_candidate.gd").new().evaluate(candidate, art_root, saves)
+
+func run() -> void:
+	for suffix in ["", ".bak", ".tmp", ".keeper-draft", ".keeper-draft.tmp"]: DirAccess.remove_absolute(SAVE + suffix)
+	# A save with a Keeper and a saved outfit, written by the real app.
+	var app: Control = load("res://scenes/main.tscn").instantiate()
+	app.save_path = SAVE
+	root.add_child(app)
+	app.close_overlay()
+	await process_frame
+	var look: Dictionary = app.atelier.keepers.default_appearance()
+	check(app.atelier.save_keeper("", "Candidate", "", look).ok, "A Keeper is saved for the check")
+	check(app.atelier.save_outfit("Rail", look).ok, "An outfit is saved for the check")
+	app.queue_free()
+	await process_frame
+	var saves := [ProjectSettings.globalize_path(SAVE)]
+	var live: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
+
+	var same := evaluate(live, "", saves)
+	check(same.ready, "The live catalogue with a real save is READY: " + str(same.verdict))
+	for id in ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]:
+		check(status(same, id) == "pass", "Live catalogue passes " + id)
+
+	var without_saves := evaluate(live)
+	check(not without_saves.ready and status(without_saves, "C7") == "not run", "With no saves given it is not READY; a criterion that did not run is never a pass")
+
+	# Art behind the same IDs: names change and layers re-order.
+	var painted: Dictionary = live.duplicate(true)
+	for part in painted.parts:
+		part.name = str(part.name) + " (painted)"
+		part.layers.reverse()
+	check(evaluate(painted, "", saves).ready, "A repaint behind the same IDs is READY")
+
+	# A shipped piece missing: every dependent criterion fails, nothing waived.
+	var missing: Dictionary = live.duplicate(true)
+	missing.parts = missing.parts.filter(func(part: Dictionary) -> bool: return part.id != "fringe_wisps")
+	missing.default_appearance.parts.erase("fringe")
+	var gap := evaluate(missing, "", saves)
+	check(not gap.ready, "A candidate missing a shipped piece is NOT READY")
+	check(status(gap, "C2") == "fail" and status(gap, "C6") == "fail" and status(gap, "C7") == "fail", "It fails the replacement check, the live default and the saved Keeper")
+	var gap_lines: Array = gap.criteria.filter(func(item: Dictionary) -> bool: return item.id == "C2")[0].details
+	check(gap_lines.any(func(line: String) -> bool: return line.contains("fringe_wisps")), "The gap names the missing piece")
+
+	# Art kept outside the project cannot prove import settings, composition
+	# or exports, so it is never READY however good it is.
+	var outside := evaluate(live, ProjectSettings.globalize_path("res://"), saves)
+	check(status(outside, "C4") == "pass", "Files outside the project are still checked for content")
+	check(not outside.ready and status(outside, "C5") == "not run" and status(outside, "C8") == "not run" and status(outside, "C10") == "not run", "Outside art is NOT READY until copied in and checked")
+
+	for suffix in ["", ".bak", ".tmp", ".keeper-draft", ".keeper-draft.tmp"]: DirAccess.remove_absolute(SAVE + suffix)
+	print("KEEPER CANDIDATE CHECK: %d checks; %d failures" % [checks, failures])
+	quit(1 if failures else 0)

@@ -37,7 +37,7 @@ The rejected Pilot v2 pack already covers 28 of the 42 live IDs. Its test report
 - every wardrobe look, recoloured in unusual colours, stays a valid saved Keeper, and saved outfits stay valid under the repainted catalogue;
 - errors are visible but safe. A recipe the catalogue cannot draw shows the default Keeper, marked `fallback` and with a warning, instead of a blank frame. A missing layer file draws the fallback emblem instead of a hole or a crash.
 
-**On the phone:** the isolated playtest app's chooser has an "Art swap rehearsal" screen (`tests/android_playtest_entry.gd`, never in the gift). It draws every look through the same stand-in repaint on the Moto G's own renderer, shows the replacement-check verdict and both error cases, and writes nothing. When approved art arrives, the same screen can be pointed at the candidate catalogue before anything replaces live content.
+**On the phone:** the isolated playtest app's chooser has an "Art swap rehearsal" screen (`tests/android_playtest_entry.gd`, never in the gift). It draws every look through the same stand-in repaint on the Moto G's own renderer, shows the replacement-check verdict and both error cases, and writes nothing. A candidate catalogue is checked on the host with `tools/keeper_candidate_check.gd` (§8). The phone screen shows only the stand-in.
 
 It also checks that every folder under `assets/keepers/` is either used by the live catalogue or excluded from exports.
 
@@ -68,6 +68,58 @@ Exports now exclude `assets/keepers/pilot-v2/*` (70 files, about 1 MB) and `cont
 
 Discrepancies to resolve before a swap (none changes Codex's branch):
 1. **Hair structure.** B3f paints each hairstyle as one `rear_hair` part (rear layer at order 10, front at 100). Live saves combine separate `rear_hair`, `front_hair` and `fringe` IDs, and the default Keeper wears `front_parted` and `fringe_wisps`. Either B3f keeps the six front and fringe IDs as painted pieces that fit its hairstyles, or the app adds a coordinated save migration. That migration does not exist yet and needs the developer's approval.
-2. **Dye masks.** B3f layers carry `dye_masks` (HAIR_DYE_INTERFACE.md). This app version does not draw them: they are ignored and the global UV pattern is used. `MoonKeeperPackCheck.unsupported_fields()` now reports them, so a swap cannot assume they work. Implementing them is an additive shader change, after approval.
-3. **Draw order.** B3f puts front glasses, earrings and necklace at 95, under front hair at 100. The pipeline doc's 140/145/150 table predates this. The app accepts any order (§1), so only the documentation needs reconciling.
+2. **Dye masks.** B3f layers carry `dye_masks` (HAIR_DYE_INTERFACE.md). **Implemented Dec 9** (`85a3942`): drawn by the game and the review renderer, validated by the pack check, and verified on the phone's GPU (ART_COORDINATION.md, ANDROID_QA.md).
+3. **Draw order.** B3f puts front glasses, earrings and necklace at 95, under front hair at 100. **Reconciled Dec 9:** the pipeline doc now requires only a numeric order and treats its bands as a convention.
 4. **Validation hardened.** The catalogue now refuses a layer without `art`, `channel` or `hair_pattern` (the portrait reads all three), and a hair-pattern layer without a colour channel.
+
+## 8. Candidate acceptance check and swap procedure (Dec 9)
+
+`tools/keeper_candidate_check.gd` gives a candidate catalogue an objective verdict. It reads only: no content, save or art is written. Each criterion is PASS, FAIL or NOT RUN. The verdict is **READY for developer approval review** only when every criterion passed. A criterion that could not run never counts as a pass, and no gap is waived.
+
+| # | Criterion |
+|---|---|
+| C1 | Uses only fields the app reads (`unsupported_fields` empty) |
+| C2 | Replacement check: 0 gaps (§1: IDs, slots, ownership, bases, palettes, patterns, channels, hair-pattern layers, exclusions) |
+| C3 | The catalogue validates (structure, layers, dye-mask references) |
+| C4 | Every layer and mask file is present, decodable and registered; tinted layers are grayscale; masks are exact gray and opaque |
+| C5 | Import settings: 512 px cap; masks lossless, no mipmaps, never VRAM *(art inside the project only)* |
+| C6 | The **live** default (what every existing Keeper started from), the candidate default, every wardrobe look and every review look stay valid |
+| C7 | Every given player save (copies, never originals) loads under the live catalogue **and** under the candidate |
+| C8 | Every look composes through `MoonKeeperPortrait` with no fallback and no missing art *(art inside the project only)* |
+| C9 | Worst single Keeper is at most 40 MiB of estimated texture memory (distinct files × 512×640×4) |
+| C10 | Exports ship exactly the Keeper art folders in use *(art inside the project only)* |
+
+`tests/keeper_candidate_check_test.gd` (in the suite) proves:
+- the live catalogue with a real save is READY;
+- a repaint behind the same IDs is READY;
+- a missing piece fails C2, C6 and C7 and is named;
+- art outside the project, or no saves given, is never READY.
+
+**Procedure** (the developer approves each numbered gate):
+
+1. **Fetch and extract read only.**
+   ```
+   git fetch
+   git show origin/art/keeper-pilot-v3:<path>/catalog.json > <scratch>/catalog.json
+   ```
+   Extract each referenced file the same way into `<scratch>/root/<path>`. Never check out or modify the art branch or its worktree.
+2. **Pre-check outside the project.**
+   ```
+   godot --headless --path . --script tools/keeper_candidate_check.gd -- --catalog <scratch>/catalog.json --art-root <scratch>/root --save <copy of a save> --json <scratch>/report.json
+   ```
+   C1–C4, C6, C7 and C9 must pass. Fix gaps on the art branch (Codex), not by substitution here.
+3. **After developer approval of the art:** on a branch from `feat/keepers-atelier`, copy the art into `assets/keepers/<pack>/`, run `python tools/set_import_cap.py assets/keepers/<pack> 512` (add `--masks` for mask folders), and run `--headless --editor --import`. Then run the check with the in-project catalogue and no `--art-root`. **All ten criteria must pass.**
+4. Replace `content/keeper_portraits.json`. Exclude the retired pilot folder from every export preset, which C10 then confirms. Run `run_checks.ps1`.
+5. Build a playtest APK and update the isolated playtest app.
+   - On the phone: the established and fresh sanctuaries, an existing Keeper, a saved outfit, three wardrobe looks, each hair pattern, and the dye-mask samples in the rehearsal.
+   - Measure memory at the editor and a full Sketchbook (`android_playtest.py memory`, `tapprobe`).
+   - Main and QA saves are guarded throughout.
+6. Record the decision in DECISIONS.md. The gift build follows the release checklist; the original debug installation is never replaced without the developer.
+
+**Current candidate** (B3f, art `378b88f`, Dec 9, outside the project):
+- C1, C3, C4 and C9 pass. All 182 files pass the content checks; the worst Keeper is an estimated 33.8 MiB.
+- **C2 fails:** the 12 missing IDs (ART_COORDINATION.md).
+- **C6 fails:** the live default and 10 of the 16 wardrobe looks wear a missing piece.
+- C5, C7, C8 and C10 not run.
+- **Verdict: NOT READY.**
+
