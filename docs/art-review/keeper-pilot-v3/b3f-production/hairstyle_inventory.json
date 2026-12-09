@@ -55,11 +55,87 @@
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_copper_reverie.png",
       "personalized": true,
       "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_rose_tousle",
+      "name": "Rose Tousle",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_rose_tousle.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_velvet_sweep",
+      "name": "Velvet Sweep",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_velvet_sweep.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_hearth_layers",
+      "name": "Hearth Layers",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_hearth_layers.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_carnival_buns",
+      "name": "Carnival Buns",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_carnival_buns.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_dreamtide_half_up",
+      "name": "Dreamtide Half-Up",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_dreamtide_half_up.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_wildflower_shag",
+      "name": "Wildflower Shag",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_wildflower_shag.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_ribbon_waves",
+      "name": "Ribbon Waves",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_ribbon_waves.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "hair_astral_cascade",
+      "name": "Astral Cascade",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_astral_cascade.png",
+      "personalized": true,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
+    },
+    {
+      "id": "rear_bob",
+      "name": "Soft bob",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_hair_soft_bob.png",
+      "personalized": false,
+      "depth": "source-head silhouette projection; outer mass rear, inner framing front"
     }
   ],
   "pattern_complete": [
     "rear_waves",
     "rear_curls",
-    "rear_crop"
+    "rear_crop",
+    "hair_moonwater_waves",
+    "hair_copper_reverie",
+    "hair_rose_tousle",
+    "hair_velvet_sweep",
+    "hair_hearth_layers",
+    "hair_carnival_buns",
+    "hair_dreamtide_half_up",
+    "hair_wildflower_shag",
+    "hair_ribbon_waves",
+    "hair_astral_cascade",
+    "rear_bob",
+    "fringe_blunt",
+    "front_parted"
   ]
 }

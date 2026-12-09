@@ -370,6 +370,18 @@
       "passed": true
     },
     {
+      "check": "layer frame/hash velvet_choker_clasp.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash velvet_choker_fabric.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale velvet_choker_fabric.png",
+      "passed": true
+    },
+    {
       "check": "layer frame/hash eyes_almond_0_detail.png",
       "passed": true
     },
@@ -570,6 +582,70 @@
       "passed": true
     },
     {
+      "check": "layer frame/hash fringe_blunt_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash fringe_blunt_paint.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale fringe_blunt_paint.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash front_parted_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash front_parted_paint.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale front_parted_paint.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_astral_cascade_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_astral_cascade_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_astral_cascade_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_astral_cascade_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_astral_cascade_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_carnival_buns_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_carnival_buns_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_carnival_buns_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_carnival_buns_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_carnival_buns_rear.png",
+      "passed": true
+    },
+    {
       "check": "layer frame/hash hair_copper_reverie_contact.png",
       "passed": true
     },
@@ -587,6 +663,46 @@
     },
     {
       "check": "exact grayscale hair_copper_reverie_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_dreamtide_half_up_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_dreamtide_half_up_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_dreamtide_half_up_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_dreamtide_half_up_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_dreamtide_half_up_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_hearth_layers_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_hearth_layers_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_hearth_layers_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_hearth_layers_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_hearth_layers_rear.png",
       "passed": true
     },
     {
@@ -610,6 +726,106 @@
       "passed": true
     },
     {
+      "check": "layer frame/hash hair_ribbon_waves_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_ribbon_waves_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_ribbon_waves_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_ribbon_waves_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_ribbon_waves_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_rose_tousle_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_rose_tousle_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_rose_tousle_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_rose_tousle_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_rose_tousle_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_soft_bob_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_soft_bob_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_soft_bob_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_soft_bob_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_velvet_sweep_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_velvet_sweep_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_velvet_sweep_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_velvet_sweep_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_velvet_sweep_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_wildflower_shag_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_wildflower_shag_front.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_wildflower_shag_front.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash hair_wildflower_shag_rear.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale hair_wildflower_shag_rear.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash rear_bob_contact.png",
+      "passed": true
+    },
+    {
       "check": "layer frame/hash rear_crop_contact.png",
       "passed": true
     },
@@ -619,6 +835,18 @@
     },
     {
       "check": "layer frame/hash rear_waves_contact.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash cat_ears_fur.png",
+      "passed": true
+    },
+    {
+      "check": "exact grayscale cat_ears_fur.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash cat_ears_inner.png",
       "passed": true
     },
     {
@@ -659,6 +887,10 @@
     },
     {
       "check": "exact grayscale mouth_smirk_lip.png",
+      "passed": true
+    },
+    {
+      "check": "layer frame/hash keeper_keepsake_moon.png",
       "passed": true
     },
     {
@@ -770,6 +1002,474 @@
       "passed": true
     },
     {
+      "check": "mask frame/hash hair_moonwater_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_moonwater_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_moonwater_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_moonwater_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_moonwater_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_moonwater_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_moonwater_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_moonwater_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_moonwater_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_copper_reverie_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_copper_reverie_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_copper_reverie_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_copper_reverie_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_copper_reverie_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_copper_reverie_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_copper_reverie_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_copper_reverie_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_copper_reverie_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_rose_tousle_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_rose_tousle_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_rose_tousle_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_rose_tousle_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_rose_tousle_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_rose_tousle_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_rose_tousle_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_rose_tousle_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_rose_tousle_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_velvet_sweep_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_velvet_sweep_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_velvet_sweep_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_velvet_sweep_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_velvet_sweep_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_velvet_sweep_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_velvet_sweep_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_velvet_sweep_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_velvet_sweep_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_hearth_layers_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_hearth_layers_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_hearth_layers_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_hearth_layers_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_hearth_layers_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_hearth_layers_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_hearth_layers_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_hearth_layers_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_hearth_layers_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_carnival_buns_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_carnival_buns_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_carnival_buns_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_carnival_buns_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_carnival_buns_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_carnival_buns_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_carnival_buns_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_carnival_buns_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_carnival_buns_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_dreamtide_half_up_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_dreamtide_half_up_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_dreamtide_half_up_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_dreamtide_half_up_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_dreamtide_half_up_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_dreamtide_half_up_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_dreamtide_half_up_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_dreamtide_half_up_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_dreamtide_half_up_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_wildflower_shag_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_wildflower_shag_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_wildflower_shag_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_wildflower_shag_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_wildflower_shag_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_wildflower_shag_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_wildflower_shag_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_wildflower_shag_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_wildflower_shag_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_ribbon_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_ribbon_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_ribbon_waves_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_ribbon_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_ribbon_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_ribbon_waves_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_ribbon_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_ribbon_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_ribbon_waves_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_astral_cascade_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_astral_cascade_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_astral_cascade_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_astral_cascade_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_astral_cascade_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_astral_cascade_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash hair_astral_cascade_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale hair_astral_cascade_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range hair_astral_cascade_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_bob_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_bob_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_bob_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_bob_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_bob_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_bob_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash rear_bob_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale rear_bob_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range rear_bob_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash fringe_blunt_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale fringe_blunt_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range fringe_blunt_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash fringe_blunt_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale fringe_blunt_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range fringe_blunt_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash fringe_blunt_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale fringe_blunt_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range fringe_blunt_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash front_parted_split.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale front_parted_split.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range front_parted_split.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash front_parted_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale front_parted_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range front_parted_streaks.png",
+      "passed": true
+    },
+    {
+      "check": "mask frame/hash front_parted_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "opaque numerical grayscale front_parted_gradient.png",
+      "passed": true
+    },
+    {
+      "check": "nonempty dye range front_parted_gradient.png",
+      "passed": true
+    },
+    {
       "check": "mask reference rear_waves/split",
       "passed": true
     },
@@ -839,6 +1539,294 @@
     },
     {
       "check": "mask reference rear_crop/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_moonwater_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_copper_reverie/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_rose_tousle/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_velvet_sweep/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_hearth_layers/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_carnival_buns/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_dreamtide_half_up/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_wildflower_shag/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_ribbon_waves/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference hair_astral_cascade/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference rear_bob/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference fringe_blunt/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference fringe_blunt/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference fringe_blunt/gradient",
+      "passed": true
+    },
+    {
+      "check": "mask reference front_parted/split",
+      "passed": true
+    },
+    {
+      "check": "mask reference front_parted/streaks",
+      "passed": true
+    },
+    {
+      "check": "mask reference front_parted/gradient",
       "passed": true
     },
     {
@@ -870,11 +1858,115 @@
       "passed": true
     },
     {
+      "check": "source preserved prod_hair_rose_tousle",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_velvet_sweep",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_hearth_layers",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_carnival_buns",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_dreamtide_half_up",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_wildflower_shag",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_ribbon_waves",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_astral_cascade",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_astral_cascade_rejected",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_moonwater_waves",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_copper_reverie",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_rose_tousle",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_velvet_sweep",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_hearth_layers",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_carnival_buns",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_dreamtide_half_up",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_wildflower_shag",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_ribbon_waves",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_astral_cascade",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_accessories",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_fringes",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_hair_soft_bob",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_fringes",
+      "passed": true
+    },
+    {
+      "check": "source preserved prod_masks_soft_bob",
+      "passed": true
+    },
+    {
       "check": "shipped semantic ownership rear_waves",
       "passed": true
     },
     {
       "check": "preserved shipped combinations rear_waves",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership rear_bob",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations rear_bob",
       "passed": true
     },
     {
@@ -891,6 +1983,22 @@
     },
     {
       "check": "preserved shipped combinations rear_curls",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership front_parted",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations front_parted",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership fringe_blunt",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations fringe_blunt",
       "passed": true
     },
     {
@@ -1014,6 +2122,14 @@
       "passed": true
     },
     {
+      "check": "shipped semantic ownership cat_ears",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations cat_ears",
+      "passed": true
+    },
+    {
       "check": "shipped semantic ownership little_horns",
       "passed": true
     },
@@ -1046,6 +2162,22 @@
       "passed": true
     },
     {
+      "check": "shipped semantic ownership velvet_choker",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations velvet_choker",
+      "passed": true
+    },
+    {
+      "check": "shipped semantic ownership keeper_keepsake",
+      "passed": true
+    },
+    {
+      "check": "preserved shipped combinations keeper_keepsake",
+      "passed": true
+    },
+    {
       "check": "shipped semantic ownership back_midnight",
       "passed": true
     },
@@ -1064,16 +2196,13 @@
   ],
   "counts": {
     "bases": 4,
-    "parts": 34,
-    "layers": 98,
-    "masks": 9
+    "parts": 48,
+    "layers": 134,
+    "masks": 48
   },
   "missing_shipped_parts": [
-    "rear_bob",
-    "front_parted",
     "front_swept",
     "front_short",
-    "fringe_blunt",
     "fringe_wisps",
     "fringe_curl",
     "ears_elf",
@@ -1082,17 +2211,12 @@
     "star_marks",
     "mosswild_collar",
     "celestial_drape",
-    "cat_ears",
-    "velvet_choker",
     "crescent_piercing",
-    "keeper_keepsake",
     "back_prism"
   ],
   "wardrobe_missing_by_look": {
     "hearthside": [],
-    "midnight_lace": [
-      "velvet_choker"
-    ],
+    "midnight_lace": [],
     "moss_wanderer": [
       "mosswild_collar"
     ],
@@ -1101,9 +2225,7 @@
       "celestial_drape",
       "crescent_piercing"
     ],
-    "velvet_rose_gown": [
-      "velvet_choker"
-    ],
+    "velvet_rose_gown": [],
     "frog_lantern": [
       "mosswild_collar"
     ],
@@ -1114,13 +2236,10 @@
     ],
     "hollow_witch": [],
     "moth_salon": [
-      "cat_ears",
-      "celestial_drape",
-      "velvet_choker"
+      "celestial_drape"
     ],
     "carnival_star": [
-      "back_prism",
-      "cat_ears"
+      "back_prism"
     ],
     "dawn_ribbon": [
       "back_prism",
@@ -1128,7 +2247,6 @@
     ],
     "neon_tide": [
       "back_prism",
-      "cat_ears",
       "celestial_drape",
       "crescent_piercing"
     ],
@@ -1137,9 +2255,7 @@
       "mosswild_collar"
     ],
     "patchwork_painter": [],
-    "keepsake_keeper": [
-      "keeper_keepsake"
-    ],
+    "keepsake_keeper": [],
     "lantern_evening": [
       "back_prism"
     ]

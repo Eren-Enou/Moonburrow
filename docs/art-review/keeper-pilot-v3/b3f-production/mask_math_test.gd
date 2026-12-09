@@ -37,5 +37,13 @@ func _initialize() -> void:
 		check(result.get_pixel(7, 0) == secondary_reference.get_pixel(7, 0), "white mask reaches secondary")
 		current_mask = ""
 		check(tinted(source, color, secondary, 2, true).get_data() == fallback.get_data(), "missing mask preserves old UV fallback")
+	var fractional_source := Image.create_empty(179, 224, false, Image.FORMAT_RGBA8)
+	fractional_source.fill(Color(0.5, 0.5, 0.5, 0.7))
+	fixture_mask = Image.create_empty(179, 223, false, Image.FORMAT_RGBA8)
+	fixture_mask.fill(Color(0.5, 0.5, 0.5, 1))
+	current_mask = "fractional_fixture"
+	var fractional := tinted(fractional_source, Color.PURPLE, Color.TEAL, 2, true)
+	check(fractional.get_size() == fractional_source.get_size(), "non-integral scale mask exact size")
+	check(fractional.get_pixel(178, 223).a8 == fractional_source.get_pixel(178, 223).a8, "last fractional row alpha preserved")
 	print("MASK CPU MATH: ", checks, " checks; ", failures, " failures; no GPU claim.")
 	quit(1 if failures else 0)

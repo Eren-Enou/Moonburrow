@@ -4,7 +4,7 @@ Illustrations are generated raster sources. Preparation, source-derived alpha
 shadows, registration, numerical dye extraction and manifests are deterministic.
 """
 from pathlib import Path
-import copy,hashlib,importlib.util,json,subprocess
+import copy,hashlib,importlib.util,json,subprocess,random
 
 HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('b3f',HERE.parent/'b3f/build_pilot.py')
@@ -56,8 +56,9 @@ def hair_image(p):
  out[:,:,:3]/=np.maximum(out[:,:,3,None],1e-8);out[:,:,3]=np.clip(out[:,:,3],0,1)
  return b.rgba(out*255)
 
-def mask_guide(name,p,mask_files,alignment):
+def mask_guide(name,p,mask_files,alignment,grid_row=None):
  guide=Image.open(SOURCE/(name+'.png')).convert('RGB')
+ if grid_row is not None:guide=guide.crop((0,round(guide.height*grid_row/2),guide.width,round(guide.height*(grid_row+1)/2)))
  hair=hair_image(p);target=hair.getchannel('A').point(lambda v:255 if v>30 else 0).getbbox()
  result={}
  for index,mode in enumerate(['split','streaks','gradient']):
@@ -80,7 +81,7 @@ def mask_guide(name,p,mask_files,alignment):
   Image.fromarray(rgba).resize((512,640),Image.Resampling.BICUBIC).save(logical)
   result[mode]=res(dest)
   mask_files.append({'file':res(dest),'sha256':io.sha(dest),'style':p['id'],'pattern':mode,'source':res(SOURCE/(name+'.png')),
-   'source_panel':index,'crop':list(box),'target_bounds':list(target),'weight_calibration':[lo,hi],'channel':'r','alpha':'opaque; does not alter hair coverage'})
+   'source_panel':index,'source_row':grid_row,'crop':list(box),'target_bounds':list(target),'weight_calibration':[lo,hi],'channel':'r','alpha':'opaque; does not alter hair coverage'})
   alignment.append({'style':p['id'],'pattern':mode,'guide_bbox':list(box),'target_bbox':list(target),'operation':'mask-only bounds registration, then clip outside actual painted hair alpha'})
  return result
 
@@ -142,11 +143,11 @@ def main():
  # down the bust to keep long INNER locks in front without rectangular cuts.
  head_alpha=np.maximum.reduce([np.array(Image.open(path(l['art'])))[:,:,3]for base in c['bases']for l in base['layers']if l['channel']=='skin'and l['order']==50])
  head_image=Image.fromarray(head_alpha);depth=head_image.copy()
- for shift_y in [300,600]:
+ for shift_y in [300,600,900]:
   moved=Image.new('L',SIZE);moved.paste(head_image,(0,shift_y));depth=Image.fromarray(np.maximum(np.array(depth),np.array(moved)))
- foreground=np.asarray(depth.filter(ImageFilter.MaxFilter(81)))>20
+ foreground=np.asarray(depth.filter(ImageFilter.MaxFilter(121)))>20
  hairstyles=[]
- for key,name in HAIRSTYLES:
+ for key,name in HAIRSTYLES+[('soft_bob','Soft bob')]:
   file=SOURCE/('prod_hair_'+key+'.png')
   if not file.exists():continue
   im=source('prod_hair_'+key);a=np.array(im);vis=a[:,:,3]>128
@@ -154,16 +155,44 @@ def main():
   layers=[layer(io.masked(im,~foreground),'hair','hair_'+key+'_rear',10,'hair_primary',prompt='prod_hair_'+key),
    layer(io.masked(im,foreground),'hair','hair_'+key+'_front',100,'hair_primary',prompt='prod_hair_'+key)]
   for l in layers:l['hair_pattern']=True
-  new=part('hair_'+key,name,'rear_hair',layers);new['requires_anchors']=['crown']
-  hairstyles.append({'id':new['id'],'name':name,'source':res(file),'personalized':True,'depth':'source-head silhouette projection; outer mass rear, inner framing front'})
+  new=part('rear_bob'if key=='soft_bob'else'hair_'+key,name,'rear_hair',layers);new['requires_anchors']=['crown']
+  hairstyles.append({'id':new['id'],'name':name,'source':res(file),'personalized':key!='soft_bob','depth':'source-head silhouette projection; outer mass rear, inner framing front'})
+ if(SOURCE/'prod_fringes.png').exists():
+  sheet=source('prod_fringes')
+  for id,slot,cut,width,cy in [('fringe_blunt','fringe',(0,0,1024,560),440,392),('front_parted','front_hair',(0,560,1024,1280),420,510)]:
+   im=b.place(sheet.crop(cut),width,(512,cy));vis=np.array(im)[:,:,3]>128
+   l=layer(io.tone(im,float(np.median(io.lum(im)[vis]))),'hair',id+'_paint',110 if slot=='fringe'else 100,'hair_primary',prompt='prod_fringes');l['hair_pattern']=True
+   part(id,'Soft blunt fringe'if slot=='fringe'else'Curtain locks',slot,[l])
+ if(SOURCE/'prod_accessories.png').exists():
+  sheet=source('prod_accessories')
+  cat=b.place(sheet.crop((0,0,1024,510)),440,(512,200));a=np.array(cat).astype(float)/255
+  pink=np.clip((a[:,:,0]-a[:,:,1]-.06)/.08,0,1)*np.clip((a[:,:,0]-a[:,:,2]-.02)/.06,0,1)
+  vis=(a[:,:,3]>.5)&(pink<.5);med=float(np.median(io.lum(cat)[vis]))
+  part('cat_ears','Mooncat ears','head_feature',[
+   layer(io.tone(cat,med,1-pink),'head_feature','cat_ears_fur',120,'hair_primary',prompt='prod_accessories'),
+   layer(io.masked(cat,pink),'head_feature','cat_ears_inner',120.1,role='detail',prompt='prod_accessories')])
+  band=b.place(sheet.crop((0,510,1024,775)),330,(512,1003));a=np.array(band).astype(float)/255
+  gold=np.clip((a[:,:,0]-a[:,:,2]-.04)/.12,0,1);vis=(a[:,:,3]>.5)&(gold<.5)
+  part('velvet_choker','Velvet choker','choker',[
+   layer(io.tone(band,float(np.median(io.lum(band)[vis])),1-gold),'choker','velvet_choker_fabric',95,'cloth_primary',prompt='prod_accessories'),
+   layer(io.masked(band,gold),'choker','velvet_choker_clasp',95.1,role='detail',prompt='prod_accessories')])
+  necklace=b.place(sheet.crop((0,775,1024,1280)),380,(512,1050))
+  part('keeper_keepsake','Crescent keepsake','necklace',[layer(necklace,'necklace','keeper_keepsake_moon',95.3,role='detail',prompt='prod_accessories')])
  mask_files=[];alignment=[]
  mask_targets=[('rear_waves','prod_masks_waves'),('rear_curls','prod_masks_coils'),('rear_crop','prod_masks_shag')]
  mask_targets.extend(('hair_'+key,'prod_masks_'+key)for key,name in HAIRSTYLES)
+ mask_targets.append(('rear_bob','prod_masks_soft_bob'))
  for id,name in mask_targets:
   if not(SOURCE/(name+'.png')).exists():continue
   masks=mask_guide(name,parts[id],mask_files,alignment)
   for l in parts[id]['layers']:
    if l['channel']=='hair_primary'and l['hair_pattern']:l['dye_masks']=masks
+ if(SOURCE/'prod_masks_fringes.png').exists():
+  for row,id in enumerate(['fringe_blunt','front_parted']):
+   if id not in parts:continue
+   masks=mask_guide('prod_masks_fringes',parts[id],mask_files,alignment,row)
+   for l in parts[id]['layers']:
+    if l['channel']=='hair_primary'and l['hair_pattern']:l['dye_masks']=masks
  # Alpha-derived contact shadows, never substitute illustrations/anatomy.
  head=np.maximum.reduce([np.array(Image.open(path(l['art'])))[:,:,3]for base in c['bases']for l in base['layers']if l['channel']=='skin'and l['order']==50])/255
  for p in parts.values():
@@ -194,8 +223,8 @@ def main():
  c['hair_looks']=[];c['hair_cross_looks']=[];c['dye_looks']=[]
  for i,style in enumerate(hairstyles):
   a=copy.deepcopy(c['default_appearance']);a['parts']['rear_hair']=style['id']
-  a['colors']['hair_primary']=c['palettes'][['rose','copper','lilac','ink','chocolate','rose','teal','plum','moss','cobalt'][i]]
-  a['colors']['hair_secondary']=c['palettes'][['teal','rose','copper','lilac','rose','plum','lilac','teal','rose','lilac'][i]]
+  a['colors']['hair_primary']=c['palettes'][['rose','copper','lilac','ink','chocolate','rose','teal','plum','moss','cobalt'][i%10]]
+  a['colors']['hair_secondary']=c['palettes'][['teal','rose','copper','lilac','rose','plum','lilac','teal','rose','lilac'][i%10]]
   c['hair_looks'].append({'name':style['name'],'appearance':copy.deepcopy(a)})
   for base in BASES:
    for outfit in ['midnight_lace','hearth_sweater','patchwork_cardigan_b3']:
@@ -208,6 +237,23 @@ def main():
    a=copy.deepcopy(c['default_appearance']);a['parts']['rear_hair']=id;a['hair_pattern']=mode
    a['colors']['hair_primary']=c['palettes']['plum'];a['colors']['hair_secondary']=c['palettes']['teal']
    c['dye_looks'].append({'name':id+'/'+mode,'appearance':a})
+ c['fringe_looks']=[];c['accessory_looks']=[]
+ for base in BASES:
+  for hair in ['rear_waves','rear_curls','rear_crop']+[s['id']for s in hairstyles]:
+   for fringe,slot in [('fringe_blunt','fringe'),('front_parted','front_hair')]:
+    if fringe not in parts:continue
+    a=copy.deepcopy(c['default_appearance']);a['base']=base;a['parts'].update({'rear_hair':hair,slot:fringe,'glasses':'round_glasses'})
+    c['fringe_looks'].append({'name':base+'/'+hair+'/'+fringe,'appearance':a})
+  for hair in ['rear_waves','rear_curls','rear_crop']+[s['id']for s in hairstyles]:
+   a=copy.deepcopy(c['default_appearance']);a['base']=base;a['parts'].update(rear_hair=hair,head_feature='cat_ears',choker='velvet_choker',necklace='keeper_keepsake',glasses='round_glasses',earrings='hoop_earrings')
+   c['accessory_looks'].append({'name':base+'/'+hair+'/new accessories','appearance':a})
+ rng=random.Random(2026120805);c['random_hair_looks']=[]
+ for index,look in enumerate(original['random_looks']):
+  if not hairstyles:break
+  a=copy.deepcopy(look['appearance']);a['parts']['rear_hair']=rng.choice(hairstyles)['id']
+  c['random_hair_looks'].append({'name':f'New hair random {index+1:02d}','appearance':a})
+ dump(HERE/'additional-hair-recipes.json',{'seed':2026120805,'policy':'same24 frozen face/clothing/colors/extras, new hair drawn uniformly; no aesthetic rejection',
+  'looks':c['random_hair_looks']})
  used={l['art']for group in ['bases','parts']for p in c[group]for l in p['layers']}
  manifest=[copy.deepcopy(io.FILES[p]if p in io.FILES else old_manifest[p])for p in sorted(used)]
  for e in manifest:e['parts']=[p['id']for p in c['parts']if any(l['art']==e['file']for l in p['layers'])];e['review']='candidate'

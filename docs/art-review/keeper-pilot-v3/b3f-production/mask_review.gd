@@ -25,6 +25,11 @@ func raster(path: String, scale: float, frame := Vector2i(512, 640)) -> Image:
 func tinted(source: Image, primary: Color, secondary: Color, mode: int, ramp := false) -> Image:
 	if mode == 0 or current_mask.is_empty(): return super.tinted(source, primary, secondary, mode, ramp)
 	var mask := pixels(current_mask, source.get_width() / 512.0, Vector2i(512, 640))
+	# Non-integral review scales truncate width/height independently. Deriving
+	# scale from width can produce one fewer mask row; fit to EXACT source size.
+	if mask.get_size() != source.get_size():
+		mask = mask.duplicate()
+		mask.resize(source.get_width(), source.get_height(), Image.INTERPOLATE_LANCZOS)
 	used_masks[current_mask] = [mask.get_width(), mask.get_height()]
 	var first := super.tinted(source, primary, Color.WHITE, 0, ramp)
 	var second := super.tinted(source, secondary, Color.WHITE, 0, ramp)

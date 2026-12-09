@@ -51,6 +51,177 @@
       "reference_roles": "accepted B3f feature-free oval for skull/frame registration only",
       "tool_output": "exec-d9ff19e1-cc44-4d8e-a0fa-db280e02fead.png",
       "sha256": "a0ce2520dee81e398fc2ce8bf169c781ef850cfe5277c5383d3d8378ce3f94bc"
+    },
+    {
+      "id": "prod_hair_rose_tousle",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_rose_tousle.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-7342549f-d486-4e64-92b8-ac0cea8f9278.png",
+      "sha256": "37842725952643bfd7f13ca2e2aaeffed22e4849c40d397e528ab355a93d1602"
+    },
+    {
+      "id": "prod_hair_velvet_sweep",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_velvet_sweep.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-b1a091dc-0332-48e6-a0bc-66f4193e09c9.png",
+      "sha256": "aaa63140a1a445a2a21e759bb70a2c44eecbe231b4f87cdc9acf13103b405bfe"
+    },
+    {
+      "id": "prod_hair_hearth_layers",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_hearth_layers.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-cbc1c595-db32-4016-a679-85816583d6a0.png",
+      "sha256": "14a7afc816572d4db9e62e048ff55077dec561a634872717efc89747ac0e55d6"
+    },
+    {
+      "id": "prod_hair_carnival_buns",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_carnival_buns.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-42066dfc-e9f6-454d-be73-f2cdfd9271b3.png",
+      "sha256": "5ccddfdfe306ebf637abf87ae3acc07103d2f3e3941b8d0dafab3806eb88dc01"
+    },
+    {
+      "id": "prod_hair_dreamtide_half_up",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_dreamtide_half_up.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-2e46424d-2e1e-4c4a-8335-116e702b0f9c.png",
+      "sha256": "39072d1c5529fe3b97a9b0b4475b3be04e539affbb26cac4689273add83db645"
+    },
+    {
+      "id": "prod_hair_wildflower_shag",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_wildflower_shag.png",
+      "reference_roles": "accepted B3f blank oval for shared skull/pose only; original hairstyle, no personal image",
+      "tool_output": "exec-07b4a32e-6f15-43cc-977b-1382e1322b53.png",
+      "sha256": "a2dccc86cc311db2393d02ffa7230c91bc6c2ca28304e0ee78daf531054c05c5"
+    },
+    {
+      "id": "prod_hair_ribbon_waves",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_ribbon_waves.png",
+      "reference_roles": "accepted blank B3f for registration only",
+      "selection": "candidate",
+      "tool_output": "exec-6ffa5760-95c4-42c8-86f3-6a7a48985ade.png",
+      "sha256": "3abf643fddd70133cd8a87e7d1f1ccb100fc453d25ab507a210265d2b323df80"
+    },
+    {
+      "id": "prod_hair_astral_cascade",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_astral_cascade.png",
+      "reference_roles": "earlier hairstyle for style/framing correction plus accepted blank B3f for registration",
+      "selection": "candidate",
+      "tool_output": "exec-706cde40-5e99-4b0d-853c-da5daa2a9a79.png",
+      "sha256": "b9a6d8af34c389eda82506685923fa32cc98269993eeb3860e7e7563605c48b2"
+    },
+    {
+      "id": "prod_hair_astral_cascade_rejected",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_astral_cascade_rejected.png",
+      "reference_roles": "accepted blank B3f for registration only",
+      "selection": "rejected: cropped crown/tips; preserved historical source",
+      "tool_output": "exec-325f3d92-67a6-4561-be86-449f522c365a.png",
+      "sha256": "b17ecd507f45be513c1c49bceaad533e1992115ad6dbfac2fa379b20025b580c"
+    },
+    {
+      "id": "prod_masks_moonwater_waves",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_moonwater_waves.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-476764f6-7ba8-4a40-9963-dd5609a864cd.png",
+      "sha256": "a9f9dbf0469ba69d2f945b151da41fe35b64ee75337e60e2b42d4509c711a11f"
+    },
+    {
+      "id": "prod_masks_copper_reverie",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_copper_reverie.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-36269f71-8c26-4f79-b76b-129d78b555dd.png",
+      "sha256": "488f23806e2d517b95df1ab324738d85ac525fe6a66a1843eb1b59a747f87c17"
+    },
+    {
+      "id": "prod_masks_rose_tousle",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_rose_tousle.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-b5cb6a19-f417-4362-92a7-35b8c22548ce.png",
+      "sha256": "86298280727af8e49952cab9696bd8bd83842dd0cf49b972573b70ab92119a0c"
+    },
+    {
+      "id": "prod_masks_velvet_sweep",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_velvet_sweep.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-602add98-71de-4dee-9f86-752efd193b9c.png",
+      "sha256": "d6c73310c8b1293628a635dc079233f425b6c03ff3d98f5700f72d73007cee65"
+    },
+    {
+      "id": "prod_masks_hearth_layers",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_hearth_layers.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-cc61fd88-95c2-4046-90b7-3399dfa41485.png",
+      "sha256": "bff2c48d99bb7ccd6ac448a2af3b421049ef706bae47588097b50d56264644b7"
+    },
+    {
+      "id": "prod_masks_carnival_buns",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_carnival_buns.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-47172665-a078-43c5-a78a-1b1e8084f649.png",
+      "sha256": "1405cedb495f9c81f7db5978c3b0fb90b38fe11c95686cf08712954b448f9aa0"
+    },
+    {
+      "id": "prod_masks_dreamtide_half_up",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_dreamtide_half_up.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-a47f0c6b-f930-427b-8180-f879316fe438.png",
+      "sha256": "a05478105725f4dd2651460015e18e24bdd95c746ad97ab55e23458eb18b3d0d"
+    },
+    {
+      "id": "prod_masks_wildflower_shag",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_wildflower_shag.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-57922717-c7fa-460d-aa47-2ffe2bcaff4b.png",
+      "sha256": "be005ba657619a13e706a36ccbda51dcb8268641e4535a4b0fea0e05b877083c"
+    },
+    {
+      "id": "prod_masks_ribbon_waves",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_ribbon_waves.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-bfdd36b3-3b36-4949-becc-c41512e7d2d2.png",
+      "sha256": "e9cbad8b83aa54185f6544fa5c480d62526cb2552714c296c1deba4dbbea1ce8"
+    },
+    {
+      "id": "prod_masks_astral_cascade",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_astral_cascade.png",
+      "reference_roles": "matching original modular hair painting; numerical source-painted dye guide",
+      "tool_output": "exec-ab3d5380-308c-48e1-9e65-1fd0d8034302.png",
+      "sha256": "4b7d2b3b0d64269cc6f8ea9b1ea6d49932fb73dd6776eded44dd11e0639546c6"
+    },
+    {
+      "id": "prod_accessories",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_accessories.png",
+      "reference_roles": "none; original component painting",
+      "tool_output": "exec-accb2aab-9bf0-4e6b-9692-9b4b2bfa6126.png",
+      "sha256": "d5802e696c1c212f96689697b57ad98e5d228a753cd3af1b6dcdcbc598fbf32e"
+    },
+    {
+      "id": "prod_fringes",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_fringes.png",
+      "reference_roles": "none; original component painting",
+      "tool_output": "exec-906c14b7-fb59-4eb3-a3f2-574cff0ce53e.png",
+      "sha256": "5890e647ea25f6763f1b723f2c6188ddfc329c84373af55aea8951c00ecdb2c0"
+    },
+    {
+      "id": "prod_hair_soft_bob",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_hair_soft_bob.png",
+      "reference_roles": "B3f blank anatomical registration only",
+      "tool_output": "exec-def95a09-aca6-4df6-a9e4-97a145d1a6f0.png",
+      "sha256": "6fc0047060b5190dffe286774d8a4151f127cde521e4e7e426bd4d0d4e9eef9f"
+    },
+    {
+      "id": "prod_masks_fringes",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "reference_roles": "matching original painted component; numerical dye guide",
+      "tool_output": "exec-af52d8df-45a8-49bd-8281-ece24eceb4ad.png",
+      "sha256": "05ecb8991de84ecf43b960df26e625b6f97fe548ed50fcab2efbacd308b01bb0"
+    },
+    {
+      "id": "prod_masks_soft_bob",
+      "file": "assets/keepers/pilot-v3/production-v1/source/prod_masks_soft_bob.png",
+      "reference_roles": "matching original painted component; numerical dye guide",
+      "tool_output": "exec-d22543f6-2dbf-4203-b88a-4a5f237309f6.png",
+      "sha256": "0bd2b84376358b84466b5255e3515c46f3b200768073829db536350f3a6b61c9"
     }
   ]
 }

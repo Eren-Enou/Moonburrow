@@ -1015,6 +1015,48 @@
       "review": "candidate"
     },
     {
+      "file": "res://assets/keepers/pilot-v3/production-v1/choker/velvet_choker_clasp.png",
+      "sha256": "7d6f623d76cbe733ff713bff63c1473182c68a68ae8f08577edc9f4cf31c01ec",
+      "parts": [
+        "velvet_choker"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_accessories",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/choker/velvet_choker_fabric.png",
+      "sha256": "6562424c35b3e014798aca838d2de1c07bbe02eb6b80fe27137c3a0bece6d870",
+      "parts": [
+        "velvet_choker"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "cloth_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_accessories",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
       "file": "res://assets/keepers/pilot-v3/production-v1/eyes/eyes_almond_0_detail.png",
       "sha256": "1b3f8ac76563106f9606b1d40abed63e1b95bc8f101c1a62464e708901336abb",
       "parts": [
@@ -1645,6 +1687,216 @@
       "review": "candidate"
     },
     {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/fringe_blunt_contact.png",
+      "sha256": "023674456748bbaed46c753cb23186fa520ef5be753e8696ab5a48d79ad57f74",
+      "parts": [
+        "fringe_blunt"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/fringe_blunt_paint.png",
+      "sha256": "2aab16e78bf5229bdd6f71649943984b8c4bc3322ead4eddcf826a7feaec0342",
+      "parts": [
+        "fringe_blunt"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_fringes",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_contact.png",
+      "sha256": "b537b5ba3eccaf714e805e4555de22d7ac266cf612031f6f9dd7c06064f67e4f",
+      "parts": [
+        "front_parted"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_paint.png",
+      "sha256": "965837ff0890e6ef7b9e9e80da7728699d61a8bbddefb4de762f31a9deb11d7f",
+      "parts": [
+        "front_parted"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_fringes",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_contact.png",
+      "sha256": "acdbf4e1e5e5134a177550790c585dd982bc5ee358f174269ebf4c3b5da231d9",
+      "parts": [
+        "hair_astral_cascade"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_front.png",
+      "sha256": "e355e3087bc543913487eb4c3caee74e7c1d2e05af1fc156d4a2eb617f2936bf",
+      "parts": [
+        "hair_astral_cascade"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_astral_cascade",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_rear.png",
+      "sha256": "e32efef5fa57b51f693260605280a1047d1c2cf944cb6e22a5133e1fe0d62173",
+      "parts": [
+        "hair_astral_cascade"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_astral_cascade",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_contact.png",
+      "sha256": "a1238a730b60193a13fabc5692f021feeff100cf9c93a123fa43124c847ce839",
+      "parts": [
+        "hair_carnival_buns"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_front.png",
+      "sha256": "76f023a7ff0377db3407b1213ffcbf07dabd0a4691be6782351b832da18dc9b3",
+      "parts": [
+        "hair_carnival_buns"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_carnival_buns",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_rear.png",
+      "sha256": "3a3e4b06cd7c96abde066907f0433c6c1a9c3fb2850e2f1581604b880fe6ee86",
+      "parts": [
+        "hair_carnival_buns"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_carnival_buns",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_contact.png",
       "sha256": "d8a9f848a792181f25f79e1f14d262abc56c7a1f0625a7673f385bbfe1c56e3f",
       "parts": [
@@ -1667,7 +1919,7 @@
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_front.png",
-      "sha256": "eea938bb722beea5447753814eeec833c5fa5f68a759198e799be61dbd69c5e0",
+      "sha256": "e93050797c3dfa464219bc7332f25cf5e0449e6caebff2c87d79ab39e7826450",
       "parts": [
         "hair_copper_reverie"
       ],
@@ -1688,7 +1940,7 @@
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_rear.png",
-      "sha256": "8c61216fbd7edfe3ac5d91f1e100c8d3dfa1c99d2707fcc7893de13086c26a7a",
+      "sha256": "37d1f7a0e27d9b13fbbe1e04bff473b31394910b881f7685aca73ced77a5cde0",
       "parts": [
         "hair_copper_reverie"
       ],
@@ -1704,6 +1956,132 @@
       "version": "b3f-production-v1",
       "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
       "prompt_id": "prod_hair_copper_reverie",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_contact.png",
+      "sha256": "1b22b4e51dfafa246e305d2877ff568ae711bff5f3a0bc9803a2e67332211da7",
+      "parts": [
+        "hair_dreamtide_half_up"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_front.png",
+      "sha256": "898635e5bae461565b87e2e9f46ac5631ed3cadeb6843e7325de9093133e93db",
+      "parts": [
+        "hair_dreamtide_half_up"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_dreamtide_half_up",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_rear.png",
+      "sha256": "0627897e19fd2f4341c600f66bee116882e5b3d58781f8b7500abafa84816ec1",
+      "parts": [
+        "hair_dreamtide_half_up"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_dreamtide_half_up",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_contact.png",
+      "sha256": "1b9c49a3e2aadc61dff4ebd7bf72b3c174f20f030ff2fe206c30bd36031f8e72",
+      "parts": [
+        "hair_hearth_layers"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_front.png",
+      "sha256": "33f67de08bb8026e3e3dc169cb2d2e75096ba3ec2b971fd62ebcd6c908eb271f",
+      "parts": [
+        "hair_hearth_layers"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_hearth_layers",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_rear.png",
+      "sha256": "83e31d4452cd482e83e03a7c96489012a0da89a7b1601191e3ec9e04e8ed9d72",
+      "parts": [
+        "hair_hearth_layers"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_hearth_layers",
       "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
       "review": "candidate"
     },
@@ -1730,7 +2108,7 @@
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_moonwater_waves_front.png",
-      "sha256": "76c4dc532cdae0e600dae55f1668ec5aac79f34f0049a38ee090ece4850aeaf6",
+      "sha256": "2459ad33a52a7db9b91bc10a88a6252a06915839fc5d3be4f709cb77225f3029",
       "parts": [
         "hair_moonwater_waves"
       ],
@@ -1751,7 +2129,7 @@
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_moonwater_waves_rear.png",
-      "sha256": "3462ed8ee93211297b64107ffbc61642d3b5190570fff864db859149121c4fef",
+      "sha256": "14f2a0e5de210f7bc5b61ca0c325c348c38ed9dc7a272a84523cb910d8d2a6e3",
       "parts": [
         "hair_moonwater_waves"
       ],
@@ -1767,6 +2145,321 @@
       "version": "b3f-production-v1",
       "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
       "prompt_id": "prod_hair_moonwater_waves",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_contact.png",
+      "sha256": "84f1efb072b3a20ca1539a3d12cfde358fedeb2dfb37232bd5e81305c7aa7979",
+      "parts": [
+        "hair_ribbon_waves"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_front.png",
+      "sha256": "e8cea9d98f8b75c69c53b6c3bb17ba54437cd4d15d61e6c073b3daa0b608236c",
+      "parts": [
+        "hair_ribbon_waves"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_ribbon_waves",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_rear.png",
+      "sha256": "8ea07d4a31866ed44dded76ba553057aef28faa60f6f81cf2327e8d565728c35",
+      "parts": [
+        "hair_ribbon_waves"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_ribbon_waves",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_contact.png",
+      "sha256": "e9e75639e0f13efd67ef248a3e78bc92756b9b1667f8e69716479769b0980bde",
+      "parts": [
+        "hair_rose_tousle"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_front.png",
+      "sha256": "43b75266dc822ca72c4fafd1a7873c75df503a9abdcf092377b2d43e62e3d621",
+      "parts": [
+        "hair_rose_tousle"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_rose_tousle",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_rear.png",
+      "sha256": "b94a84eec4438beaa5588d0c79260b2c9bdede4eeb6c3b6d13d8aa99fee3d2df",
+      "parts": [
+        "hair_rose_tousle"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_rose_tousle",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_soft_bob_front.png",
+      "sha256": "32780925da7be263b077dfc1e57ca7a80a1aa43d9d0c941ec6ac65d31a617f7d",
+      "parts": [
+        "rear_bob"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_soft_bob",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_soft_bob_rear.png",
+      "sha256": "98eac1a259f24c16dce26a2e2bd42c766b5cf874572f5c00cd3f91188cde1748",
+      "parts": [
+        "rear_bob"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_soft_bob",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_contact.png",
+      "sha256": "0591b2ec0a7f3c77d8fb54447fe1dbb1ba5afe3f91bd5fc3264ebc34416ed5ca",
+      "parts": [
+        "hair_velvet_sweep"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_front.png",
+      "sha256": "1593d8efefaefe14e48fe75f3c7daec94315c5babcd3943381e75850461b88e7",
+      "parts": [
+        "hair_velvet_sweep"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_velvet_sweep",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_rear.png",
+      "sha256": "52dd1ea4f948e0d8084349de719e5f83f584594c17e4fa22cc469664bafa2cd5",
+      "parts": [
+        "hair_velvet_sweep"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_velvet_sweep",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_contact.png",
+      "sha256": "fca4283db8013a3010b8873b24cba0d893b4e04534ea6f873cbe3f47ab317c13",
+      "parts": [
+        "hair_wildflower_shag"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_front.png",
+      "sha256": "e160dc954c2f7aa3df2d106a1303596e546c95a33896373be0c5af4011dd83bd",
+      "parts": [
+        "hair_wildflower_shag"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_wildflower_shag",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_rear.png",
+      "sha256": "ac605c1423876361ae5e623bdb51e017f275bc54fc179bc78a6a679f9f3b10bd",
+      "parts": [
+        "hair_wildflower_shag"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_hair_wildflower_shag",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/rear_bob_contact.png",
+      "sha256": "9d184f3ded9eba778b03c70df193746a23c00d9aa4a7c2a7e34459ac9307f1fd",
+      "parts": [
+        "rear_bob"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "none",
       "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
       "review": "candidate"
     },
@@ -1830,6 +2523,48 @@
       "version": "b3f-production-v1",
       "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
       "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/head_feature/cat_ears_fur.png",
+      "sha256": "5c0cc9a74d5a944efa702aa3e78f6d87f346c984ac380163661e2dbeb053a57a",
+      "parts": [
+        "cat_ears"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_accessories",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/head_feature/cat_ears_inner.png",
+      "sha256": "0b35622d11322cee0b4f907a41b04f1b5a12fcc5e387c0887349fd1f6b58c1f9",
+      "parts": [
+        "cat_ears"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_accessories",
       "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
       "review": "candidate"
     },
@@ -1956,6 +2691,27 @@
       "version": "b3f-production-v1",
       "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
       "prompt_id": "prod_mouths",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/necklace/keeper_keepsake_moon.png",
+      "sha256": "079ec96f5dfe4518291a60ca66e93661d3f1aec443200005d879ff621bfe729a",
+      "parts": [
+        "keeper_keepsake"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3f-production-v1",
+      "source": "original built-in image_gen; documented source-pixel registration/masks; shared fit/clean",
+      "prompt_id": "prod_accessories",
       "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
       "review": "candidate"
     }

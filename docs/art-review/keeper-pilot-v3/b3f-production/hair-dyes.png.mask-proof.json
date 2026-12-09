@@ -1,0 +1,173 @@
+{
+  "scope": "Proposed-mask CPU proof; unchanged shared composition/ramp; not live renderer/GPU/export/Android evidence",
+  "used_masks": {
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_gradient.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_split.png": [
+      179,
+      224
+    ],
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_streaks.png": [
+      179,
+      224
+    ]
+  }
+}

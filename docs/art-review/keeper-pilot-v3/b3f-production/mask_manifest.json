@@ -7,6 +7,7 @@
       "pattern": "split",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
       "source_panel": 0,
+      "source_row": null,
       "crop": [
         17,
         152,
@@ -33,6 +34,7 @@
       "pattern": "streaks",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
       "source_panel": 1,
+      "source_row": null,
       "crop": [
         13,
         153,
@@ -59,6 +61,7 @@
       "pattern": "gradient",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_waves.png",
       "source_panel": 2,
+      "source_row": null,
       "crop": [
         12,
         152,
@@ -85,6 +88,7 @@
       "pattern": "split",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
       "source_panel": 0,
+      "source_row": null,
       "crop": [
         16,
         134,
@@ -111,6 +115,7 @@
       "pattern": "streaks",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
       "source_panel": 1,
+      "source_row": null,
       "crop": [
         15,
         133,
@@ -137,6 +142,7 @@
       "pattern": "gradient",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_coils.png",
       "source_panel": 2,
+      "source_row": null,
       "crop": [
         14,
         134,
@@ -163,6 +169,7 @@
       "pattern": "split",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
       "source_panel": 0,
+      "source_row": null,
       "crop": [
         17,
         82,
@@ -189,6 +196,7 @@
       "pattern": "streaks",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
       "source_panel": 1,
+      "source_row": null,
       "crop": [
         18,
         82,
@@ -215,6 +223,7 @@
       "pattern": "gradient",
       "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_shag.png",
       "source_panel": 2,
+      "source_row": null,
       "crop": [
         16,
         82,
@@ -226,6 +235,1059 @@
         115,
         957,
         1135
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_split.png",
+      "sha256": "f1dbe976299c4a6eddda9e11fdb24e95b4cab08472c4562b8cbff72364d713ca",
+      "style": "hair_moonwater_waves",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_moonwater_waves.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        12,
+        109,
+        571,
+        771
+      ],
+      "target_bounds": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_streaks.png",
+      "sha256": "95b46aba70dc8f563a85179aec4b09d0c1d97b15b6807501a4a0d2963ee3bd00",
+      "style": "hair_moonwater_waves",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_moonwater_waves.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        13,
+        109,
+        570,
+        770
+      ],
+      "target_bounds": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_gradient.png",
+      "sha256": "03aefd32fb1d287f15cc65b791ba52630ea11ebc8ab9482e314a91ec38abe573",
+      "style": "hair_moonwater_waves",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_moonwater_waves.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        11,
+        109,
+        570,
+        771
+      ],
+      "target_bounds": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_split.png",
+      "sha256": "8f5096038d1f8b8d743dccbdd79f4010fe486cf8952bfadb153a5744e580cadc",
+      "style": "hair_copper_reverie",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_copper_reverie.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        43,
+        88,
+        548,
+        838
+      ],
+      "target_bounds": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_streaks.png",
+      "sha256": "7f904f3020cbf08052cbcf11e2b573f6d62963dd0c56ca46523fbb9aced569e6",
+      "style": "hair_copper_reverie",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_copper_reverie.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        34,
+        90,
+        542,
+        838
+      ],
+      "target_bounds": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_gradient.png",
+      "sha256": "f4c56caa614eea561a87c8d41ad66eeb7d36fa8f4af4b60ea5668482033be867",
+      "style": "hair_copper_reverie",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_copper_reverie.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        26,
+        89,
+        534,
+        838
+      ],
+      "target_bounds": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_split.png",
+      "sha256": "e5debcc074d39d68ac1edccb8cf28ea4e9aaa21e76fb7db19a9151ba22074c97",
+      "style": "hair_rose_tousle",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_rose_tousle.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        28,
+        144,
+        566,
+        752
+      ],
+      "target_bounds": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_streaks.png",
+      "sha256": "a7eb166047f5c250501a4f408bb251a55627baacb8ade441c01c23ba6ee7a84e",
+      "style": "hair_rose_tousle",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_rose_tousle.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        25,
+        144,
+        564,
+        751
+      ],
+      "target_bounds": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_gradient.png",
+      "sha256": "d12e25cae3bce14aa0a7893406bd4cef9653ddd079922ad16eb8bb7ea3d9bf35",
+      "style": "hair_rose_tousle",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_rose_tousle.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        23,
+        144,
+        560,
+        752
+      ],
+      "target_bounds": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_split.png",
+      "sha256": "7706ab11dc1483eb47f7f1e0515078e0c244ba26cb80fc3d022b8ed6d20ca1f3",
+      "style": "hair_velvet_sweep",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_velvet_sweep.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        16,
+        62,
+        533,
+        856
+      ],
+      "target_bounds": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_streaks.png",
+      "sha256": "8f73a47514a4a2efb3f767d456dd83588c3f8dcffa3f5c56bdc504ed7d473e4f",
+      "style": "hair_velvet_sweep",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_velvet_sweep.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        19,
+        63,
+        534,
+        856
+      ],
+      "target_bounds": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_gradient.png",
+      "sha256": "3cfefa6ca20bd2748943001821edf42aca8d0cd7dd925b8fe258e6ccd2517eed",
+      "style": "hair_velvet_sweep",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_velvet_sweep.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        18,
+        62,
+        535,
+        856
+      ],
+      "target_bounds": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_split.png",
+      "sha256": "f7d032e99c33a9539c5ab7263a0c52cdfc703671d4c4bf00552e8f7c3ef3c194",
+      "style": "hair_hearth_layers",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_hearth_layers.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        29,
+        113,
+        554,
+        760
+      ],
+      "target_bounds": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_streaks.png",
+      "sha256": "0760c017d142793fdecfaa3ab96df4cc780a55c1f964d0264fcdd2f46392ed2e",
+      "style": "hair_hearth_layers",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_hearth_layers.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        24,
+        114,
+        546,
+        759
+      ],
+      "target_bounds": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_gradient.png",
+      "sha256": "fe1d097b6205b7e5438ddf6b096013a3eec070b6d516d96063ac24dc43e7c223",
+      "style": "hair_hearth_layers",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_hearth_layers.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        22,
+        113,
+        547,
+        761
+      ],
+      "target_bounds": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_split.png",
+      "sha256": "16de8a2510ebcb0d3055de58cd219bda4c9fba72e46d310f93e75bdbcb96ca47",
+      "style": "hair_carnival_buns",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_carnival_buns.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        15,
+        77,
+        568,
+        832
+      ],
+      "target_bounds": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_streaks.png",
+      "sha256": "baa59de9f07d7fd44e0f9880c417e3da07c904f2bf7155a780dcfe5e9b7b7659",
+      "style": "hair_carnival_buns",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_carnival_buns.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        16,
+        76,
+        567,
+        832
+      ],
+      "target_bounds": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_gradient.png",
+      "sha256": "80d5d3ab0ecb5edfc238a918a4e1214f2a5b0098bede2c41c7594b7b291621a6",
+      "style": "hair_carnival_buns",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_carnival_buns.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        16,
+        77,
+        569,
+        832
+      ],
+      "target_bounds": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_split.png",
+      "sha256": "52e205a8471324ac9128a0274cb78db8480c4c8c8fcbed5a30b300e504f13809",
+      "style": "hair_dreamtide_half_up",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_dreamtide_half_up.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        15,
+        43,
+        568,
+        855
+      ],
+      "target_bounds": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_streaks.png",
+      "sha256": "e21a70517c99d171fa0df5d3ba8bd79f6c72989d63b3b89f31944fea37182237",
+      "style": "hair_dreamtide_half_up",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_dreamtide_half_up.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        15,
+        43,
+        573,
+        855
+      ],
+      "target_bounds": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_gradient.png",
+      "sha256": "c900565971f08c8a040bb68536a78942cc54ec5da474771ceb0fdbfb9e3831bc",
+      "style": "hair_dreamtide_half_up",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_dreamtide_half_up.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        19,
+        43,
+        569,
+        856
+      ],
+      "target_bounds": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_split.png",
+      "sha256": "4cea1a6efaff97844da227834d25a79b0b75e94d08bc2eab920b9ba3b6a8a50d",
+      "style": "hair_wildflower_shag",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_wildflower_shag.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        15,
+        62,
+        561,
+        856
+      ],
+      "target_bounds": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_streaks.png",
+      "sha256": "fba0b4ed430edd3708e3ab9bad3b8422b97a0fbbcae5a735020b8711a794a839",
+      "style": "hair_wildflower_shag",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_wildflower_shag.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        15,
+        62,
+        560,
+        856
+      ],
+      "target_bounds": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_gradient.png",
+      "sha256": "c53304d9c4c86abbbd8ff618d72ade71676035dbb5e63026f1e4f7dc0ef0ace9",
+      "style": "hair_wildflower_shag",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_wildflower_shag.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        14,
+        62,
+        560,
+        856
+      ],
+      "target_bounds": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_split.png",
+      "sha256": "de906e23f6ac704b8a21f01c02e514fdc61b4c8b984cd12a8875efc227801f92",
+      "style": "hair_ribbon_waves",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_ribbon_waves.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        19,
+        97,
+        570,
+        806
+      ],
+      "target_bounds": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_streaks.png",
+      "sha256": "a302498fcde6f6feea39a7855fe7d2df5fb1bbdb6190a974d2708e6ef38363e1",
+      "style": "hair_ribbon_waves",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_ribbon_waves.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        20,
+        97,
+        568,
+        806
+      ],
+      "target_bounds": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_gradient.png",
+      "sha256": "8e292b27337df533297e29b1284f293cf3139e20db8be649d40d2cc5b7a76c9e",
+      "style": "hair_ribbon_waves",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_ribbon_waves.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        19,
+        98,
+        569,
+        806
+      ],
+      "target_bounds": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_split.png",
+      "sha256": "f87d62666ea43a7e88851b4e97682671627087b6c036c9f3b6ae988eed8796a1",
+      "style": "hair_astral_cascade",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_astral_cascade.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        21,
+        63,
+        568,
+        856
+      ],
+      "target_bounds": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_streaks.png",
+      "sha256": "7b1018aafbbe552faf419f96d47c1ef622a36078c576ba09780c902e464f9747",
+      "style": "hair_astral_cascade",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_astral_cascade.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        18,
+        63,
+        564,
+        856
+      ],
+      "target_bounds": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_gradient.png",
+      "sha256": "bcf556fbc565103e26d5797eabd3be64f9ab0262913b8852a955877364511f02",
+      "style": "hair_astral_cascade",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_astral_cascade.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        13,
+        63,
+        559,
+        856
+      ],
+      "target_bounds": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_split.png",
+      "sha256": "bb592f91eb2f38f19d256009e820a642b07b3d23a1af603c47ae0f90658e0114",
+      "style": "rear_bob",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_soft_bob.png",
+      "source_panel": 0,
+      "source_row": null,
+      "crop": [
+        25,
+        162,
+        550,
+        705
+      ],
+      "target_bounds": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_streaks.png",
+      "sha256": "cb5e5bfd7078d6aa330873e60e0a01fc667a2f93d4cf2fdab3d768a4bb704b4e",
+      "style": "rear_bob",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_soft_bob.png",
+      "source_panel": 1,
+      "source_row": null,
+      "crop": [
+        28,
+        162,
+        550,
+        704
+      ],
+      "target_bounds": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_gradient.png",
+      "sha256": "009c66bacc7c0d8fff0f4e3a31fe477f7e97adc2c9d92ccf3ea99a63424261e7",
+      "style": "rear_bob",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_soft_bob.png",
+      "source_panel": 2,
+      "source_row": null,
+      "crop": [
+        28,
+        162,
+        551,
+        706
+      ],
+      "target_bounds": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_split.png",
+      "sha256": "57bda5da2d4f9ae47ae6345f7a955212e576c9b2ace452d08bbc7de2ba14035e",
+      "style": "fringe_blunt",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 0,
+      "source_row": 0,
+      "crop": [
+        52,
+        82,
+        511,
+        512
+      ],
+      "target_bounds": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_streaks.png",
+      "sha256": "ce6496da8b7bdd0a0c9482cc9932426adef53b8f2d6834103ea512d111851550",
+      "style": "fringe_blunt",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 1,
+      "source_row": 0,
+      "crop": [
+        30,
+        82,
+        487,
+        512
+      ],
+      "target_bounds": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_gradient.png",
+      "sha256": "7f30afef42dc30eee3f55d4f4d1a53346de59479e257828e559482a8b86e0125",
+      "style": "fringe_blunt",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 2,
+      "source_row": 0,
+      "crop": [
+        4,
+        82,
+        463,
+        512
+      ],
+      "target_bounds": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "weight_calibration": [
+        0.22,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_split.png",
+      "sha256": "8e092ca1a46adc3afc3b5df6d8e3775d8ee485c3ef5a4cdb3a6fbe47ac752437",
+      "style": "front_parted",
+      "pattern": "split",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 0,
+      "source_row": 1,
+      "crop": [
+        47,
+        0,
+        511,
+        420
+      ],
+      "target_bounds": [
+        302,
+        344,
+        722,
+        675
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_streaks.png",
+      "sha256": "81841107bf14ea0e8668376b4f05aeef39574236aa7b9b9b95549829488553e2",
+      "style": "front_parted",
+      "pattern": "streaks",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 1,
+      "source_row": 1,
+      "crop": [
+        25,
+        0,
+        512,
+        420
+      ],
+      "target_bounds": [
+        302,
+        344,
+        722,
+        675
+      ],
+      "weight_calibration": [
+        0.46,
+        0.86
+      ],
+      "channel": "r",
+      "alpha": "opaque; does not alter hair coverage"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_gradient.png",
+      "sha256": "2a86d67aade7731a273304cec0871b7d2773987fa0f04e2671560a907a1a96b7",
+      "style": "front_parted",
+      "pattern": "gradient",
+      "source": "res://assets/keepers/pilot-v3/production-v1/source/prod_masks_fringes.png",
+      "source_panel": 2,
+      "source_row": 1,
+      "crop": [
+        0,
+        0,
+        463,
+        420
+      ],
+      "target_bounds": [
+        302,
+        344,
+        722,
+        675
       ],
       "weight_calibration": [
         0.22,

@@ -272,26 +272,176 @@
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_moonwater_waves_rear.png",
-      "sha256": "3462ed8ee93211297b64107ffbc61642d3b5190570fff864db859149121c4fef",
-      "input_sha256": "af75afd9646825861b071811c8072368dbe0a62f5cb9cab1abfa31424861854d",
+      "sha256": "14f2a0e5de210f7bc5b61ca0c325c348c38ed9dc7a272a84523cb910d8d2a6e3",
+      "input_sha256": "0b2c5e31bbf64c5f021022109050d70a9c92956115d2e10a9c3e7bc034863ad3",
       "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_moonwater_waves_front.png",
-      "sha256": "76c4dc532cdae0e600dae55f1668ec5aac79f34f0049a38ee090ece4850aeaf6",
-      "input_sha256": "c9c5149caec667c5a8d6510b2d263c44585c6fb3f678d1e0cd41bea2f3aed2ca",
+      "sha256": "2459ad33a52a7db9b91bc10a88a6252a06915839fc5d3be4f709cb77225f3029",
+      "input_sha256": "60d133a2c1d4cb7b029f2ff21101dbc0f56b12faadfd88dc20fc547e59c2df95",
       "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_rear.png",
-      "sha256": "8c61216fbd7edfe3ac5d91f1e100c8d3dfa1c99d2707fcc7893de13086c26a7a",
-      "input_sha256": "62d015d772f4704760547152c7390cfa0b60ce84409053dc7725bbf0649f362c",
+      "sha256": "37d1f7a0e27d9b13fbbe1e04bff473b31394910b881f7685aca73ced77a5cde0",
+      "input_sha256": "22558680278b265e5128eb12539a068f149cde47617e079bb2538e54adf5906f",
       "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
     },
     {
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_front.png",
-      "sha256": "eea938bb722beea5447753814eeec833c5fa5f68a759198e799be61dbd69c5e0",
-      "input_sha256": "92a90a1b7a09b428a785f899a9d4cac3c5ba88211c96f21a9576141fce93a54b",
+      "sha256": "e93050797c3dfa464219bc7332f25cf5e0449e6caebff2c87d79ab39e7826450",
+      "input_sha256": "d4fe32c1db534ae6864d1318b242ca0e05efed0d661d88ee35544992ea0063ae",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_rear.png",
+      "sha256": "b94a84eec4438beaa5588d0c79260b2c9bdede4eeb6c3b6d13d8aa99fee3d2df",
+      "input_sha256": "0c57f583d130757c8cc14ec890ce81a402a232eedea6d4c97ec14a8077957ec0",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_front.png",
+      "sha256": "43b75266dc822ca72c4fafd1a7873c75df503a9abdcf092377b2d43e62e3d621",
+      "input_sha256": "a62648cc707733f8faf6ecd94d7d281be531ea2d8c75d2eb8ad6833d275f693f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_rear.png",
+      "sha256": "52dd1ea4f948e0d8084349de719e5f83f584594c17e4fa22cc469664bafa2cd5",
+      "input_sha256": "86e4bd6e684619899b5b5e2fe30c3abcb2edaf0c61efcca2d1f2be0a50a1cc2a",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_front.png",
+      "sha256": "1593d8efefaefe14e48fe75f3c7daec94315c5babcd3943381e75850461b88e7",
+      "input_sha256": "844ab91f9c568e974fef9eff7be9f26ab013e7841ab506d5982c48fa7d13f092",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_rear.png",
+      "sha256": "83e31d4452cd482e83e03a7c96489012a0da89a7b1601191e3ec9e04e8ed9d72",
+      "input_sha256": "a9708f8dd80d7f6712f27611f9dd0b395afee3f06e59e7f2095004a65298a8de",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_front.png",
+      "sha256": "33f67de08bb8026e3e3dc169cb2d2e75096ba3ec2b971fd62ebcd6c908eb271f",
+      "input_sha256": "d4d9ee000059400f1a3ffdad170163d1576dac2cd0264d9d0f7d3b4603ddb974",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_rear.png",
+      "sha256": "3a3e4b06cd7c96abde066907f0433c6c1a9c3fb2850e2f1581604b880fe6ee86",
+      "input_sha256": "97b6404509c30ce38ef46466e16a64e34c61e08a2f094ff79bc7e946134984c0",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_front.png",
+      "sha256": "76f023a7ff0377db3407b1213ffcbf07dabd0a4691be6782351b832da18dc9b3",
+      "input_sha256": "08526627cfc66809883981cd4c2154daebe9fb525523fe7f8449b22d11ba6b3f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_rear.png",
+      "sha256": "0627897e19fd2f4341c600f66bee116882e5b3d58781f8b7500abafa84816ec1",
+      "input_sha256": "2f5b551a9c99368afb551fb71226e3d85bcfdd251c78e8549ac05dca35dc5449",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_front.png",
+      "sha256": "898635e5bae461565b87e2e9f46ac5631ed3cadeb6843e7325de9093133e93db",
+      "input_sha256": "ea5620fbb4f9292e8fce87fcc781d3842f7e740f69542beba55a3a23d6a42f75",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_rear.png",
+      "sha256": "ac605c1423876361ae5e623bdb51e017f275bc54fc179bc78a6a679f9f3b10bd",
+      "input_sha256": "58126ff33dd5b525086794208c7e55a1a12348713f20a9531f973e85aca48d48",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_front.png",
+      "sha256": "e160dc954c2f7aa3df2d106a1303596e546c95a33896373be0c5af4011dd83bd",
+      "input_sha256": "fdb5921cd4bc406b3ffd064a456f27950e5b1a4b12d3c3547ca271555f0cd1d1",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_rear.png",
+      "sha256": "8ea07d4a31866ed44dded76ba553057aef28faa60f6f81cf2327e8d565728c35",
+      "input_sha256": "519cb10981310a59566b0026790300e4181fd5e1704a0782d912a5cf8048d02c",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_front.png",
+      "sha256": "e8cea9d98f8b75c69c53b6c3bb17ba54437cd4d15d61e6c073b3daa0b608236c",
+      "input_sha256": "d658939ddbfb1a574b38d6e6df4a5b532e9632c0484e38f5e0758979fdf158c7",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_rear.png",
+      "sha256": "e32efef5fa57b51f693260605280a1047d1c2cf944cb6e22a5133e1fe0d62173",
+      "input_sha256": "74be7100668e876ce9042f99c13731ea85256e94bb059f9db808f2cd52a9ae00",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_front.png",
+      "sha256": "e355e3087bc543913487eb4c3caee74e7c1d2e05af1fc156d4a2eb617f2936bf",
+      "input_sha256": "2b59c3252ca9ae7103bec5633cc1ba009f7cfdd4f3ee98595c4ee2617afb7f3e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_soft_bob_rear.png",
+      "sha256": "98eac1a259f24c16dce26a2e2bd42c766b5cf874572f5c00cd3f91188cde1748",
+      "input_sha256": "151faf7ee92fc437e197d5b4a5d917f93f00e480f7b16f9f387a7f35387e29a1",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_soft_bob_front.png",
+      "sha256": "32780925da7be263b077dfc1e57ca7a80a1aa43d9d0c941ec6ac65d31a617f7d",
+      "input_sha256": "7eb981e2f43b8c301f089416bded713c6f330f0de2b8ecca5e08953fa17dc8f5",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/fringe_blunt_paint.png",
+      "sha256": "2aab16e78bf5229bdd6f71649943984b8c4bc3322ead4eddcf826a7feaec0342",
+      "input_sha256": "8416aef4387fdc18f5d62704d1f20562eda80ba93be8a03a3adbdb5e86d0ea5b",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_paint.png",
+      "sha256": "965837ff0890e6ef7b9e9e80da7728699d61a8bbddefb4de762f31a9deb11d7f",
+      "input_sha256": "dc26f8eecaa9d5b32c728f225fb014a4fe59e6f2931c1ddb01c93d1abfa61158",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/head_feature/cat_ears_fur.png",
+      "sha256": "5c0cc9a74d5a944efa702aa3e78f6d87f346c984ac380163661e2dbeb053a57a",
+      "input_sha256": "7104a573fe8cd8b335b4142dbe1e8b4e596ef576521008597958de43ff1eaf15",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/head_feature/cat_ears_inner.png",
+      "sha256": "0b35622d11322cee0b4f907a41b04f1b5a12fcc5e387c0887349fd1f6b58c1f9",
+      "input_sha256": "71dc30d72b2a7cbf04ae09445c1b4bb9746a5566616fa1ed91741706e915d607",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/choker/velvet_choker_fabric.png",
+      "sha256": "6562424c35b3e014798aca838d2de1c07bbe02eb6b80fe27137c3a0bece6d870",
+      "input_sha256": "d4282281fbc25af3bf291846b8668bf7d29628c90db113b1b141f99b83476f0d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/choker/velvet_choker_clasp.png",
+      "sha256": "7d6f623d76cbe733ff713bff63c1473182c68a68ae8f08577edc9f4cf31c01ec",
+      "input_sha256": "91c4fc14317b28c7d6d5f1cfa2ded2ddbe113137e4ef35b2f85fed76431e389d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/necklace/keeper_keepsake_moon.png",
+      "sha256": "079ec96f5dfe4518291a60ca66e93661d3f1aec443200005d879ff621bfe729a",
+      "input_sha256": "db649256d35b66754a86e1113edb7f7fd77550f7f4cb79d7184f9accd06f9d4e",
       "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
     },
     {
@@ -322,6 +472,72 @@
       "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_copper_reverie_contact.png",
       "sha256": "d8a9f848a792181f25f79e1f14d262abc56c7a1f0625a7673f385bbfe1c56e3f",
       "input_sha256": "92ffd52d0621328dd2ad7369f51097718bb67797c2388f038c70b7b1ec0a37a3",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_rose_tousle_contact.png",
+      "sha256": "e9e75639e0f13efd67ef248a3e78bc92756b9b1667f8e69716479769b0980bde",
+      "input_sha256": "9f28244ae8ebf9394487920f08d883c6656dae43c3c56831a83c0b0ded45886a",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_velvet_sweep_contact.png",
+      "sha256": "0591b2ec0a7f3c77d8fb54447fe1dbb1ba5afe3f91bd5fc3264ebc34416ed5ca",
+      "input_sha256": "21e4f64ead11befaf22b2916e6556a7547dbe3482d12aae0abc62f4b2302c27b",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_hearth_layers_contact.png",
+      "sha256": "1b9c49a3e2aadc61dff4ebd7bf72b3c174f20f030ff2fe206c30bd36031f8e72",
+      "input_sha256": "e70980cad1820443974dfbe2c07e930239a3819d623f17edf694ab6bfe3cb004",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_carnival_buns_contact.png",
+      "sha256": "a1238a730b60193a13fabc5692f021feeff100cf9c93a123fa43124c847ce839",
+      "input_sha256": "90806324782f1dab5c451b7917c198942cc0b08e2c8e7ba2407d8472592cd51e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_dreamtide_half_up_contact.png",
+      "sha256": "1b22b4e51dfafa246e305d2877ff568ae711bff5f3a0bc9803a2e67332211da7",
+      "input_sha256": "7f3f160e4a948c4ebd8a18197d92b21c1c4eb820b2d457dc77719ecfdcaac00f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_wildflower_shag_contact.png",
+      "sha256": "fca4283db8013a3010b8873b24cba0d893b4e04534ea6f873cbe3f47ab317c13",
+      "input_sha256": "b4147f87f615649f40012c14ea6bc435a8a85a9df013956b5229ec36af2563c1",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_ribbon_waves_contact.png",
+      "sha256": "84f1efb072b3a20ca1539a3d12cfde358fedeb2dfb37232bd5e81305c7aa7979",
+      "input_sha256": "f2c780a1913b22f9c8a82b5413dbd78252f92193674019fd0d8531c0d3e8f4a6",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/hair_astral_cascade_contact.png",
+      "sha256": "acdbf4e1e5e5134a177550790c585dd982bc5ee358f174269ebf4c3b5da231d9",
+      "input_sha256": "093a499da52c4b70b22c46348837275676abcb878074044c91b66bf2dc45311d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/rear_bob_contact.png",
+      "sha256": "9d184f3ded9eba778b03c70df193746a23c00d9aa4a7c2a7e34459ac9307f1fd",
+      "input_sha256": "9415a978a316f434115ef5c6c5b7c1ce854ea92e3da5dfe7038bb6a5af4b3f30",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/fringe_blunt_contact.png",
+      "sha256": "023674456748bbaed46c753cb23186fa520ef5be753e8696ab5a48d79ad57f74",
+      "input_sha256": "fe2c34d827f9cb5bef8e6ce046df289014c2a88712f7644541979b3856ecdf2e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_contact.png",
+      "sha256": "b537b5ba3eccaf714e805e4555de22d7ac266cf612031f6f9dd7c06064f67e4f",
+      "input_sha256": "c056d233bf5b75c9a37ff62d22a7d91a685c47384b56c9f9327fba9e5334fe37",
       "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
     }
   ],
@@ -476,6 +692,669 @@
         115,
         957,
         1135
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_moonwater_waves",
+      "pattern": "split",
+      "guide_bbox": [
+        12,
+        109,
+        571,
+        771
+      ],
+      "target_bbox": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_moonwater_waves",
+      "pattern": "streaks",
+      "guide_bbox": [
+        13,
+        109,
+        570,
+        770
+      ],
+      "target_bbox": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_moonwater_waves",
+      "pattern": "gradient",
+      "guide_bbox": [
+        11,
+        109,
+        570,
+        771
+      ],
+      "target_bbox": [
+        44,
+        111,
+        955,
+        1097
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_copper_reverie",
+      "pattern": "split",
+      "guide_bbox": [
+        43,
+        88,
+        548,
+        838
+      ],
+      "target_bbox": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_copper_reverie",
+      "pattern": "streaks",
+      "guide_bbox": [
+        34,
+        90,
+        542,
+        838
+      ],
+      "target_bbox": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_copper_reverie",
+      "pattern": "gradient",
+      "guide_bbox": [
+        26,
+        89,
+        534,
+        838
+      ],
+      "target_bbox": [
+        121,
+        133,
+        897,
+        1194
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_rose_tousle",
+      "pattern": "split",
+      "guide_bbox": [
+        28,
+        144,
+        566,
+        752
+      ],
+      "target_bbox": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_rose_tousle",
+      "pattern": "streaks",
+      "guide_bbox": [
+        25,
+        144,
+        564,
+        751
+      ],
+      "target_bbox": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_rose_tousle",
+      "pattern": "gradient",
+      "guide_bbox": [
+        23,
+        144,
+        560,
+        752
+      ],
+      "target_bbox": [
+        50,
+        118,
+        983,
+        1095
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_velvet_sweep",
+      "pattern": "split",
+      "guide_bbox": [
+        16,
+        62,
+        533,
+        856
+      ],
+      "target_bbox": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_velvet_sweep",
+      "pattern": "streaks",
+      "guide_bbox": [
+        19,
+        63,
+        534,
+        856
+      ],
+      "target_bbox": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_velvet_sweep",
+      "pattern": "gradient",
+      "guide_bbox": [
+        18,
+        62,
+        535,
+        856
+      ],
+      "target_bbox": [
+        84,
+        142,
+        821,
+        1224
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_hearth_layers",
+      "pattern": "split",
+      "guide_bbox": [
+        29,
+        113,
+        554,
+        760
+      ],
+      "target_bbox": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_hearth_layers",
+      "pattern": "streaks",
+      "guide_bbox": [
+        24,
+        114,
+        546,
+        759
+      ],
+      "target_bbox": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_hearth_layers",
+      "pattern": "gradient",
+      "guide_bbox": [
+        22,
+        113,
+        547,
+        761
+      ],
+      "target_bbox": [
+        111,
+        111,
+        912,
+        1062
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_carnival_buns",
+      "pattern": "split",
+      "guide_bbox": [
+        15,
+        77,
+        568,
+        832
+      ],
+      "target_bbox": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_carnival_buns",
+      "pattern": "streaks",
+      "guide_bbox": [
+        16,
+        76,
+        567,
+        832
+      ],
+      "target_bbox": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_carnival_buns",
+      "pattern": "gradient",
+      "guide_bbox": [
+        16,
+        77,
+        569,
+        832
+      ],
+      "target_bbox": [
+        31,
+        82,
+        983,
+        1174
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_dreamtide_half_up",
+      "pattern": "split",
+      "guide_bbox": [
+        15,
+        43,
+        568,
+        855
+      ],
+      "target_bbox": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_dreamtide_half_up",
+      "pattern": "streaks",
+      "guide_bbox": [
+        15,
+        43,
+        573,
+        855
+      ],
+      "target_bbox": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_dreamtide_half_up",
+      "pattern": "gradient",
+      "guide_bbox": [
+        19,
+        43,
+        569,
+        856
+      ],
+      "target_bbox": [
+        46,
+        61,
+        984,
+        1246
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_wildflower_shag",
+      "pattern": "split",
+      "guide_bbox": [
+        15,
+        62,
+        561,
+        856
+      ],
+      "target_bbox": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_wildflower_shag",
+      "pattern": "streaks",
+      "guide_bbox": [
+        15,
+        62,
+        560,
+        856
+      ],
+      "target_bbox": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_wildflower_shag",
+      "pattern": "gradient",
+      "guide_bbox": [
+        14,
+        62,
+        560,
+        856
+      ],
+      "target_bbox": [
+        113,
+        143,
+        898,
+        1242
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_ribbon_waves",
+      "pattern": "split",
+      "guide_bbox": [
+        19,
+        97,
+        570,
+        806
+      ],
+      "target_bbox": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_ribbon_waves",
+      "pattern": "streaks",
+      "guide_bbox": [
+        20,
+        97,
+        568,
+        806
+      ],
+      "target_bbox": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_ribbon_waves",
+      "pattern": "gradient",
+      "guide_bbox": [
+        19,
+        98,
+        569,
+        806
+      ],
+      "target_bbox": [
+        80,
+        135,
+        949,
+        1182
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_astral_cascade",
+      "pattern": "split",
+      "guide_bbox": [
+        21,
+        63,
+        568,
+        856
+      ],
+      "target_bbox": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_astral_cascade",
+      "pattern": "streaks",
+      "guide_bbox": [
+        18,
+        63,
+        564,
+        856
+      ],
+      "target_bbox": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "hair_astral_cascade",
+      "pattern": "gradient",
+      "guide_bbox": [
+        13,
+        63,
+        559,
+        856
+      ],
+      "target_bbox": [
+        104,
+        93,
+        925,
+        1230
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "rear_bob",
+      "pattern": "split",
+      "guide_bbox": [
+        25,
+        162,
+        550,
+        705
+      ],
+      "target_bbox": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "rear_bob",
+      "pattern": "streaks",
+      "guide_bbox": [
+        28,
+        162,
+        550,
+        704
+      ],
+      "target_bbox": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "rear_bob",
+      "pattern": "gradient",
+      "guide_bbox": [
+        28,
+        162,
+        551,
+        706
+      ],
+      "target_bbox": [
+        126,
+        171,
+        902,
+        961
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "fringe_blunt",
+      "pattern": "split",
+      "guide_bbox": [
+        52,
+        82,
+        511,
+        512
+      ],
+      "target_bbox": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "fringe_blunt",
+      "pattern": "streaks",
+      "guide_bbox": [
+        30,
+        82,
+        487,
+        512
+      ],
+      "target_bbox": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "fringe_blunt",
+      "pattern": "gradient",
+      "guide_bbox": [
+        4,
+        82,
+        463,
+        512
+      ],
+      "target_bbox": [
+        292,
+        262,
+        732,
+        522
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "front_parted",
+      "pattern": "split",
+      "guide_bbox": [
+        47,
+        0,
+        511,
+        420
+      ],
+      "target_bbox": [
+        302,
+        344,
+        722,
+        675
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "front_parted",
+      "pattern": "streaks",
+      "guide_bbox": [
+        25,
+        0,
+        512,
+        420
+      ],
+      "target_bbox": [
+        302,
+        344,
+        722,
+        675
+      ],
+      "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
+    },
+    {
+      "style": "front_parted",
+      "pattern": "gradient",
+      "guide_bbox": [
+        0,
+        0,
+        463,
+        420
+      ],
+      "target_bbox": [
+        302,
+        344,
+        722,
+        675
       ],
       "operation": "mask-only bounds registration, then clip outside actual painted hair alpha"
     }

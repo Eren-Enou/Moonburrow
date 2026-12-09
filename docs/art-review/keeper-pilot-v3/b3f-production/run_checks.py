@@ -16,7 +16,10 @@ def main():
  res=p.res(HERE/'catalog.json');reports=[]
  for script,args in [('validate_recipes.gd',[res]),('mask_math_test.gd',[])]:reports+=godot(p.res(HERE/script),args)
  for name,section,scale,cols in [('random-mask.png','random_looks',.5,6),('controls-mask.png','controlled_looks',.5,6),
-  ('eyes.png','eye_looks',.5,5),('faces-mask.png','review_looks',1,4)]:
+  ('eyes.png','eye_looks',.5,5),('faces-mask.png','review_looks',1,4),
+  ('hairstyles.png','hair_looks',1,5),('hair-dyes.png','dye_looks',.35,4),
+  ('hair-cross.png','hair_cross_looks',.25,12),('random-hair.png','random_hair_looks',.5,6),
+  ('fringe-cross.png','fringe_looks',.25,14),('accessory-cross.png','accessory_looks',.25,14)]:
   reports+=godot(p.res(HERE/'mask_review.gd'),[HERE/name,scale,cols,'catalog='+res,'section='+section])
  subprocess.run([sys.executable,str(HERE/'audit.py')],cwd=ROOT,check=True)
  p.dump(HERE/'check-results.json',{'outcomes':reports,'catalog_sha256':p.io.sha(HERE/'catalog.json'),'scope':'source CPU mask proof; not live/GPU/export/Android'})
