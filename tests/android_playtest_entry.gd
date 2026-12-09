@@ -10,6 +10,7 @@ extends Control
 const FRESH := "user://playtest-fresh.json"
 const ESTABLISHED := "user://playtest-established.json"
 const SEED := "res://playtest_runtime/established.json"
+const LARGE := "user://playtest-large-catalog.json"
 
 var app: Control
 var chooser: VBoxContainer
@@ -51,6 +52,11 @@ func _ready() -> void:
 	rehearse.custom_minimum_size.y = 56
 	chooser.add_child(rehearse)
 	chooser.add_child(MoonUI.label("A developer check: every look drawn through a stand-in repaint. Saves nothing.", 17, Color("bfb0cc")))
+	var large := MoonUI.button("Large catalogue rehearsal (×10)", large_catalog)
+	large.name = "PlaytestLargeCatalog"
+	large.custom_minimum_size.y = 56
+	chooser.add_child(large)
+	chooser.add_child(MoonUI.label("A developer check: ten times the Keeper pieces and four times the colours, made up in memory for measuring. Starts from its own copy of the established sanctuary each time.", 17, Color("bfb0cc")))
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -75,6 +81,43 @@ func open(path: String) -> void:
 	app = preload("res://scenes/main.tscn").instantiate()
 	app.save_path = path
 	add_child(app)
+
+# Scale measurement on the phone (M4): the established sanctuary, copied
+# afresh into its own save, with an in-memory catalogue of ten copies of
+# every Keeper piece (shipped layer files reused) and four of every colour.
+# Content files are untouched; close the app to return to the shipped one.
+func large_catalog() -> void:
+	print("PLAYTEST_LARGE_CATALOG")
+	var seed := FileAccess.get_file_as_string(SEED)
+	if seed.is_empty():
+		push_error("Playtest seed is missing")
+		return
+	MoonKeeperCatalog.shared = synthetic_catalog(10, 4)
+	var file := FileAccess.open(LARGE, FileAccess.WRITE)
+	file.store_string(seed)
+	file.close()
+	open(LARGE)
+
+# The same fixture as tests/large_catalog_fixture.gd (only this entry script
+# is staged into the playtest build); playtest_entry_test keeps them equal.
+static func synthetic_catalog(factor: int, palette_factor: int) -> Dictionary:
+	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
+	var result: Dictionary = source.duplicate(true)
+	for copy in range(1, factor):
+		for part in source.parts:
+			var twin: Dictionary = part.duplicate(true)
+			twin.id = "%s_x%02d" % [part.id, copy]
+			twin.name = "%s %d" % [part.name, copy + 1]
+			twin.starter = true
+			twin.entitlement = ""
+			result.parts.append(twin)
+	for copy in range(1, palette_factor):
+		for key in source.palettes.keys():
+			if key.ends_with("_skin"): continue
+			var rgba: Array = source.palettes[key].duplicate()
+			for i in 3: rgba[i] = clampf(rgba[i] * (1.0 - 0.04 * copy), 0.0, 1.0)
+			result.palettes["%s_x%02d" % [key, copy]] = rgba
+	return result
 
 # The art integration rehearsal on the phone's own renderer: every wardrobe
 # look, in unusual colours, through a stand-in repaint that keeps every ID

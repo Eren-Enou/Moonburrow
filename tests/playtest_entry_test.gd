@@ -27,9 +27,13 @@ func run() -> void:
 	var width: float = root.get_visible_rect().size.x
 	var wide: Array = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
 	check(wide.is_empty(), "Nothing on the chooser runs past the screen edge: " + str(wide.map(func(node: Node) -> String: return str(node.name))))
-	for name in ["PlaytestFresh", "PlaytestEstablished", "PlaytestRestartFresh", "PlaytestRestartEstablished", "PlaytestRehearsal"]:
+	for name in ["PlaytestFresh", "PlaytestEstablished", "PlaytestRestartFresh", "PlaytestRestartEstablished", "PlaytestRehearsal", "PlaytestLargeCatalog"]:
 		check(entry.find_child(name, true, false) != null, "Chooser offers " + name)
 	check(entry.find_child("PlaytestChooser", true, false).get_combined_minimum_size().y < 1100.0, "The chooser fits the phone's height")
+	# The phone's scale profile uses exactly the review's synthetic catalogue.
+	var phone_fixture: Dictionary = entry.synthetic_catalog(10, 4)
+	check(JSON.stringify(phone_fixture) == JSON.stringify(MoonLargeCatalogFixture.build(10, 4)), "The phone's large catalogue equals the host review's fixture")
+	check(phone_fixture.parts.size() == 420 and MoonKeeperCatalog.new().data.parts.size() == 42, "Building it leaves the shipped catalogue untouched")
 	# The art swap rehearsal: every look, the verdict and both error cases,
 	# with nothing written to user://.
 	var before := DirAccess.get_files_at("user://").size()
