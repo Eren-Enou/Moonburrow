@@ -154,6 +154,9 @@ func ui_checks() -> void:
 	var tint := Color(app.sanctuary.atmosphere("candlelit").light)
 	var environment := room.get_child(0) as CanvasItem
 	check(environment.modulate.is_equal_approx(Color(tint.r, tint.g, tint.b, 1.0)) and room.find_child("AtmosphereGlow", false, false) != null, "The room is candlelit, with a soft glow")
+	var glow := room.find_child("AtmosphereGlow", false, false) as Control
+	var painting := minf(room.size.x / 540.0, room.size.y / 600.0) * Vector2(540, 600)
+	check(glow.size.is_equal_approx(painting) and glow.position.is_equal_approx((room.size - painting) * 0.5), "The glow covers the painting only, not the margins beside it (device finding)")
 	check(MoonSaveStore.new(app.catalog, app.save_path).load_state().value.atmosphere == "candlelit", "The atmosphere is saved")
 	var saved: String = app.save_path
 	app.audio.stop_all()

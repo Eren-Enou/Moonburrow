@@ -1,5 +1,47 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 8 — creative sanctuary M1–M6 on Moto G (QA23/QA24)
+
+**Builds.** Both are 0.3.0 isolated permanent-key QA builds, installed over wireless ADB. Throughout, the main debug package keeps its complete 0.1.13 v1 save.
+- QA23 (SHA-256 307a1d620cafac6e2ff3d250bbca5797a2d33c2f9a22dc32426dba0bf20bb9b9, source ab7d0c0 plus the oracle change) installed over QA22 with exact QA save hashes.
+- QA24 (SHA-256 480a2ba4cab961ebf03535f388e929cd309e702f74fa8e3cc88759c8886bd6f6, source with the device fixes below) installed over QA23 with exact QA save hashes.
+- The QA oracle now also reports `wander`, `journal` and `atmosphere`.
+
+**Real v3→v4 migration.** The first device commit (run 1, a Wanderings find) migrated the real v3 save to schema v4. `.v3-original` equals the pre-update v3 bytes, ae85243d…f8496. The v1 backup (3b814e…2d34) and v2 backup (793aa3…9bc5) are unchanged.
+
+**Driver.** `tools/android_sanctuary_qa.py` uses real taps, Back and Home only, from the existing QA save (one friend, synthetic Keepers).
+- Final run 5 on QA24 passed 20/20.
+- Run 1 on QA23 also finished "A Keeper of Your Own" on device: the reward dialog and saved `journal.done`.
+- A separate tap confirmed Gather from Dreamcap Tea opens the board.
+
+What run 5 covered:
+- the Wander map, the meadow, a new find saved as schema v4;
+- Journal, then Collections, and Back to the Journal and then Home;
+- trying each empty nook until one suits an owned treasure (the mirror on the curtain hook), placing it, and Undo;
+- choosing candlelight, then restoring the original light;
+- wearing the Celestial look in the Looks tab, then leaving without saving, with the Keeper unchanged;
+- the board from the map: Forage, select and its partner, Pair up, Tidy;
+- Craft;
+- a force-stop and relaunch restoring the exact state;
+- the app stopped at the end.
+
+Final semantic SHA-256 fe48390d…c1d9. Sampled PSS: 245 MiB home → 224 wander → 258 sanctuary → 274 atelier → 244 board → 253 restored, over 406 s. These are sparse samples, not GPU, thermal or leak certification.
+
+**Device findings, fixed in QA24 and verified by run 5 screenshots:**
+1. The Journal was wider than the screen. The "Collections · looks, colours, treasures and lights" button (545 px; button text doesn't wrap) pushed the page, the settings button and the Decor tab past the right edge. The label is shortened, and the new `tests/page_width_test.gd` checks 23 pages and dialogs at 540 px. It reproduced the bug before the fix.
+2. The atmosphere glow covered the whole room box and spilled onto the margins beside the painting. It is now laid out in painting units; sanctuary_test checks this.
+3. The selected tile looked identical to its gold-edged merge partners. It now has a lighter fill and an ivory edge.
+4. Craft showed routes and Gather for Button's biscuit after Button was home. Routes now appear only for offerings that still call someone. They read "Merge two Sporecaps…", and the wrapped line no longer loses its indent.
+
+**Reviewed, not changed:** find and project-reward dialogs leave much empty space below short text. Acceptable, but candidates for polish.
+
+**Limits:**
+- Instrumented QA package, not the shipping one.
+- The first-session Keeper choice needs a fresh save, which would mean clearing app data, so it is covered headless only.
+- No human enjoyment or art acceptance.
+
+Raw evidence (ignored): .tools/android-release-qa/sanctuary-v1-run1…run5, sanctuary-v1-run5-gather, qa23-update and qa24-update.
+
 ## December 8 — saved Keeper Sketchbook on Moto G (QA21/QA22)
 
 0.3.0 isolated permanent-key QA package over wireless ADB; main debug package remains the complete 0.1.13 v1 save, byte-equal throughout. QA21 (SHA-256 a61b8f4ed84882d350cc42ffc311c4612469e510c2d36fdfcf50dfe253b72e9a) installed over QA20 with exact save-hash retention. Device run 1 tapped a first Keeper into existence and committed the real v2 save (byte SHA-256 793aa37d113b3e1a31831a7922ca6c4ef01e7a3b08695c1173453142c3a19bc5) to schema v3; `.v2-original` reports exactly those bytes and animal designs/guest links were unchanged. Runs 1–3 stopped on driver bugs, which were fixed; no app defect was found.

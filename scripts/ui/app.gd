@@ -656,7 +656,7 @@ func forage_screen() -> void:
 		tile.add_theme_stylebox_override("pressed", MoonUI.tile_style(Color("635173"), MoonUI.GOLD))
 		tile.pressed.connect(tile_pressed.bind(i))
 		if i == selected:
-			tile.add_theme_stylebox_override("normal", MoonUI.tile_style(Color("554560"), MoonUI.GOLD))
+			tile.add_theme_stylebox_override("normal", MoonUI.tile_style(Color("75608c"), MoonUI.IVORY))
 		if not id.is_empty():
 			var item := catalog.ingredient(id)
 			tile.icon = MoonUI.texture(item.art)
@@ -820,20 +820,23 @@ func craft_screen() -> void:
 					altar.set_meta("summon_id", familiar.id)
 					preview.add_child(altar)
 		card.add_child(MoonUI.label("In your pantry", 16, Color("bfb0cc")))
+		var still_calling := false
+		for familiar in catalog.section("familiars"):
+			if familiar.offering == recipe.id and familiar.id not in state.value.familiars: still_calling = true
 		for id in recipe.requirements:
 			var requirement_row := HBoxContainer.new()
 			card.add_child(requirement_row)
 			requirement_row.add_child(MoonUI.image(catalog.ingredient(id).art, Vector2(32, 32)))
 			requirement_row.add_child(MoonUI.label("%s   %d / %d" % [catalog.ingredient(id).name, int(state.value.inventory.get(id, 0)), int(recipe.requirements[id])], 18))
-			if int(state.value.inventory.get(id, 0)) < int(recipe.requirements[id]):
-				var route := MoonUI.label("    " + route_text(id), 16, Color("bfb0cc"))
+			if still_calling and int(state.value.inventory.get(id, 0)) < int(recipe.requirements[id]):
+				var route := MoonUI.label("↳ " + route_text(id), 16, Color("bfb0cc"))
 				route.name = "Route_" + id
 				card.add_child(route)
 		var brew := MoonUI.button("Brew another" if owned > 0 else "Brew offering", craft.bind(recipe.id), progression.can_craft(recipe))
 		brew.name = "BrewAction"
 		brew.set_meta("recipe_id", recipe.id)
 		card.add_child(brew)
-		if not progression.can_craft(recipe):
+		if still_calling and not progression.can_craft(recipe):
 			var gather := MoonUI.button("Gather on the board", gather_for.bind(recipe.id))
 			gather.name = "GatherFor_" + recipe.id
 			gather.custom_minimum_size.y = 56
@@ -850,7 +853,8 @@ func route_text(id: String) -> String:
 	var trail_name: String = {"botanical": "Leaves", "fungal": "Mushrooms", "mineral": "Crystals"}.get(item.family, str(item.family).capitalize())
 	if int(item.tier) <= 1: return "Forage the %s trail on the board" % trail_name
 	var below := catalog.ingredient("%s_%d" % [item.family, int(item.tier) - 1])
-	return "Merge two %s (%s trail), then Store" % [below.name, trail_name]
+	var plural: String = below.name if str(below.name).ends_with("s") else below.name + "s"
+	return "Merge two %s (%s trail), then Store" % [plural, trail_name]
 
 # Opens the board on the trail of the first ingredient still needed.
 func gather_for(recipe_id: String) -> void:

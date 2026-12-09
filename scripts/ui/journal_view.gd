@@ -20,7 +20,7 @@ func render() -> void:
 	var shown := domain.visible_projects()
 	var finished: int = domain.record().done.size()
 	app.heading("Moon Journal", "Little projects, whenever you feel like one. Finish any of them in your own way; nothing expires. %d finished." % finished)
-	var shelf := MoonUI.button("Collections · looks, colours, treasures and lights", app.show_page.bind("Collections"))
+	var shelf := MoonUI.button("Collections · looks, colours & more", app.show_page.bind("Collections"))
 	shelf.name = "OpenCollections"
 	app.content.add_child(shelf)
 	# Ready first, then in progress, then finished.

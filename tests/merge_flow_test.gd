@@ -103,6 +103,9 @@ func ui_checks() -> void:
 	app.tile_pressed(0)
 	await settle()
 	check(app.content.find_child("Tile2", true, false).has_meta("merge_partner") and not app.content.find_child("Tile1", true, false).has_meta("merge_partner"), "Selecting a sprout edges its merge partner in gold")
+	var chosen := (app.content.find_child("Tile0", true, false) as Button).get_theme_stylebox("normal") as StyleBoxFlat
+	var partner := (app.content.find_child("Tile2", true, false) as Button).get_theme_stylebox("normal") as StyleBoxFlat
+	check(chosen.bg_color != partner.bg_color and chosen.border_color != partner.border_color, "The selected tile looks different from its partners (device finding)")
 	app.tile_pressed(0)
 	(app.action_bar.find_child("PairUp", true, false) as Button).pressed.emit()
 	await settle()
@@ -119,6 +122,9 @@ func ui_checks() -> void:
 	check(route != null and route.text.contains("Merge two") and route.text.contains("Mushrooms"), "A missing ingredient says how to make it: " + (route.text if route else "none"))
 	var gather := app.content.find_child("GatherFor_dreamcap_tea", true, false) as Button
 	check(gather != null, "A recipe you cannot brew yet offers Gather on the board")
+	var biscuit: Node = app.content.find_child("Recipe_clover_biscuit", true, false)
+	check(biscuit.find_child("GatherFor_clover_biscuit", true, false) == null and biscuit.find_child("Route_*", true, false) == null, "No route or Gather for an offering whose friend is already home (device finding)")
+	check(route != null and route.text.contains("Sporecaps"), "Route names the plural: " + (route.text if route else "none"))
 	gather.pressed.emit()
 	await settle()
 	check(app.page == "Forage" and app.trail == "fungal", "Gather opens the board on the right trail")

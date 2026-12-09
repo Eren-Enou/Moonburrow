@@ -1,5 +1,8 @@
 # Verification evidence and procedures
 
+- `tests/page_width_test.gd` covers every page, the opening, the first-Keeper dialog, the place scene, the nook dialog and each Keeper editor tab. It checks that no visible control extends past 540 px. It is registered in run_checks.
+- `tools/android_sanctuary_qa.py` is the real-tap phone walk of M1–M6 on the QA package. Results are in ANDROID_QA.md.
+
 - `tests/merge_flow_test.gd` covers Tidy order, single-pass Pair up (no chains, nothing spent, top tiers left alone, a full basket half freed), wish wants, the UI wish marks, merge-partner edges, the buttons and saving, recipe routes and the Gather shortcut, and the first session: the first-Keeper choice creating and hanging a Keeper, and Decide later.
 
 - `tests/wardrobe_test.gd` covers content rules (the eight named collections, each colour in one collection, starter looks with starter pieces only), sources and how-to text, and that looks keep the face, skin, eyes and hair shape. It checks every look is saveable once earned, outfit capture and dress across Keepers, collection progress, and outfit save validation (slots, locked pieces, colours, names, ids, duplicates, the 12 limit, early v4). The UI part covers the Looks tab, free and locked looks, wear and Undo, saving and removing outfits, the collections dialog that keeps the sketch, the Collections page and Back.

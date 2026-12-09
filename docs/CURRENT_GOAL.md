@@ -42,7 +42,11 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - Recipe cards give gathering routes and a "Gather on the board" shortcut.
   - Minute one offers an optional choice of the first Keeper's look; her portrait hangs at home.
   - The journey bot records progression moments, and GAMEPLAY_ASSESSMENT.md now has the progression targets and usability review.
-- [ ] **Next:** phone validation of M1–M6 under the device lease, then a review with the developer. After that, polish from what the device shows, within the Dec 20 freeze.
+- [x] **Phone validation of M1–M6** (QA23/QA24 on the Moto G; ANDROID_QA.md).
+  - 20/20 real-tap checks, plus a project finished and Gather.
+  - Real v3→v4 migration with an exact `.v3-original`.
+  - Four layout and guidance findings, all fixed and re-verified on the device.
+- [ ] **Next:** a review with the developer (human play of QA24 or a main build). Polish from that within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.
 

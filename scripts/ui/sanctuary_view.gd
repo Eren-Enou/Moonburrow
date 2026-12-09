@@ -41,8 +41,12 @@ func apply_atmosphere(room: Control, item: Dictionary = {}) -> void:
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	glow.material = additive
-	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Laid out like the painting itself (540×600 room units, centred), so the
+	# glow never spills onto the margins beside a narrower painting.
+	glow.set_meta("room_position", Vector2(270, 300))
+	glow.set_meta("room_size", Vector2(540, 600))
 	room.add_child(glow)
+	if room.size.x > 0.0: app.layout_room(room)
 
 # A non-interactive copy of the room for previews.
 func preview_room(placements: Dictionary, height: float = 300.0) -> Control:

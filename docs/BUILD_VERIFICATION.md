@@ -6,8 +6,10 @@
 |---|---:|---|
 | build/release-qa/moonburrow-0.3.0-qa-21.apk | 66,949,055 | a61b8f4ed84882d350cc42ffc311c4612469e510c2d36fdfcf50dfe253b72e9a |
 | build/release-qa/moonburrow-0.3.0-qa-22.apk | 66,949,055 | 7e471b44d15552755eebea5bcc4eb78c543dc26615adcd800ed883615ef13efe |
+| build/release-qa/moonburrow-0.3.0-qa-23.apk | 67,782,544 | 307a1d620cafac6e2ff3d250bbca5797a2d33c2f9a22dc32426dba0bf20bb9b9 |
+| build/release-qa/moonburrow-0.3.0-qa-24.apk | 67,782,544 | 480a2ba4cab961ebf03535f388e929cd309e702f74fa8e3cc88759c8886bd6f6 |
 
-Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory <Codex package cache>` outside the sandbox; certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a verified each time. QA22 source is 70a60bb. Same-key updates QA20→21→22 kept exact save hashes; QA22 passed the full real-tap Sketchbook run (ANDROID_QA.md). Not a shipping APK.
+Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory <Codex package cache>` outside the sandbox; certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a verified each time. QA22 source is 70a60bb. Same-key updates QA20→21→22 kept exact save hashes, and QA22 passed the full real-tap Sketchbook run. QA23 (M1–M6, ab7d0c0 plus the oracle change) and QA24 (with the device fixes) were built the same way, and their same-key updates kept exact QA save hashes. QA24 passed the sanctuary walk (ANDROID_QA.md). Not a shipping APK.
 
 ## Earlier isolated portrait study artifacts
 

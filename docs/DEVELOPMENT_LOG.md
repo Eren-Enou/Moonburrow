@@ -1,5 +1,22 @@
 # Development log
 
+## December 8, 2026 — M1–M6 on the phone (QA23/QA24)
+
+QA23 and QA24 were built with the permanent key and installed with exact save retention. The real v3→v4 device migration kept an exact `.v3-original`.
+
+The new `tools/android_sanctuary_qa.py` passed 20/20 real-tap checks on QA24. Driver bugs on the way:
+- the first empty nook suited nothing this save owns;
+- a find already made was re-read;
+- the look buttons were below the fold.
+
+Real findings, all fixed and re-verified on the device:
+- the Journal was wider than the screen (a 545 px Collections button label);
+- the atmosphere glow spilled onto the room margins;
+- the selected tile was indistinguishable from its merge partners;
+- Craft guided toward offerings whose friend was already home.
+
+Added tests/page_width_test.gd (23 pages and dialogs at 540 px). Its first version measured the app root's minimum size, which a plain Control never grows, so it passed wrongly; it now measures actual right edges.
+
 ## December 8, 2026 — M6 Merge quality of life and first session
 
 Added:

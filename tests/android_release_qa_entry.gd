@@ -56,6 +56,9 @@ func report_committed_file() -> void:
 		for draft_name in ["atelier-draft", "keeper-draft"]:
 			event[draft_name.replace("-", "_") + "_present"] = FileAccess.file_exists(path + "." + draft_name)
 		event["atelier"] = saved.get("atelier")
+		# Creative sanctuary sections (schema v4, M1–M6).
+		for key in ["wander", "journal", "atmosphere"]:
+			event[key] = saved.get(key)
 		# Small synthetic-fixture summary; full state is covered by the hashes.
 		for key in ["version", "dust", "board", "familiars", "recipes", "milestones", "owned_decor", "placements", "tutorial", "settings", "inventory", "offerings"]:
 			event[key] = saved.get(key)
