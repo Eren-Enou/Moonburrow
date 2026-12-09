@@ -174,6 +174,8 @@ func measure(factor: int) -> Dictionary:
 	await process_frame
 	row.sketchbook_32_ms = usec(start)
 	row.static_mib = Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0
+	# Stop the music first, so no stream is still playing when the app goes.
+	app.audio.stop_all()
 	app.queue_free()
 	await process_frame
 	await process_frame

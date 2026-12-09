@@ -11,6 +11,7 @@ var wandering := MoonWandering.new()
 var journal := MoonJournal.new()
 var sanctuary := MoonSanctuary.new()
 var wardrobe := MoonWardrobe.new()
+var tales := MoonTales.new()
 var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json")).frames
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
@@ -36,6 +37,9 @@ func valid_version(data: Variant, version: int) -> bool:
 	# The journal record is additive within v4; the earliest v4 builds lack it.
 	if version >= 4 and data.has("journal") and not journal.valid_record(data.journal): return false
 	if version >= 4 and data.has("atmosphere") and not sanctuary.valid_choice(data.atmosphere): return false
+	# Schema v5: Familiar Tales progress, required (migration adds it).
+	if version >= 5 and not tales.valid_record(data.get("tales")): return false
+	if version < 5 and data.has("tales"): return false
 	return version == 1 or valid_atelier(data.get("atelier"), version, data.get("familiars", []))
 
 func valid_source(data: Variant) -> bool:
@@ -71,7 +75,7 @@ func valid_base(data: Variant, version: int) -> bool:
 	var defaults := MoonState.new().value
 	for key in defaults:
 		# Records added by later schemas are validated by their own rules.
-		if key in ["atelier", "wander", "journal", "atmosphere"]: continue
+		if key in ["atelier", "wander", "journal", "atmosphere", "tales"]: continue
 		if not data.has(key) or typeof(data[key]) != typeof(defaults[key]):
 			# JSON stores all numbers as floats.
 			if not data.has(key) or not (defaults[key] is int and (data[key] is float or data[key] is int)):
@@ -174,6 +178,7 @@ func migrated(data: Dictionary) -> Dictionary:
 		if not candidate.atelier.has("keeper_outfits"): candidate.atelier["keeper_outfits"] = []
 		if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()
 		if not candidate.has("atmosphere"): candidate["atmosphere"] = MoonSanctuary.shared_data().default
+		if not candidate.has("tales"): candidate["tales"] = MoonTales.empty_record()
 		return candidate
 	var defaults: Dictionary = MoonState.new().value.atelier
 	if int(candidate.version) == 1:
@@ -183,6 +188,8 @@ func migrated(data: Dictionary) -> Dictionary:
 	if not candidate.has("wander"): candidate["wander"] = MoonWandering.empty_record()
 	if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()
 	if not candidate.has("atmosphere"): candidate["atmosphere"] = MoonSanctuary.shared_data().default
+	# v5: no tale has been begun in any older save.
+	candidate["tales"] = MoonTales.empty_record()
 	candidate.version = MoonState.VERSION
 	return candidate
 

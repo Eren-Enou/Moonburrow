@@ -40,11 +40,14 @@ func domain_checks() -> void:
 		check(entry.note not in notes, "%s has their own note" % familiar.name)
 		notes.append(entry.note)
 		notes.append(entry.treat.note)
-	# Every note in the game is now reachable: by wandering or by companionship.
+	# Every note in the game is reachable: by wandering, companionship or a tale.
 	var reachable: Array = notes.duplicate()
 	for place in wander.data.locations:
 		for point in place.points:
 			if point.reward.has("note"): reachable.append(point.reward.note)
+	# ...or as the ending of a Familiar Tale.
+	for tale in MoonTales.shared_data().tales:
+		if tale.reward.has("note"): reachable.append(tale.reward.note)
 	for note in wander.data.notes:
 		check(note.id in reachable, "Note %s can be found" % note.id)
 	check(not bonds.content("selene"), "No favourite placed: Selene is wistful, not unhappy")

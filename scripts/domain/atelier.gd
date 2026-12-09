@@ -185,6 +185,17 @@ func delete_outfit(id: String) -> Dictionary:
 	candidate.value.atelier["keeper_outfits"] = kept
 	return commit(candidate, "Outfit removed. Keepers wearing it are unchanged.")
 
+# Renames a saved outfit; its pieces and colours are untouched.
+func rename_outfit(id: String, title: String) -> Dictionary:
+	if not store.valid_name(title) or title.strip_edges().is_empty(): return result(false, "Give the outfit a name of up to 40 characters.")
+	var candidate := copy_state()
+	for outfit in candidate.value.atelier.get("keeper_outfits", []):
+		if outfit.id == id:
+			if outfit.name == title.strip_edges(): return result(false, "That is already its name.")
+			outfit.name = title.strip_edges()
+			return commit(candidate, "Renamed “%s”." % outfit.name, id)
+	return result(false, "That outfit is no longer on your rail.")
+
 func outfits() -> Array:
 	return state.value.atelier.get("keeper_outfits", [])
 

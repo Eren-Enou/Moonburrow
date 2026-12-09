@@ -62,6 +62,9 @@ func domain_checks() -> void:
 		match str(member.kind):
 			"colour": state.value.wander.palettes.append(member.id)
 			"treasure": state.value.owned_decor.append(member.id)
+			"look":
+				var friend: String = clothes.look(member.id).source.get("familiar", "")
+				if not friend.is_empty() and friend not in state.value.familiars: state.value.familiars.append(friend)
 	state.value.journal.done.append("lived_in")
 	journal.follow("hearth")
 	var hearth := clothes.progress("hearth")

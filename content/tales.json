@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "provenance": "moonburrow-original-familiar-tales-v1",
+  "tales": [
+    {
+      "id": "button_table",
+      "familiar": "button",
+      "name": "A Place at the Table",
+      "offer": "Button has been counting something, and keeps losing count.",
+      "requires": [
+        {"kind": "familiar", "id": "button"},
+        {"kind": "friends", "count": 2}
+      ],
+      "opening": [
+        "Button has counted everyone who lives here. Twice. Then once more, in case anyone moved.",
+        "There is a place for the lantern, a place for the moon window and a place for the good spoon. There is no place where everyone sits together.",
+        "Button would like one. Nothing grand: somewhere soft on the floor, and something nice in the middle of it."
+      ],
+      "accept": "Help Button",
+      "stages": [
+        {
+          "id": "a_place",
+          "type": "gather",
+          "title": "Make a place to sit together",
+          "hint": "Treasures are kept in Decor. Anything soft on the floor will do.",
+          "go": "Decor",
+          "need": 2,
+          "conditions": [
+            {"kind": "placed", "category": "rug", "text": "Lay a rug down"},
+            {"kind": "placed", "category": "cushion", "text": "Put out a cushion"},
+            {"kind": "placed", "collection": "Hearth", "text": "Bring a Hearth treasure home"},
+            {"kind": "placed", "category": "lighting", "text": "Light a lamp nearby"}
+          ],
+          "lines": [
+            "Button walks around it three times and straightens a corner that was already straight.",
+            "It will do. It will more than do. Button sits down very briefly, to check."
+          ]
+        },
+        {
+          "id": "on_the_table",
+          "type": "give",
+          "title": "Put something on the table",
+          "hint": "Any treat from Craft will do: a biscuit, a tea, a truffle or a macaron.",
+          "go": "Craft",
+          "offerings": ["clover_biscuit", "dreamcap_tea", "ember_truffle", "midnight_macaron"],
+          "lines": [
+            "Button places it in the exact centre. Then a little to the left. Then back to the exact centre, which was correct the first time."
+          ]
+        },
+        {
+          "id": "seats",
+          "type": "choose",
+          "title": "Decide where you sit",
+          "prompt": "Button has a seat for everyone except you, and is quietly agonising about it. Where would you like to sit?",
+          "options": [
+            {"id": "lantern", "text": "Nearest the lantern", "reply": "The lantern seat is the best seat. Button has been saving it, and is relieved somebody finally asked.", "advance": true},
+            {"id": "window", "text": "By the moon window", "reply": "Button moves a cushion so the moon can see you properly. Then moves it back one whisker.", "advance": true},
+            {"id": "anywhere", "text": "Wherever Button thinks best", "reply": "Button goes pink to the ears, which is a sort of thank you, and puts you right in the middle.", "advance": true}
+          ]
+        }
+      ],
+      "ending": [
+        "Supper is a biscuit's worth of crumbs and everyone who lives here: {friends}.",
+        "Button counts everyone again. Everyone is here. Button does not say anything for a while, which is how you know."
+      ],
+      "reward": {"light": "supper_lamps", "note": "button_supper"}
+    },
+    {
+      "id": "hex_spell",
+      "familiar": "hex",
+      "name": "An Unfinished Spell",
+      "offer": "Hex is holding a scorched page very carefully, and upside down.",
+      "requires": [
+        {"kind": "familiar", "id": "hex"}
+      ],
+      "opening": [
+        "Hex has found half a spell. The top half. The bottom half is scorched, which Hex says is how you can tell it is powerful.",
+        "It is a spell for making the burrow sparkle. Or possibly sneeze. The handwriting is Hex's own, from last week.",
+        "It is basically finished. It only wants an ending, the right ingredient and somebody sensible standing nearby."
+      ],
+      "accept": "Help Hex finish it",
+      "stages": [
+        {
+          "id": "clues",
+          "type": "gather",
+          "title": "Look for what the spell left behind",
+          "hint": "Hex practised at the Moon Altar Ruins. Look there in Wander, or give Hex some proper equipment to consult.",
+          "go": "Wander",
+          "need": 2,
+          "conditions": [
+            {"kind": "found", "ids": ["ruins_scorch"], "text": "The scorch marks at the ruins"},
+            {"kind": "found", "ids": ["ruins_crystals"], "text": "The humming crystals at the ruins"},
+            {"kind": "found", "ids": ["star_moth"], "text": "The moth that sat on the page"},
+            {"kind": "placed", "collection": "Arcane", "text": "An Arcane treasure for Hex to consult"}
+          ],
+          "lines": [
+            "The scorch is star-shaped. The crystals hum when Hex says “sparkle”. Hex says “sparkle” eleven more times, to be sure.",
+            "Between them, the clues give back the missing line: “…and finish with something that shines, but was never lit.”"
+          ]
+        },
+        {
+          "id": "ingredient",
+          "type": "choose",
+          "title": "Work out what shines but was never lit",
+          "hint": "Light, not heat. Wrong guesses cost nothing.",
+          "prompt": "The spell ends “with something that shines, but was never lit”. Hex has three ideas and total confidence in each of them.",
+          "options": [
+            {"id": "candle", "text": "A skull candle", "reply": "Hex lights it to check. It was lit, which is rather the problem. The skull looks embarrassed for everyone.", "advance": false},
+            {"id": "truffle", "text": "An ember truffle", "reply": "It glows, but only because it is warm. Hex decides it is a snack, not an ingredient, and puts it back for later.", "advance": false},
+            {"id": "elixir", "text": "A ghostlight elixir", "reply": "Of course. It glows all on its own and nobody has ever lit it. Hex says that was the first idea, really.", "advance": true}
+          ]
+        },
+        {
+          "id": "brew",
+          "type": "give",
+          "title": "Bring Hex a ghostlight elixir",
+          "hint": "Brew one in Craft.",
+          "go": "Craft",
+          "offerings": ["ghostlight_elixir"],
+          "lines": [
+            "Hex lets one careful drop fall on the page. The scorched line glows, reads itself aloud and looks quite pleased with itself."
+          ]
+        },
+        {
+          "id": "cast",
+          "type": "choose",
+          "title": "Help Hex say the last word",
+          "prompt": "Every spell ends with a word. Hex would like to know how you think it should be said.",
+          "options": [
+            {"id": "whisper", "text": "Whispered", "reply": "Hex whispers it. The burrow hears anyway, and shivers into sparkles from the floor up.", "advance": true},
+            {"id": "sung", "text": "Sung", "reply": "Hex sings it, mostly in tune. The sparkles arrive in time with the chorus, and one stays for an encore.", "advance": true},
+            {"id": "shouted", "text": "Shouted, with both arms up", "reply": "Hex shouts it with both arms up. The sparkles arrive all at once, with a small, polite bang.", "advance": true}
+          ]
+        }
+      ],
+      "ending": [
+        "The spell works. Technically. The burrow sparkles very gently, and one cushion has begun to hum.",
+        "Hex says this was the plan from the beginning, and writes “the plan” on the page to prove it."
+      ],
+      "reward": {"palette": "spellspark", "light": "spellspark", "note": "hex_spell"}
+    },
+    {
+      "id": "velvet_masquerade",
+      "familiar": "velvet",
+      "name": "The Forgotten Masquerade",
+      "offer": "Velvet has found a lace ribbon and is holding it up to the light, dramatically.",
+      "requires": [
+        {"kind": "familiar", "id": "velvet"}
+      ],
+      "opening": [
+        "Velvet found a lace ribbon tied to a pillar at the ruins, and on it a dance card. Every line is filled in with paw prints.",
+        "The island used to hold a masquerade, darling: one night under the moon, when everyone came dressed as someone a little more themselves.",
+        "Nobody remembers when the last one was. Velvet suspects it was simply forgotten, the way the best parties are. This is easily fixed."
+      ],
+      "accept": "Help Velvet revive it",
+      "stages": [
+        {
+          "id": "inspiration",
+          "type": "gather",
+          "title": "Find inspiration",
+          "hint": "Wander the Moon Altar Ruins. Velvet favours lace, candlelight and anything with an entrance.",
+          "go": "Wander",
+          "need": 2,
+          "conditions": [
+            {"kind": "found", "ids": ["ruins_lace"], "text": "Lace on a pillar"},
+            {"kind": "found", "ids": ["ruins_candles"], "text": "Candle stubs in the arches"},
+            {"kind": "found", "ids": ["ruins_window"], "text": "The rose window"},
+            {"kind": "found", "ids": ["star_moth"], "text": "A moth in its finery"}
+          ],
+          "lines": [
+            "Lace, candlelight, a little drama. Velvet has chosen a theme. The theme is “more”."
+          ]
+        },
+        {
+          "id": "the_room",
+          "type": "gather",
+          "title": "Dress the burrow for the evening",
+          "hint": "Treasures and lights are both in Decor.",
+          "go": "Decor",
+          "need": 2,
+          "conditions": [
+            {"kind": "placed", "collection": "Gothic", "text": "Something Gothic on display"},
+            {"kind": "placed", "category": "lighting", "text": "Candles or lamps lit"},
+            {"kind": "light", "lights": ["candlelit", "violet_hour", "lantern_festival"], "text": "An evening light: candlelit, violet hour or lantern festival"},
+            {"kind": "placed", "collection": "Dream", "text": "Something from the Dream collection, for whimsy"}
+          ],
+          "lines": [
+            "Velvet moves one curtain by a whisker and declares the room “nearly adequate”, which from Velvet is a standing ovation."
+          ]
+        },
+        {
+          "id": "costume",
+          "type": "gather",
+          "title": "Come as someone",
+          "hint": "In the Atelier, make a new Keeper or change anything at all about one you have. Velvet will not judge. Velvet will absolutely judge, but kindly.",
+          "go": "Atelier",
+          "need": 1,
+          "conditions": [
+            {"kind": "keeper_changed", "text": "A new Keeper, or a change to one you have"}
+          ],
+          "lines": [
+            "Velvet circles your Keeper twice, very slowly. “Darling. Yes.”"
+          ]
+        },
+        {
+          "id": "mask",
+          "type": "choose",
+          "title": "Choose a mask for the evening",
+          "prompt": "Every guest wears a mask, even if the mask is only an idea. What is yours?",
+          "options": [
+            {"id": "moth", "text": "Moth wings", "reply": "Soft, dusty and a little mysterious. Velvet approves, and asks for the name of your tailor.", "advance": true},
+            {"id": "rose", "text": "A single rose", "reply": "Classic. Romantic. Velvet pretends not to be moved, and is moved.", "advance": true},
+            {"id": "stars", "text": "A scatter of stars", "reply": "Velvet says you will be very easy to find in the dark, which is the point of stars.", "advance": true},
+            {"id": "none", "text": "No mask, just your face", "reply": "Bold. Nobody has ever come as themselves before. Velvet is thrilled to be scandalised.", "advance": true}
+          ]
+        }
+      ],
+      "ending": [
+        "The masquerade lasts one evening. {friends} come in their finest, and Velvet announces each of them at the door.",
+        "Velvet declares it the best masquerade the island has ever held. It is also the only one anybody remembers, which Velvet feels is beside the point."
+      ],
+      "reward": {"palette": "masquerade", "look": "masquerade", "note": "velvet_masquerade"}
+    }
+  ]
+}

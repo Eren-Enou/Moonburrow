@@ -31,6 +31,7 @@ func atmosphere(id: String) -> Dictionary:
 func available(id: String) -> bool:
 	var item := atmosphere(id)
 	if item.is_empty(): return false
+	if item.has("tale"): return state.value.get("tales", {}).get("done", {}).has(item.tale)
 	if not item.has("project"): return true
 	return item.project in state.value.get("journal", {}).get("done", [])
 
@@ -40,7 +41,7 @@ func current() -> Dictionary:
 	return atmosphere(chosen if available(chosen) else data.default)
 
 func choose(id: String) -> Dictionary:
-	if not available(id): return {"ok": false, "message": "That light is still waiting in the Moon Journal."}
+	if not available(id): return {"ok": false, "message": "That light is still waiting in the Moon Journal." if not atmosphere(id).has("tale") else "That light is still waiting at the end of a tale."}
 	state.value["atmosphere"] = id
 	return {"ok": true, "message": "The burrow settles into " + str(atmosphere(id).name).to_lower() + ".", "cue": "place"}
 
@@ -54,6 +55,7 @@ func validate(journal: MoonJournal) -> PackedStringArray:
 		ids.append(item.id)
 		if not Color.html_is_valid(item.light): errors.append("Bad light: " + item.id)
 		if item.has("glow") and (not Color.html_is_valid(item.glow.color) or float(item.glow.alpha) <= 0.0 or float(item.glow.alpha) > 0.3 or item.glow.shape not in ["low", "high"]): errors.append("Bad glow: " + item.id)
+		if item.has("tale") and (item.has("project") or MoonTales.find(str(item.tale)).get("reward", {}).get("light", "") != item.id): errors.append("A tale light names its tale, and that tale gives it: " + item.id)
 		if item.has("project"):
 			if journal.project(item.project).is_empty(): errors.append("Unknown project for atmosphere: " + item.id)
 			if item.project in projects: errors.append("A project gives at most one atmosphere: " + item.id)

@@ -14,7 +14,13 @@ func _init(host, journal: MoonJournal) -> void:
 
 func entry_text() -> String:
 	var ready := domain.ready_count()
-	return "Moon Journal · " + ("%d ready to finish" % ready if ready > 0 else "creative projects")
+	var tales: int = 0 if app.tales_view == null else app.tales_view.ready_count() + app.tales.data.tales.filter(func(item: Dictionary) -> bool: return app.tales.available(item.id)).size()
+	# Short enough for the narrowest phones (page_width_test, 540 px).
+	var noun := "tale" if tales == 1 else "tales"
+	if ready > 0 and tales > 0: return "Moon Journal · %d ready, %d %s" % [ready, tales, noun]
+	if ready > 0: return "Moon Journal · %d ready to finish" % ready
+	if tales > 0: return "Moon Journal · %d %s to tell" % [tales, noun]
+	return "Moon Journal · creative projects"
 
 func render() -> void:
 	var shown := domain.visible_projects()
@@ -23,6 +29,11 @@ func render() -> void:
 	var shelf := MoonUI.button("Collections · looks, colours & more", app.show_page.bind("Collections"))
 	shelf.name = "OpenCollections"
 	app.content.add_child(shelf)
+	app.tales_view.section()
+	if not domain.data.projects.is_empty():
+		var projects := MoonUI.label("Projects", 26, MoonUI.GOLD)
+		projects.name = "JournalProjects"
+		app.content.add_child(projects)
 	# Ready first, then in progress, then finished.
 	# Little projects first, then the longer dreams, each ready-first.
 	for dreams in [false, true]:

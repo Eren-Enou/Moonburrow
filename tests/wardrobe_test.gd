@@ -105,6 +105,14 @@ func save_checks() -> void:
 	check(store.valid(early), "An early v4 document without outfits is valid")
 	FileAccess.open(path, FileAccess.WRITE).store_string(JSON.stringify(early))
 	check(MoonSaveStore.new(catalog, path).load_state().value.atelier.keeper_outfits.is_empty(), "Loading it adds an empty rail")
+	var pieces: Dictionary = atelier.outfits()[0].parts.duplicate(true)
+	check(atelier.rename_outfit(record.id, "  Sunday best ").ok and atelier.outfits()[0].name == "Sunday best", "An outfit can be renamed (P1); spaces trimmed")
+	check(atelier.outfits()[0].parts == pieces and store.valid(state.value), "Renaming keeps its pieces and a valid save")
+	check(MoonSaveStore.new(catalog, path).load_state().value.atelier.keeper_outfits[0].name == "Sunday best", "The new name is saved")
+	for bad in ["", "   ", "x".repeat(41), "two
+lines"]:
+		check(not atelier.rename_outfit(record.id, bad).ok and atelier.outfits()[0].name == "Sunday best", "A bad name is refused and nothing changes: " + bad.c_escape())
+	check(not atelier.rename_outfit("0".repeat(32), "Ghost").ok, "Renaming an outfit that is gone is refused")
 	check(atelier.delete_outfit(record.id).ok and atelier.outfits().is_empty(), "An outfit can be removed")
 	for index in MoonWardrobe.MAX_OUTFITS: atelier.save_outfit("Outfit %d" % index, look)
 	check(not atelier.save_outfit("One too many", look).ok and atelier.outfits().size() == MoonWardrobe.MAX_OUTFITS, "The rail holds twelve")
@@ -165,6 +173,11 @@ func ui_checks() -> void:
 	await settle()
 	check(app.overlay.find_child("CollectionsDialog", true, false) != null and app.page == "Atelier" and app.atelier_view.editing(), "As a dialog, without leaving the sketch")
 	app.close_overlay()
+	check(press(app, "RenameOutfit_" + outfit_id) and app.overlay.find_child("OutfitNameField", true, false) != null, "Rename opens a name field")
+	(app.overlay.find_child("OutfitNameField", true, false) as LineEdit).text = "Rainy day"
+	check(press(app, "OutfitRenameSave") and app.atelier.outfits()[0].name == "Rainy day" and app.atelier_view.editing(), "The new name is saved, without leaving the sketch")
+	await settle()
+	check((app.find_child("WearOutfit_" + outfit_id, true, false) as Button).text.contains("Rainy day"), "The rail shows the new name")
 	check(press(app, "RemoveOutfit_" + outfit_id) and app.atelier.outfits().is_empty(), "An outfit can be removed from the rail")
 	await settle()
 	app.atelier_view.keeper_view.leave("Atelier")

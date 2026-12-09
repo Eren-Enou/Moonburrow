@@ -263,12 +263,18 @@ func looks(appearance: Dictionary) -> void:
 		wear.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(wear)
+		# Rename and Remove stack beside the picture, so the row still fits
+		# the narrowest phones.
+		var tools := VBoxContainer.new()
+		tools.size_flags_horizontal = Control.SIZE_SHRINK_END
+		tools.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(tools)
+		var rename := small_button("Rename", "RenameOutfit_" + outfit.id, rename_outfit.bind(outfit.id), app.store.writable)
 		var remove := small_button("Remove", "RemoveOutfit_" + outfit.id, remove_outfit.bind(outfit.id), app.store.writable)
-		remove.autowrap_mode = TextServer.AUTOWRAP_OFF
-		remove.custom_minimum_size.x = 120
-		remove.size_flags_horizontal = Control.SIZE_SHRINK_END
-		remove.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(remove)
+		for button in [rename, remove]:
+			button.autowrap_mode = TextServer.AUTOWRAP_OFF
+			button.custom_minimum_size.x = 120
+			tools.add_child(button)
 	# The collection being followed comes first; the rest keep their order.
 	var followed: String = app.journal.following()
 	var groups: Array = wardrobe.data.collections.duplicate()
@@ -310,6 +316,35 @@ func wear_outfit(id: String) -> void:
 				var dressed: Dictionary = app.wardrobe.dress(appearance, outfit.parts, outfit.colors)
 				appearance.parts = dressed.parts
 				appearance.colors = dressed.colors)
+
+func rename_outfit(id: String) -> void:
+	var current := ""
+	for outfit in domain.outfits():
+		if outfit.id == id: current = str(outfit.name)
+	var box: VBoxContainer = app.dialog("Rename this outfit", "Keep the old name")
+	box.name = "OutfitRename"
+	var field := LineEdit.new()
+	field.name = "OutfitNameField"
+	field.max_length = MoonSaveStore.MAX_NAME
+	field.text = current
+	field.select_all_on_focus = true
+	field.custom_minimum_size.y = 66
+	field.add_theme_font_size_override("font_size", 25)
+	box.add_child(field)
+	var save := MoonUI.button("Save the name", confirm_rename.bind(id, field), app.store.writable)
+	save.name = "OutfitRenameSave"
+	box.add_child(save)
+	field.text_submitted.connect(func(_text: String) -> void: confirm_rename(id, field))
+
+func confirm_rename(id: String, field: LineEdit) -> void:
+	DisplayServer.virtual_keyboard_hide()
+	var outcome: Dictionary = domain.rename_outfit(id, field.text)
+	if not outcome.ok:
+		app.status = outcome.message
+		app.toast.text = outcome.message
+		return
+	app.close_overlay()
+	if feedback(outcome): app.show_page("Atelier", true)
 
 func remove_outfit(id: String) -> void:
 	if feedback(domain.delete_outfit(id)): app.show_page("Atelier", true)

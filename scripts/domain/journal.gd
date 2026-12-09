@@ -209,6 +209,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		for entry in place.points:
 			if entry.get("reward", {}).has("palette"): sources.append(entry.reward.palette)
 	for item in data.projects: sources.append(item.get("reward", {}).get("palette", ""))
+	for item in MoonTales.shared_data().tales: sources.append(str(item.get("reward", {}).get("palette", "")))
 	for id in wandering.data.palettes:
 		if sources.count(id) != 1: errors.append("Palette must have exactly one source: " + id)
 	return errors

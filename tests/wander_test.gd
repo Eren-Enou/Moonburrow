@@ -85,6 +85,7 @@ func migration_checks() -> void:
 	# A v3-shaped document: the v4 schema minus the discovery record.
 	var v3: Dictionary = MoonState.new().value
 	v3.erase("wander")
+	v3.erase("tales")
 	v3.version = 3
 	v3.familiars = ["button", "morel"]
 	v3.dust = 42
@@ -92,7 +93,7 @@ func migration_checks() -> void:
 	FileAccess.open(path, FileAccess.WRITE).store_string(text)
 	var store := MoonSaveStore.new(catalog, path)
 	var state := store.load_state()
-	check(store.writable and state.value.version == 4 and state.value.wander == MoonWandering.empty_record(), "v3 loads into v4 with an empty discovery record")
+	check(store.writable and state.value.version == MoonState.VERSION and state.value.wander == MoonWandering.empty_record(), "v3 loads into the current schema with an empty discovery record")
 	check(FileAccess.get_file_as_string(path) == text, "Loading v3 does not rewrite it")
 	check(state.value.familiars == ["button", "morel"] and int(state.value.dust) == 42, "Existing progress is unchanged")
 	var wander := MoonWandering.new(state, catalog)
@@ -101,14 +102,14 @@ func migration_checks() -> void:
 	check(store.save(state), "First v4 save succeeds")
 	check(FileAccess.get_file_as_string(path + ".v3-original") == text, "Exact immutable .v3-original")
 	var reloaded := MoonSaveStore.new(catalog, path).load_state()
-	check(reloaded.value.wander.found == ["meadow_signpost"] and reloaded.value.version == 4, "Finds reload")
+	check(reloaded.value.wander.found == ["meadow_signpost"] and reloaded.value.version == MoonState.VERSION, "Finds reload")
 	# The genuine schema-1 phone save migrates straight to v4.
 	clean(path)
 	var original := FileAccess.get_file_as_string("res://tests/fixtures/android_complete_v1.json")
 	FileAccess.open(path, FileAccess.WRITE).store_string(original)
 	var v1_store := MoonSaveStore.new(catalog, path)
 	var v1 := v1_store.load_state()
-	check(v1_store.writable and v1.value.version == 4 and v1.value.wander.found.is_empty(), "Complete v1 phone save migrates directly to v4")
+	check(v1_store.writable and v1.value.version == MoonState.VERSION and v1.value.wander.found.is_empty(), "Complete v1 phone save migrates directly to the current schema")
 	clean(path)
 
 func settle() -> void:

@@ -45,6 +45,7 @@ func available(item: Dictionary) -> bool:
 	if source.has("find"): return source.find in state.value.wander.found
 	if source.has("project"): return source.project in state.value.get("journal", {}).get("done", [])
 	if source.has("part"): return keepers.owned(keepers.entry("parts", source.part), state.value.atelier.unlocked)
+	if source.has("tale"): return state.value.get("tales", {}).get("done", {}).has(source.tale)
 	return false
 
 static func project_name(id: String) -> String:
@@ -66,7 +67,12 @@ func source_text(item: Dictionary) -> String:
 	if source.has("find"): return find_text(source.find)
 	if source.has("project"): return "Finish “%s” in the Moon Journal" % project_name(source.project)
 	if source.has("part"): return "Craft the %s in the Atelier" % keepers.entry("parts", source.part).name
+	if source.has("tale"): return tale_text(source.tale)
 	return ""
+
+func tale_text(tale_id: String) -> String:
+	var tale := MoonTales.find(tale_id)
+	return "Finish the tale “%s” with %s" % [tale.name, catalog.find_entry("familiars", tale.familiar).name]
 
 func palette_source(id: String) -> String:
 	for place in MoonWandering.shared_data().locations:
@@ -74,6 +80,8 @@ func palette_source(id: String) -> String:
 			if entry.reward.get("palette", "") == id: return find_text(entry.id)
 	for item in MoonJournal.shared_data().projects:
 		if item.reward.get("palette", "") == id: return "Finish “%s” in the Moon Journal" % item.name
+	var tale := MoonTales.source_of("palette", id)
+	if not tale.is_empty(): return tale_text(tale.id)
 	return ""
 
 func color_value(id: String) -> Array:
@@ -126,7 +134,15 @@ func members(collection_id: String) -> Array:
 	var sanctuary := MoonSanctuary.new(state)
 	for id in group.atmospheres:
 		var light := sanctuary.atmosphere(id)
-		result.append({"kind": "light", "id": id, "name": light.name, "owned": sanctuary.available(id), "how": "Yours from the start" if not light.has("project") else "Finish “%s” in the Moon Journal" % project_name(light.project), "go": {} if not light.has("project") else {"page": "Journal", "target": light.project}})
+		var how := "Yours from the start"
+		var go := {}
+		if light.has("project"):
+			how = "Finish “%s” in the Moon Journal" % project_name(light.project)
+			go = {"page": "Journal", "target": light.project}
+		elif light.has("tale"):
+			how = tale_text(light.tale)
+			go = {"page": "Journal", "tale": light.tale, "target": light.tale}
+		result.append({"kind": "light", "id": id, "name": light.name, "owned": sanctuary.available(id), "how": how, "go": go})
 	return result
 
 # Where to go for something not yet yours: {page, target}, or {} when there
@@ -142,6 +158,7 @@ func source_route(source: Dictionary) -> Dictionary:
 	if source.has("find"): return {"page": "Place", "target": find_location(source.find), "point": source.find}
 	if source.has("project"): return {"page": "Journal", "target": source.project}
 	if source.has("part"): return {"page": "Atelier", "target": source.part}
+	if source.has("tale"): return {"page": "Journal", "tale": source.tale, "target": source.tale}
 	return {}
 
 func palette_route(id: String) -> Dictionary:
@@ -150,6 +167,8 @@ func palette_route(id: String) -> Dictionary:
 			if entry.reward.get("palette", "") == id: return {"page": "Place", "target": place.id, "point": entry.id}
 	for item in MoonJournal.shared_data().projects:
 		if item.reward.get("palette", "") == id: return {"page": "Journal", "target": item.id}
+	var tale := MoonTales.source_of("palette", id)
+	if not tale.is_empty(): return {"page": "Journal", "tale": tale.id, "target": tale.id}
 	return {}
 
 # The first thing in a collection still to find whose route is open now:
@@ -158,10 +177,16 @@ func palette_route(id: String) -> Dictionary:
 func next_step(collection_id: String) -> Dictionary:
 	var wandering := MoonWandering.new(state, catalog)
 	var journal := MoonJournal.new(state, catalog)
+	var tales := MoonTales.new(state, catalog, journal)
 	for item in members(collection_id):
 		if item.owned or item.go.is_empty(): continue
+		if item.go.has("tale"):
+			if tales.status(item.go.tale) == "waiting": continue
+			return item
 		match str(item.go.page):
 			"Place": if not wandering.open(item.go.target) or not wandering.visible(item.go.point): continue
+			# A friend's look is a next step once their offering can be brewed.
+			"Craft": if state.value.familiars.size() < int(catalog.find_entry("recipes", item.go.target).get("unlock", 0)): continue
 			"Journal": if not journal.visible(journal.project(item.go.target)): continue
 		return item
 	return {}
@@ -216,6 +241,7 @@ func validate() -> PackedStringArray:
 		if source.has("find") and find_text(source.find) == "Wander the island": errors.append("Unknown find source: " + item.id)
 		if source.has("project") and project_name(source.project) == source.project: errors.append("Unknown project source: " + item.id)
 		if source.has("part") and keepers.entry("parts", source.part).is_empty(): errors.append("Unknown part source: " + item.id)
+		if source.has("tale") and MoonTales.find(str(source.tale)).get("reward", {}).get("look", "") != item.id: errors.append("Tale source does not give this look: " + item.id)
 		# Starter looks never use a locked piece; earned ones may only use the
 		# keepsake when the keepsake itself is their source.
 		for slot in item.parts:

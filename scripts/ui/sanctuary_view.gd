@@ -116,13 +116,15 @@ func arrange_card() -> void:
 		if not kept: waiting += 1
 		var button := small(("✓ " if item.id == current else ("" if kept else "○ ")) + str(item.name), "Atmosphere_" + item.id, app.choose_atmosphere.bind(item.id), kept and app.store.writable)
 		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		button.tooltip_text = item.description if kept else "From the Moon Journal: " + str(app.journal.project(item.project).name)
+		button.tooltip_text = item.description
+		if not kept and item.has("project"): button.tooltip_text = "From the Moon Journal: " + str(app.journal.project(item.project).name)
+		elif not kept and item.has("tale"): button.tooltip_text = "From a Familiar Tale: " + str(MoonTales.find(item.tale).name)
 		lights.add_child(button)
 	box.add_child(MoonUI.label(str(domain.current().description), 17, Color("d8cce4")))
 	var compare := small("Compare the lights", "CompareLights", preview_lights.bind(domain.current().id))
 	box.add_child(compare)
 	if waiting > 0:
-		var hint := MoonUI.label("○ %d more %s arrive with Moon Journal projects." % [waiting, "light" if waiting == 1 else "lights"], 17, Color("bfb0cc"))
+		var hint := MoonUI.label("○ %d more %s arrive with Moon Journal projects and Familiar Tales." % [waiting, "light" if waiting == 1 else "lights"], 17, Color("bfb0cc"))
 		hint.name = "AtmosphereHint"
 		box.add_child(hint)
 

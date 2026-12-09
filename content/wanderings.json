@@ -3,6 +3,8 @@
   "provenance": "wanderings-v1 · authored text; scenes reuse painted environments (functional until dedicated location paintings exist)",
   "palettes": {
     "nebula": {"name": "Nebula", "rgba": [0.33, 0.27, 0.58, 1.0], "skin": false},
+    "spellspark": {"name": "Spellspark", "rgba": [0.58, 0.42, 0.93, 1.0], "skin": false},
+    "masquerade": {"name": "Masquerade wine", "rgba": [0.42, 0.1, 0.24, 1.0], "skin": false},
     "wayfarer": {"name": "Wayfarer teal", "rgba": [0.13, 0.52, 0.55, 1.0], "skin": false},
     "old_page": {"name": "Old page", "rgba": [0.88, 0.82, 0.68, 1.0], "skin": false},
     "velvet_noir": {"name": "Velvet noir", "rgba": [0.33, 0.11, 0.2, 1.0], "skin": false},
@@ -33,6 +35,9 @@
     "dusk_violet": {"name": "Dusk violet", "rgba": [0.62, 0.52, 0.82, 1.0], "skin": true}
   },
   "notes": [
+    {"id": "button_supper", "familiar": "button", "text": "Button keeps one cushion empty at every supper, in case somebody new arrives. So far, somebody always has."},
+    {"id": "hex_spell", "familiar": "hex", "text": "Hex keeps the finished spell under a cushion, for safety. The cushion still hums, mostly in tune."},
+    {"id": "velvet_masquerade", "familiar": "velvet", "text": "Velvet keeps the dance card in a drawer. Every line is filled now, including one in your handwriting."},
     {"id": "button_sweeping", "familiar": "button", "text": "Button sweeps the doorstep every evening with one ear, whether or not it needs sweeping."},
     {"id": "button_cushions", "familiar": "button", "text": "Button keeps a private ranking of every cushion in the burrow. The ranking changes daily. Nobody is allowed to see it."},
     {"id": "morel_patch", "familiar": "morel", "text": "Morel has a secret mushroom patch and has told everyone about it, one at a time, in strict confidence."},

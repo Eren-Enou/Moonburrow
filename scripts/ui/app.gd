@@ -35,6 +35,9 @@ var wander_view: MoonWanderView
 var companions: MoonCompanions
 var journal: MoonJournal
 var journal_view: MoonJournalView
+var tales: MoonTales
+var tales_view: MoonTalesView
+var tales_ready_seen := 0
 # Journal projects already announced as ready (session only).
 var journal_ready_seen := 0
 var sanctuary: MoonSanctuary
@@ -70,6 +73,9 @@ func _ready() -> void:
 	journal = MoonJournal.new(state, catalog, companions)
 	journal_view = MoonJournalView.new(self, journal)
 	journal_ready_seen = journal.ready_count()
+	tales = MoonTales.new(state, catalog, journal)
+	tales_view = MoonTalesView.new(self, tales)
+	tales_ready_seen = tales_view.ready_count()
 	sanctuary = MoonSanctuary.new(state)
 	sanctuary_view = MoonSanctuaryView.new(self, sanctuary)
 	wardrobe = MoonWardrobe.new(state, catalog)
@@ -95,6 +101,9 @@ func _ready() -> void:
 		return
 	if not wardrobe.validate().is_empty():
 		push_error("Invalid wardrobe content: " + str(wardrobe.validate()))
+		return
+	if not tales.validate(catalog, wandering).is_empty():
+		push_error("Invalid Familiar Tales content: " + str(tales.validate(catalog, wandering)))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -278,6 +287,10 @@ func act(result: Dictionary) -> void:
 		if ready > journal_ready_seen and not state.value.familiars.is_empty():
 			status += "  ✦ A Moon Journal project is ready to finish."
 		journal_ready_seen = ready
+		var tales_ready := tales_view.ready_count()
+		if tales_ready > tales_ready_seen and not result.has("lines"):
+			status += "  ✦ A Familiar Tale can carry on, in the Moon Journal."
+		tales_ready_seen = tales_ready
 		audio.play_cue("discovery" if result.has("discovered") else ("merge" if result.get("merged", false) else result.get("cue", "tap")))
 		if state.value.settings.haptics and OS.get_name() == "Android":
 			Input.vibrate_handheld(20)
@@ -484,6 +497,10 @@ func home() -> void:
 func ideas_card() -> void:
 	if state.value.familiars.is_empty() or ideas_hidden: return
 	var list := ideas.suggestions(3)
+	var tale := tales.suggestion()
+	if not tale.is_empty():
+		list.push_front({"kind": "tale", "text": str(tale.text), "page": "Journal", "target": str(tale.target)})
+		list = list.slice(0, 3)
 	if list.is_empty(): return
 	var card := MoonUI.card(content)
 	card.get_parent().name = "IdeasCard"
@@ -1092,6 +1109,11 @@ func ambient_line(room: Control, ticker: Timer) -> void:
 
 func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)
+	if tales_view.wants_to_talk(id):
+		audio.play_cue("familiar")
+		effects.bounce(rabbit)
+		tales_view.open(tales.talk_for(id))
+		return
 	var said := companions.speak(id)
 	status = said.text if not said.text.is_empty() else familiar.name + ": “" + str(familiar.dialogue[0]) + "”"
 	if not said.note.is_empty() and said.note not in state.value.wander.notes:

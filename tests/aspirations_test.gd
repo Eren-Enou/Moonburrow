@@ -76,6 +76,9 @@ func domain_checks() -> void:
 	# colours (longer dreams and secrets) come after the nearer ones.
 	var far: Array = []
 	for item in dreams: far.append(item.reward.palette)
+	# Colours at the end of a Familiar Tale are a longer goal too.
+	for tale in MoonTales.shared_data().tales:
+		if tale.reward.has("palette"): far.append(tale.reward.palette)
 	for place in wander.data.locations:
 		for entry in place.points:
 			if entry.get("secret", false) and entry.get("reward", {}).has("palette"): far.append(entry.reward.palette)

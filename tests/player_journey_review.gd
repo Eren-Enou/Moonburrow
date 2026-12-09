@@ -52,9 +52,11 @@ func note_marks() -> void:
 	mark("all finds", value.wander.found.size() == points)
 	mark("all projects", value.journal.done.size() == app.journal.data.projects.size())
 	mark("all looks", earned_looks == earned_total)
+	mark("first tale", value.tales.done.size() >= 1)
+	mark("all tales", value.tales.done.size() == app.tales.data.tales.size())
 	# Reward rhythm: every tap that brings something new (friend, find, note,
 	# project, look, treasure), to measure the longest stretch without one.
-	var score: int = value.familiars.size() + value.wander.found.size() + value.wander.notes.size() + value.journal.done.size() + earned_looks + value.owned_decor.size()
+	var score: int = value.familiars.size() + value.wander.found.size() + value.wander.notes.size() + value.journal.done.size() + earned_looks + value.owned_decor.size() + value.tales.done.size() + value.tales.active.size()
 	if score > last_score:
 		reward_taps.append(taps)
 		last_score = score
@@ -173,6 +175,102 @@ func finish_ready() -> void:
 			tap(app.close_overlay)
 			events.append("%4d taps · journal: finished %s" % [taps, item.name])
 
+# Familiar Tales, played the way the cards suggest: begin one when it is
+# offered, carry on when a part is ready, try answers in order (wrong ones
+# count as taps), and brew a treat when one is asked for. With `help`, also
+# act on a part's hint: keep and place a matching treasure, choose a light,
+# or save a Keeper again.
+var tale_started := {}
+func play_tales(help: bool) -> void:
+	var guard := 0
+	var moved := true
+	while moved and guard < 60:
+		guard += 1
+		moved = false
+		for item in app.tales.data.tales:
+			var id: String = item.id
+			if app.tales.available(id):
+				navigate("Journal")
+				tale_started[id] = taps
+				tap(app.tales_view.begin.bind(id))
+				tap(app.close_overlay)
+				moved = true
+			if not app.tales.active(id): continue
+			var stage: Dictionary = app.tales.stage(id)
+			match str(stage.type):
+				"gather":
+					if not app.tales.ready(id) and help: help_gather(id, stage)
+					if app.tales.ready(id):
+						navigate("Journal")
+						tap(app.tales_view.advance.bind(id, ""))
+						tap(app.close_overlay)
+						moved = true
+				"give":
+					if app.tales.offerings_ready(id).is_empty():
+						var recipe: Dictionary = app.catalog.find_entry("recipes", stage.offerings[0])
+						if not app.progression.available(recipe): continue
+						var brew_guard := 0
+						while not app.progression.can_craft(recipe) and brew_guard < 400:
+							brew_guard += 1
+							var short := {}
+							for ingredient_id in recipe.requirements:
+								var missing := int(recipe.requirements[ingredient_id]) - int(app.state.value.inventory.get(ingredient_id, 0))
+								if missing > 0: short[ingredient_id] = missing
+							navigate("Forage")
+							gather_step(short)
+						navigate("Craft")
+						tap(app.craft.bind(recipe.id))
+					navigate("Journal")
+					tap(app.tales_view.advance.bind(id, str(app.tales.offerings_ready(id).front())))
+					tap(app.close_overlay)
+					moved = true
+				"choose", "talk":
+					for option in stage.get("options", [{"id": ""}]):
+						tap(app.tales_view.open.bind(id))
+						if stage.type == "choose": tap(app.tales_view.pick.bind(id, str(option.id)))
+						else: tap(app.tales_view.advance.bind(id, ""))
+						if app.tales.stage(id) != stage or app.tales.done(id): break
+					tap(app.close_overlay)
+					moved = true
+			if app.tales.done(id) and not tale_started.has(id + ":done"):
+				tale_started[id + ":done"] = taps
+				events.append("%4d taps · tale: finished %s (%d taps from beginning it)" % [taps, item.name, taps - int(tale_started.get(id, taps))])
+
+func help_gather(id: String, stage: Dictionary) -> void:
+	for condition in stage.conditions:
+		if app.tales.met(condition, app.tales.record().active[id]): continue
+		match str(condition.kind):
+			"placed":
+				for decor in app.catalog.section("decorations"):
+					if condition.has("category") and decor.category != condition.category: continue
+					if condition.has("collection") and decor.collection != condition.collection: continue
+					if decor.id not in app.state.value.owned_decor:
+						if int(app.state.value.dust) < int(decor.price): continue
+						navigate("Decor")
+						tap(app.buy.bind(decor.id))
+					for slot in app.catalog.section("slots"):
+						if decor.category in slot.categories:
+							navigate("Decor")
+							tap(app.place.bind(slot.id, decor.id))
+							break
+					break
+			"light":
+				for light in condition.lights:
+					if app.sanctuary.available(light):
+						navigate("Decor")
+						tap(app.choose_atmosphere.bind(light))
+						break
+			"keeper_changed":
+				var keepers: Array = app.state.value.atelier.keeper_designs
+				if keepers.is_empty(): continue
+				var record: Dictionary = keepers[0]
+				# Open the creator, change a colour, save: a handful of taps.
+				var changed: Dictionary = record.appearance.duplicate(true)
+				changed.colors.cloth_primary = [0.42, 0.1, 0.24, 1.0]
+				app.atelier.save_keeper(record.id, record.name, record.notes, changed, int(record.revision))
+				taps += 6
+		if app.tales.ready(id): return
+
 func visit_friends() -> int:
 	navigate("Home")
 	var revealed := 0
@@ -215,6 +313,7 @@ func run() -> void:
 			timeline.append({"familiar": target.name, "taps": taps, "dust": int(app.state.value.dust), "familiars": app.state.value.familiars.size()})
 			finish_ready()
 			shop()
+			play_tales(false)
 			navigate("Forage")
 			continue
 		navigate("Forage")
@@ -272,6 +371,8 @@ func run() -> void:
 	# Keeper wardrobe: what is locked, and the one keepsake craft.
 	var keeper_parts: Array = app.atelier.keepers.data.parts
 	var locked: Array = keeper_parts.filter(func(p): return not p.starter)
+	play_tales(true)
+	check(app.tales.record().done.size() == app.tales.data.tales.size(), "Every Familiar Tale can be finished through play: %d/%d" % [app.tales.record().done.size(), app.tales.data.tales.size()])
 	check(app.state.value.wander.notes.size() == app.wandering.data.notes.size(), "Every familiar note reachable through play: %d/%d" % [app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
 	print("PLAYER JOURNEY — fresh save, greedy reasonable player (taps = button presses)")
 	for entry in timeline:
@@ -334,6 +435,7 @@ func run() -> void:
 	print("  Moments (taps): " + ", ".join(order.map(func(key: String) -> String: return "%s %d" % [key, marks[key]])))
 	print("  Wardrobe: %d/%d looks; collections: %s" % [looks_owned.size(), app.wardrobe.data.looks.size(), ", ".join(shelf)])
 	print("  Journal: %d/%d projects finished" % [app.journal.record().done.size(), app.journal.data.projects.size()])
+	print("  Familiar Tales: %d/%d finished" % [app.tales.record().done.size(), app.tales.data.tales.size()])
 	print("  Home: %d friends revealed something by spending time with them; %d rearrangements to delight the rest" % [delighted, rearranged])
 	print("  Total taps %d" % taps)
 	print("PLAYER JOURNEY: %d checks; %d failures" % [checks, failures])

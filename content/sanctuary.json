@@ -10,6 +10,8 @@
     {"id": "violet_hour", "name": "Violet hour", "light": "#e8d6ff", "glow": {"color": "#b48cff", "alpha": 0.14, "shape": "high"}, "project": "violet_hour", "description": "Everything the colour of a held breath."},
     {"id": "sea_glass", "name": "Sea-glass light", "light": "#d4f0ea", "glow": {"color": "#7fd6c8", "alpha": 0.12, "shape": "low"}, "project": "sea_glass_study", "description": "Little blue moons across the floor."},
     {"id": "aurora", "name": "Aurora", "light": "#e0fff0", "glow": {"color": "#73f0b4", "alpha": 0.18, "shape": "high"}, "project": "naturalists_notebook", "description": "Green ribbons of light, high over the window."},
-    {"id": "lantern_festival", "name": "Lantern festival", "light": "#fff0d8", "glow": {"color": "#ffc070", "alpha": 0.2, "shape": "low"}, "project": "lived_in", "description": "Strings of lanterns, warm bread, and everyone home."}
+    {"id": "lantern_festival", "name": "Lantern festival", "light": "#fff0d8", "glow": {"color": "#ffc070", "alpha": 0.2, "shape": "low"}, "project": "lived_in", "description": "Strings of lanterns, warm bread, and everyone home."},
+    {"id": "supper_lamps", "name": "Supper lamps", "light": "#ffe6c4", "glow": {"color": "#ffb060", "alpha": 0.18, "shape": "low"}, "tale": "button_table", "description": "Low lamps, crumbs on the rug, and every cushion taken."},
+    {"id": "spellspark", "name": "Spellspark", "light": "#efe4ff", "glow": {"color": "#c8a2ff", "alpha": 0.15, "shape": "high"}, "tale": "hex_spell", "description": "A faint sparkle in the air and, somewhere, a humming cushion."}
   ]
 }
