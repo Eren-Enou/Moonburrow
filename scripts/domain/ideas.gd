@@ -60,6 +60,12 @@ func suggestions(limit: int = 3) -> Array:
 			for decor in affordable:
 				if decor.collection == group.decor: choice = decor
 		result.append({"kind": "treasure", "text": "%s is within reach · %d Moon Dust" % [choice.name, int(choice.price)], "page": "Decor", "target": choice.id})
+	for familiar in catalog.section("familiars"):
+		if familiar.id in state.value.familiars and not MoonCompanions.new(state, catalog).treat_known(familiar.id):
+			var recipe := catalog.find_entry("recipes", familiar.offering)
+			var ready := int(state.value.offerings.get(familiar.offering, 0)) > 0
+			result.append({"kind": "treat", "text": ("Share your %s with %s" if ready else "%s: %s would love to share one with you") % ([recipe.name, familiar.name] if ready else [recipe.name, familiar.name]), "page": "Craft", "target": recipe.id})
+			break
 	if followed.is_empty():
 		var best := ""
 		var best_share := -1.0

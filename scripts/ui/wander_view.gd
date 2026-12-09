@@ -14,6 +14,11 @@ func _init(owner: Control, wandering: MoonWandering) -> void:
 
 func map() -> void:
 	app.heading("Wanderings", "Places around the island. Go wherever you like; nothing here runs out or hurries you.")
+	var pages: Array = domain.story_pages()
+	if not pages.is_empty():
+		var story := MoonUI.button("The island's story · %d of %d pages" % [pages.size(), domain.story_total()], show_story)
+		story.name = "IslandStory"
+		app.content.add_child(story)
 	for item in domain.data.locations:
 		var card := MoonUI.card(app.content)
 		card.name = "Place_" + item.id
@@ -40,6 +45,11 @@ func map() -> void:
 		if not guests.is_empty():
 			status += " · " + " & ".join(guests.map(func(entry: Dictionary) -> String: return app.catalog.find_entry("familiars", entry.familiar).name)) + " visiting"
 		card.add_child(MoonUI.label(status, 16, Color("bfb0cc")))
+		var feeds := collections_here(item.id)
+		if not feeds.is_empty():
+			var line := MoonUI.label("Colours and looks here for " + ", ".join(feeds), 16, Color("e7a3c0"))
+			line.name = "Feeds_" + item.id
+			card.add_child(line)
 		var buttons := HBoxContainer.new()
 		card.add_child(buttons)
 		var go := MoonUI.button("Wander here", visit.bind(item.id))
@@ -51,6 +61,28 @@ func map() -> void:
 			forage.name = "ForageFromMap"
 			forage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			buttons.add_child(forage)
+
+# Wardrobe collections with something to find at this place.
+func collections_here(location_id: String) -> PackedStringArray:
+	var names := PackedStringArray()
+	for group in app.wardrobe.data.collections:
+		for member in app.wardrobe.members(group.id):
+			if str(member.go.get("page", "")) == "Place" and member.go.target == location_id:
+				names.append(group.name)
+				break
+	return names
+
+func show_story() -> void:
+	var box: VBoxContainer = app.dialog("The island's story", "Close the book")
+	box.name = "StoryDialog"
+	var pages: Array = domain.story_pages()
+	for entry in pages:
+		box.add_child(MoonUI.label(str(entry.name), 23, MoonUI.GOLD))
+		var page := MoonUI.label(str(entry.text), 20)
+		page.name = "StoryPage"
+		box.add_child(page)
+	if pages.size() < domain.story_total():
+		box.add_child(MoonUI.label("%d more %s, one in each place you have yet to know by heart." % [domain.story_total() - pages.size(), "page waits" if domain.story_total() - pages.size() == 1 else "pages wait"], 17, Color("bfb0cc")))
 
 func visit(id: String) -> void:
 	if not domain.open(id): return
@@ -152,7 +184,7 @@ func look(point_id: String) -> void:
 	var entry := domain.point(point_id)
 	if domain.found(point_id):
 		var memory: VBoxContainer = app.dialog(entry.name, "Keep wandering")
-		memory.add_child(MoonUI.image(entry.icon, Vector2(0, 140)))
+		find_stage(memory, entry)
 		memory.add_child(MoonUI.label(entry.text, 21))
 		memory.add_child(MoonUI.label("You found this already. It is still lovely.", 17, Color("bfb0cc")))
 		return
@@ -164,15 +196,47 @@ func look(point_id: String) -> void:
 	app.act(result)
 	var box: VBoxContainer = app.dialog(entry.name, "Keep wandering")
 	box.name = "FindDialog"
-	var art := MoonUI.image(entry.icon, Vector2(0, 160))
-	art.name = "FindArt"
-	box.add_child(art)
+	var art := find_stage(box, entry)
 	box.add_child(MoonUI.label(entry.text, 21))
 	for line in result.rewards:
 		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 		reward.name = "FindReward"
 		box.add_child(reward)
+	var colour: String = entry.get("reward", {}).get("palette", "")
+	if not colour.is_empty():
+		var swatch := ColorRect.new()
+		swatch.name = "FindSwatch"
+		var rgba: Array = domain.data.palettes[colour].rgba
+		swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
+		swatch.custom_minimum_size = Vector2(0, 44)
+		box.add_child(swatch)
+		box.add_child(MoonUI.label("Try it on any Keeper in the Atelier, under Colors.", 17, Color("bfb0cc")))
 	app.effects.reveal(art)
+
+# The find shown where it was found: a slice of the place's painting with the
+# find in front, so the vignette fills the screen with somewhere, not nothing.
+func find_stage(box: VBoxContainer, entry: Dictionary) -> Control:
+	var stage := Control.new()
+	stage.name = "FindStage"
+	stage.custom_minimum_size.y = 300
+	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage.clip_contents = true
+	box.add_child(stage)
+	var item := domain.location(place)
+	var backdrop := MoonUI.image(item.art, Vector2.ZERO)
+	backdrop.texture = scene_texture(item)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.self_modulate = Color(item.tint) * Color(0.8, 0.8, 0.85, 1.0)
+	stage.add_child(backdrop)
+	var art := MoonUI.image(entry.icon, Vector2.ZERO)
+	art.name = "FindArt"
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]: art.set("offset_" + side, 0)
+	art.offset_top = 40
+	art.offset_bottom = -40
+	stage.add_child(art)
+	return art
 
 func greet(guest: Dictionary, friend: Control) -> void:
 	var familiar: Dictionary = app.catalog.find_entry("familiars", guest.familiar)

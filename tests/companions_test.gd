@@ -39,6 +39,7 @@ func domain_checks() -> void:
 		check(not entry.is_empty() and entry.idle.size() >= 3, "%s has a personality of their own" % familiar.name)
 		check(entry.note not in notes, "%s has their own note" % familiar.name)
 		notes.append(entry.note)
+		notes.append(entry.treat.note)
 	# Every note in the game is now reachable: by wandering or by companionship.
 	var reachable: Array = notes.duplicate()
 	for place in wander.data.locations:

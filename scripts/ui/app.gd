@@ -867,7 +867,7 @@ func craft_screen() -> void:
 		card.add_child(MoonUI.label("In your pantry", 16, Color("bfb0cc")))
 		var still_calling := false
 		for familiar in catalog.section("familiars"):
-			if familiar.offering == recipe.id and familiar.id not in state.value.familiars: still_calling = true
+			if familiar.offering == recipe.id and (familiar.id not in state.value.familiars or not companions.treat_known(familiar.id)): still_calling = true
 		for id in recipe.requirements:
 			var requirement_row := HBoxContainer.new()
 			card.add_child(requirement_row)
@@ -889,6 +889,12 @@ func craft_screen() -> void:
 		for familiar in catalog.section("familiars"):
 			if familiar.offering == recipe.id and familiar.id in state.value.familiars:
 				card.add_child(MoonUI.label(familiar.name + " has found a home here.", 17, Color("b9cbb9")))
+				if owned > 0:
+					var share_button := MoonUI.button("Share one with " + str(familiar.name), share_treat.bind(familiar.id), store.writable)
+					share_button.name = "Share_" + familiar.id
+					card.add_child(share_button)
+				elif not companions.treat_known(familiar.id):
+					card.add_child(MoonUI.label("%s would love to share one with you. There is a story in it." % familiar.name, 17, Color("e7a3c0")))
 	if not projects_added: atelier_view.project_card(content)
 
 # How to make an ingredient, in one line: forage the first tier, merge two of
@@ -1121,6 +1127,23 @@ func close_overlay() -> void:
 		overlay.queue_free()
 		overlay = null
 
+# Shares a friend's favourite offering. The first time is a small story.
+func share_treat(id: String) -> void:
+	var result := companions.share(id)
+	act(result)
+	if result.ok and not str(result.note).is_empty():
+		var familiar := catalog.find_entry("familiars", id)
+		var box := dialog(str(familiar.name), "How lovely")
+		box.name = "TreatStory"
+		var art := MoonUI.image(familiar.art, Vector2(0, 220))
+		box.add_child(art)
+		box.add_child(MoonUI.label(str(result.text), 22))
+		var story := MoonUI.label("✎ " + str(wandering.note(result.note).text), 21, MoonUI.GOLD)
+		story.name = "TreatNote"
+		box.add_child(story)
+		box.add_child(MoonUI.label("Kept in the Grimoire, on %s's page." % familiar.name, 17, Color("bfb0cc")))
+		effects.reveal(art)
+
 func show_message(title: String, text: String) -> void:
 	dialog(title).add_child(MoonUI.label(text, 22))
 
@@ -1224,6 +1247,13 @@ func show_profile(id: String) -> void:
 		var keeper := companions.companion_of(id)
 		if not keeper.is_empty(): box.add_child(MoonUI.label("Keeps company with " + str(keeper.name), 19, MoonUI.GOLD))
 	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
+	if found:
+		if int(state.value.offerings.get(familiar.offering, 0)) > 0:
+			var share_button := MoonUI.button("Share a %s" % catalog.find_entry("recipes", familiar.offering).name, share_treat.bind(id), store.writable)
+			share_button.name = "ProfileShare"
+			box.add_child(share_button)
+		elif not companions.treat_known(id):
+			box.add_child(MoonUI.label("Brew one in Craft to share with %s. There is a story in it." % familiar.name, 18, Color("e7a3c0")))
 	if not found:
 		var hint := "The way is open. Its favorite offering can call it home."
 		if state.value.familiars.size() < int(familiar.unlock):

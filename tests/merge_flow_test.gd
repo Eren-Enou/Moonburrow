@@ -116,6 +116,8 @@ func ui_checks() -> void:
 	check(MoonSaveStore.new(app.catalog, app.save_path).load_state().value.board == app.state.value.board, "The tidied board is saved")
 	app.state.value.familiars = ["button", "cinder"]
 	app.state.value.inventory = {}
+	# Button's shared-treat story already told: the biscuit calls nobody now.
+	app.state.value.wander.notes.append("button_biscuit")
 	app.show_page("Craft", true)
 	await settle()
 	var route := app.content.find_child("Route_fungal_2", true, false) as Label

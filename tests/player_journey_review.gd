@@ -243,6 +243,27 @@ func run() -> void:
 					break
 			break
 		delighted += visit_friends()
+	# After everyone is home, the board still has a purpose: brew each
+	# friend's favourite once more and share it, for their story.
+	var treat_taps := taps
+	for familiar in app.catalog.section("familiars"):
+		if app.companions.treat_known(familiar.id): continue
+		var recipe: Dictionary = app.catalog.find_entry("recipes", familiar.offering)
+		var brew_guard := 0
+		while not app.progression.can_craft(recipe) and brew_guard < 400:
+			brew_guard += 1
+			var short := {}
+			for ingredient_id in recipe.requirements:
+				var missing := int(recipe.requirements[ingredient_id]) - int(app.state.value.inventory.get(ingredient_id, 0))
+				if missing > 0: short[ingredient_id] = missing
+			navigate("Forage")
+			gather_step(short)
+		navigate("Craft")
+		tap(app.craft.bind(recipe.id))
+		tap(app.share_treat.bind(familiar.id))
+		app.close_overlay()
+	check(app.catalog.section("familiars").all(func(f: Dictionary) -> bool: return app.companions.treat_known(f.id)), "Every friend's shared-treat story is reachable")
+	events.append("%4d taps · shared each friend's favourite once (%d taps of gathering, brewing and sharing)" % [taps, taps - treat_taps])
 	# Keeper wardrobe: what is locked, and the one keepsake craft.
 	var keeper_parts: Array = app.atelier.keepers.data.parts
 	var locked: Array = keeper_parts.filter(func(p): return not p.starter)

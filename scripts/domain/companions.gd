@@ -12,6 +12,9 @@ var catalog: MoonCatalog
 # Per-session conversation position, so taps cycle through lines in order
 # rather than repeating at random. Not saved: nothing is tracked or owed.
 var turns := {}
+# Context lines already said this session (the light, a finished place),
+# so a reaction is noticed once rather than repeated on every tap.
+var said := {}
 
 static func shared_data() -> Dictionary:
 	if shared.is_empty():
@@ -55,6 +58,11 @@ func speak(id: String) -> Dictionary:
 	if entry.is_empty(): return {"text": "", "note": ""}
 	if content(id) and not note_known(id):
 		return {"text": entry.loves, "note": entry.note}
+	for line in context_lines(id):
+		var key: String = id + ":" + str(line)
+		if not said.has(key):
+			said[key] = true
+			return {"text": line, "note": ""}
 	var lines: Array = entry.idle.duplicate()
 	lines.append(entry.loves if content(id) else entry.hint)
 	var keeper := companion_of(id)
@@ -62,6 +70,41 @@ func speak(id: String) -> Dictionary:
 	var turn := int(turns.get(id, 0))
 	turns[id] = turn + 1
 	return {"text": lines[turn % lines.size()], "note": ""}
+
+# What this familiar notices about the sanctuary right now: the chosen light
+# and a favourite place explored to the last glimmer.
+func context_lines(id: String) -> Array:
+	var entry := profile(id)
+	var lines: Array = []
+	var light: String = state.value.get("atmosphere", MoonSanctuary.shared_data().default)
+	if entry.get("lights", {}).has(light): lines.append(entry.lights[light])
+	if place_explored(str(entry.get("place", ""))): lines.append(entry.get("explored", ""))
+	return lines.filter(func(line: String) -> bool: return not line.is_empty())
+
+func place_explored(location_id: String) -> bool:
+	for place in MoonWandering.shared_data().locations:
+		if place.id == location_id:
+			return place.points.all(func(point: Dictionary) -> bool: return point.id in state.value.wander.found)
+	return false
+
+func treat_known(id: String) -> bool:
+	return str(profile(id).get("treat", {}).get("note", "")) in state.value.wander.notes
+
+# Sharing a friend's favourite offering with them, once they live here. The
+# first time reveals a story (a note); afterwards it is simply a nice moment.
+# Never needed, never expected, nothing fades without it. The caller saves.
+func share(id: String) -> Dictionary:
+	var familiar := catalog.find_entry("familiars", id)
+	if familiar.is_empty() or id not in state.value.familiars: return {"ok": false, "message": "Only friends who live here can share a treat."}
+	var offering: String = familiar.offering
+	if int(state.value.offerings.get(offering, 0)) < 1:
+		return {"ok": false, "message": "Brew a %s in Craft to share it." % catalog.find_entry("recipes", offering).name}
+	state.value.offerings[offering] = int(state.value.offerings[offering]) - 1
+	var entry := profile(id)
+	if not treat_known(id):
+		state.value.wander.notes.append(entry.treat.note)
+		return {"ok": true, "text": entry.treat.line, "note": entry.treat.note, "message": "%s  Something new about %s, in the Grimoire." % [entry.treat.line, familiar.name], "cue": "discovery"}
+	return {"ok": true, "text": entry.treat_again, "note": "", "message": entry.treat_again}
 
 func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 	var errors := PackedStringArray()
@@ -86,6 +129,13 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		for key in ["idle", "loves", "hint", "companion", "favorite_label"]:
 			if not entry.has(key): errors.append("Missing %s line: %s" % [key, familiar.id])
 		if not str(entry.get("companion", "")).contains("{keeper}"): errors.append("Companion line must name the Keeper: " + familiar.id)
+		for light in entry.get("lights", {}):
+			if MoonSanctuary.new(MoonState.new()).atmosphere(light).is_empty(): errors.append("Unknown light in %s's reactions: %s" % [familiar.id, light])
+		var treat: Dictionary = entry.get("treat", {})
+		var story := wandering.note(str(treat.get("note", "")))
+		if story.is_empty() or story.familiar != familiar.id or str(treat.get("line", "")).is_empty(): errors.append("Treat story missing or not theirs: " + familiar.id)
+		for key in ["explored", "treat_again"]:
+			if str(entry.get(key, "")).is_empty(): errors.append("Missing %s line: %s" % [key, familiar.id])
 	for id in data.familiars:
 		if cat.find_entry("familiars", id).is_empty(): errors.append("Companionship for unknown familiar: " + id)
 	return errors

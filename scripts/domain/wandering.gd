@@ -69,7 +69,26 @@ func visible(point_id: String) -> bool:
 	if entry.is_empty() or not open(location_of(point_id).id): return false
 	if entry.has("after") and entry.after not in record().found: return false
 	if entry.has("after_familiar") and entry.after_familiar not in state.value.familiars: return false
+	# A place's finale waits until everything else there has been found.
+	if entry.get("finale", false):
+		for other in location_of(point_id).points:
+			if other.id != point_id and other.id not in record().found: return false
 	return true
+
+# The island's story: one page per place, found as each place's finale.
+func story_pages() -> Array:
+	var pages: Array = []
+	for place in data.locations:
+		for entry in place.points:
+			if entry.get("finale", false) and found(entry.id): pages.append(entry)
+	return pages
+
+func story_total() -> int:
+	var total := 0
+	for place in data.locations:
+		for entry in place.points:
+			if entry.get("finale", false): total += 1
+	return total
 
 func found(point_id: String) -> bool:
 	return point_id in record().found
@@ -92,6 +111,7 @@ func investigate(point_id: String) -> Dictionary:
 	var lines := PackedStringArray()
 	var wander := record()
 	wander.found.append(point_id)
+	if entry.get("finale", false): lines.append("A page of the island's story · %d of %d" % [story_pages().size(), story_total()])
 	for id in reward.get("ingredients", {}):
 		var amount := int(reward.ingredients[id])
 		state.value.inventory[id] = int(state.value.inventory.get(id, 0)) + amount
@@ -125,6 +145,7 @@ func validate(cat: MoonCatalog) -> PackedStringArray:
 			if cat.find_entry("familiars", visitor.familiar).is_empty(): errors.append("Unknown visitor: " + item.id)
 		for entry in item.points:
 			if entry.id in ids: errors.append("Duplicate point: " + entry.id)
+			if entry.get("finale", false) and (entry.has("after") or entry.has("after_familiar") or item.points.filter(func(other: Dictionary) -> bool: return other.get("finale", false)).size() != 1): errors.append("A place has exactly one plain finale: " + entry.id)
 			ids.append(entry.id)
 			if not ResourceLoader.exists(entry.icon): errors.append("Missing point icon: " + entry.id)
 			var reward: Dictionary = entry.get("reward", {})

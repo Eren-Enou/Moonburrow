@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "provenance": "companions-v1 · authored personality lines for the existing eight familiars",
+  "version": 2,
+  "provenance": "companions-v2 · authored personality lines for the existing eight familiars: idle lines, lights, explored places and shared treats",
   "familiars": {
     "button": {
       "favorite": {"collection": "Hearth"},
@@ -14,7 +14,11 @@
       ],
       "loves": "Button pats the hearthside treasures as if checking they are still there. They are. Button is very relieved.",
       "hint": "Button keeps looking at the floor as if imagining something warm and handmade there.",
-      "companion": "Button sits beneath {keeper}'s portrait and straightens it, slightly, with one ear."
+      "companion": "Button sits beneath {keeper}'s portrait and straightens it, slightly, with one ear.",
+      "lights": {"candlelit": "Button approves of candlelight. Everything looks tidier when it flickers.", "lantern_festival": "Button has counted the lanterns twice. All present. Button is very relieved."},
+      "explored": "Button says the meadow is fully explored now, and has sorted its leaves accordingly.",
+      "treat": {"note": "button_biscuit", "line": "Button takes the Clover Biscuit in both paws, inspects it, and shares half with you without being asked."},
+      "treat_again": "Button nibbles around the edge of the biscuit very neatly, so that it stays round."
     },
     "morel": {
       "favorite": {"collection": "Woodland"},
@@ -28,7 +32,11 @@
       ],
       "loves": "Morel has made a little nest beside the woodland treasures and is pretending this was always where it lived.",
       "hint": "Morel wonders aloud whether anything in here could grow moss. Anything at all.",
-      "companion": "Morel has left a very small mushroom beneath {keeper}'s portrait, as a gift. Probably fine."
+      "companion": "Morel has left a very small mushroom beneath {keeper}'s portrait, as a gift. Probably fine.",
+      "lights": {"deep_night": "Morel says mushrooms grow faster in the dark, and is watching one very closely to check.", "aurora": "Morel tries to taste a little of the aurora. It does not work. Morel is not discouraged."},
+      "explored": "Morel has catalogued every mushroom in Mosswild. Several entries just say “hat?”.",
+      "treat": {"note": "morel_tea", "line": "Morel sniffs the Dreamcap Tea, declares it safe, and drinks it in one go."},
+      "treat_again": "Morel blows on the tea for a long time, forgets to drink it, and then remembers."
     },
     "hex": {
       "favorite": {"collection": "Arcane"},
@@ -42,7 +50,11 @@
       ],
       "loves": "Hex gazes into the arcane treasures with enormous concentration and has turned faintly, approvingly purple.",
       "hint": "Hex mutters about needing proper equipment. A crystal ball, perhaps. Or a book with ominous corners.",
-      "companion": "Hex is attempting a spell to make {keeper}'s portrait wink. It does not wink. Hex winks instead."
+      "companion": "Hex is attempting a spell to make {keeper}'s portrait wink. It does not wink. Hex winks instead.",
+      "lights": {"violet_hour": "Hex says this is the correct light for serious magic, then sneezes a small spark.", "deep_night": "In the dark, Hex's sparks look entirely intentional. Hex is delighted."},
+      "explored": "Hex has read every carving in the ruins, and has decided several of them are about Hex.",
+      "treat": {"note": "hex_macaron", "line": "Hex holds the Midnight Macaron up to the light, mutters a spell over it, and eats it before anything can happen."},
+      "treat_again": "Hex eats the macaron in one theatrical bite and bows."
     },
     "wisp": {
       "favorite": {"collection": "Dream"},
@@ -56,7 +68,11 @@
       ],
       "loves": "Wisp drifts among the dreamy things and goes almost entirely see-through with contentment.",
       "hint": "Wisp keeps floating up toward the ceiling, as if hoping to find something soft and cloudlike there.",
-      "companion": "Wisp is resting partly inside {keeper}'s frame. The portrait does not seem to mind."
+      "companion": "Wisp is resting partly inside {keeper}'s frame. The portrait does not seem to mind.",
+      "lights": {"moonlit": "Wisp is a little see-through in the moonlight. Wisp says it is restful.", "sea_glass": "In the sea-glass light, Wisp keeps drifting toward the window as if it were water."},
+      "explored": "Wisp says Moonwater remembers you now. Wisp is not sure how Wisp knows this.",
+      "treat": {"note": "wisp_elixir", "line": "Wisp cups the Ghostlight Elixir in both paws, and for a moment is entirely solid."},
+      "treat_again": "Wisp sets the elixir down somewhere, cannot find it, and then finds it glowing in the cupboard."
     },
     "selene": {
       "favorite": {"collection": "Midnight"},
@@ -70,7 +86,11 @@
       ],
       "loves": "Selene arranges herself among the midnight treasures and looks, she would like you to know, exactly like a painting.",
       "hint": "Selene sighs that a burrow without a mirror is a burrow without a soul. Or at least without Selene in it twice.",
-      "companion": "Selene has decided {keeper}'s portrait is nearly as lovely as she is, which is high praise."
+      "companion": "Selene has decided {keeper}'s portrait is nearly as lovely as she is, which is high praise.",
+      "lights": {"moonlit": "Selene arranges herself in the moonlight. The moon, she says, is pleased.", "aurora": "Selene says the aurora is only the moon showing off. She is not jealous. She is a little jealous."},
+      "explored": "Selene has seen every star at Starfall now, and assures you most of them saw her first.",
+      "treat": {"note": "selene_incense", "line": "Selene accepts the Lunar Incense as if it were a gift for royalty, which, she implies, it is."},
+      "treat_again": "Selene waves the incense smoke into a crescent. It holds, briefly, and she looks enormously pleased."
     },
     "cinder": {
       "favorite": {"category": "lighting"},
@@ -84,7 +104,11 @@
       ],
       "loves": "Cinder has found the warm glow and is curled against it like a contented coal.",
       "hint": "Cinder shivers pointedly. Somewhere there must be a lamp, a lantern, a candle. Anything.",
-      "companion": "Cinder naps beneath {keeper}'s portrait. It is not warm there, but the company is acceptable."
+      "companion": "Cinder naps beneath {keeper}'s portrait. It is not warm there, but the company is acceptable.",
+      "lights": {"candlelit": "Cinder edges closer to the nearest candle and pretends it was an accident.", "lantern_festival": "Lanterns on every side. Cinder is warm all over at once, and has stopped complaining."},
+      "explored": "Cinder found the warmest stone in all of Mosswild. Now that you have seen everything, Cinder will admit it.",
+      "treat": {"note": "cinder_truffle", "line": "Cinder takes the Ember Truffle without opening both eyes, and gives one small, approving rumble."},
+      "treat_again": "Cinder eats the truffle very slowly, then falls asleep halfway through."
     },
     "velvet": {
       "favorite": {"collection": "Gothic"},
@@ -98,7 +122,11 @@
       ],
       "loves": "Velvet reclines among the gothic finery, finally in surroundings worthy of them.",
       "hint": "Velvet eyes the walls and sighs. A little lace, darling. A candle. Some drama.",
-      "companion": "Velvet stands beside {keeper}'s portrait, comparing outfits. It is a close contest. Velvet wins."
+      "companion": "Velvet stands beside {keeper}'s portrait, comparing outfits. It is a close contest. Velvet wins.",
+      "lights": {"violet_hour": "Velvet says the violet hour suits her colouring. She is right.", "rose_dawn": "Velvet has posed in the rose light for a quarter of an hour. Nobody asked. Everybody looked."},
+      "explored": "Velvet says the ruins are finally explored enough to be photographed in. She has chosen her pillar.",
+      "treat": {"note": "velvet_curio", "line": "Velvet holds the Rose Curio against her ribbon to see if it matches, and decides it does."},
+      "treat_again": "Velvet adds the curio to her display and rearranges the entire shelf around it."
     },
     "nyx": {
       "favorite": {"decor": "midnight_rug"},
@@ -112,7 +140,11 @@
       ],
       "loves": "Nyx has claimed the midnight rug, and is almost invisible on it, which is the point.",
       "hint": "Nyx keeps settling on the bare floor, then moving, as though looking for somewhere darker.",
-      "companion": "Nyx watches over {keeper}'s portrait from the shadows. Nothing will happen to it. Nothing would dare."
+      "companion": "Nyx watches over {keeper}'s portrait from the shadows. Nothing will happen to it. Nothing would dare.",
+      "lights": {"deep_night": "In the deepest night, Nyx sits a little closer than usual.", "moonlit": "Nyx watches the moon through the window, like an old friend who is running late."},
+      "explored": "Nyx was at Starfall every time you were. You only noticed the last time.",
+      "treat": {"note": "nyx_charm", "line": "Nyx takes the Eclipse Charm, looks at you for a long moment, and purrs once."},
+      "treat_again": "Nyx pretends not to notice the charm, then takes it when you look away."
     }
   }
 }

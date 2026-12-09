@@ -39,7 +39,15 @@
     {"id": "selene_mirror", "familiar": "selene", "text": "Selene says good evening to her reflection and waits, politely, for it to say good evening first."},
     {"id": "velvet_gothic", "familiar": "velvet", "text": "Velvet has an opinion about every candle in the burrow. The opinions are mostly “yes, but taller”."},
     {"id": "nyx_rug", "familiar": "nyx", "text": "Nyx is affectionate exactly once a day, briefly, on the darkest rug available, and only if nobody makes a fuss."},
-    {"id": "nyx_watch", "familiar": "nyx", "text": "Nyx keeps watch over the clearing at night. If you look straight at her, she was never there. If you look away, she is closer."}
+    {"id": "nyx_watch", "familiar": "nyx", "text": "Nyx keeps watch over the clearing at night. If you look straight at her, she was never there. If you look away, she is closer."},
+    {"id": "button_biscuit", "familiar": "button", "text": "Button saves the first crumb of every biscuit and leaves it on the windowsill, for whoever lived here before."},
+    {"id": "morel_tea", "familiar": "morel", "text": "Morel names the steam before drinking any tea. Today's steam was called Gerald."},
+    {"id": "hex_macaron", "familiar": "hex", "text": "Hex once enchanted a macaron to fly. It hovered for almost a second. Hex keeps the crumbs in a jar labelled “TRIUMPH”."},
+    {"id": "wisp_elixir", "familiar": "wisp", "text": "A Ghostlight Elixir keeps Wisp from drifting through walls for an evening. Wisp saves them for the nights worth staying for."},
+    {"id": "selene_incense", "familiar": "selene", "text": "Selene lights Lunar Incense at the window so that the moon will always know where she lives."},
+    {"id": "cinder_truffle", "familiar": "cinder", "text": "Cinder warms each Ember Truffle on the hearth before eating it. This takes a very long time and must not be interrupted."},
+    {"id": "velvet_curio", "familiar": "velvet", "text": "Velvet keeps every Rose Curio she has ever been given, arranged by how impressed she was."},
+    {"id": "nyx_charm", "familiar": "nyx", "text": "Nyx keeps the Eclipse Charm under the rug by the door. Nyx says it is for safekeeping. It is for you."}
   ],
   "locations": [
     {
@@ -67,7 +75,10 @@
         {"id": "meadow_hollow", "name": "A burrow-shaped hollow", "at": [380, 520], "icon": "res://assets/ingredients/botanical_1-painted-v1.png",
          "text": "A neat little hollow, swept very clean. A tiny broom of grass leans beside it. Someone takes great care of this spot.",
          "after_familiar": "button",
-         "reward": {"note": "button_sweeping"}}
+         "reward": {"note": "button_sweeping"}},
+        {"id": "meadow_story", "name": "A thimble lantern", "at": [200, 190], "icon": "res://assets/decorations/cozy_lantern-painted-v1.png", "finale": true,
+         "text": "Under the roots, half-buried, a lantern no bigger than a thimble. It is still warm. Someone kept this island before you, and left a light on for whoever came next.",
+         "reward": {"dust": 20}}
       ]
     },
     {
@@ -101,7 +112,10 @@
         {"id": "ruins_scorch", "name": "Purple scorch marks", "at": [80, 545], "icon": "res://assets/offerings/midnight_macaron-painted-v1.png",
          "text": "A row of pebbles, each a little more purple than the last. The final pebble is smoking gently and looks pleased with itself.",
          "after_familiar": "hex",
-         "reward": {"note": "hex_scorch"}}
+         "reward": {"note": "hex_scorch"}},
+        {"id": "ruins_story", "name": "Names in the stone", "at": [300, 330], "icon": "res://assets/decorations/spellbook_stack-painted-v1.png", "finale": true,
+         "text": "Low on the last pillar, carved small, a list of names. Some are written in a careful hand; some are paw prints. The final line has been left blank, as if it were waiting.",
+         "reward": {"dust": 20}}
       ]
     },
     {
@@ -133,7 +147,10 @@
          "reward": {"note": "wisp_books"}},
         {"id": "moss_sprouts", "name": "Silverleaf saplings", "at": [460, 150], "icon": "res://assets/ingredients/botanical_3-painted-v1.png",
          "text": "Silver-veined leaves turn to face you as you pass. One drops into your hand like a handshake.",
-         "reward": {"ingredients": {"botanical_3": 1}}}
+         "reward": {"ingredients": {"botanical_3": 1}}},
+        {"id": "moss_story", "name": "A tended path", "at": [100, 170], "icon": "res://assets/decorations/star_lantern-painted-v1.png", "finale": true,
+         "text": "Deep in the grove the moss was trimmed into a path, long ago, by someone patient. It winds in a slow circle and brings you back to where you began. That, you suspect, was the point.",
+         "reward": {"dust": 20}}
       ]
     },
     {
@@ -165,7 +182,10 @@
         {"id": "water_door", "name": "A door standing in the reeds", "at": [130, 230], "icon": "res://assets/decorations/dreamcatcher-painted-v2.png",
          "text": "A door with no wall, closed, in the middle of the reeds. Something walked straight through it recently and left it exactly as it was.",
          "after_familiar": "wisp",
-         "reward": {"note": "wisp_door"}}
+         "reward": {"note": "wisp_door"}},
+        {"id": "water_story", "name": "Two reflections", "at": [280, 130], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png", "finale": true,
+         "text": "In the still water, for one moment, there are two reflections: yours, and someone in an old cloak, waving. Then there is only yours, waving back.",
+         "reward": {"dust": 20}}
       ]
     },
     {
@@ -196,7 +216,10 @@
          "reward": {"palette": "dusk_violet"}},
         {"id": "star_bloom", "name": "Moonblooms in the grass", "at": [270, 520], "icon": "res://assets/ingredients/botanical_4-painted-v1.png",
          "text": "Flowers that only open when they are sure the moon is watching. Tonight they are very sure.",
-         "reward": {"ingredients": {"botanical_4": 1}}}
+         "reward": {"ingredients": {"botanical_4": 1}}},
+        {"id": "star_story", "name": "The last page", "at": [110, 130], "icon": "res://assets/decorations/star_garland-painted-v1.png", "finale": true,
+         "text": "Pinned beneath a fallen star, a page in faded ink: “To whoever finds this — they will come home if you call them kindly. Keep the lights on.” It is signed with a small crescent moon.",
+         "reward": {"dust": 20}}
       ]
     }
   ]
