@@ -18,7 +18,7 @@ func _initialize() -> void:
 		printerr("Usage: in=PATH out=PATH [template=PATH extract] [mask=PATH] [crop=x,y,w,h] [frame=WxH] [ramp]")
 		quit(1)
 		return
-	var size := options.frame.split("x")
+	var size: PackedStringArray = str(options.frame).split("x")
 	var frame := Vector2i(int(size[0]), int(size[1]))
 	var crop := Rect2i()
 	if options.has("crop"):

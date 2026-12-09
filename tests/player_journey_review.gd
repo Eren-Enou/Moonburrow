@@ -52,6 +52,21 @@ func note_marks() -> void:
 	mark("all finds", value.wander.found.size() == points)
 	mark("all projects", value.journal.done.size() == app.journal.data.projects.size())
 	mark("all looks", earned_looks == earned_total)
+	# Reward rhythm: every tap that brings something new (friend, find, note,
+	# project, look, treasure), to measure the longest stretch without one.
+	var score: int = value.familiars.size() + value.wander.found.size() + value.wander.notes.size() + value.journal.done.size() + earned_looks + value.owned_decor.size()
+	if score > last_score:
+		reward_taps.append(taps)
+		last_score = score
+
+var last_score := 0
+var reward_taps: Array = []
+
+func longest_gaps(count: int) -> Array:
+	var gaps: Array = []
+	for i in range(1, reward_taps.size()): gaps.append([int(reward_taps[i]) - int(reward_taps[i - 1]), int(reward_taps[i - 1])])
+	gaps.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	return gaps.slice(0, count)
 
 func navigate(page: String) -> void:
 	if app.page != page: tap(app.show_page.bind(page))
@@ -281,6 +296,7 @@ func run() -> void:
 		shelf.append("%s %d/%d" % [group.name, count.x, count.y])
 	var order: Array = marks.keys()
 	order.sort_custom(func(a: String, b: String) -> bool: return marks[a] < marks[b])
+	print("  Reward moments: %d; longest gaps without anything new (taps, starting at tap): %s" % [reward_taps.size(), str(longest_gaps(5))])
 	print("  Moments (taps): " + ", ".join(order.map(func(key: String) -> String: return "%s %d" % [key, marks[key]])))
 	print("  Wardrobe: %d/%d looks; collections: %s" % [looks_owned.size(), app.wardrobe.data.looks.size(), ", ".join(shelf)])
 	print("  Journal: %d/%d projects finished" % [app.journal.record().done.size(), app.journal.data.projects.size()])
