@@ -88,7 +88,7 @@ Add `"tale": "<other tale id>"` to a `choice` or `scene` test to read **another*
 | `{scene:button_table_setting.cloth}` | The chosen scene option's `word` (or its name, lower case): "lace-edged" |
 | `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
 
-The validator checks every test and placeholder against real familiars, tales, questions, options and scene categories.
+The validator checks every test and placeholder against real familiars, tales, questions, options and scene categories. Placeholders work in lines, replies, prompts, questions (`ask`), hints and reactions. Tale names, offers, stage titles, button texts and idea texts are shown exactly as written, so a placeholder there is refused.
 
 ## Stage types
 

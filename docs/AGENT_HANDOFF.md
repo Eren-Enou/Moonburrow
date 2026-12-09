@@ -8,13 +8,14 @@
 - cc979cd: **Button's approved narrative**, all five acts (docs/tales/);
 - daa573e: the `grown` condition for Morel; ADVENTURE_READINESS.md for the last five tales;
 - 3fcad1e: "Save as a picture" in the Keeper viewer; the candidate check covers makeup; the tale rehearsal starts at Act I;
+- cc55915: fixes from a host review of the new screens (DEVELOPMENT_LOG.md);
 - then these docs.
 
-The full `run_checks.ps1` passed at 3fcad1e's content. New tests: tale_keeper_test (45), hex_practice_test (24), portrait_export_test (16). Rewritten: tale_expression_test (153). tales_test 122, keeper_candidate_check_test 24, playtest_entry_test 26.
+The full `run_checks.ps1` passed at cc55915's content. New tests: tale_keeper_test (45), hex_practice_test (24), portrait_export_test (20). Rewritten: tale_expression_test (153). tales_test 131, keeper_gallery_test 49, keeper_candidate_check_test 24, playtest_entry_test 26.
 
-**Phone: NOT yet checked.** Playtest 33 (daa573e) is installed and opened to its chooser; main save byte-equal, QA app unchanged. Then the phone left the network (no ADB or mDNS). Playtest 34 (3fcad1e) is built, not installed. To do, in this order:
+**Phone: NOT yet checked.** Playtest 33 (daa573e) is installed and opened to its chooser; main save byte-equal, QA app unchanged. Then the phone left the network (no ADB or mDNS). **Playtest 35** (cc55915) is built, not installed; it replaces 34. To do, in this order:
 1. On **33**, open "Tale rehearsal": that build still seeds the *retired* record (`the_table`, `table_for`), so it is a real compatibility check. Finish the tale.
-2. Install **34**. Open the rehearsal again: Act I to the end, changing the treat once; interrupt it; "Remember it"; afterwords.
+2. Install **35**. Open the rehearsal again: Act I to the end, changing the treat once; interrupt it; "Remember it"; afterwords.
 3. Keeper viewer → "Save as a picture". Confirm the file is in Pictures (or Downloads), opens in the phone's gallery, matches the Atelier, and asked for nothing. **If it is unreliable, remove the button** (keeper_view.gd, portrait_export.gd): the goal only wants it if it is dependable.
 4. Hex's practice cauldron; Velvet's guest portrait; the finds' icons and the three places ("On the phone" in ART_REVIEW_WANDERINGS.md).
 5. Screenshots of the table for the art workspace: `docs/art-review/button-table-phone-*.png` (BUTTON_ART_SPEC.md names them; they do not exist yet).

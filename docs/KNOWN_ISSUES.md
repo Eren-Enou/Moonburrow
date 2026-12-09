@@ -1,7 +1,8 @@
 # Known issues, limits and open gates
 
-- **Playtest 33 and 34 have not been walked on the phone** (Dec 9; it left the network after 33 installed). Button's approved tale, the Keeper stage, Hex's cauldron and the portrait export rest on headless tests only. Steps: AGENT_HANDOFF.md.
+- **Playtest 33 and 35 have not been walked on the phone** (Dec 9; it left the network after 33 installed). Button's approved tale, the Keeper stage, Hex's cauldron and the portrait export rest on headless tests only. Steps: AGENT_HANDOFF.md.
 - **"Save as a picture" is unproven on Android.** Drawing and writing are tested separately on the host; the phone decides whether it stays. It is expected to need Android 11 or later; an older phone is told kindly that it could not save.
+- **On a short screen (16:9), choosing in a scene returns to the picture at the top**, so the last row needs a small scroll each time (Button's table, about 100 logical px). On the Moto G everything fits once the first choice is made. Left as is: the picture is what changed. Watch for it in a playtest.
 - **Button's table art is placeholder.** The teapot crowds the centrepiece, and the celestial set is hard to see on midnight blue (docs/art-review/button-table-27-placeholder.png). BUTTON_ART_SPEC.md asks the painted set to avoid both.
 
 - **Fixed in playtest 32: the on-screen keyboard covered the Atelier's text fields.** The focused field in any scrolling page or dialog is now raised above the keyboard. Verified on the phone for Title and Notes; dialog fields (outfit rename) use the same code but were not checked on the phone.

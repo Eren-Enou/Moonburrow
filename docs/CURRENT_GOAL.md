@@ -107,9 +107,9 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - [x] Readiness of Morel, Wisp, Selene, Cinder and Nyx; Morel's `grown` condition (docs/tales/ADVENTURE_READINESS.md). Narratives not written.
   - [x] Codex's B3h candidate checked read only; not integrated (ART_COORDINATION.md).
   - [ ] Keeper portrait export: built and host-tested; **kept only if the phone check passes**.
-  - [ ] Phone verification and the presentation review at real size (playtest 33 and 34; the phone was unreachable; steps in AGENT_HANDOFF.md).
+  - [ ] Phone verification and the presentation review at real size (playtest 33, then 35; layouts already measured on the host; the phone was unreachable; steps in AGENT_HANDOFF.md).
 - [ ] **Next:**
-  - a human playtest with playtest 34, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 32);
+  - a human playtest with playtest 35, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 32);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);

@@ -8,7 +8,12 @@
 - **Morel** (`daa573e`): the `grown` condition. The other four briefs need no engine work, apart from Cinder's optional treat if it is wanted.
 - **Portrait export** (`3fcad1e`): Godot's Android file picker was considered and rejected: in 4.5 it turns the chosen document into a path, deletes the document, and fails where no path exists. Writing one new file to Pictures or Downloads needs no permission on Android 11+. The file is read back before it is called saved. Not yet proven on the phone.
 - **Candidate check** (`3fcad1e`): it reported 83 missing makeup files for B3h because it never looked for makeup in the extracted folder. Fixed and tested; the real result is 0.
-- **Playtest 33 and 34** built; only 33 is installed, and neither has been walked (the phone left the network).
+- **Host review while the phone was away** (`cc55915`): every new screen measured at the Moto G's shape (540×1200 logical) and a shorter 540×960. Nothing is clipped or too wide. Found and fixed:
+  - the line saying how "Save as a picture" went appeared below the screen edge;
+  - a Keeper title with a carriage return was accepted (an edit script in `0eebdc0` had turned that check into a second newline check; write `"\r"`, never the character itself);
+  - a gather hint would have shown its placeholders as {braces}; no shipped hint has one;
+  - the tale validator did not check placeholders in keeper and practice prompts, conversation questions or arranging reactions, and now refuses them in titles, buttons and ideas.
+- **Playtest 33, 34 and 35** built; only 33 is installed, and none has been walked (the phone left the network). 35 replaces 34.
 
 ## December 9, 2026 — Keeper gallery, identity details and the Wanderings paintings
 
