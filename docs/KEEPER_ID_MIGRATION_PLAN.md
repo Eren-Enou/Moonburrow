@@ -7,6 +7,13 @@ This needs developer approval of:
 - **the save version bump** (§4);
 - **the timing** (§6).
 
+> **December 9 update: likely unnecessary.** The developer confirmed:
+> - Codex is painting many more hairstyles and facial features (makeup in progress);
+> - more outfits and backgrounds will be painted (OUTFIT_BACKGROUND_BRIEF.md);
+> - `celestial_drape`, `mosswild_collar` and `back_prism` are repainted under their existing IDs.
+>
+> No real save has Keepers: the gift recipient's save and the main install are original-game v1. So if the painted set ships before the gift, the remaining hair, face and piercing gaps are a content decision, recorded as approved removals. No save migration or schema bump is needed. Keep this plan only for the case where the painted art arrives as a post-gift update.
+
 The plan follows from ART_COORDINATION.md open item 1: B3f (art `378b88f`) lacks 12 shipped part IDs, and the candidate check (KEEPER_ART_INTEGRATION.md §8) is NOT READY until each is either painted or retired.
 
 ## 1. What is at stake
