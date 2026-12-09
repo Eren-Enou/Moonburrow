@@ -1,13 +1,13 @@
 # Feminine-first Keeper pilot — review checkpoint
 
-December8,2026. **A real interchangeable painterly pilot is ready for artistic review; do not scale it yet.** The softer adult facial family, warmer surfaces and natural default lips improve the previous B3 result. Shared painted hairstyles and garments remain the strongest work. Faces still need more organic integration and the current hair streak rendering is a clear production weakness. Technical passing results do not establish artistic or release acceptance.
+December 8, 2026. **A real interchangeable painterly pilot is ready for artistic review; do not scale it yet.** The softer adult facial family, warmer surfaces and natural default lips improve the previous B3 result. Shared painted hairstyles and garments remain the strongest work. Faces still need more organic integration and the current hair streak rendering is a clear production weakness. Technical passing results do not establish artistic or release acceptance.
 
 ## Review package
 
 - [Overview: actual modular personalities, small sizes, concept/painted quality bar and sanctuary context](review-overview.png).
 - [Four revised masters and identical shared-piece compositions](anatomy-review.png): oval, rounded, heart and tapered.
 - [28 controlled interchangeability tests](controlled-review.png): each hair across four faces, each outfit across four bases, then feature-only changes with hair/clothing/colors held fixed.
-- [All24 random draws](random-review.png), [128x160/84x106 comparison](random-small.png), [exact recipes](random-recipes.json).
+- [All 24 random draws](random-review.png), [128x160/84x106 comparison](random-small.png), [exact recipes](random-recipes.json).
 - [Makeup/lip study](makeup.png), [expressions](expressions.png), [actual imported-texture CPU sheet](random-imported.png), [full logical-size random sheet](random-logical.png).
 - [Offline review index](index.html); eight individual actual1024x1280 portraits under [portraits/](portraits/keeper-01.png), numbered01–08. These are genuine catalogue compositions, not substituted concepts.
 - [Historical three-level style exploration](style-levels.png), explicitly separated from the new modular facial family. Earlier concepts remain paint/fashion references, not production characters to reconstruct.
@@ -16,9 +16,9 @@ December8,2026. **A real interchangeable painterly pilot is ready for artistic r
 
 The latest developer amendment makes feminine-first anatomy the active target. Four newly generated feature-free adult masters keep a common frontal pose, cranium, ear and feature registration. Jaw/chin and neck shapes differ softly. Broad/square masculine anatomy is not being developed further; its complete B3 technical/art checkpoint remains at5315e8e. Prior A/B/B2 sources, code, recipes and reviews remain available. The protected original-alpha baseline is unchanged.
 
-The candidate contains4 bases,29 selectable parts and76 active full-source layers with logical copies. Hair3, eyes3, brows3, noses2, mouths4, outfits3, four ordinary accessories, horns, makeup choices and backgrounds are independently selectable. Source-painted warm facial planes and a low-opacity RGB glaze add warmth; the skin/value layers remain grayscale and independently recolorable. A separate source-generated nose revision replaces the original hemisphere dab. Default lips are muted rose rather than gray-brown or bright pink. Freckles, blush and beauty marks are reversible alternatives; lip color remains independent. Painted eyelid context is retained with the eye parts. Hairline contact remains a refinement area, particularly the updo forehead edge.
+The candidate contains4 bases, 29 selectable parts and76 active full-source layers with logical copies. Hair3, eyes3, brows3, noses2, mouths4, outfits3, four ordinary accessories, horns, makeup choices and backgrounds are independently selectable. Source-painted warm facial planes and a low-opacity RGB glaze add warmth; the skin/value layers remain grayscale and independently recolorable. A separate source-generated nose revision replaces the original hemisphere dab. Default lips are muted rose rather than gray-brown or bright pink. Freckles, blush and beauty marks are reversible alternatives; lip color remains independent. Painted eyelid context is retained with the eye parts. Hairline contact remains a refinement area, particularly the updo forehead edge.
 
-No gender-locked clothes, hair, eyes, eyebrows, expressions or accessories. Reserved shaggy styling, strong brows, horns and masculine-inspired fashion use these same soft bases. All29 parts declare compatibility with all4 bases and no exclusions. New combinations are assembled from shared parts, not matched against predetermined final portraits.
+No gender-locked clothes, hair, eyes, eyebrows, expressions or accessories. Reserved shaggy styling, strong brows, horns and masculine-inspired fashion use these same soft bases. All29 parts declare compatibility with all 4 bases and no exclusions. New combinations are assembled from shared parts, not matched against predetermined final portraits.
 
 No gameplay, engine renderer, production catalogue, saves, signing or Android modifications. Work only in Moonburrow-Art on art/keeper-pilot-v3, shared baseline1beb8de; Claude retains the app checkout/device. The source/pack checkpoint is5ea6232. Art status serves as this workstream handoff; Claude-owned CURRENT_GOAL/AGENT_HANDOFF are intentionally not edited by the parallel art worker.
 
@@ -36,7 +36,7 @@ Gold/ivory trims remain fixed while cloth dyes change. This gives coherent mater
 
 ## Complete random distribution
 
-Seed **2026120804**, frozen4-base/29-part inventory.24 valid draws, zero invalid attempts, zero beauty rejection/resampling. Required/hair slots always selected, optional slots30%, actual UI skin swatches, broad other palettes and70% matched irises. Python RNG and exact recipes are recorded. This is a Surprise-style **choice-policy** simulation, not an assertion of identical Godot RNG output. It is a new version after the feminine-first inventory change; earlier B3 seed2026120803 remains preserved separately. All current draws/colors remain frozen across fit/review runs.
+Seed **2026120804**, frozen4-base/29-part inventory.24 valid draws, zero invalid attempts, zero beauty rejection/resampling. Required/hair slots always selected, optional slots30%, actual UI skin swatches, broad other palettes and70% matched irises. Python RNG and exact recipes are recorded. This is a Surprise-style **choice-policy** simulation, not an assertion of identical Godot RNG output. It is a new version after the feminine-first inventory change; earlier B3 seed 2026120803 remains preserved separately. All current draws/colors remain frozen across fit/review runs.
 
 My desktop art judgement: **10 promising,7 mixed,7 weak**. These are relative experimental-composition assessments, not human approval or an estimated population success rate. Every result still shares the global face-polish limitations above. One small seed is a stress sample, not a quality guarantee.
 
@@ -67,18 +67,18 @@ My desktop art judgement: **10 promising,7 mixed,7 weak**. These are relative ex
 |23|Mixed|Valid bold fantasy combination; split coil seam and several colors compete.|
 |24|Mixed|Alternative presentation works; gold lip, glasses and embroidery need better emphasis.|
 
-All7 weak draws use streaks. That is a recurring pattern-production problem across all three hair silhouettes, not evidence for restricting faces/outfits. Keep the complete sheet visible during any subsequent mask proposal.
+All 7 weak draws use streaks. That is a recurring pattern-production problem across all three hair silhouettes, not evidence for restricting faces/outfits. Keep the complete sheet visible during any subsequent mask proposal.
 
 ## Actual technical evidence
 
 | Check | Observed result |
 |---|---|
-|Shared component-pack review|35 checks,0 failures;76 active layers,0 contract errors;12 shared review sheets.|
-|Real catalogue/appearance validation|74 recipes,0 failures:8 review,28 controlled,4 expression,6 makeup,4 anatomical-family,24 random.|
+|Shared component-pack review|35 checks, 0 failures;76 active layers,0 contract errors;12 shared review sheets.|
+|Real catalogue/appearance validation|74 recipes, 0 failures:8 review,28 controlled,4 expression,6 makeup,4 anatomical-family,24 random.|
 |Asset/continuity audit|211 checks passed: frames, hashes, source integrity, exact grayscale, frozen draws, shared compatibility, existing palette/pattern/slot/ownership semantics.|
 |Repeat deterministic preparation|155 catalogue/manifest/recipe/source/logical files unchanged byte-for-byte; no draw/color changes. This does not claim AI generation reproducibility.|
-|Shared source compositor|All24 logical and small compositions,28 controls,8 full1024x1280 individual portraits and actual sanctuary-frame layout rendered headlessly.|
-|Imported Texture2D input|Actual imported pixels decode at409x512; all24 rendered using the unchanged shared CPU composition with an input-only art adapter. See imports JSON.|
+|Shared source compositor|All 24 logical and small compositions,28 controls,8 full1024x1280 individual portraits and actual sanctuary-frame layout rendered headlessly.|
+|Imported Texture2D input|Actual imported pixels decode at409x512; all 24 rendered using the unchanged shared CPU composition with an input-only art adapter. See imports JSON.|
 |Unchanged host regression suite|Pass in copied tracked-input fixture with separate user directory;43 host safety tests plus the baseline Godot suite. See host-checks.json.|
 
 No GPU shader, exported-APK loading, Android texture-memory/performance, touch readability, human visual/audio/tactile or recipient gameplay assessment was performed by this art worker. Source-image loading warnings belong to the editor/headless review path; the imported input adapter does not establish export behavior. No production saves were exercised or changed. Baseline host tests verify their existing scope; they do not magically test the remote app branch's newer systems or certify artistic quality.

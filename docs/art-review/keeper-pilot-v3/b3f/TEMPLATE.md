@@ -1,6 +1,6 @@
 # Feminine-first shared portrait template
 
-Experimental art contract, December8,2026. Governing direction: [DIRECTION.md](DIRECTION.md). This does not amend the app contract or authorize catalogue replacement. Four adult feminine bases share all29 candidate parts, with no gender locks or anatomy exclusions. B3 broad/square anatomy is historical at5315e8e.
+Experimental art contract, December 8, 2026. Governing direction: [DIRECTION.md](DIRECTION.md). This does not amend the app contract or authorize catalogue replacement. Four adult feminine bases share all 29 candidate parts, with no gender locks or anatomy exclusions. B3 broad/square anatomy is historical at5315e8e.
 
 ## Canvas, registration and preparation
 
