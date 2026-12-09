@@ -1,0 +1,67 @@
+{
+  "phase": "A / complete style frames; NOT modular pack validation",
+  "date": "2026-12-08",
+  "baseline": "1beb8deb960264318cb94deea12afbbfe0a5b897",
+  "tool": "built-in image_gen",
+  "approval": "pending developer artistic review",
+  "composition": "Pillow 13.0.0, Lanczos contain; no portrait pixel changes",
+  "paintings": [
+    {
+      "file": "01-mature-alt.png",
+      "sha256": "f36fcc811218363c318c63f37d49f56ea3c2ab9038373cad5a8f015f2ad721f6",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "opaque": true,
+      "aspect_error_from_4_5": 0.0002853
+    },
+    {
+      "file": "02-colourful-fae.png",
+      "sha256": "5f469345293befd16bcf9438dcda234e42a20d3c562f45e11ebd85a7559c63e1",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "opaque": true,
+      "aspect_error_from_4_5": 0.0002853
+    },
+    {
+      "file": "03-wolfcut-androg.png",
+      "sha256": "effe61cbe07f3386bb793249338c40ebd3a972d519081bbd4b8aaab437e65484",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "opaque": true,
+      "aspect_error_from_4_5": 0.0002853
+    },
+    {
+      "file": "04-natural-coils.png",
+      "sha256": "be3c18061858f1d74f8e01ed7bd88d6ffb56f1f16834057710376fc8105fb387",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "opaque": true,
+      "aspect_error_from_4_5": 0.0002853
+    }
+  ],
+  "sheet": {
+    "file": "style-frames.png",
+    "sha256": "07e15865967015f3c82b06b9ceb1d5ea9b38b5a39497b9c929474a4959028b4e"
+  },
+  "comparison_inputs": {
+    "assets/environments/burrow-painted-v2.png": "5884369f25d31a16adad1d0534c53ee5af0a4e0cc172b4d8ed67fa8ae3d389c0",
+    "assets/familiars/button-painted-v1.png": "c95ad87939932b608b8deb37cb2c709abd75c37403357e518f2588a222935fb6",
+    "docs/art-review/keeper-portrait-pilot-v1.png": "f83c87d6cc2fb9e6861ddce175b6498d298fb43b2094a51160b369c68251fa00"
+  },
+  "not_validated": [
+    "modular alignment",
+    "recolor masks",
+    "replacement coverage",
+    "expressions on the same character",
+    "Android runtime",
+    "human artistic acceptance"
+  ]
+}
