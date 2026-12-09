@@ -44,7 +44,11 @@ func run() -> void:
 	for item in w.wardrobe.data.looks:
 		var kind: String = item.source.keys()[0]
 		sources[kind] = int(sources.get(kind, 0)) + 1
-	print("  Fashion: %d looks by source %s; %d collections of 2+ looks; Neon Menagerie has no starter or familiar look" % [w.wardrobe.data.looks.size(), str(sources), w.wardrobe.data.collections.size()])
+	var early: Array = []
+	for group in w.wardrobe.data.collections:
+		var has_early: bool = w.wardrobe.data.looks.any(func(item: Dictionary) -> bool: return item.get("collection", "") == group.id and (item.source.has("starter") or item.source.has("familiar")))
+		if not has_early: early.append(group.id)
+	print("  Fashion: %d looks by source %s; %d collections; with no starter or familiar look: %s" % [w.wardrobe.data.looks.size(), str(sources), w.wardrobe.data.collections.size(), str(early)])
 	# 4. Decorating: price of everything against Dust from finds.
 	var prices := 0
 	for decor in w.catalog.section("decorations"): prices += int(decor.get("cost", decor.get("price", 0)))
@@ -74,6 +78,21 @@ func run() -> void:
 	check(dreams.size() == 6, "An established player sees every longer dream")
 	check(ready.size() < shown.size(), "An established player still has journal pages to work toward")
 	check(waiting_secrets == 5, "Every secret is new to an original-game player")
+	# 6. Tales: what each route meets. A fresh save meets none until its
+	# familiar is home; an established save meets them all at once.
+	var fresh_tales := MoonTales.new(MoonState.new(), w.catalog)
+	var tales := MoonTales.new(established, e.catalog, e.journal)
+	var offered: Array = tales.data.tales.filter(func(item: Dictionary) -> bool: return tales.status(item.id) == "available").map(func(item: Dictionary) -> String: return item.id)
+	var first_ready: Array = []
+	for id in offered:
+		tales.start(id)
+		if tales.ready(id): first_ready.append(id)
+	var rewards := {}
+	for item in tales.data.tales:
+		for kind in item.reward: rewards[kind] = int(rewards.get(kind, 0)) + 1
+	print("  Tales: fresh save offers %d (waiting %d); established offers %d at once %s, first part already done for %s; rewards by kind %s" % [fresh_tales.shown().filter(func(item: Dictionary) -> bool: return fresh_tales.status(item.id) == "available").size(), fresh_tales.waiting_count(), offered.size(), str(offered), str(first_ready), str(rewards)])
+	check(offered.size() == tales.data.tales.size(), "An established player is offered every tale")
+	check(fresh_tales.waiting_count() == tales.data.tales.size(), "A fresh player meets tales only as friends arrive")
 	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute("user://route-probe.json" + suffix)
 	print("ROUTE PROBE: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

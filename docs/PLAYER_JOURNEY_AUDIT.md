@@ -104,3 +104,25 @@ Measured by `tests/route_probe.gd` (registered in run_checks) and the journey bo
 | Established original-game save | 8 friends, 18 treasures, 0/35 finds, 16 journal pages shown, 4 ready at once, 6 longer dreams with none ready, 5 secrets waiting | Good: an established player has real new goals and nothing is taken away. Four pages ready at once was recorded earlier and is unchanged. |
 
 No evidence-backed defect needed a code change in this cycle. Proposals are in `docs/PROGRESSION_PROPOSALS.md` and are not implemented.
+
+## 6. Six player paths with Familiar Tales and the new rewards (December 9, 2026, Tales cycle)
+
+**Measured** (host, by `tests/player_journey_review.gd` and `tests/route_probe.gd`, both in run_checks) is kept apart from **estimated** (reasoning, no measurement). Nothing here is evidence that a person enjoys it.
+
+| Path | Measured | Estimated / judgement |
+|---|---|---|
+| **1. Familiars and story first** (the journey bot: efficient, plays every tale when it can) | First tale at tap 145. Button's tale finishes 70 taps after it begins, Hex's 56, Velvet's 292 (it waits on a Keeper change and two more lights or rooms). All 3 tales by tap 623. 99 reward moments (was 93); total 704 taps. Longest gaps: 59 taps at tap 333, 57 at 623, 54 at 558 | The Velvet gap is mostly the bot waiting for its own unrelated progress. A person who changes their Keeper when asked finishes sooner. The tales add reading and choosing time that taps do not measure |
+| **2. Creation first** | 4 looks, 41 starter parts at once; 0 earned colours until a find or project. Makeup: the editor is ready, but no styles are live yet (shows nothing) | Velvet's tale asks for a Keeper change. That is the first story beat that *uses* the creator rather than rewarding it |
+| **3. Exploration first** | Meadow at once; Ruins with one friend; Starfall needs five. Hex's clues are three finds (scorch marks, crystals, the star moth) or an Arcane treasure placed | Hex's tale gives an explorer a reason to read finds rather than just collect them |
+| **4. Fashion first** | 22 looks (was 16): starter 4, familiar 7, find 3, project 6, tale 1, part 1. Only `neon_menagerie` has no starter or familiar look | Neon's late arrival is now the one remaining fashion gap (needs a new look or a painted Neon outfit, OUTFIT_BACKGROUND_BRIEF.md tier 2) |
+| **5. Decorating first** | Treasures cost 750 Dust in total; finds give 220. Button's tale wants 2 of: a rug, a cushion, a Hearth treasure, a lighting change. Velvet's room wants a Gothic or Dream treasure, a light change or a named light | Both tales reward arranging the sanctuary without asking for anything new to be bought |
+| **6. Established original-game save** (the gift recipient's shape) | All 3 tales offered at once; Button's first part already done from their existing room; 4 journal pages ready, 0 of 6 longer dreams ready, 5 secrets waiting, 0/35 finds. Nothing taken away; v4 → v5 keeps an exact `.v4-original` | Three tales at once could feel like a list. Each is offered only when its familiar is tapped, and "Not now" begins nothing, so it reads as invitations rather than tasks |
+
+**Gaps found and handled this cycle:**
+- **A real regression, fixed:** tapping a familiar opened its tale before it could tell its favourite story. A familiar about to reveal a story now does so first (`MoonTalesView.wants_to_talk`).
+- **A friend's look named as a collection's next step before it could be earned:** now listed only once that friend's offering can be brewed.
+
+**Gaps still open:**
+- No tale for the other five familiars yet. The briefs are in TALE_BRIEFS.md; Morel's needs a new condition kind.
+- Tale pacing is untested with a person.
+- Makeup shows nothing until painted styles are approved.

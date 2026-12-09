@@ -34,8 +34,8 @@
 
 | # | Proposal | Kind | Size | Risk |
 |---|---|---|---|---|
-| P1 | **Rename a saved outfit**: a text field on the rail entry. The name is already stored, so no schema change. `MoonAtelier.rename_outfit(id, name)` with the same name validation as Keepers | Small usability | Small: one domain function, a field, tests | Low |
-| P2 | **A look for each remaining familiar** (Morel → Mosswild, Selene → Astral, Wisp → Dreamtide, Button → Patchwork, Cinder → Hearth). Each is a new look built from **existing free pieces** plus that collection's colours, with `source: {"familiar": id}` | Preset reward | Content only: wardrobe.json plus wardrobe_test | Low. A familiar-sourced look already works (Velvet, Hex) |
+| P1 ✅ **done Dec 9** (`e11d0c1`) | **Rename a saved outfit**: a text field on the rail entry. The name is already stored, so no schema change. `MoonAtelier.rename_outfit(id, name)` with the same name validation as Keepers | Small usability | Small: one domain function, a field, tests | Low |
+| P2 ✅ **done Dec 9** (`e11d0c1`): Mushroom picnic, Moonlit vanity, Half awake, Tidy apprentice, Fireside nap | **A look for each remaining familiar** (Morel → Mosswild, Selene → Astral, Wisp → Dreamtide, Button → Patchwork, Cinder → Hearth). Each is a new look built from **existing free pieces** plus that collection's colours, with `source: {"familiar": id}` | Preset reward | Content only: wardrobe.json plus wardrobe_test | Low. A familiar-sourced look already works (Velvet, Hex) |
 | P3 | **New earned painted pieces** (for example a moth-wing hair clip from the Hollowveil secret, or a frog-lantern necklace from the frog choir), as new part IDs with an `entitlement` granted by an existing find or project | Reusable piece | Needs painted art (Codex) and an entitlement grant per source | Medium: new art, an approval each. Existing pieces stay free |
 | P4 | **Journal link:** a journal line "New in your wardrobe: …" when a look or piece is earned, using the existing collection follow text | Feedback | Small | Low |
 | P5 | **Recolour a saved outfit** in place (colour edits on the rail) | Usability | Medium | Low; recommended after the gift |
@@ -44,6 +44,31 @@
 - **P1 and P2 before the freeze**, if approved. They are small, use existing systems and need no new art or schema.
 - **P3 after the painted catalogue lands** and is approved, one piece at a time with its own art approval.
 - **P4 and P5 after the gift.**
+
+## Reward-to-source map (December 9, after Familiar Tales and makeup)
+
+Measured from the content files and `tests/route_probe.gd`. The validators (wardrobe, journal, companions and tales) enforce that **every earnable reward has exactly one source** and that every source can be reached in play (`tests/player_journey_review.gd`: 22/22 looks, 27/27 notes, 3/3 tales).
+
+| Reward | Total | Source → count |
+|---|---|---|
+| Wardrobe looks | 22 | starter 4 · familiar arrives 7 (P2 added 5) · wander find 3 · journal project 6 · Familiar Tale 1 (Masquerade, Velvet) · owning the keepsake piece 1 |
+| Earnable colours | 31 | wander find 13 · journal project 16 · Familiar Tale 2 (Spellspark, Hex; Masquerade wine, Velvet) |
+| Sanctuary lights (atmospheres) | 10 | free 3 · journal project 5 · Familiar Tale 2 (Supper lamps, Button; Spellspark, Hex) |
+| Grimoire stories (notes) | 27 | wander find 8 · friends (favourites and friendship) 16 · Familiar Tale 3 |
+| Keeper pieces | 42 | free 41 · crafted keepsake 1 |
+| Makeup | 0 styles live | The system is built (save v5); styles arrive with approved painted makeup, free like other face pieces unless the developer decides otherwise |
+| Outfit rail | 12 slots | free; rename added (P1) |
+
+**What the rules hold to:**
+- Each tale reward is new content (a colour, look, light or story). The tale gives it once (validated; a finished tale grants nothing again).
+- No reward is a currency, and nothing free was re-locked.
+- Re-wearing a look or outfit costs nothing.
+- The Masquerade look only combines pieces the player already owns, as every look does.
+
+**Still open:**
+- **P3**, new earned painted pieces: after the painted catalogue is approved.
+- **P4, P5:** after the gift.
+- **Makeup styles:** free, or a few earned (for example, one from a tale)? That is a developer decision when the painted makeup is approved. Free is the default.
 
 ## What not to do
 
