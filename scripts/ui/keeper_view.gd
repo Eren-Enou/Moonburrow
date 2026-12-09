@@ -154,13 +154,15 @@ func view(id: String) -> void:
 		if records[i].id == id: index = i
 	if index == -1: return
 	var record: Dictionary = records[index]
-	var box: VBoxContainer = app.dialog(title(record), "Close")
+	# Centred as one piece: name, title, portrait and what is known of them.
+	var box: VBoxContainer = app.moment(app.dialog(title(record), "Close"))
 	box.name = "KeeperViewer"
 	box.set_meta("keeper", id)
 	var details: Dictionary = record.get("identity", {})
 	if details.has("title"):
 		var epithet := MoonUI.label(str(details.title), 22, Color("e7d6b0"))
 		epithet.name = "KeeperViewTitle"
+		epithet.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(epithet)
 	# The portrait as large as the screen allows, in a candlelit mount.
 	# Room: the dialog's margins (56), the mount's own padding and border, and
@@ -187,6 +189,7 @@ func view(id: String) -> void:
 	if not notes.is_empty():
 		var written := MoonUI.label(notes, 19, Color("d8cce4"))
 		written.name = "KeeperViewNotes"
+		written.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(written)
 	if records.size() > 1:
 		var nav := HBoxContainer.new()
@@ -198,6 +201,8 @@ func view(id: String) -> void:
 		nav.add_child(previous)
 		var place := MoonUI.label("%d of %d" % [index + 1, records.size()], 17, Color("bfb0cc"))
 		place.name = "KeeperViewPlace"
+		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(place)
 		var next := small_button("Next ›", "KeeperViewNext", view.bind(str(records[(index + 1) % records.size()].id)))
 		next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -518,18 +523,11 @@ func swatch_name(id: String) -> String:
 	return "✧ " + app.wandering.data.palettes[id].name
 
 func identity_field(key: String, label_text: String, hint: String) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	app.content.add_child(row)
-	var caption := MoonUI.label(label_text, 20, Color("d8cce4"))
-	caption.custom_minimum_size.x = 130
-	caption.autowrap_mode = TextServer.AUTOWRAP_OFF
-	row.add_child(caption)
+	app.content.add_child(MoonUI.label(label_text, 20, Color("d8cce4")))
 	var field := LineEdit.new()
 	field.name = "KeeperIdentity_" + key
 	field.placeholder_text = hint
 	field.max_length = int(MoonSaveStore.IDENTITY_LIMITS[key])
-	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not draft.value.has("identity"): draft.value.identity = {}
 	field.text = str(draft.value.identity.get(key, ""))
 	field.custom_minimum_size.y = 60
@@ -541,7 +539,7 @@ func identity_field(key: String, label_text: String, hint: String) -> void:
 		field.release_focus()
 		DisplayServer.virtual_keyboard_hide()
 		flush())
-	row.add_child(field)
+	app.content.add_child(field)
 
 func notes_editor() -> void:
 	app.content.add_child(MoonUI.label("Name", 24, MoonUI.GOLD))
