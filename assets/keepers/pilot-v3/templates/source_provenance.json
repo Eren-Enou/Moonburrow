@@ -117,6 +117,21 @@
       "prompt_id": "phase_b_accessories",
       "generator_file": "exec-f4e2571a-6c8f-4ce8-a678-e88de2d8203f.png",
       "references": []
+    },
+    {
+      "name": "paper",
+      "file": "assets/keepers/pilot-v3/templates/source_paper.png",
+      "sha256": "5f47e8c36ac176796bfc4e42a515050ae34741672515c183633c1ec71330a57f",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGB",
+      "prompt_id": "phase_b_paper",
+      "generator_file": "exec-a223b131-9d63-4673-ac6d-025573274dfe.png",
+      "references": [
+        "Phase A 01-mature-alt.png"
+      ]
     }
   ],
   "note": "Original generated cutouts, not personal art. No seed exposed. Candidate only."

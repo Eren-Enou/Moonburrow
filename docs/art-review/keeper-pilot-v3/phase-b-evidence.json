@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-08",
+  "catalog_sha256": "867afff5ef74ec9822def2c68a31645b4636f7cc023f02c860d55b2018fca0e5",
+  "manifest_sha256": "4e91b0a439a3d98a3c506f8ae0ce220ade4ea8bb13e605cf169371ac5a32b72e",
+  "commands": [
+    {
+      "arguments": [
+        "--script",
+        "docs/art-review/keeper-pilot-v3/validate_phase_b.gd"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "PHASE B RECIPES: 16 recipes; 0 failures. Data validity is not artistic fit."
+      ]
+    },
+    {
+      "arguments": [
+        "--script",
+        "tools/keeper_review_raster.gd",
+        "--",
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\combinations.png",
+        "0.5",
+        "4",
+        "catalog=res://content/keeper_portraits_v3_pilot.json",
+        "section=combination_looks"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\combinations.png (1084, 676) error 0"
+      ]
+    }
+  ],
+  "layers_audited": 43,
+  "layers": [
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_v1_body_skin.png",
+      "source_sha256": "d2333568724645cf7ae52d53d4509d501a7bc5d99056599516ba8c77e55b3a6d",
+      "logical_sha256": "d18c5a3023eb0b50f7e4c31f5121e35a2b9032eabded4b9b90531ef689ca6388",
+      "alpha_bounds": [
+        0,
+        896,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_v1_body_ink.png",
+      "source_sha256": "a477e98a0cbcde814ff70b6bfaa2946fee55db0e4b9e115789eb5d6608f204d5",
+      "logical_sha256": "baa1ddae60b45afe2c19e70645bfe2b3398edb139f868b4f6e19ce4b022081cb",
+      "alpha_bounds": [
+        337,
+        896,
+        1002,
+        1166
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_v1_head_skin.png",
+      "source_sha256": "d7d346ed65255d46af46d51e8ca918e593d0309b70b79d7288c6775ef02fd4db",
+      "logical_sha256": "ecb52900da0c3ac81fad96a451b7ba2685cbad5a3b1cb7ba69eb0620cacabec6",
+      "alpha_bounds": [
+        272,
+        215,
+        743,
+        904
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_v1_head_ink.png",
+      "source_sha256": "8cdb9934609366d6f9b387fe81773db645cc85a89615edd21baed62b4e1618a7",
+      "logical_sha256": "2988cfad5405712d0f96c7fd9ee8173a7e73982739853f340eac24b7c92efc2a",
+      "alpha_bounds": [
+        272,
+        221,
+        743,
+        904
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_strong_body_skin.png",
+      "source_sha256": "290708e605d1b25d6874f9a1d90f80a6644981dd3a3d0831a7a1295d479c3e02",
+      "logical_sha256": "2fe8e7292a52feb2804e83706db01e72cae1faf26e61f5f28e19c64818243ce2",
+      "alpha_bounds": [
+        0,
+        896,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_strong_body_ink.png",
+      "source_sha256": "3aadecd2f4f248424e64a5f77a4df215fa5a9bdc5a4ef88e7176328b8e94945a",
+      "logical_sha256": "34e70c5c9a1fcfe5925e1f0c4b7377897e486b06de810b3b9bdd06c7a7fd2210",
+      "alpha_bounds": [
+        256,
+        896,
+        1024,
+        1277
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_strong_head_skin.png",
+      "source_sha256": "9ddd4295d7d929ea4da524fb75881878605beafebe4c9b76a1d422cc816c30a4",
+      "logical_sha256": "6b9e2f26a76605fae5074e283ae5fc6fe28a5f010968d3275ca17c9290b2097a",
+      "alpha_bounds": [
+        270,
+        211,
+        746,
+        904
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/base/keeper_bust_strong_head_ink.png",
+      "source_sha256": "295a746533a0db10443e0292360820d85c38b819c85b94f2a1076b6e1f589353",
+      "logical_sha256": "5e6dad34673e356547280368d1ed85421355b7db58df2cd93e38dd4c8e68f1d5",
+      "alpha_bounds": [
+        270,
+        212,
+        746,
+        904
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/ears/ears_human_color.png",
+      "source_sha256": "9c17862a687f80dbbb55ab8da62a9018d54e7c3ce5ac848ceeece8779fa54d88",
+      "logical_sha256": "fa598ad52ddd86f741efb4dfb689aace6b67307ff83c8bd643d9c26af46fa40d",
+      "alpha_bounds": [
+        245,
+        516,
+        778,
+        704
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/ears/ears_human_ink.png",
+      "source_sha256": "32864faec6816c9c77b5b3547861c149bb20712ae45bc46edb7b158b53ece2fa",
+      "logical_sha256": "e0da8be82be07e65c1d1ee66403b81409a768562ada027266c57b1d4c9f55f4c",
+      "alpha_bounds": [
+        246,
+        516,
+        777,
+        704
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_rear_color.png",
+      "source_sha256": "c4d5ff7c5a9ec5e0fd165186fe24a69c0aeab765c332c6844a33ae6b0b84925d",
+      "logical_sha256": "500c73db931da3d8077eb9d3ba10de0717ac46832061568821f9d88c04391224",
+      "alpha_bounds": [
+        360,
+        150,
+        625,
+        194
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_front_color.png",
+      "source_sha256": "3fe1c033c9f8035e247a77ad6807f34c08c667f3a3a562a8c166b60115358f35",
+      "logical_sha256": "d96a0dc5b966c88c2e86562be6d5cfd4288cf25b46f7369ec6fa2d749601752c",
+      "alpha_bounds": [
+        68,
+        186,
+        937,
+        1271
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_rear_color.png",
+      "source_sha256": "469dcfd2e3882c1a670e605aea50da32530856fba755fefd12cf8536f02a7802",
+      "logical_sha256": "0a219f10441227af03270a99447992cc814d36cd16b58f30d411699b63af8ad9",
+      "alpha_bounds": [
+        221,
+        50,
+        799,
+        194
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_front_color.png",
+      "source_sha256": "45db985d66fae83b7847375817990fae76abc8bc4e799bc418e760e4b6b0f389",
+      "logical_sha256": "bb1155b72b7760db82cdd5713043cdeabcbfcd68f231054bb2ab373b3d913161",
+      "alpha_bounds": [
+        172,
+        186,
+        852,
+        631
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/clothing/coat_open_v3_back_color.png",
+      "source_sha256": "874b5dc6ae229701c482c3da7397d851a2e462c15536f0f2d7b8a9db3db659bd",
+      "logical_sha256": "13dc8ca53b0f54c43be085a0696a1caec75993a4ba85077656c7cd865be6a49e",
+      "alpha_bounds": [
+        255,
+        814,
+        762,
+        930
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/clothing/coat_open_v3_front_color.png",
+      "source_sha256": "184726623e4248e290bb048080967846ac1f79c7c3fa4c3980f298323f84b6cc",
+      "logical_sha256": "be6a6e95f067ecaf30a1f8ffe7556ba463786e03c3c829e5f900de4c78c74d67",
+      "alpha_bounds": [
+        0,
+        930,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/clothing/knit_collar_v3_front_color.png",
+      "source_sha256": "48d458f308e9befc10a9c7c6897250c9ea6e5ccca877b4a849a3bbe6f36ed59a",
+      "logical_sha256": "5900287eaa99aa073ef886ed208d0cc0e9c52eb7ea0a23ba40e685a7de231709",
+      "alpha_bounds": [
+        0,
+        817,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_0_lid.png",
+      "source_sha256": "7b16cf0930594f0d236bb885896f85848a3d97c304fcbe9ae64a40549dd88603",
+      "logical_sha256": "9261917bf424a76faf33a49818ecd7ec2e3651c51b7a55fdd81fb965f9ec7149",
+      "alpha_bounds": [
+        379,
+        498,
+        482,
+        568
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_0_detail.png",
+      "source_sha256": "a0640edbd5381743472f56f1ec0d1acd39dc4f429697a58bb3301f664a2837d6",
+      "logical_sha256": "1ad9c60e850d17fae20a977e00705e644c3214bdfbd64c80237df98c3ae46f49",
+      "alpha_bounds": [
+        350,
+        498,
+        481,
+        569
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_0_iris.png",
+      "source_sha256": "e64ef0dedadd04d75e8952129cba16fc7ea67ded5a22fedd40ca02834f421eed",
+      "logical_sha256": "acd3f41f5d9557a38eebd0580b86515847949f767cfa0f9d30b124c36c3410ad",
+      "alpha_bounds": [
+        394,
+        511,
+        439,
+        554
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_1_lid.png",
+      "source_sha256": "9ecaf28326f115b3d1844233dbd0c3faf96571d46311ab2629121029410e92c3",
+      "logical_sha256": "78924ef6adec34076e97691e005131180d94f7b681e871727ec3aefd0f03e9e5",
+      "alpha_bounds": [
+        542,
+        498,
+        651,
+        569
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_1_detail.png",
+      "source_sha256": "0493a9e332e42a9f305f70c887929fcb0c7edf121f18f0f72424df5c99c619be",
+      "logical_sha256": "bc6f113b7c2a4031355379c5db6c422943b339e267ff82b374e8f75a5b9c4620",
+      "alpha_bounds": [
+        542,
+        498,
+        673,
+        569
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_0_1_iris.png",
+      "source_sha256": "c8b60dcc45ae57ee5755a5a09e452c1b6f2251d78ea8d6879fe984ccb9b17fb2",
+      "logical_sha256": "2b8896cbc62167461291d87e2c27d654698a95d69aaf65cfc129f6143fa30047",
+      "alpha_bounds": [
+        586,
+        511,
+        631,
+        554
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/brows/brows_soft_color.png",
+      "source_sha256": "80ca59e9f6d0eeead2646fd9a2af40851101e82b4af40d8a420c6b5ea169bd15",
+      "logical_sha256": "3d8b39d13fef89903c6d4957557ec6312568075fa446eebb86a02d758dc14c36",
+      "alpha_bounds": [
+        348,
+        452,
+        677,
+        520
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/nose/nose_soft_ink.png",
+      "source_sha256": "24b8b4ce3a13badac8199086903bdd6e969936e6b4bcf56f1df365c4cad601ed",
+      "logical_sha256": "29d5fcf1d7f1321e998c77613bfdcef4e4abe1f2151d8c4a8be805131db189e4",
+      "alpha_bounds": [
+        457,
+        608,
+        567,
+        715
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/mouth/mouth_smirk_color.png",
+      "source_sha256": "a9ea7cc3f80e23db6a4e05463156241dab689a81cad2d558bdee3e2869c2a744",
+      "logical_sha256": "b945c5f0bdb810c10447fcd73e0fb5f3cc4d1ae6d9d1a27d6587c46ef62e9c41",
+      "alpha_bounds": [
+        426,
+        740,
+        599,
+        808
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/mouth/mouth_smirk_detail.png",
+      "source_sha256": "2a93dbe53b331894106e2657ff95bd9c5e17489ec2717f49e6b7553193241899",
+      "logical_sha256": "aafc8344c2269072220703067cbd97db1fa02ee1559718be394a08fa34c1fd99",
+      "alpha_bounds": [
+        425,
+        740,
+        599,
+        805
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_0_lid.png",
+      "source_sha256": "db79606f2b1eca6f6406c0c147d867fd477f7e89413597a3792b94e49e5c5989",
+      "logical_sha256": "ceb26e7cc1db6a715ed174f2593ec574a37db9ad31816f38816bc4e9d79ba301",
+      "alpha_bounds": [
+        377,
+        496,
+        482,
+        573
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_0_detail.png",
+      "source_sha256": "71d21ceb5ac6565dd894ef1d1e6e7c3bb48b0e9799231f0f87f9462ec640c61c",
+      "logical_sha256": "8f176d156a4fd4a94fcd15b0025bbd90e2048d44f525522f9e5c42b403fabf1a",
+      "alpha_bounds": [
+        350,
+        496,
+        481,
+        572
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_0_iris.png",
+      "source_sha256": "bd5333792c6228e102e81a101fa81ac35130c5ac38aa4c5a4693b1e4ef0fcd6f",
+      "logical_sha256": "fb8bd9890620f5d93ec77ef3f49c227ff4604425afcbbc183e008e12276d18bd",
+      "alpha_bounds": [
+        394,
+        511,
+        439,
+        554
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_1_lid.png",
+      "source_sha256": "a4938ffbe3c361fae30739e1ee44442da274fd2b405c640ae7d6c0c82d859b8a",
+      "logical_sha256": "46058645fada89b3559e1b3b5de51137659322258b3c426332edf9640e5e828f",
+      "alpha_bounds": [
+        542,
+        494,
+        649,
+        573
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_1_detail.png",
+      "source_sha256": "e033024bf1a336799df8eabf56e5b47871abb88ed6ce6884daabfb9f04afbe9a",
+      "logical_sha256": "55505a51685a8cf07e3a1506b380baf593612348cbde9dacd4ae299b1d47dd93",
+      "alpha_bounds": [
+        542,
+        494,
+        673,
+        572
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/eyes/eyes_1_1_iris.png",
+      "source_sha256": "ba2c9785f284f8762a1cf0577eb18a848530ef31c06f75c0ea180492a218c907",
+      "logical_sha256": "8fa462c97fc858407d8e7ef3daa3b38397aac0e53c309039e21714e2b521ec8f",
+      "alpha_bounds": [
+        586,
+        511,
+        631,
+        554
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/brows/brows_slit_v3_color.png",
+      "source_sha256": "fcce070548b6d54ae36cc16c8ee9890d2db99dc998692af8a0c177d370c5484f",
+      "logical_sha256": "79a3a034effa85ae40987593ba668d9d4f4f084cacba4ed85fcc7e303b6bbdd1",
+      "alpha_bounds": [
+        347,
+        458,
+        677,
+        513
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/nose/nose_broad_v3_ink.png",
+      "source_sha256": "df34137dcc793d26539c7c37bce2b028813e314d013220e9893a6e68458d5a45",
+      "logical_sha256": "1efc27a683dda606a45fee3fb552fd6bdd365e685b4d9e3689328e7190c09086",
+      "alpha_bounds": [
+        448,
+        606,
+        575,
+        705
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/mouth/mouth_grin_v3_color.png",
+      "source_sha256": "a2f88fa49a467a07b51c1082d50b531a4c4c21b79dbf426e73b8ee0f64018edd",
+      "logical_sha256": "54d4dc9a8b80d70bb9b6c6680d0c61e75a65ddbb5fba31c42e58fcf5e37b6bbb",
+      "alpha_bounds": [
+        419,
+        720,
+        607,
+        829
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/mouth/mouth_grin_v3_detail.png",
+      "source_sha256": "e7a92109b4ad9bb59acfe1531d4aad562a41efaf2a93e504da417a9fad2182b1",
+      "logical_sha256": "5b47aff1e6194084f0d68d2e879d58957a79ea2df69d10adfee01da8b5c454a1",
+      "alpha_bounds": [
+        417,
+        720,
+        607,
+        825
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/glasses/round_glasses_arms.png",
+      "source_sha256": "5ebfb57bce5679d37601dd8e8498caa72758091a0af9b2f7b12ba3e126d2acfb",
+      "logical_sha256": "61ad180292d3671d89274387d79997c43f43ed0407fbd1e8813969c507c3e2b3",
+      "alpha_bounds": [
+        277,
+        528,
+        747,
+        565
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/glasses/round_glasses_rims.png",
+      "source_sha256": "300a5cad0686a2ac9eeee34a8da53e34ec76f86884b608f26577f2d26a5d9ddb",
+      "logical_sha256": "864f1b2494784bd23768839eb329a88a4f073a21c04488a54d6544597319c78f",
+      "alpha_bounds": [
+        315,
+        463,
+        711,
+        613
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/necklace/smoky_pendant_detail.png",
+      "source_sha256": "0ac057ac46e9c46fd443d2b4b78c5505515650b9520fa1cc2342e71d916d36f4",
+      "logical_sha256": "9eb327776e2e76c6e76e12c76674d71e1de72566d920bb724f7e063a99e74f0e",
+      "alpha_bounds": [
+        337,
+        938,
+        687,
+        1153
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/earrings/hoop_earrings_detail.png",
+      "source_sha256": "0e42613b35c8ba4efc090dfcdebad86fb2bf0457aa63abdd9583b7fc6c5a105f",
+      "logical_sha256": "ab6cba9d0b11ce0f1c35ee0380e1c6b0759d5550534636f9cc3a28bf3b16df49",
+      "alpha_bounds": [
+        264,
+        682,
+        760,
+        728
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/background/back_midnight_background.png",
+      "source_sha256": "7d0921d76ec7fd605ec53f9b29be316d7a71aebea56ec49747ed54dfec3dca7d",
+      "logical_sha256": "1eb7756e14370317d1fe21bce0236c3353e6bc6d64c00eb7a0fcd536bd31d0aa",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/background/back_sanctuary_v3_background.png",
+      "source_sha256": "c69f811be354ad40ec5739c4f1772b6472258c41baa1518fc0885adc85f431b0",
+      "logical_sha256": "a07497c24e02aead82f88b47f3703e6f24f5162aa4234b437e3927237d165ada",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1280
+      ],
+      "review": "candidate"
+    }
+  ],
+  "cranium_measurements": [
+    {
+      "base": "keeper_bust_v1",
+      "upper_cranium_bounds": [
+        273,
+        216,
+        741,
+        514
+      ],
+      "eye_line_silhouette_x": [
+        257,
+        766
+      ]
+    },
+    {
+      "base": "keeper_bust_strong",
+      "upper_cranium_bounds": [
+        271,
+        213,
+        744,
+        514
+      ],
+      "eye_line_silhouette_x": [
+        254,
+        770
+      ]
+    }
+  ],
+  "sheets": {
+    "phase-b-review.png": "ad815ffab23ba1265036ca53d060051df49d5398364a6602cdf4a4a057050963",
+    "combinations.png": "f3afd0baa02e49a925a6d4c56d54d499281b55e9f243101a8c215c7b4b151097"
+  },
+  "limits": [
+    "silhouette measurements do not prove artistic fit",
+    "candidate bases are not developer-approved templates",
+    "software composite only; no Android performance/visual verification",
+    "nonzero replacement gap blocks live switch"
+  ]
+}

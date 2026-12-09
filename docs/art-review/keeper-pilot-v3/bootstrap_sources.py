@@ -18,6 +18,7 @@ SOURCES = {
  'coat':'exec-bda8cc52-afd0-4dbb-93eb-53199a935116.png',
  'knit':'exec-2b953ba4-2ba1-48e3-91cc-e7b16c26eee6.png',
  'accessories':'exec-f4e2571a-6c8f-4ce8-a678-e88de2d8203f.png',
+ 'paper':'exec-a223b131-9d63-4673-ac6d-025573274dfe.png',
 }
 
 def main():
@@ -34,12 +35,14 @@ def main():
               'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'native_size':list(im.size),
               'mode':im.mode,'prompt_id':'phase_b_'+name,'generator_file':file,
               'references': ['source_base.png'] if name in ['strong','waves','puff','coat','knit'] else
-                (['Phase A 01-mature-alt.png','Phase A 03-wolfcut-androg.png'] if name=='base' else [])})
+                (['Phase A 01-mature-alt.png','Phase A 03-wolfcut-androg.png'] if name=='base' else
+                 (['Phase A 01-mature-alt.png'] if name=='paper' else []))})
     (out/'source_provenance.json').write_text(json.dumps({'tool':'built-in image_gen',
       'sources':records,'note':'Original generated cutouts, not personal art. No seed exposed. Candidate only.'},indent=2)+'\n',encoding='utf-8')
     prompts=ROOT/'docs/keeper_v3_art_prompts.json'
     data=json.loads(prompts.read_text(encoding='utf-8'))
-    data['prompts'].update(json.loads((ROOT/'.tools/art-work/v3/phase_b_prompts.json').read_text(encoding='utf-8')))
+    pending=ROOT/'.tools/art-work/v3/phase_b_prompts.json'
+    if pending.exists():data['prompts'].update(json.loads(pending.read_text(encoding='utf-8')))
     data['approval']='Phase A painted direction approved for Phase B exploration; component art candidate, no live switch or final release approval.'
     prompts.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
     print('Archived',len(records),'source outputs and exact prompts')

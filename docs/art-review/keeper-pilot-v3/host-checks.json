@@ -3,10 +3,10 @@
   "passed": true,
   "exit_code": 0,
   "date": "2026-12-08",
-  "baseline": "1beb8deb960264318cb94deea12afbbfe0a5b897",
+  "baseline": "6fa348c6a280e33cb935864ad821415370dce8ee",
   "isolation": "copied tracked inputs; custom host user directory; headless Dummy; no ADB",
   "outcomes": [
-    "Ran 43 tests in 2.224s",
+    "Ran 43 tests in 2.271s",
     "OK",
     "ATELIER ASSETS: 32 checks; 0 failures",
     "ATELIER STATE: 44 checks; 0 failures",

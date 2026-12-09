@@ -1,0 +1,100 @@
+{
+  "source_canvas": [
+    1024,
+    1280
+  ],
+  "logical_canvas": [
+    512,
+    640
+  ],
+  "anchors_logical": {
+    "frame": [
+      0,
+      0
+    ],
+    "crown": [
+      256,
+      108
+    ],
+    "eye_left": [
+      208,
+      267
+    ],
+    "eye_right": [
+      304,
+      267
+    ],
+    "nose": [
+      256,
+      330
+    ],
+    "cheek_left": [
+      184,
+      327
+    ],
+    "cheek_right": [
+      328,
+      327
+    ],
+    "mouth": [
+      256,
+      387
+    ],
+    "ear_left": [
+      143,
+      306
+    ],
+    "ear_right": [
+      369,
+      306
+    ],
+    "neck": [
+      256,
+      480
+    ],
+    "shoulders": [
+      256,
+      554
+    ]
+  },
+  "safe_hair_bounds_source": [
+    60,
+    50,
+    964,
+    1230
+  ],
+  "adult_head_bounds_source": [
+    270,
+    210,
+    750,
+    875
+  ],
+  "shoulder_line_source": 1108,
+  "registration": "uniform contain only; strong base generated as edit of soft master",
+  "feature_zone_source": [
+    335,
+    465,
+    690,
+    830
+  ],
+  "accessory_zones_source": {
+    "glasses": [
+      270,
+      455,
+      755,
+      625
+    ],
+    "earrings": [
+      260,
+      650,
+      765,
+      750
+    ],
+    "necklace": [
+      330,
+      925,
+      695,
+      1170
+    ]
+  }
+}

@@ -4,11 +4,29 @@
 
 The developer approved the Phase A direction and requested a small real interchangeable pilot. The historical Phase A pending-review wording below is retained as checkpoint history; it is superseded for style exploration. Final release and live-catalogue approval remain absent. Phase B work is confined to the art worktree with no device lease. See art-review/keeper-pilot-v3/PHASE_B_TEMPLATE.md for preservation/refinement criteria and the measured template record for registration.
 
+### Latest Phase B checkpoint
+
+**Result: real modular pilot, technically passing; refine this family before scaled production.** See [Phase B report](art-review/keeper-pilot-v3/PHASE_B_REPORT.md), [review sheet](art-review/keeper-pilot-v3/phase-b-review.png), [eight-combination matrix](art-review/keeper-pilot-v3/combinations.png) and [template contract](art-review/keeper-pilot-v3/PHASE_B_TEMPLATE.md).
+
+Art branch remains `art/keeper-pilot-v3`, based on protected shared baseline `1beb8de`; Phase A `57639ea` and Phase B source checkpoint `6fa348c` are preserved. Latest component commit is discoverable through this branch's Git log; no main/app branch integration is authorized here. Resume in `C:/Users/Aaron/CoderViber2/Moonburrow-Art`, claim only its writer lease, and keep the phone with Claude unless a device handoff is explicitly coordinated. No app checkout files were modified.
+
+Produced 2 related adult bases, 18 parts, 43 full 1024×1280 layer PNGs plus 43 logical 512×640 exports, 9 native generated source paintings, masks, exact prompts, provenance, measured anchors and deterministic preparation/review recipes. The six review looks, two expressions and eight controlled base/hair/garment combinations are real catalogue compositions. All layers are `candidate`; templates themselves still need review. The 24 ramp layers and 19 untinted layers are independently replaceable.
+
+**Actual Phase B verification:** shared keeper_pack_review exits 0, 35 checks/zero failures across live/v2/v3, 43 v3 layers/zero contract errors, 11 compositor sheets; supplemental 16 recipes and 43 source/logical pairs pass exact dimensions/grayscale/hash checks. The unchanged full run_checks.ps1 passes in the isolated host fixture, including 43 Python safety tests, import, domain/UI/content/save/audio/portrait regressions and two-process persistence. Evidence: review.json, phase-b-evidence.json, ingestion-evidence.json and latest host-checks.json. No phone/runtime/GPU measurement is implied.
+
+The live replacement gap is 34 missing shipped parts; the eight reused part IDs retain slot/ownership semantics. Do not copy the pilot into the live catalogue. Fixed during the pilot: arbitrary hair cuts/scalp band, independently normalized ramp seams, empty knit back layer, incomplete lower garment/shoulder coverage and rear-collar points. Remaining artistic issues: feature-sticker effect versus Phase A, weak nose planes, lash/teeth emphasis, long exposed neck, limited face/presentation range, delicate small accessories and unproven independent fringe/behind-shoulder draping. No further catalogue expansion occurred.
+
+**Next goal:** refine the same registered faces and neck/collar/hair contact, preserve palette/texture/IDs and re-run the same matrix; seek acceptance of the actual modular composites before scaling. Do not generate another broad portrait catalogue. App-side future work should explicitly exclude source masters/logical duplicates/review material from shipping exports and validate an approved integration fixture on the phone; no export preset was changed here.
+
+Reproduction uses Python 3.12, Pillow 13.0.0/numpy 2.5.5 (installed locally under ignored .tools/art-work/v3/python), shared Godot 4.5.2 and the existing ramp shader/CPU compositor. See PHASE_B_REPORT.md for commands, actual failures, caveats and the detailed next-goal recommendation. Broad app handoff/current-goal documents are Claude-owned; this art status/report is the workstream handoff, not a claim that old app milestones changed.
+
 ### Phase B tooling request to Claude
 
 Baseline `tools/keeper_ingest.gd` fails to parse in Godot4.5.2 at line21: `var size := options.frame.split("x")` cannot infer a type from the Variant dictionary value. This persists after headless class-cache import. Please type that local (and verify the CLI entry point) on the app branch when convenient. The art workstream has not edited it. An isolated, explicitly typed art CLI under the owned review directory calls the **unchanged** shared `MoonKeeperIngest.fit/ramp/clean` implementation, so art extraction can continue without an app-side contract change. This is a launcher mismatch, not proof that generated art fits.
 
-December 8, 2026. Phase A: four complete painted style explorations. Developer style approval is pending. Do not decompose or expand the catalogue until this checkpoint is accepted.
+## Historical Phase A checkpoint
+
+December 8, 2026. The following records the original Phase A handoff, when style approval was pending. The developer subsequently approved that painted direction for the Phase B pilot above; final release approval remains separate.
 
 ## Verified environment
 
