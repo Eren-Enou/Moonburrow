@@ -97,7 +97,7 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 				add_button(box, "Tell %s" % familiar(item).name, advance.bind(item.id, ""), "TaleContinue_" + item.id)
 			else:
 				var need := int(current.need)
-				box.add_child(MoonUI.label(("Any %d of these, in any way you like. " % need if need < current.conditions.size() else "") + str(current.get("hint", "")), 17, Color("bfb0cc")))
+				box.add_child(MoonUI.label(("Any %d of these, in any way you like. " % need if need < current.conditions.size() else "") + domain.hint(item.id, current), 17, Color("bfb0cc")))
 				guide(box, item, current)
 		"give":
 			var ready := domain.offerings_ready(item.id)

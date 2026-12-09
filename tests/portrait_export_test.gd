@@ -18,6 +18,28 @@ func check(condition: bool, label: String) -> void:
 func _initialize() -> void:
 	call_deferred("run")
 
+# The line saying how it went is on screen, not below its edge, on a phone's
+# tall screen and a shorter one, with the longest details a Keeper may have.
+func spoken_checks(app: Control) -> void:
+	var keeper: Dictionary = app.state.value.atelier.keeper_designs[0].duplicate(true)
+	var atelier: MoonAtelier = app.atelier_view.keeper_view.domain
+	var full: Dictionary = atelier.save_keeper(keeper.id, "W".repeat(40), "One line.
+".repeat(9) + "Last.", keeper.appearance, int(keeper.revision), {"title": "T".repeat(40), "pronouns": "they/them"})
+	check(full.ok, "A Keeper with every detail")
+	for size in [Vector2i(720, 1600), Vector2i(720, 1280)]:
+		root.size = size
+		for frame in 4: await process_frame
+		app.atelier_view.keeper_view.view(keeper.id)
+		for frame in 4: await process_frame
+		var offer: Button = app.overlay.find_child("KeeperViewPicture", true, false)
+		offer.pressed.emit()
+		for frame in 12: await process_frame
+		var said: Label = app.overlay.find_child("KeeperViewSaved", true, false)
+		var scroller := app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+		check(said.visible and scroller.get_global_rect().grow(1.0).encloses(said.get_global_rect()), "How it went can be read without scrolling, at %s" % str(size))
+		app.close_overlay()
+	check(atelier.save_keeper(keeper.id, "Rosalind", "", keeper.appearance, int(keeper.revision) + 1, {}).ok, "Put back as before")
+
 func files() -> Array:
 	return Array(DirAccess.get_files_at(ROOT)) if DirAccess.dir_exists_absolute(ROOT) else []
 
@@ -76,6 +98,7 @@ func run() -> void:
 		for frame in 8: await process_frame
 		check(true, "Leaving while it saves is harmless")
 	check(JSON.stringify(app.state.value) == state_before, "The sanctuary's save is untouched")
+	await spoken_checks(app)
 	check(FileAccess.get_file_as_string("res://export_presets.cfg").count("storage=true") == 0, "No storage permission is requested")
 	app.audio.stop_all()
 	app.queue_free()

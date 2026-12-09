@@ -71,7 +71,8 @@ func validation_checks() -> void:
 	var record := {"id": "0123456789abcdef0123456789abcdef", "name": "Ink", "notes": "", "appearance": look, "revision": 1}
 	var unlocked: Array = w.state.value.atelier.unlocked
 	check(store.valid_keeper(record, unlocked), "A record without details is valid")
-	for case in [[{"title": "Moth-friend"}, true], [{"pronouns": "any"}, true], [{}, false], [{"title": ""}, false], [{"title": " padded"}, false], [{"title": 4}, false], [{"nickname": "x"}, false], ["Moth-friend", false]]:
+	for case in [[{"title": "Moth-friend"}, true], [{"pronouns": "any"}, true], [{}, false], [{"title": ""}, false], [{"title": " padded"}, false], [{"title": 4}, false], [{"title": "two
+lines"}, false], [{"title": "twolines"}, false], [{"nickname": "x"}, false], ["Moth-friend", false]]:
 		var with := record.duplicate(true)
 		with["identity"] = case[0]
 		check(store.valid_keeper(with, unlocked) == case[1], "Details %s are %s" % [str(case[0]), "accepted" if case[1] else "refused"])

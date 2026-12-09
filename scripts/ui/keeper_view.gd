@@ -234,7 +234,14 @@ func save_picture(record: Dictionary, box: Node) -> void:
 	var saved: Label = box.get_node("KeeperViewSaved")
 	saved.text = outcome.message
 	saved.show()
-	keep.disabled = false
+	# One picture per visit is enough; only a failure may be tried again.
+	keep.disabled = outcome.ok
+	# The line lands below the button, often past the screen's edge: bring it
+	# into view once the dialog has made room, or the tap seems to do nothing.
+	for pass_index in 2: await app.get_tree().process_frame
+	if not is_instance_valid(saved): return
+	var scroller := box.get_parent() as ScrollContainer
+	if scroller != null: scroller.ensure_control_visible(saved)
 
 func open_keeper(id: String) -> void:
 	draft.open(id)

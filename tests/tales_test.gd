@@ -105,6 +105,32 @@ func grown_checks() -> void:
 	check(not tales.met(fungal_3), "An empty basket entry does not")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "crystal", "text": "x"}), "unknown ingredient family"), "An unknown family is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "fungal", "tier": 9, "text": "x"}), "reaches tier 9"), "An unreachable tier is caught")
+	authoring_checks()
+
+# Words the player reads: placeholders work wherever they are filled in, and
+# are refused wherever they would be shown as written.
+func authoring_checks() -> void:
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].title = "About {choice:x}"), "title is shown as written"), "A placeholder in a title is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0].text = "Find {friends}"), "text is shown as written"), "A placeholder in an idea is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].offer = "{friends}"), "offer is shown as written"), "A placeholder in an offer is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].hint = {"text": "x"}), "a hint must be text"), "A hint that is not text is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].practice.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "A wrong placeholder in a practice prompt is caught")
+	check(mentions(broken(func(d: Dictionary) -> void:
+		for entry in d.tales[2].stages:
+			if entry.type == "keeper": entry.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "…and in a keeper prompt")
+	check(mentions(broken(func(d: Dictionary) -> void:
+		for entry in d.tales[0].stages:
+			for beat in entry.get("beats", []):
+				if beat.has("ask"): beat.ask = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "…and in a conversation's question")
+	var option: Dictionary = MoonTales.scene_def("button_table_setting").categories[0].options[0]
+	var reaction: String = option.reaction
+	option.reaction = "Like {choice:nothing}"
+	check(mentions(broken(func(_d: Dictionary) -> void: pass), "Scene button_table_setting reaction"), "…and in what is said while arranging")
+	option.reaction = reaction
+	# A gather hint fills its placeholders in on the card, like any other line.
+	var world := fresh(["hex"])
+	var tales: MoonTales = world.tales
+	check(tales.hint("hex_spell", {"type": "gather", "hint": "Ask {friends}."}) == "Ask Hex.", "A hint's placeholders are filled in")
 
 func button_checks() -> void:
 	var world := fresh([])

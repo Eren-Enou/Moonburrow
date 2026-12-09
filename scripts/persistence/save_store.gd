@@ -78,8 +78,7 @@ func valid_identity(identity: Variant) -> bool:
 		var text: Variant = identity[key]
 		if not text is String or text.is_empty() or text != text.strip_edges(): return false
 		if text.length() > int(IDENTITY_LIMITS[key]) or text.contains("
-") or text.contains("
-"): return false
+") or text.contains(""): return false
 	return true
 
 func valid_keeper(record: Variant, entitlements: Array, version: int = MoonState.VERSION) -> bool:

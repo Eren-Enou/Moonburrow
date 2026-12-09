@@ -623,6 +623,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		ids.append(id)
 		for key in ["name", "offer", "accept"]:
 			if str(item.get(key, "")).is_empty(): errors.append("Tale %s has no %s" % [id, key])
+		errors.append_array(check_plain(item, "Tale " + id, ["name", "offer", "accept"]))
 		for key in ["opening", "ending"]:
 			if not item.get(key) is Array or item[key].is_empty(): errors.append("Tale %s needs at least one %s line" % [id, key])
 			else:
@@ -642,6 +643,10 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				errors.append("Tale %s: practice needs a known scene, a button and a prompt" % id)
 			elif str(practice_def.scene) == str(item.get("ending_scene", "")) or item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(practice_def.scene)):
 				errors.append("Tale %s: the practice scene must not be one the tale keeps" % id)
+			else:
+				errors.append_array(check_plain(practice_def, "Tale %s practice" % id, ["button"]))
+				errors.append_array(check_lines(item, [practice_def.prompt], "Tale %s practice prompt" % id, cat))
+				errors.append_array(check_reactions(item, str(practice_def.scene), cat))
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
 			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
 		var all_choices := choice_ids(item)
@@ -665,7 +670,12 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if entry.has("go") and str(entry.go) not in DESTINATIONS: errors.append(where + ": unknown go destination " + str(entry.go))
 			if entry.has("picture"): errors.append_array(check_picture(entry.picture, where))
 			if entry.has("lines"): errors.append_array(check_lines(item, entry.lines, where, cat))
-			if entry.has("hint"): errors.append_array(check_lines(item, [entry.hint], where + " hint", cat))
+			if entry.has("hint"):
+				if entry.hint is String: errors.append_array(check_lines(item, [entry.hint], where + " hint", cat))
+				else: errors.append(where + ": a hint must be text")
+			errors.append_array(check_plain(entry, where, ["title"]))
+			for part in entry.get("conditions", []) + entry.get("options", []):
+				if part is Dictionary: errors.append_array(check_plain(part, where, ["text"]))
 			match str(entry.get("type", "")):
 				"talk":
 					if not entry.get("lines") is Array or entry.lines.is_empty(): errors.append(where + ": a talk stage needs lines")
@@ -708,21 +718,25 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 							var beat_id := str(beat.get("id", ""))
 							if beat_id.is_empty() or not beat_id.is_valid_identifier(): errors.append(where + ": a question needs an id (letters, digits and underscores)")
 							if str(beat.get("ask", "")).is_empty(): errors.append(where + ": a question needs ask text")
+							else: errors.append_array(check_lines(item, [beat.ask], where + " question", cat))
 							if beat.options.size() < 2: errors.append(where + ": a question needs at least two answers")
 							var answer_ids: Array = []
 							for option in beat.options:
 								if str(option.get("id", "")) in answer_ids or str(option.get("id", "")).is_empty(): errors.append(where + ": answer ids must be unique and present")
 								answer_ids.append(str(option.get("id", "")))
+								errors.append_array(check_plain(option, where, ["text"]))
 								if option.has("advance"): errors.append(where + ": every answer in a conversation moves it on; remove advance")
 								if str(option.get("text", "")).is_empty() or as_lines(option.get("reply", [])).is_empty(): errors.append(where + ": every answer needs text and a reply")
 								else: errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
 								if option.has("remember"): errors.append_array(check_lines(item, as_lines(option.remember), where, cat))
 						elif beat.get("lines", []).is_empty(): errors.append(where + ": every beat needs lines or a question")
 				"keeper":
-					if str(entry.get("prompt", "")).is_empty(): errors.append(where + ": a keeper stage needs a prompt")
+					if not entry.has("prompt"): errors.append(where + ": a keeper stage needs a prompt")
+					else: errors.append_array(check_prompt(item, entry, where, cat))
 				"arrange":
 					var scene := scene_def(str(entry.get("scene", "")))
 					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
+					else: errors.append_array(check_reactions(item, str(entry.scene), cat))
 					errors.append_array(check_prompt(item, entry, where, cat))
 				_:
 					errors.append(where + ": unknown stage type " + str(entry.get("type", "")))
@@ -821,6 +835,27 @@ static func check_layer(layer: Variant, where: String) -> PackedStringArray:
 	var order: Variant = layer.get("order", 0)
 	if not (order is int or order is float) or order < 0 or order > 1024: errors.append(where + ": layer order must be 0..1024")
 	if layer.has("tint") and not layer.tint is bool: errors.append(where + ": tint must be true or false")
+	return errors
+
+# Titles, button labels and ideas are shown exactly as written, so a
+# placeholder there would reach the player as {braces}.
+static func check_plain(entry: Dictionary, where: String, keys: Array) -> PackedStringArray:
+	var errors := PackedStringArray()
+	for key in keys:
+		if str(entry.get(key, "")).contains("{"): errors.append(where + ": %s is shown as written and cannot hold a placeholder" % key)
+	return errors
+
+# What a familiar says as a scene is arranged may use placeholders, so it is
+# checked against every tale that arranges that scene.
+func check_reactions(item: Dictionary, scene_id: String, cat: MoonCatalog) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var scene := scene_def(scene_id)
+	var spoken: Array = scene.get("effects", []).duplicate()
+	for category in scene.get("categories", []):
+		spoken.append_array(category.get("options", []))
+		if category.has("color_reaction"): spoken.append({"reaction": category.color_reaction})
+	for entry in spoken:
+		if entry is Dictionary and entry.has("reaction"): errors.append_array(check_lines(item, [entry.reaction], "Scene %s reaction" % scene_id, cat))
 	return errors
 
 # A prompt is a line, or a few lines said before the question.
