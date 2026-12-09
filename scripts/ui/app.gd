@@ -37,6 +37,10 @@ var journal: MoonJournal
 var journal_view: MoonJournalView
 # Journal projects already announced as ready (session only).
 var journal_ready_seen := 0
+var sanctuary: MoonSanctuary
+var sanctuary_view: MoonSanctuaryView
+# Earlier arrangements this session, for Undo (not saved).
+var placement_history: Array = []
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -62,6 +66,8 @@ func _ready() -> void:
 	journal = MoonJournal.new(state, catalog, companions)
 	journal_view = MoonJournalView.new(self, journal)
 	journal_ready_seen = journal.ready_count()
+	sanctuary = MoonSanctuary.new(state)
+	sanctuary_view = MoonSanctuaryView.new(self, sanctuary)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -76,6 +82,9 @@ func _ready() -> void:
 		return
 	if not journal.validate(catalog, wandering).is_empty():
 		push_error("Invalid journal content: " + str(journal.validate(catalog, wandering)))
+		return
+	if not sanctuary.validate(journal).is_empty():
+		push_error("Invalid sanctuary content: " + str(sanctuary.validate(journal)))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -415,7 +424,7 @@ func home() -> void:
 			if state.value.atelier.resident.sound: audio.play_resident_cue())
 		room.add_child(resident)
 	if not state.value.settings.reduced_motion:
-		for star_position in [Vector2(223, 103), Vector2(305, 236), Vector2(332, 290)]:
+		for star_position in [Vector2(223, 103), Vector2(305, 236), Vector2(272, 300)]:
 			var star := MoonUI.label("✧", 13, MoonUI.GOLD)
 			star.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			star.set_meta("room_position", star_position)
@@ -424,6 +433,7 @@ func home() -> void:
 			var shimmer := star.create_tween().set_loops()
 			shimmer.tween_property(star, "modulate:a", 0.2, 2.0).set_trans(Tween.TRANS_SINE)
 			shimmer.tween_property(star, "modulate:a", 0.9, 2.0).set_trans(Tween.TRANS_SINE)
+	sanctuary_view.apply_atmosphere(room)
 	var next := next_familiar()
 	if not next.is_empty():
 		var card := MoonUI.card(content)
@@ -827,6 +837,7 @@ func grimoire_screen() -> void:
 
 func decor_screen() -> void:
 	heading("Treasures & trinkets", "A home that feels like you. Owned treasures can be placed, moved, or tucked away.")
+	sanctuary_view.arrange_card()
 	for decor in catalog.section("decorations"):
 		var card := MoonUI.card(content)
 		card.name = "Decor_" + decor.id
@@ -864,16 +875,32 @@ func buy(id: String) -> void:
 	act(progression.buy(id))
 	focus_decoration(id)
 
-func place(slot: String, id: String) -> void:
+func place(slot: String, id: String, move: bool = false) -> void:
 	var previous := str(state.value.placements.get(slot, ""))
-	var result := progression.place(slot, id)
+	var before: Dictionary = state.value.placements.duplicate()
+	var result := progression.place(slot, id, move)
 	if result.ok:
+		placement_history.append(before)
+		if placement_history.size() > 20: placement_history.pop_front()
 		pending_placement = id
 		result["cue"] = "place"
 	act(result)
 	focus_decoration(id if not id.is_empty() else previous)
 	if result.ok and not id.is_empty():
 		feedback_after_layout("place", "DecorArt", 0, "Decor_" + id)
+
+# From the nook picker: the chosen treasure moves here if it was elsewhere.
+func arrange(slot: String, id: String) -> void:
+	close_overlay()
+	place(slot, id, true)
+
+func undo_placement() -> void:
+	if placement_history.is_empty(): return
+	state.value.placements = placement_history.pop_back()
+	act({"ok": true, "message": "Put back the way it was.", "cue": "place"})
+
+func choose_atmosphere(id: String) -> void:
+	act(sanctuary.choose(id))
 
 func focus_decoration(id: String) -> void:
 	await get_tree().process_frame

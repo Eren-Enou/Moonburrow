@@ -1,5 +1,8 @@
 # Known issues, limits and open gates
 
+- **Atmosphere is a tint plus glow over the painted room**, not relit art. The glow has been reviewed only as code; the review raster shows the tint alone. Check it on the phone.
+- **Undo lasts only for the session.** A restart clears it, by design.
+
 - **Journal rewards are colours only for now.** Atmosphere (M4) and earned Keeper pieces (M5) are planned as further project rewards. The journal page has not been seen on a device.
 - **The default Keeper's dusky hair counts as both violet and ink**, so two journal ideas are met by an unchanged default Keeper. This is intentionally generous.
 

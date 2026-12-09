@@ -21,9 +21,9 @@ func _initialize() -> void:
 	for key in clean:
 		var missing: Dictionary = clean.duplicate(true)
 		missing.erase(key)
-		if key == "journal":
-			# Additive within v4: the first v4 builds wrote no journal; loading adds it.
-			check(store.valid(missing), "Accept an early v4 save without a journal")
+		if key in ["journal", "atmosphere"]:
+			# Additive within v4: the first v4 builds wrote neither; loading adds them.
+			check(store.valid(missing), "Accept an early v4 save without " + key)
 			continue
 		check(not store.valid(missing), "Reject missing " + key)
 	for invalid in [-1, 0.5, "many", null, true, INF, NAN]:

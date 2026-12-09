@@ -47,7 +47,8 @@ func card(item: Dictionary) -> void:
 	text.add_child(MoonUI.label(item.done_text if finished else item.blurb, 18, Color("d8cce4")))
 	var palette: Dictionary = MoonWandering.shared_data().palettes[item.reward.palette]
 	if finished:
-		var kept := MoonUI.label("Yours to keep: the Keeper colour " + str(palette.name), 17, Color("e7a3c0"))
+		var light := MoonSanctuary.atmosphere_for(item.id)
+		var kept := MoonUI.label("Yours to keep: the Keeper colour " + str(palette.name) + ("" if light.is_empty() else " and the atmosphere " + str(light.name)), 17, Color("e7a3c0"))
 		kept.name = "ProjectKept_" + item.id
 		box.add_child(kept)
 		return
@@ -62,7 +63,8 @@ func card(item: Dictionary) -> void:
 		finish.name = "FinishProject_" + item.id
 		box.add_child(finish)
 	else:
-		box.add_child(MoonUI.label("Any %d of these, in any way you like. A colour waits at the end." % int(item.need), 17, Color("bfb0cc")))
+		var waiting := "A colour and a new light for the burrow wait" if not MoonSanctuary.atmosphere_for(item.id).is_empty() else "A colour waits"
+		box.add_child(MoonUI.label("Any %d of these, in any way you like. %s at the end." % [int(item.need), waiting], 17, Color("bfb0cc")))
 
 func finish_project(id: String) -> void:
 	var result := domain.finish(id)
@@ -82,5 +84,5 @@ func finish_project(id: String) -> void:
 		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 		reward.name = "ProjectReward"
 		box.add_child(reward)
-	box.add_child(MoonUI.label("Try it on any Keeper in the Atelier.", 17, Color("bfb0cc")))
+	box.add_child(MoonUI.label("Try the colour on any Keeper in the Atelier" + ("; choose the light in Decor." if not MoonSanctuary.atmosphere_for(id).is_empty() else "."), 17, Color("bfb0cc")))
 	app.effects.reveal(art)

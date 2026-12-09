@@ -128,6 +128,8 @@ func finish(id: String) -> Dictionary:
 	if not palette.is_empty() and palette not in state.value.wander.palettes:
 		state.value.wander.palettes.append(palette)
 		gained.append("A new Keeper colour: " + MoonWandering.shared_data().palettes[palette].name)
+	var light := MoonSanctuary.atmosphere_for(id)
+	if not light.is_empty(): gained.append("A new atmosphere for the burrow: " + str(light.name))
 	return {"ok": true, "message": item.name + " — finished.", "text": item.done_text, "rewards": gained}
 
 func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:

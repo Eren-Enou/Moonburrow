@@ -32,7 +32,7 @@ The developer's /goal is to turn the systems into a connected, replayable creati
 - [x] **M1: Wanderings.** Five authored places with 25 one-time finds: ingredients, ten earnable Keeper colours, familiar notes, new paths. Familiars visit. The Wander tab opens the map; schema v4.
 - [x] **M2: Companionship.** Each familiar has a favourite (collection, category or one piece), contextual lines in a speech bubble, a heart while something they love is placed, a note revealed by visiting them when content, and a favourite place. Keepers can choose a companion familiar from the Sketchbook; it sits by their portrait and mentions them.
 - [x] **M3: Moon Journal.** Ten optional projects, opening as friends arrive. Each has three or four flexible ideas, read live from the sanctuary, Keepers, finds and friends, and is ready when any two are true. Finishing is the player's choice and gives a permanent Keeper colour. Home shows how many are ready.
-- [ ] **M4:** sanctuary expression (more nooks, atmosphere, preview).
+- [x] **M4: Sanctuary expression.** Ten nooks (three new, on the curtain and window sill), five of them taking several kinds of treasure. "Arrange your room" on Decor previews any treasure in any nook before it changes anything, moves treasures between nooks and offers Undo. Eight atmospheres: three free, five from Moon Journal projects.
 - [ ] **M5:** cosmetic acquisition (earned Keeper and animal pieces, keeping saved Keepers valid).
 - [ ] **M6:** merge quality of life and first-session flow.
 

@@ -205,7 +205,7 @@ func run() -> void:
 	for entry in timeline:
 		print("  %-8s home after %4d taps · %4d Dust · %d friends" % [entry.familiar, entry.taps, entry.dust, entry.familiars])
 	print("  All familiars home after %d taps (~%d min at 2 s/tap)" % [familiar_taps, familiar_taps * 2 / 60])
-	print("  Decor: kept %d/%d, placed %d in %d fixed slots; %d unaffordable; %d Dust left" % [kept, app.catalog.section("decorations").size(), placed, app.catalog.section("slots").size(), unaffordable, int(app.state.value.dust)])
+	print("  Decor: kept %d/%d, placed %d in %d nooks; %d unaffordable; %d Dust left" % [kept, app.catalog.section("decorations").size(), placed, app.catalog.section("slots").size(), unaffordable, int(app.state.value.dust)])
 	print("  Keeper wardrobe: %d parts, %d locked (%s)" % [keeper_parts.size(), locked.size(), ", ".join(locked.map(func(p): return p.id))])
 	print("  Wanderings: %d/%d finds, %d/%d Keeper colours, %d/%d familiar notes" % [app.state.value.wander.found.size(), total_points, app.state.value.wander.palettes.size(), app.wandering.data.palettes.size(), app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
 	# Creative play: draw a Keeper, hang them, give them a companion, and

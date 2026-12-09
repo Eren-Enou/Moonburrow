@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "provenance": "sanctuary-v1 · room atmospheres (light tint and optional soft glow over the painted burrow)",
+  "default": "moonlit",
+  "atmospheres": [
+    {"id": "moonlit", "name": "Moonlit", "light": "#ffffff", "description": "The burrow as the moon finds it."},
+    {"id": "candlelit", "name": "Candlelit", "light": "#ffe9cf", "glow": {"color": "#ffb46a", "alpha": 0.16, "shape": "low"}, "description": "Every candle lit, and the shadows gone soft and gold."},
+    {"id": "deep_night", "name": "Deep night", "light": "#c9d0f2", "description": "Blue and hushed, for when everyone is nearly asleep."},
+    {"id": "rose_dawn", "name": "Rose dawn", "light": "#ffdfe2", "glow": {"color": "#ff9fb4", "alpha": 0.14, "shape": "high"}, "project": "delighted_household", "description": "The first pink light, and somebody humming."},
+    {"id": "violet_hour", "name": "Violet hour", "light": "#e8d6ff", "glow": {"color": "#b48cff", "alpha": 0.14, "shape": "high"}, "project": "violet_hour", "description": "Everything the colour of a held breath."},
+    {"id": "sea_glass", "name": "Sea-glass light", "light": "#d4f0ea", "glow": {"color": "#7fd6c8", "alpha": 0.12, "shape": "low"}, "project": "sea_glass_study", "description": "Little blue moons across the floor."},
+    {"id": "aurora", "name": "Aurora", "light": "#e0fff0", "glow": {"color": "#73f0b4", "alpha": 0.18, "shape": "high"}, "project": "naturalists_notebook", "description": "Green ribbons of light, high over the window."},
+    {"id": "lantern_festival", "name": "Lantern festival", "light": "#fff0d8", "glow": {"color": "#ffc070", "alpha": 0.2, "shape": "low"}, "project": "lived_in", "description": "Strings of lanterns, warm bread, and everyone home."}
+  ]
+}

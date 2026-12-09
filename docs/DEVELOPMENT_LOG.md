@@ -1,5 +1,19 @@
 # Development log
 
+## December 8, 2026 — M4 Sanctuary expression
+
+Added:
+- MoonSanctuary (atmospheres) and MoonSanctuaryView: the Arrange card, nook picker with preview, Undo, atmosphere buttons and room lighting and glow.
+- content/sanctuary.json and three new nooks.
+- tools/room_review_raster.gd: headless room composition sheets with nook outlines and optional atmosphere tint.
+- Journal finish dialogs and cards name the atmosphere earned.
+- One twinkling star moved off the new right sill.
+
+Tests:
+- tests/sanctuary_test.gd (59 checks) is in run_checks.
+- save_safety and audio_compatibility updated for the optional atmosphere field; the phone QA reporter drops it from the legacy hash.
+- The journey places all ten nooks and finishes all ten projects (323 taps).
+
 ## December 8, 2026 — M3 Moon Journal
 
 Added:

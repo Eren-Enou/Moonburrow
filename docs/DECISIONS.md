@@ -1,5 +1,15 @@
 # Consequential decisions
 
+## 2026-12-08 — Sanctuary expression (Claude, creative-sanctuary /goal)
+
+Placement stays slot-based, as the goal allows; free placement would need new art bounds and touch dragging and would put the Dec 20 freeze at risk.
+
+- **Nooks:** three new ones (curtain_hook, sill_left, sill_right). The shelf, botanical, floor and cushion nooks each accept a second category. Positions were checked against the painting with tools/room_review_raster.gd. Existing placements stay valid because categories only widen.
+- **Nook picker:** shows a preview of the room, offers every owned piece that suits the nook, says when a piece would move from another nook, and changes nothing until "Place it here". `MoonProgression.place(..., move)` moves a piece instead of refusing.
+- **Undo:** keeps the last 20 placements in the session only.
+- **Atmospheres:** content/sanctuary.json gives a light tint on the room's children and an optional additive gradient glow. Three are free; five come from journal projects and are derived from `journal.done`, so there is no second unlock record.
+- **Save:** the chosen id is the additive v4 top-level `atmosphere`, optional for early v4 documents. An atmosphere that is not yet available falls back to moonlit.
+
 ## 2026-12-08 — Moon Journal projects (Claude, creative-sanctuary /goal)
 
 - Projects live in content/projects.json. Each lists ideas of generic kinds: placed decor by category or collection, Keepers, hung portraits, companions, finds, Keeper colour families, animal designs, guests, contented friends, notes, friends and finished projects.

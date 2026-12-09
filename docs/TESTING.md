@@ -1,5 +1,8 @@
 # Verification evidence and procedures
 
+- `tests/sanctuary_test.gd` covers nook coverage (a choice of nook for every category except the single big wall and rug pieces), moves, atmosphere availability, fallback and save validation, early-v4 loading, and the UI: the Arrange card, the nook preview changing nothing, the move note, Place it here, saving, Undo, locked lights explained, and the candlelit tint and glow on Home.
+- `tools/room_review_raster.gd OUT.png [scale] [atmosphere]` renders the room for composition review.
+
 - `tests/journal_test.gd` covers content rules (each project finishable more than one way, each colour with one source), visibility by friends, colour families (skin excluded), readiness, one-time permanent rewards, save validation and early-v4 loading, and the UI: the Home entry and ready count, the ready announcement on placement, idea marks, Finish only when ready, the reward dialog, the colour in Keeper swatches, the remembered reward, and Back.
 
 - `tests/companions_test.gd` covers content validation, contextual lines and hints, one-time notes, favourite matching, Keeper companion links (validation, reload, clearing, early v4 documents, removal) and the UI: hearts, the bubble's in-room placement, Grimoire "Loves", the Sketchbook companion choice and the portrait badge.

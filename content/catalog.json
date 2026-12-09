@@ -622,125 +622,16 @@
     }
   ],
   "slots": [
-    {
-      "id": "wall",
-      "name": "Moonlit wall",
-      "categories": [
-        "wall"
-      ],
-      "position": [
-        270,
-        165
-      ],
-      "scale": 0.7,
-      "z": 0,
-      "size": [
-        180,
-        140
-      ]
-    },
-    {
-      "id": "shelf",
-      "name": "Curiosity shelf",
-      "categories": [
-        "shelf"
-      ],
-      "position": [
-        62,
-        158
-      ],
-      "scale": 0.65,
-      "z": 1,
-      "size": [
-        95,
-        95
-      ]
-    },
-    {
-      "id": "lighting",
-      "name": "Lantern nook",
-      "categories": [
-        "lighting"
-      ],
-      "position": [
-        474,
-        247
-      ],
-      "scale": 0.65,
-      "z": 1,
-      "size": [
-        90,
-        90
-      ]
-    },
-    {
-      "id": "botanical",
-      "name": "Garden corner",
-      "categories": [
-        "botanical"
-      ],
-      "position": [
-        54,
-        375
-      ],
-      "scale": 0.8,
-      "z": 1,
-      "size": [
-        105,
-        150
-      ]
-    },
-    {
-      "id": "rug",
-      "name": "Hearth floor",
-      "categories": [
-        "rug"
-      ],
-      "position": [
-        270,
-        500
-      ],
-      "scale": 1.6,
-      "z": 0,
-      "size": [
-        360,
-        180
-      ]
-    },
-    {
-      "id": "cushion",
-      "name": "Cozy corner",
-      "categories": [
-        "cushion"
-      ],
-      "position": [
-        437,
-        546
-      ],
-      "scale": 0.8,
-      "z": 1,
-      "size": [
-        115,
-        82
-      ]
-    },
-    {
-      "id": "floor",
-      "name": "Little keepsake",
-      "categories": [
-        "floor"
-      ],
-      "position": [
-        60,
-        550
-      ],
-      "scale": 0.8,
-      "z": 12,
-      "size": [
-        90,
-        90
-      ]
-    }
+    {"id": "wall", "name": "Moonlit wall", "categories": ["wall"], "position": [270, 165], "scale": 0.7, "z": 0, "size": [180, 140]},
+    {"id": "shelf", "name": "Curiosity shelf", "categories": ["shelf", "lighting"], "position": [62, 158], "scale": 0.65, "z": 1, "size": [95, 95]},
+    {"id": "lighting", "name": "Lantern nook", "categories": ["lighting"], "position": [474, 247], "scale": 0.65, "z": 1, "size": [90, 90]},
+    {"id": "botanical", "name": "Garden corner", "categories": ["botanical", "floor"], "position": [54, 375], "scale": 0.8, "z": 1, "size": [105, 150]},
+    {"id": "rug", "name": "Hearth floor", "categories": ["rug"], "position": [270, 500], "scale": 1.6, "z": 0, "size": [360, 180]},
+    {"id": "cushion", "name": "Cozy corner", "categories": ["cushion", "floor"], "position": [437, 546], "scale": 0.8, "z": 1, "size": [115, 82]},
+    {"id": "floor", "name": "Little keepsake", "categories": ["floor", "cushion"], "position": [60, 550], "scale": 0.8, "z": 12, "size": [90, 90]},
+    {"id": "curtain_hook", "name": "Curtain hook", "categories": ["wall", "botanical"], "position": [150, 225], "scale": 0.7, "z": 1, "size": [80, 110]},
+    {"id": "sill_left", "name": "Window sill", "categories": ["shelf", "lighting", "floor"], "position": [205, 290], "scale": 0.6, "z": 1, "size": [78, 70]},
+    {"id": "sill_right", "name": "Moonlit sill", "categories": ["shelf", "lighting", "botanical"], "position": [340, 290], "scale": 0.6, "z": 1, "size": [78, 70]}
   ],
   "milestones": [
     {

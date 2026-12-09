@@ -63,7 +63,8 @@ func buy(id: String) -> Dictionary:
 	state.value.owned_decor.append(id)
 	return {"ok": true, "message": decor.name + " is yours to keep."}
 
-func place(slot_id: String, decor_id: String) -> Dictionary:
+# With move, a treasure already placed elsewhere moves here instead.
+func place(slot_id: String, decor_id: String, move: bool = false) -> Dictionary:
 	var slot := catalog.find_entry("slots", slot_id)
 	if slot.is_empty():
 		return {"ok": false, "message": "Unknown decoration nook."}
@@ -73,8 +74,9 @@ func place(slot_id: String, decor_id: String) -> Dictionary:
 	var decor := catalog.find_entry("decorations", decor_id)
 	if decor.is_empty() or decor_id not in state.value.owned_decor or decor.category not in slot.categories:
 		return {"ok": false, "message": "That treasure belongs in a different nook."}
-	for other in state.value.placements:
+	for other in state.value.placements.keys():
 		if state.value.placements[other] == decor_id and other != slot_id:
-			return {"ok": false, "message": "This treasure is already placed."}
+			if not move: return {"ok": false, "message": "This treasure is already placed."}
+			state.value.placements.erase(other)
 	state.value.placements[slot_id] = decor_id
 	return {"ok": true, "message": decor.name + " looks lovely here."}
