@@ -80,6 +80,8 @@ Current catalogue totals are 114 domain actions/163 core taps for collection, no
 
 ## Native rendering and packaged evidence
 
+**Any phone's shape, without a visible window:** `python tools/viewport_review.py s26-ultra` (or `moto-g`, `s26-ultra-fhd`, `short-16x9`, `WIDTHxHEIGHT`). Windows only. Review evidence, not a pass/fail test; limits in S26_ULTRA_REVIEW.md.
+
 `powershell -File tools/run_checks.ps1 -Render` runs the broader visual/input suites. The complete 0.1.12 rendered checkpoint passed with the initial 151-case touch test. The subsequent portrait/toggle additions have final 193-case headless/native/exported-Windows coverage, plus rerun 150 effects and 60 ambience UI checks. Do not describe that as a blanket rerun of the full rendered wrapper with 193 cases.
 
 | Native suite | Verified coverage |

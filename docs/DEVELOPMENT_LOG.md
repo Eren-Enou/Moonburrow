@@ -1,5 +1,10 @@
 # Development log
 
+## December 9, 2026 — S26 Ultra named the primary visual target
+
+- **`tools/viewport_review.py`**: the real app drawn at a phone's pixel size, in a window on a hidden Windows desktop; 21 screens plus measurements. The first version drew into a SubViewport, which softened panel borders and put a dark stripe through round markers. Comparing with a real Moto G capture exposed it; a real window matches the phone.
+- **Review** (S26_ULTRA_REVIEW.md): layout carries over; the gaps are the unread safe area and Keeper portraits enlarged 2.8×. Report only; no game change.
+
 ## December 9, 2026 — Adventure readiness: Button's approved tale, Keepers in tales, Hex's cauldron
 
 - **Keepers in tales** (`0eebdc0`): a `keeper` stage; the Keeper is kept as they were when chosen, so later edits or removal never break a memory. Options and tradeoffs: TALE_KEEPER_MEMORY.md.

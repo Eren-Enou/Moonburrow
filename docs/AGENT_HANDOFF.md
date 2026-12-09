@@ -20,6 +20,8 @@ The full `run_checks.ps1` passed at cc55915's content. New tests: tale_keeper_te
 4. Hex's practice cauldron; Velvet's guest portrait; the finds' icons and the three places ("On the phone" in ART_REVIEW_WANDERINGS.md).
 5. Screenshots of the table for the art workspace: `docs/art-review/button-table-phone-*.png` (BUTTON_ART_SPEC.md names them; they do not exist yet).
 
+**New primary visual target: Samsung Galaxy S26 Ultra** (1440×3120). S26_ULTRA_REVIEW.md has the findings and six recommendations, **none applied; wait for the developer's go-ahead**. Preview any phone's shape with `tools/viewport_review.py` (real rendering on a hidden desktop, no visible window; needs to run outside the command sandbox). Do not hardcode screen sizes in the game.
+
 **Art branch** (`bc04989`, B3h cosmetics): complete as a *review package*, not a drop-in, and waiting for the developer's cosmetic approval. The makeup library fits the live contract (ART_COORDINATION.md). The 12 missing IDs remain. Nothing was integrated.
 
 **Open, needing the developer:** the six table-art decisions (BUTTON_ART_SPEC.md §9); Button's added interface words (BUTTON_IMPLEMENTATION_NOTES.md); Cinder's optional treat and the five narratives (ADVENTURE_READINESS.md; by about December 16 for the freeze); B3h cosmetic approval; the 12 IDs; approval of the Wanderings paintings; the portable signing backup; a human playtest.
