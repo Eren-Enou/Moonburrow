@@ -91,6 +91,16 @@
       "mode": "RGBA",
       "sha256": "c581d3a3c035c5354863db6cf848bc7e80beda336bf0cc38c63be96e3f287c3a",
       "prompt_id": "b3_outfit_patchwork"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/noses_v2_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "e36ddd8d3a09add2db0abdf7d9c677980101759bf3c7a0f07cde8668a8b4e309",
+      "prompt_id": "b3_noses_v2",
+      "status": "targeted shared-nose revision, not yet selected"
     }
   ]
 }

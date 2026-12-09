@@ -1,0 +1,41 @@
+{
+  "suite": "unchanged tools/run_checks.ps1",
+  "passed": true,
+  "exit_code": 0,
+  "date": "2026-12-08",
+  "baseline": "a2d5b3c1708a77c20f6690e67ff050d501563237",
+  "isolation": "copied tracked inputs; custom host user directory; headless Dummy; no ADB",
+  "outcomes": [
+    "Ran 43 tests in 2.226s",
+    "OK",
+    "ATELIER ASSETS: 32 checks; 0 failures",
+    "ATELIER STATE: 44 checks; 0 failures",
+    "ATELIER UI: 19 checks; 0 failures",
+    "RESIDENT: 10 checks; 0 failures",
+    "KEEPER PORTRAIT: 192 checks; 0 failures; pilot only, no saved Keeper or human art approval",
+    "NATIVE ATELIER FIXTURES: 20 checks; 0 failures; byte-proven synthetic v1/v2 sources",
+    "KEEPER SKETCHBOOK: 80 checks; 0 failures; host evidence only, no phone/art acceptance",
+    "KEEPER PILOT V2: 375 checks; 0 failures; 39 parts, 70 layers; v1 parts still to redraw before a swap (14): rear_bob, rear_crop, rear_curls, front_swept, fringe_curl, midnight_lace, hearth_sweater, mosswild_collar, cat_ears, round_glasses, hoop_earrings, crescent_piercing, back_moss, back_prism",
+    "KEEPER COMPONENT PACKS: 29 checks; 0 failures",
+    "KEEPER INGEST: 9 checks; 0 failures",
+    "MOONBURROW TESTS: 44 checks, 0 failures",
+    "PROGRESSION: 0 failures; 114 actions including collection funding",
+    "SAVE/CONTENT SAFETY: 52 checks; 0 failures",
+    "ORIGINAL ANDROID SAVE: 11 checks; 0 failures; full physical-v1 oracle and preserved legacy fields",
+    "ASSET AUDIT: 0 failures; 46 painted assets; RGBA estimate 28.7 MiB (not measured GPU memory)",
+    "INPUT TEST: 0 failures; first loop via window mouse/touch events at 540x960",
+    "TOUCH SCROLL: 204 checks; 0 failures; four sizes, buttons/art/room/familiars/toggles, no accidental actions, ordinary jitter taps",
+    "AUDIO CHECK: 58 checks; 0 failures; two decoded loops, six cues, eight independent mix combinations, pause/resume and shutdown",
+    "AUDIO SAVE COMPATIBILITY: 22 checks; 0 failures; exact old-v1 retention, silent default, strict values, backup/future protection",
+    "BACK NAVIGATION: 6 checks; 0 failures; engine policy and app notification routing (physical key separately required)",
+    "LAUNCHER ICON REVIEW: 22 checks; 0 failures; rendered preview: false",
+    "PROCESS SAVE: written",
+    "PROCESS RESTORE: complete exact state restored in new Godot process",
+    "All requested Moonburrow checks and host Android safety tests passed without Godot error logs."
+  ],
+  "not_evidence_of": [
+    "Android runtime",
+    "new modular components",
+    "human art acceptance"
+  ]
+}

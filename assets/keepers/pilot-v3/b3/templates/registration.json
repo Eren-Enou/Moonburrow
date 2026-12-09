@@ -62,6 +62,6 @@
   "eye_registration": "source blue-gray iris pigment centroid; each eye uniformly scaled then translated to shared anchor",
   "face_policy": "every eye/brow/nose/mouth option shared across all three bases; no face-specific exclusions",
   "source_policy": "templates/components painted separately; concept portraits never decomposed",
-  "layers": 67,
+  "layers": 66,
   "parts": 27
 }

@@ -1,5 +1,7 @@
 # Direction B — stylized painterly character system
 
+**Superseded anatomical priority:** the subsequent feminine-first amendment makes broad/square masculine bases historical candidates. This B3 catalogue and its24 draws remain a reversible technical/art research checkpoint. The active revision is documented under `../b3f/`; do not scale this broad-jaw family. Preserve fashion/presentation freedom without gender locks.
+
 The developer's latest amendment supersedes semi-realistic Phase A anatomy as a production target. Phase A remains a reference for paint, mood, fashion, color and personality. B2 is historical research, not a mandate to reproduce realism. The subsequent customization-first clarification governs this pilot: interchangeability and the quality distribution of ordinary combinations take priority over beautiful predetermined portraits and catalogue size.
 
 ## Artistic target
@@ -30,3 +32,9 @@ The worktree still uses the shared baseline art contract; app code is not merged
 ## Review gate
 
 Stop before mass production and present stylization levels, the recommended style, genuine modular swaps, the complete seeded random sheet, small-size/context checks, actual validations, weaknesses and an effort estimate for the next bounded milestone. Passing tests is not artistic approval.
+
+## Isolated occlusion-order proposal for Claude
+
+This candidate moves front glasses, earrings and necklaces to order95, before foreground hair100. Glasses arms remain19; clips130 and horns120 remain above hair intentionally. The original pipeline bands140/145/150 put chains, rims and hoops over opaque locks. No renderer/schema change is required, but this is a **candidate-only contract deviation**, not an adopted application convention. Claude should review the actual shared-hair stress sheet before adopting it; preserve order95 in candidate reviews so results remain reproducible. Nothing changes the live catalogue or another worktree.
+
+Garment separation uses a source-derived jaw occlusion mask rather than a horizontal collar cut. Ear extraction and neck/chest masks are feathered. These are deterministic preparation of generated paintings, not replacement vector anatomy. Masks, source originals, parameters and the unchanged first24 sheet remain available. The same random recipes are rerendered after fit corrections; no component is hidden by resampling or a new exclusion rule.

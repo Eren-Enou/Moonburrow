@@ -1,0 +1,13 @@
+# B3 shared-parts checkpoint — superseded anatomy
+
+December8,2026. Dedicated art worktree/branch only. Shared baseline1beb8de; first source/deck checkpointa2d5b3c. Current Git commit records the complete historical B3 pack before the developer's feminine-first anatomical amendment. No live switch, app checkout change, production save access or Android control.
+
+Three bases,27 parts,66 active1024x1280 layers,512x640 copies; six concepts,ten generated component/template sources, source/mask/recipe provenance. Six actual review looks,22 controlled swaps,four expressions and all24 random draws seed2026120803. The first deck and final deck retain exactly equal recipes/colors; no aesthetic rejection or exclusions. Five empty/debris sublayers omitted, not selectable components. Every part supports all three bases.
+
+Actual checks: shared pack35 checks/zero failures; all56 recipes valid;194 source/hash/frame/grayscale/continuity assertions. Unchanged host regression suite passes in copied/custom-user-data fixture, including43 host safety tests. Full1024x1280 individual composites,512x640 logical sheet,128x160/84x106 previews, actual sanctuary frame and imported-texture CPU sheet. No GPU, exported APK, device or human acceptance claim. Source-loader warnings in Godot's editor review path are not proof of exported asset loading.
+
+Use index.html,review-overview.png,controlled-review.png,random-review.png and random-small.png. Raw first image and first catalog/manifest require the a2d5b3c asset bytes to reproduce; current shared filenames have revised pixels. They are retained for honest before/after comparison.
+
+Art judgement: rich hair and garments are promising; source-derived collar/ear occlusion improves fit. Faces remain flatter and more generic than the expressive concept. Narrow eyes, short hair and strong brows support alternative presentation. Hair UV stripe masks are visibly mechanical, lip colors from the broad UI random policy can look chalky or harsh, and ornate collars dominate some faces. This is not permission to mass-produce. The developer subsequently requests softer feminine faces, graceful necks, warm shading, visible noses and natural lips. Pursue that in a separate b3f revision; broad jaw remains historical.
+
+Replacement remains incomplete:20 shipped parts absent,13/16 app wardrobe looks need missing parts. See audit.json. Existing IDs/ownership/palettes/pattern names remain unchanged when reused; no data migration or broad replacement is authorized. Candidate order95 for jewelry before foreground hair is explicitly proposed in DIRECTION.md for Claude review; not silently adopted as an app contract.

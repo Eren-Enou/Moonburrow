@@ -1,0 +1,27 @@
+[
+  {
+    "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smile_detail.png",
+    "nonzero_pixels": 12,
+    "reason": "empty at shared contract sample after fit/clean; no component/recipe removed"
+  },
+  {
+    "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_calm_detail.png",
+    "nonzero_pixels": 65,
+    "reason": "empty at shared contract sample after fit/clean; no component/recipe removed"
+  },
+  {
+    "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smirk_detail.png",
+    "nonzero_pixels": 92,
+    "reason": "empty at shared contract sample after fit/clean; no component/recipe removed"
+  },
+  {
+    "file": "res://assets/keepers/pilot-v3/b3/hair/rear_crop_rear_secondary.png",
+    "nonzero_pixels": 0,
+    "reason": "empty at shared contract sample after fit/clean; no component/recipe removed"
+  },
+  {
+    "file": "res://assets/keepers/pilot-v3/b3/clothing/patchwork_cardigan_b3_back_color.png",
+    "nonzero_pixels": 62,
+    "reason": "empty at shared contract sample after fit/clean; no component/recipe removed"
+  }
+]
