@@ -1,5 +1,27 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9 — Keeper gallery and the new Wanderings art on Moto G (playtest 28–31)
+
+**Builds:** playtest 28 (source `b47c302`, SHA-256 `58ee0e0c…bf3d6d1c`), 29 (`cb41492`, `4937e2e1…8397b5bf`), 30 (see below) and 31 (`e3d4d72`, `104093a9…2ced5b85`, 74,555,171 bytes). Each has the permanent certificate and installed as a same-key update; the tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p28`–`p31` (ignored).
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance. The new paintings are integrated, not approved.**
+
+| Area | Result |
+|---|---|
+| Old Keeper draft without identity (Fresh, from playtest 27) | **Pass.** "Wren" recovers and saves; the record gains no identity until one is typed |
+| Identity fields | **Pass, after a fix.** On 28 the captions sat beside the fields and cut the placeholder; 29 stacks them. A title ("Lantern bearers") and pronouns ("any") typed with the on-screen keyboard are saved, shown under the name on the card, and kept by Duplicate |
+| **Interruption** | **Pass.** After a force-stop, both Keepers keep their titles and pronouns |
+| Gallery and viewer | **Pass, after a fix.** "View the gallery · 2 Keepers" and View open the full-screen viewer. On 28 it sat high with "n of N" off-centre; 29 centres the content. Next and Previous wrap; Edit this Keeper opens the editor |
+| **Scrolling from a thumbnail** | **Fail on 29, fixed in `1ff6cf3`.** A swipe that began on a portrait opened the viewer. On 31 the same swipe scrolls the sketchbook and opens nothing; a plain tap still opens the viewer |
+| **Mosswild, Moonwater, Starfall** (31, established profile) | **Pass.** The list thumbnails and the scenes show the new paintings, uncropped and untinted; every glimmer sits on its feature (door, pool, moon glade, sea-glass shore; frog lanterns, loom, hollow; comet tail, watch-stone, lilies) and the visitors stand on ground |
+| Find icon ("Two reflections") | **Pass.** The new pond icon reads cleanly over the dimmed scene, with no edge halo |
+| Log | No errors in the app's logcat (29: 86 lines; 31: last launch) |
+| Memory | PSS 241,293 KiB (28), 227,793 KiB (29), 235,835 KiB (31, after visiting all three places); single samples |
+
+**Playtest 30 is invalid; do not install it.** The build stages Git-tracked files only. 30 was built with the new `content/wanderings.json` edited in the working tree but the new image files not yet added to Git. Choosing a sanctuary showed a blank screen, and the log read "Invalid Wanderings content: Missing point icon…": the game refused the content rather than misusing it. The main app was untouched. 31 is the same work committed.
+
+**Not done on the phone:** the identity fields with a long title; the keyboard covering a field (seen, not fixed; KNOWN_ISSUES.md); the other seven new find icons (checked in a headless composite on dark and mid-tone ground).
+
 ## December 9 — Expressive Familiar Tales on Moto G (playtest 25–27)
 
 **Builds:** playtest 25 (source `f0a319c`, SHA-256 `6ce7dac0…46dfc648`), 26 (`5f7ac8f`, `31b3de25…cdd20e79`) and 27 (`33c8169`, `450baec9…3ab2637`). Each has the permanent certificate and installed as a same-key update. The tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p25`–`p27` (ignored).

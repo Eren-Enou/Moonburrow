@@ -43,7 +43,11 @@ Playtest 23 is from source 64eb52e: dye masks, the audit fixes, and the ×10 lar
 
 **Playtest 25–27** are from sources `f0a319c` (expressive Familiar Tales, Button's table), `5f7ac8f` ("Carry on" at the beginning; the tale rehearsal) and `33c8169` (the rehearsal continues until finished). Same certificate and build checks; each installed as a same-key update with the main save byte-equal and the QA app unchanged. The walks are in ANDROID_QA.md (Dec 9, Expressive Familiar Tales).
 
-**Playtest 27 is the one to playtest**, after the next build carries the afterword wording fix. Playtest 24 is superseded.
+**Playtest 28–31** are from sources `b47c302` (Keeper identity and gallery), `cb41492` (centred viewer, stacked identity fields), 30 (invalid, below) and `e3d4d72` (the thumbnail scroll fix `1ff6cf3`, plus the new Mosswild, Moonwater and Starfall paintings and eight find icons). Same certificate and build checks; each installed as a same-key update with the main save byte-equal and the QA app unchanged. 31: SHA-256 `104093a90115cea3dc68b451299be01cb05b91794829e4562f3ba5792ced5b85`, 74,555,171 bytes (the paintings add about 7 MB). The walks are in ANDROID_QA.md (Dec 9, Keeper gallery).
+
+**Playtest 30 (SHA-256 `4c84d201…5c670b8`) is invalid.** The build stages Git-tracked files only, and 30 carried the edited wanderings content without its untracked images, so the game refused the content. Add new assets to Git before building.
+
+**Playtest 31 is the one to playtest.** It carries the afterword wording fix, the gallery and the new art. Playtest 24–29 are superseded.
 
 Playtest 23: a second build of the same inputs had byte-identical contents and a different APK hash (RELEASE_PREPARATION.md §6). It was deleted after the comparison.
 

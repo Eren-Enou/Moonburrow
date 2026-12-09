@@ -89,7 +89,7 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - M10: playtest 24 on the phone (ANDROID_QA.md).
   - Still open in this goal:
     - M6 (identity profile, gallery, export) if time allows;
-    - M7: the developer's 3 environment paintings and 10 discovery illustrations, when they arrive;
+    - M7: the developer's paintings: 3 places and 8 of 10 find icons arrived Dec 9 and are integrated (provisional); `water_otherside` and `star_second_stone` remain;
     - M8: re-run the candidate check when Codex publishes;
     - more tales (Morel next).
 - [x] **Familiar Tales: expressive interactions and narrative presentation** (seventh /goal, Dec 9). Commits f0a319c, 5f7ac8f, 33c8169 and the checkpoint docs.
@@ -97,9 +97,11 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - Button's "A Place at the Table" is the reference tale, with **provisional** text and placeholder table art.
   - Hex and Velvet: proposals only (TALE_REVIEW_HEX_VELVET.md).
   - Validated headless (tale_expression_test 128, full suite) and walked on the phone by automated taps (playtest 25–27, ANDROID_QA.md). **No human evidence yet.**
-  - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; M7 identity and gallery (next).
+  - M7, Keeper identity and gallery (b47c302, cb41492, 1ff6cf3): optional title and pronouns, a full-screen viewer and gallery. Export not built (optional). keeper_gallery_test 40; walked on the phone (playtest 28–31). **No human evidence yet.**
+  - Art: the developer's inbox delivery is integrated as provisional (e3d4d72): Mosswild, Moonwater and Starfall paintings, five finale and three secret icons. Placement re-checked, phone-verified on playtest 31. Not approved.
+  - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; art approval, and the two missing secret icons; the keyboard covering Atelier fields.
 - [ ] **Next:**
-  - a human playtest with the next playtest build (PLAYTEST_GUIDE.md);
+  - a human playtest with playtest 31 (PLAYTEST_GUIDE.md);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);

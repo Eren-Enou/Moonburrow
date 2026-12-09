@@ -1,5 +1,14 @@
 # Development log
 
+## December 9, 2026 — Keeper gallery, identity details and the Wanderings paintings
+
+- **Identity** (`b47c302`): an optional title and pronouns for each Keeper, in the Name tab under "About them" ("only for you"). Trimmed, one line, 40 and 24 characters; empty fields are dropped. Saved as an optional `identity` on the Keeper record (still save v5). Duplicate keeps it; old drafts recover without it.
+- **Viewer and gallery** (`b47c302`, `cb41492`): a full-screen portrait in a gold mount, name, title, facts (pronouns, companion, hanging) and notes; Previous and Next wrap through every Keeper; Edit this Keeper. Opened from View, the thumbnail or "View the gallery". Export is not built.
+- **Touch** (`1ff6cf3`): the thumbnail opened on any release, so a scroll that began on a portrait opened the viewer (found on playtest 29). It is now a flat button, which the scroller cancels on a drag like every other button.
+- **Art** (`e3d4d72`): the developer's inbox delivery. Mosswild, Moonwater and Starfall have their own paintings instead of tinted crops; five finale icons and three secret icons replace reused decoration paintings. The icons' background-removal halo is recoloured by `tools/import_art_inbox.gd`. Every point and visitor in the three places was moved onto a matching feature. Provisional, not approved.
+- **Phone:** playtest 28–31 (ANDROID_QA.md). 30 was an invalid build: the build stages Git-tracked files only, and the new images were not yet added.
+- **Tests:** keeper_gallery_test (40 checks); touch_scroll_test covers the thumbnail (232). Full suite passes.
+
 ## December 9, 2026 — Familiar Tales: expressive interactions and narrative presentation
 
 - **Framework** (`f0a319c`), all in content/tales.json, still save v5:

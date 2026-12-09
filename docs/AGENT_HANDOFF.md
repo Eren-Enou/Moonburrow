@@ -1,6 +1,40 @@
 # Agent handoff — Moonburrow
 
-## Expressive Familiar Tales checkpoint — December 9, 2026 (latest)
+## Keeper gallery and Wanderings art checkpoint — December 9, 2026 (latest)
+
+**Branch** feat/keepers-atelier, all pushed:
+- b47c302: Keeper gallery and optional identity details;
+- cb41492: centred viewer, captions above the identity fields;
+- 1ff6cf3: a scroll that starts on a Keeper thumbnail no longer opens it;
+- e3d4d72: the developer's art inbox delivery (three places, eight find icons);
+- then these docs.
+
+The full `run_checks.ps1` passed at e3d4d72's content (new: keeper_gallery_test, 40 checks; touch_scroll_test now 232 with the thumbnail).
+
+**What exists (implemented and tested):**
+- optional Keeper identity: a title (40 characters) and pronouns (24), one line each, in the Name tab under "About them"; saved as `identity` on the Keeper record (save v5, optional; v4 documents carrying it are refused). Duplicate keeps it; old drafts recover;
+- the full-screen viewer and gallery: View on each card, the thumbnail (tap, not scroll), or "View the gallery · N Keepers"; Previous/Next wrap; Edit this Keeper;
+- export is **not** built (optional and subordinate in the goal);
+- Mosswild, Moonwater and Starfall use their own paintings; five finale icons and three secret icons are new (`assets/discoveries/`). Every point and visitor was re-placed on its painting. Provenance and hashes: ASSET_MANIFEST.md, "Wanderings paintings".
+
+**What is provisional (not approved):** all eleven paintings. The developer supplied them in `../Moonburrow-Art-Inbox` (outside Git, no prompts recorded). Two mappings are interpretive: the pond (`water_story`) shows one reflection, not two; the burrow door (`meadow_arrow`) has no carved arrow.
+
+**Phone (Moto G):**
+- Playtest 31 (`e3d4d72`, SHA-256 104093a9…2ced5b85) is installed. Playtest 30 is invalid (BUILD_VERIFICATION.md). The main app and QA24 are untouched; the main save was byte-equal at every install.
+- The playtest profiles hold test data: Fresh has two Keepers ("Wren", hanging, and "Wren (copy)", both titled "Lantern bearers"); Established and Tale rehearsal are as at the previous checkpoint. **Restart Fresh and Established from the chooser before a human session.**
+
+**Build note:** `BuildPlaytest` stages Git-tracked files only. `git add` new assets before building, or the build mixes new content with missing files (that is what made 30 invalid).
+
+**Open, needing the developer:**
+- art approval for the eleven paintings, and icons for `water_otherside` and `star_second_stone` (ART_REQUESTS.md);
+- everything under the previous checkpoints (Button's narrative and table art, the Hex and Velvet proposals, signing backup, makeup approval, a human playtest).
+
+**Next for an agent:**
+1. The on-screen keyboard covers Atelier text fields (KNOWN_ISSUES.md): scroll the focused field into view.
+2. Integrate art and narrative as they arrive; re-run the candidate check when Codex publishes.
+3. Keep scope small before the Dec 20 freeze.
+
+## Expressive Familiar Tales checkpoint — December 9, 2026
 
 **Branch** feat/keepers-atelier, all pushed:
 - f0a319c: the expressive tale framework and Button's reference tale;

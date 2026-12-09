@@ -1,5 +1,9 @@
 # Known issues, limits and open gates
 
+- **The on-screen keyboard can cover the Atelier's text fields.** Seen on the phone with the identity fields (playtest 28–29): the page does not scroll the focused field into view. Name and Notes probably behave the same (not checked). Typing still works; the field shows again when the keyboard closes.
+- **Keeper identity is free text, only for the player.** No pronoun list, no use in other text, no length beyond 40/24 characters. **There is no export** of a Keeper portrait (optional in the goal; not built).
+- **The Wanderings paintings (Dec 9) are integrated, not approved.** Mosswild, Moonwater, Starfall and eight find icons came from the developer's art inbox with no recorded prompts (ASSET_MANIFEST.md). `water_otherside` and `star_second_stone` still use stand-in icons. The pond icon shows one reflection where the text speaks of two.
+- **Playtest builds stage Git-tracked files only.** New assets must be added to Git before `BuildPlaytest`, or the build mixes content with missing files (playtest 30). The game then refuses the content and shows a blank screen.
 - **Familiar Tales (Dec 9) are verified headless, and Button's rebuilt tale was played end to end on the phone by automated taps** (playtest 25–27: conversation, interruption, arrangement and its restoration, ending, memory, afterwords; ANDROID_QA.md). No human has judged the writing, pacing or enjoyment.
 - **Button's new text and the table art are provisional placeholders** written and drawn by Claude (`"status": "provisional…"` in content/tales.json; assets/tales/placeholder/README.md). The developer's narrative and approved art replace them. On the midnight cloth, the placeholder moon pot is hard to see.
 - **Hex's and Velvet's tales are unchanged.** Proposals only, in TALE_REVIEW_HEX_VELVET.md, awaiting the developer.

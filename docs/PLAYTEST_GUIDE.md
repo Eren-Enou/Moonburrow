@@ -63,6 +63,13 @@ Write down what happens, not what you think it means. These questions are prompt
 
 For a quick look at the table without playing up to it, the chooser's **Tale rehearsal · Button's table** opens a copy of the established sanctuary with Button's tale at the table. It continues until the tale is finished, then begins again. Use the real sanctuaries for a human session.
 
+**Keepers' gallery and details** (playtest 28+)
+- Do they find "About them" in the Name tab? Do they fill in a title or pronouns, or skip it? Does "only for you" reassure them?
+- Do they open a portrait full screen, and page through with Next? Does the gallery feel like a collection worth looking at?
+- Does the keyboard hide what they are typing? (Known; note how much it bothers them.)
+
+**The new places** (playtest 31): do Mosswild, Moonwater and Starfall feel like different places now? Do the glimmers sit where they would expect to look?
+
 **Established sanctuary**
 - Does the migration feel like *their* sanctuary continuing, or like a new game?
 - Which new thing do they find first: ideas, wanderings, the journal, the Atelier or Decor?
@@ -78,11 +85,12 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 ## Known limitations of this build
 
 - Keeper portraits use the Pilot v1 placeholder components. The painted Pilot v3 art is still in review on the art branch, and wardrobe "looks" are combinations of existing components, not new painted clothing.
-- The Mosswild, Moonwater and Starfall scenes are crops of other paintings; the five island-story finds use decoration icons (ART_REQUESTS.md).
+- Mosswild, Moonwater and Starfall have their own paintings, and eight finds have their own icons (playtest 31); all are provisional. Two secret finds still use decoration icons (ART_REQUESTS.md).
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 27 (or the next build) is the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
+- **Playtest 31 is the build for a human session.** It adds the Keeper gallery and details and the new Wanderings paintings to playtest 27. Do not install playtest 30 (an invalid build).
+- Earlier: **Playtest 27 was the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
 - Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 
 ## Earlier: the 0.1.8 Windows alpha playtest (historical)
