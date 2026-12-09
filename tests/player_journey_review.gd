@@ -224,6 +224,26 @@ func play_tales(help: bool) -> void:
 					tap(app.tales_view.advance.bind(id, str(app.tales.offerings_ready(id).front())))
 					tap(app.close_overlay)
 					moved = true
+				"conversation":
+					# Through the dialog's own buttons: each beat, the first answer.
+					tap(app.tales_view.open.bind(id))
+					var beat_guard := 0
+					while app.tales.stage(id) == stage and beat_guard < 20:
+						beat_guard += 1
+						var index: int = app.tales.resume_beat(id)
+						var beat: Dictionary = stage.beats[mini(index, stage.beats.size() - 1)]
+						if index < stage.beats.size() and beat.has("options"): tap(app.tales_view.answer_beat.bind(id, index, str(beat.options[0].id)))
+						else: tap(app.tales_view.converse.bind(id, stage.beats.size(), []))
+					tap(app.close_overlay)
+					moved = true
+				"arrange":
+					# One change of mind, then done: a player who looks around.
+					tap(app.tales_view.open.bind(id))
+					var category: Dictionary = MoonTales.scene_def(str(stage.scene)).categories[0]
+					tap(app.tales_view.choose_part.bind(id, str(category.id), str(category.options[1].id), ""))
+					tap(app.tales_view.advance.bind(id, ""))
+					tap(app.close_overlay)
+					moved = true
 				"choose", "talk":
 					for option in stage.get("options", [{"id": ""}]):
 						tap(app.tales_view.open.bind(id))

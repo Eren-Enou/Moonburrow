@@ -70,12 +70,12 @@ func mentions(errors: PackedStringArray, text: String) -> bool:
 
 func validator_checks() -> void:
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].id = d.tales[0].id), "Duplicate tale"), "Duplicate tale ids are caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[0].need = 9), "can never finish"), "A gather stage asking for more than it lists is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[1].need = 9), "can never finish"), "A gather stage asking for more than it lists is caught")
 	check(mentions(broken(func(d: Dictionary) -> void:
 		for option in d.tales[1].stages[1].options: option.advance = false), "can never finish"), "A choice with no way forward is caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[1].offerings = ["moon_cake"]), "unknown offering"), "Unknown offerings are caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[3].offerings = ["moon_cake"]), "unknown offering"), "Unknown offerings are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0].ids = ["nowhere"]), "unknown find"), "Unknown finds are caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[0].conditions[0].kind = "dance"), "unknown condition kind"), "Unknown condition kinds are caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[1].conditions[0].kind = "dance"), "unknown condition kind"), "Unknown condition kinds are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[2].id = d.tales[0].stages[0].id), "duplicate stage id"), "Duplicate stage ids are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].reward.palette = d.tales[2].reward.palette), "already another tale"), "The same reward from two tales is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].reward.note = "button_sweeping"), "another source"), "A note that a find already gives is caught")
@@ -87,21 +87,23 @@ func validator_checks() -> void:
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[0].go = "Moon"), "unknown go destination"), "Unknown guidance destinations are caught")
 
 func button_checks() -> void:
-	var world := fresh(["button"])
+	var world := fresh([])
 	var state: MoonState = world.state
 	var tales: MoonTales = world.tales
-	check(tales.status("button_table") == "waiting", "Button's tale waits for a second friend")
-	state.value.familiars.append("morel")
-	check(tales.status("button_table") == "available" and tales.talk_for("button") == "button_table", "With two friends, Button has something to ask")
+	check(tales.status("button_table") == "waiting", "Button's tale waits for Button")
+	state.value.familiars.append("button")
+	check(tales.status("button_table") == "available" and tales.talk_for("button") == "button_table", "Button alone is enough: no second friend is required")
 	check(not tales.advance("button_table").ok, "Nothing continues before the tale begins")
 	var begun := tales.start("button_table")
-	check(begun.ok and tales.active("button_table") and tales.stage("button_table").id == "a_place", "Beginning the tale opens its first part")
+	check(begun.ok and tales.active("button_table") and tales.stage("button_table").id == "invitation", "Beginning the tale opens Button's conversation")
 	check(not tales.start("button_table").ok, "A tale begins once")
+	check(tales.answer("button_table", "table_for", "tea").ok and tales.advance("button_table").ok and tales.stage("button_table").id == "a_place", "Answering and carrying on reaches the first gathering")
 	check(not tales.ready("button_table") and not tales.advance("button_table").ok, "An empty room is not ready, and saying so is gentle")
 	state.value.owned_decor = ["patchwork_rug"]
 	state.value.placements["rug"] = "patchwork_rug"
 	check(tales.met_count("button_table") == 2 and tales.ready("button_table"), "One Hearth rug answers two ideas at once")
-	check(tales.advance("button_table").ok and tales.stage("button_table").id == "on_the_table", "Continuing moves to the next part")
+	check(tales.advance("button_table").ok and tales.stage("button_table").id == "the_table", "Continuing moves to setting the table")
+	check(tales.advance("button_table").ok and tales.stage("button_table").id == "on_the_table", "Any arrangement, even untouched, moves on")
 	check(not tales.ready("button_table") and tales.suggestion().is_empty(), "With nothing brewed, there is nothing to hand over yet")
 	state.value.offerings["ember_truffle"] = 2
 	check(tales.offerings_ready("button_table") == ["ember_truffle"], "Any listed treat will do")
@@ -110,8 +112,8 @@ func button_checks() -> void:
 	check(tales.stage("button_table").type == "choose" and tales.talk_for("button") == "button_table", "A choice is a conversation with Button")
 	var end := tales.advance("button_table", "window")
 	check(end.ok and end.finished and tales.done("button_table") and not tales.active("button_table"), "Choosing a seat finishes the tale")
-	check(Array(end.lines).any(func(line: String) -> bool: return line.contains("Button and Morel")), "The ending names everyone who lives here")
-	check(tales.record().done.button_table.picks == {"seats": "window"}, "The finished record keeps the choice")
+	check(Array(end.lines).any(func(line: String) -> bool: return line.contains("You sit by the moon window")), "The ending says where you sat")
+	check(tales.record().done.button_table.picks == {"table_for": "tea", "seats": "window"}, "The finished record keeps both choices")
 	check("button_supper" in state.value.wander.notes and MoonSanctuary.new(state).available("supper_lamps"), "Button's tale gives a story and a light")
 	var notes: int = state.value.wander.notes.size()
 	check(not tales.advance("button_table", "window").ok and not tales.start("button_table").ok and state.value.wander.notes.size() == notes, "A finished tale gives nothing twice")

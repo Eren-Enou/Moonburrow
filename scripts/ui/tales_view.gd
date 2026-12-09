@@ -11,6 +11,10 @@ var domain: MoonTales
 # them again is ordinary conversation. Not saved: the offer stays in the
 # journal for whenever they feel like it.
 var declined: Array = []
+# Afterwords already said this session, and taps per familiar (an afterword
+# comes now and then, not on every tap).
+var said := {}
+var taps := {}
 
 func _init(host, tales: MoonTales) -> void:
 	app = host
@@ -61,10 +65,14 @@ func card(item: Dictionary) -> void:
 			text.add_child(MoonUI.label(item.offer, 18, Color("d8cce4")))
 			add_button(box, "Hear %s out" % familiar(item).name, open.bind(item.id), "TaleBegin_" + item.id)
 		"done":
-			text.add_child(MoonUI.label(str(item.ending.back()).format({"friends": domain.friends_phrase()}), 18, Color("d8cce4")))
+			text.add_child(MoonUI.label(str(domain.say(item.id, item.ending).back()), 18, Color("d8cce4")))
 			var kept := MoonUI.label("Yours to keep: " + kept_text(item), 17, Color("e7a3c0"))
 			kept.name = "TaleKept_" + item.id
 			box.add_child(kept)
+			var again := MoonUI.button("Remember it", remember.bind(item.id))
+			again.name = "TaleMemory_" + item.id
+			again.add_theme_font_size_override("font_size", 18)
+			box.add_child(again)
 		"active":
 			var current := domain.stage(item.id)
 			text.add_child(MoonUI.label("Part %d of %d · %s" % [domain.stage_number(item.id), item.stages.size(), current.title], 18, Color("d8cce4")))
@@ -94,9 +102,12 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 			if ready.is_empty():
 				box.add_child(MoonUI.label(str(current.get("hint", "")), 17, Color("bfb0cc")))
 				guide(box, item, current)
-		"choose", "talk":
+		"choose", "talk", "conversation":
 			add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
 			if current.has("hint"): box.add_child(MoonUI.label(str(current.hint), 17, Color("bfb0cc")))
+		"arrange":
+			box.add_child(picture(item.id, str(current.scene), 170))
+			add_button(box, str(current.title), open.bind(item.id), "TaleArrange_" + item.id)
 
 func guide(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
 	if not current.has("go"): return
@@ -131,17 +142,37 @@ func open(id: String) -> void:
 		"available": offer(item)
 		"active":
 			var current := domain.stage(id)
-			if current.type == "choose": choose(item, current)
-			elif current.type == "talk": talk(item, current)
-			else: app.show_page("Journal")
+			match str(current.type):
+				"choose": choose(item, current)
+				"talk": talk(item, current)
+				"conversation": converse(id, domain.resume_beat(id))
+				"arrange": arrange(id)
+				_: app.show_page("Journal")
 
-func scene(item: Dictionary, footer: String, footer_action: Callable = Callable()) -> VBoxContainer:
+func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
 	var box: VBoxContainer = app.moment(app.dialog(item.name, footer, footer_action))
 	box.name = "TaleDialog"
 	var holder := CenterContainer.new()
 	box.add_child(holder)
-	holder.add_child(MoonUI.image(familiar(item).portrait, Vector2(190, 206)))
+	holder.add_child(MoonUI.image(familiar(item).portrait, Vector2(portrait_height * 0.92, portrait_height)))
 	return box
+
+# An illustration: a picture file, or a tale's arranged scene, drawn layer
+# by layer (every layer shares one frame, so they line up by themselves).
+func picture(id: String, scene_id: String, height: float, path: String = "") -> Control:
+	var frame := Control.new()
+	frame.name = "TaleScene_" + (scene_id if path.is_empty() else "picture")
+	frame.custom_minimum_size = Vector2(0, height)
+	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var layers: Array = [{"art": path, "tint": Color.WHITE}] if not path.is_empty() else domain.scene_layers(id, scene_id)
+	for layer in layers:
+		var image := MoonUI.image(str(layer.art), Vector2.ZERO)
+		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		image.modulate = layer.tint
+		image.set_meta("art", layer.art)
+		frame.add_child(image)
+	return frame
 
 func lines(box: VBoxContainer, text: Array) -> void:
 	for line in text:
@@ -151,7 +182,7 @@ func lines(box: VBoxContainer, text: Array) -> void:
 
 func offer(item: Dictionary) -> void:
 	var box := scene(item, "Not now", decline.bind(item.familiar))
-	lines(box, item.opening)
+	lines(box, domain.say(item.id, item.opening))
 	add_button(box, str(item.accept), begin.bind(item.id), "TaleAccept_" + item.id)
 
 func decline(familiar_id: String) -> void:
@@ -182,11 +213,13 @@ func back_to_journal() -> void:
 
 func talk(item: Dictionary, current: Dictionary) -> void:
 	var box := scene(item, "Not now")
+	if current.has("picture"): box.add_child(picture(item.id, "", 220, str(current.picture)))
 	lines(box, [current.title])
 	add_button(box, "Listen", advance.bind(item.id, ""), "TaleListen_" + item.id)
 
 func choose(item: Dictionary, current: Dictionary, reply: String = "") -> void:
 	var box := scene(item, "Not now")
+	if current.has("picture"): box.add_child(picture(item.id, "", 220, str(current.picture)))
 	lines(box, [current.prompt])
 	if not reply.is_empty():
 		var answer := MoonUI.label(reply, 20, Color("e7a3c0"))
@@ -194,6 +227,130 @@ func choose(item: Dictionary, current: Dictionary, reply: String = "") -> void:
 		box.add_child(answer)
 	for option in current.options:
 		add_button(box, str(option.text), pick.bind(item.id, str(option.id)), "TaleOption_%s_%s" % [item.id, option.id])
+
+# A conversation, one beat at a time: lines, and sometimes a question.
+# Every answer moves it on and is saved at once, so leaving mid-way loses
+# nothing; it picks up after the last answer given.
+func converse(id: String, index: int, reply: Array = []) -> void:
+	var item := domain.tale(id)
+	var current := domain.stage(id)
+	var beats: Array = current.get("beats", [])
+	if index >= beats.size():
+		advance(id, "")
+		return
+	var beat: Dictionary = beats[index]
+	var box := scene(item, "Not now")
+	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
+	for line in reply:
+		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
+		answer.name = "TaleReply"
+		box.add_child(answer)
+	lines(box, domain.say(id, beat.get("lines", [])))
+	if beat.has("options"):
+		var ask := MoonUI.label(str(domain.format_line(id, str(beat.ask))), 21, MoonUI.GOLD)
+		ask.name = "TaleAsk"
+		box.add_child(ask)
+		for option in beat.options:
+			add_button(box, str(option.text), answer_beat.bind(id, index, str(option.id)), "TaleAnswer_%s_%s_%s" % [id, beat.id, option.id])
+	else:
+		add_button(box, "Carry on", converse.bind(id, index + 1, []), "TaleBeatNext_" + id)
+
+func answer_beat(id: String, index: int, option_id: String) -> void:
+	var beat: Dictionary = domain.stage(id).beats[index]
+	var result := domain.answer(id, str(beat.id), option_id)
+	if not result.ok:
+		app.toast.text = result.message
+		return
+	app.store.save(app.state)
+	converse(id, index + 1, result.lines)
+
+# Arranging a scene with the familiar: every category at once, the picture
+# redrawn after each choice, and the familiar's reaction. Each choice is
+# saved as it is made. There is no score and no wrong arrangement.
+func arrange(id: String, reaction: String = "") -> void:
+	var item := domain.tale(id)
+	var current := domain.stage(id)
+	var scene_data := MoonTales.scene_def(str(current.scene))
+	var box := scene(item, "Not now", Callable(), 120)
+	if reaction.is_empty(): lines(box, [domain.format_line(id, str(current.prompt))])
+	box.add_child(picture(id, scene_data.id, 250))
+	if not reaction.is_empty():
+		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
+		said_line.name = "TaleReaction"
+		box.add_child(said_line)
+	var chosen := domain.selection(id, scene_data.id)
+	for category in scene_data.categories:
+		box.add_child(MoonUI.label(str(category.name), 22, MoonUI.GOLD))
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.name = "TaleSceneOptions_" + category.id
+		box.add_child(grid)
+		for option in category.options:
+			var choice := MoonUI.button(("✓ " if chosen[category.id].option == option.id else "") + str(option.name), choose_part.bind(id, str(category.id), str(option.id), ""), app.store.writable)
+			choice.name = "TaleSceneOption_%s_%s" % [category.id, option.id]
+			choice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			choice.add_theme_font_size_override("font_size", 17)
+			choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			grid.add_child(choice)
+		if category.has("colors"):
+			var colours := GridContainer.new()
+			colours.columns = 4
+			box.add_child(colours)
+			for entry in category.colors:
+				var swatch := MoonUI.button(("✓ " if chosen[category.id].color == entry.id else "") + str(entry.name), choose_part.bind(id, str(category.id), str(chosen[category.id].option), str(entry.id)), app.store.writable)
+				swatch.name = "TaleSceneColour_%s_%s" % [category.id, entry.id]
+				swatch.add_theme_font_size_override("font_size", 16)
+				swatch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var chip := ColorRect.new()
+				chip.color = Color(entry.rgba[0], entry.rgba[1], entry.rgba[2])
+				chip.custom_minimum_size = Vector2(0, 6)
+				chip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+				chip.offset_top = -10
+				chip.offset_bottom = -4
+				chip.offset_left = 10
+				chip.offset_right = -10
+				chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				swatch.add_child(chip)
+				colours.add_child(swatch)
+	add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+
+func choose_part(id: String, category_id: String, option_id: String, color_id: String) -> void:
+	var result := domain.arrange(id, category_id, option_id, color_id)
+	if not result.ok:
+		app.toast.text = result.message
+		return
+	app.store.save(app.state)
+	app.audio.play_cue("tap")
+	arrange(id, str(result.reaction))
+
+# A finished tale, remembered: the scene as it was arranged, what the player
+# chose, and how it ended. Nothing is given again and nothing changes.
+func remember(id: String) -> void:
+	var item := domain.tale(id)
+	var memory := domain.memory(id)
+	if memory.is_empty(): return
+	var box := scene(item, "Close", Callable(), 150)
+	box.get_parent().name = "TaleMemory"
+	if not str(memory.scene).is_empty(): box.add_child(picture(id, str(memory.scene), 250))
+	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+	for line in memory.lines:
+		var remembered := MoonUI.label(str(line), 21, MoonUI.GOLD)
+		remembered.name = "TaleRemembered"
+		box.add_child(remembered)
+	for line in memory.ending:
+		box.add_child(MoonUI.label(str(line), 19, Color("d8cce4")))
+
+# Now and then (every third tap), a familiar mentions a finished tale. Each
+# line once per session; a story about to be told comes first.
+func afterword(familiar_id: String) -> String:
+	if app.companions.content(familiar_id) and not app.companions.note_known(familiar_id): return ""
+	taps[familiar_id] = int(taps.get(familiar_id, 0)) + 1
+	if int(taps[familiar_id]) % 3 != 2: return ""
+	for line in domain.afterwords(familiar_id):
+		if not said.has(line):
+			said[line] = true
+			return line
+	return ""
 
 func pick(id: String, option_id: String) -> void:
 	var result := domain.advance(id, option_id)
@@ -220,6 +377,8 @@ func show_result(id: String, result: Dictionary) -> void:
 	var box := scene(item, "Back to the journal" if app.page == "Journal" else "Carry on", back_to_journal if app.page == "Journal" else Callable())
 	lines(box, result.lines)
 	if finished:
+		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
+		elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
 		for line in result.rewards:
 			var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 			reward.name = "TaleReward"
@@ -238,7 +397,7 @@ func show_result(id: String, result: Dictionary) -> void:
 		var step := MoonUI.label("Next: " + str(next.title), 21, MoonUI.GOLD)
 		step.name = "TaleNextStep"
 		box.add_child(step)
-		if next.type in ["choose", "talk"]:
+		if next.type in ["choose", "talk", "conversation", "arrange"]:
 			add_button(box, "Carry on talking", open.bind(id), "TaleOnward_" + id)
 		elif next.has("hint"):
 			box.add_child(MoonUI.label(str(next.hint), 18, Color("d8cce4")))

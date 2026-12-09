@@ -135,6 +135,8 @@ func run() -> void:
 			await check_drag(rabbit,"familiar portrait %s" % dimensions)
 			app.scroll.ensure_control_visible(rabbit)
 			await settle()
+			# An ordinary tap: any tale offer was set aside ("Not now") this session.
+			app.tales_view.declined = app.state.value.familiars.duplicate()
 			await swipe(rabbit.get_global_rect().get_center(),Vector2(2,-2))
 			check(not app.status.is_empty() and app.content.find_child("SpeechBubble",true,false) != null,"ordinary familiar tap responds %s" % dimensions)
 		await reset_page("Home")

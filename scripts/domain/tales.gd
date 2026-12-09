@@ -14,7 +14,10 @@ var state: MoonState
 var catalog: MoonCatalog
 var journal: MoonJournal
 
-const STAGE_TYPES := ["talk", "gather", "give", "choose"]
+const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange"]
+# What a conditional line may test (TALE_AUTHORING.md, "Lines").
+const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done"]
+const PLACEHOLDER := "\\{(choice|scene):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
 # Conditions only tales use. Every Moon Journal idea kind works too.
 const TALE_KINDS := ["familiar", "found", "keeper_changed", "tale"]
 const DESTINATIONS := ["Home", "Wander", "Craft", "Decor", "Atelier", "Grimoire", "Journal", "Collections"]
@@ -129,7 +132,7 @@ func ready(id: String) -> bool:
 		"talk": return true
 		"gather": return met_count(id) >= int(current.need)
 		"give": return not offerings_ready(id).is_empty()
-		"choose": return true
+		"choose", "conversation", "arrange": return true
 	return false
 
 # --- Progress ------------------------------------------------------------
@@ -142,7 +145,7 @@ func start(id: String) -> Dictionary:
 	var item := tale(id)
 	record().active[id] = {"stage": "", "picks": {}}
 	enter(id, item.stages[0])
-	return {"ok": true, "message": item.name + " — begun.", "lines": item.opening}
+	return {"ok": true, "message": item.name + " — begun.", "lines": say(id, item.opening)}
 
 func enter(id: String, entry: Dictionary) -> void:
 	var progress: Dictionary = record().active[id]
@@ -165,22 +168,32 @@ func advance(id: String, choice: String = "") -> Dictionary:
 	match str(current.type):
 		"gather":
 			if not ready(id): return {"ok": false, "message": "Not quite yet. Any %d of these will do." % int(current.need)}
-			lines = current.get("lines", [])
+			lines = say(id, current.get("lines", []))
 		"give":
 			var offering := choice if not choice.is_empty() else str(offerings_ready(id).front() if not offerings_ready(id).is_empty() else "")
 			if offering not in current.offerings: return {"ok": false, "message": "That is not something this tale is waiting for."}
 			if int(state.value.offerings.get(offering, 0)) < 1: return {"ok": false, "message": "Brew a %s in Craft first." % catalog.find_entry("recipes", offering).name}
 			state.value.offerings[offering] = int(state.value.offerings[offering]) - 1
-			lines = current.get("lines", [])
+			lines = say(id, current.get("lines", []))
 		"choose":
 			var option := option_of(current, choice)
 			if option.is_empty(): return {"ok": false, "message": "Choose one of the ideas."}
-			lines = [option.reply]
 			if not option.get("advance", true):
-				return {"ok": true, "changed": false, "advanced": false, "lines": lines, "message": option.reply}
+				lines = say(id, as_lines(option.reply))
+				return {"ok": true, "changed": false, "advanced": false, "lines": lines, "message": " ".join(lines)}
 			record().active[id].picks[current.id] = option.id
-		"talk":
-			lines = current.get("lines", [])
+			lines = say(id, as_lines(option.reply))
+		"talk", "conversation":
+			# A conversation's beats and answers were shown (and saved) as they
+			# happened; continuing only says its closing lines, if any.
+			lines = say(id, current.get("lines", []))
+		"arrange":
+			# Whatever is chosen is right. Untouched categories keep their
+			# defaults, which are saved now so the memory shows them.
+			var chosen := selection(id, str(current.scene))
+			record().active[id]["scenes"] = record().active[id].get("scenes", {})
+			record().active[id].scenes[str(current.scene)] = chosen
+			lines = say(id, current.get("lines", []))
 	var index: int = item.stages.find(current)
 	if index + 1 < item.stages.size():
 		enter(id, item.stages[index + 1])
@@ -197,8 +210,14 @@ static func option_of(entry: Dictionary, option_id: String) -> Dictionary:
 func finish(id: String, lines: Array) -> Dictionary:
 	var item := tale(id)
 	var picks: Dictionary = record().active[id].picks.duplicate()
+	var scenes: Dictionary = record().active[id].get("scenes", {}).duplicate(true)
+	# A scene the ending shows but the player never arranged (a tale begun
+	# before the scene existed) is kept with its defaults.
+	var shown_scene := str(item.get("ending_scene", ""))
+	if not shown_scene.is_empty() and not scenes.has(shown_scene): scenes[shown_scene] = selection(id, shown_scene)
 	record().active.erase(id)
 	record().done[id] = {"picks": picks}
+	if not scenes.is_empty(): record().done[id]["scenes"] = scenes
 	var gained := PackedStringArray()
 	var reward: Dictionary = item.get("reward", {})
 	var palette := str(reward.get("palette", ""))
@@ -213,13 +232,218 @@ func finish(id: String, lines: Array) -> Dictionary:
 	if not note.is_empty() and note not in state.value.wander.notes:
 		state.value.wander.notes.append(note)
 		gained.append("Something new about %s, in the Grimoire" % catalog.find_entry("familiars", item.familiar).name)
-	var ending: Array = item.ending.map(func(line: String) -> String: return line.format({"friends": friends_phrase()}))
+	var ending := say(id, item.ending)
 	return {"ok": true, "changed": true, "advanced": true, "finished": true, "lines": lines + ending, "rewards": gained, "message": item.name + " — finished.", "cue": "discovery"}
 
 func friends_phrase() -> String:
 	var names: Array = state.value.familiars.map(func(familiar_id: String) -> String: return str(catalog.find_entry("familiars", familiar_id).name))
 	if names.size() <= 1: return "".join(names)
 	return ", ".join(names.slice(0, names.size() - 1)) + " and " + str(names.back())
+
+func others_phrase(familiar_id: String) -> String:
+	var names: Array = state.value.familiars.filter(func(other: String) -> bool: return other != familiar_id).map(func(other: String) -> String: return str(catalog.find_entry("familiars", other).name))
+	if names.size() <= 1: return "".join(names)
+	return ", ".join(names.slice(0, names.size() - 1)) + " and " + str(names.back())
+
+# --- Lines ---------------------------------------------------------------
+# A line is text, or {"text": ..., "if": test}. A conditional line is said
+# only when its test holds, so a tale can mention who lives here, what the
+# player chose earlier and how they arranged a scene, without branching.
+
+static func as_lines(value: Variant) -> Array:
+	return value if value is Array else [value]
+
+static func line_text(line: Variant) -> String:
+	return str(line.get("text", "")) if line is Dictionary else str(line)
+
+# The choices made in this tale so far (begun or finished).
+func picks_of(id: String) -> Dictionary:
+	if active(id): return record().active[id].get("picks", {})
+	if done(id): return record().done[id].get("picks", {})
+	return {}
+
+func line_holds(id: String, test: Dictionary) -> bool:
+	var subject := str(test.get("tale", id))
+	if test.has("home"): return str(test.home) in state.value.familiars
+	if test.has("away"): return str(test.away) not in state.value.familiars
+	if test.has("tale_done"): return done(str(test.tale_done))
+	var wanted: Array = as_lines(test.get("is", []))
+	if test.has("choice"): return str(picks_of(subject).get(str(test.choice), "")) in wanted
+	if test.has("scene"):
+		if not active(subject) and not done(subject): return false
+		return str(selection(subject, str(test.scene)).get(str(test.get("category", "")), {}).get("option", "")) in wanted
+	return false
+
+# The lines that hold now, with their placeholders filled in.
+func say(id: String, lines: Array) -> Array:
+	var result: Array = []
+	for line in lines:
+		if line is Dictionary and line.has("if") and not line_holds(id, line["if"]): continue
+		result.append(format_line(id, line_text(line)))
+	return result
+
+# {friends}: everyone who lives here; {others}: everyone but this tale's
+# familiar; {choice:ID}: the word for what the player chose; {scene:ID.CAT}:
+# the word for what they put in that part of a scene.
+func format_line(id: String, text: String) -> String:
+	var item := tale(id)
+	text = text.replace("{friends}", friends_phrase()).replace("{others}", others_phrase(str(item.get("familiar", ""))))
+	var pattern := RegEx.create_from_string(PLACEHOLDER)
+	for found in pattern.search_all(text):
+		var word := ""
+		if found.get_string(1) == "choice":
+			var option := option_of(choice_entry(item, found.get_string(2)), str(picks_of(id).get(found.get_string(2), "")))
+			word = str(option.get("word", option.get("text", "")))
+		else:
+			var scene_id := found.get_string(2)
+			var category := found.get_string(3)
+			var option := scene_option(scene_def(scene_id), category, str(selection(id, scene_id).get(category, {}).get("option", "")))
+			word = str(option.get("word", str(option.get("name", "")).to_lower()))
+		text = text.replace(found.get_string(), word)
+	return text
+
+# Where a choice lives: a choose stage, or an asking beat of a conversation.
+static func choice_entry(item: Dictionary, choice_id: String) -> Dictionary:
+	for entry in item.get("stages", []):
+		if entry.get("id") == choice_id and entry.get("type") == "choose": return entry
+		for beat in entry.get("beats", []):
+			if beat.get("id") == choice_id and beat.has("options"): return beat
+	return {}
+
+static func choice_ids(item: Dictionary) -> Array:
+	var result: Array = []
+	for entry in item.get("stages", []):
+		if entry.get("type") == "choose": result.append(entry.get("id"))
+		for beat in entry.get("beats", []):
+			if beat.has("options"): result.append(beat.get("id"))
+	return result
+
+# --- Conversations -------------------------------------------------------
+# A conversation stage is a few beats: lines, and sometimes a question with
+# answers. Every answer moves the conversation on; answers only change what
+# is said (now and later), never what the player can do or earn.
+
+# Records an answer in the current conversation. The caller saves.
+func answer(id: String, beat_id: String, option_id: String) -> Dictionary:
+	var current := stage(id)
+	if str(current.get("type", "")) != "conversation": return {"ok": false, "message": "That conversation is over."}
+	var beat: Dictionary = {}
+	for candidate in current.beats:
+		if candidate.get("id") == beat_id: beat = candidate
+	var option := option_of(beat, option_id)
+	if option.is_empty(): return {"ok": false, "message": "Choose one of the answers."}
+	record().active[id].picks[beat_id] = option_id
+	return {"ok": true, "changed": true, "lines": say(id, as_lines(option.reply))}
+
+# Where to pick a conversation up again: just after the last question
+# answered, so nothing is asked twice and nothing is skipped.
+func resume_beat(id: String) -> int:
+	var current := stage(id)
+	var start := 0
+	var picks := picks_of(id)
+	for index in current.get("beats", []).size():
+		var beat: Dictionary = current.beats[index]
+		if beat.has("options") and picks.has(str(beat.id)): start = index + 1
+	return start
+
+# --- Arrangement scenes --------------------------------------------------
+# A small picture the player arranges: a few categories (a tablecloth, a tea
+# set...), each a choice of option and sometimes a colour. No option is
+# better than another, nothing costs anything, and the result is kept.
+
+static func scene_def(scene_id: String) -> Dictionary:
+	for entry in shared_data().get("scenes", []):
+		if entry.id == scene_id: return entry
+	return {}
+
+static func scene_category(scene: Dictionary, category_id: String) -> Dictionary:
+	for category in scene.get("categories", []):
+		if category.id == category_id: return category
+	return {}
+
+static func scene_option(scene: Dictionary, category_id: String, option_id: String) -> Dictionary:
+	for option in scene_category(scene, category_id).get("options", []):
+		if option.id == option_id: return option
+	return {}
+
+static func default_selection(category: Dictionary) -> Dictionary:
+	var colors: Array = category.get("colors", [])
+	return {"option": str(category.get("default", category.options[0].id)), "color": str(colors[0].id) if not colors.is_empty() else ""}
+
+# This tale's arrangement of a scene, every category filled in.
+func selection(id: String, scene_id: String) -> Dictionary:
+	var saved: Dictionary = {}
+	if active(id): saved = record().active[id].get("scenes", {}).get(scene_id, {})
+	elif done(id): saved = record().done[id].get("scenes", {}).get(scene_id, {})
+	var result := {}
+	for category in scene_def(scene_id).get("categories", []):
+		result[category.id] = saved.get(category.id, default_selection(category)).duplicate()
+	return result
+
+# Changes one part of the scene being arranged now. The caller saves.
+func arrange(id: String, category_id: String, option_id: String, color_id: String = "") -> Dictionary:
+	var current := stage(id)
+	if str(current.get("type", "")) != "arrange": return {"ok": false, "message": "There is nothing to arrange just now."}
+	var scene := scene_def(str(current.scene))
+	var category := scene_category(scene, category_id)
+	var option := scene_option(scene, category_id, option_id)
+	if option.is_empty(): return {"ok": false, "message": "That is not one of the choices."}
+	var chosen := selection(id, scene.id)
+	var before: Dictionary = chosen[category_id]
+	if color_id.is_empty(): color_id = before.color
+	if not category.get("colors", []).any(func(entry: Dictionary) -> bool: return entry.id == color_id) and not color_id.is_empty(): return {"ok": false, "message": "That is not one of the colours."}
+	chosen[category_id] = {"option": option_id, "color": color_id}
+	var progress: Dictionary = record().active[id]
+	if not progress.has("scenes"): progress["scenes"] = {}
+	progress.scenes[scene.id] = chosen
+	var reaction := ""
+	if before.option != option_id: reaction = str(option.get("reaction", ""))
+	elif before.color != color_id: reaction = str(category.get("color_reaction", ""))
+	return {"ok": true, "changed": true, "reaction": format_line(id, reaction) if not reaction.is_empty() else ""}
+
+# The layers to draw for this tale's arrangement, in order: the scene's own
+# base, then each chosen option's layers, tinted by its category's colour
+# where a layer asks for it.
+func scene_layers(id: String, scene_id: String) -> Array:
+	var scene := scene_def(scene_id)
+	var chosen := selection(id, scene_id)
+	var result: Array = []
+	for layer in scene.get("base", []): result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": Color.WHITE})
+	for category in scene.get("categories", []):
+		var pick: Dictionary = chosen[category.id]
+		var tint := Color.WHITE
+		for entry in category.get("colors", []):
+			if entry.id == pick.color: tint = Color(entry.rgba[0], entry.rgba[1], entry.rgba[2], 1.0)
+		for layer in scene_option(scene, category.id, pick.option).get("layers", []):
+			result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": tint if layer.get("tint", false) else Color.WHITE})
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
+	return result
+
+# --- Memories and afterwords ---------------------------------------------
+
+# A finished tale, remembered: its memory lines, what the player chose and
+# the scene they arranged. Reading it again gives nothing and changes nothing.
+func memory(id: String) -> Dictionary:
+	var item := tale(id)
+	if not done(id): return {}
+	var lines := say(id, item.get("memory", []))
+	var picks := picks_of(id)
+	for choice_id in choice_ids(item):
+		var option := option_of(choice_entry(item, choice_id), str(picks.get(choice_id, "")))
+		if option.has("remember"): lines.append_array(say(id, as_lines(option.remember)))
+	return {"lines": lines, "ending": say(id, item.ending), "scene": str(item.get("ending_scene", ""))}
+
+# Things a familiar may mention after a tale is finished: its own familiar
+# by default, or another ("by"), when that friend lives here.
+func afterwords(familiar_id: String) -> Array:
+	var result: Array = []
+	for item in data.tales:
+		if not done(item.id): continue
+		for line in item.get("afterwards", []):
+			var speaker := str(line.get("by", item.familiar)) if line is Dictionary else str(item.familiar)
+			if speaker != familiar_id or speaker not in state.value.familiars: continue
+			result.append_array(say(item.id, [line]))
+	return result
 
 # --- Guidance ------------------------------------------------------------
 
@@ -229,16 +453,16 @@ func talk_for(familiar_id: String) -> String:
 	for item in data.tales:
 		if item.familiar != familiar_id: continue
 		if available(item.id): return item.id
-		if active(item.id) and str(stage(item.id).type) in ["talk", "choose"]: return item.id
+		if active(item.id) and str(stage(item.id).type) in ["talk", "choose", "conversation", "arrange"]: return item.id
 	return ""
 
 # A short line for the Home ideas card: the most useful next step, if any.
 func suggestion() -> Dictionary:
 	for item in data.tales:
-		if active(item.id) and ready(item.id) and str(stage(item.id).type) != "choose":
+		if active(item.id) and ready(item.id) and str(stage(item.id).type) in ["gather", "give"]:
 			return {"text": "Ready to continue: %s" % item.name, "target": item.id}
 	for item in data.tales:
-		if active(item.id) and str(stage(item.id).type) == "choose":
+		if active(item.id) and str(stage(item.id).type) in ["choose", "conversation", "arrange", "talk"]:
 			return {"text": "%s: %s" % [item.name, stage(item.id).title], "target": item.id}
 	for item in data.tales:
 		if available(item.id):
@@ -262,6 +486,19 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if str(item.get(key, "")).is_empty(): errors.append("Tale %s has no %s" % [id, key])
 		for key in ["opening", "ending"]:
 			if not item.get(key) is Array or item[key].is_empty(): errors.append("Tale %s needs at least one %s line" % [id, key])
+			else:
+				errors.append_array(check_lines(item, item[key], "Tale %s %s" % [id, key], cat))
+				# At least one line must always be said, whatever happened.
+				if not item[key].any(func(line: Variant) -> bool: return not (line is Dictionary and line.has("if"))): errors.append("Tale %s: its %s needs at least one line without a condition" % [id, key])
+		for key in ["memory", "afterwards"]:
+			if item.has(key): errors.append_array(check_lines(item, item[key], "Tale %s %s" % [id, key], cat))
+		for line in item.get("afterwards", []):
+			if line is Dictionary and line.has("by") and cat.find_entry("familiars", str(line.by)).is_empty(): errors.append("Tale %s: an afterword is by an unknown familiar" % id)
+		if item.has("ending_scene") and scene_def(str(item.ending_scene)).is_empty(): errors.append("Tale %s: unknown ending_scene %s" % [id, item.ending_scene])
+		if item.has("ending_picture"): errors.append_array(check_picture(item.ending_picture, "Tale %s ending" % id))
+		var all_choices := choice_ids(item)
+		for choice_id in all_choices:
+			if all_choices.count(choice_id) > 1: errors.append("Tale %s: choice id %s is used twice" % [id, choice_id])
 		if cat.find_entry("familiars", str(item.get("familiar", ""))).is_empty(): errors.append("Tale %s names an unknown familiar" % id)
 		elif not item.get("requires", []).any(func(condition: Dictionary) -> bool: return condition.get("kind") == "familiar" and condition.get("id") == item.familiar):
 			errors.append("Tale %s must require its own familiar to live here" % id)
@@ -278,6 +515,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			stage_ids.append(stage_id)
 			if str(entry.get("title", "")).is_empty(): errors.append(where + ": no title")
 			if entry.has("go") and str(entry.go) not in DESTINATIONS: errors.append(where + ": unknown go destination " + str(entry.go))
+			if entry.has("picture"): errors.append_array(check_picture(entry.picture, where))
+			if entry.has("lines"): errors.append_array(check_lines(item, entry.lines, where, cat))
 			match str(entry.get("type", "")):
 				"talk":
 					if not entry.get("lines") is Array or entry.lines.is_empty(): errors.append(where + ": a talk stage needs lines")
@@ -301,8 +540,34 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					for option in options:
 						if str(option.get("id", "")) in option_ids or str(option.get("id", "")).is_empty(): errors.append(where + ": option ids must be unique and present")
 						option_ids.append(str(option.get("id", "")))
-						if str(option.get("text", "")).is_empty() or str(option.get("reply", "")).is_empty(): errors.append(where + ": every option needs text and a reply")
+						if str(option.get("text", "")).is_empty() or as_lines(option.get("reply", [])).is_empty() or line_text(as_lines(option.get("reply", [""]))[0]).is_empty(): errors.append(where + ": every option needs text and a reply")
+						else: errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
+						if option.has("remember"): errors.append_array(check_lines(item, as_lines(option.remember), where, cat))
 					if str(entry.get("prompt", "")).is_empty(): errors.append(where + ": a choice needs a prompt")
+				"conversation":
+					var beats: Array = entry.get("beats", [])
+					if beats.is_empty(): errors.append(where + ": a conversation needs beats")
+					for beat in beats:
+						if beat.has("picture"): errors.append_array(check_picture(beat.picture, where))
+						errors.append_array(check_lines(item, beat.get("lines", []), where, cat))
+						if beat.has("options"):
+							var beat_id := str(beat.get("id", ""))
+							if beat_id.is_empty() or not beat_id.is_valid_identifier(): errors.append(where + ": a question needs an id (letters, digits and underscores)")
+							if str(beat.get("ask", "")).is_empty(): errors.append(where + ": a question needs ask text")
+							if beat.options.size() < 2: errors.append(where + ": a question needs at least two answers")
+							var answer_ids: Array = []
+							for option in beat.options:
+								if str(option.get("id", "")) in answer_ids or str(option.get("id", "")).is_empty(): errors.append(where + ": answer ids must be unique and present")
+								answer_ids.append(str(option.get("id", "")))
+								if option.has("advance"): errors.append(where + ": every answer in a conversation moves it on; remove advance")
+								if str(option.get("text", "")).is_empty() or as_lines(option.get("reply", [])).is_empty(): errors.append(where + ": every answer needs text and a reply")
+								else: errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
+								if option.has("remember"): errors.append_array(check_lines(item, as_lines(option.remember), where, cat))
+						elif beat.get("lines", []).is_empty(): errors.append(where + ": every beat needs lines or a question")
+				"arrange":
+					var scene := scene_def(str(entry.get("scene", "")))
+					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
+					if str(entry.get("prompt", "")).is_empty(): errors.append(where + ": an arrangement needs a prompt")
 				_:
 					errors.append(where + ": unknown stage type " + str(entry.get("type", "")))
 		var reward: Dictionary = item.get("reward", {})
@@ -328,6 +593,108 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					elif wandering_gives_note(wandering, value) or MoonCompanions.shared_data().familiars.values().any(func(profile: Dictionary) -> bool: return profile.get("note") == value or profile.get("treat", {}).get("note") == value):
 						errors.append("Tale %s: note %s already has another source" % [id, value])
 	errors.append_array(cycles())
+	errors.append_array(validate_scenes())
+	return errors
+
+func validate_scenes() -> PackedStringArray:
+	var errors := PackedStringArray()
+	var ids: Array = []
+	for scene in data.get("scenes", []):
+		var id := str(scene.get("id", ""))
+		var where := "Scene " + id
+		if id.is_empty() or not id.is_valid_identifier() or id in ids: errors.append(where + ": scene ids must be unique letters, digits and underscores")
+		ids.append(id)
+		if str(scene.get("name", "")).is_empty(): errors.append(where + ": no name")
+		for layer in scene.get("base", []): errors.append_array(check_layer(layer, where))
+		var categories: Array = scene.get("categories", [])
+		if categories.is_empty(): errors.append(where + ": needs at least one category")
+		var category_ids: Array = []
+		for category in categories:
+			var category_id := str(category.get("id", ""))
+			if category_id.is_empty() or not category_id.is_valid_identifier() or category_id in category_ids: errors.append(where + ": category ids must be unique letters, digits and underscores")
+			category_ids.append(category_id)
+			if str(category.get("name", "")).is_empty(): errors.append(where + ": category %s has no name" % category_id)
+			var options: Array = category.get("options", [])
+			if options.size() < 2: errors.append(where + ": category %s needs at least two options" % category_id)
+			var option_ids: Array = []
+			for option in options:
+				var option_id := str(option.get("id", ""))
+				if option_id.is_empty() or option_id in option_ids: errors.append(where + ": option ids in %s must be unique and present" % category_id)
+				option_ids.append(option_id)
+				if str(option.get("name", "")).is_empty(): errors.append(where + ": option %s has no name" % option_id)
+				if not option.get("layers") is Array or option.layers.is_empty(): errors.append(where + ": option %s draws nothing" % option_id)
+				for layer in option.get("layers", []):
+					errors.append_array(check_layer(layer, where))
+					if layer.get("tint", false) and category.get("colors", []).is_empty(): errors.append(where + ": %s has a tinted layer but %s has no colours" % [option_id, category_id])
+			if category.has("default") and str(category.default) not in option_ids: errors.append(where + ": unknown default in " + category_id)
+			var color_ids: Array = []
+			for entry in category.get("colors", []):
+				if str(entry.get("id", "")).is_empty() or str(entry.get("id", "")) in color_ids: errors.append(where + ": colour ids in %s must be unique and present" % category_id)
+				color_ids.append(str(entry.get("id", "")))
+				if str(entry.get("name", "")).is_empty() or not MoonKeeperCatalog.new().valid_color(entry.get("rgba")): errors.append(where + ": colour %s needs a name and an opaque rgba" % str(entry.get("id", "")))
+	return errors
+
+static func check_layer(layer: Variant, where: String) -> PackedStringArray:
+	if not layer is Dictionary or not layer.get("art") is String: return PackedStringArray([where + ": a layer needs art"])
+	var errors := PackedStringArray()
+	if not ResourceLoader.exists(layer.art): errors.append(where + ": missing layer art " + str(layer.art))
+	var order: Variant = layer.get("order", 0)
+	if not (order is int or order is float) or order < 0 or order > 1024: errors.append(where + ": layer order must be 0..1024")
+	if layer.has("tint") and not layer.tint is bool: errors.append(where + ": tint must be true or false")
+	return errors
+
+static func check_picture(path: Variant, where: String) -> PackedStringArray:
+	if not path is String or not ResourceLoader.exists(path): return PackedStringArray([where + ": missing picture " + str(path)])
+	return PackedStringArray()
+
+# Lines: text or {"text", "if"}; tests name real familiars, tales, choices
+# and scene options; placeholders name real choices and scene categories.
+func check_lines(item: Dictionary, lines: Variant, where: String, cat: MoonCatalog) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not lines is Array: return PackedStringArray([where + ": lines must be a list"])
+	var pattern := RegEx.create_from_string(PLACEHOLDER)
+	for line in lines:
+		if line is Dictionary:
+			for key in line:
+				if key not in ["text", "if", "by"]: errors.append(where + ": unknown line key " + str(key))
+			if line.has("if"): errors.append_array(check_test(item, line["if"], where, cat))
+		elif not line is String:
+			errors.append(where + ": a line must be text or {\"text\", \"if\"}")
+			continue
+		var text := line_text(line)
+		if text.strip_edges().is_empty(): errors.append(where + ": an empty line")
+		for found in pattern.search_all(text):
+			if found.get_string(1) == "choice":
+				if choice_entry(item, found.get_string(2)).is_empty(): errors.append(where + ": {choice:%s} names no choice in this tale" % found.get_string(2))
+			elif scene_category(scene_def(found.get_string(2)), found.get_string(3)).is_empty(): errors.append(where + ": {scene:%s.%s} names no scene category" % [found.get_string(2), found.get_string(3)])
+	return errors
+
+func check_test(item: Dictionary, test: Variant, where: String, cat: MoonCatalog) -> PackedStringArray:
+	if not test is Dictionary: return PackedStringArray([where + ": a line's if must be an object"])
+	var errors := PackedStringArray()
+	var kinds: Array = test.keys().filter(func(key: String) -> bool: return key in LINE_TESTS)
+	if kinds.size() != 1: return PackedStringArray([where + ": a line's if needs exactly one of " + ", ".join(LINE_TESTS)])
+	for key in test:
+		if key not in LINE_TESTS and key not in ["is", "category", "tale"]: errors.append(where + ": unknown if key " + str(key))
+	var subject := find(str(test.get("tale", item.get("id", "")))) if test.has("tale") else item
+	if test.has("tale") and subject.is_empty(): errors.append(where + ": unknown tale " + str(test.tale))
+	match str(kinds[0]):
+		"home", "away":
+			if cat.find_entry("familiars", str(test[kinds[0]])).is_empty(): errors.append(where + ": unknown familiar " + str(test[kinds[0]]))
+		"tale_done":
+			if find(str(test.tale_done)).is_empty(): errors.append(where + ": unknown tale " + str(test.tale_done))
+		"choice":
+			var entry := choice_entry(subject, str(test.choice))
+			if entry.is_empty(): errors.append(where + ": unknown choice " + str(test.choice))
+			for wanted in as_lines(test.get("is", [])):
+				if option_of(entry, str(wanted)).is_empty(): errors.append(where + ": choice %s has no option %s" % [test.choice, wanted])
+			if as_lines(test.get("is", [])).is_empty(): errors.append(where + ": a choice test needs is")
+		"scene":
+			var scene := scene_def(str(test.scene))
+			var category := str(test.get("category", ""))
+			if scene_category(scene, category).is_empty(): errors.append(where + ": unknown scene category %s.%s" % [test.scene, category])
+			for wanted in as_lines(test.get("is", [])):
+				if scene_option(scene, category, str(wanted)).is_empty(): errors.append(where + ": scene %s.%s has no option %s" % [test.scene, category, wanted])
 	return errors
 
 static func wandering_gives_note(wandering: MoonWandering, note_id: String) -> bool:
@@ -396,7 +763,10 @@ func valid_record(value: Variant) -> bool:
 		var item := find(str(id))
 		if item.is_empty() or value.active.has(id): return false
 		var entry = value.done[id]
-		if not entry is Dictionary or entry.keys() != ["picks"] or not valid_picks(item, entry.picks): return false
+		if not entry is Dictionary or not entry.has("picks") or not valid_picks(item, entry.picks): return false
+		for key in entry:
+			if key not in ["picks", "scenes"]: return false
+		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
 	for id in value.active:
 		var item := find(str(id))
 		if item.is_empty(): return false
@@ -404,7 +774,8 @@ func valid_record(value: Variant) -> bool:
 		if not entry is Dictionary or not entry.get("stage") is String or not valid_picks(item, entry.get("picks")): return false
 		if not item.stages.any(func(stage_entry: Dictionary) -> bool: return stage_entry.id == entry.stage): return false
 		for key in entry:
-			if key not in ["stage", "picks", "seen"]: return false
+			if key not in ["stage", "picks", "seen", "scenes"]: return false
+		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
 		if entry.has("seen"):
 			if not entry.seen is Dictionary or entry.seen.size() > MoonSaveStore.MAX_KEEPERS: return false
 			for keeper_id in entry.seen:
@@ -415,11 +786,29 @@ func valid_record(value: Variant) -> bool:
 
 static func valid_picks(item: Dictionary, picks: Variant) -> bool:
 	if not picks is Dictionary or picks.size() > MAX_PICKS: return false
-	for stage_id in picks:
-		var entry: Dictionary = {}
-		for candidate in item.stages:
-			if candidate.id == stage_id: entry = candidate
-		if entry.get("type", "") != "choose" or not picks[stage_id] is String: return false
-		var option := option_of(entry, picks[stage_id])
+	for choice_id in picks:
+		var entry := choice_entry(item, str(choice_id))
+		if entry.is_empty() or not picks[choice_id] is String: return false
+		var option := option_of(entry, picks[choice_id])
 		if option.is_empty() or not option.get("advance", true): return false
+	return true
+
+# Saved arrangements: only scenes this tale uses, real categories, options
+# and colours. A scene saved without some category keeps its default.
+static func valid_scenes(item: Dictionary, scenes: Variant) -> bool:
+	if not scenes is Dictionary or scenes.size() > 4: return false
+	var used: Array = [str(item.get("ending_scene", ""))]
+	for entry in item.stages:
+		if entry.get("type") == "arrange": used.append(str(entry.scene))
+	for scene_id in scenes:
+		if not scene_id is String or scene_id not in used or not scenes[scene_id] is Dictionary: return false
+		var scene := scene_def(scene_id)
+		for category_id in scenes[scene_id]:
+			var category := scene_category(scene, str(category_id))
+			var pick: Variant = scenes[scene_id][category_id]
+			if category.is_empty() or not pick is Dictionary or pick.size() != 2 or not pick.get("option") is String or not pick.get("color") is String: return false
+			if scene_option(scene, category_id, pick.option).is_empty(): return false
+			var colors: Array = category.get("colors", [])
+			if colors.is_empty() and pick.color != "": return false
+			if not colors.is_empty() and not colors.any(func(entry: Dictionary) -> bool: return entry.id == pick.color): return false
 	return true

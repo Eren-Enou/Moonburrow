@@ -499,7 +499,9 @@ func ideas_card() -> void:
 	var list := ideas.suggestions(3)
 	var tale := tales.suggestion()
 	if not tale.is_empty():
-		list.push_front({"kind": "tale", "text": str(tale.text), "page": "Journal", "target": str(tale.target)})
+		# A collection the player chose to follow keeps first place.
+		var place := 1 if not list.is_empty() and list[0].kind == "follow" else 0
+		list.insert(place, {"kind": "tale", "text": str(tale.text), "page": "Journal", "target": str(tale.target)})
 		list = list.slice(0, 3)
 	if list.is_empty(): return
 	var card := MoonUI.card(content)
@@ -1113,6 +1115,14 @@ func interact(id: String, rabbit: Control) -> void:
 		audio.play_cue("familiar")
 		effects.bounce(rabbit)
 		tales_view.open(tales.talk_for(id))
+		return
+	var remembered: String = tales_view.afterword(id)
+	if not remembered.is_empty():
+		status = remembered
+		toast.text = remembered
+		speech_bubble(rabbit, remembered)
+		audio.play_cue("familiar")
+		effects.bounce(rabbit)
 		return
 	var said := companions.speak(id)
 	status = said.text if not said.text.is_empty() else familiar.name + ": “" + str(familiar.dialogue[0]) + "”"
