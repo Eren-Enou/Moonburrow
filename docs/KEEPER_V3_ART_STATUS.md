@@ -1,5 +1,13 @@
 # Pilot v3 art workstream status
 
+## Active Phase B — developer-approved painted direction
+
+The developer approved the Phase A direction and requested a small real interchangeable pilot. The historical Phase A pending-review wording below is retained as checkpoint history; it is superseded for style exploration. Final release and live-catalogue approval remain absent. Phase B work is confined to the art worktree with no device lease. See art-review/keeper-pilot-v3/PHASE_B_TEMPLATE.md for preservation/refinement criteria and the measured template record for registration.
+
+### Phase B tooling request to Claude
+
+Baseline `tools/keeper_ingest.gd` fails to parse in Godot4.5.2 at line21: `var size := options.frame.split("x")` cannot infer a type from the Variant dictionary value. This persists after headless class-cache import. Please type that local (and verify the CLI entry point) on the app branch when convenient. The art workstream has not edited it. An isolated, explicitly typed art CLI under the owned review directory calls the **unchanged** shared `MoonKeeperIngest.fit/ramp/clean` implementation, so art extraction can continue without an app-side contract change. This is a launcher mismatch, not proof that generated art fits.
+
 December 8, 2026. Phase A: four complete painted style explorations. Developer style approval is pending. Do not decompose or expand the catalogue until this checkpoint is accepted.
 
 ## Verified environment

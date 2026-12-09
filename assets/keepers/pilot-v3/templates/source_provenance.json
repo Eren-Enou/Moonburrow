@@ -1,0 +1,123 @@
+{
+  "tool": "built-in image_gen",
+  "sources": [
+    {
+      "name": "base",
+      "file": "assets/keepers/pilot-v3/templates/source_base.png",
+      "sha256": "0bbdae2ef4e585bb8cabfcfb6cc17fa85b7b34672935e601d7134cdce03999d1",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_base",
+      "generator_file": "exec-282c1f31-39a2-4970-8632-c7b61d5c304b.png",
+      "references": [
+        "Phase A 01-mature-alt.png",
+        "Phase A 03-wolfcut-androg.png"
+      ]
+    },
+    {
+      "name": "strong",
+      "file": "assets/keepers/pilot-v3/templates/source_strong.png",
+      "sha256": "0ec0dff7d4ebc33dffa688702313953ba6abe4d00eddce05323cb3a3a6e87301",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_strong",
+      "generator_file": "exec-68893dc3-b425-48f1-8706-1649b59c29ed.png",
+      "references": [
+        "source_base.png"
+      ]
+    },
+    {
+      "name": "waves",
+      "file": "assets/keepers/pilot-v3/templates/source_waves.png",
+      "sha256": "6b81c9faa2b3251db2f9835d1cd49c1253cc0d6614c3f8c697ed8bd7b3732255",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_waves",
+      "generator_file": "exec-a1c944ea-ad41-429c-97f9-64e1806341c8.png",
+      "references": [
+        "source_base.png"
+      ]
+    },
+    {
+      "name": "puff",
+      "file": "assets/keepers/pilot-v3/templates/source_puff.png",
+      "sha256": "ae175a0d2d30292306a7262e1396640997a8224f794fc2726bbb66fed3eaba71",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_puff",
+      "generator_file": "exec-8a59ad7b-f7ee-4d3d-a70c-3f953b87da0c.png",
+      "references": [
+        "source_base.png"
+      ]
+    },
+    {
+      "name": "faces",
+      "file": "assets/keepers/pilot-v3/templates/source_faces.png",
+      "sha256": "3ebc8ab904c3521f65bd017cedb52e5fff8a3fbd0ce4072cc49d49bdd779de9a",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_faces",
+      "generator_file": "exec-96bd5893-eeef-46ee-9c6e-ef058be485e4.png",
+      "references": []
+    },
+    {
+      "name": "coat",
+      "file": "assets/keepers/pilot-v3/templates/source_coat.png",
+      "sha256": "2b2bb7430bcc71f5b0d51106566f34b966384d361a5a72cc55961b62865f8db8",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_coat",
+      "generator_file": "exec-bda8cc52-afd0-4dbb-93eb-53199a935116.png",
+      "references": [
+        "source_base.png"
+      ]
+    },
+    {
+      "name": "knit",
+      "file": "assets/keepers/pilot-v3/templates/source_knit.png",
+      "sha256": "5794d95e219f4f14625c4725c86bddd6d1e98219d0490dbc1744c1fc41610618",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_knit",
+      "generator_file": "exec-2b953ba4-2ba1-48e3-91cc-e7b16c26eee6.png",
+      "references": [
+        "source_base.png"
+      ]
+    },
+    {
+      "name": "accessories",
+      "file": "assets/keepers/pilot-v3/templates/source_accessories.png",
+      "sha256": "3df8aef4653c1382d48d51dfb567587e0f754a403563323ddc348e3c57998720",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "phase_b_accessories",
+      "generator_file": "exec-f4e2571a-6c8f-4ce8-a678-e88de2d8203f.png",
+      "references": []
+    }
+  ],
+  "note": "Original generated cutouts, not personal art. No seed exposed. Candidate only."
+}
