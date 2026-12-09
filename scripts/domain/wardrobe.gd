@@ -116,18 +116,55 @@ func members(collection_id: String) -> Array:
 	var group := collection(collection_id)
 	var result: Array = []
 	for item in looks_in(collection_id):
-		result.append({"kind": "look", "id": item.id, "name": item.name, "owned": available(item), "how": source_text(item)})
+		result.append({"kind": "look", "id": item.id, "name": item.name, "owned": available(item), "how": source_text(item), "go": source_route(item.source)})
 	for id in group.palettes:
-		result.append({"kind": "colour", "id": id, "name": MoonWandering.shared_data().palettes[id].name, "owned": id in state.value.wander.palettes, "how": palette_source(id)})
+		result.append({"kind": "colour", "id": id, "name": MoonWandering.shared_data().palettes[id].name, "owned": id in state.value.wander.palettes, "how": palette_source(id), "go": palette_route(id)})
 	if not str(group.decor).is_empty():
 		for decor in catalog.section("decorations"):
 			if decor.collection == group.decor:
-				result.append({"kind": "treasure", "id": decor.id, "name": decor.name, "owned": decor.id in state.value.owned_decor, "how": "Keep for %d Moon Dust in Decor" % int(decor.price)})
+				result.append({"kind": "treasure", "id": decor.id, "name": decor.name, "owned": decor.id in state.value.owned_decor, "how": "Keep for %d Moon Dust in Decor" % int(decor.price), "go": {"page": "Decor", "target": decor.id}})
 	var sanctuary := MoonSanctuary.new(state)
 	for id in group.atmospheres:
 		var light := sanctuary.atmosphere(id)
-		result.append({"kind": "light", "id": id, "name": light.name, "owned": sanctuary.available(id), "how": "Yours from the start" if not light.has("project") else "Finish “%s” in the Moon Journal" % project_name(light.project)})
+		result.append({"kind": "light", "id": id, "name": light.name, "owned": sanctuary.available(id), "how": "Yours from the start" if not light.has("project") else "Finish “%s” in the Moon Journal" % project_name(light.project), "go": {} if not light.has("project") else {"page": "Journal", "target": light.project}})
 	return result
+
+# Where to go for something not yet yours: {page, target}, or {} when there
+# is nowhere to go (already yours from the start).
+static func find_location(point_id: String) -> String:
+	for place in MoonWandering.shared_data().locations:
+		for entry in place.points:
+			if entry.id == point_id: return place.id
+	return ""
+
+func source_route(source: Dictionary) -> Dictionary:
+	if source.has("familiar"): return {"page": "Craft", "target": catalog.find_entry("familiars", source.familiar).offering}
+	if source.has("find"): return {"page": "Place", "target": find_location(source.find), "point": source.find}
+	if source.has("project"): return {"page": "Journal", "target": source.project}
+	if source.has("part"): return {"page": "Atelier", "target": source.part}
+	return {}
+
+func palette_route(id: String) -> Dictionary:
+	for place in MoonWandering.shared_data().locations:
+		for entry in place.points:
+			if entry.reward.get("palette", "") == id: return {"page": "Place", "target": place.id, "point": entry.id}
+	for item in MoonJournal.shared_data().projects:
+		if item.reward.get("palette", "") == id: return {"page": "Journal", "target": item.id}
+	return {}
+
+# The first thing in a collection still to find whose route is open now:
+# a place already reachable, a journal page already showing, a treasure,
+# a friend's offering, or a crafted keepsake. {} when nothing is open yet.
+func next_step(collection_id: String) -> Dictionary:
+	var wandering := MoonWandering.new(state, catalog)
+	var journal := MoonJournal.new(state, catalog)
+	for item in members(collection_id):
+		if item.owned or item.go.is_empty(): continue
+		match str(item.go.page):
+			"Place": if not wandering.open(item.go.target) or not wandering.visible(item.go.point): continue
+			"Journal": if not journal.visible(journal.project(item.go.target)): continue
+		return item
+	return {}
 
 func progress(collection_id: String) -> Vector2i:
 	var items := members(collection_id)

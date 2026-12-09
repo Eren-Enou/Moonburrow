@@ -104,6 +104,10 @@ func run() -> void:
 		check(app.overlay.find_child("FirstKeeper", true, false) != null and footer.text == "Decide later", "first Keeper choice follows the opening")
 		footer.pressed.emit()
 		await settle()
+		check(app.page == "Home" and not is_instance_valid(app.overlay), "the opening ends at home")
+		# The field guide is now opened from Settings; review it the same way.
+		app.show_tutorial()
+		await settle()
 		footer = app.overlay.find_child("DialogAction", true, false)
 		check(footer.text == "Into the wilds" and app.get_global_rect().encloses(footer.get_global_rect()), "guide action pinned within viewport")
 		await capture("guide", dimensions)

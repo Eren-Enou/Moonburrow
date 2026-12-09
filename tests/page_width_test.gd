@@ -51,6 +51,8 @@ func run() -> void:
 	app.begin_tutorial()
 	await fits("First Keeper choice")
 	app.choose_first_keeper("celestial")
+	await fits("Home after the opening")
+	app.show_tutorial()
 	await fits("Field guide")
 	app.finish_guide()
 	await fits("First board")

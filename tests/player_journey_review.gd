@@ -193,7 +193,7 @@ func run() -> void:
 	tap(app.begin_tutorial)
 	check(is_instance_valid(app.overlay) and app.overlay.find_child("FirstKeeper", true, false) != null, "Minute one offers a creative choice")
 	tap(app.choose_first_keeper.bind("midnight_lace"))
-	tap(app.finish_guide)
+	tap(app.follow_wish)
 	var guard := 0
 	while not app.next_familiar().is_empty() and guard < 5000:
 		guard += 1

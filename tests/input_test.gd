@@ -76,7 +76,8 @@ func run() -> void:
 	await tap(find_button(app, "Become the Keeper"))
 	# The first-Keeper choice is optional; this test covers the merge loop.
 	await tap(find_button(app, "Decide later"))
-	await tap(find_button(app, "Into the wilds"))
+	# The opening ends at home; the small wish leads to the board.
+	await tap(find_button(app, "Follow the trail"))
 	await tap(find_button(app, "Forage +1"))
 	await tap(find_button(app, "Forage +1"))
 	if app.state.value.board.count("botanical_1") != 2:

@@ -42,6 +42,8 @@ var sanctuary_view: MoonSanctuaryView
 # Earlier arrangements this session, for Undo (not saved).
 var placement_history: Array = []
 var wardrobe: MoonWardrobe
+var ideas: MoonIdeas
+var ideas_hidden := false  # "Not now" hides the ideas card until the next launch
 var collections_view: MoonCollectionsView
 
 func _ready() -> void:
@@ -72,6 +74,7 @@ func _ready() -> void:
 	sanctuary_view = MoonSanctuaryView.new(self, sanctuary)
 	wardrobe = MoonWardrobe.new(state, catalog)
 	collections_view = MoonCollectionsView.new(self, wardrobe)
+	ideas = MoonIdeas.new(state, catalog, wandering, journal, wardrobe)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -452,6 +455,7 @@ func home() -> void:
 		var recipe := catalog.find_entry("recipes", next.offering)
 		var step := wish_step(next)
 		var description := "A visitor is waiting for " + str(recipe.name) + "."
+		if state.value.familiars.is_empty(): description = "Something small is scratching at the door. It would love a %s, gathered and brewed by you." % recipe.name
 		var action := "Follow the trail"
 		if step == "altar":
 			description = str(recipe.name) + " is prepared. A little soul is ready to meet you."
@@ -465,6 +469,7 @@ func home() -> void:
 		card.add_child(wish_action)
 	else:
 		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
+	ideas_card()
 	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
 	var companion := MoonUI.card(content)
 	companion.add_child(MoonUI.label("A curious visitor", 24, MoonUI.GOLD))
@@ -472,6 +477,46 @@ func home() -> void:
 	companion.add_child(MoonUI.button("Cat sounds: on" if state.value.atelier.resident.sound else "Cat sounds: off", toggle_resident_sound))
 	if personalization.get("enabled", false):
 		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
+
+# A few optional next things, once the first friend is home. One tap each.
+func ideas_card() -> void:
+	if state.value.familiars.is_empty() or ideas_hidden: return
+	var list := ideas.suggestions(3)
+	if list.is_empty(): return
+	var card := MoonUI.card(content)
+	card.get_parent().name = "IdeasCard"
+	card.add_child(MoonUI.label("Ideas for now", 22, MoonUI.GOLD))
+	for index in list.size():
+		var idea: Dictionary = list[index]
+		var button := MoonUI.button(str(idea.text), go_to.bind(str(idea.page), str(idea.target)))
+		button.name = "Idea%d_%s" % [index, idea.kind]
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_font_size_override("font_size", 19)
+		button.custom_minimum_size.y = 64
+		card.add_child(button)
+	var hide := MoonUI.button("Not now", hide_ideas)
+	hide.name = "HideIdeas"
+	hide.add_theme_font_size_override("font_size", 17)
+	hide.custom_minimum_size.y = 52
+	card.add_child(hide)
+
+func hide_ideas() -> void:
+	ideas_hidden = true
+	show_page("Home", true)
+
+# Opens what an idea or a collection route names.
+func go_to(destination: String, target: String = "") -> void:
+	match destination:
+		"Place": wander_view.visit(target)
+		"Craft":
+			show_page("Craft")
+			if not target.is_empty(): focus_recipe(target)
+		"Decor":
+			show_page("Decor")
+			if catalog.section("slots").any(func(slot: Dictionary) -> bool: return slot.id == target):
+				sanctuary_view.open_nook(target, "")
+		_: show_page(destination)
 
 func layout_room(room: Control) -> void:
 	var scale_factor := minf(room.size.x / 540.0, room.size.y / 600.0)
@@ -1093,12 +1138,12 @@ func begin_tutorial() -> void:
 	state.value.tutorial = 1
 	store.save(state)
 	if state.value.atelier.keeper_designs.is_empty(): show_first_keeper()
-	else: show_tutorial()
+	else: finish_opening()
 
 # A first creative choice in minute one: who keeps this island? Optional,
 # and everything stays changeable in the Atelier.
 func show_first_keeper() -> void:
-	var box := dialog("Who keeps this island?", "Decide later", show_tutorial)
+	var box := dialog("Who keeps this island?", "Decide later", decide_later)
 	box.name = "FirstKeeper"
 	box.add_child(MoonUI.label("Choose a first look for your Keeper. Their face, hair, name and everything else are yours to change in the Atelier, any time.", 21))
 	var grid := GridContainer.new()
@@ -1124,8 +1169,20 @@ func choose_first_keeper(look_id: String) -> void:
 	var made := atelier.save_keeper("", "", "", look)
 	if made.ok and not store.frames.is_empty(): atelier.hang_portrait(made.id, store.frames[0].id)
 	status = "Your Keeper’s portrait hangs at home. Name them in the Atelier whenever you like." if made.ok else made.message
-	toast.text = status
-	show_tutorial()
+	finish_opening()
+
+# The opening ends at home, not in a manual: the small wish says what is at
+# the door, and each step's hint appears where it is needed. The full field
+# guide stays in Settings.
+func finish_opening() -> void:
+	state.value.tutorial = maxi(int(state.value.tutorial), 1)
+	store.save(state)
+	close_overlay()
+	show_page("Home")
+
+func decide_later() -> void:
+	status = "Something small is scratching at the door. Your Keeper can wait in the Atelier."
+	finish_opening()
 
 func show_tutorial() -> void:
 	var box := dialog("Keeper’s field guide", "Into the wilds", finish_guide)

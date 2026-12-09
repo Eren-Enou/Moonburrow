@@ -165,8 +165,21 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 	return errors
 
 # Save validation for the v4 "journal" record (absent in early v4 documents).
+# The collection the player chose to follow ("" or absent: none). Optional
+# and additive within v4, like the journal itself.
+func following() -> String:
+	return str(record().get("follow", ""))
+
+func follow(collection_id: String) -> void:
+	record()["follow"] = collection_id
+
 func valid_record(value: Variant) -> bool:
-	if not value is Dictionary or value.size() != 1 or not value.get("done") is Array: return false
+	if not value is Dictionary or not value.get("done") is Array: return false
+	for key in value:
+		if key not in ["done", "follow"]: return false
+	if value.has("follow"):
+		if not value.follow is String: return false
+		if not str(value.follow).is_empty() and not MoonWardrobe.shared_data().collections.any(func(item: Dictionary) -> bool: return item.id == value.follow): return false
 	var seen: Array = []
 	for id in value.done:
 		if not id is String or id in seen or project(id).is_empty(): return false
