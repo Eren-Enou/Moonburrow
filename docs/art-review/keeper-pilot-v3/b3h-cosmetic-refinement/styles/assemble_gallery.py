@@ -6,8 +6,8 @@ spec=importlib.util.spec_from_file_location('b',HERE/'build_styles.py');b=import
 p=b.p;Image=p.Image
 from PIL import ImageDraw,ImageFont
 def font(n):return ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',n)
-def tiles(name):
- proof=p.read(HERE/(name+'.png.proof.json'));w,h=proof['cell'];cols=4 if name!='proportions' else 3
+def tiles(name,columns=None):
+ proof=p.read(HERE/(name+'.png.proof.json'));w,h=proof['cell'];cols=columns or (4 if name!='proportions' else 3)
  im=Image.open(HERE/(name+'.png')).convert('RGB')
  return[im.crop((12+i%cols*(w+12),12+i//cols*(h+12),12+i%cols*(w+12)+w,12+i//cols*(h+12)+h))for i in range(proof['count'])]
 def table(cards,path,cols,rows,title,note):
@@ -29,9 +29,12 @@ def main():
  on=tiles('curated-faces');off=tiles('curated-off-faces')
  table(off+on,HERE/'curated-comparison.png',[x['name']for x in c['curated_looks']],['Makeup off','Selected cosmetics'],'B3h — intentional modular appearances','Actual 534×470 facial crops. Original head/hair/clothes remain unchanged; skin-aware treatment is review-only.')
  table(tiles('unfiltered-faces'),HERE/'unfiltered-large.png',['Draw 1 of row','Draw 2 of row','Draw 3 of row','Draw 4 of row'],['Seed / '+str(1+4*i).zfill(2)+'–'+str(4+4*i).zfill(2)for i in range(6)],'B3h — 24 unfiltered valid random combinations','Seed 20261209. Every generated appearance shown in order, including awkward styling or weak legacy combinations.')
- table(tiles('palette-faces'),HERE/'palette-large.png',['First','Second','Third','Fourth'],['Cases '+str(1+i*4)+'–'+str(4+i*4)for i in range(6)],'B3h — six complexions on four preserved heads','Same gothic cosmetic selection. Exact case names and colors are in catalog.json / palette_looks.')
+ palette=tiles('palette-faces');palette=[palette[base*6+skin]for skin in range(6)for base in range(4)]
+ table(palette,HERE/'palette-large.png',['Oval','Rounded','Heart','Tapered'],['Porcelain','Olive','Deep','Moon blue','Lilac','Moss'],'B3h — six complexions on four preserved heads','Same gothic cosmetic selection. Every original case retained; layout grouped by skin for comparison.')
  table(tiles('proportions'),HERE/'proportions-large.png',['Current','Balanced','Larger (preferred)'],p.BASES,'Preserved proportion options','Original part/color recipes, no additional makeup or adaptive treatment; extra dormant palette channels are schema scaffolding only.')
  table(tiles('pigment-intensity'),HERE/'pigment-large.png',['Off','Light .35','Medium .65','Full 1.0'],['Lip / natural rose','Lip / warm nude','Lip / dark plum','Lip / teal','Blush / porcelain','Blush / olive','Blush / deep','Blush / blue','Blush / lilac','Blush / moss'],'Independent pigment and amount','Lip pigment reuses each mouth’s own paint/coverage. Blush remains independently selected and colored.')
+ lip_cards=[im.crop((105,310,429,450))for im in tiles('lip-mask-study',2)]
+ table(lip_cards,HERE/'lip-coverage-large.png',['Original source coverage','Refined cosmetic mask'],['Smile','Fuller smile','Fuller calm'],'Dark lipstick — inherited crease gaps','Actual 324×140 source-pixel lip crops. Original mouths unchanged; only the added cosmetic coverage differs.')
  # Literal target dimensions derived in MOBILE_SIZE_REFERENCE.md, not measured
  # on Android. Use imported Texture2D input captures, no geometry warping.
  mobile=[]
@@ -46,10 +49,12 @@ def main():
  for look in c['curated_looks']:
   name=look['name'].lower();body+=f'<a href="curated-imported-individual/{c["curated_looks"].index(look)+1:02d}.png"><img class="mobile" src="mobile-{name}.png" alt="{name}"></a>'
  body+='</section>'
- for name,file in [('Intentional gallery / makeup off versus on','curated-comparison.png'),*links,('All 24 random appearances / no exclusions','unfiltered-large.png'),('All natural/fantasy skin cases','palette-large.png'),('Independent lip pigment / blush amount','pigment-large.png'),('Preserved proportion choices','proportions-large.png')]:
+ for name,file in [('Intentional gallery / makeup off versus on','curated-comparison.png'),*links,('All 24 random appearances / no exclusions','unfiltered-large.png'),('All natural/fantasy skin cases','palette-large.png'),('Independent lip pigment / blush amount','pigment-large.png'),('Legacy lipstick coverage refinement','lip-coverage-large.png'),('Preserved proportion choices','proportions-large.png')]:
   body+=f'<section><h2>{html.escape(name)}</h2><p><a href="{file}">Open native-size image</a></p><a href="{file}"><img class="deck" loading="lazy" src="{file}" alt="{html.escape(name)}"></a></section>'
  body+='<p><a href="../polish/index.html">Earlier full nose/lip/skin comparisons</a> · <a href="source-receipts.json">Exact image generation prompts</a> · <a href="fit-recipes.json">Per-eye registration</a> · <a href="audit.json">Numerical audit</a> · <a href="checks.json">Actual capture/test evidence</a></p>'
  (HERE/'index.html').write_text(body,encoding='utf-8')
+ for name in ['palette-large','unfiltered-large','curated-comparison']:
+  overview=Image.open(HERE/(name+'.png'));overview.thumbnail((1300,1800),Image.Resampling.LANCZOS);overview.save(HERE/(name+'-overview.png'))
  p.dump(HERE/'gallery-evidence.json',{'scope':'Labels/layout only; original compositor tiles retained without retouch or rejection','source_review_count':252,'random_count':24,'random_seed':20261209,'literal_mobile_dimensions':[188,235],'literal_mobile_input':'curated-imported-individual/*.png from Texture2D.get_image CPU review','files':{x.name:p.io.sha(x)for x in HERE.glob('*-large.png')}})
  print('B3H gallery: all style/eye/intensity, palette and 24 random tiles retained; literal 188x235 targets written')
 if __name__=='__main__':main()

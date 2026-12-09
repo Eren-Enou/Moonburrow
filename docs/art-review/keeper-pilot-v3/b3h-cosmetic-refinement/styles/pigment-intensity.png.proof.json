@@ -1,0 +1,16 @@
+{
+  "cell": [
+    534,
+    470
+  ],
+  "count": 40,
+  "inputs": "source PNG",
+  "scope": "Shared CPU raster/tint/blend plus isolated app-contract input adapter; not live/GPU/device acceptance",
+  "section": "selected_looks",
+  "source_crop": [
+    245,
+    420,
+    534,
+    470
+  ]
+}

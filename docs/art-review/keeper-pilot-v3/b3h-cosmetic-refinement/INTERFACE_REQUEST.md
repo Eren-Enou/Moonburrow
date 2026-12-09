@@ -1,5 +1,19 @@
 # B3h design coordination — no integration before artistic approval
 
+## B3h style delivery — existing saved contract, isolated art evidence
+
+The bounded candidate in styles/cosmetics-library.json uses the implemented app contract directly: shadow/blush/liner/lashes/lipstick definitions, independent style/color/amount, nine eye IDs per eye style through art_by_eyes, and twelve mouth-specific lipstick masks. The full review catalogue remains art-only because it also retains historical prototype slots/colors. Do not replace live content with it or persist its review_skin_aware flag.
+
+Six selected new source paintings yield 54 new fitted masks; the existing nine dramatic-fan fits are reused. Seven distinct eye styles, blush and one lip-pigment treatment are selectable independently. No intensity texture copies. The adapter in styles/contract_review.gd resolves every material contribution independently, including the same PNG reused for base mouth and differently colored lipstick. It inherits shared CPU raster/tint/ramp/blend behavior, not the runtime shader.
+
+Unfiltered inspection then exposed legacy mouth alpha gaps under dark pigment. Nine additional cosmetic-only masks close those source-derived micro-gaps, retaining original coverage and bounds; three matte B3h mouth masks remain direct source reuse. Original mouth PNGs and all twelve zero-opacity results stay intact. This is coverage cleanup within the existing per-mouth masks contract, not another saved field or nine new lip designs. See styles/lip-mask-recipes.json and lip-mask-study.png.
+
+The current shadow library order is **71.5**, above preserved eye detail70/iris71 and below liner72/lashes73. Source contact masks prevent crossing into the eye opening. The old Phase1 order69.5 and its catalogue remain historical evidence. An isolated order study revealed that source paint also needed refinement; the rejected triangular shadow results and source attempts remain labeled in styles/history and source-receipts.json. This is a documented art-owned order choice under the existing numeric ordering contract, not a silent app renderer change.
+
+New-style imports are normalized by an art-owned helper because this checkout's shared import helper predates Claude's --masks option. The helper never edits old asset metadata. Existing historical dramatic-fan imports and the previously noted dye masks still require current import normalization in an eventual approved staging/export. Keep immutable checkpoints intact. Current tests/captures are desktop CPU evidence; no GPU/Android or latest application acceptance is claimed.
+
+Read the app coordination at the latest shared origin/feat/keepers-atelier ref (cb90948 when this note was written). Persistent controls/schema-v5 migration are already implemented there with stand-ins, so no second schema proposal is needed. The art workstream has not modified that checkout, device, saves or signing. Painted cosmetic compatibility approval is still required before integration. The unrelated missing shipped IDs/default/wardrobe replacement gaps remain open.
+
 ## December9 coordination update — use the implemented contract
 
 Read the latest app ART_COORDINATION.md and KEEPER_ART_INTEGRATION.md at97d8ccf (the shared remote branch has since advanced to f0a319c). Claude has implemented independent makeup with synthetic stand-ins and schema-v5 persistence, including cosmetics kinds shadow/blush/liner/lashes/lipstick, style.art_by_eyes and per-mouth lipstick masks. Numerical hair masks and ordering reconciliation are also implemented. No painted makeup is live. This supersedes the earlier assumption below that these semantics still need a new implementation.

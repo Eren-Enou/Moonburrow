@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "registered_files": 292,
+  "changed_outputs": [],
+  "capture_inputs_changed": [],
+  "scope": "Repeat preparation of preserved generated sources on documented Windows/Python/Pillow/Godot environment. Image generation seed/model version not exposed."
+}

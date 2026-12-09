@@ -1,0 +1,25 @@
+{
+  "scope": "Labels/layout only; original compositor tiles retained without retouch or rejection",
+  "source_review_count": 252,
+  "random_count": 24,
+  "random_seed": 20261209,
+  "literal_mobile_dimensions": [
+    188,
+    235
+  ],
+  "literal_mobile_input": "curated-imported-individual/*.png from Texture2D.get_image CPU review",
+  "files": {
+    "lashes_dramatic_b3h-large.png": "f484afd64e3c5d5506dfde1c982bde1c691df0070e880df67cdee6101937cdcc",
+    "lashes_wispy_b3h-large.png": "47cb47d966b9cb68ab42cab3f445350ce109cd6a2b758d6d2cbad042a101c66a",
+    "liner_classic_b3h-large.png": "89b5d063228e268c7c867a92d205a15a04290403f58dbc0e87fa55c84b755859",
+    "liner_dramatic_b3h-large.png": "b0a576926bf8767e084ce0357ffe2453ee69eca77f14b0f9f3d3f3956d2f9ca0",
+    "liner_gothic_b3h-large.png": "a8215e67cf8d5e1a169ae94e9ede484a888209873867487c62e016c88cf31950",
+    "lip-coverage-large.png": "87a968c5e315185a4b272229820bbc1f384627cc0b3a46ad1c2d7106ca513016",
+    "palette-large.png": "6bdc34287d0569b08928b60120759ce225ae866d5c471bfa644f5e8fb3c6beb9",
+    "pigment-large.png": "6bfa3ca018da475201688e73cfdcf69d3230bcdb83427c800e9d789b35be135d",
+    "proportions-large.png": "abd376cfddb6110299971787b5583f511ce01c445910186dcd5bfd02304b67d6",
+    "shadow_smoky_b3h-large.png": "34b59c1d060df64d1f4767f877a3de0b636e1a4f2e7dfc838403c61419b57310",
+    "shadow_soft_b3h-large.png": "c583877ca23afe8a716291434325b45e3b8cb335c600003f1880600d9b99ce20",
+    "unfiltered-large.png": "f3b9d87d274b41c43fcfa1f0dc5c6f6c5ec549bdef357c7594bb485f27ccfa04"
+  }
+}

@@ -1,4 +1,10 @@
-# Remaining B3h work — Phase 3 and final acceptance audit
+# B3h next steps — developer artistic review
+
+All three phases and the complete review package are now delivered. Read REPORT.md, styles/index.html, REQUIREMENTS_AUDIT.json and ART_HANDOFF.md. The delivery audit passes2,744checks; current source/contract/shared checks pass2,866/564/35. All252eye/style/amount cells,24unfiltered draws, palettes, preserved presets, large facial crops and nominal mobile-size full frames are retained. No app integration or production-final approval is implied.
+
+**Next action:** developer cosmetic-compatibility review. Stop catalogue expansion here. After approval, coordinate approved art staging, historical import normalization, separate replacement gaps and physical app/GPU QA with Claude. Do not change saves, take the device, merge into the app/main, or repeat completed Phase3production as if this were still a pending plan.
+
+## Historical Phase3execution guide (completed; retained for rationale)
 
 The full goal is in DEVELOPER_BRIEF.md. Do not mark it complete after the Phase 1/2 checkpoints. The art writer must check/fetch Git and authoritative ownership before edits. Work only in Moonburrow-Art on art/keeper-pilot-v3, no device lease. Claude owns the application and phone. All writing/test/render commands go through agent_session.py run; Godot headless/Dummy only.
 
