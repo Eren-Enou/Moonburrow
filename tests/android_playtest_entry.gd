@@ -61,7 +61,7 @@ func _ready() -> void:
 	tale.name = "PlaytestTale"
 	tale.custom_minimum_size.y = 56
 	chooser.add_child(tale)
-	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's tale at the table, kept until finished. Each uses its own copy of the established sanctuary.", 17, Color("bfb0cc")))
+	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's whole tale, treats ready, until finished. Each uses its own copy of the established sanctuary.", 17, Color("bfb0cc")))
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -89,8 +89,8 @@ func open(path: String) -> void:
 
 # Tale check on the phone: the established sanctuary (all eight friends, so
 # every cameo shows), copied afresh into its own save, with Button's tale
-# begun at the table and "tea" answered, as a player would have it. An
-# unfinished rehearsal continues where it was left (to check restoration
+# not yet begun and at least one of each treat ready, so the whole tale can
+# be read and any treat shared without Craft. An unfinished rehearsal continues where it was left (to check restoration
 # after closing the app); a finished one begins again.
 func tale_rehearsal() -> void:
 	print("PLAYTEST_TALE")
@@ -107,9 +107,15 @@ func tale_rehearsal() -> void:
 	open(TALE)
 	for frame in 3:
 		await get_tree().process_frame
-	app.tales.record().active["button_table"] = {"stage": "the_table", "picks": {"table_for": "tea"}}
+	ready_tale(app.state)
 	app.store.save(app.state)
 	app.show_page("Journal", true)
+
+static func ready_tale(state: MoonState) -> void:
+	for id in ["clover_biscuit", "dreamcap_tea", "ember_truffle", "midnight_macaron"]:
+		state.value.offerings[id] = maxi(1, int(state.value.offerings.get(id, 0)))
+	if state.value.has("tales"):
+		for part in ["active", "done"]: state.value.tales.get(part, {}).erase("button_table")
 
 static func tale_finished(path: String) -> bool:
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

@@ -216,6 +216,25 @@ func view(id: String) -> void:
 	box.add_child(button("Edit this Keeper", "KeeperViewEdit", func() -> void:
 		app.close_overlay()
 		open_keeper(id)))
+	var saved := MoonUI.label("", 18, Color("d8cce4"))
+	saved.name = "KeeperViewSaved"
+	saved.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	saved.hide()
+	box.add_child(button("Save as a picture", "KeeperViewPicture", save_picture.bind(record.duplicate(true), box)))
+	box.add_child(saved)
+
+# A copy of the portrait in the phone's own pictures, only when asked.
+func save_picture(record: Dictionary, box: Node) -> void:
+	var keep: Button = box.get_node("KeeperViewPicture")
+	if keep.disabled: return
+	keep.disabled = true
+	var picture: Image = await MoonPortraitExport.render(app, record.appearance)
+	var outcome := MoonPortraitExport.write(picture, MoonPortraitExport.file_name(str(record.get("name", "")), Time.get_datetime_dict_from_system()))
+	if not is_instance_valid(box) or not is_instance_valid(keep): return
+	var saved: Label = box.get_node("KeeperViewSaved")
+	saved.text = outcome.message
+	saved.show()
+	keep.disabled = false
 
 func open_keeper(id: String) -> void:
 	draft.open(id)

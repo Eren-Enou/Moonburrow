@@ -37,10 +37,13 @@ func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -
 
 	var catalog := MoonKeeperCatalog.new()
 	catalog.data = remapped
-	var invalid := catalog.validate()
-	add("C3", "The catalogue validates (structure, layers, dye-mask references)", "pass" if invalid.is_empty() else "fail", Array(invalid))
+	# Makeup paths must be res:// in a catalogue, so outside the project they
+	# are validated as written; whether those files exist is C4's question.
+	if not in_project and candidate.has("cosmetics"): catalog.data.cosmetics = candidate.cosmetics
+	var invalid: Array = Array(catalog.validate()).filter(func(line: String) -> bool: return in_project or not line.begins_with("Missing cosmetic art: "))
+	add("C3", "The catalogue validates (structure, layers, dye-mask references)", "pass" if invalid.is_empty() else "fail", invalid)
 
-	var files := pack.check(remapped)
+	var files := pack.check(relocated(candidate, art_root))
 	add("C4", "Every layer and mask file: present, decodable, registered, grayscale where tinted, masks exact and opaque", "pass" if files.is_empty() else "fail", Array(files))
 
 	if in_project:
@@ -122,6 +125,11 @@ func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog) -> v
 			for contribution in item.layers:
 				all[contribution.art] = true
 				for mask in contribution.get("dye_masks", {}).values(): all[mask] = true
+	for file in MoonKeeperPackCheck.cosmetic_files(data): all[file.path] = true
+	# Looks carry no makeup, so allow for one file of every kind on top.
+	var makeup := 0
+	for kind in data.get("cosmetics", {}):
+		if not data.cosmetics[kind].get("styles", []).is_empty(): makeup += 1
 	var worst := 0
 	var worst_name := ""
 	for entry in looks:
@@ -134,6 +142,7 @@ func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog) -> v
 		if used.size() > worst:
 			worst = used.size()
 			worst_name = entry[0]
+	worst += makeup
 	var worst_mib := worst * LAYER_BYTES / 1048576.0
 	report.facts.distinct_files = all.size()
 	report.facts.whole_catalogue_mib_estimate = snappedf(all.size() * LAYER_BYTES / 1048576.0, 0.1)
@@ -147,7 +156,8 @@ func add_exports(data: Dictionary) -> void:
 	var used := {}
 	for section in ["bases", "parts"]:
 		for item in data.get(section, []):
-			for contribution in item.layers: used[str(contribution.art).get_base_dir()] = true
+			for contribution in item.layers: used[art_folder(contribution.art)] = true
+	for file in MoonKeeperPackCheck.cosmetic_files(data): used[art_folder(file.path)] = true
 	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
 	var excludes: Array = []
 	for line in presets.split("\n"):
@@ -162,6 +172,11 @@ func add_exports(data: Dictionary) -> void:
 		if not used.has(path) and not excluded_everywhere: problems.append(path + " is unused but would ship")
 	add("C10", "Exports ship exactly the Keeper art in use", "pass" if problems.is_empty() else "fail", problems)
 
+# The folder directly under assets/keepers, which is what exports exclude.
+static func art_folder(path: String) -> String:
+	var inside := path.trim_prefix("res://assets/keepers/")
+	return path.get_base_dir() if inside == path else "res://assets/keepers/" + inside.get_slice("/", 0)
+
 # Candidate art kept outside the project (for example extracted read-only
 # from the art branch): point its res:// paths at that folder.
 func relocated(candidate: Dictionary, art_root: String) -> Dictionary:
@@ -174,4 +189,9 @@ func relocated(candidate: Dictionary, art_root: String) -> Dictionary:
 				var masks: Variant = contribution.get("dye_masks")
 				if masks is Dictionary:
 					for key in masks: masks[key] = str(masks[key]).replace("res://", art_root.trim_suffix("/") + "/")
+	for kind in copy.get("cosmetics", {}):
+		for style in copy.cosmetics[kind].get("styles", []):
+			if style.get("art") is String: style.art = str(style.art).replace("res://", art_root.trim_suffix("/") + "/")
+			for field in ["art_by_eyes", "masks"]:
+				for key in style.get(field, {}): style[field][key] = str(style[field][key]).replace("res://", art_root.trim_suffix("/") + "/")
 	return copy

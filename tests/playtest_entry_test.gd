@@ -62,6 +62,12 @@ func run() -> void:
 		probe_file.close()
 		check(entry.tale_finished(probe) == case[1], "Tale rehearsal sees finished = %s" % case[1])
 	DirAccess.remove_absolute(probe)
+	# It begins at the beginning, with every treat ready to share.
+	var seeded := MoonState.new()
+	seeded.value.offerings = {"ember_truffle": 3}
+	entry.ready_tale(seeded)
+	check(seeded.value.offerings == {"ember_truffle": 3, "clover_biscuit": 1, "dreamcap_tea": 1, "midnight_macaron": 1}, "The tale rehearsal has one of each treat, and takes none away")
+	check(not MoonTales.new(seeded, MoonCatalog.new()).record().active.has("button_table"), "The tale rehearsal starts before Button's first line")
 	# Restarting clears one profile and its sidecars, and nothing else.
 	var folder := "user://playtest-reset-check"
 	DirAccess.make_dir_recursive_absolute(folder)

@@ -74,6 +74,20 @@ func run() -> void:
 	check(status(outside, "C4") == "pass", "Files outside the project are still checked for content")
 	check(not outside.ready and status(outside, "C5") == "not run" and status(outside, "C8") == "not run" and status(outside, "C10") == "not run", "Outside art is NOT READY until copied in and checked")
 
+	# Makeup is art too: present and registered, wherever the files are kept.
+	var made_up: Dictionary = live.duplicate(true)
+	var soft: String = ""
+	for part in live.parts:
+		if part.slot == "eyes" and soft.is_empty(): soft = part.layers[0].art
+	made_up.cosmetics = {"shadow": {"name": "Eyeshadow", "order": 71.5, "tint": "multiply", "default_color": [0.3, 0.2, 0.3, 1.0], "styles": [{"id": "wash", "name": "Wash", "art": soft}]}}
+	var folder := ProjectSettings.globalize_path("res://")
+	var fitted := evaluate(made_up, folder, saves)
+	check(status(fitted, "C3") == "pass" and status(fitted, "C4") == "pass", "Makeup kept outside the project is found there")
+	check(int(fitted.facts.worst_keeper_layers) == int(outside.facts.worst_keeper_layers) + 1, "Makeup counts towards a Keeper's memory")
+	made_up.cosmetics.shadow.styles[0].art = "res://assets/keepers/nowhere.png"
+	check(status(evaluate(made_up, folder, saves), "C4") == "fail", "Missing makeup outside the project is caught")
+	check(status(evaluate(made_up, "", saves), "C3") == "fail", "Missing makeup inside the project is caught")
+
 	for suffix in ["", ".bak", ".tmp", ".keeper-draft", ".keeper-draft.tmp"]: DirAccess.remove_absolute(SAVE + suffix)
 	print("KEEPER CANDIDATE CHECK: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)

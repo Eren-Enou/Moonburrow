@@ -58,10 +58,35 @@ func check_import_caps(data: Dictionary) -> PackedStringArray:
 				var path: String = contribution.art
 				if seen.has(path) or not ResourceLoader.exists(path): continue
 				seen[path] = true
-				var texture := load(path) as Texture2D
-				if texture == null or maxi(texture.get_width(), texture.get_height()) > TEXTURE_CAP:
-					found.append("Imported texture exceeds %d px (run tools/set_import_cap.py): %s" % [TEXTURE_CAP, path])
+				over_cap(path, found)
+	for file in cosmetic_files(data):
+		if seen.has(file.path) or not ResourceLoader.exists(file.path): continue
+		seen[file.path] = true
+		over_cap(file.path, found)
 	return found
+
+static func over_cap(path: String, found: PackedStringArray) -> void:
+	var texture := load(path) as Texture2D
+	if texture == null or maxi(texture.get_width(), texture.get_height()) > TEXTURE_CAP:
+		found.append("Imported texture exceeds %d px (run tools/set_import_cap.py): %s" % [TEXTURE_CAP, path])
+
+# Every makeup file a pack names: {owner, path, tinted}. Stand-in paths
+# (synthetic://, playtest only) are not files.
+static func cosmetic_files(data: Dictionary) -> Array:
+	var files: Array = []
+	var defined: Variant = data.get("cosmetics", {})
+	if not defined is Dictionary: return files
+	for kind in defined:
+		if not defined[kind] is Dictionary: continue
+		var tinted: bool = defined[kind].get("tint", "ramp") == "ramp"
+		for style in defined[kind].get("styles", []):
+			var paths: Array = []
+			if style.get("art") is String: paths.append(style.art)
+			for field in ["art_by_eyes", "masks"]:
+				if style.get(field) is Dictionary: paths.append_array(style[field].values())
+			for path in paths:
+				if not str(path).begins_with("synthetic://"): files.append({"owner": "%s/%s" % [kind, str(style.get("id", ""))], "path": str(path), "tinted": tinted})
+	return files
 
 var errors := PackedStringArray()
 var layers_checked := 0
@@ -95,6 +120,10 @@ func check(data: Dictionary) -> PackedStringArray:
 				if seen.has(path): continue
 				seen[path] = true
 				check_layer(item.id, path, contribution.channel != "", background, canvas)
+	for file in cosmetic_files(data):
+		if seen.has(file.path): continue
+		seen[file.path] = true
+		check_layer(file.owner, file.path, file.tinted, false, [512, 640])
 	return errors
 
 # A dye mask is numbers, not a picture: every pixel exactly gray (red = the
