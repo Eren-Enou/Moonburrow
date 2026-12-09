@@ -24,9 +24,17 @@ func render() -> void:
 	shelf.name = "OpenCollections"
 	app.content.add_child(shelf)
 	# Ready first, then in progress, then finished.
-	var order := shown.duplicate()
-	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a) < rank(b))
-	for item in order: card(item)
+	# Little projects first, then the longer dreams, each ready-first.
+	for dreams in [false, true]:
+		var order: Array = shown.filter(func(item: Dictionary) -> bool: return item.get("aspiration", false) == dreams)
+		if order.is_empty(): continue
+		order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a) < rank(b))
+		if dreams:
+			var title := MoonUI.label("Longer dreams", 26, MoonUI.GOLD)
+			title.name = "LongerDreams"
+			app.content.add_child(title)
+			app.content.add_child(MoonUI.label("Bigger things to work toward over many visits, if you feel like it. Any two ideas still do.", 17, Color("bfb0cc")))
+		for item in order: card(item)
 	var waiting: int = domain.data.projects.size() - shown.size()
 	if waiting > 0:
 		app.content.add_child(MoonUI.label("%d more pages fill in as friends arrive." % waiting, 18, Color("bfb0cc")))
@@ -78,7 +86,7 @@ func finish_project(id: String) -> void:
 	result["cue"] = "discovery"
 	app.act(result)
 	var item := domain.project(id)
-	var box: VBoxContainer = app.dialog(item.name, "Back to the journal")
+	var box: VBoxContainer = app.moment(app.dialog(item.name, "Back to the journal"))
 	box.name = "ProjectDialog"
 	var art := MoonUI.image(item.icon, Vector2(0, 150))
 	box.add_child(art)

@@ -33,13 +33,21 @@ func fill(parent: Control, navigable: bool) -> void:
 		box.get_parent().name = "Collection_" + group.id
 		box.add_child(MoonUI.label("%s  ·  %d of %d" % [group.name, count.x, count.y], 24, MoonUI.GOLD))
 		box.add_child(MoonUI.label(group.blurb, 17, Color("d8cce4")))
+		# Who and where it belongs to, in a line: a collection is a place to
+		# dress from, not a checklist.
+		var about := MoonUI.label(str(group.get("about", "")), 16, Color("bfb0cc"))
+		about.name = "About_" + group.id
+		box.add_child(about)
+		var belongs := "Found around " + str(group.get("places", "the island"))
+		if group.has("familiar"): belongs += " · " + str(app.catalog.find_entry("familiars", group.familiar).get("name", "")) + "'s favourite"
+		box.add_child(MoonUI.label(belongs, 15, Color("e7a3c0")))
 		var row := HBoxContainer.new()
 		box.add_child(row)
 		var following: bool = followed == group.id
 		var follow := MoonUI.button("✓ Following" if following else "Follow", follow_collection.bind("" if following else group.id), app.store.writable)
 		follow.name = "Follow_" + group.id
 		follow.add_theme_font_size_override("font_size", 18)
-		follow.custom_minimum_size.y = 52
+		follow.custom_minimum_size.y = 56
 		row.add_child(follow)
 		var step: Dictionary = domain.next_step(group.id)
 		if navigable and not step.is_empty():
@@ -47,7 +55,7 @@ func fill(parent: Control, navigable: bool) -> void:
 			next.name = "CollectionNext_" + group.id
 			next.tooltip_text = str(step.how)
 			next.add_theme_font_size_override("font_size", 18)
-			next.custom_minimum_size.y = 52
+			next.custom_minimum_size.y = 56
 			next.clip_text = true
 			row.add_child(next)
 		for item in domain.members(group.id):

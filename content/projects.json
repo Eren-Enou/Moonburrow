@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "provenance": "journal-v1 · authored optional creative projects for the Moon Journal",
   "families": {
     "violet": "a violet or purple colour",
@@ -315,6 +315,196 @@
         "palette": "moonstone"
       },
       "done_text": "You stand in the doorway for a while, just looking. It is home."
+    },
+    {
+      "id": "celestial_sanctuary",
+      "name": "A Celestial Sanctuary",
+      "icon": "res://assets/decorations/star_lantern-painted-v1.png",
+      "friends": 5,
+      "aspiration": true,
+      "blurb": "A burrow that could pass for a small piece of sky, if the sky had cushions.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Two Midnight treasures placed",
+          "kind": "placed",
+          "collection": "Midnight",
+          "count": 2
+        },
+        {
+          "text": "The burrow in moonlight or deep night",
+          "kind": "light",
+          "lights": [
+            "moonlit",
+            "deep_night"
+          ]
+        },
+        {
+          "text": "A Keeper wearing an Astral Reverie look",
+          "kind": "wearing",
+          "collection": "astral_reverie"
+        },
+        {
+          "text": "Three things found at Starfall Clearing",
+          "kind": "finds",
+          "location": "starfall",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "palette": "nebula"
+      },
+      "done_text": "Selene has stopped looking out of the window. There is, she says, no longer any need."
+    },
+    {
+      "id": "many_places",
+      "name": "Keepers of Many Places",
+      "icon": "res://assets/decorations/crescent_mirror-painted-v1.png",
+      "friends": 6,
+      "aspiration": true,
+      "blurb": "One Keeper for every corner of the island, each dressed as if they had just come home from it.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Keepers wearing looks from three different collections",
+          "kind": "wearing",
+          "count": 3
+        },
+        {
+          "text": "Four Keepers in the sketchbook",
+          "kind": "keepers",
+          "count": 4
+        },
+        {
+          "text": "Two Keepers with a familiar companion",
+          "kind": "companions",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "palette": "wayfarer"
+      },
+      "done_text": "The sketchbook falls open on its own now, at whichever page it likes best. It changes its mind often."
+    },
+    {
+      "id": "island_memory",
+      "name": "The Island's Memory",
+      "icon": "res://assets/decorations/spellbook_stack-painted-v1.png",
+      "friends": 5,
+      "aspiration": true,
+      "blurb": "Everything the island remembers, and has decided to tell you.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Every page of the island's story",
+          "kind": "story",
+          "count": 5
+        },
+        {
+          "text": "Two of the island's secrets",
+          "kind": "secrets",
+          "count": 2
+        },
+        {
+          "text": "Twenty-five finds anywhere",
+          "kind": "finds",
+          "count": 25
+        }
+      ],
+      "reward": {
+        "palette": "old_page"
+      },
+      "done_text": "You write the last of it down. The ink dries the exact colour of an old page, as though it had always been there."
+    },
+    {
+      "id": "complete_wardrobe",
+      "name": "A Wardrobe to Dream In",
+      "icon": "res://assets/decorations/velvet_cushion-painted-v1.png",
+      "friends": 6,
+      "aspiration": true,
+      "blurb": "Not everything. Just everything you would ever want to wear.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Every look in any one collection",
+          "kind": "collection_complete",
+          "count": 1
+        },
+        {
+          "text": "Twelve looks to choose from",
+          "kind": "looks",
+          "count": 12
+        },
+        {
+          "text": "Three outfits saved on the rail",
+          "kind": "outfits",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "palette": "velvet_noir"
+      },
+      "done_text": "Velvet has inspected the wardrobe and pronounced it adequate. Velvet is crying a little, beautifully."
+    },
+    {
+      "id": "every_story",
+      "name": "Every Friend's Story",
+      "icon": "res://assets/decorations/rabbit_plush-painted-v1.png",
+      "friends": 8,
+      "aspiration": true,
+      "blurb": "Everyone here has a story. Some of them will even tell it to you.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Four friends' favourite treats shared",
+          "kind": "treats",
+          "count": 4
+        },
+        {
+          "text": "Sixteen things noticed about friends",
+          "kind": "notes",
+          "count": 16
+        },
+        {
+          "text": "Three places explored to the last glimmer",
+          "kind": "explored",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "palette": "hearthwood"
+      },
+      "done_text": "Everyone is talking at once, about each other, kindly. Button is taking notes."
+    },
+    {
+      "id": "every_mood",
+      "name": "Rooms for Every Mood",
+      "icon": "res://assets/decorations/dreamcatcher-painted-v1.png",
+      "friends": 7,
+      "aspiration": true,
+      "blurb": "The same burrow, a different evening every time you like.",
+      "need": 2,
+      "ideas": [
+        {
+          "text": "Five lights to choose from",
+          "kind": "lights",
+          "count": 5
+        },
+        {
+          "text": "Treasures from four different collections placed",
+          "kind": "placed_collections",
+          "count": 4
+        },
+        {
+          "text": "Every nook holding something",
+          "kind": "placed",
+          "count": 10
+        }
+      ],
+      "reward": {
+        "palette": "twilight_pink"
+      },
+      "done_text": "Tonight the burrow is one thing. Tomorrow it can be another. Cinder would like it to be warm both times."
     }
   ]
 }

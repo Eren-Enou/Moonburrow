@@ -222,7 +222,7 @@ func marker(entry: Dictionary) -> Button:
 func look(point_id: String) -> void:
 	var entry := domain.point(point_id)
 	if domain.found(point_id):
-		var memory: VBoxContainer = app.dialog(entry.name, "Keep wandering")
+		var memory: VBoxContainer = app.moment(app.dialog(entry.name, "Keep wandering"))
 		find_stage(memory, entry)
 		memory.add_child(MoonUI.label(entry.text, 21))
 		memory.add_child(MoonUI.label("You found this already. It is still lovely.", 17, Color("bfb0cc")))
@@ -233,7 +233,7 @@ func look(point_id: String) -> void:
 		app.toast.text = result.message
 		return
 	app.act(result)
-	var box: VBoxContainer = app.dialog(entry.name, "Keep wandering")
+	var box: VBoxContainer = app.moment(app.dialog(entry.name, "Keep wandering"))
 	box.name = "FindDialog"
 	var art := find_stage(box, entry)
 	box.add_child(MoonUI.label(entry.text, 21))

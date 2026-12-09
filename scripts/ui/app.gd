@@ -500,7 +500,7 @@ func ideas_card() -> void:
 	var hide := MoonUI.button("Not now", hide_ideas)
 	hide.name = "HideIdeas"
 	hide.add_theme_font_size_override("font_size", 17)
-	hide.custom_minimum_size.y = 52
+	hide.custom_minimum_size.y = 56
 	card.add_child(hide)
 
 func hide_ideas() -> void:
@@ -1028,7 +1028,13 @@ func place(slot: String, id: String, move: bool = false) -> void:
 # From the nook picker: the chosen treasure moves here if it was elsewhere.
 func arrange(slot: String, id: String) -> void:
 	close_overlay()
+	var wistful: Array = state.value.familiars.filter(func(friend: String) -> bool: return not companions.content(friend))
 	place(slot, id, true)
+	# Say who it made happy, so arranging has somebody in it.
+	var delighted: Array = wistful.filter(func(friend: String) -> bool: return companions.content(friend))
+	if not delighted.is_empty():
+		status += "  " + " and ".join(delighted.map(func(friend: String) -> String: return str(catalog.find_entry("familiars", friend).name))) + (" is" if delighted.size() == 1 else " are") + " delighted."
+		toast.text = status
 
 func undo_placement() -> void:
 	if placement_history.is_empty(): return
@@ -1159,6 +1165,15 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	column.add_child(footer)
 	return inner
 
+# A reward or story moment: short content sits in the middle of the screen
+# instead of under the title with a tall empty gap above the footer. Long
+# content still scrolls from the top. Pickers and forms stay top-aligned.
+func moment(box: VBoxContainer) -> VBoxContainer:
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.set_meta("moment", true)
+	return box
+
 func close_overlay() -> void:
 	effects.clear()
 	if is_instance_valid(overlay):
@@ -1172,7 +1187,7 @@ func share_treat(id: String) -> void:
 	act(result)
 	if result.ok and not str(result.note).is_empty():
 		var familiar := catalog.find_entry("familiars", id)
-		var box := dialog(str(familiar.name), "How lovely")
+		var box := moment(dialog(str(familiar.name), "How lovely"))
 		box.name = "TreatStory"
 		var art := MoonUI.image(familiar.art, Vector2(0, 220))
 		box.add_child(art)
@@ -1184,7 +1199,7 @@ func share_treat(id: String) -> void:
 		effects.reveal(art)
 
 func show_message(title: String, text: String) -> void:
-	dialog(title).add_child(MoonUI.label(text, 22))
+	moment(dialog(title)).add_child(MoonUI.label(text, 22))
 
 func show_intro() -> void:
 	var box := dialog("A little island waits", "Become the Keeper", begin_tutorial)
@@ -1263,7 +1278,7 @@ func show_profile(id: String) -> void:
 		state.value.new_familiars.erase(id)
 		store.save(state)
 		show_page("Grimoire", true)
-	var box := dialog(familiar.name if found else "A whisper in the margins")
+	var box := moment(dialog(familiar.name if found else "A whisper in the margins"))
 	var art := MoonUI.image(familiar.portrait, Vector2(240, 260), not found)
 	box.add_child(art)
 	if found:
@@ -1305,7 +1320,7 @@ func remaining_friend_phrase(required: int) -> String:
 
 func show_discovery(id: String) -> void:
 	var familiar := catalog.find_entry("familiars", id)
-	var box := dialog("A new soul finds you")
+	var box := moment(dialog("A new soul finds you"))
 	var stage := Control.new()
 	stage.name = "DiscoveryStage"
 	stage.custom_minimum_size.y = 320

@@ -291,9 +291,17 @@ func run() -> void:
 	var design: Dictionary = app.atelier.save_design("", "Moss Button", app.atelier.registry.default_appearance())
 	taps += 10
 	tap(app.atelier.display.bind(design.id, "button"))
+	# Two more Keepers dressed for other places (a player who likes drawing
+	# characters), one with a familiar companion.
+	for entry in [["Fern", "moss_wanderer", "morel"], ["Vesper", "celestial", ""]]:
+		var dressed: Dictionary = app.wardrobe.apply(app.atelier.keepers.default_appearance(), app.wardrobe.look(entry[1]))
+		var saved: Dictionary = app.atelier.save_keeper("", entry[0], "", dressed)
+		taps += 14
+		if not str(entry[2]).is_empty(): tap(app.atelier.set_companion.bind(saved.id, entry[2]))
 	app.show_page("Home", true)
-	finish_ready()
-	finish_ready()
+	for round in 3: finish_ready()
+	for item in app.journal.data.projects:
+		if not app.journal.done(item.id): events.append("      journal: not finished: %s (%d of %d ideas)" % [item.name, app.journal.progress(item).met, int(item.need)])
 	check(app.journal.record().done.size() == app.journal.data.projects.size(), "Every journal project can be finished through play")
 	# The crescent keepsake: the one crafted wardrobe piece.
 	var pendant: Dictionary = app.atelier.registry.entry("parts", "moon_pendant")

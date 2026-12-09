@@ -29,3 +29,23 @@ Each place ends with one story find that glimmers only after everything else the
 | `star_story` | star_garland | A faded handwritten page pinned beneath a small fallen star, signed with a crescent. |
 
 The find vignette shows the icon over a dimmed slice of the place's painting (300 px high), so the icon should read on dark and mid-tone ground.
+
+## Island secrets (content/wanderings.json, points with `"secret": true`)
+
+One optional secret per place, found by following a clue: a find elsewhere, or a light chosen at home. Like the finales, each reuses an existing painting today. Wanted: the same spec (512×512, transparent, decoration gouache, readable on dark and mid-tone ground, no clear human figure).
+
+| Point ID | Stand-in today | Wanted |
+|---|---|---|
+| `meadow_arrow` | botanical_2 | A third little arrow scratched into a root, pointing down at a burrow door hidden under grass, lamplight in the crack. |
+| `ruins_candles_lit` | skull_candle | The ruins' candle stubs all lit at once, small flames in a row along a broken ledge. |
+| `moss_choir` | hanging_ivy | Frogs on mushroom caps at deep night, throats glowing blue-green, singing; a few music-like light dots. |
+| `water_otherside` | crescent_mirror | The reed door seen from behind, open, with the burrow's warm window visible through it on the far side. |
+| `star_second_stone` | mineral_1 | A second flat watch-stone with two worn hollows, as if two people used to sit there. |
+
+## Moon Journal: longer dreams (content/projects.json, `"aspiration": true`)
+
+Six long-term projects reuse decoration paintings as icons (star lantern, crescent mirror, spellbook stack, velvet cushion, rabbit plush, dreamcatcher). Dedicated icons are optional polish, in the project-icon style used for the shorter projects. No art is blocked on them.
+
+## Collections without treasures
+
+Neon Menagerie and Patchwork Atelier have no decorations of their own (docs/COLLECTIONS.md, "Content gaps"). One or two each, to the decoration spec and using existing nook categories, would give them a presence in the room. These are proposals for after Pilot v3 review, not requests to start now.

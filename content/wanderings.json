@@ -2,6 +2,12 @@
   "version": 1,
   "provenance": "wanderings-v1 · authored text; scenes reuse painted environments (functional until dedicated location paintings exist)",
   "palettes": {
+    "nebula": {"name": "Nebula", "rgba": [0.33, 0.27, 0.58, 1.0], "skin": false},
+    "wayfarer": {"name": "Wayfarer teal", "rgba": [0.13, 0.52, 0.55, 1.0], "skin": false},
+    "old_page": {"name": "Old page", "rgba": [0.88, 0.82, 0.68, 1.0], "skin": false},
+    "velvet_noir": {"name": "Velvet noir", "rgba": [0.33, 0.11, 0.2, 1.0], "skin": false},
+    "hearthwood": {"name": "Hearthwood", "rgba": [0.55, 0.36, 0.24, 1.0], "skin": false},
+    "twilight_pink": {"name": "Twilight pink", "rgba": [0.86, 0.6, 0.72, 1.0], "skin": false},
     "lamplight": {"name": "Lamplight", "rgba": [0.95, 0.74, 0.42, 1.0], "skin": false},
     "frog_choir": {"name": "Frog-choir blue", "rgba": [0.22, 0.42, 0.52, 1.0], "skin": false},
     "otherside": {"name": "Otherside", "rgba": [0.36, 0.38, 0.55, 1.0], "skin": false},

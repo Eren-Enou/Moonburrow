@@ -190,6 +190,8 @@ func validate() -> PackedStringArray:
 			lights_seen.append(id)
 		if not str(group.decor).is_empty() and catalog.section("decorations").filter(func(d: Dictionary) -> bool: return d.collection == group.decor).is_empty(): errors.append("No decor for collection: " + group.id)
 		if looks_in(group.id).size() < 2: errors.append("A collection needs at least two looks: " + group.id)
+		if str(group.get("about", "")).is_empty() or str(group.get("places", "")).is_empty(): errors.append("A collection needs its identity and places: " + group.id)
+		if group.has("familiar") and catalog.find_entry("familiars", str(group.familiar)).is_empty(): errors.append("Unknown collection familiar: " + group.id)
 	for id in wander_data.palettes:
 		if id not in palettes_seen: errors.append("Colour in no collection: " + id)
 	var ids: Array = []

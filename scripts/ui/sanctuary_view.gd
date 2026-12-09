@@ -93,6 +93,12 @@ func arrange_card() -> void:
 	box.get_parent().name = "ArrangeRoom"
 	box.add_child(MoonUI.label("Arrange your room", 24, MoonUI.GOLD))
 	box.add_child(MoonUI.label("Tap a nook to try things there first. Nothing changes until you choose.", 17, Color("bfb0cc")))
+	var treasures: int = app.state.value.owned_decor.size()
+	var out: int = app.state.value.placements.size()
+	if treasures > 0:
+		var tally := MoonUI.label("%d %s kept · %d out in the room · %d put away for now" % [treasures, "treasure" if treasures == 1 else "treasures", out, treasures - out], 16, Color("d8cce4"))
+		tally.name = "TreasureTally"
+		box.add_child(tally)
 	if not app.placement_history.is_empty():
 		box.add_child(small("↶ Undo last change", "UndoPlacement", app.undo_placement, app.store.writable))
 	for slot in app.catalog.section("slots"):
@@ -113,10 +119,56 @@ func arrange_card() -> void:
 		button.tooltip_text = item.description if kept else "From the Moon Journal: " + str(app.journal.project(item.project).name)
 		lights.add_child(button)
 	box.add_child(MoonUI.label(str(domain.current().description), 17, Color("d8cce4")))
+	var compare := small("Compare the lights", "CompareLights", preview_lights.bind(domain.current().id))
+	box.add_child(compare)
 	if waiting > 0:
 		var hint := MoonUI.label("○ %d more %s arrive with Moon Journal projects." % [waiting, "light" if waiting == 1 else "lights"], 17, Color("bfb0cc"))
 		hint.name = "AtmosphereHint"
 		box.add_child(hint)
+
+# Who loves a treasure, by name, so placing things has a person in it.
+func admirers(decor_id: String) -> PackedStringArray:
+	var names := PackedStringArray()
+	var decor: Dictionary = app.catalog.find_entry("decorations", decor_id)
+	for id in app.state.value.familiars:
+		if app.companions.matches(app.companions.profile(id).get("favorite", {}), decor): names.append(app.catalog.find_entry("familiars", id).name)
+	return names
+
+# Friends who have a line for this light (they love it).
+func light_lovers(light_id: String) -> PackedStringArray:
+	var names := PackedStringArray()
+	for id in app.state.value.familiars:
+		if app.companions.profile(id).get("lights", {}).has(light_id): names.append(app.catalog.find_entry("familiars", id).name)
+	return names
+
+# The room as it is, in any light you keep, side by side with nothing
+# changing until "Use this light".
+func preview_lights(selected: String) -> void:
+	var item := domain.atmosphere(selected)
+	var box: VBoxContainer = app.dialog("Compare the lights", "Keep the current light")
+	box.name = "LightsDialog"
+	var room := preview_room(app.state.value.placements)
+	box.add_child(room)
+	apply_atmosphere(room, item)
+	var name_line := MoonUI.label(str(item.name) + " · " + str(item.description), 19, MoonUI.IVORY)
+	name_line.name = "LightShowing"
+	box.add_child(name_line)
+	var lovers := light_lovers(selected)
+	if not lovers.is_empty(): box.add_child(MoonUI.label("♥ " + " and ".join(lovers) + (" loves" if lovers.size() == 1 else " love") + " this light.", 17, Color("e7a3c0")))
+	var lights := HFlowContainer.new()
+	box.add_child(lights)
+	for other in domain.data.atmospheres:
+		if not domain.available(other.id): continue
+		var option := small(("✓ " if other.id == selected else "") + str(other.name), "PreviewLight_" + other.id, preview_lights.bind(other.id))
+		option.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		lights.add_child(option)
+	var use := MoonUI.button("Use this light", use_light.bind(selected), selected != domain.current().id and app.store.writable)
+	use.name = "UseLight"
+	box.add_child(use)
+
+func use_light(id: String) -> void:
+	app.close_overlay()
+	app.choose_atmosphere(id)
 
 func fits(slot: Dictionary) -> Array:
 	return app.state.value.owned_decor.filter(func(id: String) -> bool: return app.catalog.find_entry("decorations", id).category in slot.categories)
@@ -144,6 +196,12 @@ func open_nook(slot_id: String, selected: String) -> void:
 	var showing := MoonUI.label("Trying: " + (app.catalog.find_entry("decorations", selected).name if not selected.is_empty() else "an empty nook"), 19, MoonUI.IVORY)
 	showing.name = "NookShowing"
 	box.add_child(showing)
+	if not selected.is_empty():
+		var fans := admirers(selected)
+		if not fans.is_empty():
+			var loved := MoonUI.label("♥ A favourite of " + " and ".join(fans) + ".", 17, Color("e7a3c0"))
+			loved.name = "NookAdmirers"
+			box.add_child(loved)
 	var options := fits(slot)
 	if options.is_empty():
 		box.add_child(MoonUI.label("Nothing you keep fits here yet. This nook suits: " + ", ".join(slot.categories), 18, Color("bfb0cc")))
