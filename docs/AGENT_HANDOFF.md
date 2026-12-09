@@ -1,6 +1,47 @@
 # Agent handoff — Moonburrow
 
-## Tales of Moonburrow checkpoint — December 9, 2026 (latest)
+## Expressive Familiar Tales checkpoint — December 9, 2026 (latest)
+
+**Branch** feat/keepers-atelier, all pushed:
+- f0a319c: the expressive tale framework and Button's reference tale;
+- 5f7ac8f: "Carry on" and the tale rehearsal;
+- 33c8169: the rehearsal continues until finished;
+- then the wording fix and these docs.
+
+The full `run_checks.ps1` passed (new: tale_expression_test, 128 checks; tales_test 116; playtest_entry_test 24).
+
+**What exists (implemented and tested):**
+- conversations, conditional lines, callbacks and placeholders, arrangement scenes, memories, afterwords and pictures, all data-driven;
+- the schema and a full example are in TALE_AUTHORING.md;
+- save v5 is unchanged; new record keys (`picks` for questions, `scenes`) are optional, and playtest 24 records stay valid.
+
+**What is provisional (not approved):**
+- all of Button's new text;
+- the placeholder table art (`assets/tales/placeholder/button_table/`).
+
+**Hex and Velvet:** unchanged. Proposals in TALE_REVIEW_HEX_VELVET.md (H1 and V1 content-only; V2 a small code change, needs approval).
+
+**Phone (Moto G):**
+- Playtest 27 (`33c8169`, SHA-256 450baec9…3ab2637) is installed as a same-key update. The main app and QA24 are untouched; the main save was byte-equal at every install.
+- Button's tale was played end to end by automated taps (ANDROID_QA.md, Dec 9, Expressive).
+- The playtest profiles now hold:
+  - Fresh: Button home, tale at part 2;
+  - Established: Button's tale at part 4, from playtest 24;
+  - Tale rehearsal: Button's tale finished.
+- Restart Fresh and Established from the chooser before a human session.
+- The afterword wording fix is in content after playtest 27, so the next build carries it.
+
+**Open, needing the developer:**
+- the final narrative for Button (and the Hex and Velvet proposals);
+- table art;
+- everything listed under the previous checkpoint (signing backup, makeup approval, environment and discovery art, a human playtest).
+
+**Next for an agent:**
+1. M7, the Keeper identity profile and gallery (optional identity details, full-screen portrait view, a cohesive gallery; export optional and subordinate), within the Dec 20 freeze.
+2. When the developer gives text or art, swap it into content/tales.json and the layer files. The validator and tale_expression_test check both.
+3. Integrate approved art when it arrives; re-run the candidate check when Codex publishes.
+
+## Tales of Moonburrow checkpoint — December 9, 2026
 
 **Branch** feat/keepers-atelier, all pushed:
 - e11d0c1: Familiar Tales, save v5, outfit renaming, five familiar looks;

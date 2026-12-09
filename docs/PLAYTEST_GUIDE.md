@@ -49,14 +49,19 @@ Write down what happens, not what you think it means. These questions are prompt
 - Do they open the Atelier? How long do they spend making a Keeper? Do they come back to it?
 - Any moment where they say "what now?" or put the phone down. What was on screen?
 
-**Familiar Tales** (from playtest 24)
+**Familiar Tales** (Button's tale rebuilt in playtest 25; text and table art are provisional)
 
 - Do they notice the tale offer when tapping a familiar, or the cards in the Moon Journal? Do they read the story text, or skip it?
 - Do "Not now" and returning later feel natural, or like a nag?
-- Does the next step make sense without help (where to go, what counts)?
+- **Button's question ("what is a table for?")**: do they pause over the answers, as a matter of taste, or tap the first one? Do they notice the reply is different for each answer?
+- **Setting the table**: do they try several options and colours, or accept the defaults? Do they read Button's reactions? Do they look pleased with the picture? How long do they spend there?
+- Does the ending feel like *their* table and *their* answers? Do they notice friends turning up?
+- Do they find "Remember it" on the finished card? Do they notice Button mentioning the table later at Home?
 - At Hex's guess, do they reason from the clues, or try every option? Does a wrong guess feel safe?
 - Does Velvet's "change your Keeper" step feel like an invitation, or a chore?
 - Is a tale's ending, and its reward, worth the time? Which tale do they talk about afterwards?
+
+For a quick look at the table without playing up to it, the chooser's **Tale rehearsal · Button's table** opens a copy of the established sanctuary with Button's tale at the table. It continues until the tale is finished, then begins again. Use the real sanctuaries for a human session.
 
 **Established sanctuary**
 - Does the migration feel like *their* sanctuary continuing, or like a new game?
@@ -77,7 +82,8 @@ Write down what happens, not what you think it means. These questions are prompt
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 23 is the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
+- **Playtest 27 (or the next build) is the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
+- Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 
 ## Earlier: the 0.1.8 Windows alpha playtest (historical)
 

@@ -233,6 +233,26 @@ func every_choice_checks() -> void:
 	check(all_finish, "Every answer, seat and table choice reaches the ending")
 	check(same_rewards, "Every path earns the same story and light; nothing is exclusive")
 	check(endings.size() > 3, "Different choices make different endings (%d distinct)" % endings.size())
+	# Every option's word read in every line that uses it, with everyone home
+	# (found on the phone: "move the a jar of wildflowers").
+	var everyone: Array = MoonCatalog.new().section("familiars").map(func(familiar: Dictionary) -> String: return familiar.id)
+	var clumsy: Array = []
+	for index in arrange_options.size():
+		var w := world(everyone)
+		var tales: MoonTales = w.tales
+		to_table(tales, w.state, answers[index % answers.size()])
+		var part: Array = arrange_options[index]
+		tales.arrange(ID, part[0], part[1])
+		var said: Array = finish(tales, w.state, seats[index % seats.size()]).lines
+		var memory := tales.memory(ID)
+		said.append_array(memory.lines)
+		said.append_array(memory.ending)
+		for familiar_id in everyone: said.append_array(tales.afterwords(familiar_id))
+		for line in said:
+			var lower := str(line).to_lower()
+			for slip in ["the a ", "the an ", "the the ", "a a ", "a the ", "  ", "{", "}"]:
+				if lower.contains(slip): clumsy.append(line)
+	check(clumsy.is_empty(), "Every option reads naturally in every line that names it: " + str(clumsy.slice(0, 2)))
 
 # --- Memories and afterwords -------------------------------------------------
 

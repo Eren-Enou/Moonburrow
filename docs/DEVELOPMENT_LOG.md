@@ -1,5 +1,27 @@
 # Development log
 
+## December 9, 2026 — Familiar Tales: expressive interactions and narrative presentation
+
+- **Framework** (`f0a319c`), all in content/tales.json, still save v5:
+  - conversations with questions (every answer moves on; saved as given; resumes after the last answer);
+  - conditional lines (a friend at home or away, a tale finished, an earlier answer, an arrangement);
+  - `{others}`, `{choice:…}` and `{scene:…}` placeholders;
+  - arrangement scenes: categories of registered full-frame layers, optional colour tint, a reaction for each choice; no score, cost or failure;
+  - optional pictures;
+  - "Remember it" (a memory that gives nothing);
+  - afterwords, from the familiar or from a friend who lives here.
+- **Button's "A Place at the Table"** rebuilt as the reference tale (provisional text and placeholder table art):
+  - Button alone suffices; a question, the room, setting the table, a treat, a seat;
+  - an ending describing the table and the answers, with cameos from friends who live here;
+  - a memory and afterwords; rewards unchanged;
+  - a playtest 24 record carries on.
+- **Proposals, not rewrites,** for Hex and Velvet (TALE_REVIEW_HEX_VELVET.md). TALE_AUTHORING.md rewritten against the real schema, with the full Button example.
+- **Phone:** playtest 25–27, Button's tale end to end by automated taps (ANDROID_QA.md). Found and fixed:
+  - the begin screen promised "carry on here" without a button (`5f7ac8f`);
+  - an afterword read "move the a jar of wildflowers" (content fix, plus a check that reads every option in every line).
+- **Playtest chooser:** "Tale rehearsal · Button's table" (`5f7ac8f`, `33c8169`).
+- **Tests:** tale_expression_test (128 checks). The journey bot plays conversations and arrangements. Full suite passes.
+
 ## December 9, 2026 — Tales of Moonburrow: Familiar Tales, makeup, creative rewards
 
 - **Familiar Tales** (`e11d0c1`): short authored stories with one familiar.

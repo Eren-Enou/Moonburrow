@@ -1,6 +1,9 @@
 # Known issues, limits and open gates
 
-- **Familiar Tales (Dec 9) are verified headless and partly on the phone** (playtest 24: offer, begin, interruption, advance). Nobody has played a tale end to end on the phone, and no human has judged the writing or pacing. In the journey bot, Velvet's tale takes 292 taps from beginning to end, mostly waiting on the bot's own unrelated progress.
+- **Familiar Tales (Dec 9) are verified headless, and Button's rebuilt tale was played end to end on the phone by automated taps** (playtest 25–27: conversation, interruption, arrangement and its restoration, ending, memory, afterwords; ANDROID_QA.md). No human has judged the writing, pacing or enjoyment.
+- **Button's new text and the table art are provisional placeholders** written and drawn by Claude (`"status": "provisional…"` in content/tales.json; assets/tales/placeholder/README.md). The developer's narrative and approved art replace them. On the midnight cloth, the placeholder moon pot is hard to see.
+- **Hex's and Velvet's tales are unchanged.** Proposals only, in TALE_REVIEW_HEX_VELVET.md, awaiting the developer.
+- **Tale framework limits** (TALE_AUTHORING.md, "Current limitations"): one test per line; answers change lines, not the order of parts; scenes are fixed categories of full-frame layers, with no free placement. In the journey bot, Velvet's tale takes 292 taps from beginning to end, mostly waiting on the bot's own unrelated progress.
 - **Only three familiars have a tale.** Briefs for the other five are in TALE_BRIEFS.md; Morel's needs a new condition kind.
 - **Makeup has no live styles.** The system, save field (v5) and editor are built and validated with synthetic stand-ins. Players see nothing until painted makeup is approved and added to the catalogue (ART_COORDINATION.md).
 - **Neon Menagerie is still the only collection without an early look** (route_probe).

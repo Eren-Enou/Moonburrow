@@ -124,7 +124,7 @@
         "The evening Button set a table for you."
       ],
       "afterwards": [
-        "Button has kept the table just as you left it. Nobody is allowed to move the {scene:button_table_setting.centre}.",
+        "Button has kept the table just as you left it. Nobody is allowed to touch {scene:button_table_setting.centre}.",
         "“We could sit at the table again,” Button says. “Not for any reason. Just to sit.”",
         {"text": "Button has started a second list. It is titled “Next time”.", "if": {"choice": "table_for", "is": ["talking", "tea"]}},
         {"text": "Button sat down for a whole minute today, on purpose, and did nothing at all.", "if": {"choice": "table_for", "is": "sitting"}},

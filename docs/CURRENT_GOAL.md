@@ -92,8 +92,14 @@ The developer's /goal is to turn the systems into a connected, replayable creati
     - M7: the developer's 3 environment paintings and 10 discovery illustrations, when they arrive;
     - M8: re-run the candidate check when Codex publishes;
     - more tales (Morel next).
+- [x] **Familiar Tales: expressive interactions and narrative presentation** (seventh /goal, Dec 9). Commits f0a319c, 5f7ac8f, 33c8169 and the checkpoint docs.
+  - Framework: conversations, conditional lines and callbacks, arrangement scenes, memories, afterwords, pictures. TALE_AUTHORING.md has the real schema and a full Button example.
+  - Button's "A Place at the Table" is the reference tale, with **provisional** text and placeholder table art.
+  - Hex and Velvet: proposals only (TALE_REVIEW_HEX_VELVET.md).
+  - Validated headless (tale_expression_test 128, full suite) and walked on the phone by automated taps (playtest 25–27, ANDROID_QA.md). **No human evidence yet.**
+  - Still open: the developer's narrative and art for Button; a decision on the Hex and Velvet proposals; M7 identity and gallery (next).
 - [ ] **Next:**
-  - a human playtest with playtest 24 (PLAYTEST_GUIDE.md);
+  - a human playtest with the next playtest build (PLAYTEST_GUIDE.md);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);

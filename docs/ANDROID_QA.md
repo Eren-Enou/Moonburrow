@@ -1,5 +1,36 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9 — Expressive Familiar Tales on Moto G (playtest 25–27)
+
+**Builds:** playtest 25 (source `f0a319c`, SHA-256 `6ce7dac0…46dfc648`), 26 (`5f7ac8f`, `31b3de25…cdd20e79`) and 27 (`33c8169`, `450baec9…3ab2637`). Each has the permanent certificate and installed as a same-key update. The tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p25`–`p27` (ignored).
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance. The text and the table art are provisional placeholders.**
+
+| Area | Result |
+|---|---|
+| Playtest 24 record on the new build (established profile) | **Pass.** Button's tale, begun under the old three-part version, continues as "Part 4 of 5 · Put something on the table" |
+| Button alone is enough (Fresh profile) | **Pass.** After calling Button with the first biscuit, Home reads "Moon Journal · 1 ready, 1 tale". Tapping Button offers the tale with the new opening; no second friend needed |
+| Beginning | On 25 the begin screen's hint said "carry on here" with no button. **Fixed** in 5f7ac8f ("Carry on" when the first part happens with the familiar), tested headless; not re-walked on the phone |
+| Conversation and question | **Pass.** Beats with "Carry on"; the question shows three answers that wrap at 720 px; "tea" gives Button's reply in pink, then the next lines |
+| **Interruption mid-conversation** | **Pass.** Force-stop after answering, relaunch, the Fresh profile: "Talk to Button" resumes after the answer, without asking again |
+| Tale rehearsal (playtest chooser, 26+) | **Pass.** Opens a copy of the established sanctuary with Button's tale at the table; the journal card draws the default table |
+| **Arrangement** | **Pass.** Three categories of three options and four cloth colours fit at 720 px with ✓ marks. Lace adds the lace layer, with Button's reaction. Midnight tints the cloth (the colour reaction). Mismatched cups and wildflowers each redraw the picture, with a reaction |
+| **Restoration** | **Pass.** After a force-stop and an update from 26 to 27: lace, midnight, mismatched cups and wildflowers are restored, in the journal card and the dialog |
+| Conditional stage line | **Pass.** "That's it" gives "Button touches the lace edge once…" (only with lace) |
+| Give and seat | **Pass.** A biscuit brewed from the board and given; "Carry on talking" to the seat question; "By the moon window" |
+| **Ending** | **Pass.** It names the lace-edged cloth, mismatched tea things, a jar of wildflowers and the moon window. Cameos: Hex, Velvet (naming the lace), Cinder, Wisp. Then the "tea" line, the closing line, the final table picture, and the light and story rewards |
+| **Remember it** | **Pass.** The kept table picture, the memory line, the "tea" remember line, then the ending as told |
+| **Afterwords** | **Pass, with one fix.** Taps 1–2 at Home give ordinary lines; tap 3 gives a table afterword. It read "move the a jar of wildflowers", **fixed** in the content, and a new check reads every option in every line with everyone home |
+| Log | No errors in the app's logcat (88 lines, last launch) |
+| Memory | PSS 267,018 KiB after the session (single sample) |
+
+**Placeholder art note:** on the midnight cloth, the moon-glazed pot is nearly the same colour as the cloth. Final art should keep the tea set readable on every cloth colour.
+
+**Not done on the phone:**
+- the gather part, which the rehearsal skips; Fresh would need two Decor purchases;
+- the Hex and Velvet tales, which are unchanged;
+- every answer and seat. All are covered headless (tale_expression_test 128 checks).
+
 ## December 9 — Familiar Tales and makeup on Moto G (playtest 24)
 
 **Build:** playtest 24 (source `0667041`, SHA-256 `dcb9be9a…d9bcaac`, permanent certificate), installed over 23 as a same-key update. The tool reported the main save byte-equal and the QA app unchanged. Captures are in `.tools/android-playtest/p24/` (ignored). **Automated taps and screenshots, not human usability or enjoyment acceptance.**
