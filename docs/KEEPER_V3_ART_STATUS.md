@@ -1,6 +1,14 @@
 # Pilot v3 art workstream status
 
-## Latest governing direction — stylized painterly, customization first
+## Active amendment — feminine-first B3f
+
+The developer's latest feminine-first amendment supersedes equal masculine/feminine anatomical coverage. Continue only the isolated [B3f direction](art-review/keeper-pilot-v3/b3f/DIRECTION.md). Four soft adult bases (oval, rounded, heart-shaped, tapered) share all hair, eyes, brows, noses, mouths, clothing and accessories. Short/shaggy hair, strong brows, reserved expressions and fantasy/alternative styling remain unrestricted. Historical broad-jaw B3 is preserved at5315e8e, not an active production target. Live v1 and all saves remain intact.
+
+Current bounded candidate:4 bases,29 selectable parts,76 active full-source layers plus logical copies. Newly generated warm feature-free masters and makeup decals; shared B3 painted hair/fashion/features retained. Actual pack35 checks/zero failures,74 recipes valid,211 asset/hash/frame/grayscale/continuity checks pass. Full randomized/imported/source-size evidence and review documentation are being finalized; do not infer human or device acceptance. The4-base inventory has a new frozen24-draw seed2026120804; historical B3's24 draws remain separately preserved. No beauty filtering or gender locks.
+
+Worktree remains `C:/Users/Aaron/CoderViber2/Moonburrow-Art`, branch `art/keeper-pilot-v3`, shared baseline1beb8de. Claude owns gameplay and Android. Never edit its checkout, request the device lease, merge the art branch or switch the live catalogue from this checkpoint. Keep review and production experiments in the art-owned paths. See the final B3f report/template for exact reproduction, asset provenance, deficiencies and next bounded milestone. Do not expand the catalogue before developer review.
+
+## Previous B3 direction — stylized painterly, customization first
 
 The developer's B3 amendment supersedes the requirement to match Phase A's semi-realistic anatomy. Phase A remains a paint/fashion/personality reference. The additional clarification prioritizes interchangeability from the start and requires at least24 seeded valid random combinations, published without excluding unattractive results. See [B3 direction](art-review/keeper-pilot-v3/b3/DIRECTION.md). Do not resume realistic B2 head expansion.
 

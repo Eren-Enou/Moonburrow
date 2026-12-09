@@ -1,0 +1,1799 @@
+{
+  "seed": 2026120804,
+  "count": 24,
+  "policy": "ordinary editor Surprise-style sampling; zero aesthetic rejection/resampling",
+  "invalid_attempts": [],
+  "draws": [
+    {
+      "index": 1,
+      "palette_ids": {
+        "skin": "violet_skin",
+        "hair_primary": "rose",
+        "hair_secondary": "teal",
+        "eye_left": "chocolate",
+        "eye_right": "chocolate",
+        "cloth_primary": "copper",
+        "lip": "ink"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_tapered",
+        "hair_pattern": "gradient",
+        "colors": {
+          "skin": [
+            0.7490196078431373,
+            0.615686274509804,
+            0.7803921568627451,
+            1.0
+          ],
+          "hair_primary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "hair_secondary": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ],
+          "eye_left": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "lip": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_soft",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_smirk",
+          "markings": "beauty_marks_b3f",
+          "clothing": "midnight_lace",
+          "glasses": "round_glasses",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "palette_ids": {
+        "skin": "tan_skin",
+        "hair_primary": "ivory",
+        "hair_secondary": "copper",
+        "eye_left": "ivory",
+        "eye_right": "ivory",
+        "cloth_primary": "ivory",
+        "lip": "forest"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5333333333333333,
+            0.4627450980392157,
+            1.0
+          ],
+          "hair_primary": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "eye_left": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "eye_right": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "cloth_primary": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "lip": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_playful",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "clothing": "patchwork_cardigan_b3",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "palette_ids": {
+        "skin": "blue_skin",
+        "hair_primary": "copper",
+        "hair_secondary": "lilac",
+        "eye_left": "rose",
+        "eye_right": "snow",
+        "cloth_primary": "ink",
+        "lip": "moss"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "gradient",
+        "colors": {
+          "skin": [
+            0.6,
+            0.7254901960784313,
+            0.807843137254902,
+            1.0
+          ],
+          "hair_primary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "hair_secondary": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "eye_left": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "eye_right": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "cloth_primary": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "lip": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_crop",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "clothing": "midnight_lace",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "palette_ids": {
+        "skin": "cream_skin",
+        "hair_primary": "blond",
+        "hair_secondary": "moss",
+        "eye_left": "amber",
+        "eye_right": "amber",
+        "cloth_primary": "snow",
+        "lip": "copper"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "gradient",
+        "colors": {
+          "skin": [
+            0.9137254901960784,
+            0.7411764705882353,
+            0.6784313725490196,
+            1.0
+          ],
+          "hair_primary": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "hair_secondary": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "eye_left": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_right": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "cloth_primary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "lip": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_soft",
+          "nose": "nose_soft",
+          "mouth": "mouth_smirk",
+          "markings": "beauty_marks_b3f",
+          "clothing": "midnight_lace",
+          "hair_clip": "evening_clip",
+          "earrings": "hoop_earrings",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "palette_ids": {
+        "skin": "cobalt",
+        "hair_primary": "forest",
+        "hair_secondary": "ivory",
+        "eye_left": "copper",
+        "eye_right": "copper",
+        "cloth_primary": "copper",
+        "lip": "plum"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_heart",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "hair_primary": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "hair_secondary": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "eye_right": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "cloth_primary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "lip": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "clothing": "midnight_lace",
+          "earrings": "hoop_earrings",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "palette_ids": {
+        "skin": "ivory",
+        "hair_primary": "moss",
+        "hair_secondary": "chocolate",
+        "eye_left": "ink",
+        "eye_right": "ink",
+        "cloth_primary": "ink",
+        "lip": "lilac"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_primary": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "hair_secondary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_left": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "eye_right": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "cloth_primary": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "lip": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_smirk",
+          "markings": "freckles_b3f",
+          "clothing": "patchwork_cardigan_b3",
+          "head_feature": "little_horns",
+          "hair_clip": "evening_clip",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "palette_ids": {
+        "skin": "violet_skin",
+        "hair_primary": "blond",
+        "hair_secondary": "rose",
+        "eye_left": "chocolate",
+        "eye_right": "chocolate",
+        "cloth_primary": "chocolate",
+        "lip": "lip"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "split",
+        "colors": {
+          "skin": [
+            0.7490196078431373,
+            0.615686274509804,
+            0.7803921568627451,
+            1.0
+          ],
+          "hair_primary": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "hair_secondary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "eye_left": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "lip": [
+            0.7411764705882353,
+            0.5098039215686274,
+            0.5803921568627451,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_smile",
+          "clothing": "hearth_sweater",
+          "head_feature": "little_horns",
+          "glasses": "round_glasses",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "palette_ids": {
+        "skin": "snow",
+        "hair_primary": "ivory",
+        "hair_secondary": "chocolate",
+        "eye_left": "amber",
+        "eye_right": "amber",
+        "cloth_primary": "amber",
+        "lip": "cobalt"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_heart",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "hair_primary": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_secondary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_left": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_right": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "cloth_primary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "lip": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_beam_b3",
+          "clothing": "hearth_sweater",
+          "glasses": "round_glasses",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "palette_ids": {
+        "skin": "cream_skin",
+        "hair_primary": "amber",
+        "hair_secondary": "rose",
+        "eye_left": "blond",
+        "eye_right": "blond",
+        "cloth_primary": "snow",
+        "lip": "chocolate"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_tapered",
+        "hair_pattern": "split",
+        "colors": {
+          "skin": [
+            0.9137254901960784,
+            0.7411764705882353,
+            0.6784313725490196,
+            1.0
+          ],
+          "hair_primary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "hair_secondary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "eye_left": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "eye_right": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "cloth_primary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "lip": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "markings": "rose_blush_b3",
+          "clothing": "patchwork_cardigan_b3",
+          "earrings": "hoop_earrings",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "palette_ids": {
+        "skin": "lilac",
+        "hair_primary": "cobalt",
+        "hair_secondary": "ink",
+        "eye_left": "chocolate",
+        "eye_right": "chocolate",
+        "cloth_primary": "cobalt",
+        "lip": "moss"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "hair_primary": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "hair_secondary": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "eye_left": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "lip": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_soft",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_smirk",
+          "clothing": "patchwork_cardigan_b3",
+          "head_feature": "little_horns",
+          "glasses": "round_glasses",
+          "hair_clip": "evening_clip",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "palette_ids": {
+        "skin": "moss",
+        "hair_primary": "plum",
+        "hair_secondary": "lilac",
+        "eye_left": "cobalt",
+        "eye_right": "cobalt",
+        "cloth_primary": "copper",
+        "lip": "ivory"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "hair_primary": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "hair_secondary": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "eye_left": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "eye_right": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "cloth_primary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "lip": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_playful",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "clothing": "hearth_sweater",
+          "glasses": "round_glasses",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "palette_ids": {
+        "skin": "ivory",
+        "hair_primary": "lip",
+        "hair_secondary": "plum",
+        "eye_left": "plum",
+        "eye_right": "plum",
+        "cloth_primary": "cobalt",
+        "lip": "blond"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_primary": [
+            0.7411764705882353,
+            0.5098039215686274,
+            0.5803921568627451,
+            1.0
+          ],
+          "hair_secondary": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "eye_left": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "eye_right": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "lip": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_bold",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "clothing": "hearth_sweater",
+          "head_feature": "little_horns",
+          "earrings": "hoop_earrings",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "palette_ids": {
+        "skin": "cream_skin",
+        "hair_primary": "rose",
+        "hair_secondary": "copper",
+        "eye_left": "lilac",
+        "eye_right": "forest",
+        "cloth_primary": "blond",
+        "lip": "moss"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.9137254901960784,
+            0.7411764705882353,
+            0.6784313725490196,
+            1.0
+          ],
+          "hair_primary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "eye_left": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "eye_right": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "cloth_primary": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "lip": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_crop",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_bold",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "markings": "rose_blush_b3",
+          "clothing": "patchwork_cardigan_b3",
+          "hair_clip": "evening_clip",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "palette_ids": {
+        "skin": "cobalt",
+        "hair_primary": "forest",
+        "hair_secondary": "forest",
+        "eye_left": "amber",
+        "eye_right": "forest",
+        "cloth_primary": "rose",
+        "lip": "ink"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_heart",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "hair_primary": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "hair_secondary": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "eye_left": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_right": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "cloth_primary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "lip": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_soft",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_smile",
+          "clothing": "patchwork_cardigan_b3",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "palette_ids": {
+        "skin": "deep_skin",
+        "hair_primary": "ivory",
+        "hair_secondary": "moss",
+        "eye_left": "copper",
+        "eye_right": "copper",
+        "cloth_primary": "lilac",
+        "lip": "moss"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "gradient",
+        "colors": {
+          "skin": [
+            0.5019607843137255,
+            0.3411764705882353,
+            0.30980392156862746,
+            1.0
+          ],
+          "hair_primary": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_secondary": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "eye_left": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "eye_right": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "cloth_primary": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "lip": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_playful",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_beam_b3",
+          "markings": "rose_blush_b3",
+          "clothing": "hearth_sweater",
+          "head_feature": "little_horns",
+          "earrings": "hoop_earrings",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "palette_ids": {
+        "skin": "cream_skin",
+        "hair_primary": "plum",
+        "hair_secondary": "amber",
+        "eye_left": "forest",
+        "eye_right": "forest",
+        "cloth_primary": "moss",
+        "lip": "moss"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_heart",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.9137254901960784,
+            0.7411764705882353,
+            0.6784313725490196,
+            1.0
+          ],
+          "hair_primary": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_left": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "eye_right": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "cloth_primary": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "lip": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_bold",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_smirk",
+          "clothing": "midnight_lace",
+          "head_feature": "little_horns",
+          "earrings": "hoop_earrings",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "palette_ids": {
+        "skin": "moss",
+        "hair_primary": "snow",
+        "hair_secondary": "amber",
+        "eye_left": "plum",
+        "eye_right": "ivory",
+        "cloth_primary": "rose",
+        "lip": "cobalt"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.5725490196078431,
+            0.6705882352941176,
+            0.5019607843137255,
+            1.0
+          ],
+          "hair_primary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_left": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "eye_right": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "cloth_primary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "lip": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_beam_b3",
+          "markings": "freckles_b3f",
+          "clothing": "midnight_lace",
+          "hair_clip": "evening_clip",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "palette_ids": {
+        "skin": "ivory",
+        "hair_primary": "chocolate",
+        "hair_secondary": "amber",
+        "eye_left": "teal",
+        "eye_right": "teal",
+        "cloth_primary": "rose",
+        "lip": "ivory"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_primary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_left": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "lip": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_crop",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_playful",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "markings": "rose_blush_b3",
+          "clothing": "hearth_sweater",
+          "head_feature": "little_horns",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "palette_ids": {
+        "skin": "lilac",
+        "hair_primary": "snow",
+        "hair_secondary": "amber",
+        "eye_left": "ink",
+        "eye_right": "ink",
+        "cloth_primary": "plum",
+        "lip": "forest"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "gradient",
+        "colors": {
+          "skin": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "hair_primary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_left": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "eye_right": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "lip": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_crop",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_bold",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "markings": "rose_blush_b3",
+          "clothing": "patchwork_cardigan_b3",
+          "glasses": "round_glasses",
+          "hair_clip": "evening_clip",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "palette_ids": {
+        "skin": "ivory",
+        "hair_primary": "ink",
+        "hair_secondary": "blond",
+        "eye_left": "chocolate",
+        "eye_right": "chocolate",
+        "cloth_primary": "snow",
+        "lip": "plum"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3f_tapered",
+        "hair_pattern": "split",
+        "colors": {
+          "skin": [
+            0.9176470588235294,
+            0.8666666666666667,
+            0.7764705882352941,
+            1.0
+          ],
+          "hair_primary": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "hair_secondary": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "eye_left": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "lip": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_round",
+          "brows": "brows_bold",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_smile",
+          "clothing": "patchwork_cardigan_b3",
+          "head_feature": "little_horns",
+          "earrings": "hoop_earrings",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_midnight"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "palette_ids": {
+        "skin": "deep_skin",
+        "hair_primary": "lip",
+        "hair_secondary": "ink",
+        "eye_left": "rose",
+        "eye_right": "rose",
+        "cloth_primary": "forest",
+        "lip": "rose"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "colors": {
+          "skin": [
+            0.5019607843137255,
+            0.3411764705882353,
+            0.30980392156862746,
+            1.0
+          ],
+          "hair_primary": [
+            0.7411764705882353,
+            0.5098039215686274,
+            0.5803921568627451,
+            1.0
+          ],
+          "hair_secondary": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "eye_left": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "eye_right": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "cloth_primary": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "lip": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_beam_b3",
+          "markings": "freckles_b3f",
+          "clothing": "midnight_lace",
+          "glasses": "round_glasses",
+          "hair_clip": "evening_clip",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "palette_ids": {
+        "skin": "cream_skin",
+        "hair_primary": "chocolate",
+        "hair_secondary": "snow",
+        "eye_left": "teal",
+        "eye_right": "teal",
+        "cloth_primary": "lilac",
+        "lip": "snow"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b3_round",
+        "hair_pattern": "streaks",
+        "colors": {
+          "skin": [
+            0.9137254901960784,
+            0.7411764705882353,
+            0.6784313725490196,
+            1.0
+          ],
+          "hair_primary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "hair_secondary": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "eye_left": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ],
+          "eye_right": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ],
+          "cloth_primary": [
+            0.6745098039215687,
+            0.5686274509803921,
+            0.7843137254901961,
+            1.0
+          ],
+          "lip": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_waves",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_soft",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_calm",
+          "clothing": "hearth_sweater",
+          "head_feature": "little_horns",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "palette_ids": {
+        "skin": "rose",
+        "hair_primary": "copper",
+        "hair_secondary": "forest",
+        "eye_left": "snow",
+        "eye_right": "ink",
+        "cloth_primary": "blond",
+        "lip": "teal"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "split",
+        "colors": {
+          "skin": [
+            0.807843137254902,
+            0.5686274509803921,
+            0.6745098039215687,
+            1.0
+          ],
+          "hair_primary": [
+            0.8,
+            0.5529411764705883,
+            0.3803921568627451,
+            1.0
+          ],
+          "hair_secondary": [
+            0.35294117647058826,
+            0.5568627450980392,
+            0.47843137254901963,
+            1.0
+          ],
+          "eye_left": [
+            0.9058823529411765,
+            0.8784313725490196,
+            0.8980392156862745,
+            1.0
+          ],
+          "eye_right": [
+            0.25882352941176473,
+            0.2196078431372549,
+            0.30980392156862746,
+            1.0
+          ],
+          "cloth_primary": [
+            0.8627450980392157,
+            0.7529411764705882,
+            0.5490196078431373,
+            1.0
+          ],
+          "lip": [
+            0.40784313725490196,
+            0.7019607843137254,
+            0.7137254901960784,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_curls",
+          "ears": "ears_human",
+          "eyes": "eyes_dreamy",
+          "brows": "brows_bold",
+          "nose": "nose_soft",
+          "mouth": "mouth_calm",
+          "clothing": "patchwork_cardigan_b3",
+          "background": "back_moss"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "palette_ids": {
+        "skin": "tan_skin",
+        "hair_primary": "amber",
+        "hair_secondary": "chocolate",
+        "eye_left": "amber",
+        "eye_right": "plum",
+        "cloth_primary": "cobalt",
+        "lip": "amber"
+      },
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "split",
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5333333333333333,
+            0.4627450980392157,
+            1.0
+          ],
+          "hair_primary": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "hair_secondary": [
+            0.4392156862745098,
+            0.3411764705882353,
+            0.3137254901960784,
+            1.0
+          ],
+          "eye_left": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ],
+          "eye_right": [
+            0.4588235294117647,
+            0.3568627450980392,
+            0.5294117647058824,
+            1.0
+          ],
+          "cloth_primary": [
+            0.4,
+            0.5529411764705883,
+            0.7725490196078432,
+            1.0
+          ],
+          "lip": [
+            0.7333333333333333,
+            0.5450980392156862,
+            0.28627450980392155,
+            1.0
+          ]
+        },
+        "parts": {
+          "rear_hair": "rear_crop",
+          "ears": "ears_human",
+          "eyes": "eyes_almond",
+          "brows": "brows_soft",
+          "nose": "nose_broad_b3",
+          "mouth": "mouth_beam_b3",
+          "clothing": "midnight_lace",
+          "glasses": "round_glasses",
+          "hair_clip": "evening_clip",
+          "necklace": "smoky_pendant_v3",
+          "background": "back_midnight"
+        }
+      }
+    }
+  ],
+  "inventory_ids": [
+    "back_midnight",
+    "back_moss",
+    "beauty_marks_b3f",
+    "brows_bold",
+    "brows_playful",
+    "brows_soft",
+    "ears_human",
+    "evening_clip",
+    "eyes_almond",
+    "eyes_dreamy",
+    "eyes_round",
+    "freckles_b3f",
+    "hearth_sweater",
+    "hoop_earrings",
+    "little_horns",
+    "midnight_lace",
+    "mouth_beam_b3",
+    "mouth_calm",
+    "mouth_smile",
+    "mouth_smirk",
+    "nose_broad_b3",
+    "nose_soft",
+    "patchwork_cardigan_b3",
+    "rear_crop",
+    "rear_curls",
+    "rear_waves",
+    "rose_blush_b3",
+    "round_glasses",
+    "smoky_pendant_v3"
+  ],
+  "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+  ]
+}

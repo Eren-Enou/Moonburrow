@@ -1,0 +1,43 @@
+{
+  "tool": "built-in image_gen",
+  "approval": "experimental feminine-first candidate; not release approval",
+  "personal_material": "none",
+  "model_seed": "not exposed by tool",
+  "files": [
+    {
+      "file": "assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "sha256": "0ee140fb21dd64f485e4689f2f0e9d654557ba19232520ebe56f48247d274aed",
+      "prompt_id": "b3f_oval",
+      "tool_output": "exec-d8d0a563-cba7-485a-8346-4676e05fecc2.png",
+      "method": "built-in image_gen; oval references B3 blank base; other face variants reference new oval; marks unreferenced"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3f/templates/template_heart_source.png",
+      "sha256": "e13d02a736c3837006abafdd706a6310b3de2e86b47fd9a6fe3087156cd13f85",
+      "prompt_id": "b3f_heart",
+      "tool_output": "exec-9c3ae088-5338-4b52-b09b-75aa57bad576.png",
+      "method": "built-in image_gen; oval references B3 blank base; other face variants reference new oval; marks unreferenced"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3f/templates/template_round_source.png",
+      "sha256": "8a8ce71ce7925017c766ac4df05bb91f85cbf30316bd449272e87020e7908951",
+      "prompt_id": "b3f_round",
+      "tool_output": "exec-d136df9b-e331-4ccf-a859-7e9ad45195a1.png",
+      "method": "built-in image_gen; oval references B3 blank base; other face variants reference new oval; marks unreferenced"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3f/templates/template_tapered_source.png",
+      "sha256": "14fb1da5805d238c90e72a97fde4310cd20db4efa226ba9f4658bdf8b1c1413f",
+      "prompt_id": "b3f_tapered",
+      "tool_output": "exec-6cd4d435-9cbf-4d80-bb37-a4e57a2784c2.png",
+      "method": "built-in image_gen; oval references B3 blank base; other face variants reference new oval; marks unreferenced"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3f/templates/marks_source.png",
+      "sha256": "622de60972abab73b17c25f359d4bde4688375dc1a62cca49c6864608985b99c",
+      "prompt_id": "b3f_marks",
+      "tool_output": "exec-8150d655-62dd-411a-acc1-951b5c521929.png",
+      "method": "built-in image_gen; oval references B3 blank base; other face variants reference new oval; marks unreferenced"
+    }
+  ]
+}
