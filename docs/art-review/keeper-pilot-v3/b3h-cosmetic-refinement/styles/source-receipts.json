@@ -1,0 +1,67 @@
+{
+  "classic": {
+    "prompt": "Use case: stylized-concept. Asset type: transparent modular cosmetic pigment for an adult fantasy character creator. Generate ONE symmetric pair of CLASSIC WINGED UPPER EYELINER strokes, isolated on genuine transparent background. Front-facing level pair, wide landscape sheet, left stroke and mirrored right stroke with generous transparent space between and around. Each stroke follows a softly arched upper eyelid: inner end thin, gentle middle arch, outer corner ends in a short elegant rising tapered flick. Fine continuous contact edge below, refined deep charcoal pigment with subtly hand-painted edges. This is romantic, sophisticated adult makeup, restrained classic shape, not a huge dramatic wing. No eye, iris, sclera, skin, face, eyebrows, lashes, lower liner, shadows, labels, swatches or background. Only the two painted eyeliner shapes with antialiased alpha. Entire strokes visible, no clipping. Matte charcoal on transparent, not a vector diagram.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-a4307482-7177-4bd2-afc4-7875f711e339.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "dramatic": {
+    "prompt": "Use case: stylized-concept. Asset type: modular painted cosmetic overlay on transparent. Generate ONE symmetric front-facing pair of DRAMATIC WINGED UPPER EYELINER shapes. Landscape arrangement, generous space between pair. The left eye stroke has its outer corner on the left; the right eye is mirrored. Strong tapered upper-lid body, swelling toward outer third into a long elegant sweeping rising blade wing, much more dramatic than fine everyday liner. Intentional graceful triangular taper, smooth curved lower contact edge following an upper eyelid arch. Matte deep charcoal, very subtle painterly pigment variation, soft antialiasing, crisp intentional silhouette. Adult romantic gothic fashion. Only eyeliner pigment; genuine transparent everywhere else. No eyeballs, skin, irises, eyebrows, lashes, shadows, lower liner, labels, text, background or cut-off tips. Not a photo and not an infographic.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-b5b5aada-720e-491e-a184-bdd8004fff9e.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "gothic": {
+    "prompt": "Use case: stylized-concept. Asset type: original modular upper-eyeliner pigment overlay. ONE symmetric mirrored front-facing pair of GOTHIC FORKED WING UPPER EYELINER designs, isolated on genuine transparent background, generous landscape spacing and margins. Each has a slender curved upper-lid contact band leading to TWO connected sharply tapered outer wing prongs, one rising and one more horizontal; deliberate elegant fork with negative space between tips, both attached to the outer corner band. Adult alternative romantic fantasy fashion, sophisticated rather than spooky novelty. Matte deep charcoal subtly hand-painted pigment; clean alpha edges. Left design outer end left, right design mirrored. Upper liner only: no lower liner, dots, symbols, detached floating strokes, eye, skin, lashes, eyebrows, shadow, labels, text, background or clipping. One pair only.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-fc3e1002-2e64-4d4e-96d1-13fca80552a0.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "smoky": {
+    "prompt": "Use case: stylized-concept. Asset type: transparent modular painted eyeshadow overlay. ONE symmetric mirrored pair of SMOKY OUTER-V UPPER EYESHADOW pigment shapes, floating on genuine transparent background. Each is a soft hand-painted crescent above an imagined upper eyelid, concentrated deep muted charcoal-mauve at the outer third, blended upward and inward through a soft crease into transparent feathered edges. Left eye outer corner on left, right mirrored. Dense outer corner connects to a fine curved lower contact band; visible negative transparent space below the curved lid contact, no lower-eye shadow. Rich smoky gradient and intentional outer-V, clearly more sculpted than a uniform soft wash. Adult romantic gothic fantasy illustration style, velvety paint, no grainy stippling, no hard outline, no glitter. Spacious landscape pair with margins. No eyes, skin, face, eyebrows, liner, lashes, words, labels, frames or opaque background. Only the two soft pigment overlays.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-9e0ad963-4846-4832-8f47-db41dff120aa.png",
+    "selected": false,
+    "seed": "not exposed",
+    "model_version": "not exposed",
+    "note": "First source retained; full-strength comparisons exposed an unconvincing triangular pigment concentration."
+  },
+  "wispy-initial": {
+    "prompt": "Use case: stylized-concept. Asset type: transparent modular upper-eyelash pigment overlay. ONE symmetric mirrored front-facing pair of WISPY UPPER LASHES, isolated on genuine transparent background. Each pair half is a gently arched very fine continuous root line with light separated tapered hairlike clusters curving upward and gently outward. Airy natural romantic wisps with transparent gaps, short inner lashes, longest toward outer third, elegant adult makeup. Much lighter and more separated than a dense dramatic false-lash fan. Left outer corner to left, right mirrored. Deep charcoal hand-painted strands with soft antialiased edges, organic spacing and fine pointed tips. Generous transparent landscape margins; complete tips in frame. Only the lashes and fine root arcs: no eye, sclera, iris, skin, eyelid, eyebrow, eyeshadow, thick eyeliner, lower lashes, labels, text, background or framing.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-e9d3cdfc-65e7-451e-9d20-15c8a0cc6123.png",
+    "selected": false,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "wispy": {
+    "prompt": "Edit the supplied experimental lash source only. Make these upper lashes substantially AIRIER, FINER, and more natural. Remove the broad filled webbing between strands and the heavy central root band. Keep just a very fine smooth arched root line and about 8 separated thin tapered hairlike wisps per eye, with large genuinely transparent gaps between clusters. No downward spikes. The result should be light wispy everyday lashes, not dramatic false lashes or a feathery black fan. Keep the symmetrical front-facing paired arrangement, outer corners facing outward, genuine transparency, charcoal hand-painted strands. Do not add eyes, skin, eyebrows, shadow, liner, text or other artwork.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-1a8edad0-541b-49a2-b893-45384ce265bc.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "smoky-refined": {
+    "prompt": "Use case: stylized-concept. Transparent game makeup pigment asset, NOT an eyelid illustration. Paint ONE mirrored pair of soft charcoal SMOKE CRESCENTS as floating brush-pigment marks on genuine transparency. Flat diffuse charcoal pigment only: no skin tones, no beige or pink fill, no shiny surface, no eyelids, eyes or anatomy. Each mark is a low wide arc, about six times wider than tall, with a clean concave transparent opening below. Left mark darkest and broadest at its LEFT outer third, tapering to transparent at the right inner tip; right mark mirrored. Smoky outer-V makeup shape, velvety gradual opacity falloff on every edge, no triangular solid point, no hard outline or high spike. Gentle soft painting with a continuous low arc of pigment, fully feathered into transparent. Wide landscape pair, generous gap/margins, no labels or other items. Only dark neutral grey pigment, grayscale, transparent fade.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-ed804e31-7aea-4ba5-85ec-ecb3244eb748.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "soft": {
+    "prompt": "Use case: stylized-concept. Transparent modular game cosmetic pigment. Paint ONE mirrored front-facing pair of SOFT EVERYDAY EYESHADOW WASHES: low narrow gently curved brush-pigment bands on genuine transparency. Even restrained diffuse pigment across the arch, very fine at both tips, no smoky outer-V concentration or pointed wing. Each mark is at least seven times wider than tall, a delicate hazy charcoal-grey crescent with smoothly feathered opacity on all edges, concave transparent opening below. Left and right mirrored, spacious landscape arrangement. Flat soft painted pigment only, not an eyelid or skin plate: absolutely no skin, beige/pink fill, eyelids, eyes, face, brows, lashes, liner, shine, grains, labels or background. Calm adult romantic makeup, just a light airy wash, not a dense dark block. Entire marks visible with margins.",
+    "tool": "built-in image_gen",
+    "native_file": "exec-67e5f6fb-98f2-4204-ad69-30fb07bab3b5.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  }
+}

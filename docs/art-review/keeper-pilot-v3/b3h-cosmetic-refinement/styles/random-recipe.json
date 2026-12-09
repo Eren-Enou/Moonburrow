@@ -1,0 +1,65 @@
+{
+  "seed": 20261209,
+  "count": 24,
+  "valid_draws_rejected_for_beauty": 0,
+  "inventory": {
+    "eyes": [
+      "eyes_almond",
+      "eyes_round",
+      "eyes_dreamy",
+      "eyes_soft",
+      "eyes_liner_prod",
+      "eyes_almond_taller_exp",
+      "eyes_round_taller_exp",
+      "eyes_dreamy_taller_exp",
+      "eyes_almond_larger_exp"
+    ],
+    "nose": [
+      "nose_soft",
+      "nose_broad_b3",
+      "nose_soft_defined_exp",
+      "nose_broad_b3_defined_exp",
+      "nose_straight_polished_b3h",
+      "nose_round_polished_b3h",
+      "nose_sculpted_polished_b3h"
+    ],
+    "mouth": [
+      "mouth_smile",
+      "mouth_beam_b3",
+      "mouth_calm",
+      "mouth_smirk",
+      "mouth_smile_fuller_exp",
+      "mouth_calm_fuller_exp",
+      "mouth_cupid_polished_b3h",
+      "mouth_plush_polished_b3h",
+      "mouth_asymmetric_polished_b3h"
+    ],
+    "brows": [
+      "brows_soft",
+      "brows_bold",
+      "brows_playful"
+    ],
+    "clothing": [
+      "hearth_sweater",
+      "midnight_lace",
+      "patchwork_cardigan_b3"
+    ],
+    "rear_hair": [
+      "rear_waves",
+      "rear_curls",
+      "rear_crop",
+      "hair_moonwater_waves",
+      "hair_copper_reverie",
+      "hair_rose_tousle",
+      "hair_velvet_sweep",
+      "hair_hearth_layers",
+      "hair_carnival_buns",
+      "hair_dreamtide_half_up",
+      "hair_wildflower_shag",
+      "hair_ribbon_waves",
+      "hair_astral_cascade",
+      "rear_bob"
+    ]
+  },
+  "policy": "All generated looks retained. Historical B3g material versions are not separate forms in the random inventory; refined additions are used instead. All original definitions remain available."
+}
