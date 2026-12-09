@@ -12,6 +12,56 @@ extends RefCounted
 
 const FORMATS := ["svg", "png", "webp"]
 const GRAY_TOLERANCE := 0.09
+const TEXTURE_CAP := 512
+# Per-file provenance for produced packs (catalog key "manifest").
+const MANIFEST_FIELDS := ["file", "sha256", "parts", "role", "tint", "channel", "bases", "version", "source", "prompt_id", "template", "review"]
+const ROLES := ["base", "color", "ink", "detail", "shine", "shade", "background"]
+const REVIEW := ["candidate", "approved", "rejected", "fallback"]
+
+# A pack that declares "manifest" must describe every layer file with
+# matching bytes, so approvals never carry over to changed art.
+func check_manifest(data: Dictionary) -> PackedStringArray:
+	var found := PackedStringArray()
+	if not data.has("manifest"): return found
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(data.manifest))
+	if not parsed is Dictionary or not parsed.get("files") is Array:
+		found.append("Manifest missing or unreadable: " + str(data.manifest))
+		return found
+	var entries := {}
+	for entry in parsed.files:
+		for field in MANIFEST_FIELDS:
+			if not entry.has(field): found.append("Manifest entry lacks %s: %s" % [field, entry.get("file", "?")])
+		entries[entry.get("file", "")] = entry
+	for section in ["bases", "parts"]:
+		for item in data.get(section, []):
+			for contribution in item.layers:
+				var path: String = contribution.art
+				var entry: Dictionary = entries.get(path, {})
+				if entry.is_empty():
+					found.append("Layer not in manifest: " + path)
+					continue
+				if FileAccess.file_exists(path) and FileAccess.get_sha256(path) != entry.sha256: found.append("Manifest hash differs (art changed; re-review): " + path)
+				if entry.role not in ROLES: found.append("Unknown manifest role: " + path)
+				if entry.review not in REVIEW: found.append("Unknown review status: " + path)
+				var tint: String = contribution.get("tint", "multiply") if contribution.channel != "" else "none"
+				if entry.tint != tint or entry.channel != contribution.channel: found.append("Manifest tint/channel disagrees with catalog: " + path)
+				if item.id not in entry.parts and section == "parts": found.append("Manifest does not list part %s for %s" % [item.id, path])
+	return found
+
+# Imported textures stay within the phone budget (one 512-px side per layer).
+func check_import_caps(data: Dictionary) -> PackedStringArray:
+	var found := PackedStringArray()
+	var seen := {}
+	for section in ["bases", "parts"]:
+		for item in data.get(section, []):
+			for contribution in item.layers:
+				var path: String = contribution.art
+				if seen.has(path) or not ResourceLoader.exists(path): continue
+				seen[path] = true
+				var texture := load(path) as Texture2D
+				if texture == null or maxi(texture.get_width(), texture.get_height()) > TEXTURE_CAP:
+					found.append("Imported texture exceeds %d px (run tools/set_import_cap.py): %s" % [TEXTURE_CAP, path])
+	return found
 
 var errors := PackedStringArray()
 var layers_checked := 0
@@ -79,3 +129,32 @@ func check_layer(owner: String, path: String, tinted: bool, background: bool, ca
 	if visible == 0: errors.append("Layer is empty: " + label)
 	if not background and transparent == 0: errors.append("Non-background layer has no transparency: " + label)
 	if tinted and colored > 0: errors.append("Recolorable layer is not grayscale (%d sampled colored pixels): %s" % [colored, label])
+
+# Save compatibility: a pack meant to replace the live catalog must keep every
+# shipped base and part ID (saved Keepers reference IDs, and a save with an
+# unknown ID is refused). Same slot, same entitlement and starter flag, still
+# compatible with every base it supported, same frame. New IDs are additive.
+func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
+	var found := PackedStringArray()
+	var bases := {}
+	for base in pack.get("bases", []): bases[base.id] = base
+	for base in live.bases:
+		if not bases.has(base.id): found.append("Replacement lacks shipped base: " + base.id)
+		elif bases[base.id].frame_version != base.frame_version or bases[base.id].canvas != base.canvas: found.append("Replacement changes base frame: " + base.id)
+	var parts := {}
+	for part in pack.get("parts", []): parts[part.id] = part
+	for part in live.parts:
+		var next: Dictionary = parts.get(part.id, {})
+		if next.is_empty():
+			found.append("Replacement lacks shipped part: " + part.id)
+			continue
+		if next.slot != part.slot: found.append("Replacement moves part to another slot: " + part.id)
+		if next.entitlement != part.entitlement or next.starter != part.starter: found.append("Replacement changes ownership of: " + part.id)
+		for base_id in part.compatible_bases:
+			if base_id not in next.compatible_bases: found.append("Replacement drops base compatibility: %s/%s" % [part.id, base_id])
+	for key in ["slots", "hair_patterns"]:
+		for value in live[key]:
+			if value not in pack.get(key, {} if key == "slots" else []): found.append("Replacement lacks %s entry: %s" % [key, value])
+	for channel in live.default_appearance.colors:
+		if not pack.get("default_appearance", {}).get("colors", {}).has(channel): found.append("Replacement lacks color channel: " + channel)
+	return found

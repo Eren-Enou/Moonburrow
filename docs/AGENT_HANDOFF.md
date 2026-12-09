@@ -22,7 +22,7 @@ Codex desktop and Claude desktop are packaged (MSIX) Windows apps. Windows redir
 Facts verified by Claude on Dec 8 with the developer's approval (folder names/metadata only; no key, password or keystore content read or printed):
 - The permanent identity exists only in the Codex package path above. `release_signing.ps1 -Action Verify -SigningDirectory <that path>` reports alias moonburrow-release, RSA-3072, certificate **83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a**, the documented fingerprint. DPAPI unwrap works because the Windows user is the same.
 - **Never run -Action New** because the default path looks empty. Never copy the key into the repository or another location without the developer's explicit backup decision.
-- The lease lock is therefore **not shared** between Codex and Claude: each sees only its own AgentSession. Until the lock path is unified, the human must confirm the other agent stopped at every handoff.
+- The lease lock was therefore **not shared** between Codex and Claude. **Resolved Dec 8:** leases moved into the shared git directory (see Parallel workstreams).
 
 Minimum permissions for Claude Code to use the existing identity: run these specific commands **outside Claude's command sandbox** (the sandbox cannot read the Codex package cache), with explicit `-SigningDirectory`:
 
@@ -45,14 +45,29 @@ Updated December 8, 2026. This is the cross-agent resumption record; no conversa
 - Protected tag: baseline/original-alpha-0.1.12 at 8dcbdb5; artifact identities in original_alpha_baseline.json and ignored build/baselines/original-alpha-0.1.12/. Do not move the tag or overwrite differing copies.
 - Three supplied prefixed personal-direction files remain untracked/untouched; canonical complete copies and hashes are tracked. Do not accidentally stage duplicate originals.
 
+## Parallel workstreams (authorized by the developer, Dec 8 2026)
+
+| Workstream | Agent | Working directory | Branch | Device |
+|---|---|---|---|---|
+| Game/app development | Claude | `C:\Users\Aaron\CoderViber2\moonburrow` | `feat/keepers-atelier` | Holds the Android device lease |
+| Pilot v3 painted art | Codex | `C:\Users\Aaron\CoderViber2\Moonburrow-Art` (git worktree) | `art/keeper-pilot-v3` | None unless the developer coordinates a handoff |
+
+- **One writer per working directory.** The art worktree has its own workspace lease (`hold --agent codex` there); the app checkout has its own (`hold --agent claude --device` here).
+- **One Android device lease** is shared by every worktree. ADB helpers require it, and `hold --device` refuses while another session holds it.
+- **Lease files live in the shared git directory** (`moonburrow/.git/moonburrow-agent/`), not in `%LOCALAPPDATA%`. That location is reachable from both MSIX apps, so the leases now really exclude across Codex and Claude. The OS file lock is still the authority; metadata alone is not.
+- `status` shows this workspace, the device lease and other held workspaces.
+- **Art workstream files and the art contract:** [KEEPER_V3_ART_PIPELINE.md](KEEPER_V3_ART_PIPELINE.md) and [CODEX_PILOT_V3_BRIEF.md](CODEX_PILOT_V3_BRIEF.md).
+- **Changes to the portrait format or renderer:** Claude must not make incompatible ones while v3 is in production. Any change that touches the art contract is recorded in DECISIONS.md and flagged in `docs/KEEPER_V3_ART_STATUS.md` on the art branch.
+- **Unapproved art** never enters the live catalog. After the developer approves v3, Claude merges the art branch and switches the catalog (replacement gap must be 0).
+
 ## Exclusive owner protocol
 
-Only one agent may edit this checkout, run mutating tests/builds, or control the Android device. An OS file lock under `%LOCALAPPDATA%/Moonburrow/AgentSession` coordinates all checkouts on this computer. Its metadata is not authoritative alone: `status` attempts the OS lock. No signing data, device identifier, address or pairing code belongs there or in tracked handoff text.
+Only one agent may edit a given checkout or worktree, run mutating tests/builds there, or control the Android device. OS file locks under `<git-common-dir>/moonburrow-agent/` (workspaces/<checkout-key> and device/) coordinate every worktree and both MSIX apps; the old `%LOCALAPPDATA%/Moonburrow/AgentSession` location is retired because MSIX redirection made it per-app. Its metadata is not authoritative alone: `status` attempts the OS lock. No signing data, device identifier, address or pairing code belongs there or in tracked handoff text.
 
 ```powershell
 python tools/agent_session.py status
 # Keep this command alive in one terminal (choose codex, claude or manual):
-python tools/agent_session.py hold --agent claude
+python tools/agent_session.py hold --agent claude --device   # --device only for the phone owner
 # In the agent's command terminal:
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/run_checks.ps1
 python tools/agent_session.py run --agent claude -- python tools/android_device_qa.py devices

@@ -21,6 +21,10 @@ Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline t
 
 Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality and matched performance remain partial, as recorded in ANDROID_QA.md. Preserve functioning code and those limitations; do not spend the next cycle expanding the animal catalogue ahead of the portrait pilot.
 
+## Parallel art workstream (Dec 8)
+
+The developer approved painted modular raster art on master templates, produced by Codex image generation. Codex works in `C:\Users\Aaron\CoderViber2\Moonburrow-Art` on `art/keeper-pilot-v3` per CODEX_PILOT_V3_BRIEF.md and KEEPER_V3_ART_PIPELINE.md. v1 stays the functional live art and v2 is the historical fallback. Claude continues game development here; the only dependency on the art workstream is the final visual switch, after approval.
+
 ## Active ordered objectives
 
 Checkpoint Dec 8: branch feat/keepers-atelier at 70a60bb+docs. QA22 passes the full 27-check real-tap Keeper Sketchbook run on the Moto G (ANDROID_QA.md); actual device v2→v3 migration verified in run 1. Remaining: art-review answers, developer creative/enjoyment session, expansion of approved art, freeze Dec 20.

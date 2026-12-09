@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 import agent_session as session
 import android_device_qa as device_qa
 
+(session.ROOT/'.tools').mkdir(exist_ok=True)
+
 
 class AgentSessionTests(unittest.TestCase):
     def owner(self):
@@ -45,7 +47,7 @@ class AgentSessionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=session.ROOT/'.tools', prefix='session-test-') as temp:
             folder=Path(temp).resolve();self.assertTrue(folder.is_relative_to(session.ROOT/'.tools'))
             stop=threading.Event()
-            with patch.object(session,'SESSION_DIR',folder), patch.object(session,'check_checkout',return_value='fixture'):
+            with patch.object(session,'SESSION_DIR',folder), patch.object(session,'DEVICE_DIR',folder/'device'), patch.object(session,'check_checkout',return_value='fixture'):
                 worker=threading.Thread(target=session.hold,args=('codex',stop),daemon=True)
                 worker.start()
                 try:
@@ -103,7 +105,7 @@ class AgentSessionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=session.ROOT/'.tools', prefix='session-test-') as temp:
             folder=Path(temp).resolve();self.assertTrue(folder.is_relative_to(session.ROOT/'.tools'))
             stop=threading.Event()
-            with patch.object(session,'SESSION_DIR',folder), patch.object(session,'branch',return_value='main') as current:
+            with patch.object(session,'SESSION_DIR',folder), patch.object(session,'DEVICE_DIR',folder/'device'), patch.object(session,'branch',return_value='main') as current:
                 worker=threading.Thread(target=session.hold,args=('codex',stop,True),daemon=True)
                 worker.start()
                 try:
@@ -121,6 +123,50 @@ class AgentSessionTests(unittest.TestCase):
                 finally:
                     stop.set();worker.join(3)
                     self.assertFalse(worker.is_alive())
+
+    def wait_owner(self, folder):
+        for _ in range(200):
+            result=session.lease_status(folder)
+            if result['held'] and result['owner'].get('session_id'):return result['owner']
+            time.sleep(.01)
+        self.fail('hold did not start')
+
+    def test_parallel_worktrees_share_one_device_lease(self):
+        with tempfile.TemporaryDirectory(dir=session.ROOT/'.tools', prefix='session-test-') as temp:
+            folder=Path(temp).resolve();device=folder/'device'
+            stops=[threading.Event(),threading.Event()];workers=[]
+            try:
+                with patch.object(session,'DEVICE_DIR',device), patch.object(session,'check_checkout',return_value='fixture'):
+                    # Two worktrees hold their own workspace leases at the same time.
+                    with patch.object(session,'SESSION_DIR',folder/'app'):
+                        workers.append(threading.Thread(target=session.hold,args=('claude',stops[0],False,True),daemon=True));workers[0].start()
+                        app=self.wait_owner(folder/'app')
+                    with patch.object(session,'SESSION_DIR',folder/'art'):
+                        workers.append(threading.Thread(target=session.hold,args=('codex',stops[1]),daemon=True));workers[1].start()
+                        art=self.wait_owner(folder/'art')
+                        self.assertFalse(art['device'])
+                        # The art session cannot reach ADB; the device lease is the app session's.
+                        with patch.dict(os.environ,{'MOONBURROW_AGENT':'codex','MOONBURROW_AGENT_SESSION':art['session_id']}):
+                            self.assertEqual(session.assert_active()['agent'],'codex')
+                            with self.assertRaisesRegex(RuntimeError,'device lease'):session.assert_active(device=True)
+                        # A second device holder is refused while the first holds it.
+                        with patch.object(session,'SESSION_DIR',folder/'third'):
+                            with self.assertRaisesRegex(session.LockBusy,'device lease'):session.hold('manual',threading.Event(),False,True)
+                    with patch.object(session,'SESSION_DIR',folder/'app'):
+                        with patch.dict(os.environ,{'MOONBURROW_AGENT':'claude','MOONBURROW_AGENT_SESSION':app['session_id']}):
+                            self.assertEqual(session.assert_active(device=True)['agent'],'claude')
+                    self.assertTrue(session.device_status()['held'])
+                    stops[0].set();workers[0].join(3)
+                    self.assertFalse(session.device_status()['held'],'device lease ends with its holder')
+            finally:
+                for stop in stops: stop.set()
+                for worker in workers: worker.join(3)
+
+    def test_lease_files_live_in_shared_git_directory(self):
+        common=subprocess.check_output(['git','rev-parse','--path-format=absolute','--git-common-dir'],cwd=session.ROOT,text=True).strip()
+        self.assertTrue(session.SESSION_DIR.is_relative_to(Path(common)),'MSIX apps share the git directory, not LOCALAPPDATA')
+        self.assertTrue(session.DEVICE_DIR.is_relative_to(Path(common)))
+        self.assertNotEqual(session.workspace_key(Path('C:/a/moonburrow')),session.workspace_key(Path('C:/a/Moonburrow-Art')))
 
 
 if __name__=='__main__':unittest.main()

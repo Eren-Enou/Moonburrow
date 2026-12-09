@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## 2026-12-08 — Painted modular raster approved; parallel worktrees authorized (developer)
+
+The developer approved the recommended production method: painted modular raster components on coordinated master templates, made with Codex image generation once usage returns. v1 remains the functional art; v2 is the historical fallback; neither is the final direction. The developer also authorized two simultaneous workstreams: Claude (game/app, this checkout, feat/keepers-atelier, phone) and Codex (Pilot v3 art, worktree ../Moonburrow-Art, art/keeper-pilot-v3). The single-owner lease is deliberately adapted, not disabled: one exclusive lease per working directory plus one shared Android device lease. Locks moved from %LOCALAPPDATA% (which MSIX redirected per app, so they never excluded each other) into the shared git directory. Lease tests cover parallel worktrees, device exclusivity and lease location. Contract: KEEPER_V3_ART_PIPELINE.md. Brief: CODEX_PILOT_V3_BRIEF.md.
+
 ## 2026-12-08 — v2 not approved; art production route re-evaluated (developer + Claude)
 
 The developer rejected v2 as the artistic direction: rigid, symmetrical, mechanical and childish, and fixing it needs better character design, not more detail. The modular engineering is kept and v2 stays as a technical fallback. Claude's honest assessment: it has no image generation and draws only by code, and procedural SVG cannot reach expressive indie illustration. The recommended Pilot v3 route is hybrid raster components on master templates, from Codex image generation (which made the painted sanctuary art) and/or a human illustrator. Recoloring uses grayscale value layers with the new ramp tint. The compositor stays independent of how art is produced: any SVG/PNG/WebP layer that passes MoonKeeperPackCheck drops in. Details and the four-character v3 brief: KEEPER_ART_PRODUCTION.md.

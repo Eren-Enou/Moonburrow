@@ -1,5 +1,19 @@
 # Development log
 
+## December 8, 2026 — Pilot v3 production package and parallel worktrees
+
+- Added `MoonKeeperIngest` and `tools/keeper_ingest.gd`: fit, extract an edit from its template, region mask, ramp normalization, alpha clean. 9 synthetic checks.
+- Extended MoonKeeperPackCheck with:
+  - a per-file manifest: required metadata and SHA-256, so changed bytes need re-review;
+  - import caps;
+  - catalog validation for any pack;
+  - a replacement/save-compatibility report.
+- Added `tools/set_import_cap.py`.
+- Added component studies to the review renderer (`section=slot:<slot>` and `section=bases`).
+- Added `tools/keeper_pack_review.py`, a one-command validation and contact-sheet tool. A dry run on v2 produced 15 sheets.
+- Wrote KEEPER_V3_ART_PIPELINE.md (contract) and CODEX_PILOT_V3_BRIEF.md (workflow and acceptance).
+- Lease tool: per-worktree workspace leases plus a shared device lease, stored in the git common directory. Linked worktrees find the main checkout's Godot.
+
 ## December 8, 2026 — v2 review: method re-evaluation and raster-ready pipeline
 
 The developer did not approve v2. Confirmed from ASSET_MANIFEST/DEVELOPMENT_LOG that the painted sanctuary art came from Codex's built-in image generation; Claude has no such tool. Wrote KEEPER_ART_PRODUCTION.md: an honest comparison of methods, the recommended hybrid raster route and the Pilot v3 brief. Engineering changes, all independent of how the art is made: (1) optional per-layer tint "ramp" (gradient map; dark colors keep painted highlights) in portrait_tint.gdshader, MoonKeeperPortrait, catalog validation and the review renderer; (2) the review renderer accepts PNG/WebP layers at any frame multiple; (3) MoonKeeperPackCheck plus tests/keeper_component_pack_test.gd (frame alignment, transparency, grayscale recolor layers; v1 83 and v2 70 layers pass). Existing art renders unchanged (default tint is multiply).

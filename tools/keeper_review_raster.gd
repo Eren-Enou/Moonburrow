@@ -10,6 +10,7 @@ extends SceneTree
 #   godot --headless --audio-driver Dummy --path . --script tools/keeper_review_raster.gd -- OUTPUT.png [scale] [columns] [catalog=res://….json] [section=review_looks] [look names…]
 # scale 0.5 renders 256×320 cells. With no names, every look in the section is drawn.
 # catalog= renders a review catalog (e.g. a pilot) instead of the live one.
+# section=slot:<slot> or section=bases renders component studies.
 
 var registry := MoonKeeperCatalog.new()
 var cache := {}
@@ -107,8 +108,11 @@ func run() -> void:
 		elif arg.begins_with("room="): room_path = arg.trim_prefix("room=")
 		else: wanted.append(arg)
 	var looks: Array = []
-	for look in registry.data.get(section, []):
-		if wanted.is_empty() or look.name in wanted: looks.append(look)
+	if section.begins_with("slot:") or section == "bases":
+		looks = studies(section)
+	else:
+		for look in registry.data.get(section, []):
+			if wanted.is_empty() or look.name in wanted: looks.append(look)
 	if looks.is_empty():
 		printerr("No matching review looks")
 		quit(1)
@@ -131,6 +135,30 @@ func run() -> void:
 	var error := sheet.save_png(output)
 	print("KEEPER REVIEW RASTER: ", output, " ", sheet.get_size(), " error ", error)
 	quit(0 if error == OK else 1)
+
+# Component studies: the first review look with every part of one slot
+# swapped in ("slot:rear_hair"), or with every base swapped in ("bases").
+# Parts incompatible with the look's base are skipped.
+func studies(section: String) -> Array:
+	var source: Dictionary = registry.data.review_looks[0].appearance if not registry.data.get("review_looks", []).is_empty() else registry.default_appearance()
+	var result: Array = []
+	if section == "bases":
+		for base in registry.data.bases:
+			var look: Dictionary = source.duplicate(true)
+			look.base = base.id
+			for slot in look.parts.keys():
+				if base.id not in registry.entry("parts", look.parts[slot]).compatible_bases: look.parts.erase(slot)
+			if registry.valid_appearance(look, [], true): result.append({"name": base.name, "appearance": look})
+		return result
+	var slot := section.trim_prefix("slot:")
+	for part in registry.data.parts:
+		if part.slot != slot or source.base not in part.compatible_bases: continue
+		var look: Dictionary = source.duplicate(true)
+		look.parts[slot] = part.id
+		for other in look.parts.keys():
+			if other != slot and look.parts[other] in part.excludes: look.parts.erase(other)
+		if registry.valid_appearance(look, [], true): result.append({"name": part.name, "appearance": look})
+	return result
 
 # Room composite in the Home page's 540×600 placement space, using the first
 # entry of content/sanctuary_frames.json: gold 3px border, 5px inset, portrait

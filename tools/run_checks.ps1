@@ -1,5 +1,12 @@
 param([string]$Godot = '.tools/godot/Godot_v4.5.2-stable_win64_console.exe', [switch]$Render, [string]$Python = 'python')
 $ErrorActionPreference = 'Stop'
+if (-not (Test-Path $Godot)) {
+    # A linked worktree (e.g. the art worktree) has no untracked .tools; use the
+    # main checkout's toolchain, found through the shared git directory.
+    $common = (& git rev-parse --path-format=absolute --git-common-dir).Trim()
+    $shared = Join-Path (Split-Path $common -Parent) $Godot
+    if (Test-Path $shared) { $Godot = $shared }
+}
 function Invoke-GodotCheck([string[]]$GodotArgs) {
 	$ErrorActionPreference = 'Continue'
     $checkOutput = & $Godot @GodotArgs 2>&1
@@ -37,6 +44,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/native_ateli
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_sketchbook_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_pilot_v2_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_component_pack_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_ingest_test.gd')
 foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'baseline_save_test.gd', 'asset_audit.gd', 'input_test.gd', 'touch_scroll_test.gd', 'audio_test.gd', 'audio_compatibility_test.gd', 'back_navigation_test.gd', 'launcher_icon_review.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")
 }

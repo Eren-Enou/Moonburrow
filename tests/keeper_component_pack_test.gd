@@ -30,6 +30,16 @@ func _initialize() -> void:
 		var errors := pack.check(data)
 		check(errors.is_empty(), "Component pack contract: %s %s" % [path, errors])
 		check(pack.layers_checked > 0, "Pack has layers: " + path)
+		var catalog := MoonKeeperCatalog.new()
+		catalog.data = data
+		var invalid := catalog.validate()
+		check(invalid.is_empty(), "Catalog rules (slots, bases, anchors, looks): %s %s" % [path, invalid])
+		var replacement := pack.check_replacement(MoonKeeperCatalog.shared_data(), data)
+		print("  replacement gaps vs live catalog: ", replacement.size(), "" if replacement.is_empty() else " (first: %s)" % replacement[0])
+		var caps := pack.check_import_caps(data)
+		check(caps.is_empty(), "Imported textures within the phone cap: %s %s" % [path, caps])
+		var manifest := pack.check_manifest(data)
+		check(manifest.is_empty(), "Manifest (if declared) matches: %s %s" % [path, manifest])
 		print("pack ", path.get_file(), ": ", pack.layers_checked, " layers, ", errors.size(), " contract errors")
 	# Painted-component recoloring: dark colors keep highlights, light colors keep shade.
 	var ink := Color("2a2433")
@@ -71,6 +81,41 @@ func _initialize() -> void:
 	pack.errors.clear()
 	pack.check_layer("probe", dir + "/odd.png", false, false, [512, 640])
 	check(pack.errors.size() == 1 and pack.errors[0].contains("aligned"), "Misaligned frame refused")
+	# Replacement contract: the live catalog replaces itself cleanly; a pack
+	# that drops or moves a shipped part is refused.
+	var live: Dictionary = MoonKeeperCatalog.shared_data()
+	check(pack.check_replacement(live, live).is_empty(), "Live catalog satisfies its own replacement contract")
+	var shrunk: Dictionary = live.duplicate(true)
+	shrunk.parts.pop_back()
+	shrunk.parts[0].slot = "necklace" if shrunk.parts[0].slot != "necklace" else "choker"
+	check(pack.check_replacement(live, shrunk).size() == 2, "Dropped and re-slotted shipped parts refused")
+	# Manifest: every layer described, bytes match, fields complete.
+	var art := dir + "/gray.png"
+	var probe_pack := {"manifest": dir + "/manifest.json", "bases": [], "parts": [
+		{"id": "probe_hair", "slot": "rear_hair", "layers": [{"art": art, "order": 10, "channel": "hair_primary", "tint": "ramp", "hair_pattern": true}]}]}
+	var entry := {"file": art, "sha256": FileAccess.get_sha256(art), "parts": ["probe_hair"], "role": "color", "tint": "ramp", "channel": "hair_primary",
+		"bases": ["keeper_bust_v1"], "version": "v3-probe", "source": "synthetic test", "prompt_id": "none", "template": "none", "review": "candidate"}
+	var write_manifest := func(files: Array) -> void:
+		var f := FileAccess.open(dir + "/manifest.json", FileAccess.WRITE)
+		f.store_string(JSON.stringify({"files": files}))
+		f.close()
+	write_manifest.call([entry])
+	check(pack.check_manifest(probe_pack).is_empty(), "Complete matching manifest passes")
+	var changed := entry.duplicate()
+	changed.sha256 = "0".repeat(64)
+	write_manifest.call([changed])
+	check(pack.check_manifest(probe_pack).size() == 1, "Changed art bytes require re-review")
+	var partial := entry.duplicate()
+	partial.erase("prompt_id")
+	write_manifest.call([partial])
+	check(not pack.check_manifest(probe_pack).is_empty(), "Missing metadata field refused")
+	var wrong_tint := entry.duplicate()
+	wrong_tint.tint = "multiply"
+	write_manifest.call([wrong_tint])
+	check(not pack.check_manifest(probe_pack).is_empty(), "Manifest tint must agree with the catalog")
+	write_manifest.call([])
+	check(not pack.check_manifest(probe_pack).is_empty(), "Undescribed layer refused")
+	DirAccess.remove_absolute(dir + "/manifest.json")
 	for file in ["gray.png", "colored.png", "odd.png"]: DirAccess.remove_absolute(dir + "/" + file)
 	print("KEEPER COMPONENT PACKS: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
