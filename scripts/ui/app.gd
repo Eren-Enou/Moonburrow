@@ -32,6 +32,7 @@ var atelier: MoonAtelier
 var atelier_view: MoonAtelierView
 var wandering: MoonWandering
 var wander_view: MoonWanderView
+var companions: MoonCompanions
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -53,6 +54,7 @@ func _ready() -> void:
 	atelier_view = MoonAtelierView.new(self, atelier)
 	wandering = MoonWandering.new(state, catalog)
 	wander_view = MoonWanderView.new(self, wandering)
+	companions = MoonCompanions.new(state, catalog)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -61,6 +63,9 @@ func _ready() -> void:
 		return
 	if not wandering.validate(catalog).is_empty():
 		push_error("Invalid Wanderings content: " + str(wandering.validate(catalog)))
+		return
+	if not companions.validate(catalog, wandering).is_empty():
+		push_error("Invalid companionship content: " + str(companions.validate(catalog, wandering)))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -359,6 +364,15 @@ func home() -> void:
 		rabbit.set_meta("room_size", Vector2(118, 118) * float(familiar.get("sanctuary_scale", 1.0)))
 		rabbit.z_index = 3 + index
 		rabbit.tooltip_text = familiar.name if custom_id.is_empty() else atelier_view.title(atelier.design(custom_id))
+		if custom_id.is_empty() and companions.content(id):
+			# Something they love is placed: a quiet heart, nothing to maintain.
+			var heart := MoonUI.label("♥", 20, Color("e7a3c0"))
+			heart.name = "Content_" + id
+			heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			heart.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+			heart.offset_left = -26
+			heart.offset_top = 2
+			rabbit.add_child(heart)
 		room.add_child(rabbit)
 		if not state.value.settings.reduced_motion:
 			var breathing := rabbit.create_tween().set_loops()
@@ -453,6 +467,17 @@ func portrait_frame(frame: Dictionary, record: Dictionary) -> Button:
 	holder.set_meta("room_size", Vector2(float(frame.size[0]), float(frame.size[1])))
 	holder.z_index = int(frame.z)
 	holder.pressed.connect(portrait_visit.bind(record.id))
+	var friend := atelier.companion(record.id)
+	if not friend.is_empty():
+		var badge := MoonUI.image(catalog.find_entry("familiars", friend).portrait, Vector2.ZERO)
+		badge.name = "PortraitCompanion"
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		badge.offset_left = -30
+		badge.offset_top = -34
+		badge.offset_right = 12
+		badge.offset_bottom = 10
+		holder.add_child(badge)
 	return holder
 
 func portrait_visit(id: String) -> void:
@@ -464,6 +489,10 @@ func portrait_visit(id: String) -> void:
 	box.add_child(stage)
 	stage.add_child(view.portrait(record.appearance, 460, "PortraitVisitImage"))
 	if not str(record.notes).is_empty(): box.add_child(MoonUI.label(record.notes, 18))
+	var friend := atelier.companion(id)
+	var choose := MoonUI.button("Companion: " + (catalog.find_entry("familiars", friend).name if not friend.is_empty() else "choose a friend"), choose_companion.bind(id), store.writable and not state.value.familiars.is_empty())
+	choose.name = "PortraitVisitCompanion"
+	box.add_child(choose)
 	var open := MoonUI.button("Open in the sketchbook", func() -> void:
 		close_overlay()
 		view.open_keeper(id))
@@ -476,6 +505,30 @@ func portrait_visit(id: String) -> void:
 		show_page("Home", true), store.writable)
 	down.name = "PortraitVisitTakeDown"
 	box.add_child(down)
+
+func choose_companion(keeper_id: String) -> void:
+	var record := atelier.keeper(keeper_id)
+	var box := dialog("A companion for " + atelier_view.keeper_view.title(record), "Not now")
+	box.add_child(MoonUI.label("Who keeps this Keeper company? Their friend will mention them, and sits by their portrait.", 19))
+	for familiar_id in state.value.familiars:
+		var familiar := catalog.find_entry("familiars", familiar_id)
+		var option := MoonUI.button(("✓ " if atelier.companion(keeper_id) == familiar_id else "") + familiar.name, set_companion.bind(keeper_id, familiar_id))
+		option.name = "Companion_" + familiar_id
+		option.icon = MoonUI.texture(familiar.portrait)
+		option.expand_icon = true
+		option.add_theme_constant_override("icon_max_width", 44)
+		box.add_child(option)
+	if not atelier.companion(keeper_id).is_empty():
+		var none := MoonUI.button("No companion", set_companion.bind(keeper_id, ""))
+		none.name = "Companion_none"
+		box.add_child(none)
+
+func set_companion(keeper_id: String, familiar_id: String) -> void:
+	var outcome := atelier.set_companion(keeper_id, familiar_id)
+	status = outcome.message
+	close_overlay()
+	show_page(page, true)
+	if outcome.ok and page == "Home": portrait_visit(keeper_id)
 
 func atelier_guest(id: String) -> void:
 	var design := atelier.design(id)
@@ -811,10 +864,47 @@ func focus_decoration(id: String) -> void:
 
 func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)
-	status = familiar.name + ": “" + str(familiar.dialogue.pick_random()) + "”"
+	var said := companions.speak(id)
+	status = said.text if not said.text.is_empty() else familiar.name + ": “" + str(familiar.dialogue[0]) + "”"
+	if not said.note.is_empty() and said.note not in state.value.wander.notes:
+		state.value.wander.notes.append(said.note)
+		store.save(state)
+		status += "\n✎ Something new about %s, in the Grimoire." % familiar.name
 	toast.text = status
+	speech_bubble(rabbit, said.text)
 	audio.play_cue("familiar")
 	effects.bounce(rabbit)
+
+# The familiar's line, in full, just above them. One at a time; it fades on
+# its own and never blocks a tap.
+func speech_bubble(rabbit: Control, text: String) -> void:
+	var room := rabbit.get_parent() as Control
+	if room == null or text.is_empty(): return
+	var previous := room.get_node_or_null("SpeechBubble")
+	if previous != null:
+		room.remove_child(previous)
+		previous.queue_free()
+	var bubble := MoonUI.label(text, 16, MoonUI.IVORY)
+	bubble.name = "SpeechBubble"
+	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bubble.z_index = 20
+	var style := MoonUI.style(Color(MoonUI.INK, 0.94), Color("e7a3c0"), 12)
+	style.set_content_margin_all(10)
+	bubble.add_theme_stylebox_override("normal", style)
+	var width := minf(room.size.x - 16.0, 320.0)
+	bubble.custom_minimum_size.x = width
+	bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	room.add_child(bubble)
+	bubble.size = Vector2(width, 0)
+	bubble.reset_size()
+	var above := rabbit.get_meta("rest_position", rabbit.position) as Vector2
+	var x := clampf(above.x + rabbit.size.x * 0.5 - width * 0.5, 8.0, maxf(8.0, room.size.x - width - 8.0))
+	var y := maxf(4.0, above.y - bubble.get_combined_minimum_size().y - 4.0)
+	bubble.position = Vector2(x, y)
+	var fade := bubble.create_tween()
+	fade.tween_interval(6.0)
+	fade.tween_property(bubble, "modulate:a", 0.0, 0.6)
+	fade.tween_callback(bubble.queue_free)
 
 func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
 	close_overlay()
@@ -905,6 +995,12 @@ func show_profile(id: String) -> void:
 				box.add_child(line)
 			if known.size() < noticed.size():
 				box.add_child(MoonUI.label("Wander the island, and spend time with " + familiar.name + ", to learn more.", 17, Color("bfb0cc")))
+		var bond := companions.profile(id)
+		var loves: String = bond.favorite_label if companions.note_known(id) else "something you have not noticed yet"
+		box.add_child(MoonUI.label("Loves: " + loves, 19, Color("e7a3c0")))
+		if wandering.open(bond.place): box.add_child(MoonUI.label("Often found at: " + wandering.location(bond.place).name, 19))
+		var keeper := companions.companion_of(id)
+		if not keeper.is_empty(): box.add_child(MoonUI.label("Keeps company with " + str(keeper.name), 19, MoonUI.GOLD))
 	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if not found:
 		var hint := "The way is open. Its favorite offering can call it home."

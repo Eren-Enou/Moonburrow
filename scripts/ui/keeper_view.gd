@@ -112,6 +112,8 @@ func library(parent: Node) -> void:
 		var notes: String = str(record.get("notes", ""))
 		if not notes.is_empty(): text.add_child(MoonUI.label(notes.get_slice("\n", 0).left(90), 17, Color("bfb0cc")))
 		if not domain.displayed_frame(record.id).is_empty(): text.add_child(MoonUI.label("Hanging in the sanctuary", 17, MoonUI.GOLD))
+		var friend: String = domain.companion(record.id)
+		if not friend.is_empty(): text.add_child(MoonUI.label("With " + str(app.catalog.find_entry("familiars", friend).name), 17, Color("e7a3c0")))
 		var actions := HBoxContainer.new()
 		card.add_child(actions)
 		actions.add_child(small_button("Edit", "EditKeeper_" + record.id, open_keeper.bind(record.id)))
@@ -122,6 +124,8 @@ func library(parent: Node) -> void:
 			more.add_child(small_button("Hang portrait", "HangKeeper_" + record.id, hang.bind(record.id), app.store.writable))
 		else:
 			more.add_child(small_button("Take down", "UnhangKeeper_" + record.id, unhang.bind(record.id), app.store.writable))
+		if not app.state.value.familiars.is_empty():
+			more.add_child(small_button("Companion", "KeeperCompanion_" + record.id, app.choose_companion.bind(record.id), app.store.writable))
 		more.add_child(small_button("Remove…", "DeleteKeeper_" + record.id, confirm_delete.bind(record.id), app.store.writable))
 
 func open_keeper(id: String) -> void:

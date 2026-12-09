@@ -148,7 +148,22 @@ func delete_keeper(id: String) -> Dictionary:
 	if not found: return result(false, "That Keeper is no longer in your sketchbook.")
 	for frame in candidate.value.atelier.portrait_displays.keys():
 		if candidate.value.atelier.portrait_displays[frame] == id: candidate.value.atelier.portrait_displays.erase(frame)
+	candidate.value.atelier.keeper_companions.erase(id)
 	return commit(candidate, "Sketch removed. Its sanctuary frame is empty again.")
+
+# A Keeper's companion is one familiar who lives in the burrow. A familiar
+# may keep company with several Keepers; choosing none clears the link.
+func set_companion(keeper_id: String, familiar_id: String) -> Dictionary:
+	if keeper(keeper_id).is_empty(): return result(false, "That Keeper is no longer in your sketchbook.")
+	if not familiar_id.is_empty() and familiar_id not in state.value.familiars: return result(false, "Only a friend who lives here can keep them company.")
+	var candidate := copy_state()
+	if familiar_id.is_empty(): candidate.value.atelier.keeper_companions.erase(keeper_id)
+	else: candidate.value.atelier.keeper_companions[keeper_id] = familiar_id
+	var name: String = store.catalog.find_entry("familiars", familiar_id).get("name", "")
+	return commit(candidate, name + " will keep them company." if not familiar_id.is_empty() else "They will wander on their own for now.")
+
+func companion(keeper_id: String) -> String:
+	return state.value.atelier.keeper_companions.get(keeper_id, "")
 
 func hang_portrait(id: String, frame: String) -> Dictionary:
 	if store.frame_entry(frame).is_empty() or (not id.is_empty() and keeper(id).is_empty()): return result(false, "Choose a saved Keeper and a frame.")

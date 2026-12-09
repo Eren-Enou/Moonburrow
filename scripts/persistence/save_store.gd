@@ -30,7 +30,7 @@ func valid(data: Variant) -> bool:
 func valid_version(data: Variant, version: int) -> bool:
 	if not valid_base(data, version): return false
 	if version >= 4 and not wandering.valid_record(data.get("wander")): return false
-	return version == 1 or valid_atelier(data.get("atelier"), version)
+	return version == 1 or valid_atelier(data.get("atelier"), version, data.get("familiars", []))
 
 func valid_source(data: Variant) -> bool:
 	for version in range(MoonState.VERSION, 0, -1):
@@ -110,7 +110,7 @@ func valid_base(data: Variant, version: int) -> bool:
 			return false
 	return true
 
-func valid_atelier(value: Variant, version: int = MoonState.VERSION) -> bool:
+func valid_atelier(value: Variant, version: int = MoonState.VERSION, familiars: Array = []) -> bool:
 	if not value is Dictionary: return false
 	if not value.get("designs") is Array or value.designs.size() > 64: return false
 	if not value.get("unlocked") is Array or value.unlocked.size() > atelier.data.parts.size(): return false
@@ -146,18 +146,29 @@ func valid_atelier(value: Variant, version: int = MoonState.VERSION) -> bool:
 	if not value.get("portrait_displays") is Dictionary or value.portrait_displays.size() > frames.size(): return false
 	for frame in value.portrait_displays:
 		if frame_entry(frame).is_empty() or not value.portrait_displays[frame] is String or value.portrait_displays[frame] not in keeper_ids: return false
+	if version < 4: return true
+	# Each Keeper may have one companion familiar who already lives here.
+	# Absent in the earliest v4 documents; migration adds an empty record.
+	var links: Variant = value.get("keeper_companions", {})
+	if not links is Dictionary: return false
+	for keeper_id in links:
+		var familiar = links[keeper_id]
+		if keeper_id not in keeper_ids or not familiar is String or catalog.find_entry("familiars", familiar).is_empty() or familiar not in familiars: return false
 	return true
 
 # Pure in-memory transform from any validated source version. Direct v1->v4
 # writes no intermediate schema; every legacy and animal field is retained.
 func migrated(data: Dictionary) -> Dictionary:
 	var candidate := data.duplicate(true)
-	# A current-version document is returned as read (JSON numbers stay floats).
-	if int(candidate.version) == MoonState.VERSION: return candidate
+	# A current-version document is returned as read (JSON numbers stay floats),
+	# apart from the companion record that the first v4 builds did not write.
+	if int(candidate.version) == MoonState.VERSION:
+		if not candidate.atelier.has("keeper_companions"): candidate.atelier["keeper_companions"] = {}
+		return candidate
 	var defaults: Dictionary = MoonState.new().value.atelier
 	if int(candidate.version) == 1:
 		candidate["atelier"] = defaults.duplicate(true)
-	for key in ["keeper_designs", "portrait_displays"]:
+	for key in ["keeper_designs", "portrait_displays", "keeper_companions"]:
 		if not candidate.atelier.has(key): candidate.atelier[key] = defaults[key].duplicate(true)
 	if not candidate.has("wander"): candidate["wander"] = MoonWandering.empty_record()
 	candidate.version = MoonState.VERSION

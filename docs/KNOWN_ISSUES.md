@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+- **Companionship is untested on the phone.** Bubble placement was checked headless at the default window size only.
+
 - **Wanderings scenes reuse three paintings** (Moonwater shows no water). They are functional until the ART_REQUESTS.md paintings exist.
 - **Not yet tested by hand.** Wanderings has no human or phone verification yet. Composition was reviewed only through the headless raster.
 - **Exploration content is front-loaded.** In the journey, 12 finds come in the first 47 taps; later milestones add longer-term reasons to return.

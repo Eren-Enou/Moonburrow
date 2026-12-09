@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+- `tests/companions_test.gd` covers content validation, contextual lines and hints, one-time notes, favourite matching, Keeper companion links (validation, reload, clearing, early v4 documents, removal) and the UI: hearts, the bubble's in-room placement, Grimoire "Loves", the Sketchbook companion choice and the portrait badge.
+
 Player journeys:
 
 - `tests/player_journey_review.gd` plays a fresh save through the button handlers, counts taps and prints a progression report. It checks that every familiar and every Wanderings find is reachable through normal play. It measures effort and structure, not enjoyment.

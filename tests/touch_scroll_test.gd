@@ -136,7 +136,7 @@ func run() -> void:
 			app.scroll.ensure_control_visible(rabbit)
 			await settle()
 			await swipe(rabbit.get_global_rect().get_center(),Vector2(2,-2))
-			check(app.status.begins_with("Button:"),"ordinary familiar tap responds %s" % dimensions)
+			check(not app.status.is_empty() and app.content.find_child("SpeechBubble",true,false) != null,"ordinary familiar tap responds %s" % dimensions)
 		await reset_page("Home")
 		app.show_settings()
 		await settle()

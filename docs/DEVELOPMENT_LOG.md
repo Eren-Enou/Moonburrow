@@ -1,5 +1,19 @@
 # Development log
 
+## December 8, 2026 — M2 Companionship
+
+Added:
+- MoonCompanions and content/companions.json: favourites, idle lines, a loves line, a hint, a companion line and a favourite place for each of the eight familiars.
+- Five new notes, for 16 in all.
+- Home: speech bubbles above the familiar (the two-line status bar used to cut lines off) and quiet hearts on contented friends.
+- Grimoire: "Loves" once noticed, "Often found at", and the Keeper they keep company with.
+- Sketchbook: a Companion action and a "With X" line on each card. Portrait visits show a companion button, and hanging portraits show the companion's badge.
+
+Tests:
+- tests/companions_test.gd (72 checks) is in run_checks.
+- touch_scroll_test now expects the bubble instead of a "Button:" status prefix.
+- The journey reaches 16/16 notes: 8 by visiting friends after decorating, plus 3 rearrangements following hints. 271 taps in total.
+
 ## December 8, 2026 — Gameplay baseline and M1 Wanderings
 
 Measured a fresh save with tests/player_journey_review.gd, a greedy player driving the button handlers. All eight familiars are home in about 200 taps, every decoration is affordable straight away, and nothing remains to earn. Written up in GAMEPLAY_ASSESSMENT.md.

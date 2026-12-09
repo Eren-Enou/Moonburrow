@@ -52,7 +52,7 @@ Updated December 8, 2026. This is the cross-agent resumption record; no conversa
 | Game/app development | Claude | `C:\Users\Aaron\CoderViber2\moonburrow` | `feat/keepers-atelier` | Holds the Android device lease |
 | Pilot v3 painted art | Codex | `C:\Users\Aaron\CoderViber2\Moonburrow-Art` (git worktree) | `art/keeper-pilot-v3` | None unless the developer coordinates a handoff |
 
-- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 Wanderings is done (schema v4, Wander tab). Next is M2 companionship; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
+- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 Wanderings and M2 Companionship are done (schema v4, Wander tab, `atelier.keeper_companions`). Next is M3 creative projects; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
 - **Shared baseline:** `1beb8deb960264318cb94deea12afbbfe0a5b897`. Both branches started there and both are pushed. The art worktree was created with `git worktree add -b art/keeper-pilot-v3 C:/Users/Aaron/CoderViber2/Moonburrow-Art 1beb8de` and verified clean, tracking origin, with its workspace lease free for Codex. It has no `.tools` folder; its tools use the main checkout's Godot through the shared git directory.
 - **One writer per working directory.** The art worktree has its own workspace lease (`hold --agent codex` there); the app checkout has its own (`hold --agent claude --device` here).
 - **One Android device lease** is shared by every worktree. ADB helpers require it, and `hold --device` refuses while another session holds it.

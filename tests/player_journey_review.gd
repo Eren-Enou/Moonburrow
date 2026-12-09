@@ -105,6 +105,17 @@ func wander_if_new() -> void:
 
 var events: Array = []
 
+func visit_friends() -> int:
+	navigate("Home")
+	var revealed := 0
+	for familiar in app.catalog.section("familiars"):
+		var heart: Node = app.content.find_child("Content_" + familiar.id, true, false)
+		if heart == null or app.companions.note_known(familiar.id): continue
+		var before: int = app.state.value.wander.notes.size()
+		tap(app.interact.bind(familiar.id, heart.get_parent()))
+		if app.state.value.wander.notes.size() > before: revealed += 1
+	return revealed
+
 func run() -> void:
 	app = load("res://scenes/main.tscn").instantiate()
 	app.save_path = "user://test-journey.json"
@@ -156,9 +167,28 @@ func run() -> void:
 					placed += 1
 					break
 	var unaffordable: int = app.catalog.section("decorations").size() - kept
+	# Spend time at home: tap each contented friend, then rearrange to delight
+	# the ones still wistful (a player following the Grimoire hints).
+	var delighted := visit_friends()
+	var rearranged := 0
+	for familiar in app.catalog.section("familiars"):
+		if app.companions.content(familiar.id): continue
+		var favorite: Dictionary = app.companions.profile(familiar.id).favorite
+		for decor_id in app.state.value.owned_decor:
+			var decor: Dictionary = app.catalog.find_entry("decorations", decor_id)
+			if not app.companions.matches(favorite, decor): continue
+			for slot in app.catalog.section("slots"):
+				if decor.category in slot.categories:
+					navigate("Decor")
+					tap(app.place.bind(slot.id, decor.id))
+					rearranged += 1
+					break
+			break
+		delighted += visit_friends()
 	# Keeper wardrobe: what is locked, and the one keepsake craft.
 	var keeper_parts: Array = app.atelier.keepers.data.parts
 	var locked: Array = keeper_parts.filter(func(p): return not p.starter)
+	check(app.state.value.wander.notes.size() == app.wandering.data.notes.size(), "Every familiar note reachable through play: %d/%d" % [app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
 	print("PLAYER JOURNEY — fresh save, greedy reasonable player (taps = button presses)")
 	for entry in timeline:
 		print("  %-8s home after %4d taps · %4d Dust · %d friends" % [entry.familiar, entry.taps, entry.dust, entry.familiars])
@@ -167,6 +197,7 @@ func run() -> void:
 	print("  Keeper wardrobe: %d parts, %d locked (%s)" % [keeper_parts.size(), locked.size(), ", ".join(locked.map(func(p): return p.id))])
 	for line in events: print("  wander " + line)
 	print("  Wanderings: %d/%d finds, %d/%d Keeper colours, %d/%d familiar notes" % [app.state.value.wander.found.size(), total_points, app.state.value.wander.palettes.size(), app.wandering.data.palettes.size(), app.state.value.wander.notes.size(), app.wandering.data.notes.size()])
+	print("  Home: %d friends revealed something by spending time with them; %d rearrangements to delight the rest" % [delighted, rearranged])
 	print("  Total taps %d" % taps)
 	print("PLAYER JOURNEY: %d checks; %d failures" % [checks, failures])
 	var saved: String = app.save_path

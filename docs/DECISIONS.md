@@ -1,5 +1,14 @@
 # Consequential decisions
 
+## 2026-12-08 — Familiar companionship without upkeep (Claude, creative-sanctuary /goal)
+
+- Each familiar loves one collection, category or piece, in content/companions.json.
+- While it is placed they show a heart and say so. Without it they are wistful and drop a gentle hint; nothing decays, is owed or is lost.
+- The first visit to a contented friend reveals their Grimoire note. This makes rearranging decor a reason to explore their tastes, and makes all 16 notes reachable.
+- Lines cycle in order per session, which is not saved.
+- A Keeper may have one companion familiar who lives here, stored as `atelier.keeper_companions` (Keeper id → familiar id). It is validated against saved Keepers and resident familiars, and cleared when the Keeper is removed.
+- It is an additive v4 field, not a schema bump. The earliest v4 documents without it stay valid and gain an empty record in memory.
+
 ## 2026-12-08 — Wanderings and schema v4 (Claude, under the developer's creative-sanctuary /goal)
 
 Exploration is a map of authored places (meadow, ruins, Mosswild, Moonwater, Starfall). Each place has one-time, free points of interest. A find gives pantry ingredients, a little Moon Dust, a Keeper colour, a familiar note or a new path.

@@ -24,6 +24,11 @@
     {"id": "selene_pool", "familiar": "selene", "text": "Selene visits the Mirror Pool to confirm that the moon is, in fact, looking at her."},
     {"id": "cinder_warmth", "familiar": "cinder", "text": "Cinder knows every warm stone on the island and naps on them in order of temperature."},
     {"id": "velvet_lace", "familiar": "velvet", "text": "Velvet considers lace a personality trait. Hers is excellent."},
+    {"id": "hex_crystal", "familiar": "hex", "text": "Hex reads the future in the crystal ball every morning. So far the future has contained mostly Hex."},
+    {"id": "wisp_dream", "familiar": "wisp", "text": "Wisp sleeps among soft, dreamy things and sometimes, by morning, has drifted into someone else's dream entirely."},
+    {"id": "selene_mirror", "familiar": "selene", "text": "Selene says good evening to her reflection and waits, politely, for it to say good evening first."},
+    {"id": "velvet_gothic", "familiar": "velvet", "text": "Velvet has an opinion about every candle in the burrow. The opinions are mostly “yes, but taller”."},
+    {"id": "nyx_rug", "familiar": "nyx", "text": "Nyx is affectionate exactly once a day, briefly, on the darkest rug available, and only if nobody makes a fuss."},
     {"id": "nyx_watch", "familiar": "nyx", "text": "Nyx keeps watch over the clearing at night. If you look straight at her, she was never there. If you look away, she is closer."}
   ],
   "locations": [
