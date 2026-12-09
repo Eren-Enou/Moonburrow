@@ -48,7 +48,7 @@ Versioning: `export_presets.cfg` is at 0.3.0 / code 17. A release must use a ver
 ## 6. Reproducibility, size and checksums
 
 - Toolchain: Godot 4.5.2-stable with matching export templates in `.tools/`, and Temurin JDK 17.0.4.8. The source commit is recorded with each artifact in BUILD_VERIFICATION.md.
-- Godot APKs are not byte-reproducible (zip timestamps and signing), so verify by source commit plus `apksigner` fingerprint rather than by matching hashes.
+- **Content-reproducible, not byte-reproducible (tested Dec 9).** Playtest 23 was built twice from the same commit. Both APKs are 67,086,901 bytes and every extracted file is byte-identical; only the APK hash differs (`c07e73f3…`, then `4bfdc68b…`) because of zip timestamps and the signing block. Verify a rebuild by source commit, `apksigner` fingerprint and an extracted-content comparison, not by APK hash.
 - Size: about 67 MB (playtest 20 is in BUILD_VERIFICATION.md), mostly painted art and audio for two ABIs (armeabi-v7a and arm64-v8a). Proposal: arm64-only would roughly halve the native library share. The Moto G is arm64, but a recipient's phone must be checked first.
 - Checksums: SHA-256 of every artifact goes in BUILD_VERIFICATION.md. For the release, archive the APK, its SHA-256, the source commit and the install instructions together (checklist item).
 
@@ -67,3 +67,28 @@ Versioning: `export_presets.cfg` is at 0.3.0 / code 17. A release must use a ver
 4. Human playtest of new-player pacing and enjoyment (developer or recipient stand-in). Not claimable from bots.
 5. A final release build at the chosen version, its checksum, and a same-signer update check on the target phone (Claude, after 1–4).
 6. Freeze on December 20; December 21–23 regression; December 24 final artifact (schedule in CURRENT_GOAL.md).
+
+## 9. Candidate build and regression procedure (Dec 9)
+
+**A release candidate** (Claude prepares it; the developer decides it ships):
+1. The freeze is in effect, and every change since the last candidate is merged and pushed on the release branch. Record the commit.
+2. Run `run_checks.ps1` under the lease. It must print the "All requested Moonburrow checks … passed without Godot error logs" line. Keep the log.
+3. Run `tools/release_signing.ps1 -Action Verify` with `-SigningDirectory` (never regenerate). Then `-Action Build`, at the version and code the developer chose, to a new output path. The script refuses to overwrite an artefact.
+4. Inspect: certificate `83856845…140a`, v2/v3 signatures, not debuggable, VIBRATE only, package `org.moonburrow.sanctuary`, expected version. Record the SHA-256 and size in BUILD_VERIFICATION.md.
+5. Isolated rehearsal: build the same commit as a playtest APK and run ANDROID_BENCHMARK.md, plus the regression list below, in the playtest app.
+6. Archive together, outside Git: the APK, its SHA-256, the source commit, the test log, the install instructions (§7) and the BUILD_VERIFICATION entry. The location is the developer's choice (checklist item).
+
+**Regression list** (playtest app, both sanctuaries; main and QA saves guarded):
+
+| Area | Check |
+|---|---|
+| First session | Opening, five-page intro to "Become the Keeper", first-look choice (and "Decide later"), Keeper hung at home |
+| Established save | 8/8 friends, journal, decor and light kept after the update |
+| Keeper creator | Every tab, a part change, colours and dye patterns, Undo, Start over, name, Save. Android Back with unsaved edits. Kill mid-edit, then recovery |
+| Wardrobe | Wear a free look, preview a locked look (Back keeps the draft), save an outfit to the rail and wear it on another Keeper, remove it |
+| World | One Wander find, one brew, one share, a decor placement, change of light; the story ending and light secret where the save allows |
+| Lifecycle | Home and resume; force-stop and relaunch; state intact |
+| Performance | Benchmark steps 1–4 and 8 within about 10% of the previous candidate |
+| Logs | 0 `SCRIPT ERROR` / `ERROR:` |
+
+The final shipping-package install and the same-signer update on the recipient's phone remain separate developer-owned gates (§3, RELEASE_CHECKLIST.md). The isolated rehearsal does not close them.
