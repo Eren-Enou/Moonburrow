@@ -1,6 +1,34 @@
 # Agent handoff — Moonburrow
 
-## Creative Atelier refinement and integration readiness checkpoint — December 9, 2026 (latest)
+## Tales of Moonburrow checkpoint — December 9, 2026 (latest)
+
+**Branch** feat/keepers-atelier, all pushed:
+- e11d0c1: Familiar Tales, save v5, outfit renaming, five familiar looks;
+- f33b901: makeup;
+- 0667041: the audit and reward map;
+- then the checkpoint docs.
+
+The full `run_checks.ps1` passed at f33b901 ("All requested Moonburrow checks and host Android safety tests passed without Godot error logs"). New tests: tales_test (114), makeup_test (89). route_probe and player_journey_review now cover tales.
+
+**Save schema v5.** It adds `tales` and optional `appearance.cosmetics`. A v4 save migrates on first save with an exact `.v4-original`. v4 documents carrying either field are refused; newer versions are refused and never overwritten.
+
+**Phone (Moto G).** Playtest 24 (SHA-256 dcb9be9a…d9bcaac, source 0667041) is installed as a same-key update. The main app (complete 0.1.13 v1 save, byte-equal at every step) and QA24 are untouched. The established playtest profile now has Button's tale at part 2 of 3. Restart it from the chooser for a clean human session.
+
+**For the art workstream (Codex):** ART_COORDINATION.md now has "The makeup contract as implemented". Add a `cosmetics` section to a candidate catalogue, with one grayscale source per style and no 25/55/100 variants. The candidate check validates it.
+
+**Open, needing the developer:**
+- the portable signing backup;
+- painted makeup approval (and whether any style is earned);
+- the 3 environment paintings and 10 discovery illustrations (ART_REQUESTS.md);
+- a human playtest of playtest 24, especially tale writing and pacing.
+
+**Next for an agent:**
+1. M6 (Keeper identity profile, gallery with full-screen view, optional export, no storage permission) if time allows before Dec 20.
+2. Morel's tale (needs a board/inventory condition kind; TALE_BRIEFS.md).
+3. Integrate M7 art when it arrives.
+4. Re-run the candidate check when Codex publishes.
+
+## Creative Atelier refinement and integration readiness checkpoint — December 9, 2026
 
 **Branch** feat/keepers-atelier: commits 85a3942 (dye masks), debe213 (creator audit fixes, coordination), 64eb52e (large-catalogue review and ×10 profile), 797cfa1 (candidate check, reward assessment), 6c33a52 (release docs) and the checkpoint docs. All pushed. The full `run_checks.ps1` passed at debe213. New tests since then: dye_mask_test, large_catalog_review, keeper_candidate_check_test. The full suite passed again at 6c33a52 with all three ("All requested Moonburrow checks and host Android safety tests passed without Godot error logs").
 

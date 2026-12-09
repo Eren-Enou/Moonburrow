@@ -1,5 +1,26 @@
 # Development log
 
+## December 9, 2026 — Tales of Moonburrow: Familiar Tales, makeup, creative rewards
+
+- **Familiar Tales** (`e11d0c1`): short authored stories with one familiar.
+  - Data-driven (content/tales.json): gather, give, choose and talk stages, reusing every Moon Journal idea kind.
+  - Validated (references, unreachable stages, duplicate rewards, cycles); one-time rewards.
+  - Shown in the Moon Journal and offered by tapping the familiar; no new tab.
+  - Three tales: Button, Hex, Velvet.
+  - Save schema v5 with an exact `.v4-original`.
+  - TALE_AUTHORING.md, and TALE_BRIEFS.md for the next five familiars.
+- **Rewards:** rename a saved outfit (P1); a look for Morel, Selene, Wisp, Button and Cinder (P2); tale colours, lights, a look and stories. The reward-to-source map is in WARDROBE_REWARDS.md.
+- **Makeup** (`f33b901`): eyeshadow, blush, liner, lashes, lipstick.
+  - Each kind is optional, with its own style, colour and amount; one source per style is tinted and faded at runtime.
+  - Validated; rehearsed with synthetic stand-ins on the GPU and in the review raster.
+  - No live styles until painted makeup is approved.
+- **Audit** (`0667041`): six player paths, measured kept apart from estimated (PLAYER_JOURNEY_AUDIT.md section 6).
+- **Fixes:**
+  - a familiar's favourite story is told before its tale is offered;
+  - a friend's look is a next step only once its offering can be brewed;
+  - the large-catalogue review's intermittent audio leak at exit.
+- **Build:** playtest 24 (0667041).
+
 ## December 9, 2026 — Creative Atelier refinement, art integration readiness, release hardening
 
 - **Coordination:** ART_COORDINATION.md records each art-branch request and the app's answer, the open decisions and who owns what. The pipeline's draw order is now a convention.

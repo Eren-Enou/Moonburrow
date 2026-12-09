@@ -1,5 +1,22 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9 — Familiar Tales and makeup on Moto G (playtest 24)
+
+**Build:** playtest 24 (source `0667041`, SHA-256 `dcb9be9a…d9bcaac`, permanent certificate), installed over 23 as a same-key update. The tool reported the main save byte-equal and the QA app unchanged. Captures are in `.tools/android-playtest/p24/` (ignored). **Automated taps and screenshots, not human usability or enjoyment acceptance.**
+
+| Area | Result |
+|---|---|
+| **Makeup on the GPU** (Art swap rehearsal → Makeup, synthetic stand-ins) | **Pass.** None matches the legacy face. Full shows cyan lids, pink cheeks, black liner, yellow lashes and red lips. Light is visibly fainter. Round eyes with fangs: shadow, blush and lashes only, no liner, no lipstick. Matches the headless review raster (`makeup=1.0`) |
+| Established save (v4 → v5) | **Pass.** Opened from the continued established profile; Home reads "Moon Journal · 5 ready, 3 tales"; the ideas card leads with Button's tale |
+| Tale cards in the journal | **Pass.** A Place at the Table and An Unfinished Spell (and Velvet's below) show with their portraits, a one-line hook and "Hear … out"; the text fits at 720 px |
+| Offer → begin | **Pass.** The offer reads in Button's voice with "Help Button" and "Not now"; beginning shows "First: Make a place to sit together" and where to go |
+| **Interruption** | **Pass.** After a stop and relaunch, the card shows "Part 1 of 3" with all four ideas ticked (the established room already has them) and "Tell Button" |
+| Advance | **Pass.** Button's reaction lines, then "Next: Put something on the table", with "Go to Craft" on the card |
+| Log | No errors in the app's logcat (87 lines, last launch) |
+| Memory | PSS 252,457 KiB after the session (single sample; playtest 19 measured 216–221 MiB on a smaller walk) |
+
+**Not done on the phone:** brewing and giving the treat, finishing a tale, the reward moment, Hex's choice, Velvet's Keeper change, outfit renaming with the on-screen keyboard. All are covered headless (tales_test 114 checks, wardrobe_test 99, journey bot).
+
 ## December 9 — Creative Atelier refinement on Moto G (playtest 22 and 23)
 
 **Builds.**

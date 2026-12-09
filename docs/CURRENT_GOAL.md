@@ -80,11 +80,23 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - M6: phone coverage of the first-session Keeper choice, the creator, the wardrobe, Back, Home/resume, a kill mid-edit with recovery, and a long session (ANDROID_QA.md, Dec 9).
   - M7: `tools/keeper_candidate_check.gd` with ten objective criteria and the swap procedure (KEEPER_ART_INTEGRATION.md §8). B3f is **NOT READY** (12 missing IDs; the live default and 10 looks depend on them).
   - M8: ART_CONTRIBUTOR_GUIDE.md, ANDROID_BENCHMARK.md, SAVE_PORTABILITY.md, and RELEASE_PREPARATION §6 (tested content-reproducibility) and §9 (candidate and regression procedures).
+- [x] **Tales of Moonburrow** (sixth /goal, Dec 9). Commits e11d0c1, f33b901, 0667041 and the checkpoint docs.
+  - M1/M2: Familiar Tales: the framework, three tales (Button, Hex, Velvet), save v5. TALE_AUTHORING.md.
+  - M3: TALE_BRIEFS.md (Morel, Wisp, Selene, Cinder, Nyx).
+  - M4: makeup, built and validated with stand-ins; no live styles yet (ART_COORDINATION.md).
+  - M5: P1 outfit renaming, P2 five familiar looks, and the reward-to-source map (WARDROBE_REWARDS.md).
+  - M9: six player paths (PLAYER_JOURNEY_AUDIT.md section 6).
+  - M10: playtest 24 on the phone (ANDROID_QA.md).
+  - Still open in this goal:
+    - M6 (identity profile, gallery, export) if time allows;
+    - M7: the developer's 3 environment paintings and 10 discovery illustrations, when they arrive;
+    - M8: re-run the candidate check when Codex publishes;
+    - more tales (Morel next).
 - [ ] **Next:**
-  - a human playtest with playtest 23 (PLAYTEST_GUIDE.md);
+  - a human playtest with playtest 24 (PLAYTEST_GUIDE.md);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
-  - decisions on WARDROBE_REWARDS P1/P2 and on cosmetics (after the gift unless prioritised);
+  - approval of painted makeup styles, and whether any are earned (free by default);
   - then polish, within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.

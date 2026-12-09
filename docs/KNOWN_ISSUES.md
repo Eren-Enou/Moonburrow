@@ -1,5 +1,11 @@
 # Known issues, limits and open gates
 
+- **Familiar Tales (Dec 9) are verified headless and partly on the phone** (playtest 24: offer, begin, interruption, advance). Nobody has played a tale end to end on the phone, and no human has judged the writing or pacing. In the journey bot, Velvet's tale takes 292 taps from beginning to end, mostly waiting on the bot's own unrelated progress.
+- **Only three familiars have a tale.** Briefs for the other five are in TALE_BRIEFS.md; Morel's needs a new condition kind.
+- **Makeup has no live styles.** The system, save field (v5) and editor are built and validated with synthetic stand-ins. Players see nothing until painted makeup is approved and added to the catalogue (ART_COORDINATION.md).
+- **Neon Menagerie is still the only collection without an early look** (route_probe).
+- **Older builds cannot open a v5 save.** Playtest 23 and earlier refuse it, rather than misreading it. That is intended; the original main app is never given a v5 save.
+
 - **Painted art is not integrable yet (Dec 9).** The B3f candidate is NOT READY under `tools/keeper_candidate_check.gd`. It lacks 12 shipped IDs, including `fringe_wisps`, which the live default and so every existing Keeper wears. Ten of the 16 wardrobe looks depend on them. Its 48 mask `.import` files also need `detect_3d/compress_to=0`. See ART_COORDINATION.md. No art was substituted or integrated.
 - **Phone timings are single samples by automated taps** (`tapprobe`, LARGE_CATALOG_READINESS.md). They show the order of size (one or two frames per tap), not a distribution. No human has judged responsiveness.
 - **Every editor choice rebuilds the whole page.** This is fine to at least 10× today's catalogue on the Moto G; past about 400 pieces, update in place instead (LARGE_CATALOG_READINESS.md).
@@ -16,7 +22,7 @@
 - **M1–M6 are verified headless and by a scripted phone walk (QA24).** There has been no human playtest yet, and the 1–2 hour target is an estimate. The first-session Keeper choice was walked on the phone on Dec 9 (playtest 22, fresh profile; ANDROID_QA.md). Find and reward dialogs leave empty space below short text.
 
 - **Looks reuse the 42 existing pieces**, so collections differ mostly in combinations and colours until Pilot v3 or later art adds pieces. Earning a look gives a styled preset and its earned colours, not a piece that could not be picked by hand.
-- **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). Renaming is not built; it is proposal P1 in WARDROBE_REWARDS.md. Since Dec 9 each rail entry shows a picture, which makes them easier to tell apart.
+- **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). They can be renamed from the rail since Dec 9 (P1), and each rail entry shows a picture.
 
 - **Atmosphere is a tint plus glow over the painted room**, not relit art. The glow has been reviewed only as code; the review raster shows the tint alone. Check it on the phone.
 - **Undo lasts only for the session.** A restart clears it, by design.

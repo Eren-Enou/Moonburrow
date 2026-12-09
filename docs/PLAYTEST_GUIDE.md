@@ -10,12 +10,12 @@ Automated runs show that everything is reachable. They cannot show whether it is
   - **Fresh start**: a brand-new player, from the opening scene.
   - **Established sanctuary**: a finished original game (all eight friends home, every original decoration). On first open it migrates, exactly as the gift recipient's real save will, then meets the Creative Sanctuary features for the first time.
 - Close the app (swipe it away) to return to the chooser. "Restart the … sanctuary" asks first: the first tap only arms it ("Tap again to erase it"), and the second deletes only that playtest save, inside this app.
-- **Art swap rehearsal** (from playtest 21) is a developer check, not part of the game. It draws every wardrobe look through a stand-in repaint and shows how drawing errors look. It saves nothing. From playtest 23 it also shows three dye-mask samples (mask, no mask, solid).
+- **Art swap rehearsal** (from playtest 21) is a developer check, not part of the game. It draws every wardrobe look through a stand-in repaint and shows how drawing errors look. It saves nothing. From playtest 23 it also shows three dye-mask samples (mask, no mask, solid); from playtest 24, four makeup samples drawn with stand-ins (no real makeup is in the game yet).
 - **Large catalogue rehearsal (×10)** (from playtest 23) is a developer measurement, not part of the game. It opens a fresh copy of the established sanctuary with ten times the Keeper pieces, made up in memory. Use the normal sanctuaries for a human session.
 
 ## Building and installing (agent or developer)
 
-Playtest code 19 is installed on the Moto G now. To rebuild, use the next code (20 below). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+Playtest code 24 is installed on the Moto G now (Dec 9). To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
 
 ```powershell
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20

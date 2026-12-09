@@ -22,6 +22,7 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-21.apk | 67,078,532 | 1f1acaab0661f4269db3b7111c0300ffad5d5884cda34f87f8cb9f2a6898f237 |
 | build/release-qa/moonburrow-0.3.0-playtest-22.apk | 67,078,532 | 289014bdac25d225dd50974a98a55b218ccee1b7f026ac61003bb2a4b2898878 |
 | build/release-qa/moonburrow-0.3.0-playtest-23.apk | 67,086,901 | c07e73f3e30c8f0e4147818d61c124d328a08ee058d244c0d57930b14cdde1fe |
+| build/release-qa/moonburrow-0.3.0-playtest-24.apk | 67,132,348 | dcb9be9a83a6edba07d1ae29aea2e3589ca9e4b759e0219687ed24953b9bcaac |
 
 Playtest 20 is from source 8c62274 and playtest 21 from 16318c5 (the Living World cycle); both have the permanent certificate and passed the same build checks. Each installed as a same-key update with the main save byte-equal and the QA app unchanged. 20 passed the real-tap walk in ANDROID_QA.md. On 21, the centred reward moment with its title and the Art swap rehearsal screen (verdict "no gaps", every look, both error cases) were verified on the phone. Playtest 22 is from source 37f5961 (pre-art stabilisation). The two-tap profile reset was verified on it, and the Keeper creator audit (KEEPER_CREATOR_AUDIT.md) was walked on it.
 
@@ -31,7 +32,15 @@ Playtest 23 is from source 64eb52e: dye masks, the audit fixes, and the ×10 lar
 - the centred leave dialog and "recolour";
 - tap timings and a long idle (ANDROID_QA.md, Dec 9).
 
-A second build of the same inputs had byte-identical contents and a different APK hash (RELEASE_PREPARATION.md §6). It was deleted after the comparison. **Playtest 23 is the one to playtest.**
+**Playtest 24** is from source `0667041`: Familiar Tales, save schema v5, outfit renaming, the five familiar looks, makeup (stand-ins in the rehearsal only). Same certificate and build checks. It installed over 23 as a same-key update, with the main save byte-equal and the QA app unchanged. Verified on the phone (ANDROID_QA.md, Dec 9, Tales):
+- the makeup GPU samples;
+- the established save's v4→v5 migration;
+- offering, beginning and continuing a tale;
+- tale progress surviving a stop and relaunch.
+
+**Playtest 24 is the one to playtest.**
+
+Playtest 23: a second build of the same inputs had byte-identical contents and a different APK hash (RELEASE_PREPARATION.md §6). It was deleted after the comparison.
 
 Built by Claude with `release_signing.ps1 -Action BuildPlaytest`; permanent certificate, v2/v3 signatures, non-debuggable and VIBRATE-only checks passed for each. 17 showed the chooser wider than the screen; 18 fixed it; 19 adds the visitor-placement fix and is the one to playtest. Each install by `tools/android_playtest.py` reported the main save byte-equal and the QA app unchanged. On 19, real taps verified: both sanctuaries open (established migrates from the complete v1 fixture), the map's Feeds lines, a colour find on the meadow painting, all four meadow finds, the finale appearing and opening as page 1 of 5, the island's story button and Button's untold-story hint in Craft. PSS 216–221 MiB (220,770 and 226,232 KiB).
 
