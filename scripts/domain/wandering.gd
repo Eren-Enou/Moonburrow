@@ -129,7 +129,7 @@ func investigate(point_id: String) -> Dictionary:
 	var lines := PackedStringArray()
 	var wander := record()
 	wander.found.append(point_id)
-	if entry.get("finale", false): lines.append("A page of the island's story · %d of %d" % [story_pages().size(), story_total()])
+	if entry.get("finale", false): lines.append("A page of the island's story · %d of %d found" % [story_pages().size(), story_total()])
 	for id in reward.get("ingredients", {}):
 		var amount := int(reward.ingredients[id])
 		state.value.inventory[id] = int(state.value.inventory.get(id, 0)) + amount

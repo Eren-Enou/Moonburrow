@@ -46,5 +46,26 @@ func run() -> void:
 	wide = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
 	check(wide.is_empty(), "Nothing in the rehearsal runs past the screen edge: " + str(wide.slice(0, 3).map(func(node: Node) -> String: return str(node.name))))
 	check(DirAccess.get_files_at("user://").size() == before, "The rehearsal writes nothing")
+	# Restarting clears one profile and its sidecars, and nothing else.
+	var folder := "user://playtest-reset-check"
+	DirAccess.make_dir_recursive_absolute(folder)
+	var present := ["playtest-fresh.json", "playtest-fresh.json.bak", "playtest-fresh.json.tmp", "playtest-fresh.json.v1-original", "playtest-fresh.json.damaged-12", "playtest-established.json", "playtest-established.json.bak", "playtest-fresh.jsonx", "moonburrow.json", "moonburrow.json.bak"]
+	for name in present:
+		var file := FileAccess.open(folder + "/" + name, FileAccess.WRITE)
+		file.store_string(name)
+		file.close()
+	var removed: PackedStringArray = entry.clear_profile("playtest-fresh.json", folder)
+	var left := Array(DirAccess.get_files_at(folder))
+	left.sort()
+	check(removed.size() == 5, "The fresh profile and its four sidecars go: " + str(removed))
+	check(left == ["moonburrow.json", "moonburrow.json.bak", "playtest-established.json", "playtest-established.json.bak", "playtest-fresh.jsonx"], "Every other file stays: " + str(left))
+	for name in left: DirAccess.remove_absolute(folder + "/" + name)
+	DirAccess.remove_absolute(folder)
+	# The first tap only asks.
+	var again := Button.new()
+	entry.add_child(again)
+	var had := FileAccess.file_exists(entry.FRESH)
+	entry.restart(entry.FRESH, again)
+	check(again.text.contains("again") and FileAccess.file_exists(entry.FRESH) == had, "A first tap on Restart asks and erases nothing")
 	print("PLAYTEST ENTRY: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

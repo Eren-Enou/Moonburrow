@@ -40,8 +40,9 @@ func _ready() -> void:
 	choice("Established sanctuary", "PlaytestEstablished", ESTABLISHED, open_established, "A finished original game, all eight friends home, meeting everything new for the first time.")
 	chooser.add_child(MoonUI.label("Begin one again (only inside this playtest app):", 17, Color("bfb0cc")))
 	for entry in [["fresh", "Fresh", FRESH], ["established", "Established", ESTABLISHED]]:
-		var again := MoonUI.button("Restart the %s sanctuary" % entry[0], restart.bind(entry[2]))
+		var again := MoonUI.button("Restart the %s sanctuary" % entry[0], func() -> void: pass)
 		again.name = "PlaytestRestart" + entry[1]
+		again.pressed.connect(restart.bind(entry[2], again))
 		again.custom_minimum_size.y = 56
 		again.disabled = not FileAccess.file_exists(entry[2])
 		chooser.add_child(again)
@@ -153,11 +154,26 @@ func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictio
 	view.set_appearance(recipe)
 	cell.add_child(MoonUI.label(title, 16, Color("d8cce4")))
 
-# Only ever this package's own playtest files.
-func restart(path: String) -> void:
+# Only ever this package's own playtest files. The first tap only asks; a
+# second tap on the same button erases that one sanctuary.
+func restart(path: String, button: Button) -> void:
 	assert(path == FRESH or path == ESTABLISHED)
-	var folder := DirAccess.open("user://")
+	if not button.get_meta("armed", false):
+		button.set_meta("armed", true)
+		button.text = "Tap again to erase it"
+		return
+	var removed := clear_profile(path.get_file(), "user://")
+	print("PLAYTEST_RESTART ", path.get_file(), " ", removed.size())
+	if is_inside_tree() and get_tree().current_scene != null:
+		get_tree().reload_current_scene()
+
+# Removes one profile's save and its sidecars (.bak, .tmp, .vN-original,
+# .damaged-*), which all start with "<file>."; nothing else in the folder.
+static func clear_profile(file: String, folder_path: String) -> PackedStringArray:
+	var removed := PackedStringArray()
+	var folder := DirAccess.open(folder_path)
+	if folder == null: return removed
 	for name in folder.get_files():
-		if name.begins_with(path.get_file()): folder.remove(name)
-	print("PLAYTEST_RESTART ", path.get_file())
-	get_tree().reload_current_scene()
+		if name == file or name.begins_with(file + "."):
+			if folder.remove(name) == OK: removed.append(name)
+	return removed

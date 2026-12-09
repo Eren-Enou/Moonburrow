@@ -188,6 +188,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		if wandering.location(entry.place).is_empty(): errors.append("Unknown favourite place: " + familiar.id)
 		for key in ["idle", "loves", "hint", "companion", "favorite_label"]:
 			if not entry.has(key): errors.append("Missing %s line: %s" % [key, familiar.id])
+		# Everyday lines are taken in turn, so there must be at least one.
+		if not entry.get("idle", []) is Array or entry.get("idle", []).is_empty(): errors.append("Needs at least one everyday line: " + familiar.id)
 		if not str(entry.get("companion", "")).contains("{keeper}"): errors.append("Companion line must name the Keeper: " + familiar.id)
 		for light in entry.get("lights", {}):
 			if MoonSanctuary.new(MoonState.new()).atmosphere(light).is_empty(): errors.append("Unknown light in %s's reactions: %s" % [familiar.id, light])

@@ -181,7 +181,7 @@ func editor() -> void:
 	tabs.columns = 4
 	app.content.add_child(tabs)
 	for key in CATEGORIES:
-		var tab_button := small_button(("• " if tab == key else "") + key, "KeeperTab" + key, category.bind(key))
+		var tab_button := small_button(("• " if tab == key else "") + ("Colours" if key == "Colors" else key), "KeeperTab" + key, category.bind(key))
 		tabs.add_child(tab_button)
 	tabs.add_child(small_button("✦ Surprise me", "KeeperSurprise", surprise))
 	match tab:

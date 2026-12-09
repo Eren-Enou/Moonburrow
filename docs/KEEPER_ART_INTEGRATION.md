@@ -59,3 +59,15 @@ Exports now exclude `assets/keepers/pilot-v2/*` (70 files, about 1 MB) and `cont
 3. Run `run_checks.ps1`, including `keeper_integration_test.gd`.
 4. Build a QA APK, update the QA app non-destructively and check an existing Keeper, a saved outfit and a wardrobe look on the phone, plus memory.
 5. Record the decision in DECISIONS.md.
+
+## 7. B3f against the live contract (Dec 8 stabilisation)
+
+`check_replacement` was run on the committed B3f catalogue (`origin/art/keeper-pilot-v3` 23667f9, read only):
+- **18 gaps, all missing shipped part IDs:** rear_bob, front_parted, front_swept, front_short, fringe_blunt, fringe_wisps, fringe_curl, ears_elf, nose_angular, mouth_fangs, star_marks, mosswild_collar, celestial_drape, cat_ears, velvet_choker, crescent_piercing, keeper_keepsake and back_prism.
+- **No other gaps.** The 24 shared parts keep their slot, ownership, bases, colour channels and hair-pattern layers. Every palette, slot and hair pattern is present.
+
+Discrepancies to resolve before a swap (none changes Codex's branch):
+1. **Hair structure.** B3f paints each hairstyle as one `rear_hair` part (rear layer at order 10, front at 100). Live saves combine separate `rear_hair`, `front_hair` and `fringe` IDs, and the default Keeper wears `front_parted` and `fringe_wisps`. Either B3f keeps the six front and fringe IDs as painted pieces that fit its hairstyles, or the app adds a coordinated save migration. That migration does not exist yet and needs the developer's approval.
+2. **Dye masks.** B3f layers carry `dye_masks` (HAIR_DYE_INTERFACE.md). This app version does not draw them: they are ignored and the global UV pattern is used. `MoonKeeperPackCheck.unsupported_fields()` now reports them, so a swap cannot assume they work. Implementing them is an additive shader change, after approval.
+3. **Draw order.** B3f puts front glasses, earrings and necklace at 95, under front hair at 100. The pipeline doc's 140/145/150 table predates this. The app accepts any order (§1), so only the documentation needs reconciling.
+4. **Validation hardened.** The catalogue now refuses a layer without `art`, `channel` or `hair_pattern` (the portrait reads all three), and a hair-pattern layer without a colour channel.

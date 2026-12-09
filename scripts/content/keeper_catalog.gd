@@ -70,6 +70,12 @@ func validate() -> PackedStringArray:
 			if item.id in seen: errors.append("Duplicate Keeper definition: " + item.id)
 			seen.append(item.id)
 			for contribution in item.layers:
+				# The portrait reads these on every layer; a pack without them
+				# would validate and then fail while drawing.
+				if not contribution.get("art") is String or not contribution.get("channel") is String or not contribution.get("hair_pattern") is bool:
+					errors.append("Layer lacks art, channel or hair_pattern: " + item.id)
+					continue
+				if contribution.hair_pattern and contribution.channel == "": errors.append("A hair-pattern layer needs a colour channel: " + item.id)
 				if not FileAccess.file_exists(contribution.art): errors.append("Missing Keeper layer: " + contribution.art)
 				if not (contribution.order is int or contribution.order is float) or not is_finite(float(contribution.order)) or contribution.order < 0 or contribution.order > 1024: errors.append("Invalid portrait layer order: " + item.id)
 				if contribution.channel != "" and not data.default_appearance.colors.has(contribution.channel): errors.append("Unknown color channel: " + item.id)

@@ -133,6 +133,22 @@ func run() -> void:
 	check(emblem.size() == 1 and (emblem[0] as TextureRect).texture != null, "A missing layer file draws a visible fallback emblem, not a crash or a hole")
 	missing.queue_free()
 	view.queue_free()
+	# A pack must name every field the portrait reads, and fields this app
+	# does not draw yet are reported rather than silently trusted.
+	check(MoonKeeperPackCheck.unsupported_fields(live).is_empty(), "The live catalogue uses only fields this app draws")
+	var masked: Dictionary = live.duplicate(true)
+	masked.parts[0].layers[0]["dye_masks"] = {"split": "res://split.png"}
+	check(" ".join(MoonKeeperPackCheck.unsupported_fields(masked)).contains("dye_masks (1 layers)"), "Proposed dye masks are reported as not drawn yet")
+	var bare: Dictionary = live.duplicate(true)
+	bare.parts[0].layers[0].erase("hair_pattern")
+	var bare_catalog := MoonKeeperCatalog.new()
+	bare_catalog.data = bare
+	check(" ".join(bare_catalog.validate()).contains("lacks art, channel or hair_pattern"), "A layer without hair_pattern is refused at validation, not at draw time")
+	var loose: Dictionary = live.duplicate(true)
+	loose.parts[0].layers[0].channel = ""
+	loose.parts[0].layers[0].hair_pattern = true
+	bare_catalog.data = loose
+	check(" ".join(bare_catalog.validate()).contains("needs a colour channel"), "A hair-pattern layer without a colour channel is refused")
 	# Exports carry only Keeper art the live catalogue uses.
 	var used := {}
 	for part in live.parts:

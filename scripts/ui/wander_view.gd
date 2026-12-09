@@ -47,7 +47,7 @@ func map() -> void:
 		card.add_child(MoonUI.label(status, 16, Color("bfb0cc")))
 		var feeds := collections_here(item.id)
 		if not feeds.is_empty():
-			var line := MoonUI.label("Colours and looks here for " + ", ".join(feeds), 16, Color("e7a3c0"))
+			var line := MoonUI.label("Colours and looks here for " + MoonUI.names(Array(feeds)), 16, Color("e7a3c0"))
 			line.name = "Feeds_" + item.id
 			card.add_child(line)
 		var buttons := HBoxContainer.new()
@@ -249,7 +249,7 @@ func look(point_id: String) -> void:
 		swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
 		swatch.custom_minimum_size = Vector2(0, 44)
 		box.add_child(swatch)
-		box.add_child(MoonUI.label("Try it on any Keeper in the Atelier, under Colors.", 17, Color("bfb0cc")))
+		box.add_child(MoonUI.label("Try it on any Keeper in the Atelier, under Colours.", 17, Color("bfb0cc")))
 	app.effects.reveal(art)
 
 # The find shown where it was found: a slice of the place's painting with the

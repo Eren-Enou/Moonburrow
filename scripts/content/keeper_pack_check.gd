@@ -144,6 +144,22 @@ static func channels_of(part: Dictionary) -> Array:
 static func patterned(part: Dictionary) -> bool:
 	return part.get("layers", []).any(func(layer: Dictionary) -> bool: return layer.get("hair_pattern", false))
 
+# Layer fields this app version draws. Anything else in a candidate pack (for
+# example the proposed per-hairstyle "dye_masks") is ignored when drawn, so a
+# swap must say so rather than assume it works.
+const LAYER_FIELDS := ["art", "order", "channel", "hair_pattern", "tint", "order_by_base"]
+
+static func unsupported_fields(pack: Dictionary) -> PackedStringArray:
+	var counts := {}
+	for section in ["bases", "parts"]:
+		for item in pack.get(section, []):
+			for layer in item.get("layers", []):
+				for key in layer:
+					if key not in LAYER_FIELDS: counts[key] = int(counts.get(key, 0)) + 1
+	var found := PackedStringArray()
+	for key in counts: found.append("Ignored by this app version: %s (%d layers)" % [key, counts[key]])
+	return found
+
 func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 	var found := PackedStringArray()
 	var bases := {}
