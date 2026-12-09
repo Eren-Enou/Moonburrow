@@ -107,8 +107,21 @@ func keeper(id: String) -> Dictionary:
 func keeper_owned(appearance: Dictionary) -> bool:
 	return keepers.valid_appearance(appearance, state.value.atelier.unlocked)
 
-func save_keeper(id: String, title: String, notes: String, appearance: Dictionary, revision: int = -1) -> Dictionary:
+# Trims identity details and drops empty ones; {} means none.
+static func tidy_identity(identity: Dictionary) -> Dictionary:
+	var kept := {}
+	for key in identity:
+		var text := str(identity[key]).strip_edges()
+		if not text.is_empty(): kept[key] = text
+	return kept
+
+# `identity` (title and pronouns) is optional: null keeps what the Keeper had.
+func save_keeper(id: String, title: String, notes: String, appearance: Dictionary, revision: int = -1, identity: Variant = null) -> Dictionary:
 	if not keeper_owned(appearance): return result(false, "Craft or remove the locked piece before saving. Previewing it is always free.")
+	var details := {}
+	if identity is Dictionary:
+		details = tidy_identity(identity)
+		if not details.is_empty() and not store.valid_identity(details): return result(false, "Keep a title within 40 characters and pronouns within 24, each on one line.")
 	if not store.valid_name(title): return result(false, "Keep your Keeper's name within 40 characters on one line.")
 	if not store.valid_notes(notes): return result(false, "Keep notes within 280 characters and 12 lines.")
 	var candidate := copy_state()
@@ -121,12 +134,16 @@ func save_keeper(id: String, title: String, notes: String, appearance: Dictionar
 		if records.size() >= MoonSaveStore.MAX_KEEPERS: return result(false, "Your sketchbook is full. Remove a sketch to make room.")
 		id = Crypto.new().generate_random_bytes(16).hex_encode()
 		records.append({"id": id, "name": title.strip_edges(), "notes": notes.strip_edges(), "appearance": appearance.duplicate(true), "revision": 1})
+		if not details.is_empty(): records.back()["identity"] = details
 	else:
 		var entry: Dictionary = records[index]
 		if revision >= 0 and int(entry.revision) != revision: return result(false, "This Keeper changed after you opened it. Your sketch is kept; nothing was overwritten.")
 		entry.name = title.strip_edges()
 		entry.notes = notes.strip_edges()
 		entry.appearance = appearance.duplicate(true)
+		if identity is Dictionary:
+			if details.is_empty(): entry.erase("identity")
+			else: entry["identity"] = details
 		entry.revision = int(entry.revision) + 1
 	return commit(candidate, "Tucked into your sketchbook.", id)
 
@@ -134,7 +151,7 @@ func duplicate_keeper(id: String) -> Dictionary:
 	var original := keeper(id)
 	if original.is_empty(): return result(false, "Choose a saved Keeper first.")
 	if not keeper_owned(original.appearance): return result(false, "This Keeper uses a piece you no longer own.")
-	return save_keeper("", str(original.name).left(33) + " (copy)", original.notes, original.appearance)
+	return save_keeper("", str(original.name).left(33) + " (copy)", original.notes, original.appearance, -1, original.get("identity", {}))
 
 func delete_keeper(id: String) -> Dictionary:
 	var candidate := copy_state()

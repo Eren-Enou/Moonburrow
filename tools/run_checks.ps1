@@ -42,6 +42,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/resident_tes
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_portrait_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/native_atelier_fixture_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_sketchbook_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_gallery_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_pilot_v2_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_component_pack_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_ingest_test.gd')

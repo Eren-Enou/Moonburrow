@@ -29,7 +29,9 @@ func previewable(appearance: Variant) -> bool:
 
 func snapshot() -> String:
 	var fields := {"name": value.get("name", ""), "appearance": value.get("appearance", {})}
-	if keeper(): fields.notes = value.get("notes", "")
+	if keeper():
+		fields.notes = value.get("notes", "")
+		fields.identity = MoonAtelier.tidy_identity(value.get("identity", {}))
 	return JSON.stringify(fields, "", true)
 
 func open(id: String = "") -> void:
@@ -39,6 +41,7 @@ func open(id: String = "") -> void:
 	if keeper():
 		value.profile = "keeper"
 		value.notes = design.get("notes", "")
+		value.identity = design.get("identity", {}).duplicate()
 	baseline = snapshot()
 	history.clear()
 
@@ -69,6 +72,10 @@ func recover() -> bool:
 	if not saved is Dictionary or not saved.get("id") is String or not saved.get("name") is String: return false
 	if not domain.store.valid_name(saved.name): return false
 	if keeper() and (saved.get("profile") != "keeper" or not domain.store.valid_notes(saved.get("notes"))): return false
+	if keeper() and saved.has("identity"):
+		if not saved.identity is Dictionary: return false
+		var details := MoonAtelier.tidy_identity(saved.identity)
+		if not details.is_empty() and not domain.store.valid_identity(details): return false
 	if not previewable(saved.get("appearance")): return false
 	var id: String = saved.id
 	var design := record(id)

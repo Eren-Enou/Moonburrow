@@ -19,6 +19,9 @@ var migration_version := 0
 
 const MAX_NAME := 40
 const MAX_NOTES := 280
+# Optional identity details on a Keeper (schema v5): a short title shown under
+# the name, and pronouns. Each is one line; empty ones are not stored.
+const IDENTITY_LIMITS := {"title": 40, "pronouns": 24}
 const MAX_NOTE_LINES := 12
 const MAX_KEEPERS := 64
 
@@ -61,11 +64,23 @@ func valid_notes(text: Variant) -> bool:
 func valid_record_id(id: Variant) -> bool:
 	return id is String and id.length() == 32 and id.is_valid_hex_number(false)
 
+func valid_identity(identity: Variant) -> bool:
+	if not identity is Dictionary or identity.is_empty(): return false
+	for key in identity:
+		if not IDENTITY_LIMITS.has(key): return false
+		var text: Variant = identity[key]
+		if not text is String or text.is_empty() or text != text.strip_edges(): return false
+		if text.length() > int(IDENTITY_LIMITS[key]) or text.contains("
+") or text.contains(""): return false
+	return true
+
 func valid_keeper(record: Variant, entitlements: Array, version: int = MoonState.VERSION) -> bool:
 	if not record is Dictionary or not valid_record_id(record.get("id")): return false
 	# Makeup arrived with schema v5; an older document never carries it.
 	if version < 5 and record.get("appearance") is Dictionary and record.appearance.has("cosmetics"): return false
 	if not valid_name(record.get("name")) or not valid_notes(record.get("notes")): return false
+	# Identity details arrived with schema v5 too, and are optional.
+	if record.has("identity") and (version < 5 or not valid_identity(record.identity)): return false
 	if not whole(record.get("revision")) or record.revision < 1: return false
 	return keepers.valid_appearance(record.get("appearance"), entitlements)
 
