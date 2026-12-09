@@ -128,6 +128,11 @@ func wander_if_new() -> void:
 	if int(app.state.value.tutorial) < 6: return
 	for place in app.wandering.data.locations:
 		if not app.wandering.open(place.id): continue
+		# A curious player follows a secret's clue about the burrow's light.
+		for entry in place.points:
+			if entry.has("after_light") and not app.wandering.found(entry.id) and app.wandering.requirements(entry).all(func(id: String) -> bool: return app.wandering.found(id)) and app.state.value.get("atmosphere", "") != entry.after_light:
+				navigate("Decor")
+				tap(app.choose_atmosphere.bind(entry.after_light))
 		var waiting: Array = app.wandering.visible_points(place.id).filter(func(e): return not app.wandering.found(e.id))
 		if waiting.is_empty(): continue
 		navigate("Wander")

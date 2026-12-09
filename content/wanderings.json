@@ -2,6 +2,9 @@
   "version": 1,
   "provenance": "wanderings-v1 · authored text; scenes reuse painted environments (functional until dedicated location paintings exist)",
   "palettes": {
+    "lamplight": {"name": "Lamplight", "rgba": [0.95, 0.74, 0.42, 1.0], "skin": false},
+    "frog_choir": {"name": "Frog-choir blue", "rgba": [0.22, 0.42, 0.52, 1.0], "skin": false},
+    "otherside": {"name": "Otherside", "rgba": [0.36, 0.38, 0.55, 1.0], "skin": false},
     "hearth_amber": {"name": "Hearth amber", "rgba": [0.86, 0.55, 0.25, 1.0], "skin": false},
     "gilded": {"name": "Gilded", "rgba": [0.83, 0.68, 0.33, 1.0], "skin": false},
     "fern_shadow": {"name": "Fern shadow", "rgba": [0.29, 0.42, 0.30, 1.0], "skin": false},
@@ -78,7 +81,11 @@
          "reward": {"note": "button_sweeping"}},
         {"id": "meadow_story", "name": "A thimble lantern", "at": [200, 190], "icon": "res://assets/decorations/cozy_lantern-painted-v1.png", "finale": true,
          "text": "Under the roots, half-buried, a lantern no bigger than a thimble. It is still warm. Someone kept this island before you, and left a light on for whoever came next.",
-         "reward": {"dust": 20}}
+         "reward": {"dust": 20}},
+        {"id": "meadow_arrow", "name": "The third arrow", "at": [300, 420], "icon": "res://assets/ingredients/botanical_2-painted-v1.png", "secret": true, "after": "ruins_story",
+         "hint": "The nibbled third arrow on the signpost still points nowhere in particular. Perhaps the old names at the ruins would explain it.",
+         "text": "Beside the nibbled question-mark arrow, someone has carved, very small: “Here.” It has taken you a while, but you know now what the signpost was asking.",
+         "reward": {"palette": "lamplight", "dust": 10}}
       ]
     },
     {
@@ -115,6 +122,10 @@
          "reward": {"note": "hex_scorch"}},
         {"id": "ruins_story", "name": "Names in the stone", "at": [300, 330], "icon": "res://assets/decorations/spellbook_stack-painted-v1.png", "finale": true,
          "text": "Low on the last pillar, carved small, a list of names. Some are written in a careful hand; some are paw prints. The final line has been left blank, as if it were waiting.",
+         "reward": {"dust": 20}},
+        {"id": "ruins_candles_lit", "name": "Candles that answer", "at": [130, 210], "icon": "res://assets/decorations/skull_candle-painted-v1.png", "secret": true, "after": "ruins_candles", "after_light": "candlelit",
+         "hint": "The candle stubs here look as though they are waiting for something. Somewhere warmer, perhaps. Somewhere candlelit.",
+         "text": "With the burrow candlelit, every stub here has lit itself as well. In the glow you can read a line carved above them that you missed before: “Kept by many. Lit by all.”",
          "reward": {"dust": 20}}
       ]
     },
@@ -150,7 +161,11 @@
          "reward": {"ingredients": {"botanical_3": 1}}},
         {"id": "moss_story", "name": "A tended path", "at": [100, 170], "icon": "res://assets/decorations/star_lantern-painted-v1.png", "finale": true,
          "text": "Deep in the grove the moss was trimmed into a path, long ago, by someone patient. It winds in a slow circle and brings you back to where you began. That, you suspect, was the point.",
-         "reward": {"dust": 20}}
+         "reward": {"dust": 20}},
+        {"id": "moss_choir", "name": "The frog choir", "at": [310, 340], "icon": "res://assets/decorations/hanging_ivy-painted-v1.png", "secret": true, "after": "moss_frogs", "after_light": "deep_night",
+         "hint": "The frog-lights keep glancing toward the burrow, as if waiting for it to go blue and hushed for the night.",
+         "text": "The frog-lights have turned deep blue to match the burrow, and they are singing: one low note each, passed slowly round a circle exactly the shape of the tended path.",
+         "reward": {"palette": "frog_choir"}}
       ]
     },
     {
@@ -185,7 +200,11 @@
          "reward": {"note": "wisp_door"}},
         {"id": "water_story", "name": "Two reflections", "at": [280, 130], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png", "finale": true,
          "text": "In the still water, for one moment, there are two reflections: yours, and someone in an old cloak, waving. Then there is only yours, waving back.",
-         "reward": {"dust": 20}}
+         "reward": {"dust": 20}},
+        {"id": "water_otherside", "name": "The other side of the door", "at": [90, 340], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png", "secret": true, "after": ["water_door", "moss_log"],
+         "hint": "The door in the reeds is still closed. Wisp would know how to go through it. Wisp leaves clues in books, too.",
+         "text": "You open Wisp's door in the reeds and step through. It is the same shallows on the other side, only the moon is a little closer, and someone has hung a lantern on a post, just in case.",
+         "reward": {"palette": "otherside"}}
       ]
     },
     {
@@ -219,7 +238,11 @@
          "reward": {"ingredients": {"botanical_4": 1}}},
         {"id": "star_story", "name": "The last page", "at": [110, 130], "icon": "res://assets/decorations/star_garland-painted-v1.png", "finale": true,
          "text": "Pinned beneath a fallen star, a page in faded ink: “To whoever finds this — they will come home if you call them kindly. Keep the lights on.” It is signed with a small crescent moon.",
-         "reward": {"dust": 20}}
+         "reward": {"dust": 20}},
+        {"id": "star_second_stone", "name": "A second watch-stone", "at": [390, 360], "icon": "res://assets/ingredients/mineral_1-painted-v1.png", "secret": true, "after": "water_story",
+         "hint": "Something about the watch-stone suggests that someone else used to keep watch here too. The still water might remember them.",
+         "text": "Beside the watch-stone is another, smaller one, worn smooth by somebody who sat here often. From it you can see the burrow's window, and the light you left on.",
+         "reward": {"dust": 25}}
       ]
     }
   ]

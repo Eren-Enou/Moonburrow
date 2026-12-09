@@ -59,12 +59,14 @@ func domain_checks() -> void:
 	# Every point is reachable once every friend lives in the burrow.
 	state.value.familiars = catalog.section("familiars").map(func(f: Dictionary) -> String: return f.id)
 	var all := 0
-	for item in wander.data.locations:
-		for entry in item.points:
-			all += 1
-			if not wander.found(entry.id):
-				if not wander.visible(entry.id): wander.investigate(entry.get("after", ""))
-				wander.investigate(entry.id)
+	for item in wander.data.locations: all += item.points.size()
+	# Keep wandering until nothing new appears; a secret may ask for a light.
+	for sweep in 8:
+		for item in wander.data.locations:
+			for entry in item.points:
+				if wander.found(entry.id): continue
+				if entry.has("after_light"): state.value["atmosphere"] = entry.after_light
+				if wander.visible(entry.id): wander.investigate(entry.id)
 	check(state.value.wander.found.size() == all, "Every discovery is reachable with every friend home")
 	var from_finds: Array = []
 	for item in wander.data.locations:

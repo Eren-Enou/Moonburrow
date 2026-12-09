@@ -79,10 +79,15 @@ func show_story() -> void:
 	for entry in pages:
 		box.add_child(MoonUI.label(str(entry.name), 23, MoonUI.GOLD))
 		var page := MoonUI.label(str(entry.text), 20)
-		page.name = "StoryPage"
+		page.name = "StoryPage_" + str(entry.id)
 		box.add_child(page)
 	if pages.size() < domain.story_total():
 		box.add_child(MoonUI.label("%d more %s, one in each place you have yet to know by heart." % [domain.story_total() - pages.size(), "page waits" if domain.story_total() - pages.size() == 1 else "pages wait"], 17, Color("bfb0cc")))
+	else:
+		# The story closes by handing the blank line to the player.
+		var ending := MoonUI.label("You think of the last line in the stone at the ruins, the one left blank. You know now who it was left for. The lights are on. The island is kept.", 20, MoonUI.GOLD)
+		ending.name = "StoryEnding"
+		box.add_child(ending)
 
 func visit(id: String) -> void:
 	if not domain.open(id): return
@@ -128,8 +133,16 @@ func scene() -> void:
 		stage.add_child(friend)
 		index += 1
 	var hidden: int = count.y - domain.visible_points(place).size()
+	var clue := domain.secret_hint(place)
+	if not clue.is_empty():
+		# The secret's own clue, so it can be worked out rather than stumbled on.
+		var hint := MoonUI.label("✧ " + clue, 17, Color("e7a3c0"))
+		hint.name = "SecretHint"
+		app.content.add_child(hint)
+		hidden -= 1
 	if hidden > 0:
 		app.content.add_child(MoonUI.label("%d more %s here, waiting for the right friend or the right moment." % [hidden, "secret" if hidden == 1 else "secrets"], 17, Color("bfb0cc")))
+	remembered_colours(item)
 	var back := MoonUI.button("Back to the map", app.show_page.bind("Wander"))
 	back.name = "BackToMap"
 	app.content.add_child(back)
@@ -137,6 +150,32 @@ func scene() -> void:
 		var forage := MoonUI.button("Forage & merge here", app.show_page.bind("Forage"))
 		forage.name = "ForageFromPlace"
 		app.content.add_child(forage)
+
+# The colours this place has given the Keeper, as swatches, with a way to the
+# Atelier: what you found here becomes something to wear.
+func remembered_colours(item: Dictionary) -> void:
+	var colours: Array = []
+	for entry in item.points:
+		var palette: String = entry.get("reward", {}).get("palette", "")
+		if not palette.is_empty() and domain.found(entry.id): colours.append(palette)
+	if colours.is_empty(): return
+	var card := MoonUI.card(app.content)
+	card.name = "RememberedColours"
+	card.add_child(MoonUI.label("Colours remembered here", 20, MoonUI.GOLD))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	card.add_child(row)
+	for palette in colours:
+		var rgba: Array = domain.data.palettes[palette].rgba
+		var swatch := ColorRect.new()
+		swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
+		swatch.custom_minimum_size = Vector2(44, 44)
+		swatch.tooltip_text = domain.data.palettes[palette].name
+		row.add_child(swatch)
+	card.add_child(MoonUI.label(", ".join(colours.map(func(id: String) -> String: return str(domain.data.palettes[id].name))), 16, Color("d8cce4")))
+	var dress := MoonUI.button("Dress a Keeper in them", app.show_page.bind("Atelier"))
+	dress.name = "DressInPlace"
+	card.add_child(dress)
 
 # A place may show only a region of a shared painting (source pixels), so
 # places that reuse an environment still read as different views.

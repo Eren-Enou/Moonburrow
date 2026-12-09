@@ -15,6 +15,8 @@ var turns := {}
 # Context lines already said this session (the light, a finished place),
 # so a reaction is noticed once rather than repeated on every tap.
 var said := {}
+# The welcome-home greeting is offered once per session; never saved.
+var welcomed := false
 
 static func shared_data() -> Dictionary:
 	if shared.is_empty():
@@ -79,7 +81,65 @@ func context_lines(id: String) -> Array:
 	var light: String = state.value.get("atmosphere", MoonSanctuary.shared_data().default)
 	if entry.get("lights", {}).has(light): lines.append(entry.lights[light])
 	if place_explored(str(entry.get("place", ""))): lines.append(entry.get("explored", ""))
+	# Treasures placed in the burrow right now, finds made anywhere, and
+	# friends who also live here. Each is said once per session.
+	var placed: Array = state.value.placements.values()
+	for decor_id in entry.get("decor", {}):
+		if decor_id in placed: lines.append(entry.decor[decor_id])
+	for point_id in entry.get("finds", {}):
+		if point_id in state.value.wander.found: lines.append(entry.finds[point_id])
+	for friend in entry.get("friends", {}):
+		if friend in state.value.familiars: lines.append(entry.friends[friend])
 	return lines.filter(func(line: String) -> bool: return not line.is_empty())
+
+# What the household has done that is worth noticing on coming home.
+func accomplished(kind: String) -> bool:
+	match kind:
+		"story_complete":
+			var pages := 0
+			var total := 0
+			for place in MoonWandering.shared_data().locations:
+				for point in place.points:
+					if point.get("finale", false):
+						total += 1
+						if point.id in state.value.wander.found: pages += 1
+			return total > 0 and pages == total
+		"all_friends": return state.value.familiars.size() >= catalog.section("familiars").size()
+		"projects_five": return state.value.get("journal", {}).get("done", []).size() >= 5
+		"keepers_three": return state.value.atelier.get("keeper_designs", []).size() >= 3
+		"treats_four": return catalog.section("familiars").filter(func(familiar: Dictionary) -> bool: return treat_known(familiar.id)).size() >= 4
+		"finds_fifteen": return state.value.wander.found.size() >= 15
+	return false
+
+# A welcome-home line, once per session, from a friend who lives here: one
+# that notices something the household has done if there is anything, or
+# otherwise that friend's own greeting. Session variation, nothing saved.
+func welcome(rng: RandomNumberGenerator = null) -> Dictionary:
+	if welcomed or state.value.familiars.is_empty(): return {}
+	welcomed = true
+	var choices: Array = data.get("welcomes", []).filter(func(item: Dictionary) -> bool: return item.familiar in state.value.familiars and accomplished(item.when))
+	if choices.is_empty():
+		for id in state.value.familiars:
+			if not str(profile(id).get("welcome", "")).is_empty(): choices.append({"familiar": id, "text": profile(id).welcome})
+	if choices.is_empty(): return {}
+	var pick := rng.randi_range(0, choices.size() - 1) if rng != null else randi() % choices.size()
+	return {"familiar": choices[pick].familiar, "text": choices[pick].text}
+
+# Something a friend says unprompted while you linger at Home: a context line
+# not yet said this session, or else one of their everyday lines. It never
+# reveals a note or changes anything; tapping them is still how you learn.
+func ambient(id: String) -> String:
+	var entry := profile(id)
+	if entry.is_empty(): return ""
+	for line in context_lines(id):
+		var key: String = id + ":" + str(line)
+		if not said.has(key):
+			said[key] = true
+			return line
+	var lines: Array = entry.idle
+	var turn := int(turns.get(id, 0))
+	turns[id] = turn + 1
+	return str(lines[turn % lines.size()])
 
 func place_explored(location_id: String) -> bool:
 	for place in MoonWandering.shared_data().locations:
@@ -134,8 +194,17 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		var treat: Dictionary = entry.get("treat", {})
 		var story := wandering.note(str(treat.get("note", "")))
 		if story.is_empty() or story.familiar != familiar.id or str(treat.get("line", "")).is_empty(): errors.append("Treat story missing or not theirs: " + familiar.id)
-		for key in ["explored", "treat_again"]:
+		for key in ["explored", "treat_again", "welcome"]:
 			if str(entry.get(key, "")).is_empty(): errors.append("Missing %s line: %s" % [key, familiar.id])
+		for decor_id in entry.get("decor", {}):
+			if cat.find_entry("decorations", decor_id).is_empty(): errors.append("Unknown treasure in %s's lines: %s" % [familiar.id, decor_id])
+		for point_id in entry.get("finds", {}):
+			if wandering.point(point_id).is_empty(): errors.append("Unknown find in %s's lines: %s" % [familiar.id, point_id])
+		for friend in entry.get("friends", {}):
+			if friend == familiar.id or cat.find_entry("familiars", friend).is_empty(): errors.append("Unknown friend in %s's lines: %s" % [familiar.id, friend])
+	for item in data.get("welcomes", []):
+		if cat.find_entry("familiars", str(item.get("familiar", ""))).is_empty() or str(item.get("text", "")).is_empty(): errors.append("Welcome without a familiar or text")
+		if item.get("when", "") not in ["story_complete", "all_friends", "projects_five", "keepers_three", "treats_four", "finds_fifteen"]: errors.append("Unknown welcome condition: " + str(item.get("when", "")))
 	for id in data.familiars:
 		if cat.find_entry("familiars", id).is_empty(): errors.append("Companionship for unknown familiar: " + id)
 	return errors

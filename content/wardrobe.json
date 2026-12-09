@@ -5,13 +5,13 @@
   "outfit_channels": ["cloth_primary", "lip"],
   "collections": [
     {"id": "velvet_reverie", "name": "Velvet Reverie", "blurb": "Rose, charcoal, lace and velvet.", "decor": "Gothic", "palettes": ["velvet_rose", "rose_quartz", "amethyst"], "atmospheres": ["violet_hour"]},
-    {"id": "mosswild_grove", "name": "Mosswild Grove", "blurb": "Moss, mushrooms and frog-light.", "decor": "Woodland", "palettes": ["frog_glow", "lichen", "fern_shadow"], "atmospheres": []},
+    {"id": "mosswild_grove", "name": "Mosswild Grove", "blurb": "Moss, mushrooms and frog-light.", "decor": "Woodland", "palettes": ["frog_choir", "frog_glow", "lichen", "fern_shadow"], "atmospheres": []},
     {"id": "astral_reverie", "name": "Astral Reverie", "blurb": "Moonlight, star-glass and quiet skies.", "decor": "Midnight", "palettes": ["starglass", "astral", "moonstone"], "atmospheres": ["moonlit", "deep_night"]},
-    {"id": "hollowveil", "name": "Hollowveil", "blurb": "Friendly spells, ink and moth-wings.", "decor": "Arcane", "palettes": ["midnight_ink", "dusk_violet"], "atmospheres": []},
+    {"id": "hollowveil", "name": "Hollowveil", "blurb": "Friendly spells, ink and moth-wings.", "decor": "Arcane", "palettes": ["otherside", "midnight_ink", "dusk_violet"], "atmospheres": []},
     {"id": "dreamtide_carnival", "name": "Dreamtide Carnival", "blurb": "Ribbons, clouds and pastel stars.", "decor": "Dream", "palettes": ["lavender_frost", "pearl"], "atmospheres": ["rose_dawn"]},
     {"id": "neon_menagerie", "name": "Neon Menagerie", "blurb": "Glowing teal, comet-blue and aurora green.", "decor": "", "palettes": ["aurora", "tidepool", "sea_glass", "comet"], "atmospheres": ["sea_glass", "aurora"]},
     {"id": "patchwork_atelier", "name": "Patchwork Atelier", "blurb": "Ink, thread, gold leaf and warm wood.", "decor": "", "palettes": ["hearth_amber", "gilded"], "atmospheres": []},
-    {"id": "hearth", "name": "Hearth", "blurb": "Wool, lanterns and something baking.", "decor": "Hearth", "palettes": ["candlelight"], "atmospheres": ["candlelit", "lantern_festival"]}
+    {"id": "hearth", "name": "Hearth", "blurb": "Wool, lanterns and something baking.", "decor": "Hearth", "palettes": ["lamplight", "candlelight"], "atmospheres": ["candlelit", "lantern_festival"]}
   ],
   "looks": [
     {"id": "hearthside", "name": "Hearthside", "collection": "hearth", "source": {"starter": true},

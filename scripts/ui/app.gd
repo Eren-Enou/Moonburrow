@@ -392,6 +392,7 @@ func home() -> void:
 			original.ignore_texture_size = true
 			original.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 			rabbit = original
+			rabbit.name = "Familiar_" + id
 			rabbit.pressed.connect(interact.bind(id, rabbit))
 		else:
 			rabbit = Button.new()
@@ -447,6 +448,7 @@ func home() -> void:
 			shimmer.tween_property(star, "modulate:a", 0.2, 2.0).set_trans(Tween.TRANS_SINE)
 			shimmer.tween_property(star, "modulate:a", 0.9, 2.0).set_trans(Tween.TRANS_SINE)
 	sanctuary_view.apply_atmosphere(room)
+	home_life(room)
 	var next := next_familiar()
 	if not next.is_empty():
 		var card := MoonUI.card(content)
@@ -1044,6 +1046,43 @@ func focus_decoration(id: String) -> void:
 	var card := content.find_child("Decor_" + id, true, false) as Control
 	if card:
 		scroll.ensure_control_visible(card.get_parent())
+
+# The household notices you: once per session a friend welcomes you home,
+# and while you linger, now and then someone says something unprompted. Only
+# words: nothing is saved, owed or revealed, and nothing waits on the player.
+const AMBIENT_SECONDS := 28.0
+const AMBIENT_PER_VISIT := 3
+
+func home_life(room: Control) -> void:
+	var greeting := companions.welcome()
+	if not greeting.is_empty() and room.get_node_or_null("Familiar_" + str(greeting.familiar)) != null:
+		# After the room has been laid out, so the bubble sits above them.
+		get_tree().create_timer(0.6).timeout.connect(say_welcome.bind(str(greeting.familiar), str(greeting.text)))
+	var ticker := Timer.new()
+	ticker.name = "AmbientLife"
+	ticker.wait_time = AMBIENT_SECONDS
+	ticker.set_meta("remaining", AMBIENT_PER_VISIT)
+	room.add_child(ticker)
+	ticker.timeout.connect(ambient_line.bind(room, ticker))
+	ticker.start()
+
+# Looked up when the moment comes: the player may already have moved on.
+func say_welcome(familiar_id: String, text: String) -> void:
+	if page != "Home" or is_instance_valid(overlay): return
+	var room := content.get_node_or_null("Room") as Control
+	var greeter := room.get_node_or_null("Familiar_" + familiar_id) as Control if room != null else null
+	if greeter != null: speech_bubble(greeter, text)
+
+func ambient_line(room: Control, ticker: Timer) -> void:
+	var remaining := int(ticker.get_meta("remaining", 0))
+	if remaining <= 0 or page != "Home" or is_instance_valid(overlay) or room.get_node_or_null("SpeechBubble") != null: return
+	var present: Array = room.get_children().filter(func(node: Node) -> bool: return str(node.name).begins_with("Familiar_"))
+	if present.is_empty(): return
+	var friend := present[randi() % present.size()] as Control
+	var line := companions.ambient(str(friend.name).trim_prefix("Familiar_"))
+	if line.is_empty(): return
+	ticker.set_meta("remaining", remaining - 1)
+	speech_bubble(friend, line)
 
 func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)

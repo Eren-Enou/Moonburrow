@@ -67,13 +67,31 @@ func unlock_hint(location_id: String) -> String:
 func visible(point_id: String) -> bool:
 	var entry := point(point_id)
 	if entry.is_empty() or not open(location_of(point_id).id): return false
-	if entry.has("after") and entry.after not in record().found: return false
+	# A find stays where it was found, whatever the light is now.
+	if found(point_id): return true
+	for before in requirements(entry):
+		if before not in record().found: return false
 	if entry.has("after_familiar") and entry.after_familiar not in state.value.familiars: return false
-	# A place's finale waits until everything else there has been found.
+	# A secret may also wait for a particular light in the burrow.
+	if entry.has("after_light") and state.value.get("atmosphere", "") != entry.after_light: return false
+	# A place's finale waits until everything else there (but its optional
+	# secret) has been found.
 	if entry.get("finale", false):
 		for other in location_of(point_id).points:
-			if other.id != point_id and other.id not in record().found: return false
+			if other.id != point_id and not other.get("secret", false) and other.id not in record().found: return false
 	return true
+
+# The finds that must come first: one id, or several (all of them).
+func requirements(entry: Dictionary) -> Array:
+	var before: Variant = entry.get("after", [])
+	return [before] if before is String else before
+
+# The clue for this place's secret while it is still hidden, so a secret can
+# always be worked out from the world rather than stumbled on.
+func secret_hint(location_id: String) -> String:
+	for entry in location(location_id).points:
+		if entry.get("secret", false) and not found(entry.id) and not visible(entry.id): return str(entry.get("hint", ""))
+	return ""
 
 # The island's story: one page per place, found as each place's finale.
 func story_pages() -> Array:
@@ -160,9 +178,21 @@ func validate(cat: MoonCatalog) -> PackedStringArray:
 			if reward.has("note") and note(reward.note).is_empty(): errors.append("Unknown note reward: " + entry.id)
 			if reward.has("opens") and reward.opens not in location_ids: errors.append("Unknown opened place: " + entry.id)
 			if entry.has("after_familiar") and cat.find_entry("familiars", entry.after_familiar).is_empty(): errors.append("Unknown familiar gate: " + entry.id)
+			if entry.get("secret", false):
+				if str(entry.get("hint", "")).is_empty(): errors.append("A secret needs a clue: " + entry.id)
+				if entry.get("finale", false): errors.append("A finale cannot be a secret: " + entry.id)
+				if item.points.filter(func(other: Dictionary) -> bool: return other.get("secret", false)).size() != 1: errors.append("A place has at most one secret: " + entry.id)
+			if entry.has("after_light"):
+				if not entry.get("secret", false): errors.append("Only secrets wait for a light: " + entry.id)
+				if MoonSanctuary.new(MoonState.new()).atmosphere(str(entry.after_light)).has("project"): errors.append("A secret's light must be free to choose: " + entry.id)
+				if MoonSanctuary.new(MoonState.new()).atmosphere(str(entry.after_light)).is_empty(): errors.append("Unknown light: " + entry.id)
+			for other in item.points:
+				if other.id != entry.id and Vector2(entry.at[0], entry.at[1]).distance_to(Vector2(other.at[0], other.at[1])) < 80.0: errors.append("Glimmers overlap: %s/%s" % [entry.id, other.id])
 	for item in data.locations:
 		for entry in item.points:
-			if entry.has("after") and (entry.after not in ids or location_of(entry.after).id != item.id): errors.append("Bad sequence: " + entry.id)
+			for before in requirements(entry):
+				# Only secrets may refer to finds in other places.
+				if before not in ids or (location_of(before).id != item.id and not entry.get("secret", false)): errors.append("Bad sequence: " + entry.id)
 	for item in data.notes:
 		if cat.find_entry("familiars", item.familiar).is_empty(): errors.append("Note for unknown familiar: " + item.id)
 	for id in data.palettes:
