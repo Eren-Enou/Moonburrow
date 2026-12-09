@@ -6,7 +6,7 @@ spec=importlib.util.spec_from_file_location('b',HERE/'build_styles.py');b=import
 p=b.p
 def main():
  paths=[p.path(e['file'])for e in p.read(HERE/'manifest.json')['files']]
- paths += [HERE/x for x in ['catalog.json','cosmetics-library.json','manifest.json','fit-recipes.json','random-recipe.json']]
+ paths += [HERE/x for x in ['catalog.json','cosmetics-library.json','manifest.json','fit-recipes.json','random-recipe.json','lip-mask-recipes.json']]
  before={x:p.io.sha(x)for x in paths}
  subprocess.run([sys.executable,str(HERE/'build_styles.py')],cwd=p.ROOT,check=True)
  changed=[p.res(x)for x,h in before.items()if p.io.sha(x)!=h]

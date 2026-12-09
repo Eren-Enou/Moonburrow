@@ -5571,6 +5571,177 @@
       "prompt_id": "b3h_wispy",
       "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
       "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_pigment_coverage.png",
+      "sha256": "3b94261b67ba41de5cffa2e8f14188491deb931491babf672a29a05abaa7e1a8",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_beam_b3_pigment_coverage.png",
+      "sha256": "930fa50ae0456465b5768d157ea3cd88539c84b350109780dd9632d2f58abb5c",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_pigment_coverage.png",
+      "sha256": "53826c957fe177bb1111f2076b85ae2de9923d144f872f8a4c76617c8a1f3e6b",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smirk_pigment_coverage.png",
+      "sha256": "1d897bf08aa48a8591d9e06d43418b3737b9912f65ba7a54a972c9a2edc7cdc9",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_fuller_exp_pigment_coverage.png",
+      "sha256": "29d68de74b97053ed10fddcdf25554ccb79a38a92c323de587058dde189c27f7",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_fuller_exp_pigment_coverage.png",
+      "sha256": "950486f62141581fca8beb9e7e5b72c9d41824525e12a08a9e59953baa1955c6",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_cupid_b3g_pigment_coverage.png",
+      "sha256": "774b33544a06cdcc0b927c3ea8f205bf48b467cd854190d49997cc77c7aab72a",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_plush_b3g_pigment_coverage.png",
+      "sha256": "d7682f92c6fb2ae2c3af990e485c2c662183b3d59d75b7a160ff590bb32d86e0",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_asymmetric_b3g_pigment_coverage.png",
+      "sha256": "b435077f0fad4e95857e260d55249804c2e41c82c1b4b1f23ea6ac8eb5bb218e",
+      "parts": [],
+      "role": "color",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b3_round",
+        "keeper_bust_b3f_heart",
+        "keeper_bust_b3f_tapered"
+      ],
+      "version": "b3h-distinct-styles-v1",
+      "source": "Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+      "review": "candidate"
     }
   ]
 }

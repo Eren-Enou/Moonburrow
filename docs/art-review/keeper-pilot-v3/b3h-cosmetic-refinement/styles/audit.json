@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checks": 2812,
+  "checks": 2866,
   "failures": [],
   "contact_metrics": [
     {
@@ -1390,6 +1390,53 @@
       "coverage": 1.0
     }
   ],
-  "source_layers": 277,
+  "lip_mask_metrics": [
+    {
+      "mouth": "mouth_smile",
+      "coverage_pixels_increased": 847,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_beam_b3",
+      "coverage_pixels_increased": 1335,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_calm",
+      "coverage_pixels_increased": 1104,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_smirk",
+      "coverage_pixels_increased": 852,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_smile_fuller_exp",
+      "coverage_pixels_increased": 1584,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_calm_fuller_exp",
+      "coverage_pixels_increased": 2021,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_cupid_b3g",
+      "coverage_pixels_increased": 6592,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_plush_b3g",
+      "coverage_pixels_increased": 4978,
+      "original_file_unchanged": true
+    },
+    {
+      "mouth": "mouth_asymmetric_b3g",
+      "coverage_pixels_increased": 4200,
+      "original_file_unchanged": true
+    }
+  ],
+  "source_layers": 286,
   "scope": "Numerical source/geometry preservation. Inspect full unfiltered artwork separately; not artistic approval."
 }

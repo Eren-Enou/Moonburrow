@@ -21,6 +21,7 @@ def main():
   assert result.returncode==0 and 'SCRIPT ERROR'not in result.stdout+result.stderr,(result.stdout+result.stderr)[-5000:]
   if step==0:
    for folder in sorted({x.parent for x in(p.ROOT/'assets/keepers/pilot-v3/b3h-cosmetics/styles').rglob('*.png')}):subprocess.run([sys.executable,'tools/set_import_cap.py',str(folder)],cwd=p.ROOT,capture_output=True,text=True,check=True)
+   subprocess.run([sys.executable,str(HERE/'configure_imports.py')],cwd=p.ROOT,check=True)
  before=inputs();c=p.read(HERE/'catalog.json');outcomes=godot('res://tests/keeper_component_pack_test.gd',[p.res(HERE/'catalog.json')]);outcomes+=godot(p.res(HERE/'contract_test.gd'),[p.res(HERE/'catalog.json')])
  temp=p.ROOT/'.tools/art-work/v3/b3h/styles-render.json'
  def capture(looks,name,scale,cols,mode,imported=False):

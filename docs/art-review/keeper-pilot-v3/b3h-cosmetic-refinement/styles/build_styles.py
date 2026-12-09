@@ -84,7 +84,22 @@ def main():
  library['blush']['styles']=[{'id':'blush_soft_b3h','name':'Soft blush','art':old['blush_soft_b3h']['layers'][0]['art']}]
  # One material treatment uses each actual mouth's own value/coverage, not a
  # lipstick silhouette designed for one face. Color and amount are independent.
- library['lipstick']['styles']=[{'id':'lip_pigment_b3h','name':'Lip pigment','masks':{x['id']:x['layers'][0]['art'] for x in c['parts'] if x['slot']=='mouth'}}]
+ mouth_masks={};lip_recipes=[]
+ for obj in c['parts']:
+  if obj['slot']!='mouth':continue
+  original=obj['layers'][0]['art'];mouth_masks[obj['id']]=original
+  if obj['id'].endswith('_polished_b3h'):continue
+  im=Image.open(p.path(original)).convert('RGBA');a=np.array(im)
+  # Legacy crease alpha contains tiny isolated holes which expose pale face
+  # pixels under dark lipstick. Close only <=4px gaps in the cosmetic mask;
+  # originals and makeup-off pixels stay intact. A dark source-value fill
+  # preserves the closed-mouth crease rather than creating a bright flat lip.
+  alpha=im.getchannel('A');closed=alpha.filter(p.ImageFilter.MaxFilter(5)).filter(p.ImageFilter.MinFilter(5))
+  new_alpha=np.maximum(a[:,:,3],np.asarray(closed));filled=(a[:,:,3]<32)&(new_alpha>a[:,:,3])
+  a[filled,:3]=58;a[:,:,3]=new_alpha
+  layer=p.layer(Image.fromarray(a),'lipstick',obj['id']+'_pigment_coverage',84.5,'',prompt='none')
+  mouth_masks[obj['id']]=layer['art'];lip_recipes.append({'mouth':obj['id'],'source':original,'sha256':fit.sha(p.path(original)),'output':layer['art'],'method':'alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value','pixels_filled':int(filled.sum()),'original_mouth_changed':False})
+ library['lipstick']['styles']=[{'id':'lip_pigment_b3h','name':'Lip pigment','masks':mouth_masks}]
  c['cosmetics']=library;c['manifest']=p.res(HERE/'manifest.json');c['provenance']='b3h-bounded-styles-review-only'
  off=copy.deepcopy(c['polish_looks'][3]['appearance'])
  for slot in ['makeup_liner','makeup_shadow','makeup_lashes','makeup_blush']:off['parts'].pop(slot,None)
@@ -150,6 +165,7 @@ def main():
  entries=copy.deepcopy(p.read(PARENT/'polish/manifest.json')['files'])
  for e in p.io.FILES.values():e.update(version='b3h-distinct-styles-v1',source='Original generated cosmetic pigment; geometry-aware contact mapping; no eye/head regeneration');entries.append(e)
  p.dump(HERE/'catalog.json',c);p.dump(HERE/'cosmetics-library.json',{'cosmetics':library});p.dump(HERE/'manifest.json',{'files':entries});p.dump(HERE/'fit-recipes.json',{'records':records})
+ p.dump(HERE/'lip-mask-recipes.json',{'records':lip_recipes,'policy':'Cosmetic-only coverage refinement; all source mouth art and makeup-off behavior preserved. Three matte B3h mouths reuse their source mask directly.'})
  p.dump(HERE/'random-recipe.json',{'seed':20261209,'count':24,'valid_draws_rejected_for_beauty':0,'inventory':inventories,'policy':'All generated looks retained. Historical B3g material versions are not separate forms in the random inventory; refined additions are used instead. All original definitions remain available.'})
  assert all(fit.sha(p.ROOT/f)==digest for f,digest in protected.items())
  p.dump(HERE/'preservation.json',{'passed':True,'files':len(protected),'sha256':protected})

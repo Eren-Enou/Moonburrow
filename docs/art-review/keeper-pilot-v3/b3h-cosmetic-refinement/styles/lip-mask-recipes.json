@@ -1,0 +1,86 @@
+{
+  "records": [
+    {
+      "mouth": "mouth_smile",
+      "source": "res://assets/keepers/pilot-v3/production-v1/mouth/mouth_smile_lip.png",
+      "sha256": "e3287e7206ef92bb78f33ea50ae3a8f0586e4b4de3b5eb6d6399f8fd91a06cb4",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 40,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_beam_b3",
+      "source": "res://assets/keepers/pilot-v3/production-v1/mouth/mouth_beam_b3_lip.png",
+      "sha256": "7d8d78c0670dcf23b0849d867e09b185f1680e411df6c91e2d3cf37b6e550c24",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_beam_b3_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 323,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_calm",
+      "source": "res://assets/keepers/pilot-v3/production-v1/mouth/mouth_calm_lip.png",
+      "sha256": "74767b53a30cdd6b14f233c57b2c07d5d3b72855c378d9446c3987eae4b6029f",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 95,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_smirk",
+      "source": "res://assets/keepers/pilot-v3/production-v1/mouth/mouth_smirk_lip.png",
+      "sha256": "7b20264755e34a789989dd0c409a5af286e3a635de049d6a9d19a058bae8ee29",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smirk_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 93,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_smile_fuller_exp",
+      "source": "res://assets/keepers/pilot-v3/proportion-experiment/mouth/mouth_smile_fuller_exp_0.png",
+      "sha256": "a19db739601a1c47dad56bfdd6ba9de3a3b8f706cee81c22844bc0599e65752c",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_fuller_exp_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 17,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_calm_fuller_exp",
+      "source": "res://assets/keepers/pilot-v3/proportion-experiment/mouth/mouth_calm_fuller_exp_0.png",
+      "sha256": "35e78b1c1ece48449feb13e62d48744c59466c8cb51a200019060009e672d317",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_fuller_exp_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 27,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_cupid_b3g",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/mouth/mouth_cupid_b3g.png",
+      "sha256": "d57bd97637ffb516bd8831c756c4a6e458aa30ef51a7dc487d04ae9cad7dc181",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_cupid_b3g_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 98,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_plush_b3g",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/mouth/mouth_plush_b3g.png",
+      "sha256": "19ce42f27ab5301ade1a87e9e97fac3a359a6168a59c85f9529ffa81953b6a85",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_plush_b3g_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 95,
+      "original_mouth_changed": false
+    },
+    {
+      "mouth": "mouth_asymmetric_b3g",
+      "source": "res://assets/keepers/pilot-v3/facial-options-v1/mouth/mouth_asymmetric_b3g.png",
+      "sha256": "d44fca1b0818dd397d66ca94ee58d53b8606311794bd318aefab077f17b7c38d",
+      "output": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_asymmetric_b3g_pigment_coverage.png",
+      "method": "alpha max5/min5 close; retain original alpha where greater; newly filled low-coverage pixels receive grayscale58/255 crease value",
+      "pixels_filled": 102,
+      "original_mouth_changed": false
+    }
+  ],
+  "policy": "Cosmetic-only coverage refinement; all source mouth art and makeup-off behavior preserved. Three matte B3h mouths reuse their source mask directly."
+}

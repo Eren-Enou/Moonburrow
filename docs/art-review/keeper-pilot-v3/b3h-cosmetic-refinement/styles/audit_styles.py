@@ -33,7 +33,16 @@ def main():
  # Proportion recipes are immutable, and no original part disappears.
  old=p.read(HERE.parent/'polish/catalog.json');check(c['parts']==old['parts'],'all existing part definitions retained');check(c['bases']==old['bases'],'all existing head/anchor definitions retained');check(c['default_appearance']==old['default_appearance'],'default retained')
  check(len(c['random_looks'])==24,'all 24 random draws retained')
+ lip_metrics=[]
+ for recipe in p.read(HERE/'lip-mask-recipes.json')['records']:
+  old_im=p.Image.open(p.path(recipe['source'])).convert('RGBA');new_im=p.Image.open(p.path(recipe['output'])).convert('RGBA')
+  old_a=np.array(old_im)[:,:,3];new_a=np.array(new_im)[:,:,3]
+  maximum=np.asarray(old_im.getchannel('A').filter(p.ImageFilter.MaxFilter(5)))
+  check(np.all(new_a>=old_a),'original lip coverage retained '+recipe['mouth'])
+  check(np.all(new_a<=maximum),'new pigment confined to source-derived <=2px neighborhood '+recipe['mouth'])
+  check(old_im.getchannel('A').getbbox()==new_im.getchannel('A').getbbox(),'mouth bounds unchanged '+recipe['mouth'])
+  lip_metrics.append({'mouth':recipe['mouth'],'coverage_pixels_increased':int(np.count_nonzero(new_a>old_a)),'original_file_unchanged':b.fit.sha(p.path(recipe['source']))==recipe['sha256']})
  failures=[x['check']for x in checks if not x['passed']]
- p.dump(HERE/'audit.json',{'passed':not failures,'checks':len(checks),'failures':failures,'contact_metrics':metrics,'source_layers':len(p.read(HERE/'manifest.json')['files']),'scope':'Numerical source/geometry preservation. Inspect full unfiltered artwork separately; not artistic approval.'})
+ p.dump(HERE/'audit.json',{'passed':not failures,'checks':len(checks),'failures':failures,'contact_metrics':metrics,'lip_mask_metrics':lip_metrics,'source_layers':len(p.read(HERE/'manifest.json')['files']),'scope':'Numerical source/geometry preservation. Inspect full unfiltered artwork separately; not artistic approval.'})
  print('B3H STYLE AUDIT:',len(checks),'checks;',len(metrics),'contact pairs;',len(failures),'failures',failures[:6]);assert not failures
 if __name__=='__main__':main()

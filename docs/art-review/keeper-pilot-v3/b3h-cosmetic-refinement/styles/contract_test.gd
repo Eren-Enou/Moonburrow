@@ -51,6 +51,11 @@ func test_contract() -> void:
 	check(not registry.valid_appearance(unknown,[],true),"reject unknown style")
 	unknown=lip.duplicate(true);unknown.cosmetics["unknown_kind"]=unknown.cosmetics.lipstick
 	check(not registry.valid_appearance(unknown,[],true),"reject unknown kind")
+	for mouth in registry.data.cosmetics.lipstick.styles[0].masks:
+		var a := off.duplicate(true);a.parts.mouth=mouth
+		var plain := portrait(a,0.5)
+		a["cosmetics"]={"lipstick":{"style":"lip_pigment_b3h","color":[.1,.07,.14,1.0],"amount":0.0}}
+		check(portrait(a,0.5).get_data()==plain.get_data(),"all-mouth zero parity "+mouth)
 	# Same selected style resolves a different authored mask for every eye.
 	for kind in ["liner","shadow","lashes"]:
 		for style in registry.data.cosmetics[kind].styles:
