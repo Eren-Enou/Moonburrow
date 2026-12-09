@@ -1,0 +1,96 @@
+{
+  "tool": "built-in image_gen",
+  "approval": "shared-source experiment only; no artistic/release acceptance",
+  "files": [
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/template_oval_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "542f7e18d018f90f6a1c29322793a8d44c7850ee5cdb242f6af4520accb5e634",
+      "prompt_id": "b3_template_oval"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/template_round_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "b532ef642037c1591bfff44554b72576eab432b51c80800cbbae36adbc2afa99",
+      "prompt_id": "b3_template_round"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/template_strong_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "fea547bcc656de944ab89d295cfea57799a424b895d493d6ec3d78266c620057",
+      "prompt_id": "b3_template_strong"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/eyes_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "36057b8c1df647c9f9bb630070a732aee2a92ef740985d0e147253ebf69be0a1",
+      "prompt_id": "b3_eyes"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/features_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "9d167e94d757b5e8fcbf8824fb3bf803848efdd8d166ab8ccd64274e5d7643fe",
+      "prompt_id": "b3_features"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/hair_short_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "e318130de2d8d3b87b95da5d3bd6c03670bf6de879ad02cd86bd652bd9e78bb5",
+      "prompt_id": "b3_hair_short"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/outfit_velvet_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "34f9eb8b24f52ea4cddebf5c734386e1a4971f877fc8fb4c46d017b7a5a7b272",
+      "prompt_id": "b3_outfit_velvet"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/extras_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "a70340a793f7eaa13a7af7144acddff29cbe1bdd2cd36b9794a4252748c44ff9",
+      "prompt_id": "b3_extras"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b3/templates/outfit_patchwork_source.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "sha256": "c581d3a3c035c5354863db6cf848bc7e80beda336bf0cc38c63be96e3f287c3a",
+      "prompt_id": "b3_outfit_patchwork"
+    }
+  ]
+}

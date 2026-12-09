@@ -1,0 +1,418 @@
+{
+  "operations": [
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_v1_body_skin.png",
+      "sha256": "c41a93f058c31cb5c840ebf35eb0f1d53c1e9e3433634e177164d963fe071ee3",
+      "input_sha256": "8124a2b08e301d5c6a605313b1b162ccb65a484c5a7c74034b7d4912e2b0a82e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_v1_head_skin.png",
+      "sha256": "6e46e939f7794785ee4e0942ecfcffb5af9a997b36c30ea9326018a80e6f5f5b",
+      "input_sha256": "ea76853e21cdfbc808a3b4b20f59f3ebf502333bce404e63030e762d29a7d80b",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_v1_soft_ink.png",
+      "sha256": "ee8a19c27edf072fe12a190b6fcf2590718162a06d4b3e89f324805994de47ee",
+      "input_sha256": "246c62ccbb28908f8dd60419765d5555b2ad112303abbab23b8cf7081de6661d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_round_body_skin.png",
+      "sha256": "98e39d7e81deedebb10b188951ade06605420508f41cefdf75d392489003ee7b",
+      "input_sha256": "dd4647f8b9b0aae45e4dd7995f68e1bd4cb86ae88d41196d1ef6345c98a2f7fa",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_round_head_skin.png",
+      "sha256": "427e9201c1499aff5c71acfcec45619a2cf28feadf20ab4d58265ba15d59bf1d",
+      "input_sha256": "36667c522b72a0bc25bc95ce54029bddc3835eb490c09a3aaaa8584dc6508af6",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_round_soft_ink.png",
+      "sha256": "6c0b11d1346aff8e2cfd47ca193cff084ea3d537c9cf0b752e096901912c830c",
+      "input_sha256": "2382caae03692d5c2015deb4c4f7a83c84d7a8c758622074fcf77689baf0192c",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_strong_body_skin.png",
+      "sha256": "4a6e390bcfd7eff7b0657c703f3d2d49d6617d663cb1c368d7f9bbf0a2386fa0",
+      "input_sha256": "85e8b4b4ecf8246c93185b2f9335471648c8f2b3c14a53f415dc333eb1cb3226",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_strong_head_skin.png",
+      "sha256": "053aa6da54a8860c0c937cb9b4f4d2c9cf0c4f4b4d79d5bda1aa2c78d4adebb5",
+      "input_sha256": "ee5b942467c7b53df29d997a7f246c2e567a8530539108ca80b84a4dc4c20f25",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/base/keeper_bust_b3_strong_soft_ink.png",
+      "sha256": "a20400830edf78aa0f27946293918d9bdbcfd6fad19231fdd9fd14a51523ed9b",
+      "input_sha256": "594540aea7d1201da6c267ca069d1e41cc1aa864db5cae16c9b44b89495f1e30",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/ears/ears_human_color.png",
+      "sha256": "e372f56540031d9c04d56a39d5dff37a5222dde51b5bb5811ed8066aeeb93c7f",
+      "input_sha256": "ec79a83928fae7031995b7de7dc38ace634f81db0b46ceae88b823ca8d6a1664",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_0_lid.png",
+      "sha256": "fbb16c580967fc67321803558f753e1646a4f9d2f1860b41b58137c2a1f2c2df",
+      "input_sha256": "d8d0fe1ea987faa272eff2847df7ce7fb2c4c65cf0c9866292ddd2ea561eb2db",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_0_detail.png",
+      "sha256": "d442f98c6e9a560692cf68f3fde73c6117199009d8a35d9f528abc99e5d3ba81",
+      "input_sha256": "84650c52b73253f52e32c29a7c6eb191313543db500c3c7350fe9b836ddf7592",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_0_iris.png",
+      "sha256": "60d639f88e74e7396e039d30a2f11f50f946870adf61b1999d0e41610b322cec",
+      "input_sha256": "8fdde5104bd1af932b2eed8fc7d9d01b1ddfb33b00a1af64629e7c6d7c118df1",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_1_lid.png",
+      "sha256": "99bbb57d2c301d8b29ed2be81090653c88199e88279846ff47a70a7fc0d2f284",
+      "input_sha256": "9e4c5b2297ae5e5698e2c50378bf5b1c5de83c9d69263048689b03450c0a0469",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_1_detail.png",
+      "sha256": "80f2d0c55e2ee95c67ef21f0b2194b4831ffab265feaaf65d27ba52b62d99f2f",
+      "input_sha256": "f6a2f2e36ba3367eeb758e308c9712a309e7e27093c86cecbafb9be9c6d3024e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_almond_1_iris.png",
+      "sha256": "db471a48978c5140cef91af68631313d122b0bc8f0a279a629c0d93b4a02e8ae",
+      "input_sha256": "43921e91c7a48da126021048be07e8af2366e3e39e5aa1cca4276dbdb6062377",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_0_lid.png",
+      "sha256": "92be841de5ae27f7c92bc673d265c5df2839d4e5a9212424c4b3b178274d14a2",
+      "input_sha256": "006822adb1153881f41cb18a36ffbdb95fa0fe485cae46f4eaaa8e0cd02fa741",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_0_detail.png",
+      "sha256": "bc488d3d74bc076a9488a518ea5e2b01f16977fd033710ad91193c284a520961",
+      "input_sha256": "8416ce447f0e3420d1d6952dc9ca9740fbc7d5aa2885ec3924159d23d17428aa",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_0_iris.png",
+      "sha256": "aa5d959f10f14a52ee805d8c5cee8790462134446b4f06f066ca1bebeffc7e83",
+      "input_sha256": "be3b6b8a8f169da69f2c7048cffeeb58fae203ffab7e9482ae76168f900644d2",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_1_lid.png",
+      "sha256": "516514045dc3fb8f349bc27fadd11bc1b05fdbbc0d23ce083dde985f1103d81f",
+      "input_sha256": "dd900fe576eb24f45e629047ca197da556a238b0472acf2de2e0cf7986a9736d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_1_detail.png",
+      "sha256": "501a664ed8bc334f5a5f7ce80653e976f6df987072abe617d5f912c2aa024d3b",
+      "input_sha256": "91aed3f4a0243952ad856defea4ee63b5ac5136efc46a6214b0e114a3e1a5b84",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_round_1_iris.png",
+      "sha256": "abaf679f7b27afc936a15dd57d4e71cffc83f803023d2d2be9dbbf869460af58",
+      "input_sha256": "6eeeb23fc1ec68782f9e62e083cf55d6b8a83bf591304cccb5cd70dcb33370a9",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_0_lid.png",
+      "sha256": "4d6537b035dcb5b46c5a57653ed93432fca543662f1d8e301e43df77fcb81346",
+      "input_sha256": "3061358a8edbb6685abe1b269bf2a5e4b034ee86699c02d93813b94a552ad515",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_0_detail.png",
+      "sha256": "e67587ab6d0db4c507b6983056f6799a9f787084a6d44291a1efffcd00fbbe5d",
+      "input_sha256": "9a18a57673cb932cf6714cddafa73c60c60a255949b8a6b526b445558a667fcb",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_0_iris.png",
+      "sha256": "bd00323ede4e1a5556e31158233eff56e3d2ff5d54b7a98d1d2d8a681515c031",
+      "input_sha256": "1a74837b94b242f9fa6ff5984f7c3e46f209001b24af06f06f0b73e1b12fcba0",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_1_lid.png",
+      "sha256": "ee36d67cc43469023a6f28593d006e0b7b34d299c4d9da6129340d0f7b72b831",
+      "input_sha256": "b467dc365aab0b426eaf1f4774e9483f043eee9d7b654ee391fb479897c7c49f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_1_detail.png",
+      "sha256": "00a589f478135e9770ac6b068265a82c68955197bc9bc9b0fe8ca664f76a4e53",
+      "input_sha256": "354f7b383cce3c1c769bf45f22a44ced9873b8610c72c634f4f01a2079c0c68c",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/eyes/eyes_dreamy_1_iris.png",
+      "sha256": "990b45cdcaca90515451d048a22b224e019165db125a5460080349b77dd77401",
+      "input_sha256": "80f68d61c2307f11b8f351dc5114d1160486fac434160795ee086b4f971fd0d2",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/brows/brows_soft_color.png",
+      "sha256": "69bf6e61f601e51a009391279301cea764e6ba7f89da6bc4eed5816355941e33",
+      "input_sha256": "e2aa2396d31577eb03f89be69b579707315f74b4527047d7680c29c3d0f4c753",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/brows/brows_bold_color.png",
+      "sha256": "416d3748b4730fecf963461d0c00d924981c2372b17be0e15c077a94c60e0d29",
+      "input_sha256": "01c3976a4a26b41e0e6319cee5ab98a61ec714cdafe633deea15195275c8ff4a",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/brows/brows_playful_color.png",
+      "sha256": "1f27c45e14e4dfbae4a4fde2abb06935df3a2669e28c8fbe75e22de6a480ccc0",
+      "input_sha256": "92ff542cb801fa37230e291636655eb59ceb1da91a457393a6fba5444534091d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/nose/nose_soft_color.png",
+      "sha256": "34f7e6e2b4d2e5047cfc27a3515de9a43bdbd8b7e586e1032ee0cf9e9e33e5fb",
+      "input_sha256": "8a0a0fdfa19e5dabf8e2aa50b1876da5fbeab5af859813deae61a0c99bc67178",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/nose/nose_broad_b3_color.png",
+      "sha256": "b0c01b6f3ecfb8aae6935a1e323de50fdf3014cbef310f0a17e0d538c7e69ad2",
+      "input_sha256": "5c2d082eb50dced69fe79ea3685266b9adfe31bca7ee81d9fdd90d5af62a6794",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smile_lip.png",
+      "sha256": "74ac1e3fa9a3eb6f479627ef22fb825d14f95a78c6296672f3b7f102d90b5071",
+      "input_sha256": "a798fe9b1ac9a8ab4ffaf081cb1c60c0aee414a0fd431f30e3618bea44ada7f2",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smile_detail.png",
+      "sha256": "8700e4a5292c5570fd59fc05d5429d78e082c15fbae922c699690cbf898ad64f",
+      "input_sha256": "4ad360ee3db6c9d8046d6c79fad138e495a84c4eb58484f652801d25eda1d5ba",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_beam_b3_lip.png",
+      "sha256": "e80b4162b027f7fca4b18fb678ef0623a8b60e1590196a5cbb06d6902bb45dbc",
+      "input_sha256": "a1ac599bd025ed1a04d29e963b171f273dc9e760b0d11114b2f4dfe9615adaf0",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_beam_b3_detail.png",
+      "sha256": "3805fa450260f65a37ccd1c51eff691542c20820f6ac04137872a20649059985",
+      "input_sha256": "43873b9cf67fa25ee3d18a148722d7c6297aa29191449c5b38146327d5f9c28b",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_calm_lip.png",
+      "sha256": "eef459d76bb021c1ab25d51fafd4b3c0ba5eef53b1499a415cd5c90350ae3b7a",
+      "input_sha256": "30332b53da379bc9d6ff0f5cf2ccff73a14b446d438cdd637f27c48a32850546",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_calm_detail.png",
+      "sha256": "db6a672a672aadda2c6d703c2d5aa3586204ae9f99a5cb74e536ffe8f6284902",
+      "input_sha256": "ce27687cf31ea6b448a08dcc7027bf3dc27513a34c31b18da981d6f727d1bb53",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smirk_lip.png",
+      "sha256": "b7874277f2f0ebaf6b90ffed0a8fedeefd0724c58a4a71c8dbbdd78536315323",
+      "input_sha256": "cc30ddbfbf050be213e98ae3171e9a47947db3f85d25b72075eec79d7219bd84",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/mouth/mouth_smirk_detail.png",
+      "sha256": "664d4ca05a7f972279d2058e88e5e464e601150e937672aa7ce2cd32d3c6f57f",
+      "input_sha256": "e6ac4aa03b3a4e23df529ce424949ded9527ffb1b9942d2e0dde21147ff7eaf3",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/markings/rose_blush_detail.png",
+      "sha256": "112114af3e99f24378433dfe4eb86bbf4933493e81aefb63e8ba519f74264a3a",
+      "input_sha256": "972dbef37940e51648d80e8645f8e6440991dfbfc3746b8640687ad27539090e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_waves_piece0.png",
+      "sha256": "c4d5ff7c5a9ec5e0fd165186fe24a69c0aeab765c332c6844a33ae6b0b84925d",
+      "input_sha256": "14c1965b60048a24d2998d68f4bf9a3b26006610a7ab7b91697ae5a40b64bbf1",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_waves_piece1.png",
+      "sha256": "3fe1c033c9f8035e247a77ad6807f34c08c667f3a3a562a8c166b60115358f35",
+      "input_sha256": "aded5d130d8a99a51e68dc0ae0b06d328ebf337bdbad85006e248742b22b831f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_curls_piece0.png",
+      "sha256": "469dcfd2e3882c1a670e605aea50da32530856fba755fefd12cf8536f02a7802",
+      "input_sha256": "ecc4b5a46a6db95bf4e89f0b92d118893b105d9895b93ce81a371ddba9eed29e",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_curls_piece1.png",
+      "sha256": "45db985d66fae83b7847375817990fae76abc8bc4e799bc418e760e4b6b0f389",
+      "input_sha256": "a1e68a6520fcf59bf65d587bb389b4bc9f450ae0b9f629179680e9c6c0595477",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_crop_rear_primary.png",
+      "sha256": "809034f3a6ea7903741a02a3b7ff49a5bddcb59016ee9f485499504e9220d9b6",
+      "input_sha256": "40131b19fd254a92bed7777c17909c7c28e6e0363e9cbf4045323d6a2316d0e2",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_crop_rear_secondary.png",
+      "sha256": "5bd0a7fdafc12900b087fc1c67fc6c112abecbea9d487a083c1c58067463b554",
+      "input_sha256": "898bf9d69d3ec50bb9aef56a1cf21e9f30bc14afe884bc58780ab798ecfbadd8",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_crop_front_primary.png",
+      "sha256": "87ad739cad7d6ba40744c2f79825a77b78276312ae7858cf77788faab481e7e8",
+      "input_sha256": "1785e435648ac4cc9ac0710e6e1e84241b8f2818cb3a4fa6db1d18ee4590cb1f",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair/rear_crop_front_secondary.png",
+      "sha256": "e25c6fb8d16ebcdcb9044e72ceeae2e733be6af447b63c650417aa29d2f459c2",
+      "input_sha256": "28112745f7a04c0f68ea47bcc568708cb87e5ef45427091540cd314ee5624762",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/hearth_sweater_color.png",
+      "sha256": "48d458f308e9befc10a9c7c6897250c9ea6e5ccca877b4a849a3bbe6f36ed59a",
+      "input_sha256": "a7daf52567e39a5dccaf1996c75a643b28f38f3d689c77f5750a7587f1ebd1fd",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/midnight_lace_back_color.png",
+      "sha256": "d7927f8e655e3702a5725c55a44885c68b15e12857e6c326acc9ab6507594a9a",
+      "input_sha256": "6e268305d5062ee75e33be1ce55bb2d1f6f8c8c18da159040da5a8038b3fa9ed",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/midnight_lace_back_detail.png",
+      "sha256": "3f8ab403abc1f2ccd2510451e536e88787fbeabb2b2d7b688b01d1532d8e1653",
+      "input_sha256": "44b167bc6a639b3d323f17acd2ad1415cabe6d921eee11485966e7511aa512b9",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/midnight_lace_front_color.png",
+      "sha256": "9605322c97d4dccb3c24427ee96b447d16f09d244d50e46a03a3c99e6a48cd0d",
+      "input_sha256": "deb10f437c68f447927c7fde8acd10c0b7203a56b21385d424537f0cee579e45",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/midnight_lace_front_detail.png",
+      "sha256": "9615d1f459fea8e92f892b885ade892288f4a90761bd3f6b5e5f18fad523bb61",
+      "input_sha256": "0829f8950a68067d3eec7d58b651498201a4accb7c5409484570bdd5542a0ab6",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/patchwork_cardigan_b3_back_color.png",
+      "sha256": "fab3a16601ffbb4335c290fb9b24691a3974d036fd827bb237ce7c2d287349c1",
+      "input_sha256": "8515e10c4f0e16df6d1e1be3d023ac9989270295f65ff1a1c44d2e3da8231684",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/patchwork_cardigan_b3_back_detail.png",
+      "sha256": "f82f2fb0b4196a357d695235d7e444504d6fe5299d20a0f8bd64abb6539d594c",
+      "input_sha256": "d3a288051817d2e06c35c613095dd4bb0cf0de87b1cc1a6229059a5ab54244eb",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/patchwork_cardigan_b3_front_color.png",
+      "sha256": "fc814f9ce6b361b3e9c87e26043cc1a95f52f888918b9410bcb7d24daa274e14",
+      "input_sha256": "d4f83e0157bda8b9167050374fd4afbbb78158a3b5f3f8e68d0bd3d189f54f06",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/clothing/patchwork_cardigan_b3_front_detail.png",
+      "sha256": "28f773d25e66bc86cb40a69f42e8722dcef09141de9a49df32919e3b1e66e7bd",
+      "input_sha256": "0720775f515b9827fd7d5d6017b4ca487a40ca9ca3d41711272950d9caadf043",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/glasses/round_glasses_piece0.png",
+      "sha256": "2db7c06211f7d49320f84743834adf7685c7de6d2df1f7f729364eb803ee0130",
+      "input_sha256": "06992637e2765606b525f581c12f59cb3b4583b6cfad1c6732d4126693b3cdfc",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/glasses/round_glasses_piece1.png",
+      "sha256": "ca3796baab26e5123c60d11f7499e32896cfe1d8239a7003cb67e480ebe3879b",
+      "input_sha256": "f8ce646c41c105dde07eaf5d5cc8852ed64431d059cfb4b60ee529f2ce0f2724",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/earrings/hoop_earrings_piece0.png",
+      "sha256": "557b6f294de2d950bdaa9cf99c3d78207343b0a6e864444429d0a261b8abe597",
+      "input_sha256": "6e7caca965fc0ad169b174e0332fc53d0df5967e3988a5f0f63181607d4e1aaa",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/necklace/smoky_pendant_v3_piece0.png",
+      "sha256": "5a0edb7283a4c8d8e5d200547a12d6af90336821bdec4d8e97f4a346c7baa794",
+      "input_sha256": "4ecc8cd4aa13d14de821943cded3dfc48ad100dc752cf23a1d58596c5291ac0c",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/hair_clip/evening_clip_detail.png",
+      "sha256": "965b69d49ab367412d22e24879612248aa36f509f97d73edcf9d2e9509a695e6",
+      "input_sha256": "24a5f13923b087c8c2e2fc08f6fd6c5523b33a8fccb102d573ac22f2b87d470d",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/head_feature/little_horns_detail.png",
+      "sha256": "4400b62b64d5a619d7a422dcb708eda34760940ab9a9dd6e76cc7b206ce1fb4e",
+      "input_sha256": "740fd202db9394f5973ed50887962e701078ffa966ef058ed291b4359579f0cb",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/background/back_midnight_painting.png",
+      "sha256": "7d0921d76ec7fd605ec53f9b29be316d7a71aebea56ec49747ed54dfec3dca7d",
+      "input_sha256": "90ed3d0085ab9cd95cf944f2437565e1e32ae6abb2d488dfb18d72aa8dd8b0c9",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b3/background/back_moss_painting.png",
+      "sha256": "c69f811be354ad40ec5739c4f1772b6472258c41baa1518fc0885adc85f431b0",
+      "input_sha256": "46e25e32bf90fab64ff5a56449c67be4d4099a353cf802044c6c1bff273683ec",
+      "operation": "shared fit/clean; identity-wide tone mapping prepared before masks"
+    }
+  ],
+  "seed": 2026120803,
+  "limits": [
+    "no face warps",
+    "no runtime/save/device changes",
+    "candidate only"
+  ],
+  "body_mask": "head/neck source pixels; garments control shoulder outline",
+  "garment_translation": {
+    "velvet_y": 130,
+    "patchwork_y": 160
+  },
+  "eyes": "iris centroid registration and source-color masks; lid shadows use skin, actual sclera/lashes/pupils stay untinted"
+}

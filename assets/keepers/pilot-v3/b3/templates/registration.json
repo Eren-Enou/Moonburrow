@@ -1,0 +1,67 @@
+{
+  "source_canvas": [
+    1024,
+    1280
+  ],
+  "logical_canvas": [
+    512,
+    640
+  ],
+  "anchors_logical": {
+    "frame": [
+      0,
+      0
+    ],
+    "crown": [
+      256,
+      100
+    ],
+    "eye_left": [
+      205.5,
+      274
+    ],
+    "eye_right": [
+      306.5,
+      274
+    ],
+    "nose": [
+      256,
+      341
+    ],
+    "mouth": [
+      256,
+      395
+    ],
+    "cheek_left": [
+      177,
+      344
+    ],
+    "cheek_right": [
+      335,
+      344
+    ],
+    "ear_left": [
+      132,
+      325
+    ],
+    "ear_right": [
+      377,
+      325
+    ],
+    "neck": [
+      256,
+      500
+    ],
+    "shoulders": [
+      256,
+      555
+    ]
+  },
+  "skin_median": 0.6222222222222222,
+  "skin_body": "exposed neck/chest only; required garments supply shoulder silhouette",
+  "eye_registration": "source blue-gray iris pigment centroid; each eye uniformly scaled then translated to shared anchor",
+  "face_policy": "every eye/brow/nose/mouth option shared across all three bases; no face-specific exclusions",
+  "source_policy": "templates/components painted separately; concept portraits never decomposed",
+  "layers": 67,
+  "parts": 27
+}

@@ -1,0 +1,54 @@
+{
+  "tool": "built-in image_gen",
+  "approval": "concept only, pending developer review",
+  "files": [
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/b1_elegant.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "acbea312f8ed3f42cbc893c67fee41d1e2b93665f493e2c0584c3cbdad3e7d07"
+    },
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/b2_expressive.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "c942e9faa485dbca15912c6ca886f60afa73db956692c934f8a8ff7c57611dae"
+    },
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/b3_whimsical.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "8eddcdcedcc9bf406ed105b6e0479108f458a30f4e1df07633314a6efda7ab34"
+    },
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/woodland.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "0af639976558822e4df7847fb421d195bba02b671397c936711ad112fe931bf8"
+    },
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/carnival.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "e098d19935f7822b8e5d8b8c626cf2bfc360a26617104df5d1189d23b5da347d"
+    },
+    {
+      "file": "docs/art-review/keeper-pilot-v3/b3/concepts/androg.png",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "sha256": "4d182cf3684c8219a3fd3e57fb372950bb8093029d4e52e2e2c02def7cfddb84"
+    }
+  ]
+}
