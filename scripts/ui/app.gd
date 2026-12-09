@@ -185,7 +185,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_RESUMED:
 		audio.set_paused(false)
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if DisplayServer.virtual_keyboard_get_height() > 0:
+		if keyboard_supported and DisplayServer.virtual_keyboard_get_height() > 0:
 			var field := get_viewport().gui_get_focus_owner()
 			if field: field.release_focus()
 			DisplayServer.virtual_keyboard_hide()

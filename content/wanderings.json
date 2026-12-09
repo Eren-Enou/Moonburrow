@@ -95,7 +95,7 @@
          "reward": {"dust": 20}},
         {"id": "meadow_arrow", "name": "The third arrow", "at": [300, 420], "icon": "res://assets/discoveries/meadow_arrow-painted-v1.png", "secret": true, "after": "ruins_story",
          "hint": "The nibbled third arrow on the signpost still points nowhere in particular. Perhaps the old names at the ruins would explain it.",
-         "text": "Beside the nibbled question-mark arrow, someone has carved, very small: “Here.” It has taken you a while, but you know now what the signpost was asking.",
+         "text": "Beside the nibbled question-mark arrow, someone has carved, very small: “Here.” Below it, root steps lead down to a round door, its lamp lit and a mug left waiting on the crate. It has taken you a while, but you know now what the signpost was asking.",
          "reward": {"palette": "lamplight", "dust": 10}}
       ]
     },
@@ -208,11 +208,11 @@
          "after_familiar": "wisp",
          "reward": {"note": "wisp_door"}},
         {"id": "water_story", "name": "Two reflections", "at": [180, 292], "icon": "res://assets/discoveries/water_story-painted-v1.png", "finale": true,
-         "text": "In the still water, for one moment, there are two reflections: yours, and someone in an old cloak, waving. Then there is only yours, waving back.",
+         "text": "In a still pool ringed with stones the moon is floating, and for one moment there are two reflections beside it: yours, and someone in an old cloak, waving. Then there is only the moon, and you, waving back.",
          "reward": {"dust": 20}},
-        {"id": "water_otherside", "name": "The other side of the door", "at": [330, 230], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png", "secret": true, "after": ["water_door", "moss_log"],
+        {"id": "water_otherside", "name": "The other side of the door", "at": [330, 230], "icon": "res://assets/discoveries/water_otherside-painted-v1.png", "secret": true, "after": ["water_door", "moss_log"],
          "hint": "The door in the reeds is still closed. Wisp would know how to go through it. Wisp leaves clues in books, too.",
-         "text": "You open Wisp's door in the reeds and step through. It is the same shallows on the other side, only the moon is a little closer, and someone has hung a lantern on a post, just in case.",
+         "text": "You open Wisp's door in the reeds. On the other side there are no more shallows: stone steps climb towards a warm round window, and someone has hung a lantern beside it, just in case. It looks a great deal like home.",
          "reward": {"palette": "otherside"}}
       ]
     },
@@ -247,9 +247,9 @@
         {"id": "star_story", "name": "The last page", "at": [62, 470], "icon": "res://assets/discoveries/star_story-painted-v1.png", "finale": true,
          "text": "Pinned beneath a fallen star, a page in faded ink: “To whoever finds this — they will come home if you call them kindly. Keep the lights on.” It is signed with a small crescent moon.",
          "reward": {"dust": 20}},
-        {"id": "star_second_stone", "name": "A second watch-stone", "at": [122, 558], "icon": "res://assets/ingredients/mineral_1-painted-v1.png", "secret": true, "after": "water_story",
+        {"id": "star_second_stone", "name": "A second watch-stone", "at": [122, 558], "icon": "res://assets/discoveries/star_second_stone-painted-v1.png", "secret": true, "after": "water_story",
          "hint": "Something about the watch-stone suggests that someone else used to keep watch here too. The still water might remember them.",
-         "text": "Beside the watch-stone is another, smaller one, worn smooth by somebody who sat here often. From it you can see the burrow's window, and the light you left on.",
+         "text": "Beside the watch-stone is another, worn into two hollows, one large and one small, as if two used to sit here together. From it you can see the burrow's window, and the light you left on.",
          "reward": {"dust": 25}}
       ]
     }

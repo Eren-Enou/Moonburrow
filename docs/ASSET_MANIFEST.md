@@ -100,5 +100,7 @@ Supplied by the developer in a local art inbox outside Git (`../Moonburrow-Art-I
 | find_meadow_arrow | res://assets/discoveries/meadow_arrow-painted-v1.png | Cozy Moonlit Hobbit Burrow.png | b73ccc0579247613 | 28e3b9bbc9f56b55 | Lamplit burrow door under roots (no carved arrow; stands for “Here.”) |
 | find_ruins_candles_lit | res://assets/discoveries/ruins_candles_lit-painted-v1.png | Mossy Moonlit Candle Shrine.png | e50f8f0d141e69cb | 51f2a08585ef8882 | Candle stubs all lit along a carved ledge |
 | find_moss_choir | res://assets/discoveries/moss_choir-painted-v1.png | Moonlit Frog Chorus in the Enchanted Forest.png | 8c089d6f40707ab3 | 55594c95e3826260 | Frogs singing on mushroom caps, glowing throats |
+| find_water_otherside | res://assets/discoveries/water_otherside-painted-v1.png | Enchanted Ivy Doorway by Water.png (second delivery) | 1467931f0a72b7ff | 1643ff98a68ede51 | The reed door open: steps up to a lamplit round window |
+| find_star_second_stone | res://assets/discoveries/star_second_stone-painted-v1.png | Moonlit Mossy Stone with Wildflowers.png (second delivery) | 66e9ed886a98102e | 5b5a582a4bcf3cb1 | A watch-stone worn into two hollows, one large, one small |
 
-Still on stand-ins: `water_otherside`, `star_second_stone` (secret icons), and the optional Meadow variant with a burrow door. Meadow and Ruins keep their existing paintings.
+The batch is complete: three places, five finale and five secret icons. Only the optional Meadow variant with a burrow door is outstanding. Meadow and Ruins keep their existing paintings. Four find texts were adjusted to match their paintings (ART_REVIEW_WANDERINGS.md).

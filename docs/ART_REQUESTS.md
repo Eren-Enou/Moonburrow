@@ -1,6 +1,6 @@
 # Art requests from the app workstream
 
-**Delivered 2026-12-09 (provisional, integrated; see ASSET_MANIFEST.md, "Wanderings paintings"):** the Mosswild, Moonwater and Starfall paintings, all five finale icons and three of the five secret icons. Still open: the `water_otherside` and `star_second_stone` icons and the optional Meadow variant.
+**Delivered 2026-12-09 (provisional, integrated; see ASSET_MANIFEST.md, "Wanderings paintings"):** the Mosswild, Moonwater and Starfall paintings and all ten find icons (the last two in a second delivery). Still open: only the optional Meadow variant. Review page: ART_REVIEW_WANDERINGS.md.
 
 The game uses existing painted art as functional stand-ins until these exist. Nothing here blocks code. The developer decides priority against Keeper Pilot v3. Add finished art by the stable IDs below, record its provenance in ASSET_MANIFEST.md, and the game picks it up through the content file without code changes.
 
@@ -41,8 +41,8 @@ One optional secret per place, found by following a clue: a find elsewhere, or a
 | `meadow_arrow` | **Delivered:** discoveries/meadow_arrow-painted-v1 | A third little arrow scratched into a root, pointing down at a burrow door hidden under grass, lamplight in the crack. |
 | `ruins_candles_lit` | **Delivered:** discoveries/ruins_candles_lit-painted-v1 | The ruins' candle stubs all lit at once, small flames in a row along a broken ledge. |
 | `moss_choir` | **Delivered:** discoveries/moss_choir-painted-v1 | Frogs on mushroom caps at deep night, throats glowing blue-green, singing; a few music-like light dots. |
-| `water_otherside` | crescent_mirror | The reed door seen from behind, open, with the burrow's warm window visible through it on the far side. |
-| `star_second_stone` | mineral_1 | A second flat watch-stone with two worn hollows, as if two people used to sit there. |
+| `water_otherside` | **Delivered:** discoveries/water_otherside-painted-v1 | The reed door seen from behind, open, with the burrow's warm window visible through it on the far side. |
+| `star_second_stone` | **Delivered:** discoveries/star_second_stone-painted-v1 | A second flat watch-stone with two worn hollows, as if two people used to sit there. |
 
 ## Moon Journal: longer dreams (content/projects.json, `"aspiration": true`)
 

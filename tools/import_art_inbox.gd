@@ -4,6 +4,8 @@ extends SceneTree
 # 512x512 icons. Their background-removal fringe (a red/yellow halo in
 # semi-transparent edge pixels) is recoloured from the nearest solid pixel
 # over five passes, and haze below 6% alpha is cleared. No other change.
+# Files already imported are never rewritten, so a later delivery leaves
+# earlier (possibly reviewed) bytes alone.
 #   godot --headless --path . --script tools/import_art_inbox.gd -- INBOX_DIR
 var INBOX := ""
 var ROOT := ProjectSettings.globalize_path("res://assets/")
@@ -17,15 +19,20 @@ const FINDS := {"Mossy Antique Lantern in Twisted Roots.png": "meadow_story",
 	"Mossy Rune Page with Glowing Star.png": "star_story",
 	"Cozy Moonlit Hobbit Burrow.png": "meadow_arrow",
 	"Mossy Moonlit Candle Shrine.png": "ruins_candles_lit",
-	"Moonlit Frog Chorus in the Enchanted Forest.png": "moss_choir"}
+	"Moonlit Frog Chorus in the Enchanted Forest.png": "moss_choir",
+	# Second delivery, 2026-12-09 09:17.
+	"Enchanted Ivy Doorway by Water.png": "water_otherside",
+	"Moonlit Mossy Stone with Wildflowers.png": "star_second_stone"}
 
 func _initialize() -> void:
 	INBOX = OS.get_cmdline_user_args()[0].trim_suffix("/") + "/"
 	DirAccess.make_dir_recursive_absolute(ROOT + "discoveries")
 	for source in PLACES:
+		if FileAccess.file_exists(ROOT + PLACES[source]): continue
 		DirAccess.copy_absolute(INBOX + source, ROOT + PLACES[source])
 		print("place ", PLACES[source])
 	for source in FINDS:
+		if FileAccess.file_exists(ROOT + "discoveries/" + FINDS[source] + "-painted-v1.png"): continue
 		var image := Image.load_from_file(INBOX + source)
 		image.convert(Image.FORMAT_RGBA8)
 		image.premultiply_alpha()
