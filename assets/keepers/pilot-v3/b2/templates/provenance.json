@@ -1,0 +1,81 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-08",
+  "approval": "B2 experiment only; not artistically accepted",
+  "seed": "not exposed",
+  "source_material": "original project-generated art only, no personal or third-party references",
+  "sources": [
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "sha256": "7be653731d61044dd13119dbd620f3a6c65e712c7e4408d9178151df5903e50f",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity01",
+      "generator_file": "exec-7ac060f8-0356-4d36-86db-9dd316e45880.png",
+      "reference": "Phase B registered master + Phase A 01"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "sha256": "23309ffbaca3ddb6abb2078d5a2a6c3dd002e87f52a41ad7b675858ca5324b98",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity02",
+      "generator_file": "exec-7ad005ae-ca09-4926-8079-fd00ae6a210d.png",
+      "reference": "identity01_source.png + Phase A 03"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity01_smile_source.png",
+      "sha256": "32bbfe068d3b3e2761567d3830c5eaeea8d3a9cf64cde89e4644bf42f2c46c4c",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity01_smile",
+      "generator_file": "exec-47afe305-d594-4c7a-ac39-5e3d26f30ceb.png",
+      "reference": "identity01_source.png"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity02_smile_source.png",
+      "sha256": "310788f08a6bf700f27a3bd6dd088cb78d2008e203ad58c8deceb06dae9610dd",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity02_smile",
+      "generator_file": "exec-c69cea2f-f1d1-4b74-ba7f-2748c321e9fc.png",
+      "reference": "identity02_source.png"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity01_blank_source.png",
+      "sha256": "5522bdc7da1a475ee04edd6ee2eb699ce89a0a22bced404a37a45f193c9b407c",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity01_blank",
+      "generator_file": "exec-5ec6a8b2-6e33-49df-932c-08618497dd99.png",
+      "reference": "identity01_source.png"
+    },
+    {
+      "file": "assets/keepers/pilot-v3/b2/templates/identity02_blank_source.png",
+      "sha256": "2cc24967a0307e1cb1eb51d94f45a5849f8b5de85da22658d2d2aac79e25dc8b",
+      "native_size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "prompt_id": "b2_identity02_blank",
+      "generator_file": "exec-0206ebd1-e5d8-4c71-ac81-c293abcc96db.png",
+      "reference": "identity02_source.png"
+    }
+  ]
+}
