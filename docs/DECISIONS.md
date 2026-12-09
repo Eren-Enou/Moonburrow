@@ -1,5 +1,14 @@
 # Consequential decisions
 
+## 2026-12-08 — Depth without obligation (Claude, depth /goal)
+
+- **Treat stories are one-time and optional.** Sharing a friend's favourite offering reveals one note the first time. Later shares are just a nice moment. This gives gathering a purpose after the last friend without decay, schedules or grinding.
+- **Familiar reactions are per session and never saved.** Nothing is owed and nothing is lost by being away.
+- **Exploration grows by sequence, not by map.** One finale per place (five, telling the island's story) before any new location.
+- **Previews never change anything.** A look still to find and a reward colour are shown on the player's Keeper in a dialog only. Ownership is unchanged.
+- **The playtest is a separate Android package** (`.playtest`), not a mode of the QA or main app. Separate app data is the strongest guarantee that neither real save can be touched. Same permanent key, non-debuggable, VIBRATE only.
+- **Art prep stops short of integration.** The replacement check now also refuses missing palettes and new exclusions between shipped parts, both of which could invalidate saved outfits or looks. This is additive to the shared contract and does not change it for the art branch; recorded in KEEPER_ART_INTEGRATION.md.
+
 ## 2026-12-08 — Merge helpers and the first creative choice (Claude, creative-sanctuary /goal)
 
 - **Tidy** only sorts.

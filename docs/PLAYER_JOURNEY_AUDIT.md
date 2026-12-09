@@ -71,6 +71,18 @@ Tap counts are minimum effort for an efficient player. Reading, designing and ar
 
 Implemented changes are recorded below as they land, with their tests.
 
+| Problem | Change | Test |
+|---|---|---|
+| 1. No next objective on Home | "Ideas for now": one suggestion per kind (followed collection, ready project, glimmer, nook, treasure, treat, collection, project in progress), each a tap to the place. Follow one collection. | ideas_test |
+| 2. Gathering pointless after the last friend | Share a friend's favourite: one story each (8 new notes), then just a nice moment. Craft keeps routes while a story is untold. | familiar_depth_test, journey |
+| 3. Exploration is a list | A finale glimmer per place, appearing once everything else there is found. The five form the island's story, readable from the map. Map cards name the collections each place feeds. | exploration_depth_test |
+| 4. Collections are passive | Follow; "Next:" jumps; previews of looks still to find on your own Keeper; the followed collection leads the Looks tab. | ideas_test, collection_preview_test |
+| 5. Opening friction | The opening ends at Home; the field guide moved to Settings. | merge_flow_test, input_test |
+| 6. Half-empty reward pop-ups | Finds stand on the place's painting with a colour swatch; projects show the colour on your Keeper. | exploration_depth_test, collection_preview_test |
+| 7. Familiars repeat | Lines for the lights they love and their explored favourite place, said once per session. | familiar_depth_test |
+
+**Economy after the changes:** no cost, price or reward was inflated, and no timer, energy or daily was added. The journey takes 558 taps to finish every find, note and project (was 351 taps before the treats and finales). The extra 190 taps are optional gathering, brewing and sharing. Reward moments rose from 69 to 82; the longest gap without anything new is 54 taps (was 55). Two collections (Neon Menagerie, Patchwork Atelier) still have no treasures; that is a content gap, not an economy one.
+
 The following need human play to judge:
 - whether gathering stays pleasant for an hour;
 - whether the opening's pace is right;

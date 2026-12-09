@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory=$true)][ValidateSet('New','Verify','Backup','Build','BuildQA')][string]$Action,
+    [Parameter(Mandatory=$true)][ValidateSet('New','Verify','Backup','Build','BuildQA','BuildPlaytest')][string]$Action,
     [string]$SigningDirectory=(Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Moonburrow/Signing'),
     [string]$JavaHome=$env:JAVA_HOME,
     [string]$BackupDirectory,
@@ -9,7 +9,7 @@ param(
     [ValidateRange(0,2000000000)][int]$QaVersionCode=0
 )
 $ErrorActionPreference='Stop'
-if($Action -in @('Build','BuildQA')){
+if($Action -in @('Build','BuildQA','BuildPlaytest')){
     $moonSessionPython=(Get-Command python -ErrorAction Stop).Source
     & $moonSessionPython (Join-Path $PSScriptRoot 'agent_session.py') assert-owner
     if($LASTEXITCODE -ne 0){throw 'Claim the exclusive Moonburrow agent session and run this build through agent_session.py run.'}
@@ -142,27 +142,32 @@ try {
         Write-NewText (Join-Path $backup 'README.txt') ("Moonburrow permanent signing backup`nAlias: $($identity.alias)`nCertificate SHA-256: $($identity.certificate_sha256)`nPKCS12; store and key password are the recovery password you chose. Keep that password separately. This copy does not require this computer's DPAPI. Store a verified copy on separate private media before release.`n")
         Write-Output 'Portable key copy and private-key access verified. No recovery password stored. Separate-media backup remains your responsibility.'
     }
-    if($Action -in @('Build','BuildQA')){
+    if($Action -in @('Build','BuildQA','BuildPlaytest')){
         $moonBuildProject=$moonRoot
         $moonBuildPreset='Android'
         $moonExpectedPackage='org.moonburrow.sanctuary'
         $moonExportLog=Join-Path $moonRoot '.tools/release-export.log'
-        if($Action -eq 'BuildQA'){
+        if($Action -in @('BuildQA','BuildPlaytest')){
+            # Both are isolated packages with their own app data; the variant
+            # decides the package, preset, entry scene and artifact name.
+            $moonVariant=if($Action -eq 'BuildPlaytest'){'playtest'}else{'qa'}
+            $moonVariantPackage=if($Action -eq 'BuildPlaytest'){'org.moonburrow.sanctuary.playtest'}else{'org.moonburrow.sanctuary.qa'}
+            $moonVariantPreset=if($Action -eq 'BuildPlaytest'){'Android Playtest'}else{'Android Physical QA'}
             $moonQaStamp=[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fffffff')
-            $moonStage=Join-Path $moonRoot ('.tools/android-release-qa/stage-'+$moonQaStamp)
+            $moonStage=Join-Path $moonRoot ('.tools/android-release-qa/stage-'+$moonVariant+'-'+$moonQaStamp)
             $moonPython=(Get-Command python -ErrorAction Stop).Source
-            $moonStageArgs=@((Join-Path $moonRoot 'tools/stage_android_release_qa.py'),'--output',$moonStage)
+            $moonStageArgs=@((Join-Path $moonRoot 'tools/stage_android_release_qa.py'),'--output',$moonStage,'--variant',$moonVariant)
             if($QaVersionCode -gt 0){$moonStageArgs+=@('--version-code',"$QaVersionCode")}
             $moonStageResult=Invoke-PrivateProgram $moonPython $moonStageArgs
             $moonStageInfo=$moonStageResult | ConvertFrom-Json
-            if($moonStageInfo.package -ne 'org.moonburrow.sanctuary.qa' -or $moonStageInfo.project -ne $moonStage){throw 'Unexpected isolated QA staging result.'}
+            if($moonStageInfo.package -ne $moonVariantPackage -or $moonStageInfo.project -ne $moonStage){throw 'Unexpected isolated QA staging result.'}
             $moonBuildProject=$moonStage
-            $moonBuildPreset='Android Physical QA'
-            $moonExpectedPackage='org.moonburrow.sanctuary.qa'
+            $moonBuildPreset=$moonVariantPreset
+            $moonExpectedPackage=$moonVariantPackage
             $moonExportLog=Join-Path $moonRoot ('.tools/release-qa-export-'+$moonQaStamp+'.log')
             if(-not $OutputApk){
                 $moonQaVersionName=[regex]::Replace($moonStageInfo.version_name,'[^A-Za-z0-9._-]','_')
-                $OutputApk=Join-Path $moonRoot ("build/release-qa/moonburrow-$moonQaVersionName-qa-$($moonStageInfo.version_code).apk")
+                $OutputApk=Join-Path $moonRoot ("build/release-qa/moonburrow-$moonQaVersionName-$moonVariant-$($moonStageInfo.version_code).apk")
             }
             if(Test-Path -LiteralPath $OutputApk){throw 'Refusing to overwrite an isolated QA artifact; choose a new output path.'}
         }
@@ -174,7 +179,7 @@ try {
         if([IO.Path]::GetExtension($OutputApk) -ne '.apk'){throw 'Release output must be an APK.'}
         $null=[IO.Directory]::CreateDirectory((Split-Path $OutputApk -Parent))
         $godot=Join-Path $moonRoot '.tools/godot/Godot_v4.5.2-stable_win64_console.exe'
-        if($Action -eq 'BuildQA'){
+        if($Action -in @('BuildQA','BuildPlaytest')){
             # Import a fresh copied project to completion before exporting it.
             # Keep each redacted log; a failed importer must stop the build.
             $moonImportPath=Join-Path $moonRoot ('.tools/release-qa-import-'+$moonQaStamp+'.log')
@@ -194,6 +199,7 @@ try {
         if($permissions.Count -ne 1 -or $permissions[0].Groups[1].Value -ne 'android.permission.VIBRATE'){throw 'Unexpected release permissions.'}
         Write-Output "Signed development candidate: $OutputApk"
         if($Action -eq 'BuildQA'){Write-Output 'Isolated QA package with read-only test instrumentation; production project is unchanged.'}
+        if($Action -eq 'BuildPlaytest'){Write-Output 'Isolated playtest package (fresh and established sanctuaries); production project and other packages are unchanged.'}
         Write-Output "APK SHA-256: $(Get-ApkSha256 $OutputApk)"
         Write-Output 'No installation or release publication performed; human QA/backup/update acceptance remain separate.'
     }

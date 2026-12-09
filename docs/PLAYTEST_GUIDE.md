@@ -1,4 +1,76 @@
-# Human alpha playtest
+# Human playtest guide
+
+Automated runs show that everything is reachable. They cannot show whether it is enjoyable. This build is for finding that out with a real person.
+
+## The app
+
+- **Moonburrow Playtest** (`org.moonburrow.sanctuary.playtest`) is a third app on the phone, next to Moonburrow and Moonburrow QA. It has its own app data, so it cannot read or change the real game's save or the QA app's save. `tools/android_playtest.py` refuses any other package. It also checks that the main save bytes and the QA app's installed version are unchanged around every action.
+- It is the same release engine and content as the QA build, signed with the permanent identity, non-debuggable and offline.
+- It opens on a chooser with two separate sanctuaries, each with its own save file:
+  - **Fresh start**: a brand-new player, from the opening scene.
+  - **Established sanctuary**: a finished original game (all eight friends home, every original decoration). On first open it migrates, exactly as the gift recipient's real save will, then meets the Creative Sanctuary features for the first time.
+- Close the app (swipe it away) to return to the chooser. "Restart the … sanctuary" deletes only that playtest save, inside this app.
+
+## Building and installing (agent or developer)
+
+Playtest code 19 is installed on the Moto G now. To rebuild, use the next code (20 below). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+
+```powershell
+python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20
+```
+
+```powershell
+python tools/agent_session.py run --agent claude -- python tools/android_playtest.py --output .tools/android-playtest/p20 install build/release-qa/moonburrow-0.3.0-playtest-20.apk
+```
+
+Other commands: `launch`, `stop`, `capture LABEL`, `tap X Y`, `swipe X1 Y1 X2 Y2`, `back`, `memory`, `logcat`. Evidence stays in the ignored `.tools/` folder.
+
+## Running a session
+
+Hand the tester the phone with the Playtest app open on the chooser. Say as little as possible: "It's a cosy game, do whatever you like, think out loud if you want." Don't explain the controls. Sit where you can see the screen; note times.
+
+Suggested order: **Fresh start** for 20–30 minutes, then a break, then **Established** for 15–20 minutes. A different person, or a later day, can do the other one first.
+
+## What to watch for
+
+Write down what happens, not what you think it means. These questions are prompts, not a script.
+
+**First minutes (Fresh)**
+- How long until the first deliberate tap? Do they read the opening, or skip it?
+- Do they pick a first Keeper look, or "Decide later"? Do they look confused by either?
+- After the opening, do they know what to do at Home? Do they notice the ideas card, and use it?
+
+**The middle**
+- Do they find the merge board on their own? Do they understand merging? Do they enjoy it, or rush it?
+- When a friend arrives, do they smile, read, or tap straight past it?
+- Do they wander to a place unprompted? Do they tap glimmers? Do they read the find text?
+- Do they open the Atelier? How long do they spend making a Keeper? Do they come back to it?
+- Any moment where they say "what now?" or put the phone down. What was on screen?
+
+**Established sanctuary**
+- Does the migration feel like *their* sanctuary continuing, or like a new game?
+- Which new thing do they find first: ideas, wanderings, the journal, the Atelier or Decor?
+- Do they share a treat with a friend? Do they find the island's story pages?
+- Do they follow a collection? Do they open a look preview?
+
+**Overall**
+- What did they come back to without being asked?
+- Anything they tried to tap that didn't respond? Any text too small, cut off or confusing?
+- Did anything feel like a chore, a wait or an obligation? (Nothing should.)
+- At the end, ask: "What was your favourite moment?" and "Was there a moment you were bored or lost?"
+
+## Known limitations of this build
+
+- Keeper portraits use the Pilot v1 placeholder components. The painted Pilot v3 art is still in review on the art branch, and wardrobe "looks" are combinations of existing components, not new painted clothing.
+- The Mosswild, Moonwater and Starfall scenes are crops of other paintings; the five island-story finds use decoration icons (ART_REQUESTS.md).
+- The personal tribute and the cockatiel are absent pending approval.
+- The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
+- The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
+- Phone validation covered the chooser, both sanctuaries opening, and the save and package isolation. It did not cover a full human session; that is what this build is for.
+
+## Earlier: the 0.1.8 Windows alpha playtest (historical)
+
+Kept for the record; superseded by the Android playtest app above.
 
 The developer chose **“Play the current alpha before deciding”** when asked about the compressed collection route versus the original provisional 2–5 hour target. Pacing remains undecided. No quantity, reward, price or timer change follows from this response.
 

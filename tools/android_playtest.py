@@ -1,0 +1,121 @@
+"""Install and drive the isolated human-playtest package on the authorized phone.
+
+Only org.moonburrow.sanctuary.playtest is installed, launched or driven here.
+It is a separate Android package with its own app data, so it cannot read or
+change the main app's save or the QA app's save. This tool still proves it:
+the main save bytes and the QA app's installed version must be identical
+before and after every action. Never uninstalls, clears or grants anything.
+"""
+from datetime import datetime, timezone
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+
+from android_device_qa import ROOT, QA_PACKAGE, PLAYTEST_PACKAGE, Device
+from android_release_qa import PERMANENT_CERT
+
+
+class Playtest:
+    def __init__(self, serial, output):
+        self.output = output.resolve()
+        if not self.output.is_relative_to(ROOT/'.tools'):
+            raise ValueError('Keep raw device evidence in the ignored repository .tools directory')
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.device = Device(serial, package=PLAYTEST_PACKAGE)
+        self.main = Device(self.device.serial)
+        self.main_before = self.main.save_bytes()
+        if self.main_before is None:
+            raise RuntimeError('The protected main save is missing; no playtest action attempted')
+        self.qa_before = self.qa_version()
+
+    def qa_version(self):
+        text = self.device.shell('dumpsys', 'package', QA_PACKAGE)
+        found = re.findall(r'versionCode=(\d+)', text)
+        stamp = re.findall(r'lastUpdateTime=([^\r\n]+)', text)
+        return (found[:1], stamp[:1])
+
+    def guard(self):
+        if self.main.save_bytes() != self.main_before:
+            raise RuntimeError('Main save bytes changed; stopped')
+        if self.qa_version() != self.qa_before:
+            raise RuntimeError('The QA app changed; stopped')
+
+    def install(self, apk):
+        sdk = ROOT/'.tools/android-sdk/build-tools/35.0.0'
+        badging = subprocess.check_output([str(sdk/'aapt.exe'), 'dump', 'badging', str(apk)], text=True)
+        if not badging.startswith("package: name='"+PLAYTEST_PACKAGE+"'") or 'application-debuggable' in badging:
+            raise RuntimeError('Refusing anything except the non-debuggable isolated playtest package')
+        if re.findall(r"uses-permission: name='([^']+)'", badging) != ['android.permission.VIBRATE']:
+            raise RuntimeError('Unexpected playtest permissions')
+        env = dict(os.environ)
+        env.setdefault('JAVA_HOME', r'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot')
+        audit = subprocess.check_output([str(sdk/'apksigner.bat'), 'verify', '--verbose', '--print-certs', str(apk)], text=True, env=env)
+        cert = re.search(r'certificate SHA-256 digest:\s*([a-fA-F0-9]+)', audit)
+        if not cert or cert[1].lower() != PERMANENT_CERT:
+            raise RuntimeError('Playtest APK has a different identity')
+        self.guard()
+        was_installed = self.device.installed()
+        result = self.device.adb('install', '-r', str(apk))
+        self.guard()
+        receipt = {'package': PLAYTEST_PACKAGE, 'apk_sha256': hashlib.sha256(apk.read_bytes()).hexdigest(),
+            'certificate_sha256': PERMANENT_CERT, 'update': was_installed, 'adb_result': result.strip(),
+            'main_save_byte_equal': True, 'qa_app_unchanged': True}
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
+        (self.output/(stamp+'-install.json')).write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
+        return receipt
+
+    def log(self):
+        pid = self.device.pid()
+        if pid is None:
+            raise RuntimeError('The playtest app is not running')
+        return self.device.adb('logcat', '--pid='+str(pid), '-d', '-t', '2000')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--serial')
+    parser.add_argument('--output', type=Path, default=ROOT/'.tools/android-playtest/device')
+    commands = parser.add_subparsers(dest='action', required=True)
+    commands.add_parser('install').add_argument('apk', type=Path)
+    for action in ['launch', 'stop', 'back', 'logcat', 'memory']:
+        commands.add_parser(action)
+    commands.add_parser('capture').add_argument('label')
+    commands.add_parser('tap').add_argument('point', type=int, nargs=2)
+    commands.add_parser('swipe').add_argument('points', type=int, nargs=4)
+    args = parser.parse_args()
+    play = Playtest(args.serial, args.output)
+    if args.action == 'install':
+        print(json.dumps(play.install(args.apk), indent=2))
+    elif args.action == 'launch':
+        print(play.device.shell('am', 'start', '-W', '-n', play.device.activity))
+    elif args.action == 'stop':
+        play.device.shell('am', 'force-stop', PLAYTEST_PACKAGE)
+    elif args.action == 'tap':
+        play.device.input('tap', args.point)
+    elif args.action == 'swipe':
+        play.device.input('swipe', args.points)
+    elif args.action == 'back':
+        play.device.foreground()
+        play.device.shell('input', 'keyevent', 'KEYCODE_BACK')
+    elif args.action == 'capture':
+        if not re.fullmatch(r'[a-z0-9-]{1,64}', args.label):
+            raise ValueError('Use a plain capture label')
+        play.device.capture(play.output/(args.label+'.png'))
+        print(play.output/(args.label+'.png'))
+    elif args.action == 'logcat':
+        path = play.output/'latest-app-logcat.txt'
+        path.write_text(play.log(), encoding='utf-8')
+        print(path)
+    elif args.action == 'memory':
+        text = play.device.shell('dumpsys', 'meminfo', PLAYTEST_PACKAGE)
+        total = re.search(r'TOTAL PSS:\s*(\d+)', text) or re.search(r'(?m)^\s*TOTAL\s+(\d+)', text)
+        print(json.dumps({'total_pss_kib': int(total[1]) if total else None}))
+    play.guard()
+
+
+if __name__ == '__main__':
+    main()

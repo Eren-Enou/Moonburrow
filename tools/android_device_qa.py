@@ -19,6 +19,7 @@ from agent_session import assert_active
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'org.moonburrow.sanctuary'
 QA_PACKAGE = 'org.moonburrow.sanctuary.qa'
+PLAYTEST_PACKAGE = 'org.moonburrow.sanctuary.playtest'
 ACTIVITY = PACKAGE+'/com.godot.game.GodotApp'
 ADB = ROOT/'.tools/android-sdk/platform-tools/adb.exe'
 
@@ -35,8 +36,8 @@ def host(*args, binary=False, input_text=None):
 
 class Device:
     def __init__(self, serial=None, package=PACKAGE):
-        if package not in (PACKAGE, QA_PACKAGE):
-            raise RuntimeError('Only the main and explicitly isolated Moonburrow QA packages are authorized')
+        if package not in (PACKAGE, QA_PACKAGE, PLAYTEST_PACKAGE):
+            raise RuntimeError('Only the main and explicitly isolated Moonburrow QA/playtest packages are authorized')
         self.package = package
         self.activity = package+'/com.godot.game.GodotApp'
         if not serial:

@@ -13,6 +13,19 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 QA_PACKAGE = 'org.moonburrow.sanctuary.qa'
+PLAYTEST_PACKAGE = 'org.moonburrow.sanctuary.playtest'
+# Each variant is its own Android package (own app data), so neither can see
+# or change the main app's save, nor each other's.
+VARIANTS = {
+    'qa': {'package': QA_PACKAGE, 'preset': 'Android Physical QA', 'label': 'Moonburrow QA',
+        'feature': 'moonburrow_qa', 'folder': 'qa_runtime', 'entry': 'tests/android_release_qa_entry.gd',
+        'node': 'MoonburrowReleaseQA', 'seed': None,
+        'scope': 'Isolated non-debuggable release engine with read-only test oracle; not the shipping package'},
+    'playtest': {'package': PLAYTEST_PACKAGE, 'preset': 'Android Playtest', 'label': 'Moonburrow Playtest',
+        'feature': 'moonburrow_playtest', 'folder': 'playtest_runtime', 'entry': 'tests/android_playtest_entry.gd',
+        'node': 'MoonburrowPlaytest', 'seed': 'tests/fixtures/android_complete_v1.json',
+        'scope': 'Isolated human playtest package: fresh-start and established sanctuaries with their own saves; not the shipping package'},
+}
 
 
 def replace_once(text, before, after):
@@ -21,7 +34,8 @@ def replace_once(text, before, after):
     return text.replace(before, after)
 
 
-def stage(output, version_code=None):
+def stage(output, version_code=None, variant='qa'):
+    config = VARIANTS[variant]
     output = output.resolve()
     if not output.is_relative_to(ROOT/'.tools') or not output.is_relative_to(ROOT):
         raise ValueError('QA stage must be a new directory within this repository .tools')
@@ -50,7 +64,7 @@ def stage(output, version_code=None):
         inputs[relative.as_posix()] = hashlib.sha256(data).hexdigest()
     project = (output/'project.godot').read_text(encoding='utf-8-sig')
     project = replace_once(project, 'run/main_scene="res://scenes/main.tscn"',
-        'run/main_scene="res://qa_runtime/entry.tscn"')
+        'run/main_scene="res://%s/entry.tscn"' % config['folder'])
     (output/'project.godot').write_bytes(project.encode('utf-8'))
     presets = (output/'export_presets.cfg').read_text(encoding='utf-8-sig').split('[preset.1]')[0]
     source_code = re.search(r'(?m)^version/code=(\d+)$', presets)
@@ -60,36 +74,35 @@ def stage(output, version_code=None):
     if version_code is None:
         version_code = int(source_code[1])
     version_name = source_name[1]
-    for before, after in [('name="Android"', 'name="Android Physical QA"'),
-        ('custom_features=""', 'custom_features="moonburrow_qa"'),
-        ('package/unique_name="org.moonburrow.sanctuary"', 'package/unique_name="'+QA_PACKAGE+'"'),
-        ('package/name="Moonburrow"', 'package/name="Moonburrow QA"')]:
+    for before, after in [('name="Android"', 'name="%s"' % config['preset']),
+        ('custom_features=""', 'custom_features="%s"' % config['feature']),
+        ('package/unique_name="org.moonburrow.sanctuary"', 'package/unique_name="'+config['package']+'"'),
+        ('package/name="Moonburrow"', 'package/name="%s"' % config['label'])]:
         presets = replace_once(presets, before, after)
+    if config['seed']:
+        presets = replace_once(presets, 'include_filter="content/*.json,', 'include_filter="content/*.json,%s/*.json,' % config['folder'])
     presets, replacements = re.subn(r'(?m)^version/code=\d+$', 'version/code='+str(version_code), presets)
     if replacements != 1:
         raise RuntimeError('Expected one QA export version code')
     (output/'export_presets.cfg').write_bytes(presets.encode('utf-8'))
-    runtime = output/'qa_runtime'; runtime.mkdir()
-    entry = ROOT/'tests/android_release_qa_entry.gd'
+    runtime = output/config['folder']; runtime.mkdir()
+    entry = ROOT/config['entry']
     runtime.joinpath('entry.gd').write_bytes(entry.read_bytes())
-    runtime.joinpath('entry.tscn').write_bytes(b'''[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://qa_runtime/entry.gd" id="1"]
-[node name="MoonburrowReleaseQA" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1")
-''')
-    manifest = {'package': QA_PACKAGE, 'version_code': version_code, 'version_name': version_name,
+    if config['seed']:
+        runtime.joinpath('established.json').write_bytes((ROOT/config['seed']).read_bytes())
+    scene = '\n'.join(['[gd_scene load_steps=2 format=3]',
+        '[ext_resource type="Script" path="res://%s/entry.gd" id="1"]' % config['folder'],
+        '[node name="%s" type="Control"]' % config['node'],
+        'layout_mode = 3', 'anchors_preset = 15', 'anchor_right = 1.0', 'anchor_bottom = 1.0',
+        'grow_horizontal = 2', 'grow_vertical = 2', 'script = ExtResource("1")', ''])
+    runtime.joinpath('entry.tscn').write_bytes(scene.encode('utf-8'))
+    manifest = {'package': config['package'], 'variant': variant, 'version_code': version_code, 'version_name': version_name,
         'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'production_input_sha256': inputs, 'qa_entry_sha256': hashlib.sha256(entry.read_bytes()).hexdigest(),
-        'scope': 'Isolated non-debuggable release engine with read-only test oracle; not the shipping package'}
+        'scope': config['scope']}
     with (output.parent/(output.name+'-source.json')).open('x', encoding='utf-8', newline='\n') as stream:
         stream.write(json.dumps(manifest, indent=2)+'\n')
-    return {'project': str(output), 'package': QA_PACKAGE, 'version_code': version_code, 'version_name': version_name,
+    return {'project': str(output), 'package': config['package'], 'variant': variant, 'version_code': version_code, 'version_name': version_name,
         'source_files': len(inputs)}
 
 
@@ -99,8 +112,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--version-code', type=int, help='Override QA update code; defaults to production Android code')
+    parser.add_argument('--variant', choices=sorted(VARIANTS), default='qa')
     args = parser.parse_args()
-    print(json.dumps(stage(args.output, args.version_code)))
+    print(json.dumps(stage(args.output, args.version_code, args.variant)))
 
 
 if __name__ == '__main__':

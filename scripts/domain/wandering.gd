@@ -143,6 +143,10 @@ func validate(cat: MoonCatalog) -> PackedStringArray:
 		if not ResourceLoader.exists(item.art): errors.append("Missing location art: " + item.id)
 		for visitor in item.get("visitors", []):
 			if cat.find_entry("familiars", visitor.familiar).is_empty(): errors.append("Unknown visitor: " + item.id)
+			# A visitor (104 px) must never cover a glimmer (88 px): on the phone
+			# the visitor would take the tap. Keep their centres well apart.
+			for entry in item.points:
+				if Vector2(visitor.at[0], visitor.at[1]).distance_to(Vector2(entry.at[0], entry.at[1])) < 100.0: errors.append("Visitor covers a glimmer: %s/%s" % [visitor.familiar, entry.id])
 		for entry in item.points:
 			if entry.id in ids: errors.append("Duplicate point: " + entry.id)
 			if entry.get("finale", false) and (entry.has("after") or entry.has("after_familiar") or item.points.filter(func(other: Dictionary) -> bool: return other.get("finale", false)).size() != 1): errors.append("A place has exactly one plain finale: " + entry.id)

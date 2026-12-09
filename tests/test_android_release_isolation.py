@@ -205,5 +205,43 @@ name="Must not be exported"
                 self.assertFalse((root/'.tools/rejected-credentials/assets/private.p12').exists())
 
 
+    def test_playtest_stage_is_its_own_package_with_seeded_established_save(self):
+        with tempfile.TemporaryDirectory(dir=staging.ROOT/'.tools', prefix='host-playtest-test-') as temp:
+            root = Path(temp).resolve()
+            (root/'tests/fixtures').mkdir(parents=True)
+            (root/'tests/android_playtest_entry.gd').write_text('extends Control\n')
+            (root/'tests/fixtures/android_complete_v1.json').write_text('{"version": 1.0}')
+            project = 'run/main_scene="res://scenes/main.tscn"\n'
+            preset = '''[preset.0]
+name="Android"
+custom_features=""
+include_filter="content/*.json,assets/x.txt"
+[preset.0.options]
+version/code=17
+version/name="0.3.0"
+package/unique_name="org.moonburrow.sanctuary"
+package/name="Moonburrow"
+[preset.1]
+name="Other"
+'''
+            (root/'project.godot').write_text(project)
+            (root/'export_presets.cfg').write_text(preset)
+            def git(args, **kwargs):
+                return 'fixture-head\n' if kwargs.get('text') else b'project.godot\0export_presets.cfg\0'
+            with patch.object(staging, 'ROOT', root), patch.object(staging.subprocess, 'check_output', side_effect=git):
+                output = root/'.tools/stage-playtest'
+                result = staging.stage(output, None, 'playtest')
+                self.assertEqual(result['package'], 'org.moonburrow.sanctuary.playtest')
+                self.assertNotIn(result['package'], [transport.PACKAGE, transport.QA_PACKAGE])
+                modified = (output/'export_presets.cfg').read_text()
+                self.assertIn('package/unique_name="org.moonburrow.sanctuary.playtest"', modified)
+                self.assertIn('custom_features="moonburrow_playtest"', modified)
+                self.assertIn('include_filter="content/*.json,playtest_runtime/*.json,', modified)
+                self.assertIn('res://playtest_runtime/entry.tscn', (output/'project.godot').read_text())
+                self.assertEqual((output/'playtest_runtime/established.json').read_text(), '{"version": 1.0}')
+                self.assertFalse((output/'qa_runtime').exists())
+                self.assertEqual((root/'export_presets.cfg').read_text(), preset)
+
+
 if __name__ == '__main__':
     unittest.main()

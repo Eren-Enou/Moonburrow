@@ -1,5 +1,13 @@
 # Agent handoff — Moonburrow
 
+## Depth and player experience checkpoint — December 8, 2026 (latest)
+
+Branch feat/keepers-atelier; see CURRENT_GOAL.md for what changed and PLAYER_JOURNEY_AUDIT.md for why. The full `tools/run_checks.ps1` passes. New tests: ideas_test, familiar_depth_test, exploration_depth_test, collection_preview_test, keeper_integration_test and playtest_entry_test, plus a host test for playtest staging.
+
+**Phone (Moto G).** A third, isolated app is installed: **Moonburrow Playtest** (`org.moonburrow.sanctuary.playtest`), built with `release_signing.ps1 -Action BuildPlaytest` and installed with `tools/android_playtest.py`. Both refuse any other package and check that the main save bytes and the QA app's version are unchanged. Its chooser opens a Fresh or an Established sanctuary (the complete v1 fixture, migrated on first open), each with its own save inside that app. The main app (complete 0.1.13 v1 save) and QA24 were not touched. Two device findings were fixed: the chooser was wider than the screen, and Hex/Wisp covered glimmers (validation now refuses that). See PLAYTEST_GUIDE.md for building, installing and running a human session.
+
+**Next:** a human playtest; nothing else is pending from this goal. Painted Keeper art is not integrated; KEEPER_ART_INTEGRATION.md lists the swap order once Pilot v3 is approved.
+
 ## Claude Code takeover checkpoint — December 8, 2026 (latest)
 
 Branch feat/keepers-atelier. Claude validated and committed Codex's uncommitted QA19/20 portrait study (6109a26), then implemented the saved Keeper slice: 2b65169 (schema v3 Keeper Sketchbook/editor/framed display), 99ef26e (real-input device driver + oracle v2 backup hash), a7895ca (version 0.3.0/code 17). Then 8c793e1 (Surprise me randomizer, live name heading, wrapping option labels, rerunnable device driver) and 70a60bb (Keeper catalog parsed once per process; tests/keeper_performance_review.gd). Full `tools/run_checks.ps1` passes, including tests/keeper_sketchbook_test.gd (80 checks).

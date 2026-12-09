@@ -11,6 +11,16 @@
 
 Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory <Codex package cache>` outside the sandbox; certificate 83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a verified each time. QA22 source is 70a60bb. Same-key updates QA20→21→22 kept exact save hashes, and QA22 passed the full real-tap Sketchbook run. QA23 (M1–M6, ab7d0c0 plus the oracle change) and QA24 (with the device fixes) were built the same way, and their same-key updates kept exact QA save hashes. QA24 passed the sanctuary walk (ANDROID_QA.md). Not a shipping APK.
 
+## Isolated playtest artifacts (0.3.0, `org.moonburrow.sanctuary.playtest`)
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| build/release-qa/moonburrow-0.3.0-playtest-17.apk | 67,053,956 | 9e3397ee2805afed9d2a2466578ba65729cfb89ad1d9457604e4756795b395fe |
+| build/release-qa/moonburrow-0.3.0-playtest-18.apk | 67,058,052 | 45ac2cc194f46a120f5ffe67c6d7f3530b63f67dd02a1feb58de51f79a2fe577 |
+| build/release-qa/moonburrow-0.3.0-playtest-19.apk | 67,058,052 | a85da64c2d237b40078a2ddd664716dc3a8bcc640164cfaecdc0ff05d9180959 |
+
+Built by Claude with `release_signing.ps1 -Action BuildPlaytest`; permanent certificate, v2/v3 signatures, non-debuggable and VIBRATE-only checks passed for each. 17 showed the chooser wider than the screen; 18 fixed it; 19 adds the visitor-placement fix and is the one to playtest. Each install by `tools/android_playtest.py` reported the main save byte-equal and the QA app unchanged. On 19, real taps verified: both sanctuaries open (established migrates from the complete v1 fixture), the map's Feeds lines, a colour find on the meadow painting, all four meadow finds, the finale appearing and opening as page 1 of 5, the island's story button and Button's untold-story hint in Craft. PSS 216–221 MiB (220,770 and 226,232 KiB).
+
 ## Earlier isolated portrait study artifacts
 
 | Artifact | Bytes | SHA-256 |

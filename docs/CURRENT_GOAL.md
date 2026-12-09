@@ -46,7 +46,15 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - 20/20 real-tap checks, plus a project finished and Gather.
   - Real v3→v4 migration with an exact `.v3-original`.
   - Four layout and guidance findings, all fixed and re-verified on the device.
-- [ ] **Next:** a review with the developer (human play of QA24 or a main build). Polish from that within the Dec 20 freeze.
+- [x] **Depth, progression and player experience** (second /goal, Dec 8). Commits 3d0ce9a, 16431bf, 558ce18, 7785c90 and the playtest checkpoint.
+  - Audit: PLAYER_JOURNEY_AUDIT.md (journey, economy, priority problems and what changed).
+  - First session ends at Home; the field guide moved to Settings. Home has an "Ideas for now" card (one suggestion per kind, each a tap to the place). You can follow one collection.
+  - Familiars notice lights and their explored favourite place, and each shares one treat story (eight new notes). This gives the board and cauldron a purpose after the last friend. No decay, no obligation.
+  - Each place ends with a finale glimmer; the five are the island's story (30 finds). Map cards say which collections a place feeds; find vignettes show the place and colour swatches.
+  - Looks still to find can be previewed on your own Keeper and followed from there; project rewards show the colour on your Keeper.
+  - Painted-art integration prep without integrating art: KEEPER_ART_INTEGRATION.md, stricter replacement check, swap rehearsal test, rejected v2 pilot excluded from exports.
+  - Isolated **playtest app** (`org.moonburrow.sanctuary.playtest`) with Fresh and Established sanctuaries, installed on the Moto G; see PLAYTEST_GUIDE.md.
+- [ ] **Next:** a human playtest with the playtest app (PLAYTEST_GUIDE.md), then polish from what it shows, within the Dec 20 freeze.
 
 Freeze is Dec 20. Reduce scope rather than destabilize.
 

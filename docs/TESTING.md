@@ -47,6 +47,18 @@ Current runtime: alpha 0.1.13; protected original baseline tag baseline/original
 
 ## Current headless checks
 
+Added Dec 8 (depth /goal), all in `run_checks.ps1`:
+
+| Suite | Scope |
+|---|---|
+| ideas_test.gd | 25 checks: Home ideas, order, tap-through destinations, Follow |
+| familiar_depth_test.gd | 34 checks: light and explored-place lines, per-session, treat sharing (domain and UI), save |
+| exploration_depth_test.gd | 20 checks: finale visibility, the island's story, Feeds lines, find stage and swatch |
+| collection_preview_test.gd | 11 checks: preview of a look still to find changes nothing, follow from preview, reward colour on the Keeper |
+| keeper_integration_test.gd | 13 checks: swap rehearsal behind IDs, refusals, export exclusion of unused Keeper art |
+| playtest_entry_test.gd | 5 checks: the playtest chooser fits 540 px |
+| test_android_release_isolation.py | adds the playtest staging test (own package, seeded established save, QA runtime absent) |
+
 Claim the exclusive session in AGENT_HANDOFF.md, then run `python tools/agent_session.py run --agent codex -- powershell -File tools/run_checks.ps1`; it imports the project and fails on Godot error logs as well as nonzero process exits. Tests use isolated user://test-* files, never live moonburrow.json. The final baseline run passes:
 
 | Suite | Actual scope/result |

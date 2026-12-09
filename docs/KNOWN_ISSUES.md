@@ -1,5 +1,11 @@
 # Known issues, limits and open gates
 
+- **Depth changes (Dec 8) are verified headless, by the journey bot (558 taps, every find, note and project) and partly on the phone** (playtest 19: chooser, both sanctuaries, map, finds, the meadow finale and story button, Craft's story hint). Actually sharing a treat, reading the story dialog, look previews and the ideas card's tap-throughs were not tapped on the device. No human has played them.
+- **The island-story finds use decoration icons** until the five paintings in ART_REQUESTS.md exist.
+- **Treat stories are one-time.** Sharing again is a pleasant moment with no new content. That is deliberate (no grind), but it means gathering has no new reward after the eight stories.
+- **The established playtest sanctuary is synthetic** (the complete v1 fixture). It has no Keepers and may differ from the recipient's real decorations and settings.
+- **Thumbnail caching is not built.** Nothing measured shows that composing Keepers is slow; revisit only if the Sketchbook measures badly with many Keepers.
+
 - **M1–M6 are verified headless and by a scripted phone walk (QA24).** There has been no human playtest yet, and the 1–2 hour target is an estimate. The first-session Keeper choice has not been seen on a device, because that needs a fresh save. Find and reward dialogs leave empty space below short text.
 
 - **Looks reuse the 42 existing pieces**, so collections differ mostly in combinations and colours until Pilot v3 or later art adds pieces. Earning a look gives a styled preset and its earned colours, not a piece that could not be picked by hand.

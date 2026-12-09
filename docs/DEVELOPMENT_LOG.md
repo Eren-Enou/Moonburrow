@@ -1,5 +1,20 @@
 # Development log
 
+## December 8, 2026 — Depth, progression and player experience
+
+Audit first (PLAYER_JOURNEY_AUDIT.md): the board and Dust lost their purpose after Nyx; Home had no next objective; exploration was a list; collections were passive; the opening had friction; reward pop-ups were half empty; familiar lines repeated.
+
+Changes, each with tests:
+- **Opening and Home:** the opening ends at Home; the field guide is in Settings. An ideas card offers one tap-through suggestion per kind. You can follow a collection.
+- **Familiars:** lines for the lights they love and their explored place, said once per session. One shared-treat story each.
+- **Exploration:** a finale glimmer per place forms the island's story. Feeds lines on the map. Find vignettes on the place's painting, with swatches.
+- **Collections:** previews of looks still to find on your own Keeper, followed from the preview. The followed collection leads the Looks tab. Reward colours are shown on your Keeper.
+- **Art prep:** the replacement check also covers palettes and new exclusions. A swap rehearsal test. Exports no longer ship the v2 pilot.
+
+The journey bot now shares every treat and reaches all 30 finds, 24 notes and 10 projects in 558 taps, with 82 reward moments. The longest gap without anything new is 54 taps.
+
+Playtest app: a third package with Fresh and Established sanctuaries. The first phone build (code 17) showed the chooser wider than the screen; fixed and caught by a new layout test (checked by reintroducing the long label). On the phone, Hex in the meadow covered a glimmer; Wisp at the moonwater was close to covering one. Both moved; validation now refuses a visitor within 100 px of a glimmer.
+
 ## December 8, 2026 — M1–M6 on the phone (QA23/QA24)
 
 QA23 and QA24 were built with the permanent key and installed with exact save retention. The real v3→v4 device migration kept an exact `.v3-original`.

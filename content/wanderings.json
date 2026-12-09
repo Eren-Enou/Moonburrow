@@ -59,8 +59,8 @@
       "forage": true,
       "unlock_familiars": 0,
       "visitors": [
-        {"familiar": "button", "at": [150, 470], "line": "Button is arranging fallen leaves by size. “Somebody has to.”"},
-        {"familiar": "hex", "at": [395, 455], "line": "Hex points a paw at a dandelion. It does not turn into anything. Hex insists this was the plan."}
+        {"familiar": "button", "at": [150, 490], "line": "Button is arranging fallen leaves by size. “Somebody has to.”"},
+        {"familiar": "hex", "at": [420, 410], "line": "Hex points a paw at a dandelion. It does not turn into anything. Hex insists this was the plan."}
       ],
       "points": [
         {"id": "meadow_signpost", "name": "A leaning signpost", "at": [270, 300], "icon": "res://assets/ingredients/botanical_2-painted-v1.png",
@@ -163,7 +163,7 @@
       "unlock_familiars": 3,
       "visitors": [
         {"familiar": "selene", "at": [270, 470], "line": "Selene gazes into the water. The moon gazes back. Both seem satisfied."},
-        {"familiar": "wisp", "at": [430, 430], "line": "Wisp is standing slightly inside the pond, and slightly not."}
+        {"familiar": "wisp", "at": [430, 400], "line": "Wisp is standing slightly inside the pond, and slightly not."}
       ],
       "points": [
         {"id": "water_mirror", "name": "The Mirror Pool", "at": [270, 360], "icon": "res://assets/decorations/crescent_mirror-painted-v1.png",
