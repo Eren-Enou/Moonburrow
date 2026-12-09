@@ -6,6 +6,12 @@ var canvas: Control
 # How a dye-mask path becomes a texture. The playtest rehearsal can supply
 # generated masks here so it writes nothing; the game uses imported files.
 var mask_source: Callable = MoonUI.texture
+# How makeup art becomes a texture. Synthetic rehearsal styles (paths that
+# start with synthetic://) are supplied here; the game uses imported files.
+var cosmetic_source: Callable = MoonUI.texture
+# Set only by the playtest makeup rehearsal and tests: how synthetic://
+# makeup is drawn. The shipped catalogue never names a synthetic path.
+static var synthetic_textures: Callable
 var appearance: Dictionary = {}
 
 func _init() -> void:
@@ -29,13 +35,32 @@ func set_appearance(recipe: Dictionary) -> void:
 		canvas.remove_child(child)
 		child.queue_free()
 	for contribution in registry.layers(appearance):
-		var image := MoonUI.image(contribution.art, Vector2.ZERO)
+		var image: TextureRect
+		if contribution.has("cosmetic"):
+			image = TextureRect.new()
+			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		else:
+			image = MoonUI.image(contribution.art, Vector2.ZERO)
 		image.stretch_mode = TextureRect.STRETCH_SCALE
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		image.set_meta("source_art", contribution.art)
 		image.set_meta("color_channel", contribution.channel)
 		image.set_meta("layer_order", contribution.order)
-		if contribution.channel != "":
+		if contribution.has("cosmetic"):
+			# One registered source per style: tinted by the chosen colour,
+			# faded by the chosen amount. Nothing is baked into saved data.
+			var art: String = contribution.art
+			image.texture = synthetic_textures.call(art) if art.begins_with("synthetic://") and synthetic_textures.is_valid() else cosmetic_source.call(art)
+			image.set_meta("cosmetic", contribution.cosmetic)
+			var pigment := ShaderMaterial.new()
+			pigment.shader = preload("res://scripts/ui/portrait_tint.gdshader")
+			var rgba: Array = contribution.color
+			pigment.set_shader_parameter("primary_color", Color(rgba[0], rgba[1], rgba[2], rgba[3]))
+			pigment.set_shader_parameter("tint_mode", 1 if contribution.tint == "ramp" else 0)
+			image.material = pigment
+			image.modulate.a = contribution.amount
+		elif contribution.channel != "":
 			var tint := ShaderMaterial.new()
 			tint.shader = preload("res://scripts/ui/portrait_tint.gdshader")
 			var color: Array = appearance.colors[contribution.channel]

@@ -12,6 +12,44 @@ static func shared_data() -> Dictionary:
 		shared = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
 	return shared
 
+# Independent makeup, optional and absent by default. A catalogue may define
+# styles for these kinds; an appearance may wear at most one style of each,
+# with its own colour and amount (0..1). Each style is one registered source
+# tinted at runtime (ramp: mid-grey = the chosen colour), never a texture per
+# opacity. Saves require schema v5 (MoonSaveStore).
+const COSMETIC_KINDS := ["shadow", "blush", "liner", "lashes", "lipstick"]
+const COSMETIC_KEYS := ["style", "color", "amount"]
+
+func cosmetic_kinds() -> Array:
+	var defined: Dictionary = data.get("cosmetics", {})
+	return COSMETIC_KINDS.filter(func(kind: String) -> bool: return defined.has(kind) and not defined[kind].get("styles", []).is_empty())
+
+func cosmetic_style(kind: String, id: String) -> Dictionary:
+	for style in data.get("cosmetics", {}).get(kind, {}).get("styles", []):
+		if style.id == id: return style
+	return {}
+
+# The art this style draws for this face, or "" when it has no fitting shape
+# (a lipstick without a mask for the chosen mouth, or eyes it does not fit).
+# The choice stays saved and returns when a fitting feature is chosen.
+func cosmetic_art(kind: String, style: Dictionary, appearance: Dictionary) -> String:
+	if style.is_empty(): return ""
+	var parts: Dictionary = appearance.get("parts", {})
+	if style.has("masks"): return str(style.masks.get(parts.get("mouth", ""), ""))
+	if style.has("eyes") and parts.get("eyes", "") not in style.eyes: return ""
+	return str(style.get("art_by_eyes", {}).get(parts.get("eyes", ""), style.get("art", "")))
+
+func valid_cosmetics(value: Variant) -> bool:
+	if not value is Dictionary or value.size() > COSMETIC_KINDS.size(): return false
+	for kind in value:
+		var entry_value: Variant = value[kind]
+		if not kind is String or kind not in COSMETIC_KINDS or not entry_value is Dictionary or entry_value.size() != COSMETIC_KEYS.size(): return false
+		if not entry_value.get("style") is String or cosmetic_style(kind, entry_value.style).is_empty(): return false
+		if not valid_color(entry_value.get("color")): return false
+		var amount: Variant = entry_value.get("amount")
+		if not (amount is float or amount is int) or not is_finite(float(amount)) or amount < 0 or amount > 1: return false
+	return true
+
 func entry(section: String, id: String) -> Dictionary:
 	for item in data.get(section, []):
 		if item.id == id: return item
@@ -48,6 +86,7 @@ func valid_appearance(value: Variant, entitlements: Array, preview: bool = false
 		if not preview and not owned(part, entitlements): return false
 		for excluded in part.excludes:
 			if excluded in choices: return false
+	if value.has("cosmetics") and not valid_cosmetics(value.cosmetics): return false
 	return true
 
 func layers(appearance: Dictionary) -> Array[Dictionary]:
@@ -55,12 +94,61 @@ func layers(appearance: Dictionary) -> Array[Dictionary]:
 	for contribution in entry("bases", appearance.base).layers: result.append(contribution.duplicate(true))
 	for id in appearance.parts.values():
 		for contribution in entry("parts", id).layers: result.append(contribution.duplicate(true))
+	# Makeup sits above the feature it decorates (orders from the catalogue);
+	# zero amount draws nothing, so the legacy face is exact.
+	var worn: Dictionary = appearance.get("cosmetics", {})
+	for kind in worn:
+		var definition: Dictionary = data.get("cosmetics", {}).get(kind, {})
+		var art := cosmetic_art(kind, cosmetic_style(kind, worn[kind].style), appearance)
+		if art.is_empty() or float(worn[kind].amount) <= 0.0: continue
+		result.append({"art": art, "order": definition.order, "channel": "", "hair_pattern": false, "cosmetic": kind, "color": worn[kind].color.duplicate(), "amount": float(worn[kind].amount), "tint": definition.get("tint", "ramp")})
 	for contribution in result:
 		# A future validated anatomy variant can override a contribution's
 		# placement in the stack through data, without combination code.
 		contribution.order = contribution.get("order_by_base", {}).get(appearance.base, contribution.order)
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
 	return result
+
+func validate_cosmetics() -> PackedStringArray:
+	var errors := PackedStringArray()
+	var defined: Variant = data.get("cosmetics", {})
+	if not defined is Dictionary: return PackedStringArray(["Cosmetics must be an object of kinds"])
+	for kind in defined:
+		var definition: Variant = defined[kind]
+		if kind not in COSMETIC_KINDS:
+			errors.append("Unknown cosmetic kind: " + str(kind))
+			continue
+		if not definition is Dictionary or str(definition.get("name", "")).is_empty():
+			errors.append("Cosmetic kind needs a name: " + kind)
+			continue
+		var order: Variant = definition.get("order")
+		if not (order is float or order is int) or order < 0 or order > 1024: errors.append("Cosmetic kind needs an order 0..1024: " + kind)
+		if definition.get("tint", "ramp") not in ["ramp", "multiply"]: errors.append("Unknown cosmetic tint: " + kind)
+		if not valid_color(definition.get("default_color")): errors.append("Cosmetic kind needs a default colour: " + kind)
+		var ids: Array = []
+		for style in definition.get("styles", []):
+			var id := str(style.get("id", ""))
+			if id.is_empty() or id in ids: errors.append("Cosmetic style ids must be unique and present: " + kind)
+			ids.append(id)
+			if str(style.get("name", "")).is_empty(): errors.append("Cosmetic style needs a name: " + id)
+			var paths: Array = []
+			if kind == "lipstick":
+				if not style.get("masks") is Dictionary or style.masks.is_empty(): errors.append("Lipstick needs a mask for at least one mouth: " + id)
+				for mouth in style.get("masks", {}):
+					var part := entry("parts", str(mouth))
+					if part.is_empty() or part.slot != "mouth": errors.append("Lipstick mask for an unknown mouth: %s/%s" % [id, str(mouth)])
+					paths.append(style.masks[mouth])
+			else:
+				if not style.get("art") is String: errors.append("Cosmetic style needs art: " + id)
+				else: paths.append(style.art)
+				for eyes in style.get("eyes", []) + style.get("art_by_eyes", {}).keys():
+					var part := entry("parts", str(eyes))
+					if part.is_empty() or part.slot != "eyes": errors.append("Cosmetic fitted to unknown eyes: %s/%s" % [id, str(eyes)])
+				paths.append_array(style.get("art_by_eyes", {}).values())
+			for path in paths:
+				if not path is String or not (str(path).begins_with("res://") or str(path).begins_with("synthetic://")): errors.append("Cosmetic art must be a res:// path: " + id)
+				elif str(path).begins_with("res://") and not FileAccess.file_exists(path): errors.append("Missing cosmetic art: " + str(path))
+	return errors
 
 # The one selection rule both renderers share: an authored dye mask is used
 # only for a non-solid saved pattern that this hair layer provides a mask for.
@@ -122,7 +210,9 @@ func validate() -> PackedStringArray:
 				if not base.anchors.has(anchor): errors.append("Missing portrait attachment anchor: " + part.id + "/" + anchor)
 		for excluded in part.excludes:
 			if entry("parts", excluded).is_empty(): errors.append("Unknown excluded component: " + part.id)
+	errors.append_array(validate_cosmetics())
 	if not valid_appearance(default_appearance(), []): errors.append("Invalid free Keeper appearance")
+	if default_appearance().has("cosmetics"): errors.append("The free Keeper wears no makeup by default")
 	for look in data.review_looks:
 		if not valid_appearance(look.appearance, [], true): errors.append("Invalid review composition: " + look.name)
 	return errors

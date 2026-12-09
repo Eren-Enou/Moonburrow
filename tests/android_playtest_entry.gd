@@ -157,6 +157,7 @@ func rehearsal() -> void:
 	verdict.name = "RehearsalVerdict"
 	column.add_child(verdict)
 	dye_masks(column)
+	makeup(column)
 	column.add_child(MoonUI.label("Each look below is drawn through the stand-in, in colours nobody would choose, so a piece that loses its colour or order shows at once.", 17, Color("d8cce4")))
 	var grid := GridContainer.new()
 	grid.name = "RehearsalLooks"
@@ -214,6 +215,60 @@ func dye_masks(column: VBoxContainer) -> void:
 		recipe.colors.hair_secondary = [0.0, 0.0, 1.0, 1.0]
 		sample(grid, entry[0], entry[1], recipe, func(_path: String) -> Texture2D: return mask)
 	column.add_child(MoonUI.label("Left of each hair red, right blue; with a mask the middle is an even purple.", 16, Color("d8cce4")))
+
+# Synthetic makeup for rehearsing the cosmetics contract before any painted
+# makeup is approved: mid-grey shapes (ramp: mid-grey = the chosen colour) at
+# the bust's eye, cheek and mouth anchors. Liner fits only soft and almond
+# eyes; lipstick has masks for the smile and calm mouths only. Tests share it.
+static func synthetic_makeup(catalog: Dictionary) -> Dictionary:
+	var result := catalog.duplicate(true)
+	result["cosmetics"] = {
+		"shadow": {"name": "Eyeshadow", "order": 68, "default_color": [0.55, 0.42, 0.7, 1.0], "styles": [{"id": "soft_wash", "name": "Soft wash", "art": "synthetic://shadow"}]},
+		"blush": {"name": "Blush", "order": 63, "default_color": [0.86, 0.45, 0.5, 1.0], "styles": [{"id": "rosy", "name": "Rosy", "art": "synthetic://blush"}]},
+		"liner": {"name": "Liner", "order": 72.5, "default_color": [0.12, 0.1, 0.16, 1.0], "styles": [{"id": "wing", "name": "Wing", "art": "synthetic://liner", "eyes": ["eyes_soft", "eyes_almond"]}]},
+		"lashes": {"name": "Lashes", "order": 73, "default_color": [0.1, 0.08, 0.12, 1.0], "styles": [{"id": "flutter", "name": "Flutter", "art": "synthetic://lashes"}]},
+		"lipstick": {"name": "Lipstick", "order": 84.5, "default_color": [0.62, 0.16, 0.3, 1.0], "styles": [{"id": "satin", "name": "Satin", "masks": {"mouth_smile": "synthetic://lips", "mouth_calm": "synthetic://lips"}}]},
+	}
+	return result
+
+static func synthetic_makeup_image(path: String) -> Image:
+	var image := Image.create_empty(512, 640, false, Image.FORMAT_RGBA8)
+	var spots: Array = {"synthetic://shadow": [[211, 261, 26, 8], [301, 261, 26, 8]], "synthetic://blush": [[195, 326, 22, 13], [317, 326, 22, 13]],
+		"synthetic://liner": [[211, 279, 24, 2], [301, 279, 24, 2]], "synthetic://lashes": [[211, 267, 24, 2], [301, 267, 24, 2]], "synthetic://lips": [[256, 361, 18, 6]]}.get(path, [])
+	for spot in spots:
+		for y in range(spot[1] - spot[3], spot[1] + spot[3] + 1):
+			for x in range(spot[0] - spot[2], spot[0] + spot[2] + 1):
+				var d := pow((x - spot[0]) / float(spot[2]), 2) + pow((y - spot[1]) / float(spot[3]), 2)
+				if d <= 1.0: image.set_pixel(x, y, Color8(128, 128, 128, int(255 * clampf((1.0 - d) * 2.0, 0.0, 1.0))))
+	return image
+
+static func synthetic_makeup_texture(path: String) -> Texture2D:
+	return ImageTexture.create_from_image(synthetic_makeup_image(path))
+
+# Makeup on this phone's GPU, through synthetic stand-ins (no painted makeup
+# is approved yet): each kind tinted and faded at runtime from one source.
+func makeup(column: VBoxContainer) -> void:
+	column.add_child(MoonUI.label("Makeup", 24, MoonUI.GOLD))
+	MoonKeeperPortrait.synthetic_textures = synthetic_makeup_texture
+	var data := synthetic_makeup(MoonKeeperCatalog.shared_data())
+	var grid := GridContainer.new()
+	grid.name = "RehearsalMakeup"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	column.add_child(grid)
+	var registry := MoonKeeperCatalog.new()
+	registry.data = data
+	var colours := {"shadow": [0.1, 0.75, 0.9, 1.0], "blush": [1.0, 0.2, 0.5, 1.0], "liner": [0.05, 0.05, 0.05, 1.0], "lashes": [0.9, 0.85, 0.1, 1.0], "lipstick": [0.85, 0.0, 0.1, 1.0]}
+	var styles := {"shadow": "soft_wash", "blush": "rosy", "liner": "wing", "lashes": "flutter", "lipstick": "satin"}
+	for entry in [["None (the legacy face)", 0.0, "eyes_soft", "mouth_smile"], ["All five · full", 1.0, "eyes_soft", "mouth_smile"], ["All five · light", 0.35, "eyes_soft", "mouth_smile"], ["Round eyes, fangs: no liner, no lipstick", 1.0, "eyes_round", "mouth_fangs"]]:
+		var recipe: Dictionary = registry.default_appearance()
+		recipe.parts.eyes = entry[2]
+		recipe.parts.mouth = entry[3]
+		if entry[1] > 0.0:
+			recipe["cosmetics"] = {}
+			for kind in styles: recipe.cosmetics[kind] = {"style": styles[kind], "color": colours[kind], "amount": entry[1]}
+		sample(grid, entry[0], data, recipe)
+	column.add_child(MoonUI.label("Full: cyan lids, pink cheeks, black liner, yellow lashes, red lips. Light is the same, fainter. The last keeps shadow, blush and lashes only.", 16, Color("d8cce4")))
 
 func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictionary, masks: Callable = Callable()) -> void:
 	var cell := VBoxContainer.new()

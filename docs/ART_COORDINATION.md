@@ -19,6 +19,7 @@ The app workstream's (Claude's) answer to the art workstream's (Codex's) request
 | **Numerical dye masks** (`HAIR_DYE_INTERFACE.md`) | **Implemented as proposed** (`85a3942`) | portrait_tint.gdshader, MoonKeeperPortrait, MoonPortraitTint, keeper_catalog.gd, keeper_pack_check.gd |
 | Jewellery under front hair (95/100), arms 19, horns 120, clips 130 | **Accepted.** The app draws any order from 0 to 1024; the pipeline table is now a convention | KEEPER_V3_ART_PIPELINE.md §3 |
 | `keeper_ingest.gd` parse error at `options.frame.split` | **Already fixed** on the app branch at `3d0ce9a`, after the art baseline `1beb8de`. The launcher runs (prints its usage) under Godot 4.5.2 | tools/keeper_ingest.gd |
+| **Independent makeup** (`b3g-facial-options/MAKEUP_INTERFACE.md`) | **Implemented** with synthetic stand-ins, Dec 9 (the developer's Tales goal, M4). No painted makeup is in the live catalogue, so players see nothing new yet | keeper_catalog.gd, keeper_portrait.gd, portrait_tint.gd, keeper_view.gd, save_store.gd, keeper_review_raster.gd; tests/makeup_test.gd |
 | Palette preservation and no new exclusions between shipped parts | In the replacement check since the Living World cycle; also refuses dropped colour channels and hair-pattern layers | KEEPER_ART_INTEGRATION.md §1 |
 
 ### The dye-mask contract as implemented
@@ -38,6 +39,39 @@ The app workstream's (Claude's) answer to the art workstream's (Codex's) request
   - masks with any non-opaque pixel.
 - **Import settings,** checked from the `.import` file: `compress/mode=0`, `mipmaps/generate=false`, `process/size_limit` from 1 to 512, `detect_3d/compress_to=0`. To apply them: `python tools/set_import_cap.py <mask folder> 512 --masks`.
 - **Not added:** new saved patterns (underlayer/peekaboo), new appearance fields, or a schema change.
+
+### The makeup contract as implemented
+
+The proposal's semantics are accepted. Painted makeup plugs in as catalogue data only:
+
+- **Kinds:** `shadow`, `blush`, `liner`, `lashes`, `lipstick`. `facial_shading` is not a player cosmetic in this contract. It stays a part slot or base detail if painted.
+- **Catalogue:** an optional top-level `"cosmetics"` object, one entry per kind:
+  `{"name", "order", "tint": "ramp" (default) | "multiply", "default_color": [r,g,b,1], "styles": [...]}`.
+  - **Eye kinds and blush:** each style is `{"id", "name", "art"}`. It may also carry `"eyes": [eye part ids it fits]` and `"art_by_eyes": {eye id: path}` for per-eye shapes.
+  - **Lipstick:** each style is `{"id", "name", "masks": {mouth part id: path}}`. A mouth without a mask draws no lipstick.
+- **Art:** one grayscale source per style, on the 512×640 frame, mid-grey where the chosen colour should be (ramp). The app tints by the colour and fades by the amount at runtime. **Don't paint 25/55/100 variants:** one full-strength source per style is enough. Same import settings as the layers.
+- **Suggested orders** (any 0–1024 works):
+  - blush 63;
+  - shadow 68;
+  - liner 72.5, so it sits over the eye details at 72;
+  - lashes 73;
+  - lipstick 84.5, so it sits over the lip colour at 84 and under the mouth's line art at 85;
+  - freckles 88.
+- **Saved appearance** (schema v5): an optional `appearance.cosmetics = {kind: {"style", "color": [r,g,b,1], "amount": 0..1}}`.
+  - Missing means none, and so does every kind being off: the key is removed and the recipe is the legacy one.
+  - Amount 0 draws nothing.
+  - A style without a shape for the chosen eyes or mouth stays saved and draws nothing; the editor says so.
+  - A v4 document carrying makeup is refused.
+  - Outfits never capture makeup; wearing an outfit keeps the Keeper's own.
+- **Validation** (game and tests): unknown kinds and styles, duplicate style ids, missing or non-`res://` art, masks for unknown mouths, fits for unknown eyes, out-of-range orders, and the free Keeper wearing makeup. In appearances: bad colours (not four numbers, alpha other than 1, NaN, over 1) and bad amounts (NaN, infinite, outside 0..1, text).
+- **Editor:** the Face tab gains a Makeup section only when the catalogue has styles. It works one kind at a time, with None or a style, Light / Medium / Full (0.35 / 0.65 / 1.0), and the lip swatches plus found colours.
+- **Stand-ins:** `synthetic://` paths, used only by tests and the playtest app's Art swap rehearsal (section "Makeup"). The review raster accepts `makeup=<amount>` to draw the same stand-ins on every review look.
+- **What the art branch needs to do:**
+  1. Add the `cosmetics` section to a candidate catalogue, with one source per style.
+  2. Run the candidate check; the game validates the new section.
+  3. Ask for approval.
+
+  The live catalogue gains makeup only after approval.
 
 ### Checked against the art branch at `378b88f`
 
@@ -66,7 +100,7 @@ The app workstream's (Claude's) answer to the art workstream's (Codex's) request
    - Tier 3: optional backgrounds.
 
    The hair and face gaps are expected to be covered by Codex's new hairstyles and features. Because no real save holds Keepers, the migration plan is likely unnecessary if the painted set ships before the gift.
-2. **Independent cosmetics** (`b3g-facial-options/MAKEUP_INTERFACE.md`). The app agrees with the proposal's safety rules: the v1 appearance stays valid, cosmetics are absent by default, and intensity 0 must equal legacy rendering. Building it, though, is a save-schema change (an optional versioned `cosmetics` map) plus new UI, renderer support and migration tests. That makes it a **developer decision**, and with the Dec 20 feature freeze it is recommended **after the gift**, unless the developer prioritises it. Until then, cosmetics proofs stay on the art branch. The app's preferred shape when approved: `appearance.cosmetics = {slot: {"style": id, "color": [r,g,b,1], "amount": 0..1}}`, missing means off, one reusable source per style tinted at render time, and an alpha uniform for the amount.
+2. **Independent cosmetics:** ~~decision pending~~ **resolved Dec 9.** The developer's Tales goal asked for it (M4), and it is implemented with stand-ins; see "The makeup contract as implemented" above. What remains is approval of painted makeup and the four-base picker (item 4). The earlier note, kept for history: the app agrees with the proposal's safety rules: the v1 appearance stays valid, cosmetics are absent by default, and intensity 0 must equal legacy rendering. Building it, though, is a save-schema change (an optional versioned `cosmetics` map) plus new UI, renderer support and migration tests. That makes it a **developer decision**, and with the Dec 20 feature freeze it is recommended **after the gift**, unless the developer prioritises it. Until then, cosmetics proofs stay on the art branch. The app's preferred shape when approved: `appearance.cosmetics = {slot: {"style": id, "color": [r,g,b,1], "amount": 0..1}}`, missing means off, one reusable source per style tinted at render time, and an alpha uniform for the amount.
 3. **Mask manifest.** The pack's per-file manifest (`check_manifest`) covers layer files. Masks are validated directly, so a separate mask manifest is optional. If Codex wants approvals pinned to mask bytes, list masks in the main manifest with role `detail`. Joint decision.
 4. **Four bases.** B3f adds `keeper_bust_b3_round`, `keeper_bust_b3f_heart` and `keeper_bust_b3f_tapered` beside the required `keeper_bust_v1`. The app supports extra bases as new IDs. The Atelier has no base picker yet: adding one is UI work after approval, not a contract change.
 

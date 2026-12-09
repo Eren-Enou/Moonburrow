@@ -54,3 +54,12 @@ static func tinted(source: Image, primary: Color, secondary: Color, mode: int, r
 				out[i + 1] = int(bytes[i + 1] * tint.g)
 				out[i + 2] = int(bytes[i + 2] * tint.b)
 	return Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, out)
+
+# Makeup amount: the layer's alpha scaled by amount (0..1), exactly as the
+# portrait's modulate.a does on the GPU. Amount 0 leaves nothing to blend.
+static func faded(source: Image, amount: float) -> Image:
+	var bytes := source.get_data()
+	var factor := clampf(amount, 0.0, 1.0)
+	for i in range(3, bytes.size(), 4):
+		bytes[i] = int(round(bytes[i] * factor))
+	return Image.create_from_data(source.get_width(), source.get_height(), false, Image.FORMAT_RGBA8, bytes)

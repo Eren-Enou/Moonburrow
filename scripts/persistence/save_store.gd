@@ -61,8 +61,10 @@ func valid_notes(text: Variant) -> bool:
 func valid_record_id(id: Variant) -> bool:
 	return id is String and id.length() == 32 and id.is_valid_hex_number(false)
 
-func valid_keeper(record: Variant, entitlements: Array) -> bool:
+func valid_keeper(record: Variant, entitlements: Array, version: int = MoonState.VERSION) -> bool:
 	if not record is Dictionary or not valid_record_id(record.get("id")): return false
+	# Makeup arrived with schema v5; an older document never carries it.
+	if version < 5 and record.get("appearance") is Dictionary and record.appearance.has("cosmetics"): return false
 	if not valid_name(record.get("name")) or not valid_notes(record.get("notes")): return false
 	if not whole(record.get("revision")) or record.revision < 1: return false
 	return keepers.valid_appearance(record.get("appearance"), entitlements)
@@ -151,7 +153,7 @@ func valid_atelier(value: Variant, version: int = MoonState.VERSION, familiars: 
 	if not value.get("keeper_designs") is Array or value.keeper_designs.size() > MAX_KEEPERS: return false
 	var keeper_ids: Array = []
 	for record in value.keeper_designs:
-		if not valid_keeper(record, unlocked) or record.id in keeper_ids: return false
+		if not valid_keeper(record, unlocked, version) or record.id in keeper_ids: return false
 		keeper_ids.append(record.id)
 	if not value.get("portrait_displays") is Dictionary or value.portrait_displays.size() > frames.size(): return false
 	for frame in value.portrait_displays:

@@ -51,6 +51,9 @@ func run() -> void:
 	check(last.cycle_nodes_growth <= 2, "Twenty create/edit/save cycles leak no nodes (growth %d)" % last.cycle_nodes_growth)
 	print("LARGE CATALOG: ", JSON.stringify(report))
 	print("LARGE CATALOG: parts %d -> %d; hair tap %.1f -> %.1f ms; validate %.1f -> %.1f ms; %d failures; host CPU only, not phone/GPU" % [first.parts, last.parts, first.hair_tap_ms_median, last.hair_tap_ms_median, first.validate_ms, last.validate_ms, failures])
+	# The audio server releases the last app's stream playbacks on its own
+	# thread; quitting the same frame intermittently reported them as leaked.
+	await create_timer(0.3).timeout
 	quit(1 if failures else 0)
 
 func measure(factor: int) -> Dictionary:

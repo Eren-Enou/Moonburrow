@@ -26,6 +26,8 @@ var domain: MoonAtelier
 var draft: MoonAtelierDraft
 var tab := "Hair"
 var channel := "hair_primary"
+var makeup_kind := ""
+const MAKEUP_AMOUNTS := [["Light", 0.35], ["Medium", 0.65], ["Full", 1.0]]
 var write_timer: Timer
 
 func _init(host: Control, rules: MoonAtelier) -> void:
@@ -195,6 +197,7 @@ func editor() -> void:
 		"Looks": looks(appearance)
 		_:
 			for slot in CATEGORY_SLOTS[tab]: slot_choices(slot, appearance)
+			if tab == "Face" and not domain.keepers.cosmetic_kinds().is_empty(): makeup(appearance)
 	if tab == "Extras" and not owns_everything(): app.atelier_view.project_card(app.content)
 	action_bar(appearance)
 
@@ -497,6 +500,78 @@ func category(key: String) -> void:
 func choose_channel(key: String) -> void:
 	channel = key
 	app.show_page("Atelier", true)
+
+# Optional makeup: one kind at a time (its style, strength and colour), so
+# the page stays short. None is the default, and None takes it off entirely.
+func makeup(appearance: Dictionary) -> void:
+	var kinds: Array = domain.keepers.cosmetic_kinds()
+	if makeup_kind not in kinds: makeup_kind = kinds[0]
+	var definitions: Dictionary = domain.keepers.data.cosmetics
+	var worn: Dictionary = appearance.get("cosmetics", {})
+	var heading := MoonUI.label("Makeup", 24, MoonUI.GOLD)
+	heading.name = "KeeperMakeup"
+	app.content.add_child(heading)
+	app.content.add_child(MoonUI.label("Optional, and none to begin with. Each kind keeps its own colour and strength.", 17, Color("bfb0cc")))
+	var picker := GridContainer.new()
+	picker.columns = 3
+	app.content.add_child(picker)
+	for kind in kinds:
+		picker.add_child(small_button(("• " if kind == makeup_kind else "") + str(definitions[kind].name) + (" ✓" if worn.has(kind) else ""), "KeeperMakeupKind_" + kind, choose_makeup_kind.bind(kind)))
+	var current: Dictionary = worn.get(makeup_kind, {})
+	var styles := GridContainer.new()
+	styles.columns = 2
+	app.content.add_child(styles)
+	styles.add_child(small_button(("✓ " if current.is_empty() else "") + "None", "KeeperMakeupStyle_%s_none" % makeup_kind, choose_makeup.bind(makeup_kind, "")))
+	for style in definitions[makeup_kind].styles:
+		styles.add_child(small_button(("✓ " if current.get("style", "") == style.id else "") + str(style.name), "KeeperMakeupStyle_%s_%s" % [makeup_kind, style.id], choose_makeup.bind(makeup_kind, str(style.id))))
+	if current.is_empty(): return
+	if domain.keepers.cosmetic_art(makeup_kind, domain.keepers.cosmetic_style(makeup_kind, current.style), appearance).is_empty():
+		var unfit := MoonUI.label("This style has no shape for the chosen %s yet. It stays chosen, and shows again with one that fits." % ("mouth" if makeup_kind == "lipstick" else "eyes"), 17, Color("e7a3c0"))
+		unfit.name = "KeeperMakeupUnfit"
+		app.content.add_child(unfit)
+	var amounts := GridContainer.new()
+	amounts.columns = 3
+	app.content.add_child(amounts)
+	for entry in MAKEUP_AMOUNTS:
+		amounts.add_child(small_button(("✓ " if is_equal_approx(float(current.amount), entry[1]) else "") + entry[0], "KeeperMakeupAmount_%s_%s" % [makeup_kind, entry[0]], choose_makeup_amount.bind(makeup_kind, entry[1])))
+	var swatches := GridContainer.new()
+	swatches.columns = 3
+	app.content.add_child(swatches)
+	for id in swatch_ids("lip"):
+		var rgba: Array = swatch_color(id)
+		var selected: bool = JSON.stringify(current.color) == JSON.stringify(rgba)
+		var swatch := small_button(("✓ " if selected else "    ") + swatch_name(id), "KeeperMakeupColour_%s_%s" % [makeup_kind, id], choose_makeup_color.bind(makeup_kind, rgba))
+		swatch.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var chip := ColorRect.new()
+		chip.color = Color(rgba[0], rgba[1], rgba[2])
+		chip.position = Vector2(10, 21)
+		chip.size = Vector2(20, 20)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		swatch.add_child(chip)
+		swatches.add_child(swatch)
+
+func choose_makeup_kind(kind: String) -> void:
+	makeup_kind = kind
+	app.show_page("Atelier", true)
+
+func choose_makeup(kind: String, style_id: String) -> void:
+	edit(func(appearance: Dictionary) -> void:
+		var worn: Dictionary = appearance.get("cosmetics", {})
+		if style_id.is_empty(): worn.erase(kind)
+		else:
+			var before: Dictionary = worn.get(kind, {})
+			worn[kind] = {"style": style_id, "color": before.get("color", domain.keepers.data.cosmetics[kind].default_color).duplicate(), "amount": before.get("amount", 0.65)}
+		# No makeup at all leaves no trace in the recipe: the legacy appearance.
+		if worn.is_empty(): appearance.erase("cosmetics")
+		else: appearance["cosmetics"] = worn)
+
+func choose_makeup_amount(kind: String, amount: float) -> void:
+	edit(func(appearance: Dictionary) -> void:
+		if appearance.get("cosmetics", {}).has(kind): appearance.cosmetics[kind].amount = amount)
+
+func choose_makeup_color(kind: String, rgba: Array) -> void:
+	edit(func(appearance: Dictionary) -> void:
+		if appearance.get("cosmetics", {}).has(kind): appearance.cosmetics[kind].color = rgba.duplicate())
 
 func edit(mutate: Callable) -> void:
 	var appearance: Dictionary = draft.value.appearance.duplicate(true)

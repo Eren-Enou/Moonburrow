@@ -11,6 +11,8 @@ extends SceneTree
 # scale 0.5 renders 256×320 cells. With no names, every look in the section is drawn.
 # catalog= renders a review catalog (e.g. a pilot) instead of the live one.
 # section=slot:<slot> or section=bases renders component studies.
+# makeup=<amount> puts the playtest's synthetic makeup (all five kinds, vivid
+# colours) on every look, for comparing with the phone's makeup rehearsal.
 
 var registry := MoonKeeperCatalog.new()
 var cache := {}
@@ -23,7 +25,10 @@ func raster(path: String, scale: float, frame := Vector2i(512, 640)) -> Image:
 	if cache.has(key): return cache[key]
 	var image := Image.new()
 	var error := OK
-	if path.get_extension().to_lower() == "svg":
+	if path.begins_with("synthetic://"):
+		image = load("res://tests/android_playtest_entry.gd").synthetic_makeup_image(path)
+		image.resize(int(frame.x * scale), int(frame.y * scale), Image.INTERPOLATE_LANCZOS)
+	elif path.get_extension().to_lower() == "svg":
 		error = image.load_svg_from_string(FileAccess.get_file_as_string(path), scale)
 	else:
 		# Raster components (PNG/WebP) may be drawn at any multiple of the frame.
@@ -60,7 +65,11 @@ func portrait(appearance: Dictionary, scale: float) -> Image:
 	for contribution in registry.layers(appearance):
 		var layer := raster(contribution.art, scale, Vector2i(int(frame[0]), int(frame[1])))
 		if layer == null: continue
-		if contribution.channel != "":
+		if contribution.has("cosmetic"):
+			# Same as the portrait: tint by the makeup colour, fade by amount.
+			layer = MoonPortraitTint.tinted(layer, color_of(contribution.color), Color.WHITE, 0, contribution.tint == "ramp", null)
+			layer = MoonPortraitTint.faded(layer, float(contribution.amount))
+		elif contribution.channel != "":
 			var mode := 0
 			var secondary := Color.WHITE
 			var mask: Image = null
@@ -85,10 +94,12 @@ func run() -> void:
 	var wanted: Array = []
 	var section := "review_looks"
 	var room_path := ""
+	var makeup := -1.0
 	for arg in args.slice(3):
 		if arg.begins_with("catalog="): registry.data = JSON.parse_string(FileAccess.get_file_as_string(arg.trim_prefix("catalog=")))
 		elif arg.begins_with("section="): section = arg.trim_prefix("section=")
 		elif arg.begins_with("room="): room_path = arg.trim_prefix("room=")
+		elif arg.begins_with("makeup="): makeup = float(arg.trim_prefix("makeup="))
 		else: wanted.append(arg)
 	var looks: Array = []
 	if section.begins_with("slot:") or section == "bases":
@@ -96,6 +107,13 @@ func run() -> void:
 	else:
 		for look in registry.data.get(section, []):
 			if wanted.is_empty() or look.name in wanted: looks.append(look)
+	if makeup >= 0.0:
+		registry.data = load("res://tests/android_playtest_entry.gd").synthetic_makeup(registry.data)
+		var colours := {"shadow": [0.1, 0.75, 0.9, 1.0], "blush": [1.0, 0.2, 0.5, 1.0], "liner": [0.05, 0.05, 0.05, 1.0], "lashes": [0.9, 0.85, 0.1, 1.0], "lipstick": [0.85, 0.0, 0.1, 1.0]}
+		var styles := {"shadow": "soft_wash", "blush": "rosy", "liner": "wing", "lashes": "flutter", "lipstick": "satin"}
+		for look in looks:
+			look.appearance["cosmetics"] = {}
+			for kind in styles: look.appearance.cosmetics[kind] = {"style": styles[kind], "color": colours[kind], "amount": makeup}
 	if looks.is_empty():
 		printerr("No matching review looks")
 		quit(1)
