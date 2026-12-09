@@ -11,6 +11,7 @@ const FRESH := "user://playtest-fresh.json"
 const ESTABLISHED := "user://playtest-established.json"
 const SEED := "res://playtest_runtime/established.json"
 const LARGE := "user://playtest-large-catalog.json"
+const TALE := "user://playtest-tale.json"
 
 var app: Control
 var chooser: VBoxContainer
@@ -56,7 +57,11 @@ func _ready() -> void:
 	large.name = "PlaytestLargeCatalog"
 	large.custom_minimum_size.y = 56
 	chooser.add_child(large)
-	chooser.add_child(MoonUI.label("A developer check: ten times the Keeper pieces and four times the colours, made up in memory for measuring. Starts from its own copy of the established sanctuary each time.", 17, Color("bfb0cc")))
+	var tale := MoonUI.button("Tale rehearsal · Button's table", tale_rehearsal)
+	tale.name = "PlaytestTale"
+	tale.custom_minimum_size.y = 56
+	chooser.add_child(tale)
+	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's tale begun at the table. Each starts from its own copy of the established sanctuary.", 17, Color("bfb0cc")))
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -81,6 +86,25 @@ func open(path: String) -> void:
 	app = preload("res://scenes/main.tscn").instantiate()
 	app.save_path = path
 	add_child(app)
+
+# Tale check on the phone: the established sanctuary (all eight friends, so
+# every cameo shows), copied afresh into its own save, with Button's tale
+# begun at the table and "tea" answered, as a player would have it.
+func tale_rehearsal() -> void:
+	print("PLAYTEST_TALE")
+	var seed := FileAccess.get_file_as_string(SEED)
+	if seed.is_empty():
+		push_error("Playtest seed is missing")
+		return
+	var file := FileAccess.open(TALE, FileAccess.WRITE)
+	file.store_string(seed)
+	file.close()
+	open(TALE)
+	for frame in 3:
+		await get_tree().process_frame
+	app.tales.record().active["button_table"] = {"stage": "the_table", "picks": {"table_for": "tea"}}
+	app.store.save(app.state)
+	app.show_page("Journal", true)
 
 # Scale measurement on the phone (M4): the established sanctuary, copied
 # afresh into its own save, with an in-memory catalogue of ten copies of

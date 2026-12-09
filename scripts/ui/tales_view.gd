@@ -206,6 +206,9 @@ func begin(id: String) -> void:
 	first.name = "TaleFirstStep"
 	box.add_child(first)
 	if domain.stage(id).has("hint"): box.add_child(MoonUI.label(str(domain.stage(id).hint), 18, Color("d8cce4")))
+	# A first part that happens with the familiar can carry straight on.
+	if str(domain.stage(id).type) in ["choose", "talk", "conversation", "arrange"]:
+		add_button(box, "Carry on", open.bind(id), "TaleOnward_" + id)
 
 func back_to_journal() -> void:
 	app.close_overlay()
