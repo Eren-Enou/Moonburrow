@@ -1,0 +1,3315 @@
+{
+  "version": 1,
+  "provenance": "keeper-painted-v3-b2-modular",
+  "manifest": "res://docs/art-review/keeper-pilot-v3/b2/modular/manifest.json",
+  "bases": [
+    {
+      "id": "keeper_bust_v1",
+      "name": "High cheek / knowing",
+      "frame_version": 1,
+      "canvas": [
+        512,
+        640
+      ],
+      "anchors": {
+        "frame": [
+          0,
+          0
+        ],
+        "crown": [
+          256,
+          108
+        ],
+        "eye_left": [
+          201.5,
+          265.0
+        ],
+        "eye_right": [
+          304.0,
+          261.5
+        ],
+        "nose": [
+          254,
+          328
+        ],
+        "mouth": [
+          255,
+          368.5
+        ],
+        "ear_left": [
+          143,
+          306
+        ],
+        "ear_right": [
+          369,
+          306
+        ],
+        "cheek_left": [
+          184,
+          327
+        ],
+        "cheek_right": [
+          328,
+          327
+        ],
+        "neck": [
+          256,
+          480
+        ],
+        "shoulders": [
+          256,
+          554
+        ]
+      },
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_body.png",
+          "order": 20,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_head.png",
+          "order": 50,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_ink.png",
+          "order": 51,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_undertone.png",
+          "order": 51.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        }
+      ]
+    },
+    {
+      "id": "keeper_bust_b2_broad",
+      "name": "Broad soft / calm",
+      "frame_version": 1,
+      "canvas": [
+        512,
+        640
+      ],
+      "anchors": {
+        "frame": [
+          0,
+          0
+        ],
+        "crown": [
+          256,
+          108
+        ],
+        "eye_left": [
+          201.5,
+          262.5
+        ],
+        "eye_right": [
+          304.0,
+          259.5
+        ],
+        "nose": [
+          254,
+          319
+        ],
+        "mouth": [
+          255,
+          362.5
+        ],
+        "ear_left": [
+          143,
+          306
+        ],
+        "ear_right": [
+          369,
+          306
+        ],
+        "cheek_left": [
+          184,
+          327
+        ],
+        "cheek_right": [
+          328,
+          327
+        ],
+        "neck": [
+          256,
+          480
+        ],
+        "shoulders": [
+          256,
+          554
+        ]
+      },
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_body.png",
+          "order": 20,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_head.png",
+          "order": 50,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_ink.png",
+          "order": 51,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_undertone.png",
+          "order": 51.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "rear_waves",
+      "name": "Flowing waves",
+      "slot": "rear_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_rear_color.png",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_front_color.png",
+          "order": 100,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/rear_waves_contact.png",
+          "order": 98,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "rear_puff_v3",
+      "name": "Gathered coils",
+      "slot": "rear_hair",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_rear_color.png",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_front_color.png",
+          "order": 100,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/rear_puff_v3_contact.png",
+          "order": 98,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "crown"
+      ]
+    },
+    {
+      "id": "coat_open_v3",
+      "name": "Open lapel coat",
+      "slot": "clothing",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit0.png",
+          "order": 18,
+          "channel": "cloth_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit1.png",
+          "order": 54,
+          "channel": "cloth_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "neck",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "knit_collar_v3",
+      "name": "Soft knit collar",
+      "slot": "clothing",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/knit_collar_v3_fit0.png",
+          "order": 54,
+          "channel": "cloth_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "neck",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "round_glasses",
+      "name": "Antique round glasses",
+      "slot": "glasses",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit0.png",
+          "order": 19,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit1.png",
+          "order": 140,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "smoky_pendant_v3",
+      "name": "Smoky stone pendant",
+      "slot": "necklace",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/necklace/smoky_pendant_detail.png",
+          "order": 150,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "neck"
+      ]
+    },
+    {
+      "id": "hoop_earrings",
+      "name": "Painted gold hoops",
+      "slot": "earrings",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/earrings/hoop_earrings_detail.png",
+          "order": 145,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "ear_left",
+        "ear_right"
+      ]
+    },
+    {
+      "id": "back_midnight",
+      "name": "Plum paper",
+      "slot": "background",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/background/back_midnight_background.png",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": []
+    },
+    {
+      "id": "back_sanctuary_v3",
+      "name": "Sanctuary painting",
+      "slot": "background",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/background/back_sanctuary_v3_background.png",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": []
+    },
+    {
+      "id": "identity01_ears",
+      "name": "Painted ears",
+      "slot": "ears",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_ears.png",
+          "order": 40,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "ear_left",
+        "ear_right"
+      ]
+    },
+    {
+      "id": "identity01_nose",
+      "name": "Painted bridge and cheeks",
+      "slot": "nose",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_nose_skin.png",
+          "order": 80,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_nose_chroma.png",
+          "order": 81,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "nose"
+      ]
+    },
+    {
+      "id": "identity01_calm_eyes",
+      "name": "Contextual calm eyes",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity01_calm_eye_skin.png",
+          "order": 69,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity01_calm_eye_chroma.png",
+          "order": 69.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_eye_detail.png",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris0.png",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris1.png",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "identity01_calm_brows",
+      "name": "Natural calm brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_brows.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left"
+      ]
+    },
+    {
+      "id": "identity01_calm_mouth",
+      "name": "Contextual calm mouth",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_calm_expression_skin.png",
+          "order": 83,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_calm_expression_chroma.png",
+          "order": 83.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_lip_color.png",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_oral_detail.png",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "identity01_smile_eyes",
+      "name": "Contextual smile eyes",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity01_smile_eye_skin.png",
+          "order": 69,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity01_smile_eye_chroma.png",
+          "order": 69.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_eye_detail.png",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris0.png",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris1.png",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "identity01_smile_brows",
+      "name": "Natural smile brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_brows.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left"
+      ]
+    },
+    {
+      "id": "identity01_smile_mouth",
+      "name": "Contextual smile mouth",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_smile_expression_skin.png",
+          "order": 83,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_smile_expression_chroma.png",
+          "order": 83.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_lip_color.png",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_oral_detail.png",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_v1"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "identity02_ears",
+      "name": "Painted ears",
+      "slot": "ears",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_ears.png",
+          "order": 40,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "ear_left",
+        "ear_right"
+      ]
+    },
+    {
+      "id": "identity02_nose",
+      "name": "Painted bridge and cheeks",
+      "slot": "nose",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_nose_skin.png",
+          "order": 80,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_nose_chroma.png",
+          "order": 81,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "nose"
+      ]
+    },
+    {
+      "id": "identity02_calm_eyes",
+      "name": "Contextual calm eyes",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity02_calm_eye_skin.png",
+          "order": 69,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity02_calm_eye_chroma.png",
+          "order": 69.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_eye_detail.png",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris0.png",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris1.png",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "identity02_calm_brows",
+      "name": "Natural calm brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_brows.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left"
+      ]
+    },
+    {
+      "id": "identity02_calm_mouth",
+      "name": "Contextual calm mouth",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_calm_expression_skin.png",
+          "order": 83,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_calm_expression_chroma.png",
+          "order": 83.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_lip_color.png",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_oral_detail.png",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "identity02_smile_eyes",
+      "name": "Contextual smile eyes",
+      "slot": "eyes",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity02_smile_eye_skin.png",
+          "order": 69,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/a_identity02_smile_eye_chroma.png",
+          "order": 69.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_eye_detail.png",
+          "order": 70,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris0.png",
+          "order": 71,
+          "channel": "eye_left",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris1.png",
+          "order": 71,
+          "channel": "eye_right",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left",
+        "eye_right"
+      ]
+    },
+    {
+      "id": "identity02_smile_brows",
+      "name": "Natural smile brows",
+      "slot": "brows",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_brows.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp"
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "eye_left"
+      ]
+    },
+    {
+      "id": "identity02_smile_mouth",
+      "name": "Contextual smile mouth",
+      "slot": "mouth",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_smile_expression_skin.png",
+          "order": 83,
+          "channel": "skin",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_smile_expression_chroma.png",
+          "order": 83.5,
+          "channel": "",
+          "hair_pattern": false,
+          "b2_chroma": true
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_lip_color.png",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false,
+          "tint": "ramp"
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_oral_detail.png",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "starter": true,
+      "entitlement": "",
+      "frame_version": 1,
+      "compatible_bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "excludes": [],
+      "requires_anchors": [
+        "mouth"
+      ]
+    }
+  ],
+  "slots": {
+    "rear_hair": {
+      "required": false
+    },
+    "front_hair": {
+      "required": false
+    },
+    "fringe": {
+      "required": false
+    },
+    "ears": {
+      "required": true
+    },
+    "eyes": {
+      "required": true
+    },
+    "brows": {
+      "required": true
+    },
+    "nose": {
+      "required": true
+    },
+    "mouth": {
+      "required": true
+    },
+    "markings": {
+      "required": false
+    },
+    "clothing": {
+      "required": true
+    },
+    "head_feature": {
+      "required": false
+    },
+    "glasses": {
+      "required": false
+    },
+    "hair_clip": {
+      "required": false
+    },
+    "earrings": {
+      "required": false
+    },
+    "choker": {
+      "required": false
+    },
+    "piercing": {
+      "required": false
+    },
+    "necklace": {
+      "required": false
+    },
+    "background": {
+      "required": true
+    }
+  },
+  "hair_patterns": [
+    "solid",
+    "split",
+    "streaks",
+    "gradient"
+  ],
+  "default_appearance": {
+    "version": 1,
+    "base": "keeper_bust_v1",
+    "hair_pattern": "solid",
+    "parts": {
+      "background": "back_midnight",
+      "rear_hair": "rear_waves",
+      "clothing": "coat_open_v3",
+      "ears": "identity01_ears",
+      "eyes": "identity01_calm_eyes",
+      "brows": "identity01_calm_brows",
+      "mouth": "identity01_calm_mouth",
+      "necklace": "smoky_pendant_v3",
+      "nose": "identity01_nose"
+    },
+    "colors": {
+      "skin": [
+        0.7372549019607844,
+        0.5019607843137255,
+        0.38823529411764707,
+        1.0
+      ],
+      "hair_primary": [
+        0.16862745098039217,
+        0.13333333333333333,
+        0.2,
+        1.0
+      ],
+      "hair_secondary": [
+        0.7058823529411765,
+        0.4823529411764706,
+        0.6039215686274509,
+        1.0
+      ],
+      "cloth_primary": [
+        0.24313725490196078,
+        0.18823529411764706,
+        0.2901960784313726,
+        1.0
+      ],
+      "lip": [
+        0.596078431372549,
+        0.3686274509803922,
+        0.3764705882352941,
+        1.0
+      ],
+      "eye_left": [
+        0.5333333333333333,
+        0.45098039215686275,
+        0.25882352941176473,
+        1.0
+      ],
+      "eye_right": [
+        0.5333333333333333,
+        0.45098039215686275,
+        0.25882352941176473,
+        1.0
+      ]
+    }
+  },
+  "review_looks": [
+    {
+      "name": "identity01 / calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity02 / calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity01 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_smile_eyes",
+          "brows": "identity01_smile_brows",
+          "mouth": "identity01_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity02 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / shared updo",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_puff_v3",
+          "clothing": "knit_collar_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose",
+          "glasses": "round_glasses"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / light hair",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.8941176470588236,
+            0.7254901960784313,
+            0.596078431372549,
+            1.0
+          ],
+          "hair_primary": [
+            0.8431372549019608,
+            0.792156862745098,
+            0.7333333333333333,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.5058823529411764,
+            0.6078431372549019,
+            0.5137254901960784,
+            1.0
+          ],
+          "lip": [
+            0.6823529411764706,
+            0.45098039215686275,
+            0.4470588235294118,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "expression_looks": [
+    {
+      "name": "identity01 / calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity01 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_smile_eyes",
+          "brows": "identity01_smile_brows",
+          "mouth": "identity01_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity02 / calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "identity02 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "customization_looks": [
+    {
+      "name": "Identity1 / base",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_smile_eyes",
+          "brows": "identity01_smile_brows",
+          "mouth": "identity01_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / updo and glasses",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_puff_v3",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose",
+          "glasses": "round_glasses",
+          "earrings": "hoop_earrings"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / knit",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "knit_collar_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / light",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.8941176470588236,
+            0.7254901960784313,
+            0.596078431372549,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.6823529411764706,
+            0.45098039215686275,
+            0.4470588235294118,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / dark",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.396078431372549,
+            0.25882352941176473,
+            0.2,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.5058823529411764,
+            0.32941176470588235,
+            0.3215686274509804,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / independent eyes",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.24313725490196078,
+            0.5882352941176471,
+            0.6078431372549019,
+            1.0
+          ],
+          "eye_right": [
+            0.5843137254901961,
+            0.45098039215686275,
+            0.7098039215686275,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / pale hair",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.8705882352941177,
+            0.8313725490196079,
+            0.7647058823529411,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.5058823529411764,
+            0.6078431372549019,
+            0.5137254901960784,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / base",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / updo and glasses",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_puff_v3",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose",
+          "glasses": "round_glasses",
+          "earrings": "hoop_earrings"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / knit",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "knit_collar_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / light",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.8941176470588236,
+            0.7254901960784313,
+            0.596078431372549,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.6823529411764706,
+            0.45098039215686275,
+            0.4470588235294118,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / dark",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.396078431372549,
+            0.25882352941176473,
+            0.2,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.5058823529411764,
+            0.32941176470588235,
+            0.3215686274509804,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / independent eyes",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.24313725490196078,
+            0.5882352941176471,
+            0.6078431372549019,
+            1.0
+          ],
+          "eye_right": [
+            0.5843137254901961,
+            0.45098039215686275,
+            0.7098039215686275,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / pale hair",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.8705882352941177,
+            0.8313725490196079,
+            0.7647058823529411,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.5058823529411764,
+            0.6078431372549019,
+            0.5137254901960784,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "mixed_expression_looks": [
+    {
+      "name": "Identity1 / eyes calm / mouth calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / eyes calm / mouth smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_calm_eyes",
+          "brows": "identity01_calm_brows",
+          "mouth": "identity01_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / eyes smile / mouth calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_smile_eyes",
+          "brows": "identity01_smile_brows",
+          "mouth": "identity01_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity1 / eyes smile / mouth smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_v1",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity01_ears",
+          "eyes": "identity01_smile_eyes",
+          "brows": "identity01_smile_brows",
+          "mouth": "identity01_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity01_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / eyes calm / mouth calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / eyes calm / mouth smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_calm_eyes",
+          "brows": "identity02_calm_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / eyes smile / mouth calm",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_calm_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Identity2 / eyes smile / mouth smile",
+      "appearance": {
+        "version": 1,
+        "base": "keeper_bust_b2_broad",
+        "hair_pattern": "solid",
+        "parts": {
+          "background": "back_midnight",
+          "rear_hair": "rear_waves",
+          "clothing": "coat_open_v3",
+          "ears": "identity02_ears",
+          "eyes": "identity02_smile_eyes",
+          "brows": "identity02_smile_brows",
+          "mouth": "identity02_smile_mouth",
+          "necklace": "smoky_pendant_v3",
+          "nose": "identity02_nose"
+        },
+        "colors": {
+          "skin": [
+            0.7372549019607844,
+            0.5019607843137255,
+            0.38823529411764707,
+            1.0
+          ],
+          "hair_primary": [
+            0.16862745098039217,
+            0.13333333333333333,
+            0.2,
+            1.0
+          ],
+          "hair_secondary": [
+            0.7058823529411765,
+            0.4823529411764706,
+            0.6039215686274509,
+            1.0
+          ],
+          "cloth_primary": [
+            0.24313725490196078,
+            0.18823529411764706,
+            0.2901960784313726,
+            1.0
+          ],
+          "lip": [
+            0.596078431372549,
+            0.3686274509803922,
+            0.3764705882352941,
+            1.0
+          ],
+          "eye_left": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ],
+          "eye_right": [
+            0.5333333333333333,
+            0.45098039215686275,
+            0.25882352941176473,
+            1.0
+          ]
+        }
+      }
+    }
+  ]
+}

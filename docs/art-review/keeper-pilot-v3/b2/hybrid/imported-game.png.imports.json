@@ -1,0 +1,225 @@
+{
+  "imported_sizes": {
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity01_body.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity01_head.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity01_ink.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity01_undertone.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity02_body.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity02_head.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity02_ink.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/base/hybrid_identity02_undertone.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity01_calm_expression_chroma.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity01_calm_expression_skin.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity01_ears.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity01_smile_expression_chroma.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity01_smile_expression_skin.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity02_calm_expression_chroma.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity02_calm_expression_skin.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity02_ears.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity02_smile_expression_chroma.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/hybrid_identity02_smile_expression_skin.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_brows.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_eye_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_lip_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_calm_oral_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_brows.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_eye_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_lip_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity01_smile_oral_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_brows.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_eye_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_lip_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_calm_oral_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_brows.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_eye_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_lip_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/face/identity02_smile_oral_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/knit_collar_v3_fit0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/rear_puff_v3_contact.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/rear_waves_contact.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit0.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit1.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/background/back_midnight_background.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/necklace/smoky_pendant_detail.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_front_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_rear_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/rear_hair/rear_waves_front_color.png": [
+      409,
+      512
+    ],
+    "res://assets/keepers/pilot-v3/rear_hair/rear_waves_rear_color.png": [
+      409,
+      512
+    ]
+  },
+  "note": "Imported pixels + shared CPU composition, not GPU/device proof"
+}

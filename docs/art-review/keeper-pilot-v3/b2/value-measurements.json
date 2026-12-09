@@ -1,0 +1,92 @@
+{
+  "reference_rgb": [
+    188,
+    128,
+    99
+  ],
+  "analysis": "shader/CPU piecewise luminance, sRGB-byte-domain like shared CPU compositor",
+  "zones": "cheek ellipses(365,625,40,65)/(650,625,40,65); forehead x440..580,y350..430",
+  "shader": "scripts/ui/portrait_tint.gdshader; unchanged",
+  "records": [
+    {
+      "identity": "identity01",
+      "source_sha256": "7be653731d61044dd13119dbd620f3a6c65e712c7e4408d9178151df5903e50f",
+      "source_luminance_quantiles": [
+        0.3686274509803922,
+        0.5254901960784314,
+        0.6
+      ],
+      "median_normalized_reference_luma_mae": 0.06775943232803604,
+      "inverse_encoded_reference_luma_mae": 0.0014354940644210783,
+      "palettes": {
+        "light": {
+          "output_luminance_quantiles": [
+            0.4982788742791235,
+            0.7135490380622839,
+            0.7830742329873125
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        },
+        "medium": {
+          "output_luminance_quantiles": [
+            0.3662505048827374,
+            0.5243784224529028,
+            0.5997852272202999
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        },
+        "dark": {
+          "output_luminance_quantiles": [
+            0.19198326243752403,
+            0.2748340847366398,
+            0.35802011534025363
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        }
+      }
+    },
+    {
+      "identity": "identity02",
+      "source_sha256": "23309ffbaca3ddb6abb2078d5a2a6c3dd002e87f52a41ad7b675858ca5324b98",
+      "source_luminance_quantiles": [
+        0.396078431372549,
+        0.5137254901960784,
+        0.5764705882352941
+      ],
+      "median_normalized_reference_luma_mae": 0.07734100258601287,
+      "inverse_encoded_reference_luma_mae": 0.0014850051194144067,
+      "palettes": {
+        "light": {
+          "output_luminance_quantiles": [
+            0.5355371718569781,
+            0.6969897946943483,
+            0.7695866205305651
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        },
+        "medium": {
+          "output_luminance_quantiles": [
+            0.3936187983083429,
+            0.5122147364859669,
+            0.5749014071510956
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        },
+        "dark": {
+          "output_luminance_quantiles": [
+            0.20632282783544792,
+            0.2684609445597847,
+            0.3181042675893887
+          ],
+          "note": "Only medium is calibrated to source value; other tones intentionally recolor."
+        }
+      }
+    }
+  ],
+  "caveats": [
+    "No native-color equivalence for arbitrary palettes",
+    "No restoration of lost independent chroma by grayscale",
+    "No GPU color-space/physical-device proof",
+    "No claim that low pixel error means beautiful anatomy"
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "commands": [
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\customization.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/modular/catalog.json",
+        "section=customization_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\customization.png (1084, 1340) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\mixed-expressions.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/modular/catalog.json",
+        "section=mixed_expression_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\mixed-expressions.png (1084, 676) error 0"
+      ]
+    },
+    {
+      "script": "docs/art-review/keeper-pilot-v3/b2/imported_review.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\imported-game.png",
+        "0.8",
+        "3",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/modular/catalog.json",
+        "section=review_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\imported-game.png (1275, 1060) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\large.png",
+        "2",
+        "2",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/modular/catalog.json",
+        "section=review_looks",
+        "identity01 / calm",
+        "identity02 / calm",
+        "identity01 / smile",
+        "identity02 / smile"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\large.png (2084, 2596) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\ramp-only-customization.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/modular/ramp_only_catalog.json",
+        "section=customization_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\modular\\ramp-only-customization.png (1084, 1340) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\customization.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/hybrid/catalog.json",
+        "section=customization_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\customization.png (1084, 1340) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\mixed-expressions.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/hybrid/catalog.json",
+        "section=mixed_expression_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\mixed-expressions.png (1084, 676) error 0"
+      ]
+    },
+    {
+      "script": "docs/art-review/keeper-pilot-v3/b2/imported_review.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\imported-game.png",
+        "0.8",
+        "3",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/hybrid/catalog.json",
+        "section=review_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\imported-game.png (1275, 1060) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\large.png",
+        "2",
+        "2",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/hybrid/catalog.json",
+        "section=review_looks",
+        "identity01 / calm",
+        "identity02 / calm",
+        "identity01 / smile",
+        "identity02 / smile"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\large.png (2084, 2596) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\ramp-only-customization.png",
+        "0.5",
+        "4",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/hybrid/ramp_only_catalog.json",
+        "section=customization_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\hybrid\\ramp-only-customization.png (1084, 1340) error 0"
+      ]
+    },
+    {
+      "script": "tools/keeper_review_raster.gd",
+      "arguments": [
+        "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\phase-b-controlled.png",
+        "1",
+        "2",
+        "catalog=res://docs/art-review/keeper-pilot-v3/b2/phase_b_palette_probe.json",
+        "section=review_looks"
+      ],
+      "exit_code": 0,
+      "result": [
+        "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b2\\phase-b-controlled.png (1060, 664) error 0"
+      ]
+    },
+    {
+      "script": "docs/art-review/keeper-pilot-v3/b2/validate_recipes.gd",
+      "arguments": [
+        "res://docs/art-review/keeper-pilot-v3/b2/modular/catalog.json",
+        "res://docs/art-review/keeper-pilot-v3/b2/modular/ramp_only_catalog.json",
+        "res://docs/art-review/keeper-pilot-v3/b2/hybrid/catalog.json",
+        "res://docs/art-review/keeper-pilot-v3/b2/hybrid/ramp_only_catalog.json",
+        "res://docs/art-review/keeper-pilot-v3/b2/phase_b_palette_probe.json"
+      ],
+      "exit_code": 0,
+      "result": [
+        "B2 RECIPES: 140 recipes, 0 failures; data validity is not artistic acceptance."
+      ]
+    }
+  ],
+  "phase_b_baseline_commit": "d7887ed7354e00699ee3af80794fabfd02f3a81f",
+  "preserved_phase_b": {
+    "content/keeper_portraits_v3_pilot.json": "867afff5ef74ec9822def2c68a31645b4636f7cc023f02c860d55b2018fca0e5",
+    "content/keeper_portraits_v3_manifest.json": "4e91b0a439a3d98a3c506f8ae0ce220ade4ea8bb13e605cf169371ac5a32b72e",
+    "docs/art-review/keeper-pilot-v3/looks.png": "803480c5e13709a47834b70cde0c02ddf4d2d830eb632918d603ac9f2963a5fe",
+    "docs/art-review/keeper-pilot-v3/phase-b-review.png": "ad815ffab23ba1265036ca53d060051df49d5398364a6602cdf4a4a057050963",
+    "docs/art-review/keeper-pilot-v3/review.json": "7aafce9246763a42306b6101bac8c2a6ba8107e7cdbdd75d39313a64783d56eb"
+  },
+  "sheets": {
+    "phase-b-controlled.png": "85aa9bda3d4cae3ba512646af0c25c3e203da663a91f5305b122047729ccf752",
+    "value-calibration.png": "5d7a9cff8874ef4302e9f35854122f167d097d1b3ea5c66baf03a0e48c8313c3",
+    "hybrid/bases.png": "3a018508b1d943ff50473e9a6597e2ccefa47afcae8fc014993ad286dad30376",
+    "hybrid/customization.png": "6415afe374deba5cf3543e05c5217e524732597e4e0bfe151e27ad54a0549212",
+    "hybrid/expressions.png": "6f0f5689fa0465b1788d03fbf1e7624df4c1685cb000811c6a274ecc12017c26",
+    "hybrid/imported-game.png": "19f94fef852feee7f5cdc1775f4d12615b83dcd47eb423c03d5c833a641737e4",
+    "hybrid/large.png": "b4b8a1ca54be355283528fc99167c87d2af308701743f4570eb72fc02683f9cb",
+    "hybrid/looks.png": "59a00e71a54b4feaaf908c0c9b27d23be1113ec43d0ddb3278d8a6ada758a40f",
+    "hybrid/mixed-expressions.png": "457eabb2a2469025edd3acbf618e9e7fa143b2f189daf51f6498406ff12896d9",
+    "hybrid/ramp-only-customization.png": "e0c70f52627a86260879ddee65cbd3440f5fc9815e9164d2d07a6a2562f7b60b",
+    "hybrid/room.png": "8b2d669262c2861f349b000fb273fb18067b1f58879b9e77c95172fb0dcb7813",
+    "hybrid/slot-brows.png": "49a1a3c7bfb807afbb98a65ba1184db752315289f602fd0c64818268f8b22a3b",
+    "hybrid/slot-clothing.png": "e3425383c89cb1d7a6c3b19172413d9a33785bff284076fcadb61618f0a9a081",
+    "hybrid/slot-ears.png": "e34e034ae3722b8a1a7a4236853e779fb2a58b1f7c1ff6060cb59d0285525a3a",
+    "hybrid/slot-eyes.png": "772dfd8edc98b0c0bb37026c13c2d683fe72848497623f7734f729274cdda4f9",
+    "hybrid/slot-mouth.png": "ab9a941a7ba734412c7b4cd5d74600e5e728da3315218426c080b4c956ef6861",
+    "hybrid/slot-rear_hair.png": "4183b5be6b7bcaa7ad1a581d1d8ce839d2397135ab0874e8bab3a5229e5b8ea9",
+    "hybrid/thumbnails.png": "ed55f57618226ac99e56e12d7452f5ae8225e06493f66f361b45d864b6027f4e",
+    "modular/bases.png": "6263b6bebbb85922370f46b86d387458e3f423ef1b7788a84bd7734b6e7b282a",
+    "modular/customization.png": "6a853525839557fa781f4c2504b8ae0f5b7286f7eb12a4236a0e22655d725976",
+    "modular/expressions.png": "bda53aa915c9f7e671b5a92d7dd0a09962d67b855392e3a1eba56e821566b564",
+    "modular/imported-game.png": "a7eb24a9b3790cb64f93d5e032227ea16004fa3139261ae37b53894d3e35e58a",
+    "modular/large.png": "75c984e0f39c8bbb9923b1b015eb532efec37a52b5c2106c46a0434d74b7b0e1",
+    "modular/looks.png": "7abf603a73964762a01961af672e9203f3aae2c8bdca1730f9bb50ce5b32c987",
+    "modular/mixed-expressions.png": "34b94f651a83c5746db6bf26cc9bf2e43b38bfd1b1541dc94df3d78e6dde69b3",
+    "modular/ramp-only-customization.png": "2b78c6e0a3e211fc8b1ec221f3dd178790703f5790cdc2e6f0d34ca393f42348",
+    "modular/room.png": "3b64061d4a3c153493e41fbd65d54ab7b98aa292db961d5092d5142dd5259fc8",
+    "modular/slot-brows.png": "15251d6d19eda1409d46a3a3af3dbfd7033636205d041c45507aaefd2f6760a9",
+    "modular/slot-clothing.png": "70fac18a6ec94f92da54610bb7e377256008bde9ddf50a237511fca75dd42d14",
+    "modular/slot-ears.png": "3b8e1c7a4c5081d1a12be202c75df5b0073e23274614349427a83eda5af830a8",
+    "modular/slot-eyes.png": "4dc123e56cc2818b57c04827d25be7a87f0225bf517097ac0f8598e82353a9e9",
+    "modular/slot-mouth.png": "58c170689c3561f60ac066aacb73b46c62e176746b5410baa9b2e8b3fcf83e42",
+    "modular/slot-nose.png": "3b8e1c7a4c5081d1a12be202c75df5b0073e23274614349427a83eda5af830a8",
+    "modular/slot-rear_hair.png": "e48ebe2886311105bde7dfb6f77c5e0b6b8477a5ace6f8764bd48db33700376c",
+    "modular/thumbnails.png": "0a458c4e5f6560d39e8788e6d263e494889327eb34add2b3087449345711cc8a"
+  },
+  "limits": [
+    "All portrait results are actual shared CPU-compositor outputs",
+    "Imported adapter changes only input decoding; no GPU/device proof",
+    "Phase B palette probe is separately labeled; original B is unchanged"
+  ]
+}

@@ -1,5 +1,13 @@
 # Pilot v3 art workstream status
 
+## Latest governing direction — stylized painterly, customization first
+
+The developer's B3 amendment supersedes the requirement to match Phase A's semi-realistic anatomy. Phase A remains a paint/fashion/personality reference. The additional clarification prioritizes interchangeability from the start and requires at least24 seeded valid random combinations, published without excluding unattractive results. See [B3 direction](art-review/keeper-pilot-v3/b3/DIRECTION.md). Do not resume realistic B2 head expansion.
+
+B2 research is preserved separately in [RESEARCH_CHECKPOINT.md](art-review/keeper-pilot-v3/b2/RESEARCH_CHECKPOINT.md): two actual modular/hybrid experiments, source/value investigation and technical evidence. It is not the new artistic target. No B2 artistic acceptance is claimed. Live v1, Phase A and the Phase B checkpoint remain untouched. Work continues on art/keeper-pilot-v3 in Moonburrow-Art under the Codex writer lease, without device access.
+
+Read the latest app handoff/wardrobe contract from origin/feat/keepers-atelier:16 authored looks/8 collections reference stable component IDs, palette IDs and pattern names. Preserve existing ownership and references; no app checkout writes or branch merge occurred.
+
 ## Active Phase B — developer-approved painted direction
 
 The developer approved the Phase A direction and requested a small real interchangeable pilot. The historical Phase A pending-review wording below is retained as checkpoint history; it is superseded for style exploration. Final release and live-catalogue approval remain absent. Phase B work is confined to the art worktree with no device lease. See art-review/keeper-pilot-v3/PHASE_B_TEMPLATE.md for preservation/refinement criteria and the measured template record for registration.

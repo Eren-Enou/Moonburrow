@@ -1,0 +1,1245 @@
+{
+  "files": [
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_body.png",
+      "sha256": "d3f6aa96e9872eff23272e071e948dcff7b87a7f50b63f01049b0d5a7a09df9b",
+      "parts": [],
+      "role": "base",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_blank",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_head.png",
+      "sha256": "2890b8b51bba33d2d32e9ac3aea370f3f25163dae88d138a99cdc51d417a7d36",
+      "parts": [],
+      "role": "base",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_blank",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_ink.png",
+      "sha256": "e00431ad1dc0e41d341467b78d639baaa418b1af99af467466b63b6107b33863",
+      "parts": [],
+      "role": "ink",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity01_undertone.png",
+      "sha256": "a24e8a153b5c337437320d58b5f4013ed836883992b0f39874d70a0dac42d76b",
+      "parts": [],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_body.png",
+      "sha256": "108a214dfcd2e7a6a5cad7d233d53830a4923a9c1d32144c3c9781329d8851a7",
+      "parts": [],
+      "role": "base",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_blank",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_head.png",
+      "sha256": "0107cef21e042812ee76861ca53a439df89e1a3527354ec271623d6ea0e86afe",
+      "parts": [],
+      "role": "base",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_blank",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_ink.png",
+      "sha256": "b3db66d0296ec2e0ce03d456f4aa67c1864dfa7389274cd9409ee6c6abe2840b",
+      "parts": [],
+      "role": "ink",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/base/modular_identity02_undertone.png",
+      "sha256": "92feda0eff1954dcb4488b487536f115087f2e88204c46043e52bdac881318f8",
+      "parts": [],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity01_calm_eye_chroma.png",
+      "sha256": "fe2f41f52d031435454c4c907bcfb6a64ea9579caa3dd8bd0ef855b79fcd3aaa",
+      "parts": [
+        "identity01_calm_eyes"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity01_calm_eye_skin.png",
+      "sha256": "28612af9ca3ab1dae7c8db0dc2877ac2c45ff386627d5ed82d94b58f09a38d8d",
+      "parts": [
+        "identity01_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity01_smile_eye_chroma.png",
+      "sha256": "164d9d2dc7d720054ebd48ee3f689bd0cd13c6102e1f0aea15fcb5618d6ee1ba",
+      "parts": [
+        "identity01_smile_eyes"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity01_smile_eye_skin.png",
+      "sha256": "f0700388a834b9bb8bb8c3d8e8dcef64bbe73c7ebda2d34f28752f7163b0e3ca",
+      "parts": [
+        "identity01_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity02_calm_eye_chroma.png",
+      "sha256": "6c7e47377f2b56eee5f187f244cd2ec0f10b55c8172dfd5b089d8378618199e0",
+      "parts": [
+        "identity02_calm_eyes"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity02_calm_eye_skin.png",
+      "sha256": "45aed128cc4b227772edbf82a38eda0d17cc0527a9ac5fffa134b52f1574484c",
+      "parts": [
+        "identity02_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity02_smile_eye_chroma.png",
+      "sha256": "0cd7e50ff5b33ebfbf276c1e5442c87754838a3d5c600807f0ef4228526702f5",
+      "parts": [
+        "identity02_smile_eyes"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/a_identity02_smile_eye_skin.png",
+      "sha256": "8f8700c521e3166c5a716a21d0d8897706c7a37af4378acae3e2dbae84875372",
+      "parts": [
+        "identity02_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_brows.png",
+      "sha256": "5dca9537fac70709279a9ddcca671dd505544ff5178acb7e4747777c99e9f3f1",
+      "parts": [
+        "identity01_calm_brows"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_eye_detail.png",
+      "sha256": "3ea60ae43ace380b32907a5a4ff2aa8b41a2657eecbc9f1ee6dffbec0061332f",
+      "parts": [
+        "identity01_calm_eyes"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris0.png",
+      "sha256": "5e5637c9d3abb7fdb4f09fac4e5246a206bcb76ca1bc3457ff2b1672396c90e8",
+      "parts": [
+        "identity01_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_left",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_iris1.png",
+      "sha256": "dbaa2971b43a96bb47e6537563aefee731d2aee1fa589d1e2d78137ea74a9753",
+      "parts": [
+        "identity01_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_right",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_lip_color.png",
+      "sha256": "c489986dc0014782b402e005fa14796cad1fd3c620e9e37265edfc8a198cba52",
+      "parts": [
+        "identity01_calm_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "lip",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_calm_oral_detail.png",
+      "sha256": "158fbd5e12595c1e5e04b16723e055db24bb67783ec3476322e52721717b0cb4",
+      "parts": [
+        "identity01_calm_mouth"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_nose_chroma.png",
+      "sha256": "1500970be9c32dc6bdbcc0e56293c3325fd0f808ba302a277c3652a3214c49e3",
+      "parts": [
+        "identity01_nose"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_nose_skin.png",
+      "sha256": "209b62a450c140f4c0446d608df7a9b7199eeca7d0d797aa9bfccb9558e40946",
+      "parts": [
+        "identity01_nose"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_brows.png",
+      "sha256": "a48bde7c6b40de6c873937183acaab8c47cdb2874877f9b43e06ead879ab8696",
+      "parts": [
+        "identity01_smile_brows"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_eye_detail.png",
+      "sha256": "c3c652511db6ffc63919912298463b290d42a03d012c3a1be1f7312f1377db01",
+      "parts": [
+        "identity01_smile_eyes"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris0.png",
+      "sha256": "3acba00ef9677fbba5fd322b8693253bbfa23d2e617a7c2eea278378a5916bd9",
+      "parts": [
+        "identity01_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_left",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_iris1.png",
+      "sha256": "9a73177f14531aab72eb06d0b54cf0245f4bbdfe533cb689962bb863aa08f3cc",
+      "parts": [
+        "identity01_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_right",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_lip_color.png",
+      "sha256": "dd55e5f7a8a2c9c9a26b8ce2c3d82932bf568df25edf0d85f6a401cb2d228253",
+      "parts": [
+        "identity01_smile_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "lip",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity01_smile_oral_detail.png",
+      "sha256": "11aa54106982d438402d9e69dd81de71673f790e90df80d356e9817de93009dc",
+      "parts": [
+        "identity01_smile_mouth"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_brows.png",
+      "sha256": "bd3ef907f0fc3ca0d2c823a79288e032035fed7231ec165487b0c0186fe69698",
+      "parts": [
+        "identity02_calm_brows"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_eye_detail.png",
+      "sha256": "e525123191a96bda273fc2ed2c04a2856c6fb0558fc01affca59102e49acf512",
+      "parts": [
+        "identity02_calm_eyes"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris0.png",
+      "sha256": "10b901578cf7fa88fe23ebf272bc09972014d8c68d0f621bae1272256dfd1c48",
+      "parts": [
+        "identity02_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_left",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_iris1.png",
+      "sha256": "e0b4e1ae471685f9b83934767d1c4f17cc1dc0fbe50bbd67dc8f842742bade06",
+      "parts": [
+        "identity02_calm_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_right",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_lip_color.png",
+      "sha256": "31c2351aed4145cc27ee36b07e1b19ffcc8dabca97ddcfedf501dc21c52f3590",
+      "parts": [
+        "identity02_calm_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "lip",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_calm_oral_detail.png",
+      "sha256": "f0e1655249f40cb7d5e366bfef8597080b61bb4ee05ff7aca38fa1672705ef08",
+      "parts": [
+        "identity02_calm_mouth"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_nose_chroma.png",
+      "sha256": "ba27210897841e8408792ebcb91b234f60866864784aeac727e5c997d76b4183",
+      "parts": [
+        "identity02_nose"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_nose_skin.png",
+      "sha256": "305f3ad32e81b185b87617f98013c0563aa18844ae0e771cdead2d185e57f337",
+      "parts": [
+        "identity02_nose"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_brows.png",
+      "sha256": "37b319354d95c532a8a60fa7d3d87015a158ee8fa58b22374babeca4fd382c16",
+      "parts": [
+        "identity02_smile_brows"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_eye_detail.png",
+      "sha256": "ef6725fb10f608962e51a1ee472a1650a2230f31678ed56bbba2880fc0b714d3",
+      "parts": [
+        "identity02_smile_eyes"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris0.png",
+      "sha256": "0305dc7c439760abe2a84992bda22e46c850f79d229d46b4f8dd07e7db9d32a7",
+      "parts": [
+        "identity02_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_left",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_iris1.png",
+      "sha256": "98851c8527d901da129bd3ccea0bf6ace3440cee1f7bdfb15ab83722ac188afe",
+      "parts": [
+        "identity02_smile_eyes"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "eye_right",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_lip_color.png",
+      "sha256": "e7c44d616c667d0ed7d210571b96f1b2f5608db0798f42b09116e469023e22ec",
+      "parts": [
+        "identity02_smile_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "lip",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/identity02_smile_oral_detail.png",
+      "sha256": "78392f87244e28c6805e45a278ba5d62b1d303872eaaf236eabae02fecad9c2b",
+      "parts": [
+        "identity02_smile_mouth"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_calm_expression_chroma.png",
+      "sha256": "94c37568dde05c609125389c5bb1c71c6a9cee7326a534aef50dfd562d298b94",
+      "parts": [
+        "identity01_calm_mouth"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_calm_expression_skin.png",
+      "sha256": "28d7995782f48684a22a53357d687321556843ab1bbf8072c8c0694107dbd541",
+      "parts": [
+        "identity01_calm_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_ears.png",
+      "sha256": "c894f37f307a48525a23f4a29073ec337861d7b0345d39d331fac8efd4319271",
+      "parts": [
+        "identity01_ears"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_smile_expression_chroma.png",
+      "sha256": "bbdd4db8dfb89403981ed265030b039d99b6f9719461b99b8fa12a1fe02e37ef",
+      "parts": [
+        "identity01_smile_mouth"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity01_smile_expression_skin.png",
+      "sha256": "000989bc4b03dc367dfc4c2f69dd8014dce9e5e793ec1f3485d2d9c5b3842466",
+      "parts": [
+        "identity01_smile_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity01_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_calm_expression_chroma.png",
+      "sha256": "7729b1f3535f30c27cdc27238dcbcc9c9184faa91b01e92e7621c9cd250d5d6d",
+      "parts": [
+        "identity02_calm_mouth"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_calm_expression_skin.png",
+      "sha256": "f29429825ee39e6d634c2b33ea5ac833b1752406d3e382dc870192647635e05e",
+      "parts": [
+        "identity02_calm_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_ears.png",
+      "sha256": "bc9d5a7b7a2520ffe6110dacd4b719f09256bcf917b017843e7776a5c9f62c90",
+      "parts": [
+        "identity02_ears"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_smile_expression_chroma.png",
+      "sha256": "769b10951998685cb7cbe20985b947ce1ca21d16c74d7fe078aa1dd6fdfd7552",
+      "parts": [
+        "identity02_smile_mouth"
+      ],
+      "role": "shade",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/face/modular_identity02_smile_expression_skin.png",
+      "sha256": "a912ed506d38abc0a0b961c57bb8b0f622ed95f18b70e2d7047fb086315f7491",
+      "parts": [
+        "identity02_smile_mouth"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "b2_identity02_smile",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity02_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit0.png",
+      "sha256": "9e32678c5afef3519862a0cb6d808aa19d40a1af444fe1af0cc9cfe52ab0a21e",
+      "parts": [
+        "coat_open_v3"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "cloth_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "phase_b_coat",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/coat_open_v3_fit1.png",
+      "sha256": "45a13429d4bb4c6b540405440ce1d157903c8add0e713a1d550fb515297fa92f",
+      "parts": [
+        "coat_open_v3"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "cloth_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "phase_b_coat",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/knit_collar_v3_fit0.png",
+      "sha256": "908ebbd4c3b0cfdf9402bcf5e4039343fc6cc8a0b2b84013f0532feb49bc1b7b",
+      "parts": [
+        "knit_collar_v3"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "cloth_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "phase_b_knit",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/rear_puff_v3_contact.png",
+      "sha256": "a7ae8e1e2a040da17c1530b93aec4299011449e53d2ff321aa8117a5e1151948",
+      "parts": [
+        "rear_puff_v3"
+      ],
+      "role": "shade",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/rear_waves_contact.png",
+      "sha256": "aa498987c952dfac0c903a07002a7233b817c375a97748c6732640ef3fe21ad2",
+      "parts": [
+        "rear_waves"
+      ],
+      "role": "shade",
+      "tint": "ramp",
+      "channel": "skin",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit0.png",
+      "sha256": "5062af4469c21bae33e58f0887684fd2570cb478cdf3fed32ab9895b4feeb0c6",
+      "parts": [
+        "round_glasses"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "phase_b_accessories",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/b2/shared/round_glasses_fit1.png",
+      "sha256": "c6ee01914ba5b07af4b1d9a6ec502e761d5b7b8f71e7795e3416d0b563915548",
+      "parts": [
+        "round_glasses"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3-b2",
+      "source": "built-in image_gen; documented contextual masks/calibration; shared ingest fit/clean",
+      "prompt_id": "phase_b_accessories",
+      "template": "res://assets/keepers/pilot-v3/b2/templates/identity01_source.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/background/back_midnight_background.png",
+      "sha256": "7d0921d76ec7fd605ec53f9b29be316d7a71aebea56ec49747ed54dfec3dca7d",
+      "parts": [
+        "back_midnight"
+      ],
+      "role": "background",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_paper",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/background/back_sanctuary_v3_background.png",
+      "sha256": "c69f811be354ad40ec5739c4f1772b6472258c41baa1518fc0885adc85f431b0",
+      "parts": [
+        "back_sanctuary_v3"
+      ],
+      "role": "background",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "none",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/earrings/hoop_earrings_detail.png",
+      "sha256": "0e42613b35c8ba4efc090dfcdebad86fb2bf0457aa63abdd9583b7fc6c5a105f",
+      "parts": [
+        "hoop_earrings"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_accessories",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/necklace/smoky_pendant_detail.png",
+      "sha256": "0ac057ac46e9c46fd443d2b4b78c5505515650b9520fa1cc2342e71d916d36f4",
+      "parts": [
+        "smoky_pendant_v3"
+      ],
+      "role": "detail",
+      "tint": "none",
+      "channel": "",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_accessories",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_front_color.png",
+      "sha256": "45db985d66fae83b7847375817990fae76abc8bc4e799bc418e760e4b6b0f389",
+      "parts": [
+        "rear_puff_v3"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_puff",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_puff_v3_rear_color.png",
+      "sha256": "469dcfd2e3882c1a670e605aea50da32530856fba755fefd12cf8536f02a7802",
+      "parts": [
+        "rear_puff_v3"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_puff",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_front_color.png",
+      "sha256": "3fe1c033c9f8035e247a77ad6807f34c08c667f3a3a562a8c166b60115358f35",
+      "parts": [
+        "rear_waves"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_waves",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    },
+    {
+      "file": "res://assets/keepers/pilot-v3/rear_hair/rear_waves_rear_color.png",
+      "sha256": "c4d5ff7c5a9ec5e0fd165186fe24a69c0aeab765c332c6844a33ae6b0b84925d",
+      "parts": [
+        "rear_waves"
+      ],
+      "role": "color",
+      "tint": "ramp",
+      "channel": "hair_primary",
+      "bases": [
+        "keeper_bust_v1",
+        "keeper_bust_b2_broad"
+      ],
+      "version": "v3.1-phase-b",
+      "source": "built-in image_gen; deterministic masks/placement; keeper_ingest ramp/clean",
+      "prompt_id": "phase_b_waves",
+      "template": "res://assets/keepers/pilot-v3/templates/keeper_bust_v1_master.png",
+      "review": "candidate"
+    }
+  ]
+}
