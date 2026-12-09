@@ -1,6 +1,18 @@
 # Pilot v3 art workstream status
 
-## Latest checkpoint — ten hairstyles; Larger preferred
+## Current bounded study — B3g adult features / independent cosmetic proof
+
+The preceding review/regression package was completed and pushed at **bdae262** before this authorized next phase began. The developer explicitly prefers Larger, retains Current/Balanced/Larger and requests romanticized adult fantasy nose/lip/shading/independent-makeup development. Preserve established art; no youthful-anime/anatomy restart or unnecessary regeneration.
+
+See [B3g report/gallery](art-review/keeper-pilot-v3/b3g-facial-options/REPORT.md), [offline gallery](art-review/keeper-pilot-v3/b3g-facial-options/index.html), [current facial options](art-review/keeper-pilot-v3/b3g-facial-options/FACIAL_OPTIONS_INVENTORY.md) and [makeup coordination proposal](art-review/keeper-pilot-v3/b3g-facial-options/MAKEUP_INTERFACE.md). Two original feature/cosmetic source atlases; three additional noses and three fuller mouths. Separate optional liner/shadow/lash/blush choices, independent tint, discrete off/25/55/100proof levels; reused localized shading coexists with freckles. Lipstick is a reversible review-time color blend, not a persistent live setting. Old natural eyelid/lash ink stays in eye paintings.
+
+Actual first-study evidence:76candidate parts/181layers (19additional parts), shared35checks,614valid recipes,2,272preservation/source/intensity assertions. All1,952previous asset files and every existing head/part definition preserved. Six full-source actual composites,16nose/base,16lip/base,20makeup,36eye/base/intensity,8palette,12preserved-preset and24unfiltered seeded feature/cosmetic results. This is source/CPU desktop evidence, not live/GPU/Android acceptance. The unchanged app host suite passed at bdae262; no new engine/domain implementation was made.
+
+Concrete next refinements: almond-derived liner/lashes do not follow the round eye's upper contour well at higher intensity; refine per-eye registration/contour, not character/gender restrictions. Lip pigment grain and realistic nose surfaces need softening against simplified eyes. Stronger source-definition does not yet supply the missing shipped angular nose. No bad draw is hidden and no new exclusions mask defects. Reuse existing heads/hair/clothes; refine the small cosmetic proof before catalogue growth.
+
+**Claude coordination required before app adoption:** the proof's extra slots/four color keys are isolated; copying its defaults into v1 would invalidate existing exact-key-count appearance validation. Need explicit save-safe cosmetics defaults/versioning, shader/runtime opacity and UI/look/outfit integration. Preserve original colors under lipstick; none must reproduce legacy rendering. Published interface proposal is not presumed implemented/approved by Claude. Hair-mask integration and twelve shipped replacement IDs remain separate open items. No live swap/merge authorization, signing or device access. At handoff reacquire Codex's art-worktree writer lease before any new edits; leave Claude's lease/device alone.
+
+## Completed checkpoint — ten hairstyles; Larger preferred
 
 December8,2026. [Current production report](art-review/keeper-pilot-v3/b3f-production/REPORT.md), [offline review gallery](art-review/keeper-pilot-v3/b3f-production/index.html), [template/reproduction](art-review/keeper-pilot-v3/b3f-production/TEMPLATE.md), [facial inventory](art-review/keeper-pilot-v3/b3f-production/FACIAL_FEATURE_INVENTORY.md). These supersede earlier progress counts/stop wording below, which remain historical checkpoints.
 

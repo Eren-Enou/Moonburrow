@@ -25,6 +25,10 @@ Primary open questions are feature-to-face proportion and expression readability
 
 The separate [proportion experiment](proportions/REPORT.md) adds four eye-size candidates (three restrained styles plus a larger almond), two stronger-definition nose variants, two fuller lip variants and one localized shading option. These are nine additional candidate IDs; they do not replace or increase the number of original painted expression designs. The production catalogue and defaults above are unchanged. The shading option uses the existing nonstacking markings slot. No independent eyeliner, contour strength, lip-size slider or makeup-layer architecture has been added.
 
+## New B3g study — separate, not live
+
+After this checkpoint was completed at bdae262, the developer preferred Larger and authorized the next bounded facial/makeup exploration. The separate [B3g report](../b3g-facial-options/REPORT.md) and [updated option inventory](../b3g-facial-options/FACIAL_OPTIONS_INVENTORY.md) distinguish new nose/lip paintings, proportion-derived variants and independent cosmetic proof choices. The table above remains the original production candidate inventory, not a claim that B3g cosmetics have shipped.
+
 ## Live v1 differs from this candidate
 
 The fetched app branch37f5961 still uses the original procedural/SVG creator: one head, four eye choices (soft/almond/round/dreamy), three brows, two noses (soft/angular), four mouths (smile/calm/smirk/fangs), two markings (freckles/stars), human/elf ears. It retains independently colored irises and lip color. The painted candidate has not been switched on; its four head shapes, alternative winged eye, new open smile, warm glazes and proportion options are not yet phone UI features. Conversely the painted candidate still lacks the live angular nose, fangs, star markings and elf ears. These must be authored before claiming complete replacement coverage. Neither catalogue currently provides freely stackable makeup layers or independent eyeliner shapes.

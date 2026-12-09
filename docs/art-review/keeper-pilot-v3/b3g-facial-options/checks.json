@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "outcomes": [
+    "KEEPER COMPONENT PACKS: 35 checks; 0 failures",
+    "PRODUCTION RECIPES: 614 recipes; 0 failures. Not artistic acceptance.",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\nose-comparison.png (1084, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\lip-comparison.png (1084, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\makeup-comparison.png (1352, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\makeup-cross.png (2424, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\random-faces.png (1620, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\makeup-recolors.png (548, 1340) error 0",
+    "KEEPER REVIEW RASTER: C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Art\\docs\\art-review\\keeper-pilot-v3\\b3g-facial-options\\preserved-presets.png (816, 1340) error 0"
+  ],
+  "scope": "isolated source/CPU proof; added slots/colors/discrete intensity are not live save or UI integration"
+}

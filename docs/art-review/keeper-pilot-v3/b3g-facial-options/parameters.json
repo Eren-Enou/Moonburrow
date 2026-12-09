@@ -1,0 +1,36 @@
+{
+  "nose_crop_xy": [
+    50,
+    120,
+    -50,
+    570
+  ],
+  "nose_width_center": [
+    150,
+    512,
+    635
+  ],
+  "mouth_crop_y": [
+    600,
+    1024
+  ],
+  "mouth_width_center": [
+    174,
+    512,
+    790
+  ],
+  "lip_pigment": "clamp((B-G+.01)/.04)",
+  "cosmetic_rows": "shadow / liner / lashes; source pair combined before tint",
+  "strengths": [
+    0,
+    0.25,
+    0.55,
+    1.0
+  ],
+  "seed": 2026120806,
+  "sources": {
+    "cosmetic-study.png": "64f6c2f5207038f46fdc43a7a060d314e59b665f382777f6cb2b511c1a08bab2",
+    "feature-study.png": "1d1bc1f857b1c9810765918528925657fe67e1121f7a59f4ef79bab451b11207"
+  },
+  "policy": "new study only; no approved head/hair/clothing regenerated"
+}
