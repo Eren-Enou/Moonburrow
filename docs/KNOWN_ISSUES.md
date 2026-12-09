@@ -1,5 +1,8 @@
 # Known issues, limits and open gates
 
+- **Looks reuse the 42 existing pieces**, so collections differ mostly in combinations and colours until Pilot v3 or later art adds pieces. Earning a look gives a styled preset and its earned colours, not a piece that could not be picked by hand.
+- **Saved outfits are named automatically** ("Name's outfit" or "Outfit N"). Renaming is not built yet.
+
 - **Atmosphere is a tint plus glow over the painted room**, not relit art. The glow has been reviewed only as code; the review raster shows the tint alone. Check it on the phone.
 - **Undo lasts only for the session.** A restart clears it, by design.
 

@@ -9,7 +9,7 @@ func _init() -> void:
 		"familiars": [], "new_familiars": [], "owned_decor": [], "placements": {},
 		"milestones": [], "recipes": [], "tutorial": 0,
 		"atelier": {"designs": [], "unlocked": [], "displays": {}, "project": "", "resident": {"visible": false, "sound": true},
-			"keeper_designs": [], "portrait_displays": {}, "keeper_companions": {}},
+			"keeper_designs": [], "portrait_displays": {}, "keeper_companions": {}, "keeper_outfits": []},
 		"journal": {"done": []}, "atmosphere": "moonlit", "wander": {"found": [], "opened": [], "palettes": [], "notes": []},
 		"settings": {"music": 0.45, "ambience": 0.25, "sfx": 0.65, "reduced_motion": false, "haptics": false}}
 	value.board.resize(30)

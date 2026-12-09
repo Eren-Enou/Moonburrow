@@ -162,6 +162,32 @@ func set_companion(keeper_id: String, familiar_id: String) -> Dictionary:
 	var name: String = store.catalog.find_entry("familiars", familiar_id).get("name", "")
 	return commit(candidate, name + " will keep them company." if not familiar_id.is_empty() else "They will wander on their own for now.")
 
+# Saved outfits: the outfit pieces and colours of a Keeper, reusable on any
+# Keeper. Owned pieces only, so an outfit can always be worn.
+func save_outfit(title: String, appearance: Dictionary) -> Dictionary:
+	if not keeper_owned(appearance): return result(false, "Craft or remove the locked piece before saving this outfit.")
+	if not store.valid_name(title) or title.strip_edges().is_empty(): return result(false, "Give the outfit a name of up to 40 characters.")
+	var candidate := copy_state()
+	var outfits: Array = candidate.value.atelier.get("keeper_outfits", [])
+	if outfits.size() >= MoonWardrobe.MAX_OUTFITS: return result(false, "Your outfit rail is full. Remove one to make room.")
+	var outfit := MoonWardrobe.new().capture(appearance)
+	outfit["id"] = Crypto.new().generate_random_bytes(16).hex_encode()
+	outfit["name"] = title.strip_edges()
+	outfits.append(outfit)
+	candidate.value.atelier["keeper_outfits"] = outfits
+	return commit(candidate, "“%s” is on your outfit rail, for any Keeper." % outfit.name, outfit.id)
+
+func delete_outfit(id: String) -> Dictionary:
+	var candidate := copy_state()
+	var outfits: Array = candidate.value.atelier.get("keeper_outfits", [])
+	var kept := outfits.filter(func(item: Dictionary) -> bool: return item.id != id)
+	if kept.size() == outfits.size(): return result(false, "That outfit is no longer on your rail.")
+	candidate.value.atelier["keeper_outfits"] = kept
+	return commit(candidate, "Outfit removed. Keepers wearing it are unchanged.")
+
+func outfits() -> Array:
+	return state.value.atelier.get("keeper_outfits", [])
+
 func companion(keeper_id: String) -> String:
 	return state.value.atelier.keeper_companions.get(keeper_id, "")
 

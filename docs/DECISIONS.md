@@ -1,5 +1,15 @@
 # Consequential decisions
 
+## 2026-12-08 — Wardrobe without re-locking pieces (Claude, creative-sanctuary /goal)
+
+The goal asks for earned cosmetics with a generous starter wardrobe and no mass-produced Keeper art. The current wardrobe has only four outfits and three backdrops, and new humanoid art belongs to Codex's Pilot v3, so locking existing pieces would shrink the starter wardrobe. Instead:
+
+- **Authored looks:** coordinated combinations of existing pieces and colours, some with a suggested hair colour, in content/wardrobe.json. Each is earned once from a find, a friend, a journal project or the crafted keepsake. Availability is read from those records, so no unlock is stored or can be lost.
+- **Scope of a look:** it changes only the outfit slots and the outfit and lip colours, plus the hair colour where it suggests one. It never changes the face, skin, eyes or hair shape. It is undoable like any edit.
+- **Collections:** the eight named collections (Velvet Reverie, Mosswild Grove, Astral Reverie, Hollowveil, Dreamtide Carnival, Neon Menagerie, Patchwork Atelier, Hearth) group looks, Keeper colours (each colour in exactly one), treasures (by decor collection) and lights.
+- **Saved outfits:** stored as the additive v4 `atelier.keeper_outfits` (up to 12, owned pieces only, raw RGBA). Removing one never changes a Keeper.
+- **Art contract:** part ownership is unchanged, and the art workstream is notified in AGENT_HANDOFF.md that looks refer to part IDs.
+
 ## 2026-12-08 — Sanctuary expression (Claude, creative-sanctuary /goal)
 
 Placement stays slot-based, as the goal allows; free placement would need new art bounds and touch dragging and would put the Dec 20 freeze at risk.

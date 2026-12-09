@@ -10,6 +10,7 @@ var keepers := MoonKeeperCatalog.new()
 var wandering := MoonWandering.new()
 var journal := MoonJournal.new()
 var sanctuary := MoonSanctuary.new()
+var wardrobe := MoonWardrobe.new()
 var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json")).frames
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
@@ -154,6 +155,7 @@ func valid_atelier(value: Variant, version: int = MoonState.VERSION, familiars: 
 	if version < 4: return true
 	# Each Keeper may have one companion familiar who already lives here.
 	# Absent in the earliest v4 documents; migration adds an empty record.
+	if value.has("keeper_outfits") and not wardrobe.valid_outfits(value.keeper_outfits, unlocked): return false
 	var links: Variant = value.get("keeper_companions", {})
 	if not links is Dictionary: return false
 	for keeper_id in links:
@@ -169,13 +171,14 @@ func migrated(data: Dictionary) -> Dictionary:
 	# apart from the companion record that the first v4 builds did not write.
 	if int(candidate.version) == MoonState.VERSION:
 		if not candidate.atelier.has("keeper_companions"): candidate.atelier["keeper_companions"] = {}
+		if not candidate.atelier.has("keeper_outfits"): candidate.atelier["keeper_outfits"] = []
 		if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()
 		if not candidate.has("atmosphere"): candidate["atmosphere"] = MoonSanctuary.shared_data().default
 		return candidate
 	var defaults: Dictionary = MoonState.new().value.atelier
 	if int(candidate.version) == 1:
 		candidate["atelier"] = defaults.duplicate(true)
-	for key in ["keeper_designs", "portrait_displays", "keeper_companions"]:
+	for key in ["keeper_designs", "portrait_displays", "keeper_companions", "keeper_outfits"]:
 		if not candidate.atelier.has(key): candidate.atelier[key] = defaults[key].duplicate(true)
 	if not candidate.has("wander"): candidate["wander"] = MoonWandering.empty_record()
 	if not candidate.has("journal"): candidate["journal"] = MoonJournal.empty_record()

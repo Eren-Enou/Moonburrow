@@ -52,7 +52,13 @@ Updated December 8, 2026. This is the cross-agent resumption record; no conversa
 | Game/app development | Claude | `C:\Users\Aaron\CoderViber2\moonburrow` | `feat/keepers-atelier` | Holds the Android device lease |
 | Pilot v3 painted art | Codex | `C:\Users\Aaron\CoderViber2\Moonburrow-Art` (git worktree) | `art/keeper-pilot-v3` | None unless the developer coordinates a handoff |
 
-- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 to M4 are done: Wanderings, Companionship, Moon Journal and Sanctuary expression (schema v4 with additive `atelier.keeper_companions`, `journal` and `atmosphere`). Next is M5 cosmetic acquisition, which changes Keeper part ownership; flag it to Codex; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
+- **App workstream status (Dec 8):** the creative-sanctuary /goal is in progress. M1 to M5 are done: Wanderings, Companionship, Moon Journal, Sanctuary expression and Wardrobe. Schema v4 gained additive `atelier.keeper_companions`, `atelier.keeper_outfits`, `journal` and `atmosphere`. Next is M6 merge quality of life; see CURRENT_GOAL.md and GAMEPLAY_ASSESSMENT.md. Art dependencies are listed in ART_REQUESTS.md.
+- **Interface note for the art workstream (M5, Dec 8). Read this, Codex.**
+  - Keeper part ownership is **unchanged**: every `starter`/`entitlement` flag in keeper_portraits.json is as at the baseline.
+  - The new content/wardrobe.json (authored looks), and saved outfits in players' saves, **refer to Keeper part IDs** (clothing, extras, backgrounds), palette IDs and the `hair_patterns` names.
+  - If Pilot v3 keeps every existing part ID (the replacement contract already requires this), nothing is needed.
+  - If an ID is renamed or removed, the app refuses to start with "Invalid wardrobe content", and saved outfits naming it fail validation. Keep IDs stable, or tell the app workstream so the looks can be remapped.
+  - `tests/wardrobe_test.gd` in run_checks catches this against the live catalog.
 - **Shared baseline:** `1beb8deb960264318cb94deea12afbbfe0a5b897`. Both branches started there and both are pushed. The art worktree was created with `git worktree add -b art/keeper-pilot-v3 C:/Users/Aaron/CoderViber2/Moonburrow-Art 1beb8de` and verified clean, tracking origin, with its workspace lease free for Codex. It has no `.tools` folder; its tools use the main checkout's Godot through the shared git directory.
 - **One writer per working directory.** The art worktree has its own workspace lease (`hold --agent codex` there); the app checkout has its own (`hold --agent claude --device` here).
 - **One Android device lease** is shared by every worktree. ADB helpers require it, and `hold --device` refuses while another session holds it.

@@ -1,5 +1,19 @@
 # Development log
 
+## December 8, 2026 — M5 Wardrobe and collections
+
+Added:
+- MoonWardrobe (looks, availability, how-to text, apply/capture/dress, collection members and progress, validation).
+- MoonCollectionsView: the Collections page, plus a dialog over the Keeper editor so a sketch is never interrupted.
+- A Looks tab in the Keeper editor with the outfit rail, wearing and removing outfits, wearable and locked looks with sources, and a collections link.
+- `MoonAtelier.save_outfit` and `delete_outfit`.
+- content/wardrobe.json.
+- A Collections link at the top of the Journal page; Back from Collections returns to the Journal.
+
+Tests:
+- tests/wardrobe_test.gd (80 checks) is in run_checks.
+- The journey gathers and crafts the crescent keepsake (14 taps) and ends with all 16 looks and every collection complete (340 taps).
+
 ## December 8, 2026 — M4 Sanctuary expression
 
 Added:

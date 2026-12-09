@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+- `tests/wardrobe_test.gd` covers content rules (the eight named collections, each colour in one collection, starter looks with starter pieces only), sources and how-to text, and that looks keep the face, skin, eyes and hair shape. It checks every look is saveable once earned, outfit capture and dress across Keepers, collection progress, and outfit save validation (slots, locked pieces, colours, names, ids, duplicates, the 12 limit, early v4). The UI part covers the Looks tab, free and locked looks, wear and Undo, saving and removing outfits, the collections dialog that keeps the sketch, the Collections page and Back.
+
 - `tests/sanctuary_test.gd` covers nook coverage (a choice of nook for every category except the single big wall and rug pieces), moves, atmosphere availability, fallback and save validation, early-v4 loading, and the UI: the Arrange card, the nook preview changing nothing, the move note, Place it here, saving, Undo, locked lights explained, and the candlelit tint and glow on Home.
 - `tools/room_review_raster.gd OUT.png [scale] [atmosphere]` renders the room for composition review.
 

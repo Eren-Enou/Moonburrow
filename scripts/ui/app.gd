@@ -41,6 +41,8 @@ var sanctuary: MoonSanctuary
 var sanctuary_view: MoonSanctuaryView
 # Earlier arrangements this session, for Undo (not saved).
 var placement_history: Array = []
+var wardrobe: MoonWardrobe
+var collections_view: MoonCollectionsView
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -68,6 +70,8 @@ func _ready() -> void:
 	journal_ready_seen = journal.ready_count()
 	sanctuary = MoonSanctuary.new(state)
 	sanctuary_view = MoonSanctuaryView.new(self, sanctuary)
+	wardrobe = MoonWardrobe.new(state, catalog)
+	collections_view = MoonCollectionsView.new(self, wardrobe)
 	audio = MoonAudio.new()
 	add_child(audio)
 	audio.apply_settings(state.value.settings)
@@ -85,6 +89,9 @@ func _ready() -> void:
 		return
 	if not sanctuary.validate(journal).is_empty():
 		push_error("Invalid sanctuary content: " + str(sanctuary.validate(journal)))
+		return
+	if not wardrobe.validate().is_empty():
+		push_error("Invalid wardrobe content: " + str(wardrobe.validate()))
 		return
 	build_shell()
 	effects = MoonEffects.new()
@@ -122,6 +129,8 @@ func _notification(what: int) -> void:
 			close_overlay()
 		elif page == "Place" or (page == "Forage" and int(state.value.tutorial) >= 6):
 			show_page("Wander")
+		elif page == "Collections":
+			show_page("Journal")
 		elif page != "Home":
 			show_page("Home")
 		else:
@@ -241,6 +250,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Wander": wander_view.map()
 		"Place": wander_view.scene()
 		"Journal": journal_view.render()
+		"Collections": collections_view.render()
 		"Atelier": atelier_view.render()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status

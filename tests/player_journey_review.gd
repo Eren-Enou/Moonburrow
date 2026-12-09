@@ -223,7 +223,32 @@ func run() -> void:
 	finish_ready()
 	finish_ready()
 	check(app.journal.record().done.size() == app.journal.data.projects.size(), "Every journal project can be finished through play")
+	# The crescent keepsake: the one crafted wardrobe piece.
+	var pendant: Dictionary = app.atelier.registry.entry("parts", "moon_pendant")
+	var keepsake_taps := taps
+	var gather_guard := 0
+	while gather_guard < 400:
+		gather_guard += 1
+		var short := {}
+		for ingredient_id in pendant.requirements:
+			var missing := int(pendant.requirements[ingredient_id]) - int(app.state.value.inventory.get(ingredient_id, 0))
+			if missing > 0: short[ingredient_id] = missing
+		if short.is_empty(): break
+		navigate("Forage")
+		gather_step(short)
+	var missing_for_keepsake := taps - keepsake_taps
+	var crafted: Dictionary = app.atelier.craft("moon_pendant")
+	taps += 3
+	var looks_owned: Array = app.wardrobe.data.looks.filter(func(item: Dictionary) -> bool: return app.wardrobe.available(item))
+	check(crafted.ok, "The keepsake can be crafted after gathering its ingredients (%d taps)" % missing_for_keepsake)
+	events.append("%4d taps · gathered and crafted the crescent keepsake (%d taps)" % [taps, missing_for_keepsake])
+	check(looks_owned.size() == app.wardrobe.data.looks.size(), "Every look is earned through play: %d/%d" % [looks_owned.size(), app.wardrobe.data.looks.size()])
 	for line in events: print("  " + line)
+	var shelf: Array = []
+	for group in app.wardrobe.data.collections:
+		var count: Vector2i = app.wardrobe.progress(group.id)
+		shelf.append("%s %d/%d" % [group.name, count.x, count.y])
+	print("  Wardrobe: %d/%d looks; collections: %s" % [looks_owned.size(), app.wardrobe.data.looks.size(), ", ".join(shelf)])
 	print("  Journal: %d/%d projects finished" % [app.journal.record().done.size(), app.journal.data.projects.size()])
 	print("  Home: %d friends revealed something by spending time with them; %d rearrangements to delight the rest" % [delighted, rearranged])
 	print("  Total taps %d" % taps)

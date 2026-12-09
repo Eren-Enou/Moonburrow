@@ -4,7 +4,7 @@ extends RefCounted
 # Primary Keeper portrait Sketchbook and editor. Animal designs keep their own
 # view, draft file and records; this view only shares ownership and commits.
 
-const CATEGORIES := ["Hair", "Colors", "Face", "Outfit", "Extras", "Backdrop", "Name"]
+const CATEGORIES := ["Hair", "Colors", "Face", "Outfit", "Extras", "Backdrop", "Looks", "Name"]
 const CATEGORY_SLOTS := {
 	"Hair": ["rear_hair", "front_hair", "fringe"],
 	"Face": ["eyes", "mouth", "brows", "nose", "ears", "markings"],
@@ -187,6 +187,7 @@ func editor() -> void:
 	match tab:
 		"Colors": colors(appearance)
 		"Name": notes_editor()
+		"Looks": looks(appearance)
 		_:
 			for slot in CATEGORY_SLOTS[tab]: slot_choices(slot, appearance)
 	if tab == "Extras" and not owns_everything(): app.atelier_view.project_card(app.content)
@@ -231,6 +232,67 @@ func slot_choices(slot: String, appearance: Dictionary) -> void:
 		grid.add_child(small_button(("✓ " if appearance.parts.get(slot) == part.id else "") + part.name + ("" if owned else " · locked"), "KeeperPart_" + part.id, choose_part.bind(slot, part.id)))
 	for locked in locked_names:
 		app.content.add_child(MoonUI.label(locked + " is free to preview. Craft its keepsake once below to keep it for every Keeper and familiar.", 17))
+
+# Saved outfits and collection looks. Face and hair shape always stay the
+# Keeper's own; Undo takes any look straight back off.
+func looks(appearance: Dictionary) -> void:
+	var wardrobe: MoonWardrobe = app.wardrobe
+	app.content.add_child(MoonUI.label("A look changes the outfit, extras and backdrop. Your Keeper's face and hair shape stay their own, and Undo takes it straight back off.", 18, Color("d8cce4")))
+	app.content.add_child(MoonUI.label("Your outfit rail", 24, MoonUI.GOLD))
+	var rail: Array = domain.outfits()
+	var keep := small_button("Save this outfit to the rail", "KeeperSaveOutfit", save_outfit, app.store.writable and domain.keeper_owned(appearance) and rail.size() < MoonWardrobe.MAX_OUTFITS)
+	app.content.add_child(keep)
+	if rail.is_empty(): app.content.add_child(MoonUI.label("Outfits you save here can be worn by any Keeper.", 17, Color("bfb0cc")))
+	for outfit in rail:
+		var row := HBoxContainer.new()
+		app.content.add_child(row)
+		row.add_child(small_button("Wear · " + str(outfit.name), "WearOutfit_" + outfit.id, wear_outfit.bind(outfit.id)))
+		var remove := small_button("Remove", "RemoveOutfit_" + outfit.id, remove_outfit.bind(outfit.id), app.store.writable)
+		remove.size_flags_horizontal = Control.SIZE_SHRINK_END
+		row.add_child(remove)
+	for group in wardrobe.data.collections:
+		app.content.add_child(MoonUI.label(group.name, 24, MoonUI.GOLD))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		app.content.add_child(grid)
+		var waiting: Array = []
+		for item in wardrobe.looks_in(group.id):
+			var kept := wardrobe.available(item)
+			if not kept: waiting.append(item)
+			var label: String = ("Wear · " if kept else "○ ") + str(item.name) + (" ✧ hair" if item.has("hair") else "")
+			var choice := small_button(label, "Look_" + item.id, wear_look.bind(item.id), kept)
+			choice.tooltip_text = wardrobe.source_text(item)
+			grid.add_child(choice)
+		for item in waiting:
+			var how := MoonUI.label("○ %s: %s." % [item.name, wardrobe.source_text(item)], 17, Color("bfb0cc"))
+			how.name = "LookHow_" + item.id
+			app.content.add_child(how)
+	app.content.add_child(small_button("See every collection", "KeeperCollections", app.collections_view.show_dialog))
+
+func save_outfit() -> void:
+	var title := "Outfit %d" % (domain.outfits().size() + 1)
+	if not str(draft.value.name).strip_edges().is_empty(): title = (str(draft.value.name).strip_edges().left(30) + "’s outfit")
+	if feedback(domain.save_outfit(title, draft.value.appearance)): app.show_page("Atelier", true)
+
+func wear_outfit(id: String) -> void:
+	for outfit in domain.outfits():
+		if outfit.id == id:
+			edit(func(appearance: Dictionary) -> void:
+				var dressed: Dictionary = app.wardrobe.dress(appearance, outfit.parts, outfit.colors)
+				appearance.parts = dressed.parts
+				appearance.colors = dressed.colors)
+
+func remove_outfit(id: String) -> void:
+	if feedback(domain.delete_outfit(id)): app.show_page("Atelier", true)
+
+func wear_look(id: String) -> void:
+	var item: Dictionary = app.wardrobe.look(id)
+	if item.is_empty() or not app.wardrobe.available(item): return
+	edit(func(appearance: Dictionary) -> void:
+		var dressed: Dictionary = app.wardrobe.apply(appearance, item)
+		appearance.parts = dressed.parts
+		appearance.colors = dressed.colors
+		appearance.hair_pattern = dressed.hair_pattern)
 
 func colors(appearance: Dictionary) -> void:
 	app.content.add_child(MoonUI.label("What to color", 24, MoonUI.GOLD))
