@@ -1,5 +1,7 @@
 # Art requests from the app workstream
 
+**Delivered 2026-12-09 (provisional, integrated; see ASSET_MANIFEST.md, "Wanderings paintings"):** the Mosswild, Moonwater and Starfall paintings, all five finale icons and three of the five secret icons. Still open: the `water_otherside` and `star_second_stone` icons and the optional Meadow variant.
+
 The game uses existing painted art as functional stand-ins until these exist. Nothing here blocks code. The developer decides priority against Keeper Pilot v3. Add finished art by the stable IDs below, record its provenance in ASSET_MANIFEST.md, and the game picks it up through the content file without code changes.
 
 ## Wanderings location paintings (content/wanderings.json `art` / `region` / `tint`)
@@ -10,9 +12,9 @@ Every scene is a 540Ã—600 portrait-ish view, cover-cropped. Paint at about 1080Ã
 |---|---|---|
 | `meadow` | wilds-painted-v1 | Fine as is. An optional variant with a visible burrow door at the edge. |
 | `ruins` | altar-painted-v1 | Fine as is. |
-| `mosswild` | crop of the wilds painting, green tint | A deep mossy grove: huge mushrooms, frog lanterns on branches, a hollow log, a woven moss "loom" between branches. |
-| `moonwater` | crop of the wilds painting, teal tint | **Most needed:** shallow moonlit water with reflections, reeds, a freestanding door in the reeds, a still mirror pool, sea-glass shore. The current stand-in shows no water at all. |
-| `starfall` | sky crop of the wilds painting, violet tint | A high clearing near the island's edge: fallen star shapes in the grass, a comet ribbon, a flat watch-stone, moonblooms. |
+| `mosswild` | **Delivered:** mosswild-painted-v1 | A deep mossy grove: huge mushrooms, frog lanterns on branches, a hollow log, a woven moss "loom" between branches. |
+| `moonwater` | **Delivered:** moonwater-painted-v1 | **Most needed:** shallow moonlit water with reflections, reeds, a freestanding door in the reeds, a still mirror pool, sea-glass shore. The current stand-in shows no water at all. |
+| `starfall` | **Delivered:** starfall-painted-v1 | A high clearing near the island's edge: fallen star shapes in the grass, a comet ribbon, a flat watch-stone, moonblooms. |
 
 Point-of-interest icons currently reuse ingredient, offering and decoration paintings. Dedicated small icons per find are optional polish.
 
@@ -22,11 +24,11 @@ Each place ends with one story find that glimmers only after everything else the
 
 | Point ID | Stand-in today | Wanted |
 |---|---|---|
-| `meadow_story` | cozy_lantern | A thimble-sized brass lantern half-buried among roots, still faintly lit. |
-| `ruins_story` | spellbook_stack | A carved stone with a column of small names and paw prints, the last line blank. |
-| `moss_story` | star_lantern | A spiral path trimmed into moss, seen from above, closing back on itself. |
-| `water_story` | crescent_mirror | Still water with two reflections: a small one in a cloak, waving, and an empty space. |
-| `star_story` | star_garland | A faded handwritten page pinned beneath a small fallen star, signed with a crescent. |
+| `meadow_story` | **Delivered:** discoveries/meadow_story-painted-v1 | A thimble-sized brass lantern half-buried among roots, still faintly lit. |
+| `ruins_story` | **Delivered:** discoveries/ruins_story-painted-v1 | A carved stone with a column of small names and paw prints, the last line blank. |
+| `moss_story` | **Delivered:** discoveries/moss_story-painted-v1 | A spiral path trimmed into moss, seen from above, closing back on itself. |
+| `water_story` | **Delivered:** discoveries/water_story-painted-v1 | Still water with two reflections: a small one in a cloak, waving, and an empty space. |
+| `star_story` | **Delivered:** discoveries/star_story-painted-v1 | A faded handwritten page pinned beneath a small fallen star, signed with a crescent. |
 
 The find vignette shows the icon over a dimmed slice of the place's painting (300 px high), so the icon should read on dark and mid-tone ground.
 
@@ -36,9 +38,9 @@ One optional secret per place, found by following a clue: a find elsewhere, or a
 
 | Point ID | Stand-in today | Wanted |
 |---|---|---|
-| `meadow_arrow` | botanical_2 | A third little arrow scratched into a root, pointing down at a burrow door hidden under grass, lamplight in the crack. |
-| `ruins_candles_lit` | skull_candle | The ruins' candle stubs all lit at once, small flames in a row along a broken ledge. |
-| `moss_choir` | hanging_ivy | Frogs on mushroom caps at deep night, throats glowing blue-green, singing; a few music-like light dots. |
+| `meadow_arrow` | **Delivered:** discoveries/meadow_arrow-painted-v1 | A third little arrow scratched into a root, pointing down at a burrow door hidden under grass, lamplight in the crack. |
+| `ruins_candles_lit` | **Delivered:** discoveries/ruins_candles_lit-painted-v1 | The ruins' candle stubs all lit at once, small flames in a row along a broken ledge. |
+| `moss_choir` | **Delivered:** discoveries/moss_choir-painted-v1 | Frogs on mushroom caps at deep night, throats glowing blue-green, singing; a few music-like light dots. |
 | `water_otherside` | crescent_mirror | The reed door seen from behind, open, with the burrow's warm window visible through it on the far side. |
 | `star_second_stone` | mineral_1 | A second flat watch-stone with two worn hollows, as if two people used to sit there. |
 
