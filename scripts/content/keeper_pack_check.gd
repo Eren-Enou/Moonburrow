@@ -152,9 +152,16 @@ func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 		if next.entitlement != part.entitlement or next.starter != part.starter: found.append("Replacement changes ownership of: " + part.id)
 		for base_id in part.compatible_bases:
 			if base_id not in next.compatible_bases: found.append("Replacement drops base compatibility: %s/%s" % [part.id, base_id])
+		# A new exclusion between shipped parts could make a saved Keeper,
+		# a saved outfit or a wardrobe look an invalid combination.
+		for excluded in next.get("excludes", []):
+			if excluded not in part.excludes and live.parts.any(func(other: Dictionary) -> bool: return other.id == excluded): found.append("Replacement adds an exclusion between shipped parts: %s/%s" % [part.id, excluded])
 	for key in ["slots", "hair_patterns"]:
 		for value in live[key]:
 			if value not in pack.get(key, {} if key == "slots" else []): found.append("Replacement lacks %s entry: %s" % [key, value])
+	# Wardrobe looks and saved outfits may name Keeper palettes by ID.
+	for palette in live.get("palettes", {}):
+		if not pack.get("palettes", {}).has(palette): found.append("Replacement lacks palette: " + palette)
 	for channel in live.default_appearance.colors:
 		if not pack.get("default_appearance", {}).get("colors", {}).has(channel): found.append("Replacement lacks color channel: " + channel)
 	return found

@@ -87,5 +87,26 @@ func finish_project(id: String) -> void:
 		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 		reward.name = "ProjectReward"
 		box.add_child(reward)
+	reward_preview(box, str(item.reward.get("palette", "")))
 	box.add_child(MoonUI.label("Try the colour on any Keeper in the Atelier" + ("; choose the light in Decor." if not MoonSanctuary.atmosphere_for(id).is_empty() else "."), 17, Color("bfb0cc")))
 	app.effects.reveal(art)
+
+# The new colour, shown rather than named: a swatch, and the player's first
+# Keeper wearing it (a preview only; nothing on the Keeper changes).
+func reward_preview(box: VBoxContainer, palette: String) -> void:
+	if palette.is_empty() or not app.wandering.data.palettes.has(palette): return
+	var rgba: Array = app.wandering.data.palettes[palette].rgba
+	var swatch := ColorRect.new()
+	swatch.name = "ProjectSwatch"
+	swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
+	swatch.custom_minimum_size = Vector2(0, 40)
+	box.add_child(swatch)
+	var keepers: Array = app.state.value.atelier.keeper_designs
+	if keepers.is_empty() or app.wandering.data.palettes[palette].get("skin", false): return
+	var record: Dictionary = keepers[0]
+	var look: Dictionary = record.appearance.duplicate(true)
+	look.colors["cloth_primary"] = rgba.duplicate()
+	var holder := CenterContainer.new()
+	box.add_child(holder)
+	holder.add_child(app.atelier_view.keeper_view.portrait(look, 260, "ProjectPortrait"))
+	box.add_child(MoonUI.label("%s, in %s (a preview)" % [app.atelier_view.keeper_view.title(record), app.wandering.data.palettes[palette].name], 17, Color("d8cce4")))

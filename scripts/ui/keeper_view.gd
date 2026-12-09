@@ -250,8 +250,12 @@ func looks(appearance: Dictionary) -> void:
 		var remove := small_button("Remove", "RemoveOutfit_" + outfit.id, remove_outfit.bind(outfit.id), app.store.writable)
 		remove.size_flags_horizontal = Control.SIZE_SHRINK_END
 		row.add_child(remove)
-	for group in wardrobe.data.collections:
-		app.content.add_child(MoonUI.label(group.name, 24, MoonUI.GOLD))
+	# The collection being followed comes first; the rest keep their order.
+	var followed: String = app.journal.following()
+	var groups: Array = wardrobe.data.collections.duplicate()
+	groups.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.id == followed and b.id != followed)
+	for group in groups:
+		app.content.add_child(MoonUI.label(group.name + (" · following" if group.id == followed else ""), 24, MoonUI.GOLD))
 		var grid := GridContainer.new()
 		grid.columns = 2
 		app.content.add_child(grid)
@@ -262,7 +266,13 @@ func looks(appearance: Dictionary) -> void:
 			var label: String = ("Wear · " if kept else "○ ") + str(item.name) + (" ✧ hair" if item.has("hair") else "")
 			var choice := small_button(label, "Look_" + item.id, wear_look.bind(item.id), kept)
 			choice.tooltip_text = wardrobe.source_text(item)
-			grid.add_child(choice)
+			if kept: grid.add_child(choice)
+			else:
+				# Still to find: try it on in a preview (nothing changes), and
+				# see how it is earned. The disabled wear button stays hidden.
+				choice.visible = false
+				grid.add_child(choice)
+				grid.add_child(small_button("Preview · " + str(item.name), "PreviewLook_" + item.id, preview_look.bind(item.id)))
 		for item in waiting:
 			var how := MoonUI.label("○ %s: %s." % [item.name, wardrobe.source_text(item)], 17, Color("bfb0cc"))
 			how.name = "LookHow_" + item.id
@@ -284,6 +294,34 @@ func wear_outfit(id: String) -> void:
 
 func remove_outfit(id: String) -> void:
 	if feedback(domain.delete_outfit(id)): app.show_page("Atelier", true)
+
+# A look not yet earned, on this Keeper, in a dialog. Nothing is applied or
+# saved; the editor and its draft are untouched.
+func preview_look(id: String) -> void:
+	var item: Dictionary = app.wardrobe.look(id)
+	if item.is_empty(): return
+	var group: Dictionary = app.wardrobe.collection(item.collection)
+	var box: VBoxContainer = app.dialog(str(item.name), "Back to your Keeper")
+	box.name = "LookPreview"
+	var holder := CenterContainer.new()
+	box.add_child(holder)
+	holder.add_child(portrait(app.wardrobe.apply(draft.value.appearance, item), 340, "LookPreviewPortrait"))
+	box.add_child(MoonUI.label("A preview on %s. Part of %s." % [title(draft.value), group.name], 19, Color("d8cce4")))
+	var how := MoonUI.label("○ " + app.wardrobe.source_text(item), 20, MoonUI.GOLD)
+	how.name = "LookPreviewHow"
+	box.add_child(how)
+	if app.journal.following() != group.id:
+		var follow := MoonUI.button("Follow " + str(group.name), follow_from_preview.bind(group.id, id), app.store.writable)
+		follow.name = "LookPreviewFollow"
+		box.add_child(follow)
+	else:
+		box.add_child(MoonUI.label("You are following this collection; Home will point the way.", 17, Color("bfb0cc")))
+
+func follow_from_preview(collection_id: String, look_id: String) -> void:
+	app.journal.follow(collection_id)
+	if not app.store.save(app.state): app.status = "Saving is paused; check Settings."
+	else: app.status = "Following %s. Home will suggest where to look next." % app.wardrobe.collection(collection_id).name
+	preview_look(look_id)
 
 func wear_look(id: String) -> void:
 	var item: Dictionary = app.wardrobe.look(id)
