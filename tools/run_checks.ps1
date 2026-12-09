@@ -64,6 +64,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/sanctuary_ex
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/interface_polish_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/route_probe.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/edge_cases_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/dye_mask_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/player_journey_review.gd')
 foreach ($testFile in @('test_runner.gd', 'progression_test.gd', 'save_safety_test.gd', 'baseline_save_test.gd', 'asset_audit.gd', 'input_test.gd', 'touch_scroll_test.gd', 'audio_test.gd', 'audio_compatibility_test.gd', 'back_navigation_test.gd', 'launcher_icon_review.gd')) {
     Invoke-GodotCheck @('--headless', '--path', '.', '--script', "tests/$testFile")

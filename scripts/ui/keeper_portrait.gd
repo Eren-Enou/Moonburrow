@@ -3,6 +3,9 @@ extends Control
 
 var registry := MoonKeeperCatalog.new()
 var canvas: Control
+# How a dye-mask path becomes a texture. The playtest rehearsal can supply
+# generated masks here so it writes nothing; the game uses imported files.
+var mask_source: Callable = MoonUI.texture
 var appearance: Dictionary = {}
 
 func _init() -> void:
@@ -42,6 +45,11 @@ func set_appearance(recipe: Dictionary) -> void:
 				var secondary: Array = appearance.colors.hair_secondary
 				tint.set_shader_parameter("secondary_color", Color(secondary[0], secondary[1], secondary[2], secondary[3]))
 				tint.set_shader_parameter("pattern_mode", registry.data.hair_patterns.find(appearance.hair_pattern))
+				var mask_path := MoonKeeperCatalog.dye_mask_path(contribution, appearance.hair_pattern)
+				if not mask_path.is_empty():
+					tint.set_shader_parameter("dye_mask", mask_source.call(mask_path))
+					tint.set_shader_parameter("use_dye_mask", true)
+					image.set_meta("dye_mask", mask_path)
 			image.material = tint
 		canvas.add_child(image)
 	layout()

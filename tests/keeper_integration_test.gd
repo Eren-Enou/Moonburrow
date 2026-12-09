@@ -137,8 +137,8 @@ func run() -> void:
 	# does not draw yet are reported rather than silently trusted.
 	check(MoonKeeperPackCheck.unsupported_fields(live).is_empty(), "The live catalogue uses only fields this app draws")
 	var masked: Dictionary = live.duplicate(true)
-	masked.parts[0].layers[0]["dye_masks"] = {"split": "res://split.png"}
-	check(" ".join(MoonKeeperPackCheck.unsupported_fields(masked)).contains("dye_masks (1 layers)"), "Proposed dye masks are reported as not drawn yet")
+	masked.parts[0].layers[0]["makeup_level"] = 0.5
+	check(" ".join(MoonKeeperPackCheck.unsupported_fields(masked)).contains("makeup_level (1 layers)"), "A field this app does not draw yet is reported, not trusted")
 	var bare: Dictionary = live.duplicate(true)
 	bare.parts[0].layers[0].erase("hair_pattern")
 	var bare_catalog := MoonKeeperCatalog.new()

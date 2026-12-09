@@ -84,11 +84,73 @@ func check(data: Dictionary) -> PackedStringArray:
 			if section == "bases": canvas = item.canvas
 			var background: bool = section == "parts" and item.slot == "background"
 			for contribution in item.layers:
+				var masks: Variant = contribution.get("dye_masks", {})
+				if masks is Dictionary:
+					for pattern in masks:
+						var mask_path := str(masks[pattern])
+						if seen.has(mask_path): continue
+						seen[mask_path] = true
+						check_mask(item.id, mask_path, canvas)
 				var path: String = contribution.art
 				if seen.has(path): continue
 				seen[path] = true
 				check_layer(item.id, path, contribution.channel != "", background, canvas)
 	return errors
+
+# A dye mask is numbers, not a picture: every pixel exactly gray (red = the
+# weight), fully opaque (alpha never controls hair coverage), registered to
+# the same frame as the layers, and imported so nothing alters the values.
+func check_mask(owner: String, path: String, canvas: Array) -> void:
+	var label := owner + " mask " + path.get_file()
+	if path.get_extension().to_lower() not in ["png", "webp"]:
+		errors.append("Dye mask must be PNG or lossless WebP: " + label)
+		return
+	if not FileAccess.file_exists(path):
+		errors.append("Missing dye mask: " + label)
+		return
+	var image := Image.load_from_file(path)
+	if image == null or image.is_empty():
+		errors.append("Dye mask does not decode: " + label)
+		return
+	image.convert(Image.FORMAT_RGBA8)
+	var width := image.get_width()
+	var height := image.get_height()
+	if width * int(canvas[1]) != height * int(canvas[0]) or width < int(canvas[0]):
+		errors.append("Dye mask is not registered to the %dx%d frame (%dx%d): %s" % [canvas[0], canvas[1], width, height, label])
+	var bytes := image.get_data()
+	var colored := 0
+	var see_through := 0
+	var i := 0
+	while i < bytes.size():
+		if bytes[i] != bytes[i + 1] or bytes[i] != bytes[i + 2]: colored += 1
+		if bytes[i + 3] != 255: see_through += 1
+		i += 4
+	if colored > 0: errors.append("Dye mask is not exactly grayscale (%d pixels): %s" % [colored, label])
+	if see_through > 0: errors.append("Dye mask is not fully opaque (%d pixels): %s" % [see_through, label])
+	errors.append_array(mask_import_errors(path))
+
+# Import settings that keep mask weights exact on the phone: lossless, no
+# mipmaps, the 512 px cap, and never switched to VRAM compression.
+static func mask_import_errors(path: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	if not path.begins_with("res://"): return found
+	var settings := FileAccess.get_file_as_string(path + ".import")
+	if settings.is_empty():
+		found.append("Dye mask has not been imported: " + path)
+		return found
+	return import_settings_errors(settings, path)
+
+static func import_settings_errors(settings: String, path: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for line in ["compress/mode=0", "mipmaps/generate=false", "detect_3d/compress_to=0"]:
+		if not settings.contains("
+" + line): found.append("Dye mask import needs %s: %s" % [line, path])
+	var cap := settings.find("
+process/size_limit=")
+	var limit := int(settings.substr(cap + 20).get_slice("
+", 0)) if cap >= 0 else 0
+	if limit < 1 or limit > TEXTURE_CAP: found.append("Dye mask import needs process/size_limit 1–%d: %s" % [TEXTURE_CAP, path])
+	return found
 
 func check_layer(owner: String, path: String, tinted: bool, background: bool, canvas: Array) -> void:
 	layers_checked += 1
@@ -147,7 +209,7 @@ static func patterned(part: Dictionary) -> bool:
 # Layer fields this app version draws. Anything else in a candidate pack (for
 # example the proposed per-hairstyle "dye_masks") is ignored when drawn, so a
 # swap must say so rather than assume it works.
-const LAYER_FIELDS := ["art", "order", "channel", "hair_pattern", "tint", "order_by_base"]
+const LAYER_FIELDS := ["art", "order", "channel", "hair_pattern", "tint", "order_by_base", "dye_masks"]
 
 static func unsupported_fields(pack: Dictionary) -> PackedStringArray:
 	var counts := {}

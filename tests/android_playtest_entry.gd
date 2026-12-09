@@ -113,6 +113,7 @@ func rehearsal() -> void:
 	var verdict := MoonUI.label("Replacement check: " + ("no gaps." if gaps.is_empty() else "; ".join(gaps)), 18, Color("b9cbb9") if gaps.is_empty() else Color("e7a3c0"))
 	verdict.name = "RehearsalVerdict"
 	column.add_child(verdict)
+	dye_masks(column)
 	column.add_child(MoonUI.label("Each look below is drawn through the stand-in, in colours nobody would choose, so a piece that loses its colour or order shows at once.", 17, Color("d8cce4")))
 	var grid := GridContainer.new()
 	grid.name = "RehearsalLooks"
@@ -142,12 +143,42 @@ func rehearsal() -> void:
 	wearing.parts["clothing"] = piece.id
 	sample(errors, "Missing file: the emblem shows", missing, wearing)
 
-func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictionary) -> void:
+# Hairstyle dye masks on this phone's GPU. A generated in-memory mask (three
+# bands: weight 0, 0.5, 1) on every hair-pattern layer; primary pure red,
+# secondary pure blue. Left hair red, middle an even purple, right blue means
+# the weights arrive as numbers. A sRGB conversion would make the middle red.
+func dye_masks(column: VBoxContainer) -> void:
+	column.add_child(MoonUI.label("Dye masks", 24, MoonUI.GOLD))
+	var bands := Image.create(96, 120, false, Image.FORMAT_RGBA8)
+	bands.fill_rect(Rect2i(0, 0, 32, 120), Color8(0, 0, 0))
+	bands.fill_rect(Rect2i(32, 0, 32, 120), Color8(128, 128, 128))
+	bands.fill_rect(Rect2i(64, 0, 32, 120), Color8(255, 255, 255))
+	var mask := ImageTexture.create_from_image(bands)
+	var masked: Dictionary = MoonKeeperCatalog.shared_data().duplicate(true)
+	for part in masked.parts:
+		for layer in part.layers:
+			if layer.hair_pattern: layer["dye_masks"] = {"split": "res://rehearsal/bands.png"}
+	var grid := GridContainer.new()
+	grid.name = "RehearsalDye"
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	column.add_child(grid)
+	var registry := MoonKeeperCatalog.new()
+	for entry in [["Mask · split", masked, "split"], ["No mask · split", MoonKeeperCatalog.shared_data(), "split"], ["Solid", masked, "solid"]]:
+		var recipe: Dictionary = registry.default_appearance()
+		recipe.hair_pattern = entry[2]
+		recipe.colors.hair_primary = [1.0, 0.0, 0.0, 1.0]
+		recipe.colors.hair_secondary = [0.0, 0.0, 1.0, 1.0]
+		sample(grid, entry[0], entry[1], recipe, func(_path: String) -> Texture2D: return mask)
+	column.add_child(MoonUI.label("Left of each hair red, right blue; with a mask the middle is an even purple.", 16, Color("d8cce4")))
+
+func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictionary, masks: Callable = Callable()) -> void:
 	var cell := VBoxContainer.new()
 	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_child(cell)
 	var view := MoonKeeperPortrait.new()
 	view.registry.data = data
+	if masks.is_valid(): view.mask_source = masks
 	view.custom_minimum_size = Vector2(0, 280)
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cell.add_child(view)

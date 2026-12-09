@@ -37,41 +37,21 @@ func raster(path: String, scale: float, frame := Vector2i(512, 640)) -> Image:
 	cache[key] = image
 	return image
 
-func pattern_mask(mode: int, u: float, v: float) -> float:
-	match mode:
-		1: return smoothstep(0.495, 0.505, u)
-		2: return (smoothstep(0.32, 0.33, u) - smoothstep(0.39, 0.40, u)) + (smoothstep(0.65, 0.66, u) - smoothstep(0.69, 0.70, u))
-		3: return smoothstep(0.12, 0.88, v)
-	return 0.0
-
 func color_of(value: Array) -> Color:
 	return Color(value[0], value[1], value[2], value[3])
 
-func tinted(source: Image, primary: Color, secondary: Color, mode: int, ramp := false) -> Image:
-	var width := source.get_width()
-	var height := source.get_height()
-	var bytes := source.get_data()
-	var out := bytes.duplicate()
-	for y in height:
-		var v := (y + 0.5) / height
-		for x in width:
-			var i := (y * width + x) * 4
-			if bytes[i + 3] == 0: continue
-			var tint := primary
-			if mode != 0: tint = primary.lerp(secondary, pattern_mask(mode, (x + 0.5) / width, v))
-			if ramp:
-				var value := (0.299 * bytes[i] + 0.587 * bytes[i + 1] + 0.114 * bytes[i + 2]) / 255.0
-				var shadow := Color(tint.r * 0.32, tint.g * 0.28, tint.b * 0.42)
-				var light := tint.lerp(Color.WHITE, 0.6)
-				var shade := shadow.lerp(tint, value * 2.0) if value < 0.5 else tint.lerp(light, (value - 0.5) * 2.0)
-				out[i] = int(shade.r * 255)
-				out[i + 1] = int(shade.g * 255)
-				out[i + 2] = int(shade.b * 255)
-			else:
-				out[i] = int(bytes[i] * tint.r)
-				out[i + 1] = int(bytes[i + 1] * tint.g)
-				out[i + 2] = int(bytes[i + 2] * tint.b)
-	return Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, out)
+# An authored dye mask, read as numbers (red = weight), scaled to the layer.
+func mask_image(path: String, size: Vector2i) -> Image:
+	var key := "mask:%s@%s" % [path, size]
+	if cache.has(key): return cache[key]
+	var image := Image.load_from_file(path)
+	if image == null or image.is_empty():
+		push_error("Could not read dye mask " + path)
+		return null
+	image.convert(Image.FORMAT_RGBA8)
+	image.resize(size.x, size.y, Image.INTERPOLATE_BILINEAR)
+	cache[key] = image
+	return image
 
 func portrait(appearance: Dictionary, scale: float) -> Image:
 	var frame: Array = registry.entry("bases", appearance.base).canvas
@@ -83,10 +63,13 @@ func portrait(appearance: Dictionary, scale: float) -> Image:
 		if contribution.channel != "":
 			var mode := 0
 			var secondary := Color.WHITE
+			var mask: Image = null
 			if contribution.hair_pattern:
 				mode = registry.data.hair_patterns.find(appearance.hair_pattern)
 				secondary = color_of(appearance.colors.hair_secondary)
-			layer = tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode, contribution.get("tint", "multiply") == "ramp")
+				var mask_path := MoonKeeperCatalog.dye_mask_path(contribution, appearance.hair_pattern)
+				if not mask_path.is_empty(): mask = mask_image(mask_path, layer.get_size())
+			layer = MoonPortraitTint.tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode, contribution.get("tint", "multiply") == "ramp", mask)
 		canvas.blend_rect(layer, Rect2i(Vector2i.ZERO, layer.get_size()), Vector2i.ZERO)
 	return canvas
 

@@ -62,6 +62,28 @@ func layers(appearance: Dictionary) -> Array[Dictionary]:
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
 	return result
 
+# The one selection rule both renderers share: an authored dye mask is used
+# only for a non-solid saved pattern that this hair layer provides a mask for.
+# Otherwise (old packs, absent masks, solid) the UV pattern stays exactly as it was.
+static func dye_mask_path(contribution: Dictionary, pattern: String) -> String:
+	if not contribution.get("hair_pattern", false) or pattern == "solid": return ""
+	var masks: Variant = contribution.get("dye_masks", {})
+	if not masks is Dictionary: return ""
+	return str(masks.get(pattern, ""))
+
+func validate_dye_masks(owner: String, contribution: Dictionary) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not contribution.has("dye_masks"): return errors
+	var masks: Variant = contribution.dye_masks
+	if not masks is Dictionary or masks.is_empty(): return PackedStringArray(["Dye masks must name at least one pattern: " + owner])
+	if not contribution.hair_pattern: errors.append("Dye masks belong only on hair-pattern layers: " + owner)
+	for pattern in masks:
+		if not pattern is String or pattern == "solid" or pattern not in data.hair_patterns: errors.append("Dye mask for an unknown or solid pattern (%s): %s" % [str(pattern), owner])
+		var path: Variant = masks[pattern]
+		if not path is String or str(path).get_extension().to_lower() not in ["png", "webp"]: errors.append("Dye mask must be a PNG or WebP path: " + owner)
+		elif not FileAccess.file_exists(path): errors.append("Missing dye mask: " + str(path))
+	return errors
+
 func validate() -> PackedStringArray:
 	var errors := PackedStringArray()
 	for section in ["bases", "parts"]:
@@ -76,6 +98,7 @@ func validate() -> PackedStringArray:
 					errors.append("Layer lacks art, channel or hair_pattern: " + item.id)
 					continue
 				if contribution.hair_pattern and contribution.channel == "": errors.append("A hair-pattern layer needs a colour channel: " + item.id)
+				errors.append_array(validate_dye_masks(item.id, contribution))
 				if not FileAccess.file_exists(contribution.art): errors.append("Missing Keeper layer: " + contribution.art)
 				if not (contribution.order is int or contribution.order is float) or not is_finite(float(contribution.order)) or contribution.order < 0 or contribution.order > 1024: errors.append("Invalid portrait layer order: " + item.id)
 				if contribution.channel != "" and not data.default_appearance.colors.has(contribution.channel): errors.append("Unknown color channel: " + item.id)
