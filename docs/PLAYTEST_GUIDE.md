@@ -49,6 +49,15 @@ Write down what happens, not what you think it means. These questions are prompt
 - Do they open the Atelier? How long do they spend making a Keeper? Do they come back to it?
 - Any moment where they say "what now?" or put the phone down. What was on screen?
 
+**Familiar Tales** (from playtest 24)
+
+- Do they notice the tale offer when tapping a familiar, or the cards in the Moon Journal? Do they read the story text, or skip it?
+- Do "Not now" and returning later feel natural, or like a nag?
+- Does the next step make sense without help (where to go, what counts)?
+- At Hex's guess, do they reason from the clues, or try every option? Does a wrong guess feel safe?
+- Does Velvet's "change your Keeper" step feel like an invitation, or a chore?
+- Is a tale's ending, and its reward, worth the time? Which tale do they talk about afterwards?
+
 **Established sanctuary**
 - Does the migration feel like *their* sanctuary continuing, or like a new game?
 - Which new thing do they find first: ideas, wanderings, the journal, the Atelier or Decor?
