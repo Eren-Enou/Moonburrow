@@ -100,7 +100,7 @@
       ],
       "sha256": "e36ddd8d3a09add2db0abdf7d9c677980101759bf3c7a0f07cde8668a8b4e309",
       "prompt_id": "b3_noses_v2",
-      "status": "targeted shared-nose revision, not yet selected"
+      "status": "selected experimental nose revision in B3 and B3f; no final release approval"
     }
   ]
 }

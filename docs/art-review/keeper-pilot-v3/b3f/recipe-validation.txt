@@ -1,0 +1,3 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+B3 RECIPES: 74 recipes, 0 failures; validity is not artistic approval.

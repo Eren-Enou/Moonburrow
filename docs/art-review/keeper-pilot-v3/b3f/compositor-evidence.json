@@ -1,0 +1,201 @@
+{
+  "catalog_sha256": "4e4a6fe19be8bde3fca0bb8a75df55fb31fb28260200d35f36ae55ebdd832a17",
+  "images": {
+    "anatomy.png": {
+      "sha256": "0def3348894d635dccabf3421c2121879ac1d0b262183c03e0529805de1e6928",
+      "size": [
+        2108,
+        664
+      ]
+    },
+    "bases.png": {
+      "sha256": "cda663fd5d196cbe5c1deebab97b47aa68c4c8dd67be91f6b99c6aa12e3b6a18",
+      "size": [
+        1084,
+        344
+      ]
+    },
+    "controlled.png": {
+      "sha256": "1b40c22f22d5721c2be0ee1fe98e6f2333c7921e338a0b09fc5fcd9825998256",
+      "size": [
+        1620,
+        1672
+      ]
+    },
+    "expressions.png": {
+      "sha256": "f7360409b1fbb488c9e014ffe81771711a68892d11daf840f5b73db0a636f3d5",
+      "size": [
+        1620,
+        344
+      ]
+    },
+    "looks.png": {
+      "sha256": "8ffde85ebc5fd0845138ad1b4506144adda6f66f0348deba45462fbda13760fa",
+      "size": [
+        2108,
+        1316
+      ]
+    },
+    "makeup.png": {
+      "sha256": "a032b6b611f09ffa724b88945dbb3c4d746a4df3f8c15ec895d39c8a709e78a4",
+      "size": [
+        1620,
+        344
+      ]
+    },
+    "random-128.png": {
+      "sha256": "b0e395e67d9cd1a49fa13ed5983a4face7cb304895284f3c6a88a712ce7215b9",
+      "size": [
+        852,
+        700
+      ]
+    },
+    "random-final.png": {
+      "sha256": "4175b8bc03c35ac1cab0fc0ffc7dbb8203474e841e4d6b6d2eb27267e2210301",
+      "size": [
+        1620,
+        1340
+      ]
+    },
+    "random-imported.png": {
+      "sha256": "7beb4ebdad3bdf1da65516ab3c0b21b59a990126f07d31bcbf5d4825f184ea6a",
+      "size": [
+        1620,
+        1340
+      ]
+    },
+    "random-logical.png": {
+      "sha256": "5a063557f9222ad9181a59242c10d5bc8714c81141ef50fc756882bcd20a86fa",
+      "size": [
+        3156,
+        2620
+      ]
+    },
+    "room.png": {
+      "sha256": "a82201202264f6989ca2744fcd2928445c0d363439dabcab4fc2767007094b14",
+      "size": [
+        4428,
+        624
+      ]
+    },
+    "slot-brows.png": {
+      "sha256": "5f26dde3538276d9b262c8df8d278db516b7c369801795d630726a088f98d5e0",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-clothing.png": {
+      "sha256": "c6fe98e9141f92604563163c93e6a3f9d31d66a332ee0353322371e02d0a5db2",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-eyes.png": {
+      "sha256": "5eae64110dfcc3c13ce8f6cecb2ce95e0816f91cab25ecb20010e737d3c41acc",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-markings.png": {
+      "sha256": "a65b92c0333b664d35fdfa27610562b1d9aabfc13dec6709791954d9be6c6221",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-mouth.png": {
+      "sha256": "9552faed97d2260d5b19e716b78abe7045fd8b35595191d5ee8e7c18922acb6d",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-nose.png": {
+      "sha256": "26274d9584429dffa99346eb744b2c17dfccb663f8ef50c34b66f64c6cded082",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "slot-rear_hair.png": {
+      "sha256": "1e5959d1c6b0013478bae0f8781ea6dce39c4afb08ad7cbb933384712bec5c37",
+      "size": [
+        1002,
+        216
+      ]
+    },
+    "thumbnails.png": {
+      "sha256": "bcd958c9a317246024977229dc9b5b0251dc0cd64ae786812aee8abbfc0ccb0b",
+      "size": [
+        852,
+        356
+      ]
+    },
+    "portraits\\keeper-01.png": {
+      "sha256": "97bdf3923eb86364a09d843d34f367f4f3240f4c8b1e602ea8c6ed964f7fe4a0",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-02.png": {
+      "sha256": "e517d052a75072e0f133ae87fe63efa02e41b19396551e10e45729629b12bddf",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-03.png": {
+      "sha256": "08fba94644e29d77511d4e263916c90cacba02bfefcca02d16564e51d190d7bf",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-04.png": {
+      "sha256": "4cb43c95ed8fdc8f2016ee8599e7458038c3a66032c63a07636dc7f80252ae0f",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-05.png": {
+      "sha256": "386473631e5555a1950c2b899d4394b3605e5263cc5d8d3fd4ce2ebed5f29c27",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-06.png": {
+      "sha256": "94f3ae5d8be553c737da29f403a7da9f084290bdc6453b13c3304a203d0ea779",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-07.png": {
+      "sha256": "a68356308990c2eaf644ec70d5d642e04cba7fa3580a18ed129953bc7b20c803",
+      "size": [
+        1024,
+        1280
+      ]
+    },
+    "portraits\\keeper-08.png": {
+      "sha256": "4a190886707ad216f32d70d0f395be7995dd7dd3afa7543b5ce1dc45690d7597",
+      "size": [
+        1024,
+        1280
+      ]
+    }
+  },
+  "compositor": "unchanged tools/keeper_review_raster.gd; Texture2D input adapter for imported sheet only",
+  "not_verified": [
+    "GPU shader",
+    "physical Android",
+    "exported APK",
+    "human quality acceptance"
+  ]
+}

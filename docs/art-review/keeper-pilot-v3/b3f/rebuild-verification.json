@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checked_files": 155,
+  "changed": [],
+  "seed": 2026120804,
+  "scope": "repeat deterministic preparation from preserved source bytes and frozen inventory; ingest cache requires exact input/output SHA agreement",
+  "not_claimed": "AI image generation bit reproducibility, GPU/device or artistic approval"
+}

@@ -1,0 +1,13 @@
+{
+  "method": "unaltered Godot portraits/source paintings, fit-only thumbnails and labeled layout",
+  "random_order": "all24 exactly as drawn, no exclusions",
+  "sha256": {
+    "review-overview.png": "fca34dd49d453f0d2d82dafcb745516cffd0378d242325b99447d702251ac571",
+    "anatomy-review.png": "08d49065712d753988b14bd7f3ea05c6b116a4100181f4318ed4c389b582abcb",
+    "controlled-review.png": "b5dfa8c8dfaf20f7d0f20750810eeb24f230c82dd94afe11f44b97d4f09b38df",
+    "makeup.png": "a032b6b611f09ffa724b88945dbb3c4d746a4df3f8c15ec895d39c8a709e78a4",
+    "random-review.png": "3ac810e5cf3478918159ccea6f33c96f7ef401e29b198b9ded8a8355481a0b34",
+    "random-small.png": "eef989cac15fc7f1ac6d956ff871f45e44c8d264a3ae40dc43a039b18c33e6b5",
+    "style-levels.png": "1c0495c1d7fef8f64b0a027a4d355be8ba344228dee84aad4c8eae13cb7fd8a9"
+  }
+}
