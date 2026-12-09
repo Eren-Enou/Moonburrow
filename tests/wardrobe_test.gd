@@ -156,6 +156,11 @@ func ui_checks() -> void:
 	check(app.atelier.outfits().size() == 1, "It is on the rail")
 	var outfit_id: String = app.atelier.outfits()[0].id
 	check(app.find_child("WearOutfit_" + outfit_id, true, false) != null, "The rail shows it, ready to wear")
+	var wear_button := app.find_child("WearOutfit_" + outfit_id, true, false) as Button
+	var remove_button := app.find_child("RemoveOutfit_" + outfit_id, true, false) as Button
+	var picture := app.find_child("OutfitPicture_" + outfit_id, true, false) as MoonKeeperPortrait
+	check(picture != null and picture.appearance.parts.clothing == "hearth_sweater", "Each saved outfit shows a picture of the Keeper wearing it")
+	check(wear_button.size.x > remove_button.size.x and remove_button.size.y < 120, "Wear fills the row; Remove keeps one readable line (phone found it squeezed)")
 	check(press(app, "KeeperCollections"), "Collections open from the editor")
 	await settle()
 	check(app.overlay.find_child("CollectionsDialog", true, false) != null and app.page == "Atelier" and app.atelier_view.editing(), "As a dialog, without leaving the sketch")

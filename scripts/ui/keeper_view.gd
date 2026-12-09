@@ -77,7 +77,12 @@ func portrait(appearance: Dictionary, height: float, node_name: String = "") -> 
 func offer_recovery() -> bool:
 	if not FileAccess.file_exists(draft.path): return false
 	var valid := draft.recover()
-	var box: VBoxContainer = app.dialog("A Keeper sketch was left open", "Keep it for later", defer_recovery)
+	var box: VBoxContainer = app.moment(app.dialog("A Keeper sketch was left open", "Keep it for later", defer_recovery))
+	# Shown, not just described: the player recognises the sketch at a glance.
+	if valid:
+		var picture := CenterContainer.new()
+		picture.add_child(portrait(draft.value.appearance, 320, "RecoveredKeeperPicture"))
+		box.add_child(picture)
 	box.add_child(MoonUI.label("Resume your unfinished Keeper. Your saved characters and materials have not changed." if valid else "This sketch no longer matches your sketchbook. Your saved Keepers are safe; you may discard this recovery copy."))
 	if valid: box.add_child(button("Resume Keeper sketch", "ResumeKeeperSketch", refresh))
 	box.add_child(button("Discard Keeper sketch", "DiscardKeeperSketch", discard_recovery))
@@ -244,11 +249,25 @@ func looks(appearance: Dictionary) -> void:
 	app.content.add_child(keep)
 	if rail.is_empty(): app.content.add_child(MoonUI.label("Outfits you save here can be worn by any Keeper.", 17, Color("bfb0cc")))
 	for outfit in rail:
+		# A small picture of this Keeper in the outfit, so a saved outfit is
+		# recognised by sight rather than by its name alone.
 		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
 		app.content.add_child(row)
-		row.add_child(small_button("Wear · " + str(outfit.name), "WearOutfit_" + outfit.id, wear_outfit.bind(outfit.id)))
+		var dressed: Dictionary = appearance.duplicate(true)
+		var worn: Dictionary = app.wardrobe.dress(appearance, outfit.parts, outfit.colors)
+		dressed.parts = worn.parts
+		dressed.colors = worn.colors
+		row.add_child(portrait(dressed, 96, "OutfitPicture_" + outfit.id))
+		var wear := small_button("Wear · " + str(outfit.name), "WearOutfit_" + outfit.id, wear_outfit.bind(outfit.id))
+		wear.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		wear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(wear)
 		var remove := small_button("Remove", "RemoveOutfit_" + outfit.id, remove_outfit.bind(outfit.id), app.store.writable)
+		remove.autowrap_mode = TextServer.AUTOWRAP_OFF
+		remove.custom_minimum_size.x = 120
 		remove.size_flags_horizontal = Control.SIZE_SHRINK_END
+		remove.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(remove)
 	# The collection being followed comes first; the rest keep their order.
 	var followed: String = app.journal.following()
@@ -333,7 +352,7 @@ func wear_look(id: String) -> void:
 		appearance.hair_pattern = dressed.hair_pattern)
 
 func colors(appearance: Dictionary) -> void:
-	app.content.add_child(MoonUI.label("What to color", 24, MoonUI.GOLD))
+	app.content.add_child(MoonUI.label("What to colour", 24, MoonUI.GOLD))
 	var picker := GridContainer.new()
 	picker.columns = 4
 	app.content.add_child(picker)
@@ -347,8 +366,8 @@ func colors(appearance: Dictionary) -> void:
 		app.content.add_child(patterns)
 		for pattern in domain.keepers.data.hair_patterns:
 			patterns.add_child(small_button(("✓ " if appearance.hair_pattern == pattern else "") + PATTERN_NAMES.get(pattern, pattern.capitalize()), "KeeperPattern_" + pattern, choose_pattern.bind(pattern)))
-		if appearance.hair_pattern == "solid": app.content.add_child(MoonUI.label("Choose split dye, streaks or ombré to show the second hair color.", 17))
-	app.content.add_child(MoonUI.label(("Second hair" if channel == "hair_secondary" else CHANNELS[channel]) + " color", 24, MoonUI.GOLD))
+		if appearance.hair_pattern == "solid": app.content.add_child(MoonUI.label("Choose split dye, streaks or ombré to show the second hair colour.", 17))
+	app.content.add_child(MoonUI.label(("Second hair" if channel == "hair_secondary" else CHANNELS[channel]) + " colour", 24, MoonUI.GOLD))
 	var swatches := GridContainer.new()
 	swatches.columns = 3
 	app.content.add_child(swatches)
@@ -513,8 +532,8 @@ func request_leave(destination: String) -> void:
 	if not draft.dirty():
 		leave(destination)
 		return
-	var box: VBoxContainer = app.dialog("Keep this Keeper?", "Keep editing")
-	box.add_child(MoonUI.label("Your last saved version has not changed."))
+	var box: VBoxContainer = app.moment(app.dialog("Keep this Keeper?", "Keep editing"))
+	box.add_child(MoonUI.label("These changes are not saved yet. Your last saved Keeper stays as it was unless you save."))
 	box.add_child(button("Save and leave", "SaveKeeperAndLeave", save.bind(destination), domain.keeper_owned(draft.value.appearance) and app.store.writable))
 	box.add_child(button("Discard these edits", "DiscardKeeperEdits", leave.bind(destination)))
 

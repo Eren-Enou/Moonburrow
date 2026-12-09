@@ -82,10 +82,11 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'.tools/android-playtest/device')
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('install').add_argument('apk', type=Path)
-    for action in ['launch', 'stop', 'back', 'logcat', 'memory']:
+    for action in ['launch', 'stop', 'back', 'home', 'logcat', 'memory']:
         commands.add_parser(action)
     commands.add_parser('capture').add_argument('label')
     commands.add_parser('tap').add_argument('point', type=int, nargs=2)
+    commands.add_parser('text', help='type plain letters, digits and spaces into the focused field').add_argument('words')
     commands.add_parser('swipe').add_argument('points', type=int, nargs='+', help='x1 y1 x2 y2 [milliseconds]; a slow drag does not fling')
     probe = commands.add_parser('probe', help='sample playtest memory and recent frame windows')
     probe.add_argument('--seconds', type=int, default=60)
@@ -117,6 +118,19 @@ def main():
     elif args.action == 'swipe':
         if len(args.points) not in (4, 5): raise ValueError('swipe takes x1 y1 x2 y2 [milliseconds]')
         play.device.input('swipe', args.points)
+    elif args.action == 'text':
+        # Only plain characters: nothing a shell or the input command could
+        # read as an option or a key code. Spaces travel as %s.
+        if not re.fullmatch(r"[A-Za-z0-9 ]{1,40}", args.words): raise ValueError('Type 1-40 letters, digits or spaces')
+        play.device.foreground()
+        play.device.shell('input', 'text', args.words.replace(' ', '%s'))
+    elif args.action == 'home':
+        # Interruption: the app goes to the background (onPause/onStop) and
+        # stays installed and running; 'launch' brings it back.
+        play.device.foreground()
+        play.device.shell('input', 'keyevent', 'KEYCODE_HOME')
+        play.guard()
+        return
     elif args.action == 'back':
         play.device.foreground()
         play.device.shell('input', 'keyevent', 'KEYCODE_BACK')

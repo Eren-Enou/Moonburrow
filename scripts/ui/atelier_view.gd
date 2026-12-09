@@ -53,7 +53,7 @@ func hub() -> void:
 	var familiars := MoonUI.card(app.content)
 	familiars.get_parent().name = "FamiliarDesignsCard"
 	familiars.add_child(MoonUI.label("Familiar designs", 26, MoonUI.GOLD))
-	familiars.add_child(MoonUI.label("Dress and recolor little animal companions. Your original familiars keep their own stories.", 18))
+	familiars.add_child(MoonUI.label("Dress and recolour little animal companions. Your original familiars keep their own stories.", 18))
 	familiars.add_child(button("Open familiar designs", "OpenFamiliarDesigns", show_section.bind("familiars")))
 	project_card(app.content)
 
@@ -150,7 +150,7 @@ func editor() -> void:
 			for pattern in ["solid", "split"]:
 				patterns.add_child(button(("✓ " if appearance.pattern == pattern else "") + pattern.capitalize(), "Pattern_" + pattern, choose.bind("pattern", pattern)))
 			for channel in ["primary", "secondary"]:
-				app.content.add_child(MoonUI.label(channel.capitalize() + " color", 22, MoonUI.GOLD))
+				app.content.add_child(MoonUI.label(channel.capitalize() + " colour", 22, MoonUI.GOLD))
 				var colors := GridContainer.new()
 				colors.columns = 2
 				app.content.add_child(colors)

@@ -70,9 +70,11 @@ Facial features are separate parts, not painted on the base. Measure each base's
 
 Layers from the base and all chosen parts are drawn in ascending `order` (0–1024). Gaps are intentional, so new layers can slot in. A part may contribute any number of layers.
 
-**[Required]** These bands keep v1/v2 parts, saved looks and studies working:
+**[Required]** only this: every layer has a numeric `order` from 0 to 1024 (fractions such as 100.1 are fine), and the order is consistent within one pack. Saves, outfits and looks store part IDs, never orders, and a pack replaces the catalogue as a whole. A painted pack may therefore re-band its layers.
 
-| Order | Slot / content |
+**[Convention]** The v1 bands below are the starting point. **Reconciled Dec 9 (B3f):** glasses arms 19, front glasses, earrings and necklace at 95 under front hair at 100, horns 120 and clips 130 are accepted, because the app draws any order (KEEPER_ART_INTEGRATION.md §1). Document a pack's own bands in its template.
+
+| Order (v1) | Slot / content |
 |---|---|
 | 0 | `background` (opaque) |
 | 10–11 | `rear_hair`: mass behind head and shoulders, plus ink |

@@ -1230,7 +1230,7 @@ func begin_tutorial() -> void:
 # A first creative choice in minute one: who keeps this island? Optional,
 # and everything stays changeable in the Atelier.
 func show_first_keeper() -> void:
-	var box := dialog("Who keeps this island?", "Decide later", decide_later)
+	var box := moment(dialog("Who keeps this island?", "Decide later", decide_later))
 	box.name = "FirstKeeper"
 	box.add_child(MoonUI.label("Choose a first look for your Keeper. Their face, hair, name and everything else are yours to change in the Atelier, any time.", 21))
 	var grid := GridContainer.new()
@@ -1245,7 +1245,7 @@ func show_first_keeper() -> void:
 		grid.add_child(column)
 		var picture := CenterContainer.new()
 		column.add_child(picture)
-		picture.add_child(atelier_view.keeper_view.portrait(look, 190))
+		picture.add_child(atelier_view.keeper_view.portrait(look, 260))
 		var choose := MoonUI.button(str(item.name), choose_first_keeper.bind(item.id))
 		choose.name = "FirstLook_" + item.id
 		choose.custom_minimum_size.y = 56
@@ -1310,7 +1310,7 @@ func show_profile(id: String) -> void:
 		if wandering.open(bond.place): box.add_child(MoonUI.label("Often found at: " + wandering.location(bond.place).name, 19))
 		var keeper := companions.companion_of(id)
 		if not keeper.is_empty(): box.add_child(MoonUI.label("Keeps company with " + str(keeper.name), 19, MoonUI.GOLD))
-	box.add_child(MoonUI.label("Favorite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
+	box.add_child(MoonUI.label("Favourite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if found:
 		if int(state.value.offerings.get(familiar.offering, 0)) > 0:
 			var share_button := MoonUI.button("Share a %s" % catalog.find_entry("recipes", familiar.offering).name, share_treat.bind(id), store.writable)
@@ -1319,7 +1319,7 @@ func show_profile(id: String) -> void:
 		elif not companions.treat_known(id):
 			box.add_child(MoonUI.label("Brew one in Craft to share with %s. There is a story in it." % familiar.name, 18, Color("e7a3c0")))
 	if not found:
-		var hint := "The way is open. Its favorite offering can call it home."
+		var hint := "The way is open. Its favourite offering can call it home."
 		if state.value.familiars.size() < int(familiar.unlock):
 			hint = "Welcome %s to reveal the way." % remaining_friend_phrase(int(familiar.unlock))
 		box.add_child(MoonUI.label(hint, 20))

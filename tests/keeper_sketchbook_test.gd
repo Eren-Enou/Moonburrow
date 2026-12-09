@@ -313,6 +313,7 @@ func ui_checks() -> void:
 	app.show_page("Atelier")
 	await frame()
 	check(app.find_child("ResumeKeeperSketch", true, false) != null, "Restart offers the unfinished Keeper sketch")
+	check(app.find_child("RecoveredKeeperPicture", true, false) is MoonKeeperPortrait, "The offer shows the unfinished sketch itself")
 	app.find_child("ResumeKeeperSketch", true, false).pressed.emit()
 	await frame()
 	check(app.atelier_view.keeper_view.editing() and app.atelier_view.keeper_view.draft.value.appearance.parts.eyes == "eyes_round", "Resumed sketch keeps its unsaved choices")

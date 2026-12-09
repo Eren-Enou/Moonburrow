@@ -90,7 +90,7 @@ func run() -> void:
 					elif int(familiar.unlock) == 1:
 						check("Welcome 1 more friend to reveal the way." in shown,"one remaining discovery uses singular wording")
 				var recipe: Dictionary = app.catalog.find_entry("recipes",familiar.offering)
-				check("Favorite offering: "+str(recipe.name) in shown,"every profile includes its useful offering hint")
+				check("Favourite offering: "+str(recipe.name) in shown,"every profile includes its useful offering hint")
 				var footer := app.overlay.find_child("DialogAction",true,false) as Button
 				check(footer != null and app.get_global_rect().encloses(footer.get_global_rect()),"pinned profile close action stays on screen")
 				var scroller := pictures[0].get_parent().get_parent() as ScrollContainer
@@ -131,7 +131,7 @@ func review_partial_unlocks(dimensions: Vector2i) -> void:
 	app.show_page("Grimoire")
 	await settle()
 	var before: Dictionary = app.state.value.duplicate(true)
-	for sample in [{"id":"morel", "hint":"The way is open. Its favorite offering can call it home."}, {"id":"hex", "hint":"Welcome 1 more friend to reveal the way."}]:
+	for sample in [{"id":"morel", "hint":"The way is open. Its favourite offering can call it home."}, {"id":"hex", "hint":"Welcome 1 more friend to reveal the way."}]:
 		app.show_profile(sample.id)
 		await settle()
 		var shown := texts(app.overlay)
