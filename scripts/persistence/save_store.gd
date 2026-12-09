@@ -41,7 +41,7 @@ func valid_version(data: Variant, version: int) -> bool:
 	if version >= 4 and data.has("journal") and not journal.valid_record(data.journal): return false
 	if version >= 4 and data.has("atmosphere") and not sanctuary.valid_choice(data.atmosphere): return false
 	# Schema v5: Familiar Tales progress, required (migration adds it).
-	if version >= 5 and not tales.valid_record(data.get("tales")): return false
+	if version >= 5 and not tales.valid_record(data.get("tales"), func(appearance: Variant) -> bool: return keepers.valid_appearance(appearance, unlocked_of(data))): return false
 	if version < 5 and data.has("tales"): return false
 	return version == 1 or valid_atelier(data.get("atelier"), version, data.get("familiars", []))
 
@@ -61,6 +61,13 @@ func valid_name(text: Variant) -> bool:
 func valid_notes(text: Variant) -> bool:
 	return text is String and text.length() <= MAX_NOTES and not text.contains("\r") and text.count("\n") < MAX_NOTE_LINES
 
+# The Atelier parts this document has unlocked ([] if it has none or is malformed;
+# the Atelier's own validation refuses a malformed list separately).
+static func unlocked_of(data: Variant) -> Array:
+	var atelier_value: Variant = data.get("atelier") if data is Dictionary else null
+	var unlocked: Variant = atelier_value.get("unlocked") if atelier_value is Dictionary else null
+	return unlocked if unlocked is Array else []
+
 func valid_record_id(id: Variant) -> bool:
 	return id is String and id.length() == 32 and id.is_valid_hex_number(false)
 
@@ -71,7 +78,8 @@ func valid_identity(identity: Variant) -> bool:
 		var text: Variant = identity[key]
 		if not text is String or text.is_empty() or text != text.strip_edges(): return false
 		if text.length() > int(IDENTITY_LIMITS[key]) or text.contains("
-") or text.contains(""): return false
+") or text.contains("
+"): return false
 	return true
 
 func valid_keeper(record: Variant, entitlements: Array, version: int = MoonState.VERSION) -> bool:

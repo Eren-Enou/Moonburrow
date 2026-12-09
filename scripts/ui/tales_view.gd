@@ -108,6 +108,12 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 		"arrange":
 			box.add_child(picture(item.id, str(current.scene), 170))
 			add_button(box, str(current.title), open.bind(item.id), "TaleArrange_" + item.id)
+		"keeper":
+			if domain.ready(item.id):
+				add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
+			else:
+				box.add_child(MoonUI.label("Make a Keeper in the Atelier first; any Keeper will do.", 17, Color("bfb0cc")))
+				guide(box, item, {"go": "Atelier"})
 
 func guide(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
 	if not current.has("go"): return
@@ -147,6 +153,7 @@ func open(id: String) -> void:
 				"talk": talk(item, current)
 				"conversation": converse(id, domain.resume_beat(id))
 				"arrange": arrange(id)
+				"keeper": cast(id)
 				_: app.show_page("Journal")
 
 func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
@@ -207,7 +214,7 @@ func begin(id: String) -> void:
 	box.add_child(first)
 	if domain.stage(id).has("hint"): box.add_child(MoonUI.label(str(domain.stage(id).hint), 18, Color("d8cce4")))
 	# A first part that happens with the familiar can carry straight on.
-	if str(domain.stage(id).type) in ["choose", "talk", "conversation", "arrange"]:
+	if str(domain.stage(id).type) in MoonTales.TALK_TYPES:
 		add_button(box, "Carry on", open.bind(id), "TaleOnward_" + id)
 
 func back_to_journal() -> void:
@@ -336,12 +343,65 @@ func remember(id: String) -> void:
 	box.get_parent().name = "TaleMemory"
 	if not str(memory.scene).is_empty(): box.add_child(picture(id, str(memory.scene), 250))
 	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+	show_guest(box, memory.keeper, str(memory.keeper_now))
 	for line in memory.lines:
 		var remembered := MoonUI.label(str(line), 21, MoonUI.GOLD)
 		remembered.name = "TaleRemembered"
 		box.add_child(remembered)
 	for line in memory.ending:
 		box.add_child(MoonUI.label(str(line), 19, Color("d8cce4")))
+
+# --- Keepers in tales ----------------------------------------------------
+
+# Who comes along: every Keeper in the sketchbook, in sketchbook order.
+# Any choice is right; none is used up or changed.
+func cast(id: String) -> void:
+	var item := domain.tale(id)
+	var current := domain.stage(id)
+	var box := scene(item, "Not now")
+	if current.has("picture"): box.add_child(picture(id, "", 220, str(current.picture)))
+	lines(box, [current.prompt])
+	var keepers: Array = app.state.value.atelier.get("keeper_designs", [])
+	if keepers.is_empty():
+		box.add_child(MoonUI.label("Make a Keeper in the Atelier first; any Keeper will do.", 18, Color("d8cce4")))
+		add_button(box, "Go to the Atelier", func() -> void:
+			app.close_overlay()
+			app.go_to("Atelier", ""), "TaleGo_" + id)
+		return
+	for keeper in keepers:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		box.add_child(row)
+		row.add_child(app.atelier_view.keeper_view.portrait(keeper.appearance, 132, "TaleCastPortrait_" + str(keeper.id)))
+		var side := VBoxContainer.new()
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		side.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(side)
+		side.add_child(MoonUI.label(app.atelier_view.keeper_view.title(keeper), 22, MoonUI.GOLD))
+		var button := MoonUI.button("Bring them", advance.bind(id, str(keeper.id)), app.store.writable)
+		button.name = "TaleCast_%s_%s" % [id, keeper.id]
+		side.add_child(button)
+
+# A remembered Keeper, framed, as they were when chosen. `now` says how they
+# compare with the sketchbook today; the memory never changes either way.
+func show_guest(box: VBoxContainer, snapshot: Dictionary, now: String) -> void:
+	if snapshot.is_empty(): return
+	var holder := CenterContainer.new()
+	holder.name = "TaleGuest"
+	box.add_child(holder)
+	var mount := PanelContainer.new()
+	mount.add_theme_stylebox_override("panel", MoonUI.style(Color("17131f"), MoonUI.GOLD, 14))
+	holder.add_child(mount)
+	mount.add_child(app.atelier_view.keeper_view.portrait(snapshot.appearance, 230, "TaleGuestPortrait"))
+	var caption := MoonTales.guest_name(snapshot)
+	caption = caption.substr(0, 1).to_upper() + caption.substr(1) + ", as they came."
+	match now:
+		"changed": caption += " They have changed since; this is how they were."
+		"gone": caption += " They are no longer in your sketchbook; the memory keeps them."
+	var label := MoonUI.label(caption, 18, Color("d8cce4"))
+	label.name = "TaleGuestCaption"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(label)
 
 # Now and then (every third tap), a familiar mentions a finished tale. Each
 # line once per session; a story about to be told comes first.
@@ -382,6 +442,7 @@ func show_result(id: String, result: Dictionary) -> void:
 	if finished:
 		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
 		elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+		if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")
 		for line in result.rewards:
 			var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 			reward.name = "TaleReward"
@@ -400,7 +461,7 @@ func show_result(id: String, result: Dictionary) -> void:
 		var step := MoonUI.label("Next: " + str(next.title), 21, MoonUI.GOLD)
 		step.name = "TaleNextStep"
 		box.add_child(step)
-		if next.type in ["choose", "talk", "conversation", "arrange"]:
+		if next.type in MoonTales.TALK_TYPES:
 			add_button(box, "Carry on talking", open.bind(id), "TaleOnward_" + id)
 		elif next.has("hint"):
 			box.add_child(MoonUI.label(str(next.hint), 18, Color("d8cce4")))

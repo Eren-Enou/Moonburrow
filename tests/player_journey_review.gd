@@ -244,6 +244,15 @@ func play_tales(help: bool) -> void:
 					tap(app.tales_view.advance.bind(id, ""))
 					tap(app.close_overlay)
 					moved = true
+				"keeper":
+					# Brings the first Keeper in the sketchbook (an earlier stage
+					# asked for one to be made or changed).
+					var keepers: Array = app.state.value.atelier.keeper_designs
+					if not keepers.is_empty():
+						tap(app.tales_view.open.bind(id))
+						tap(app.tales_view.advance.bind(id, str(keepers[0].id)))
+						tap(app.close_overlay)
+						moved = true
 				"choose", "talk":
 					for option in stage.get("options", [{"id": ""}]):
 						tap(app.tales_view.open.bind(id))

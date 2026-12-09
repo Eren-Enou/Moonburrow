@@ -14,10 +14,12 @@ var state: MoonState
 var catalog: MoonCatalog
 var journal: MoonJournal
 
-const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange"]
+const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper"]
+# Stages that happen in conversation with the familiar, rather than in the world.
+const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper"]
 # What a conditional line may test (TALE_AUTHORING.md, "Lines").
 const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done"]
-const PLACEHOLDER := "\\{(choice|scene):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
+const PLACEHOLDER := "\\{(choice|scene|keeper):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
 # Conditions only tales use. Every Moon Journal idea kind works too.
 const TALE_KINDS := ["familiar", "found", "keeper_changed", "tale"]
 const DESTINATIONS := ["Home", "Wander", "Craft", "Decor", "Atelier", "Grimoire", "Journal", "Collections"]
@@ -133,6 +135,7 @@ func ready(id: String) -> bool:
 		"gather": return met_count(id) >= int(current.need)
 		"give": return not offerings_ready(id).is_empty()
 		"choose", "conversation", "arrange": return true
+		"keeper": return not state.value.atelier.get("keeper_designs", []).is_empty()
 	return false
 
 # --- Progress ------------------------------------------------------------
@@ -194,6 +197,14 @@ func advance(id: String, choice: String = "") -> Dictionary:
 			record().active[id]["scenes"] = record().active[id].get("scenes", {})
 			record().active[id].scenes[str(current.scene)] = chosen
 			lines = say(id, current.get("lines", []))
+		"keeper":
+			# Who the player brings. Kept as they are now (a snapshot), so the
+			# ending and the memory show them as they came, whatever changes later.
+			var keeper := keeper_record(choice)
+			if keeper.is_empty(): return {"ok": false, "message": "Choose one of your Keepers, or make one in the Atelier."}
+			record().active[id]["keepers"] = record().active[id].get("keepers", {})
+			record().active[id].keepers[str(current.id)] = {"id": keeper.id, "name": str(keeper.name), "appearance": keeper.appearance.duplicate(true)}
+			lines = say(id, current.get("lines", []))
 	var index: int = item.stages.find(current)
 	if index + 1 < item.stages.size():
 		enter(id, item.stages[index + 1])
@@ -211,6 +222,7 @@ func finish(id: String, lines: Array) -> Dictionary:
 	var item := tale(id)
 	var picks: Dictionary = record().active[id].picks.duplicate()
 	var scenes: Dictionary = record().active[id].get("scenes", {}).duplicate(true)
+	var guests: Dictionary = record().active[id].get("keepers", {}).duplicate(true)
 	# A scene the ending shows but the player never arranged (a tale begun
 	# before the scene existed) is kept with its defaults.
 	var shown_scene := str(item.get("ending_scene", ""))
@@ -218,6 +230,7 @@ func finish(id: String, lines: Array) -> Dictionary:
 	record().active.erase(id)
 	record().done[id] = {"picks": picks}
 	if not scenes.is_empty(): record().done[id]["scenes"] = scenes
+	if not guests.is_empty(): record().done[id]["keepers"] = guests
 	var gained := PackedStringArray()
 	var reward: Dictionary = item.get("reward", {})
 	var palette := str(reward.get("palette", ""))
@@ -294,6 +307,8 @@ func format_line(id: String, text: String) -> String:
 		if found.get_string(1) == "choice":
 			var option := option_of(choice_entry(item, found.get_string(2)), str(picks_of(id).get(found.get_string(2), "")))
 			word = str(option.get("word", option.get("text", "")))
+		elif found.get_string(1) == "keeper":
+			word = guest_name(guest(id, found.get_string(2)))
 		else:
 			var scene_id := found.get_string(2)
 			var category := found.get_string(3)
@@ -431,7 +446,33 @@ func memory(id: String) -> Dictionary:
 	for choice_id in choice_ids(item):
 		var option := option_of(choice_entry(item, choice_id), str(picks.get(choice_id, "")))
 		if option.has("remember"): lines.append_array(say(id, as_lines(option.remember)))
-	return {"lines": lines, "ending": say(id, item.ending), "scene": str(item.get("ending_scene", ""))}
+	var shown := guest(id, str(item.get("ending_keeper", "")))
+	return {"lines": lines, "ending": say(id, item.ending), "scene": str(item.get("ending_scene", "")), "keeper": shown, "keeper_now": guest_now(shown)}
+
+# --- Keepers in tales ----------------------------------------------------
+
+func keeper_record(keeper_id: String) -> Dictionary:
+	for keeper in state.value.atelier.get("keeper_designs", []):
+		if keeper.id == keeper_id: return keeper
+	return {}
+
+# The Keeper chosen at a keeper stage, as they were then ({} if none yet).
+func guest(id: String, stage_id: String) -> Dictionary:
+	var entry: Dictionary = record().active.get(id, record().done.get(id, {}))
+	return entry.get("keepers", {}).get(stage_id, {})
+
+static func guest_name(snapshot: Dictionary) -> String:
+	return str(snapshot.name) if not str(snapshot.get("name", "")).is_empty() else "your Keeper"
+
+# How the remembered Keeper compares with the sketchbook now: "same",
+# "changed" (edited since), "gone" (removed since) or "" (none remembered).
+func guest_now(snapshot: Dictionary) -> String:
+	if snapshot.is_empty(): return ""
+	var now := keeper_record(str(snapshot.id))
+	if now.is_empty(): return "gone"
+	# Compared as saved (sorted JSON), so a number read back from the save
+	# file as 1.0 still equals the 1 it was written as.
+	return "same" if JSON.stringify(now.appearance) == JSON.stringify(snapshot.appearance) and str(now.name) == str(snapshot.name) else "changed"
 
 # Things a familiar may mention after a tale is finished: its own familiar
 # by default, or another ("by"), when that friend lives here.
@@ -453,7 +494,7 @@ func talk_for(familiar_id: String) -> String:
 	for item in data.tales:
 		if item.familiar != familiar_id: continue
 		if available(item.id): return item.id
-		if active(item.id) and str(stage(item.id).type) in ["talk", "choose", "conversation", "arrange"]: return item.id
+		if active(item.id) and str(stage(item.id).type) in TALK_TYPES: return item.id
 	return ""
 
 # A short line for the Home ideas card: the most useful next step, if any.
@@ -462,7 +503,7 @@ func suggestion() -> Dictionary:
 		if active(item.id) and ready(item.id) and str(stage(item.id).type) in ["gather", "give"]:
 			return {"text": "Ready to continue: %s" % item.name, "target": item.id}
 	for item in data.tales:
-		if active(item.id) and str(stage(item.id).type) in ["choose", "conversation", "arrange", "talk"]:
+		if active(item.id) and str(stage(item.id).type) in TALK_TYPES:
 			return {"text": "%s: %s" % [item.name, stage(item.id).title], "target": item.id}
 	for item in data.tales:
 		if available(item.id):
@@ -496,6 +537,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if line is Dictionary and line.has("by") and cat.find_entry("familiars", str(line.by)).is_empty(): errors.append("Tale %s: an afterword is by an unknown familiar" % id)
 		if item.has("ending_scene") and scene_def(str(item.ending_scene)).is_empty(): errors.append("Tale %s: unknown ending_scene %s" % [id, item.ending_scene])
 		if item.has("ending_picture"): errors.append_array(check_picture(item.ending_picture, "Tale %s ending" % id))
+		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
+			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
 		var all_choices := choice_ids(item)
 		for choice_id in all_choices:
 			if all_choices.count(choice_id) > 1: errors.append("Tale %s: choice id %s is used twice" % [id, choice_id])
@@ -564,6 +607,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 								else: errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
 								if option.has("remember"): errors.append_array(check_lines(item, as_lines(option.remember), where, cat))
 						elif beat.get("lines", []).is_empty(): errors.append(where + ": every beat needs lines or a question")
+				"keeper":
+					if str(entry.get("prompt", "")).is_empty(): errors.append(where + ": a keeper stage needs a prompt")
 				"arrange":
 					var scene := scene_def(str(entry.get("scene", "")))
 					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
@@ -666,6 +711,8 @@ func check_lines(item: Dictionary, lines: Variant, where: String, cat: MoonCatal
 		for found in pattern.search_all(text):
 			if found.get_string(1) == "choice":
 				if choice_entry(item, found.get_string(2)).is_empty(): errors.append(where + ": {choice:%s} names no choice in this tale" % found.get_string(2))
+			elif found.get_string(1) == "keeper":
+				if not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == found.get_string(2)): errors.append(where + ": {keeper:%s} names no keeper stage in this tale" % found.get_string(2))
 			elif scene_category(scene_def(found.get_string(2)), found.get_string(3)).is_empty(): errors.append(where + ": {scene:%s.%s} names no scene category" % [found.get_string(2), found.get_string(3)])
 	return errors
 
@@ -756,7 +803,10 @@ func cycles() -> PackedStringArray:
 
 # --- Save validation (schema v5 "tales" record) ---------------------------
 
-func valid_record(value: Variant) -> bool:
+# `appearance_ok` checks a remembered Keeper's appearance exactly as a
+# Keeper's own is checked (the save store passes it); without it, a record
+# that remembers a Keeper is refused rather than trusted.
+func valid_record(value: Variant, appearance_ok: Callable = Callable()) -> bool:
 	if not value is Dictionary or value.size() != 2: return false
 	if not value.get("active") is Dictionary or not value.get("done") is Dictionary: return false
 	for id in value.done:
@@ -765,8 +815,9 @@ func valid_record(value: Variant) -> bool:
 		var entry = value.done[id]
 		if not entry is Dictionary or not entry.has("picks") or not valid_picks(item, entry.picks): return false
 		for key in entry:
-			if key not in ["picks", "scenes"]: return false
+			if key not in ["picks", "scenes", "keepers"]: return false
 		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
+		if entry.has("keepers") and not valid_guests(item, entry.keepers, appearance_ok): return false
 	for id in value.active:
 		var item := find(str(id))
 		if item.is_empty(): return false
@@ -774,8 +825,9 @@ func valid_record(value: Variant) -> bool:
 		if not entry is Dictionary or not entry.get("stage") is String or not valid_picks(item, entry.get("picks")): return false
 		if not item.stages.any(func(stage_entry: Dictionary) -> bool: return stage_entry.id == entry.stage): return false
 		for key in entry:
-			if key not in ["stage", "picks", "seen", "scenes"]: return false
+			if key not in ["stage", "picks", "seen", "scenes", "keepers"]: return false
 		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
+		if entry.has("keepers") and not valid_guests(item, entry.keepers, appearance_ok): return false
 		if entry.has("seen"):
 			if not entry.seen is Dictionary or entry.seen.size() > MoonSaveStore.MAX_KEEPERS: return false
 			for keeper_id in entry.seen:
@@ -791,6 +843,21 @@ static func valid_picks(item: Dictionary, picks: Variant) -> bool:
 		if entry.is_empty() or not picks[choice_id] is String: return false
 		var option := option_of(entry, picks[choice_id])
 		if option.is_empty() or not option.get("advance", true): return false
+	return true
+
+# Remembered Keepers: one per keeper stage of this tale, each exactly an id,
+# a name and an appearance as valid as a Keeper's own.
+static func valid_guests(item: Dictionary, guests: Variant, appearance_ok: Callable) -> bool:
+	if not guests is Dictionary or guests.is_empty() or not appearance_ok.is_valid(): return false
+	for stage_id in guests:
+		if not item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.id == stage_id): return false
+		var snapshot: Variant = guests[stage_id]
+		if not snapshot is Dictionary or snapshot.size() != 3: return false
+		var keeper_id: Variant = snapshot.get("id")
+		if not keeper_id is String or keeper_id.length() != 32 or not keeper_id.is_valid_hex_number(false): return false
+		var name: Variant = snapshot.get("name")
+		if not name is String or name.length() > MoonSaveStore.MAX_NAME or name.contains("\n") or name.contains("\r"): return false
+		if not appearance_ok.call(snapshot.get("appearance")): return false
 	return true
 
 # Saved arrangements: only scenes this tale uses, real categories, options

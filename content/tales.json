@@ -211,6 +211,8 @@
       "id": "velvet_masquerade",
       "familiar": "velvet",
       "name": "The Forgotten Masquerade",
+      "status": "provisional: the guest stage, its line and the remembered portrait are a technical reference (Dec 9); Velvet's narrative is not final",
+      "ending_keeper": "guest",
       "offer": "Velvet has found a lace ribbon and is holding it up to the light, dramatically.",
       "requires": [
         {"kind": "familiar", "id": "velvet"}
@@ -268,6 +270,15 @@
           ],
           "lines": [
             "Velvet circles your Keeper twice, very slowly. “Darling. Yes.”"
+          ]
+        },
+        {
+          "id": "guest",
+          "type": "keeper",
+          "title": "Choose who comes",
+          "prompt": "Velvet holds the door open with one paw, as if there were a crowd. Who is coming to the masquerade tonight?",
+          "lines": [
+            "Velvet announces {keeper:guest} to the empty ballroom, very grandly. The candles seem to approve."
           ]
         },
         {

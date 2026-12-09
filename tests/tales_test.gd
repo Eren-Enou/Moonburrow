@@ -168,7 +168,8 @@ func velvet_checks() -> void:
 	keeper.revision = 3
 	state.value.atelier.keeper_designs.append({"id": "fedcba9876543210fedcba9876543210", "name": "Moth", "notes": "", "revision": 1, "appearance": MoonKeeperCatalog.new().default_appearance()})
 	check(tales.ready("velvet_masquerade"), "A brand-new Keeper counts too")
-	check(tales.advance("velvet_masquerade").ok and tales.stage("velvet_masquerade").type == "choose", "Then Velvet asks about masks")
+	check(tales.advance("velvet_masquerade").ok and tales.stage("velvet_masquerade").type == "keeper", "Then Velvet asks who is coming (tale_keeper_test covers this part)")
+	check(tales.advance("velvet_masquerade", "fedcba9876543210fedcba9876543210").ok and tales.stage("velvet_masquerade").type == "choose", "Then Velvet asks about masks")
 	check(tales.advance("velvet_masquerade", "none").finished, "Coming as yourself is a perfectly good answer")
 	var wardrobe := MoonWardrobe.new(state, world.catalog)
 	check(wardrobe.available(wardrobe.look("masquerade")) and "masquerade" in state.value.wander.palettes, "The masquerade look and its colour are yours")

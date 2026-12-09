@@ -98,9 +98,9 @@ That cuts the art work from 12 pieces to 5.
 
 1. **A retirement table owned by the app:** `content/keeper_retirements.json`, kept out of the art catalogue so a catalogue swap cannot drop it. Each entry: `{"id", "slot", "replacement" ("" = none), "approved": "<date>", "reason"}`. Validation enforces the §3 rules against the active catalogue.
 2. **One pure resolver:** `MoonKeeperCatalog.resolve_retired(appearance) -> Dictionary` replaces or removes retired IDs. It touches nothing else (colours, the hair pattern, the base), and running it twice gives the same result.
-3. **Save schema v5** (`MoonState.VERSION` 4 → 5):
+3. **Save schema v6** (`MoonState.VERSION` 5 → 6; v5 was taken by Familiar Tales after this plan was written):
    - A **v4 source is validated after resolving** retired IDs. Without that, a valid v4 save would be refused, as §1 explains.
-   - `migrated()` resolves `atelier.keeper_designs[].appearance` and `atelier.keeper_outfits[].parts`. v1 to v3 sources pass through the same step.
+   - `migrated()` resolves `atelier.keeper_designs[].appearance`, `atelier.keeper_outfits[].parts` and **every remembered Keeper in a tale: `tales.active[*].keepers[*].appearance` and `tales.done[*].keepers[*].appearance`** (added Dec 9; a snapshot left unresolved would make the save invalid). v1 to v4 sources pass through the same step.
    - The existing pipeline then keeps an **exact, immutable `.v4-original`** before the first replacement. A conflicting earlier backup fails closed.
    - Nothing else in the save changes: familiars, decor, journal, wander, animal designs, displays and companions (these name Keeper IDs, not parts).
 4. **Open sketches:** `.keeper-draft` recovery resolves too. A draft that still fails offers discard, as today; it is never silently changed.

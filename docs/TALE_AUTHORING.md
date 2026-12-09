@@ -41,6 +41,7 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 | `ending` | yes | Lines shown when it finishes. At least one line must have no condition |
 | `ending_scene` | no | A scene id: the arrangement is shown with the ending and in the memory |
 | `ending_picture` | no | A picture path shown with the ending and memory (when there is no scene) |
+| `ending_keeper` | no | A `keeper` stage id: the Keeper chosen there is shown, framed, with the ending and in the memory |
 | `memory` | no | Lines shown first when the player chooses **Remember it** |
 | `afterwards` | no | Lines the familiar (or a friend, with `by`) says now and then after the tale |
 | `reward` | yes | What is kept (Rewards) |
@@ -79,6 +80,7 @@ Add `"tale": "<other tale id>"` to a `choice` or `scene` test to read **another*
 | `{others}` | Everyone but this tale's familiar |
 | `{choice:seats}` | The chosen option's `word` (or its button text): "by the lantern" |
 | `{scene:button_table_setting.cloth}` | The chosen scene option's `word` (or its name, lower case): "lace-edged" |
+| `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
 
 The validator checks every test and placeholder against real familiars, tales, questions, options and scene categories.
 
@@ -94,6 +96,7 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
 | `give` | `offerings` (recipe ids) | A button per listed treat the player has brewed. Giving spends one; treats can always be brewed again |
 | `talk` | `lines` | A single line of conversation with "Listen". Prefer `conversation` |
+| `keeper` | `prompt` | The player brings one of their Keepers: every Keeper is offered with its portrait, and any choice moves on. With no Keepers yet, the card points to the Atelier and the stage waits. The tale **remembers that Keeper as they were then** (TALE_KEEPER_MEMORY.md). Precede it with a `gather` stage using `keeper_changed` to have the player make or change one for the occasion |
 
 **Question and option ids** are unique within a tale (a `choose` stage's id is its question id). Make every `gather` stage finishable in more than one way (`need` smaller than the number of conditions).
 
@@ -125,7 +128,7 @@ A scene lives in the top-level `scenes` list:
 
 ## Memories and afterwords
 
-- **Remember it** on a finished card shows the `memory` lines, then each chosen option's `remember` line, then the arranged scene (or `ending_picture`), then the ending as it was told. It gives nothing and changes nothing.
+- **Remember it** on a finished card shows the arranged scene (or `ending_picture`), then the remembered Keeper (`ending_keeper`) with a caption that says whether they have changed or left the sketchbook since, then the `memory` lines, each chosen option's `remember` line, and the ending as it was told. It gives nothing and changes nothing.
 - **Afterwords** (`afterwards`) are said by the tale's familiar, or by `by` (another familiar) when that friend lives here. Lines can test answers and arrangements, and use placeholders. A familiar says one now and then (every third tap at Home), each line once per session. A familiar about to share its favourite story says that first.
 
 ## Saved records
@@ -140,7 +143,7 @@ The v5 save keeps, per tale:
 }
 ```
 
-`picks` holds answers by question id; `scenes` holds arrangements. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
+`picks` holds answers by question id; `scenes` holds arrangements; `keepers` holds, by `keeper` stage id, the Keeper chosen there: `{"id", "name", "appearance"}`, copied when chosen. The appearance is checked exactly as a Keeper's own. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
 
 ## Conditions
 
@@ -426,6 +429,7 @@ New art must be imported once (`Godot … --headless --editor --quit --path .`).
 - **Tests are single**: a line has one test. Combine by writing two lines, or by testing a list of answers with `is`.
 - **Scenes** have fixed categories and full-frame layers only: no dragging, positions, scaling or free placement (deliberately not a decoration editor). Up to 4 scenes per tale.
 - **Colours** are per category, from the scene's own list, not the Keeper colours.
+- **Keepers in tales**: one Keeper per `keeper` stage, shown as their own framed portrait. Drawing a Keeper *inside* a scene (wearing the chosen mask, say) needs layers made for the portrait frame; not built.
 - **Afterwords** are said every third tap at Home; there is no per-line frequency.
 - **Pictures** are static images. There is no animation or sound per beat (the tale uses the existing "discovery" cue).
 - **Rewards** are colours, looks, lights and stories. Painted pieces as rewards need art approval first.
