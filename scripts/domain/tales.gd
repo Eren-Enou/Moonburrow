@@ -13,6 +13,9 @@ var data: Dictionary = shared_data()
 var state: MoonState
 var catalog: MoonCatalog
 var journal: MoonJournal
+# Practice arrangements (a finished tale's `practice` scene), by tale id.
+# Never saved: practising changes nothing and gives nothing.
+var practice := {}
 
 const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper"]
 # Stages that happen in conversation with the familiar, rather than in the world.
@@ -389,6 +392,7 @@ static func default_selection(category: Dictionary) -> Dictionary:
 func selection(id: String, scene_id: String) -> Dictionary:
 	var saved: Dictionary = {}
 	if active(id): saved = record().active[id].get("scenes", {}).get(scene_id, {})
+	elif scene_id == practice_scene(id): saved = practice.get(id, {})
 	elif done(id): saved = record().done[id].get("scenes", {}).get(scene_id, {})
 	var result := {}
 	for category in scene_def(scene_id).get("categories", []):
@@ -397,9 +401,8 @@ func selection(id: String, scene_id: String) -> Dictionary:
 
 # Changes one part of the scene being arranged now. The caller saves.
 func arrange(id: String, category_id: String, option_id: String, color_id: String = "") -> Dictionary:
-	var current := stage(id)
-	if str(current.get("type", "")) != "arrange": return {"ok": false, "message": "There is nothing to arrange just now."}
-	var scene := scene_def(str(current.scene))
+	var scene := scene_def(arranging(id))
+	if scene.is_empty(): return {"ok": false, "message": "There is nothing to arrange just now."}
 	var category := scene_category(scene, category_id)
 	var option := scene_option(scene, category_id, option_id)
 	if option.is_empty(): return {"ok": false, "message": "That is not one of the choices."}
@@ -407,13 +410,19 @@ func arrange(id: String, category_id: String, option_id: String, color_id: Strin
 	var before: Dictionary = chosen[category_id]
 	if color_id.is_empty(): color_id = before.color
 	if not category.get("colors", []).any(func(entry: Dictionary) -> bool: return entry.id == color_id) and not color_id.is_empty(): return {"ok": false, "message": "That is not one of the colours."}
+	var effects_before := effects(scene, selection(id, scene.id))
 	chosen[category_id] = {"option": option_id, "color": color_id}
-	var progress: Dictionary = record().active[id]
-	if not progress.has("scenes"): progress["scenes"] = {}
-	progress.scenes[scene.id] = chosen
+	if active(id):
+		var progress: Dictionary = record().active[id]
+		if not progress.has("scenes"): progress["scenes"] = {}
+		progress.scenes[scene.id] = chosen
+	else: practice[id] = chosen
 	var reaction := ""
 	if before.option != option_id: reaction = str(option.get("reaction", ""))
 	elif before.color != color_id: reaction = str(category.get("color_reaction", ""))
+	# A combination that has just come together says its own line instead.
+	for effect in effects(scene, chosen):
+		if effect not in effects_before and effect.has("reaction"): reaction = str(effect.reaction)
 	return {"ok": true, "changed": true, "reaction": format_line(id, reaction) if not reaction.is_empty() else ""}
 
 # The layers to draw for this tale's arrangement, in order: the scene's own
@@ -431,7 +440,39 @@ func scene_layers(id: String, scene_id: String) -> Array:
 			if entry.id == pick.color: tint = Color(entry.rgba[0], entry.rgba[1], entry.rgba[2], 1.0)
 		for layer in scene_option(scene, category.id, pick.option).get("layers", []):
 			result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": tint if layer.get("tint", false) else Color.WHITE})
+	for effect in effects(scene, chosen):
+		for layer in effect.get("layers", []): result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": Color.WHITE})
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
+	return result
+
+# The scene being arranged now: an arrange stage's, or a finished tale's
+# practice scene. "" when there is none.
+func arranging(id: String) -> String:
+	if active(id):
+		var current := stage(id)
+		return str(current.scene) if str(current.get("type", "")) == "arrange" else ""
+	return practice_scene(id)
+
+func practice_scene(id: String) -> String:
+	return str(tale(id).get("practice", {}).get("scene", "")) if done(id) else ""
+
+# Starts practising afresh: the scene's defaults, nothing kept from before.
+func begin_practice(id: String) -> bool:
+	if practice_scene(id).is_empty(): return false
+	practice.erase(id)
+	return true
+
+# A scene's combination effects that hold for this arrangement. Every
+# combination is a good one; these are just extra things that happen.
+static func effects(scene: Dictionary, chosen: Dictionary) -> Array:
+	var result: Array = []
+	for effect in scene.get("effects", []):
+		var holds := true
+		for category_id in effect.when:
+			var wanted: Variant = effect.when[category_id]
+			var picked := str(chosen.get(category_id, {}).get("option", ""))
+			if not (picked in wanted if wanted is Array else picked == str(wanted)): holds = false
+		if holds: result.append(effect)
 	return result
 
 # --- Memories and afterwords ---------------------------------------------
@@ -537,6 +578,12 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if line is Dictionary and line.has("by") and cat.find_entry("familiars", str(line.by)).is_empty(): errors.append("Tale %s: an afterword is by an unknown familiar" % id)
 		if item.has("ending_scene") and scene_def(str(item.ending_scene)).is_empty(): errors.append("Tale %s: unknown ending_scene %s" % [id, item.ending_scene])
 		if item.has("ending_picture"): errors.append_array(check_picture(item.ending_picture, "Tale %s ending" % id))
+		if item.has("practice"):
+			var practice_def: Variant = item.practice
+			if not practice_def is Dictionary or scene_def(str(practice_def.get("scene", ""))).is_empty() or str(practice_def.get("button", "")).is_empty() or str(practice_def.get("prompt", "")).is_empty():
+				errors.append("Tale %s: practice needs a known scene, a button and a prompt" % id)
+			elif str(practice_def.scene) == str(item.get("ending_scene", "")) or item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(practice_def.scene)):
+				errors.append("Tale %s: the practice scene must not be one the tale keeps" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
 			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
 		var all_choices := choice_ids(item)
@@ -677,6 +724,20 @@ func validate_scenes() -> PackedStringArray:
 				if str(entry.get("id", "")).is_empty() or str(entry.get("id", "")) in color_ids: errors.append(where + ": colour ids in %s must be unique and present" % category_id)
 				color_ids.append(str(entry.get("id", "")))
 				if str(entry.get("name", "")).is_empty() or not MoonKeeperCatalog.new().valid_color(entry.get("rgba")): errors.append(where + ": colour %s needs a name and an opaque rgba" % str(entry.get("id", "")))
+		var effect_ids: Array = []
+		for effect in scene.get("effects", []):
+			var effect_id := str(effect.get("id", "")) if effect is Dictionary else ""
+			if effect_id.is_empty() or effect_id in effect_ids: errors.append(where + ": effect ids must be unique and present")
+			effect_ids.append(effect_id)
+			if not effect is Dictionary: continue
+			if not effect.get("when") is Dictionary or effect.when.is_empty(): errors.append(where + ": effect %s needs a when" % effect_id)
+			else:
+				for category_id in effect.when:
+					var wanted: Variant = effect.when[category_id]
+					for option_id in (wanted if wanted is Array else [wanted]):
+						if scene_option(scene, str(category_id), str(option_id)).is_empty(): errors.append(where + ": effect %s names an unknown %s option %s" % [effect_id, category_id, option_id])
+			if effect.get("layers", []).is_empty() and str(effect.get("reaction", "")).is_empty(): errors.append(where + ": effect %s does nothing" % effect_id)
+			for layer in effect.get("layers", []): errors.append_array(check_layer(layer, where))
 	return errors
 
 static func check_layer(layer: Variant, where: String) -> PackedStringArray:

@@ -73,6 +73,11 @@ func card(item: Dictionary) -> void:
 			again.name = "TaleMemory_" + item.id
 			again.add_theme_font_size_override("font_size", 18)
 			box.add_child(again)
+			if item.has("practice"):
+				var practise := MoonUI.button(str(item.practice.button), practise_with.bind(item.id))
+				practise.name = "TalePractice_" + item.id
+				practise.add_theme_font_size_override("font_size", 18)
+				box.add_child(practise)
 		"active":
 			var current := domain.stage(item.id)
 			text.add_child(MoonUI.label("Part %d of %d · %s" % [domain.stage_number(item.id), item.stages.size(), current.title], 18, Color("d8cce4")))
@@ -279,10 +284,13 @@ func answer_beat(id: String, index: int, option_id: String) -> void:
 # saved as it is made. There is no score and no wrong arrangement.
 func arrange(id: String, reaction: String = "") -> void:
 	var item := domain.tale(id)
-	var current := domain.stage(id)
-	var scene_data := MoonTales.scene_def(str(current.scene))
-	var box := scene(item, "Not now", Callable(), 120)
-	if reaction.is_empty(): lines(box, [domain.format_line(id, str(current.prompt))])
+	var practising := not domain.active(id)
+	var scene_data := MoonTales.scene_def(domain.arranging(id))
+	if scene_data.is_empty(): return
+	var box := scene(item, "Done" if practising else "Not now", Callable(), 120)
+	if practising: box.get_parent().name = "TalePracticeView"
+	var prompt := str(item.practice.prompt) if practising else str(domain.stage(id).prompt)
+	if reaction.is_empty(): lines(box, [domain.format_line(id, prompt)])
 	box.add_child(picture(id, scene_data.id, 250))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
@@ -296,7 +304,7 @@ func arrange(id: String, reaction: String = "") -> void:
 		grid.name = "TaleSceneOptions_" + category.id
 		box.add_child(grid)
 		for option in category.options:
-			var choice := MoonUI.button(("✓ " if chosen[category.id].option == option.id else "") + str(option.name), choose_part.bind(id, str(category.id), str(option.id), ""), app.store.writable)
+			var choice := MoonUI.button(("✓ " if chosen[category.id].option == option.id else "") + str(option.name), choose_part.bind(id, str(category.id), str(option.id), ""), app.store.writable or practising)
 			choice.name = "TaleSceneOption_%s_%s" % [category.id, option.id]
 			choice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			choice.add_theme_font_size_override("font_size", 17)
@@ -307,7 +315,7 @@ func arrange(id: String, reaction: String = "") -> void:
 			colours.columns = 4
 			box.add_child(colours)
 			for entry in category.colors:
-				var swatch := MoonUI.button(("✓ " if chosen[category.id].color == entry.id else "") + str(entry.name), choose_part.bind(id, str(category.id), str(chosen[category.id].option), str(entry.id)), app.store.writable)
+				var swatch := MoonUI.button(("✓ " if chosen[category.id].color == entry.id else "") + str(entry.name), choose_part.bind(id, str(category.id), str(chosen[category.id].option), str(entry.id)), app.store.writable or practising)
 				swatch.name = "TaleSceneColour_%s_%s" % [category.id, entry.id]
 				swatch.add_theme_font_size_override("font_size", 16)
 				swatch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -322,14 +330,19 @@ func arrange(id: String, reaction: String = "") -> void:
 				chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				swatch.add_child(chip)
 				colours.add_child(swatch)
-	add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+	if not practising: add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+
+# A finished tale's practice scene: try any combination, as often as you
+# like. Nothing is saved, spent or given; every combination works.
+func practise_with(id: String) -> void:
+	if domain.begin_practice(id): arrange(id)
 
 func choose_part(id: String, category_id: String, option_id: String, color_id: String) -> void:
 	var result := domain.arrange(id, category_id, option_id, color_id)
 	if not result.ok:
 		app.toast.text = result.message
 		return
-	app.store.save(app.state)
+	if domain.active(id): app.store.save(app.state)
 	app.audio.play_cue("tap")
 	arrange(id, str(result.reaction))
 

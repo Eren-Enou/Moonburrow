@@ -41,6 +41,7 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 | `ending` | yes | Lines shown when it finishes. At least one line must have no condition |
 | `ending_scene` | no | A scene id: the arrangement is shown with the ending and in the memory |
 | `ending_picture` | no | A picture path shown with the ending and memory (when there is no scene) |
+| `practice` | no | `{"scene", "button", "prompt"}`: once the tale is finished, its card offers this scene to play with freely (below). The scene must not be one the tale keeps |
 | `ending_keeper` | no | A `keeper` stage id: the Keeper chosen there is shown, framed, with the ending and in the memory |
 | `memory` | no | Lines shown first when the player chooses **Remember it** |
 | `afterwards` | no | Lines the familiar (or a friend, with `by`) says now and then after the tale |
@@ -117,6 +118,11 @@ A scene lives in the top-level `scenes` list:
 | category `colors` | Optional list of `{"id", "name", "rgba": [r, g, b, 1]}`. The first is the default. Layers with `"tint": true` are multiplied by the chosen colour |
 | category `color_reaction` | Optional line when only the colour changes |
 | layer | `{"art": "res://…", "order": 0..1024, "tint": false}`. Lower orders are drawn first |
+| `effects` | Optional combination effects: `{"id", "when": {"<category>": "<option>" or ["<option>", …]}, "layers", "reaction"}`. When every listed category holds, the effect's layers are drawn too, and the moment it comes together the familiar says its `reaction` instead of the option's own line. Needs layers or a reaction (or both). Works in tale arrangements and in practice |
+
+### Practice scenes: experimenting with no stakes
+
+A finished tale can offer a **practice** scene (Hex's cauldron is the provisional reference: what goes in, how it is stirred, the last word; 27 combinations, four effects). The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
 
 ### Image layer requirements
 

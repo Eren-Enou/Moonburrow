@@ -137,6 +137,7 @@
       "id": "hex_spell",
       "familiar": "hex",
       "name": "An Unfinished Spell",
+      "practice": {"scene": "hex_practice_cauldron", "button": "Practise spells with Hex", "prompt": "Hex has a practice cauldron, for spells that are only a little bit serious. Put anything in, stir it any way, say the last word however you like. They all work."},
       "offer": "Hex is holding a scorched page very carefully, and upside down.",
       "requires": [
         {"kind": "familiar", "id": "hex"}
@@ -350,6 +351,198 @@
             {"id": "moss", "name": "Glowing moss", "word": "a bowl of glowing moss", "reaction": "The moss glows a little brighter when Button pats it.",
              "layers": [{"art": "res://assets/tales/placeholder/button_table/centre_moss.svg", "order": 30}]}
           ]
+        }
+      ]
+    },
+    {
+      "id": "hex_practice_cauldron",
+      "name": "Hex's practice cauldron",
+      "status": "provisional: placeholder art and lines (Dec 9), a technical demo of combination effects",
+      "base": [
+        {
+          "art": "res://assets/tales/placeholder/hex_cauldron/cauldron.svg",
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/placeholder/hex_cauldron/rim.svg",
+          "order": 40
+        }
+      ],
+      "categories": [
+        {
+          "id": "ingredient",
+          "name": "What goes in",
+          "options": [
+            {
+              "id": "moonwater",
+              "name": "Moonwater",
+              "reaction": "Hex pours it in with both paws. It settles like a small, silvery evening.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/moonwater.svg",
+                  "order": 20
+                }
+              ]
+            },
+            {
+              "id": "moth_dust",
+              "name": "Moth dust",
+              "reaction": "One pinch. Two pinches. The steam starts to glitter and Hex looks very pleased.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/moth_dust.svg",
+                  "order": 20
+                }
+              ]
+            },
+            {
+              "id": "clover",
+              "name": "Clover",
+              "reaction": "Hex drops in three clover leaves and wishes on the fourth, which is cheating.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/clover.svg",
+                  "order": 20
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stir",
+          "name": "How it's stirred",
+          "options": [
+            {
+              "id": "clockwise",
+              "name": "Clockwise",
+              "reaction": "Round the right way. The cauldron hums as if it knows the tune.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/stir_clockwise.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "widdershins",
+              "name": "Widdershins",
+              "reaction": "Round the other way. Hex whispers that this is the exciting direction.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/stir_widdershins.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "still",
+              "name": "Not at all",
+              "reaction": "Hex leans the spoon on the rim and lets the spell think for itself.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/stir_still.svg",
+                  "order": 45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "word",
+          "name": "The last word",
+          "options": [
+            {
+              "id": "whisper",
+              "name": "Whispered",
+              "reaction": "Hex whispers. The steam leans in to listen.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/word_whisper.svg",
+                  "order": 60
+                }
+              ]
+            },
+            {
+              "id": "sung",
+              "name": "Sung",
+              "reaction": "Hex sings, mostly in tune. Little notes float up and stay there.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/word_sung.svg",
+                  "order": 60
+                }
+              ]
+            },
+            {
+              "id": "backwards",
+              "name": "Backwards",
+              "reaction": "Hex says it backwards. The steam curls itself into spirals to keep up.",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/hex_cauldron/word_backwards.svg",
+                  "order": 60
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "constellation",
+          "when": {
+            "ingredient": "moth_dust",
+            "word": "sung"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/placeholder/hex_cauldron/effect_constellation.svg",
+              "order": 70
+            }
+          ],
+          "reaction": "The notes catch the gold dust and hang there as a tiny constellation. Hex names it after you, then after Hex, then after you again."
+        },
+        {
+          "id": "rain_up",
+          "when": {
+            "ingredient": "moonwater",
+            "stir": "widdershins"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/placeholder/hex_cauldron/effect_rain_up.svg",
+              "order": 70
+            }
+          ],
+          "reaction": "The moonwater begins to rain upwards, very politely, into the rafters. Hex holds up a paw to check, and it is dry."
+        },
+        {
+          "id": "sprout",
+          "when": {
+            "ingredient": "clover",
+            "word": "backwards"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/placeholder/hex_cauldron/effect_sprout.svg",
+              "order": 70
+            }
+          ],
+          "reaction": "A clover sprouts from the rim and hiccups. Hex says that is exactly the right amount of hiccup."
+        },
+        {
+          "id": "nap",
+          "when": {
+            "stir": "still",
+            "word": "whisper"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/placeholder/hex_cauldron/effect_nap.svg",
+              "order": 70
+            }
+          ],
+          "reaction": "Nothing stirs. The spell curls up in the steam and takes a nap, which Hex counts as a complete success."
         }
       ]
     }
