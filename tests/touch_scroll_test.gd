@@ -139,6 +139,18 @@ func run() -> void:
 			app.tales_view.declined = app.state.value.familiars.duplicate()
 			await swipe(rabbit.get_global_rect().get_center(),Vector2(2,-2))
 			check(not app.status.is_empty() and app.content.find_child("SpeechBubble",true,false) != null,"ordinary familiar tap responds %s" % dimensions)
+		# Keeper thumbnails open the gallery on a tap, never on a scroll.
+		await reset_page("Atelier")
+		var looks: Array = app.atelier.keepers.data.review_looks
+		for index in 3: app.atelier.save_keeper("", "Keeper %d" % index, "", looks[index].appearance)
+		app.show_page("Atelier", true)
+		await settle()
+		var opener := app.content.find_child("KeeperThumbOpen_" + str(app.state.value.atelier.keeper_designs[1].id), true, false) as Button
+		await check_drag(opener, "keeper thumbnail %s" % dimensions)
+		app.scroll.ensure_control_visible(opener)
+		await settle()
+		await swipe(opener.get_global_rect().get_center(), Vector2(2, -2))
+		check(app.overlay != null and app.overlay.find_child("KeeperViewer", true, false) != null, "a keeper thumbnail tap opens the gallery %s" % dimensions)
 		await reset_page("Home")
 		app.show_settings()
 		await settle()

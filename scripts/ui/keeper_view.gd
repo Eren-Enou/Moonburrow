@@ -113,12 +113,18 @@ func library(parent: Node) -> void:
 		card.get_parent().name = "Keeper_" + record.id
 		var row := HBoxContainer.new()
 		card.add_child(row)
+		# Tapping the portrait opens it full screen. A flat button, so a drag
+		# that starts on it scrolls the page instead (MoonUI.button passes
+		# touches to the scroller, which cancels the press).
+		var opener := MoonUI.button("", view.bind(str(record.id)))
+		opener.name = "KeeperThumbOpen_" + record.id
+		opener.flat = true
+		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		var thumb := portrait(record.appearance, 160, "KeeperThumb_" + record.id)
-		# Tapping the portrait opens it full screen.
-		thumb.mouse_filter = Control.MOUSE_FILTER_STOP
-		thumb.gui_input.connect(func(event: InputEvent) -> void:
-			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed: view(str(record.id)))
-		row.add_child(thumb)
+		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		opener.custom_minimum_size = thumb.custom_minimum_size
+		opener.add_child(thumb)
+		row.add_child(opener)
 		var text := VBoxContainer.new()
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(text)

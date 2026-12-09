@@ -146,11 +146,7 @@ func ui_checks() -> void:
 	check(saved.get("identity", {}) == {"title": "Lantern-bearer", "pronouns": "they/them"}, "Saving keeps the details")
 	app.show_page("Atelier", true)
 	await frame()
-	var thumb := app.content.find_child("KeeperThumb_" + ids[2], true, false) as Control
-	var release := InputEventMouseButton.new()
-	release.button_index = MOUSE_BUTTON_LEFT
-	release.pressed = false
-	thumb.gui_input.emit(release)
+	(app.content.find_child("KeeperThumbOpen_" + ids[2], true, false) as Button).pressed.emit()
 	await frame()
 	check(app.overlay != null and app.overlay.find_child("KeeperViewer", true, false).get_meta("keeper") == ids[2] and (app.overlay.find_child("KeeperViewTitle", true, false) as Label).text == "Lantern-bearer", "Tapping a portrait opens it full screen, with its new title")
 	app.close_overlay()
