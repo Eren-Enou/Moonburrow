@@ -40,7 +40,7 @@ func domain_checks() -> void:
 		check(asked == "Brew %s in Craft to share it." % MoonCatalog.one(catalog.find_entry("recipes", familiar.offering).name), "The asking reads properly: " + asked)
 	state.value.familiars = []
 	# No sentence may put its own "a" before a name that is filled in.
-	var typed := RegEx.create_from_string("\b[Aa] %s")
+	var typed := RegEx.create_from_string("(^|[^A-Za-z])[Aa] %s")
 	for folder in ["res://scripts/ui", "res://scripts/domain"]:
 		for file in DirAccess.get_files_at(folder):
 			if file.get_extension() == "gd": check(typed.search(FileAccess.get_file_as_string(folder.path_join(file))) == null, "No fixed \"a\" before a name in " + file)
