@@ -92,6 +92,12 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - **Speed**: any page or tap that makes them wait or tap twice?
 - **Friend seven and eight, and the shared treats**: the longest gathering (54 to 59 taps). Slow, or restful?
 
+**After Playtest 41** (needs Playtest 42; CREATIVE_LONGEVITY_REPORT.md)
+- **Pages & ideas**: does an idea start a Keeper, or feel like homework? (It must not.)
+- **Several looks for one Keeper**: do they find it, and is it different enough from an outfit?
+- **Tell it again, and sitting with a friend**: does anybody do either twice?
+- **Somebody who has everything**: what do they open first the next evening?
+
 **Overall**
 - What did they come back to without being asked?
 - Anything they tried to tap that didn't respond? Any text too small, cut off or confusing?

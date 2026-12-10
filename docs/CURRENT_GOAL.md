@@ -21,6 +21,17 @@ Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline t
 
 Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality and matched performance remain partial, as recorded in ANDROID_QA.md. Preserve functioning code and those limitations; do not spend the next cycle expanding the animal catalogue ahead of the portrait pilot.
 
+## Creative play beyond completion, and a pipeline for the tales (Dec 10)
+
+Done on the desktop, after Playtest 41; CREATIVE_LONGEVITY_REPORT.md has what changed, what is approved and what is not, and the decisions in order.
+
+- [x] Sketchbook pages and 28 ideas; up to six looks for a Keeper; 24 outfits; 12 kept rooms with their portrait; finished tales told again; sitting with a friend.
+- [x] Tale preview and lint; a character reference for all eight friends; the layered artwork check, with Button's table as its first kit.
+- [x] Six prototypes in `prototypes/`, outside the game and every build. None is a story and none is approved.
+- [x] Long creative evenings played by machine; four small faults fixed.
+- [ ] **Phone:** all of it (AGENT_HANDOFF.md). **People:** nobody has played it.
+- [ ] Next from outside: Codex's painted package (about Dec 14), the developer's decisions, the phone. Content freeze Dec 20.
+
 ## Parallel art workstream (Dec 8)
 
 The developer approved painted modular raster art on master templates, produced by Codex image generation. Codex works in `C:\Users\Aaron\CoderViber2\Moonburrow-Art` on `art/keeper-pilot-v3` per CODEX_PILOT_V3_BRIEF.md and KEEPER_V3_ART_PIPELINE.md. v1 stays the functional live art and v2 is the historical fallback. Claude continues game development here; the only dependency on the art workstream is the final visual switch, after approval.

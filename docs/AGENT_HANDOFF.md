@@ -1,6 +1,31 @@
 # Agent handoff — Moonburrow
 
-## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026 (latest)
+## Creative play beyond completion — December 10, 2026, midday (latest)
+
+**Done:** every milestone of the second December 10 goal, on the desktop only. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed. Playtest 41 is unchanged, and **older than this work**: build Playtest 42 (code 42) when the phone is back. The phone was not contacted.
+
+**For whoever writes or paints next**
+- A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.
+- A voice: docs/characters. What is marked undecided stays undecided until the developer says so.
+- Layered art: `python tools/layer_kit.py check FOLDER --kit docs/tales/kits/button_table.json` (LAYER_KIT.md). It installs nothing.
+- `prototypes/` is not the game. It has its own save and no build contains it.
+
+**Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
+
+**On the phone, when it is back** (playtest app only). First the list under "Gameplay polish finished on the desktop" below, with 42 in place of 41. Then, on Established:
+1. Atelier: the names under the pictures can be read. Pages & ideas: begin a page from an idea, bring two Keepers in, draw someone for it, and find them there.
+2. Type a page's heading and a look's name with the real keyboard; the field stays visible.
+3. Keep three looks for one Keeper, turn through them, change into one, change back.
+4. Outfits: fill the rail past 12 and scroll it. Does it stay smooth, and how much memory (compare with 268 to 283 MiB in the editor)?
+5. Keep two rooms with different portraits; use one, then Undo.
+6. Memories: tell Button's tale again another way, leave half-way, come back, end it, and do not keep it. The first memory is unchanged and no treat is missing.
+7. Sit with a friend in a place and at home; change the light; leave the phone alone for two minutes. Warm? Dimmed as usual?
+8. Put the phone away in the middle of 1, 3 and 6, let Android close the game, and come back. (A telling left half-way is only held while the game is open; after that it begins again. Nothing else may be lost.)
+9. Save a Keeper as a picture and leave at once, then look in Downloads.
+10. Two tales begun at once, the phone put away between two sentences.
+Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
+
+## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026
 
 **Done:** all the milestones of the December 10 goal, except everything that needs a phone. What changed, the evidence and the open decisions: GAMEPLAY_POLISH_REPORT.md. Playtest 41 is built from `991022c` with the full suite and the preflight passed (BUILD_VERIFICATION.md).
 

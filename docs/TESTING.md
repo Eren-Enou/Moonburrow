@@ -83,6 +83,9 @@ Current catalogue totals are 114 domain actions/163 core taps for collection, no
 - `tests/long_session_review.gd`: an evening of 970 actions with 64 Keepers; nothing piles up, no Keeper is missing while scrolling, and how long each action holds the game (desktop, headless: not phone times).
 - `tools/small_scenes.gd -- --check`: the small pictures on the map are made from today's paintings. After changing a painting, run it without `--check`, import, and add to Git.
 - `tests/progression_audit.gd`, `tests/save_resilience_test.gd`, `tests/content_ledger_test.gd`, `tests/test_android_preflight.py`, `tests/test_android_gift.py`: see GAMEPLAY_POLISH_REPORT.md, sections 8 to 12.
+- `tests/creative_evenings_test.gd`: three tales told at once in scraps, 64 Keepers, somebody dear let go, 300 evenings of dressing up.
+- `tests/idle_hands_review.gd -- STEPS [PLAYER [SEED]]`: seven players press the game's own buttons. The suite runs 120 steps each; try 900 with several seeds after changing a page. Each player and seed has its own save, so different ones can run together, but never the same one twice.
+- `tests/sketchbook_pages_test.gd`, `tests/tale_retelling_test.gd`, `tests/tale_lint_test.gd`, `tests/workshop_test.gd`, `tests/layer_kit_test.gd`, `tests/test_character_docs.py`: see CREATIVE_LONGEVITY_REPORT.md.
 - `python tools/save_kill_review.py` (by hand, not in the suite): kills a real process while it saves.
 - A full pass of `tools/run_checks.ps1` stamps exactly these files as tested; `tools/preflight.py` asks for that stamp before a build.
 
