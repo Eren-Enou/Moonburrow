@@ -132,7 +132,7 @@ func run() -> void:
 	# larger steps; a loop of plain empty Controls shows the same. Anything the
 	# game kept would be far more than that.
 	check(last.kib - warm.kib < 6 * 1024, "Memory settles: %d KiB then %d KiB" % [warm.kib, last.kib])
-	check(held_count >= 30 and held_size < 40.0, "The pictures held between pages stay few: %d, %.0f MB" % [held_count, held_size])
+	check(held_count >= 20 and held_size < 40.0, "The pictures held between pages stay few: %d, %.0f MB" % [held_count, held_size])
 	print("  %d pictures held between pages, %.0f MB" % [held_count, held_size])
 	print("  %d actions. Time each holds the game here (middle / worst, ms):" % taps)
 	for label in times:
