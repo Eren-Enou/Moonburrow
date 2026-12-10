@@ -25,7 +25,7 @@ func map() -> void:
 		var opened := domain.open(item.id)
 		var row := HBoxContainer.new()
 		card.add_child(row)
-		var art := MoonUI.image(item.art, Vector2(96, 96), not opened)
+		var art := MoonUI.image(item.small, Vector2(96, 96), not opened)
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.self_modulate = Color(item.tint)
 		row.add_child(art)

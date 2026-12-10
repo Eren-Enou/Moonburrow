@@ -158,7 +158,8 @@ func validate(cat: MoonCatalog) -> PackedStringArray:
 	var ids: Array = []
 	var location_ids: Array = data.locations.map(func(item: Dictionary) -> String: return item.id)
 	for item in data.locations:
-		if not ResourceLoader.exists(item.art): errors.append("Missing location art: " + item.id)
+		for key in ["art", "small"]:
+			if not ResourceLoader.exists(str(item.get(key, ""))): errors.append("Missing location art: " + item.id)
 		for visitor in item.get("visitors", []):
 			if cat.find_entry("familiars", visitor.familiar).is_empty(): errors.append("Unknown visitor: " + item.id)
 			# A visitor (104 px) must never cover a glimmer (88 px): on the phone

@@ -71,6 +71,8 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_sessi
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/memories_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_framework_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/route_probe.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/long_session_review.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tools/small_scenes.gd', '--', '--check')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/progression_audit.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/save_resilience_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/content_ledger_test.gd')

@@ -108,9 +108,15 @@ func tile(grid: GridContainer, node_name: String, art: String, name_text: String
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if across == 3 else TextServer.AUTOWRAP_OFF
 		if across == 3:
 			text.max_lines_visible = 2
-			text.custom_minimum_size = Vector2(width - 14.0, 50)
+			# The few names that would need a third line are set smaller, so
+			# no name is ever cut short.
+			var size := text.get_theme_font_size("font_size")
+			var font := text.get_theme_font("font")
+			while size > 13 and font.get_multiline_string_size(name_text, HORIZONTAL_ALIGNMENT_CENTER, width - 14.0, size).y > font.get_height(size) * 2.5: size -= 1
+			text.add_theme_font_size_override("font_size", size)
+			text.custom_minimum_size = Vector2(width - 14.0, 60)
 			text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		if across != 3: text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(text)
 		lines += text.get_combined_minimum_size().y

@@ -171,8 +171,10 @@ func library(parent: Node) -> void:
 		parent.add_child(ways)
 		ways.add_child(chip_button("Pictures", "LibraryPictures", show_library.bind("pictures"), pictures))
 		ways.add_child(chip_button("Details", "LibraryDetails", show_library.bind("details"), not pictures))
+	var shelf := MoonKeeperShelf.new(app.scroll)
+	parent.add_child(shelf)
 	if pictures:
-		picture_library(parent, records)
+		picture_library(parent, records, shelf)
 		return
 	for record in records:
 		var card := MoonUI.card(parent)
@@ -186,10 +188,7 @@ func library(parent: Node) -> void:
 		opener.name = "KeeperThumbOpen_" + record.id
 		opener.flat = true
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		var thumb := portrait(record.appearance, 160, "KeeperThumb_" + record.id)
-		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		opener.custom_minimum_size = thumb.custom_minimum_size
-		opener.add_child(thumb)
+		shelf.add(opener, 160, portrait.bind(record.appearance, 160, "KeeperThumb_" + str(record.id)))
 		row.add_child(opener)
 		var text := VBoxContainer.new()
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -223,7 +222,7 @@ func show_library(mode: String) -> void:
 
 # Everyone at a glance, three to a row. A tap opens the Keeper, where
 # everything that can be done with them is.
-func picture_library(parent: Node, records: Array) -> void:
+func picture_library(parent: Node, records: Array, shelf: MoonKeeperShelf) -> void:
 	var grid := GridContainer.new()
 	grid.name = "KeeperPictures"
 	grid.columns = 3
@@ -241,10 +240,7 @@ func picture_library(parent: Node, records: Array) -> void:
 		opener.flat = true
 		opener.tooltip_text = title(record)
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		var thumb := portrait(record.appearance, width * 1.25, "KeeperThumb_" + record.id)
-		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		opener.custom_minimum_size = thumb.custom_minimum_size
-		opener.add_child(thumb)
+		shelf.add(opener, width * 1.25, portrait.bind(record.appearance, width * 1.25, "KeeperThumb_" + str(record.id)))
 		tile.add_child(opener)
 		var name_line := MoonUI.label(title(record), 16, MoonUI.GOLD)
 		name_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

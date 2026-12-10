@@ -76,6 +76,7 @@ func _ready() -> void:
 	if smoke_test:
 		save_path = "user://test-packaged-smoke.json"
 	theme = MoonUI.theme()
+	MoonUI.kept_too = catalog.data.presentation.environment
 	var personal_content = JSON.parse_string(FileAccess.get_file_as_string("res://content/personalization.json"))
 	if personal_content is Dictionary:
 		personalization = personal_content
@@ -229,6 +230,9 @@ func _input(event: InputEvent) -> void:
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused is BaseButton and not (focused as BaseButton).is_pressed(): focused.release_focus()
 
+func _exit_tree() -> void:
+	MoonUI.let_go()
+
 func _notification(what: int) -> void:
 	if not is_node_ready():
 		return
@@ -237,6 +241,7 @@ func _notification(what: int) -> void:
 		store.save(state)
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		audio.set_paused(true)
+		MoonUI.let_go()
 	if what == NOTIFICATION_APPLICATION_RESUMED:
 		audio.set_paused(false)
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:

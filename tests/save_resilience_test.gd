@@ -81,6 +81,16 @@ func interrupted_writes() -> void:
 	put(".bak", last)
 	var store := MoonSaveStore.new(catalog, SAVE)
 	check(int(store.load_state().value.dust) == 2 and store.writable, "An empty live file falls back")
+	# Damaged by something else between two saves: never copied over the good
+	# copy, even by a game that has been saving all along.
+	clean()
+	var state := MoonState.new()
+	for dust in [1, 2]:
+		state.value.dust = dust
+		check(store.save(state), "Saving along")
+	put("", last.slice(0, 40))
+	state.value.dust = 3
+	check(store.save(state) and int(store.read_file(SAVE + ".bak").dust) == 1 and int(store.read_file(SAVE).dust) == 3, "A file damaged meanwhile does not reach the copy")
 
 # A lived-in save to damage.
 func rich() -> Dictionary:

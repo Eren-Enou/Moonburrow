@@ -78,6 +78,14 @@ Claim the exclusive session in AGENT_HANDOFF.md, then run `python tools/agent_se
 
 Current catalogue totals are 114 domain actions/163 core taps for collection, not 584 actions or measured human minutes. The earlier extra-funding route was removed by the final milestone adjustment documented in BALANCING.md. Numeric bounds and JSON types remain validated.
 
+### December 10 additions
+
+- `tests/long_session_review.gd`: an evening of 970 actions with 64 Keepers; nothing piles up, no Keeper is missing while scrolling, and how long each action holds the game (desktop, headless: not phone times).
+- `tools/small_scenes.gd -- --check`: the small pictures on the map are made from today's paintings. After changing a painting, run it without `--check`, import, and add to Git.
+- `tests/progression_audit.gd`, `tests/save_resilience_test.gd`, `tests/content_ledger_test.gd`, `tests/test_android_preflight.py`, `tests/test_android_gift.py`: see GAMEPLAY_POLISH_REPORT.md, sections 8 to 12.
+- `python tools/save_kill_review.py` (by hand, not in the suite): kills a real process while it saves.
+- A full pass of `tools/run_checks.ps1` stamps exactly these files as tested; `tools/preflight.py` asks for that stamp before a build.
+
 ## Native rendering and packaged evidence
 
 **Any phone's shape, without a visible window:** `python tools/viewport_review.py s26-ultra` (or `moto-g`, `s26-ultra-fhd`, `short-16x9`, `WIDTHxHEIGHT`). Windows only. It also plays Button's tale through (screens `button_1_offer` to `button_6_memory`), and assumes a camera cutout (`--cutout PIXELS`; the defaults are guesses). Review evidence, not a pass/fail test; limits in S26_ULTRA_REVIEW.md. `tests/screen_fit_test.gd` is the pass/fail test for safe areas, the room's size and the larger Keeper layers.

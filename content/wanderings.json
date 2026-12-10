@@ -69,6 +69,7 @@
       "name": "Moonlit Meadow",
       "blurb": "The wild hollow beside the burrow, where leaves, mushrooms and moonstones are always waiting to be gathered.",
       "art": "res://assets/environments/wilds-painted-v1.png",
+      "small": "res://assets/environments/small/wilds-painted-v1.png",
       "tint": "#ffffff",
       "forage": true,
       "unlock_familiars": 0,
@@ -104,6 +105,7 @@
       "name": "Moon Altar Ruins",
       "blurb": "Old arches and lace-hung pillars where the island first learned to call little souls home.",
       "art": "res://assets/environments/altar-painted-v1.png",
+      "small": "res://assets/environments/small/altar-painted-v1.png",
       "tint": "#ffffff",
       "unlock_familiars": 1,
       "visitors": [
@@ -145,6 +147,7 @@
       "name": "Mosswild Grove",
       "blurb": "A deep green hush of moss, frogs and mushrooms that grow a little bigger when nobody is watching.",
       "art": "res://assets/environments/mosswild-painted-v1.png",
+      "small": "res://assets/environments/small/mosswild-painted-v1.png",
       "tint": "#ffffff",
       "unlock_familiars": 2,
       "visitors": [
@@ -183,6 +186,7 @@
       "name": "Moonwater Shallows",
       "blurb": "Still, shallow water where the moon sees itself twice and the snails take their time.",
       "art": "res://assets/environments/moonwater-painted-v1.png",
+      "small": "res://assets/environments/small/moonwater-painted-v1.png",
       "tint": "#ffffff",
       "unlock_familiars": 3,
       "visitors": [
@@ -221,6 +225,7 @@
       "name": "Starfall Clearing",
       "blurb": "A high, quiet clearing at the edge of the island, close enough to the sky to borrow a little of it.",
       "art": "res://assets/environments/starfall-painted-v1.png",
+      "small": "res://assets/environments/small/starfall-painted-v1.png",
       "tint": "#ffffff",
       "unlock_familiars": 5,
       "visitors": [

@@ -179,3 +179,60 @@ has no early look, and Dust has no use once every treasure is kept.
 
 No save format change. Migration from v1 and v2 keeps the original bytes as
 before (`tests/save_safety_test.gd`, `tests/baseline_save_test.gd`).
+
+## 10. Quick pages, long evenings, many Keepers
+
+Measured on the **desktop**, headless, with everything earned and 64 Keepers
+(`tests/long_session_review.gd`: 970 actions in five rounds). The phone was off
+the network while this was done, so these are **not** phone times; the Moto G
+is slower. How long the game stands still, middle of several, in ms:
+
+| Action | Before | Now | What it was |
+|---|---|---|---|
+| Open Wander | 136 | 18 | The map held five whole paintings (31 MB) to show five stamps. It now has its own small copies, made by `tools/small_scenes.gd` |
+| Open the Atelier, 64 Keepers | 182 | 24 | Every portrait was built at once, some twenty layers each. Now only those on or near the screen (`keeper_shelf.gd`), never more than 36 |
+| The sketchbook again | 142 | 22 | The same |
+| Grimoire | 41 | 7 | Friends and treasures were decoded again for every page. Small pictures are now held between pages (about 30 MB at most) and let go of when the game is put away |
+| Decor | 41 | 11 | The same |
+| Place a treasure, change the light | 56, 54 | 47, 46 | Half of it is the save: written, read back, checked and copied. Left alone on purpose, apart from one check that was done twice |
+| A tap in the editor | 15 to 18 | 15 to 18 | Nothing to mend |
+
+| Question | Answer |
+|---|---|
+| Does anything pile up over an evening? | No. Nodes, resources and objects stay level and nothing is orphaned. Memory creeps by about 40 bytes for every node ever made; a loop of empty Controls does the same, so that is the engine |
+| Is any Keeper ever missing while scrolling? | No. Checked at 40 places down the page: no empty frame on the screen, all 64 met |
+| Anything else seen in the pictures? | Yes: names in a find album were cut to one line ("A door…"). They now take two lines, set a little smaller where needed, and no name is cut |
+
+Pictures of 58 screens at the S26 Ultra's size, with its camera hole, were made
+and 28 of them looked at; nothing was cut off or hidden. These are
+**desktop simulations**. Compact buttons are 56 units tall, which is about
+43 dp on the Moto G and 40 dp on the S26 Ultra; main buttons are 72 units,
+about 55 and 51 dp.
+
+From the phone, the last real numbers are Playtest 39's: Home 217 to 220 MiB,
+sketchbook 264, editor 268 to 283, worst frame 34 ms. Still to measure there:
+the table above, the keyboard, coming back after being closed by Android, and
+memory now that pictures are held.
+
+## 11. A build cannot quietly be wrong
+
+Playtest 30 was built before its new art had been imported, and nothing said
+so. Now `tools/preflight.py` looks before staging, after import and inside the
+finished APK, and stops the build.
+
+| What it stops | How |
+|---|---|
+| Art named but missing, or not imported | Checked in the source, in the stage and in the APK |
+| A game the full suite has not passed | The suite leaves a stamp for exactly these files. `-AcceptUnverified` exists for measuring builds only, and is refused for a release |
+| A wrong certificate, package name or version | Read back from the APK |
+| Codex's art package with gaps or surprises | `preflight.py package DIR` reads it and installs nothing. At 47359be: 1497 new files, 235 MB, no problems |
+
+Eight tests break a build on purpose, one of them the way Playtest 30 broke.
+
+## 12. Giving it
+
+[GIFT_DELIVERY.md](GIFT_DELIVERY.md) compares the ways of handing it over and
+proposes one. `tools/gift_package.py` makes a draft on this computer: a page
+that says how to install it, an A6 postcard with a QR code, and a private
+archive to keep. Nothing was published, no name is in Git, and the QR code has
+not been tried with a real camera.

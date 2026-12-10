@@ -142,9 +142,24 @@ static func image(path: String, dimensions: Vector2, silhouette: bool = false) -
 		node.material = material
 	return node
 
+# Friends, treasures and ingredients are on nearly every page, and a picture
+# nobody holds is decoded again for the next one: turning a page took twice as
+# long as it needed to. These small ones (about 30 MB together) are held once
+# met, and the room with them. Whole places are not. Let go of when the game
+# is put away.
+const KEPT_SIZE := 512
+static var kept: Dictionary = {}
+static var kept_too := ""
+
+static func let_go() -> void:
+	kept.clear()
+
 static func texture(path: String) -> Texture2D:
+	if kept.has(path): return kept[path]
 	if ResourceLoader.exists(path):
-		return load(path) as Texture2D
+		var found := load(path) as Texture2D
+		if found != null and not path.contains("/keepers/") and (path == kept_too or maxi(found.get_width(), found.get_height()) <= KEPT_SIZE): kept[path] = found
+		return found
 	push_warning("Missing artwork; using fallback emblem: " + path)
 	return load("res://assets/ui/icon-main-v2.svg") as Texture2D
 

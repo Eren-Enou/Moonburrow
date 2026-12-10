@@ -16,6 +16,9 @@ var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://conte
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
 var migration_version := 0
+# What this store last put in place itself, already checked. While the file is
+# still exactly this, it need not be judged again before being copied to .bak.
+var placed := PackedByteArray()
 
 const MAX_NAME := 40
 const MAX_NOTES := 280
@@ -279,6 +282,10 @@ func preserve_file(path: String) -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.copy_absolute(path, path + ".damaged-" + str(Time.get_unix_time_from_system()))
 
+func known_good() -> bool:
+	if not placed.is_empty() and FileAccess.get_file_as_bytes(base_path) == placed: return true
+	return valid_source(read_file(base_path))
+
 func save(state: MoonState) -> bool:
 	if not writable or not valid(state.value):
 		return false
@@ -300,9 +307,11 @@ func save(state: MoonState) -> bool:
 			if FileAccess.get_file_as_bytes(original) != FileAccess.get_file_as_bytes(migration_source): return false
 		elif DirAccess.copy_absolute(migration_source, original) != OK: return false
 		if FileAccess.get_file_as_bytes(original) != FileAccess.get_file_as_bytes(migration_source): return false
-	if FileAccess.file_exists(base_path) and valid_source(read_file(base_path)):
+	if FileAccess.file_exists(base_path) and known_good():
 		if DirAccess.copy_absolute(base_path, base_path + ".bak") != OK:
 			return false
+	var written := FileAccess.get_file_as_bytes(pending)
 	if DirAccess.rename_absolute(pending, base_path) != OK: return false
+	placed = written
 	migration_source = ""
 	return true
