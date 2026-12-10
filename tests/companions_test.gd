@@ -138,6 +138,11 @@ func ui_checks() -> void:
 	await settle()
 	check(app.content.find_child("Content_selene", true, false) != null and app.content.find_child("Content_button", true, false) == null, "A quiet heart shows over Selene, who loves what is placed")
 	var selene := app.content.find_child("Content_selene", true, false).get_parent() as BaseButton
+	# The heart is drawn: typed, Android would show its own red emoji instead.
+	check(app.content.find_child("Content_selene", true, false) is TextureRect, "The heart is the game's own")
+	for folder in ["res://scripts/ui", "res://content"]:
+		for file in DirAccess.get_files_at(folder):
+			if file.get_extension() in ["gd", "json"]: check(not FileAccess.get_file_as_string(folder.path_join(file)).contains("♥"), "No typed heart in " + file)
 	selene.pressed.emit()
 	await settle()
 	var bubble := app.content.find_child("SpeechBubble", true, false) as Label

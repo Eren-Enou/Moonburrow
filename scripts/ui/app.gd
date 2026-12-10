@@ -202,6 +202,14 @@ func lift_above_keyboard(keyboard_top: float) -> void:
 	if rect.position.y - shift < low: shift = rect.position.y - low
 	(scroller as ScrollContainer).scroll_vertical += int(ceil(shift)) if shift > 0 else int(floor(shift))
 
+# A scroll that starts on a button cancels the press but leaves the button
+# focused, outlined in gold as if it had been chosen. Keyboard focus, which
+# never drags, is left alone.
+func _input(event: InputEvent) -> void:
+	if not event is InputEventScreenDrag: return
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused is BaseButton and not (focused as BaseButton).is_pressed(): focused.release_focus()
+
 func _notification(what: int) -> void:
 	if not is_node_ready():
 		return
@@ -503,12 +511,13 @@ func home() -> void:
 		rabbit.tooltip_text = familiar.name if custom_id.is_empty() else atelier_view.title(atelier.design(custom_id))
 		if custom_id.is_empty() and companions.content(id):
 			# Something they love is placed: a quiet heart, nothing to maintain.
-			var heart := MoonUI.label("♥", 20, Color("e7a3c0"))
+			var heart := MoonUI.heart(18)
 			heart.name = "Content_" + id
-			heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			heart.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 			heart.offset_left = -26
-			heart.offset_top = 2
+			heart.offset_right = -8
+			heart.offset_top = 8
+			heart.offset_bottom = 26
 			rabbit.add_child(heart)
 		room.add_child(rabbit)
 		if not state.value.settings.reduced_motion:

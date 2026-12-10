@@ -3,7 +3,8 @@ extends RefCounted
 
 # Saves one Keeper portrait as an ordinary picture, only when the player asks.
 # No permission, plugin or network: since Android 11 an app may create its own
-# picture in Pictures or Download. Anything that refuses (an older phone, a
+# file in Download. (Pictures is refused there: Godot registers the new file
+# without saying it is an image, and Android only takes images in Pictures.) Anything that refuses (an older phone, a
 # full one) is reported kindly and leaves nothing half-written behind.
 
 const SIZE := Vector2i(1024, 1280)
@@ -14,6 +15,7 @@ static var trial: Array = []
 
 static func places() -> Array:
 	if not trial.is_empty(): return trial
+	if OS.get_name() == "Android": return [[OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), "Downloads"]]
 	return [
 		[OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), "Pictures"],
 		[OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), "Downloads"],
@@ -67,6 +69,16 @@ static func write(picture: Image, name: String) -> Dictionary:
 		file.store_buffer(bytes)
 		file.close()
 		if FileAccess.get_file_as_bytes(path) == bytes:
+			announce(path)
 			return {"ok": true, "path": path, "place": place[1], "message": "Saved to %s." % place[1]}
 		DirAccess.remove_absolute(path)
 	return {"ok": false, "message": "This phone did not allow a picture to be saved. Your Keeper is safe here."}
+
+# Asks Android to list the new picture, so a gallery shows it. Without this the
+# file is there but only a file manager finds it. Failing changes nothing.
+static func announce(path: String) -> void:
+	if not Engine.has_singleton("AndroidRuntime"): return
+	var context: Variant = Engine.get_singleton("AndroidRuntime").getApplicationContext()
+	var scanner: Variant = JavaClassWrapper.wrap("android.media.MediaScannerConnection")
+	if context == null or scanner == null: return
+	scanner.scanFile(context, PackedStringArray([path]), PackedStringArray(["image/png"]), null)

@@ -157,7 +157,7 @@ func preview_lights(selected: String) -> void:
 	name_line.name = "LightShowing"
 	box.add_child(name_line)
 	var lovers := light_lovers(selected)
-	if not lovers.is_empty(): box.add_child(MoonUI.label("♥ " + MoonUI.names(Array(lovers)) + (" loves" if lovers.size() == 1 else " love") + " this light.", 17, Color("e7a3c0")))
+	if not lovers.is_empty(): box.add_child(MoonUI.heart_line(MoonUI.names(Array(lovers)) + (" loves" if lovers.size() == 1 else " love") + " this light.", 17))
 	var lights := HFlowContainer.new()
 	box.add_child(lights)
 	for other in domain.data.atmospheres:
@@ -202,8 +202,8 @@ func open_nook(slot_id: String, selected: String) -> void:
 	if not selected.is_empty():
 		var fans := admirers(selected)
 		if not fans.is_empty():
-			var loved := MoonUI.label("♥ A favourite of " + MoonUI.names(Array(fans)) + ".", 17, Color("e7a3c0"))
-			loved.name = "NookAdmirers"
+			var loved := MoonUI.heart_line("A favourite of " + MoonUI.names(Array(fans)) + ".", 17)
+			loved.get_child(1).name = "NookAdmirers"
 			box.add_child(loved)
 	var options := fits(slot)
 	if options.is_empty():

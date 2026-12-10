@@ -87,6 +87,9 @@ func check_drag(target: Control, message: String, scroller: ScrollContainer = nu
 	check(app.state.value == before,message+" does not trigger a gameplay action")
 	check(app.overlay == overlay_before,message+" does not open/close a profile/dialog")
 	check(FileAccess.get_file_as_bytes(app.save_path) == bytes,message+" does not write the save")
+	# A switch that is on keeps its outline; releasing it could not be told from a held press.
+	if available > 0 and target is BaseButton and not (target as BaseButton).button_pressed:
+		check(not target.has_focus(),message+" is not left outlined as if chosen")
 
 func find_button(node: Node) -> Button:
 	for child in node.get_children():

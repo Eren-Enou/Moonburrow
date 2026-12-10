@@ -72,6 +72,28 @@ static func label(text: String, size: int = 19, color: Color = IVORY) -> Label:
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return node
 
+# A small pink heart. Drawn rather than typed: no bundled font has one, and
+# Android fills in a bright red emoji.
+static func heart(across: float) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = texture("res://assets/ui/heart.svg")
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.custom_minimum_size = Vector2(across, across)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+# A line of text that begins with a heart.
+static func heart_line(text: String, size: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var mark := heart(size)
+	mark.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	mark.custom_minimum_size.y = roundi(size * 1.6)
+	row.add_child(mark)
+	row.add_child(label(text, size, Color("e7a3c0")))
+	return row
+
 static func button(text: String, action: Callable, enabled: bool = true) -> Button:
 	var node := Button.new()
 	# Let an ancestor ScrollContainer observe touch presses/drags. Godot
