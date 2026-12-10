@@ -235,9 +235,21 @@ func lift_above_keyboard(keyboard_top: float) -> void:
 # focused, outlined in gold as if it had been chosen. Keyboard focus, which
 # never drags, is left alone.
 func _input(event: InputEvent) -> void:
+	if finger_only and event is InputEventScreenTouch and event.index == 0 and not event.pressed: pointer_away.call_deferred()
 	if not event is InputEventScreenDrag: return
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused is BaseButton and not (focused as BaseButton).is_pressed(): focused.release_focus()
+
+# The pointer leaves the screen with the finger. Left where a scroll ended,
+# it lit up whatever came to rest under it, as if that had been chosen.
+var finger_only := OS.has_feature("mobile")
+
+func pointer_away() -> void:
+	if not is_inside_tree(): return
+	var away := InputEventMouseMotion.new()
+	away.position = Vector2(-4096, -4096)
+	away.global_position = away.position
+	get_viewport().push_input(away)
 
 func _exit_tree() -> void:
 	MoonUI.let_go()

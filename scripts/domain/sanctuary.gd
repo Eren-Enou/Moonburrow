@@ -76,12 +76,17 @@ func arrangements() -> Array:
 func kept_light(item: Dictionary) -> Dictionary:
 	return atmosphere(item.atmosphere if available(str(item.atmosphere)) else data.default)
 
-# Which kept arrangement the room is in now, or -1.
-func matching_arrangement() -> int:
+# Which kept arrangement the room is in now, or -1. One that names the very
+# portraits on the wall comes first; one kept without any says nothing about
+# them, and still fits unless it has to fit `exactly`.
+func matching_arrangement(exactly: bool = false) -> int:
 	var kept := arrangements()
+	var nearly := -1
 	for index in kept.size():
-		if kept[index].placements == state.value.placements and kept_light(kept[index]).id == current().id and (not kept[index].has("portraits") or kept[index].portraits == hanging()): return index
-	return -1
+		if kept[index].placements != state.value.placements or kept_light(kept[index]).id != current().id: continue
+		if kept[index].get("portraits", {}) == hanging(): return index
+		if nearly == -1 and not kept[index].has("portraits"): nearly = index
+	return -1 if exactly else nearly
 
 # Whose portraits hang where now. An arrangement remembers them too, so a
 # room can be kept together with the person it was arranged for.
@@ -96,7 +101,7 @@ func keep_arrangement(title: String) -> Dictionary:
 	if title.is_empty(): return {"ok": false, "message": "It needs a name, even a small one."}
 	if arrangements().size() >= MAX_ARRANGEMENTS: return {"ok": false, "message": "Let one go to make room for another."}
 	if state.value.placements.is_empty(): return {"ok": false, "message": "Put something out first."}
-	if matching_arrangement() != -1: return {"ok": false, "message": "The room is already kept just like this."}
+	if matching_arrangement(true) != -1: return {"ok": false, "message": "The room is already kept just like this."}
 	if not state.value.has("arrangements"): state.value["arrangements"] = []
 	var item := {"name": title, "placements": state.value.placements.duplicate(), "atmosphere": str(current().id)}
 	if not hanging().is_empty(): item["portraits"] = hanging().duplicate()

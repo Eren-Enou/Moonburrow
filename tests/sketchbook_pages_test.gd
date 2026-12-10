@@ -172,6 +172,10 @@ func run() -> void:
 	check(app.sanctuary.keep_arrangement("Bare wall").ok and not app.state.value.arrangements[0].has("portraits"), "A room without a portrait says nothing about one")
 	app.atelier.hang_portrait(second, frame)
 	check(app.sanctuary.matching_arrangement() == 0, "Hanging one does not make it another room")
+	check(app.sanctuary.matching_arrangement(true) == -1, "But it has not been kept with them")
+	check(app.sanctuary.keep_arrangement("The same, with Birch").ok and app.sanctuary.matching_arrangement() == 1, "So it can be, and then that is the room")
+	check(not app.sanctuary.keep_arrangement("Once more").ok and app.store.valid(app.state.value), "Once")
+	app.sanctuary.remove_arrangement(1)
 	app.state.value.atmosphere = "candlelit"
 	check(app.sanctuary.keep_arrangement("Birch's room").ok and app.state.value.arrangements[1].portraits == {frame: second}, "Kept with Birch")
 	app.atelier.hang_portrait(third, frame)

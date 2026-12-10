@@ -37,6 +37,7 @@ func tell(id: String, which: int) -> int:
 	var steps := 0
 	while steps < 80 and is_instance_valid(app.overlay):
 		steps += 1
+		if not buttons("TellingOnward_").is_empty(): check(app.overlay.find_child("TaleLine", true, false) != null, id + ": no page is left without a word")
 		if not buttons("TellingKeep_").is_empty() or app.tales_view.tellings[id].ended: return steps
 		var moved := false
 		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "TaleAnswer_", "TaleOption_"]:

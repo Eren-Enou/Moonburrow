@@ -52,7 +52,9 @@ func faces(parent: Control, shelf: MoonKeeperShelf, ids: Array, across: int, nod
 		opener.tooltip_text = keeper_view().title(record)
 		var frame := MoonUI.tile_style(Color("493b58") if chosen else Color.TRANSPARENT, MoonUI.GOLD if chosen else Color.TRANSPARENT)
 		framed(tile, opener, frame)
-		shelf.add(opener, width * 1.25 - 8.0, keeper_view().portrait.bind(record.appearance, width * 1.25 - 8.0, "PageFace_" + str(id)))
+		# A little less than the tile, so the page's edge does not cut the frame.
+		var height := width * 1.25 - 14.0
+		shelf.add(opener, height, keeper_view().portrait.bind(record.appearance, height, "PageFace_" + str(id)))
 		tile.add_child(keeper_view().caption(("✓ " if chosen else "") + keeper_view().title(record), width, 15, MoonUI.GOLD if chosen else MoonUI.IVORY))
 	return grid
 

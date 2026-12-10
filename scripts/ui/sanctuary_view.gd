@@ -178,6 +178,10 @@ func nook_buttons(room: Control) -> void:
 		var edge := MoonUI.style(Color(MoonUI.INK, 0.35) if placed.is_empty() else Color.TRANSPARENT, Color(MoonUI.GOLD, 0.7 if placed.is_empty() else 0.35), 14)
 		edge.set_content_margin_all(2)
 		for state in ["normal", "disabled"]: nook.add_theme_stylebox_override(state, edge)
+		# Never filled in: the largest lies over the whole window.
+		var touched := edge.duplicate() as StyleBoxFlat
+		touched.border_color = MoonUI.GOLD
+		for state in ["hover", "pressed"]: nook.add_theme_stylebox_override(state, touched)
 		nook.set_meta("room_position", Vector2(float(slot.position[0]), float(slot.position[1])))
 		# An empty nook is a small mark; a treasure is as large as it looks.
 		var across := Vector2(float(slot.size[0]), float(slot.size[1]))
@@ -221,9 +225,11 @@ func arrangements() -> void:
 		tools.add_child(chip("Rename", "RenameArrangement_%d" % index, rename_arrangement.bind(index), false))
 		tools.add_child(chip("Let go", "RemoveArrangement_%d" % index, remove_arrangement.bind(index), false))
 	var room_left: bool = kept.size() < MoonSanctuary.MAX_ARRANGEMENTS
-	var keep := small("Keep this arrangement", "KeepArrangement", keep_arrangement, app.store.writable and same == -1 and room_left and not app.state.value.placements.is_empty())
+	var exactly := domain.matching_arrangement(true) != -1
+	var keep := small("Keep this arrangement", "KeepArrangement", keep_arrangement, app.store.writable and not exactly and room_left and not app.state.value.placements.is_empty())
 	box.add_child(keep)
-	if same != -1: box.add_child(MoonUI.label("The room is just as you kept it in “%s”." % kept[same].name, 16, Color("bfb0cc")))
+	if same != -1 and not exactly: box.add_child(MoonUI.label("“%s” says nothing about the wall. Keep the room again to remember who hangs there too." % kept[same].name, 16, Color("bfb0cc")))
+	elif same != -1: box.add_child(MoonUI.label("The room is just as you kept it in “%s”." % kept[same].name, 16, Color("bfb0cc")))
 	elif not room_left: box.add_child(MoonUI.label("Let one go to make room for another.", 16, Color("bfb0cc")))
 
 func keep_arrangement() -> void:

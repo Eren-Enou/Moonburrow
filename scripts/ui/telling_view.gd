@@ -61,6 +61,10 @@ func show_result(id: String, result: Dictionary) -> void:
 	app.audio.play_cue(str(result.get("cue", "page")))
 	var item := domain.tale(id)
 	if not result.get("finished", false):
+		# A part that ends without a word goes straight on to the next.
+		if result.lines.is_empty():
+			open(id)
+			return
 		var box := scene(item, "Leave it there")
 		lines(box, result.lines)
 		add_button(box, "Carry on", open.bind(id), "TellingOnward_" + id)

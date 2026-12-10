@@ -202,6 +202,8 @@ func screens() -> void:
 	view.leave("Home")
 	for index in 7: app.atelier.save_keeper("", "Keeper %d" % (index + 3), "", view.surprised(app.atelier.keepers.default_appearance()))
 	await shot("keeper_library", func() -> void: app.show_page("Atelier"))
+	await shot("keeper_library_details", func() -> void: view.show_library("details"))
+	view.library_mode = ""
 	# Every place in the sketchbook taken, and all of them asked to a party.
 	var few: Array = app.state.value.atelier.keeper_designs.duplicate(true)
 	var active: Dictionary = app.tales.record().active.duplicate(true)

@@ -230,6 +230,25 @@ func run() -> void:
 		if "--legacy-stop" in OS.get_cmdline_user_args(): toggle.mouse_filter = Control.MOUSE_FILTER_STOP
 		await check_drag(toggle,"settings toggle %s" % dimensions,toggle.get_parent().get_parent() as ScrollContainer)
 	await through_checks()
+	# On a touchscreen nothing stays lit where the finger left the page.
+	for finger in [false, true]:
+		await reset_page("Decor")
+		app.finger_only = finger
+		app.state.value.owned_decor = app.catalog.section("decorations").map(func(entry: Dictionary) -> String: return str(entry.id))
+		app.show_page("Decor", true)
+		await settle()
+		# Ends where the largest nook comes to rest, at the foot of the page.
+		var nook := app.find_child("Nook_wall", true, false) as Control
+		var bar: VScrollBar = app.scroll.get_v_scroll_bar()
+		var rest: Vector2 = nook.get_global_rect().get_center() - Vector2(0, bar.max_value - bar.page)
+		rest.y = clampf(rest.y, app.scroll.global_position.y + 8, 900)
+		var before: int = app.scroll.scroll_vertical
+		var start := Vector2(rest.x, app.scroll.get_global_rect().end.y - 10)
+		await swipe(start, rest - start)
+		await settle()
+		check(app.scroll.scroll_vertical > before, "The page moved under the finger")
+		var lit := app.find_children("*", "BaseButton", true, false).filter(func(node: BaseButton) -> bool: return node.is_hovered())
+		check(lit.is_empty() == finger, "Nothing is lit after the finger has gone" if finger else "With a mouse, what lies under it is lit")
 	print("TOUCH SCROLL: %d checks; %d failures; four sizes, buttons/art/room/familiars/toggles, no accidental actions, ordinary jitter taps" % [checks,failures])
 	app.audio.stop_all()
 	await create_timer(.15).timeout

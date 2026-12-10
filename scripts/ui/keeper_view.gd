@@ -195,6 +195,8 @@ func library(parent: Node) -> void:
 		var opener := MoonUI.button("", view.bind(str(record.id)))
 		opener.name = "KeeperThumbOpen_" + record.id
 		opener.flat = true
+		# As wide as the picture; the words have the rest of the row.
+		opener.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		shelf.add(opener, 160, portrait.bind(record.appearance, 160, "KeeperThumb_" + str(record.id)))
 		row.add_child(opener)
@@ -443,6 +445,9 @@ func unhang(id: String) -> void:
 
 func editor() -> void:
 	var appearance: Dictionary = draft.value.appearance
+	# No friend or treasure is drawn here, and the Keepers' own layers need
+	# the room: on the Moto G the editor had grown past 320 MiB.
+	MoonUI.let_go()
 	thumbs.begin()
 	# The live preview is pinned in the action bar so it stays visible while
 	# options scroll, like a portrait maker's fixed canvas.
