@@ -33,6 +33,10 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-37.apk | 80,095,130 | 72f3aec2279f908e064f80083453fe175c8f7b29dde269fc7c66a07b7e88a1c5 |
 | build/release-qa/moonburrow-0.3.0-playtest-38.apk | 80,095,130 | b225aecc16bb7008ce86d8249b8532e46b19d44915de4834f2d9cf4d76a4f2c3 |
 | build/release-qa/moonburrow-0.3.0-playtest-39.apk | 80,111,681 | 68a44c26def762996cb33919ec9344bc88efa76e4d41b94371006f4b764fabaf |
+| build/release-qa/moonburrow-0.3.0-playtest-40.apk | 80,181,722 | 559ca9b4ea37d95e85c0e4188dac94f315bf41e06dc6c9affa74ab932905ed38 |
+| build/release-qa/moonburrow-0.3.0-playtest-41.apk | 80,830,240 | 1cebc98bd78d3765e9a9504445453b5f191f53d39f63b17e0103016a8760cb01 |
+
+**Playtest 41** is from source `991022c` (game files as in `b80f69c`): all of the December 10 gameplay polish. The full suite passed on exactly these files, and the preflight passed at all three stages (source, stage, APK) with nothing waived. Permanent certificate. **Built, not installed:** the phone was off the network. Playtest 40 was a measuring build and need not be installed.
 
 **Playtest 39** is from source `0eb72b2` (the Keeper editor prepared for painted art; today's Pilot v1 art). Permanent certificate; installed as a same-key update with the main save byte-equal and the QA app unchanged. Results: ANDROID_QA.md.
 

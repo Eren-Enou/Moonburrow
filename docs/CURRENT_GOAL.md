@@ -112,8 +112,12 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - [ ] Phone verification and the presentation review at real size (playtest 33, then 35; layouts already measured on the host; the phone was unreachable; steps in AGENT_HANDOFF.md).
 - [ ] **Primary visual target: Samsung Galaxy S26 Ultra** (confirmed Dec 9; the Moto G stays the compatibility and performance target). Reviewed on the host; the six adjustments were approved and made (`07d0091`): S26_ULTRA_REVIEW.md. Checked on the Moto G (ANDROID_QA.md, Playtest 38); not yet seen on an S26 Ultra.
 - [ ] **Button's table art** (ChatGPT makes it): questionnaire answered in docs/tales/BUTTON_ART_ANSWERS.md; waiting for a flattened composition for the developer to approve, then layers.
+- [x] **Comprehensive gameplay polish, living community and release readiness** (ninth /goal, Dec 10; commits up to `991022c`). Report: GAMEPLAY_POLISH_REPORT.md.
+  - Player experience, friends who live together, arrangements, the Atelier over a long evening, Memories, the tale framework, sound and touch, progression, saves, speed, build preflight, gift delivery.
+  - Full suite passed; Playtest 41 built.
+  - [ ] Phone: install, walk and measure Playtest 41 (AGENT_HANDOFF.md). The phone was off the network.
 - [ ] **Next:**
-  - a human playtest with playtest 35, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 32);
+  - a human playtest with playtest 41, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 39);
   - the portable signing backup (developer);
   - Codex paints the 12 missing IDs, or the developer approves per-ID retirement with a migration (ART_COORDINATION.md);
   - approval of painted makeup styles, and whether any are earned (free by default);

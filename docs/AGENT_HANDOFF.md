@@ -1,6 +1,26 @@
 # Agent handoff — Moonburrow
 
-## Atelier editor prepared and checked on the Moto G; package brief with Codex — December 9, 2026, late (latest)
+## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026 (latest)
+
+**Done:** all the milestones of the December 10 goal, except everything that needs a phone. What changed, the evidence and the open decisions: GAMEPLAY_POLISH_REPORT.md. Playtest 41 is built from `991022c` with the full suite and the preflight passed (BUILD_VERIFICATION.md).
+
+**New rules of the house**
+- A build needs a full pass of `tools/run_checks.ps1` on exactly its files; `tools/preflight.py` checks. Nothing else may run Godot tests meanwhile (shared `user://`).
+- What saves rely on is listed in `content/shipped_ledger.txt`. After adding content: `tests/content_ledger_test.gd -- --update`. It never forgets an entry.
+- After changing a place's painting: `tools/small_scenes.gd`, import, add to Git.
+- Codex's package: `python tools/preflight.py package ../Moonburrow-Art` reads it and installs nothing.
+
+**On the phone, when it is back** (about an hour; playtest app only)
+1. Install 41 over 39 as an update. The tool checks that the main save and the QA app are untouched.
+2. ANDROID_BENCHMARK.md from the start. Compare with Playtest 39: Home 217–220 MiB, sketchbook 264, editor 268–283, worst frame 34 ms. **Home may be higher:** small pictures are now held between pages (`MoonUI.KEPT_SIZE`). If the total passes about 320 MiB, hold fewer.
+3. Walk Fresh to the first friend (the wish first; Handful and Store ✦ afterwards), and Established: an arrangement kept and compared, Surprise me and Compare, a memory, Hex's cauldron.
+4. The keyboard in a dialog (naming an arrangement; renaming an outfit).
+5. Home for 20 s and back; then have Android close the game mid-sketch and reopen.
+6. Record in ANDROID_QA.md, then point PLAYTEST_GUIDE.md at 41.
+
+**Still not authorized:** merging the art branch, the live portrait switch, publishing anything, the gift release itself.
+
+## Atelier editor prepared and checked on the Moto G; package brief with Codex — December 9, 2026, late
 
 **Decided:** the developer approved all eight audit recommendations (DECISIONS.md).
 

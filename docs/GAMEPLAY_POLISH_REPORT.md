@@ -236,3 +236,52 @@ proposes one. `tools/gift_package.py` makes a draft on this computer: a page
 that says how to install it, an A6 postcard with a QR code, and a private
 archive to keep. Nothing was published, no name is in Git, and the QR code has
 not been tried with a real camera.
+
+## 13. The candidate: Playtest 41
+
+Built from `991022c`, signed with the permanent identity (BUILD_VERIFICATION.md).
+It is a playtest candidate, not a release.
+
+| Evidence | Result |
+|---|---|
+| Full suite (`tools/run_checks.ps1`) on exactly these files | Passed; no engine error in the log |
+| Preflight: source, stage, finished APK | 0 problems, nothing waived |
+| Journeys played by machine, headless | 39 random lives to the very end; the greedy newcomer; a creator-first start; three older saves carried forward; each tale start to finish; an evening of 970 actions |
+| Screens looked at (desktop simulation) | Moto G and S26 Ultra sizes, before and after |
+| **On a phone** | **Nothing yet.** The phone was off the network; Playtest 39 is still installed there |
+| **By a person** | **Nothing.** No claim is made that it is enjoyable |
+
+### What is still missing
+
+- **On the phone:** install 41, walk it, and measure (AGENT_HANDOFF.md, "On the
+  phone, when it is back").
+- **Artwork:** Codex's painted Atelier (about December 14; until then simple
+  stand-in portraits), Button's table, and two secret finds. The Wanderings paintings
+  are in, not yet approved.
+- **Words:** Morel, Wisp, Selene, Cinder and Nyx have no tale; the framework is
+  ready for them. The proposals for Hex and Velvet wait.
+- **Defects known:** none that stops play. Small ones are in KNOWN_ISSUES.md.
+
+### Decisions for the developer
+
+1. **Back up the signing key** to separate media. Without it, one lost computer
+   means no update can ever reach the gift.
+2. How the gift is handed over: in person, or a page, and where
+   (GIFT_DELIVERY.md).
+3. The version it ships as. Proposed: 1.0.0, code 100.
+4. Whether to register as an Android developer (free, limited) before updates
+   in 2027.
+5. Trying one installation on a real Galaxy before Christmas.
+6. Approval of the Wanderings paintings and of Button's table composition.
+7. Whether the five other tales are still wanted before the December 20 freeze.
+8. Progression proposals P1, P2 and P5.
+
+### What people should be asked first
+
+1. Does a new player follow the first wish without help?
+2. Is the gathering for the seventh and eighth friend slow, or restful?
+3. Do they keep making Keepers after the first?
+4. Do the friends' conversations feel alive, or repeat too soon?
+5. Sound and vibration on a real phone: what do they turn off?
+
+The full list is in PLAYTEST_GUIDE.md.
