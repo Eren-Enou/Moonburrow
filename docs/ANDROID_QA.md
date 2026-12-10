@@ -1,5 +1,33 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 10 — Playtest 42 on Moto G: pages, looks, rooms, a tale told again
+
+**Build:** 42 (source `e508d1d`, SHA-256 `476b878c…b75a0c`), same-key update over 39; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/42` (ignored). The phone was charging throughout.
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance.** On Established, one Keeper (Juniper), an unnamed Keeper, a page, a look and a kept room were added, and a portrait hung. Restart both sanctuaries from the chooser before a human session.
+
+| Area | Result |
+|---|---|
+| Established opened as it was left on 39 | **Pass** |
+| Cold start to the chooser | 391 to 482 ms, three tries |
+| Pages & ideas | **Pass.** A page begun from an idea; two Keepers brought in; a third drawn for it and found there |
+| Looks | **Pass** for keeping one. Changing between several was not tried |
+| Keyboard | **Pass** for a Keeper's name and, in a dialog, a page's heading: the field and its button stay in sight. Tapping the old heading selects it |
+| Put away 20 s; force-stopped from a page | **Pass.** The page was still open after the first; everything was there after the second |
+| Sitting with Nyx | **Pass.** 84 to 87 frames a second over 90 s, memory level |
+| Button's tale, begun to end, force-stopped at Part 3 | **Pass.** It went on from Part 3 |
+| Tell it again | **Pass.** Other answers; left at the table and taken up there with the same cloth; the first memory is unchanged. **One page without words, fixed after 42** |
+| A room kept, then a portrait hung | **Fail, fixed after 42.** The game said the room was already kept, so it could not be kept with the portrait |
+| A swipe that ends on the room in Decor | **Fail, fixed after 42.** The nook under the finger stayed lit, a plum box over the window |
+| Details in the sketchbook | **Fail, fixed after 42.** The Keeper's name stood far to the right |
+| Gold frame around a chosen Keeper | Cut at the left edge; **fixed after 42** |
+| Smoothness | Editor taps: worst frame 22 to 56 ms, 95% within 11.3 ms |
+| **Memory (PSS, MiB, single samples)** | Home 231, after five rounds of the pages 248 and level; sketchbook 277; **editor 293 to 320, and 345 to 348 with Surprise me open**. Over the 320 set as a limit: friends and treasures were held in memory there too. **After 42 the editor lets go of them; measure again** |
+| Warmth | 26.7 °C before, 39.0 °C after about an hour of tests while charging |
+| Log | No errors |
+
+**Not done on 42:** the Fresh sanctuary; more than 12 outfits on the rail; several looks; two tales at once; leaving while a picture is saved; the ten-times catalogue; the 15-minute idle.
+
 ## December 9, late — the prepared Keeper editor on Moto G (playtest 39)
 
 **Build:** 39 (source `0eb72b2`, SHA-256 `68a44c26…64fabaf`), **installed now**. Permanent certificate, same-key update; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/p39` (ignored) and `docs/art-review/atelier-audit/editor-phone-p39.png`.
