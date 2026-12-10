@@ -103,7 +103,7 @@ An early run listed 83 missing makeup files. That was an error in the app's chec
 
 ## Status at B3j (`47359be`), December 9
 
-ATELIER_INTEGRATION_AUDIT.md is the full comparison. In short: the app's renderer reproduces B3j's four curated portraits, but **an integration-ready package does not exist yet**. The request to Codex is in section 7 of that document. **It waits for the developer's decisions (section 6); do not start it before then.**
+ATELIER_INTEGRATION_AUDIT.md is the full comparison. In short: the app's renderer reproduces B3j's four curated portraits, but **an integration-ready package does not exist yet**. **The developer approved all eight recommendations on December 9. Codex's next task is [CODEX_ATELIER_PACKAGE_BRIEF.md](CODEX_ATELIER_PACKAGE_BRIEF.md).** It supersedes the open items below on the 12 missing IDs, proportions and the four heads.
 
 B3j's makeup orders (69.2, 69.4, 69.6) replace the 71.5 to 73 orders mentioned below, and must be used with B3j's masks.
 

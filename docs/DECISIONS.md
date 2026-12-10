@@ -240,3 +240,18 @@ BuildQA separates fresh import from export after a host access violation during 
 The developer reviewed the protected baseline, 0.1.13 results and seven expanded plans, approving their general architecture and sequence. Proceed with the complete connected Atelier slice after agent-independent infrastructure. Content counts are conservative initial targets, not hard ceilings; validated creative value/quality/save compatibility/schedule govern autonomous growth. The cockatiel actual art/animations/introduction and final release acceptance remain separate approvals.
 
 Codex and Claude Code will alternate on the same project. CLAUDE.md, CURRENT_GOAL.md and AGENT_HANDOFF.md provide conversation-independent resumption. A per-computer OS file lock plus scoped command capability prevents simultaneous automated ADB/build work; stale metadata/PIDs are not authority. Keep one writer/device controller and release only after a validated pushed checkpoint. Recommend reviewed baseline/preparation/handoff consolidation into main when authorized, then the complete validated/creatively reviewed slice; do not merge unfinished schema/editor work or resume from stale main.
+
+
+## 2026-12-09 — Painted Atelier package approved as the integration candidate
+
+The developer accepted all eight recommendations of ATELIER_INTEGRATION_AUDIT.md:
+1. B3j's faces, hair and makeup are the integration candidate. Final art approval follows a phone review.
+2. Superseded duplicates stay on the art branch, out of the package.
+3. Of the 12 shipped pieces without a painting, five are painted (`celestial_drape`, `mosswild_collar`, `back_prism`, `ears_elf`, `mouth_fangs`) and seven retired (`front_swept`, `front_short`, `fringe_wisps`, `fringe_curl`, `star_marks`, `crescent_piercing` draw nothing; `nose_angular` draws `nose_soft`).
+4. A playtest may use the old versions of unpainted pieces. The live switch may not.
+5. Larger is the default proportion; Balanced and Current stay selectable.
+6. All four face shapes stay, to be judged on the phone.
+7. The sanctuary painting becomes `back_sanctuary`; `back_moss` is repainted as Woodland dusk (a sixth piece to paint).
+8. The limit stays 40 MiB of layers for one Keeper, counting the imported picture size rather than the source size.
+
+Retired pieces keep their IDs in the catalogue, hidden from the menus, so every save still loads. Consequence: no save version bump; KEEPER_ID_MIGRATION_PLAN.md is superseded. The live catalogue is unchanged until the switch is approved separately.

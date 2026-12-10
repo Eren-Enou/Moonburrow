@@ -203,21 +203,11 @@ Milestones 1 and 2 can run together. To meet the December 20 freeze, milestone 1
 | 7 | `back_moss` becomes the candlelit sanctuary? | Give the sanctuary a new ID and repaint Woodland dusk. If that is too much art now, accept the change |
 | 8 | Memory limit | Keep 40 MiB but count the real imported size, confirmed on the phone |
 
-Nothing further starts until these are reviewed.
+**Approved, December 9, 2026:** the developer accepted all eight recommendations. Recorded in DECISIONS.md. Keeping both backdrops (decision 7) adds a sixth piece to paint, Woodland dusk.
 
-## 7. Request to Codex, once the decisions are made
+## 7. Request to Codex
 
-**An integration-ready package is missing.** B3j has a catalogue, a manifest and a makeup library, but they contain review-only fields and older attempts. Needed:
-
-1. One `catalog.json` with only the approved pieces and the makeup library included.
-2. Skin-following shading baked into ordinary `ramp` layers on the `skin` channel. Remove `adaptive_art`, `review_skin_aware`, `eye_variants`, `opacity_control` and the four makeup prototype slots and colours.
-3. Exactly the seven existing colour channels, all 20 existing palettes, and unchanged IDs.
-4. Distinct orders for layers that can overlap: hairstyle front and side lock (both 100), their contact layers (98), and glasses, earrings, necklace and choker (95).
-5. Import settings kept exact for the 48 dye masks (`detect_3d/compress_to=0`).
-6. A manifest listing every shipped file with its hash and approval state, and nothing else.
-7. Player-facing names for every piece.
-8. The five missing pieces under their existing IDs.
-9. The jaw gap and blush mark corrected, or noted as intended.
+Released as [CODEX_ATELIER_PACKAGE_BRIEF.md](CODEX_ATELIER_PACKAGE_BRIEF.md).
 
 ## How this was checked
 

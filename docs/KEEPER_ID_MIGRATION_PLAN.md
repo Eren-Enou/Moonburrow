@@ -1,6 +1,6 @@
 # Plan: retiring Keeper part IDs that the painted art does not cover
 
-**Status: plan only, December 9, 2026.** Nothing here is implemented.
+**Superseded, December 9, 2026.** The developer approved retiring seven pieces by keeping their IDs hidden (`retired_to`), which needs no save migration. See DECISIONS.md. Kept for history; nothing here is implemented.
 
 This needs developer approval of:
 - **each mapping** (§3);
