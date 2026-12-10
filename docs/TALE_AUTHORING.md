@@ -291,6 +291,8 @@ New art must be imported once (`Godot … --headless --editor --quit --path .`).
 
 ## Writing and pacing
 
+Read the familiar's own file in [characters](characters/README.md) first, and [COMMUNITY](characters/COMMUNITY.md) for anyone who drops in.
+
 Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligation words ("needs", "must", "hurry"), and a familiar recognisable with the name covered.
 
 - **Three to five parts.** Each part asks for one kind of thing. Mix them: a find, a treasure, a treat, a Keeper, a choice. Two tales should not lean on the same activity.

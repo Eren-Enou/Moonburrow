@@ -70,6 +70,8 @@ Cosy and mysterious; gothic without being oppressive (lace, candles, moths, skul
 
 ## Familiar voices
 
+The full reference, with what is approved and what is not, is in [characters](characters/README.md); how they are with each other is in [COMMUNITY](characters/COMMUNITY.md).
+
 Each familiar must be recognisable without their name. Test a new line by covering the name.
 
 | Familiar | Voice | Notices | Never |
