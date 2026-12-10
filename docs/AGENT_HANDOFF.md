@@ -2,7 +2,9 @@
 
 ## Creative play beyond completion — December 10, 2026, midday (latest)
 
-**Done:** every milestone of the second December 10 goal, on the desktop only. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed. Playtest 41 is unchanged, and **older than this work**: build Playtest 42 (code 42) when the phone is back. The phone was not contacted.
+**Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
+
+**Phone, afternoon:** it is back, and Playtest 42 was installed over 39 with the developer's yes. The first things checked and six small faults are in ANDROID_QA.md. **Playtest 43 has the corrections; it is built and waits for a yes of its own.**
 
 **For whoever writes or paints next**
 - A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.
@@ -12,17 +14,15 @@
 
 **Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
 
-**On the phone, when it is back** (playtest app only). First the list under "Gameplay polish finished on the desktop" below, with 42 in place of 41. Then, on Established:
-1. Atelier: the names under the pictures can be read. Pages & ideas: begin a page from an idea, bring two Keepers in, draw someone for it, and find them there.
-2. Type a page's heading and a look's name with the real keyboard; the field stays visible.
-3. Keep three looks for one Keeper, turn through them, change into one, change back.
-4. Outfits: fill the rail past 12 and scroll it. Does it stay smooth, and how much memory (compare with 268 to 283 MiB in the editor)?
-5. Keep two rooms with different portraits; use one, then Undo.
-6. Memories: tell Button's tale again another way, leave half-way, come back, end it, and do not keep it. The first memory is unchanged and no treat is missing.
-7. Sit with a friend in a place and at home; change the light; leave the phone alone for two minutes. Warm? Dimmed as usual?
-8. Put the phone away in the middle of 1, 3 and 6, let Android close the game, and come back. (A telling left half-way is only held while the game is open; after that it begins again. Nothing else may be lost.)
-9. Save a Keeper as a picture and leave at once, then look in Downloads.
-10. Two tales begun at once, the phone put away between two sentences.
+**Still to do on the phone, with 43** (playtest app only)
+1. Memory again, first of all: the editor over all its tabs, then Surprise me (42: 293 to 320, then 348 MiB). Under 320 is the aim. If it is still over, look at the portraits that stay drawn behind a dialog.
+2. The six corrections: no lit nook after a swipe in Decor; a room kept again with its portrait, then the first one, then Undo; names in Details; the gold frame; a tale told again without an empty page.
+3. Fresh, to the first friend. Nothing of Fresh was looked at on 42.
+4. Three looks for one Keeper: turn through them, change into one, change back.
+5. The outfit rail past 12: smooth, and how much memory?
+6. Two tales begun at once, the phone put away between two sentences.
+7. Save a Keeper as a picture and leave at once, then look in Downloads.
+8. The ten-times catalogue and the 15-minute idle (ANDROID_BENCHMARK.md, steps 6 and 8). The phone reached 39 °C while charging; note it again.
 Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
 
 ## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026

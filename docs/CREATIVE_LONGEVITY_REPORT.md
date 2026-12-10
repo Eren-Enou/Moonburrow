@@ -2,9 +2,9 @@
 
 December 10, 2026 · `feat/keepers-atelier`, after Playtest 41 (`991022c`)
 
-Everything here was made and checked on the desktop. The phone was not
-available and was not touched; Playtest 41 is unchanged. **Nobody has played
-any of this yet**, so nothing below claims that it is enjoyable.
+Made and checked on the desktop, then walked through by machine on the Moto G
+as Playtest 42 the same afternoon (ANDROID_QA.md). **Nobody has played any of
+this yet**, so nothing below claims that it is enjoyable.
 
 ## 1. What a finished player can now do
 
@@ -139,16 +139,14 @@ on its own.
 | Full suite (`tools/run_checks.ps1`) on `6fd0071` | Passed, with no engine error in the log. The pass is stamped for exactly these files |
 | Long creative evenings | Section 2 |
 | The three tales, read by the checker | No errors, no warnings |
-| The two layer packages tried | The checker finds both known faults of the placeholder table |
+| The layered artwork check | Finds both known faults of the placeholder table |
 | Screens looked at | Desktop simulation at the Moto G's size, some at the S26 Ultra's |
-| On a phone | See ANDROID_QA.md, Playtest 42 |
+| On the Moto G, Playtest 42 | The new features work by touch and survive a forced close. Six small faults found and fixed. The Keeper editor used up to 348 MiB, over the limit of 320; mended, not yet measured again |
+| Full suite on `d682202`, with the fixes | Passed. Playtest 43 is built from it and not installed |
 | By a person | **Nothing** |
 
 ## 8. Still missing
 
-- **Phone:** everything above, on a real screen (AGENT_HANDOFF.md, "On the
-  phone, when it is back").
+- **Phone:** the rest of the list in AGENT_HANDOFF.md, with Playtest 43; memory first.
 - **People:** whether somebody who has finished everything wants to come back.
   No test here can say.
-- **Build:** these changes are newer than Playtest 41. A Playtest 42 can be
-  built when the phone is back.

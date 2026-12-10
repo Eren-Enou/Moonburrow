@@ -15,7 +15,7 @@ Automated runs show that everything is reachable. They cannot show whether it is
 
 ## Building and installing (agent or developer)
 
-Playtest code 38 is installed on the Moto G now (Dec 9). To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+Playtest code 42 is installed on the Moto G now (Dec 10); 43 is built. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
 
 ```powershell
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20
@@ -92,7 +92,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - **Speed**: any page or tap that makes them wait or tap twice?
 - **Friend seven and eight, and the shared treats**: the longest gathering (54 to 59 taps). Slow, or restful?
 
-**After Playtest 41** (needs Playtest 42; CREATIVE_LONGEVITY_REPORT.md)
+**After Playtest 41** (needs Playtest 42 or later; CREATIVE_LONGEVITY_REPORT.md)
 - **Pages & ideas**: does an idea start a Keeper, or feel like homework? (It must not.)
 - **Several looks for one Keeper**: do they find it, and is it different enough from an outfit?
 - **Tell it again, and sitting with a friend**: does anybody do either twice?
