@@ -32,6 +32,9 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-36.apk | 80,090,839 | 75b13209afb014e4d9672198ac6a16c3381a86b3cedac7abf5c82bc7ac244bbd |
 | build/release-qa/moonburrow-0.3.0-playtest-37.apk | 80,095,130 | 72f3aec2279f908e064f80083453fe175c8f7b29dde269fc7c66a07b7e88a1c5 |
 | build/release-qa/moonburrow-0.3.0-playtest-38.apk | 80,095,130 | b225aecc16bb7008ce86d8249b8532e46b19d44915de4834f2d9cf4d76a4f2c3 |
+| build/release-qa/moonburrow-0.3.0-playtest-39.apk | 80,111,681 | 68a44c26def762996cb33919ec9344bc88efa76e4d41b94371006f4b764fabaf |
+
+**Playtest 39** is from source `0eb72b2` (the Keeper editor prepared for painted art; today's Pilot v1 art). Permanent certificate; installed as a same-key update with the main save byte-equal and the QA app unchanged. Results: ANDROID_QA.md.
 
 **Playtest 33** is from source `daa573e` (Button's approved tale, Keepers in tales, Hex's cauldron). Permanent certificate; installed as a same-key update with the main save byte-equal and the QA app unchanged. Only its chooser has been seen. **Playtest 34** is from source `3fcad1e` (portrait export, the full tale rehearsal). Built with the same certificate; never installed. **Playtest 35** is from source `cc55915` (the host review fixes, below) and replaces 34. Same certificate; **not installed yet**. It happens to be the same size as 34; the changed scripts inside were confirmed to differ. **Playtest 36** is from source `07d0091` (the S26 Ultra adjustments) and replaces 35. **37** (`49ec3f3`) and **38** (`517932f`) fix what the phone showed (ANDROID_QA.md). Same certificate; each was installed as a same-key update with the main save byte-equal and the QA app unchanged. **38 is installed and is the one to playtest.**
 

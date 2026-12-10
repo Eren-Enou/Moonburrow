@@ -1,5 +1,27 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9, late — the prepared Keeper editor on Moto G (playtest 39)
+
+**Build:** 39 (source `0eb72b2`, SHA-256 `68a44c26…64fabaf`), **installed now**. Permanent certificate, same-key update; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/p39` (ignored) and `docs/art-review/atelier-audit/editor-phone-p39.png`.
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance. The art is still Pilot v1; painted art has not been on this phone.**
+
+| Area | Result |
+|---|---|
+| Picture choices | **Pass.** Hair, Face (Eyes, Mouth, Nose, Markings opened), Outfit, Extras and Backdrop show this Keeper wearing each piece. Brows and Ears were not opened |
+| **Time to fill** | **Pass.** First opening after a restart: two pictures in the first capture, every visible one in the second, begun about 0.4 s after the tap returned |
+| Scrolling from a picture | **Pass.** The page scrolls and nothing is chosen |
+| Choosing | **Pass.** The page keeps its place; preview and tick change; Undo restores |
+| Preview | **Pass.** Close up on Face, the whole portrait after a tap |
+| Surprise me (two tries) | **Pass.** Every picture follows the new Keeper |
+| **Interruption** | **Pass.** After a force-stop the sketch is offered back; Discard restores the saved Keeper |
+| Smoothness | Worst frame 34 ms opening the Hair, Face and Extras tabs and after scrolling; 95% within 11.3 ms |
+| **Memory (PSS, single samples)** | Home 217–220 MiB; Sketchbook 264; editor 268–283, level over two rounds of the tabs; Home again 258. About 14 MiB is the editor, 44 the first portrait. Above the earlier 235–265 MiB, so measure again with painted art |
+| Ten times the pieces (Large catalogue rehearsal) | **Pass.** Visible pictures within 0.4 s; worst frame 78 ms on a hair choice; up to 318 MiB |
+| Log | No errors |
+
+Established is as it was: every edit was discarded. Not checked: the "an Ember Truffle" wording; face shapes, proportions, shading and makeup, which appear only with painted art. `android_playtest.py burst X Y` (tap, then timed captures) is new and measures the fill.
+
 ## December 9, evening — S26 adjustments, Button's whole tale, saved pictures on Moto G (playtest 33, 36–38)
 
 **Builds:** 33 was already installed; 36 (source `07d0091`), 37 (`49ec3f3`) and **38 (`517932f`, SHA-256 `b225aecc…4f2c3`), installed now**. Permanent certificate, same-key updates; the tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p33`, `p36`–`p38` (ignored); three table captures are in `docs/art-review/button-table-phone-*.png`.

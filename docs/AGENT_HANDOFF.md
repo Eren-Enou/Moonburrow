@@ -1,6 +1,6 @@
 # Agent handoff — Moonburrow
 
-## Atelier editor prepared; package brief with Codex — December 9, 2026, late (latest)
+## Atelier editor prepared and checked on the Moto G; package brief with Codex — December 9, 2026, late (latest)
 
 **Decided:** the developer approved all eight audit recommendations (DECISIONS.md).
 
@@ -8,7 +8,9 @@
 
 **Done here (milestone 2):** picture choices, one facial feature at a time, closer preview, face-shape and proportion pickers, a better "Surprise me", retired pieces, stable drawing order, and C9 at imported size. New test: `keeper_editor_test` (56). The full `run_checks.ps1` passed. Fields: KEEPER_ART_INTEGRATION.md §7a.
 
-**Evidence:** a trial package in the brief's format (old versions of the five unpainted pieces) passed all ten acceptance checks in a throwaway copy: 32.0 MiB for the worst look, five test saves. Reviewed on a hidden desktop at Moto G and S26 Ultra sizes. **The new editor has not been on a phone.** Check there: how fast the pictures fill in, memory in the Hair tab, and scrolling over the pictures.
+**Evidence:** a trial package in the brief's format (old versions of the five unpainted pieces) passed all ten acceptance checks in a throwaway copy: 32.0 MiB for the worst look, five test saves. Reviewed on a hidden desktop at Moto G and S26 Ultra sizes. 
+
+**Phone: checked with today's art.** Playtest 39 (`0eb72b2`) is installed, the app stopped, Established unchanged. The pictures fill in about 0.4 s, swipes from a picture scroll, and memory levels off at 268–283 MiB (ANDROID_QA.md). Painted layers are larger and more numerous, so repeat the memory and fill checks in milestone 3.
 
 **Next, when the package arrives (milestone 3):** KEEPER_ART_INTEGRATION.md §8, playtest app only. The live switch needs separate approval.
 
@@ -30,7 +32,7 @@
 
 The full `run_checks.ps1` passed at 517932f's content (screen_fit_test 22, touch_scroll_test 355, tale_expression_test 154).
 
-**Phone: checked.** Playtest 38 is installed on the Moto G and is the one for a human playtest. Every item of the phone list in the checkpoint below is done, except opening a saved picture in a gallery app and Button's afterwords. Restart Fresh and Established from the chooser before a human session.
+**Phone: checked.** Playtest 38 was installed on the Moto G (39 since). Every item of the phone list in the checkpoint below is done, except opening a saved picture in a gallery app and Button's afterwords. Restart Fresh and Established from the chooser before a human session.
 
 **Button's table art:** BUTTON_ART_ANSWERS.md answers the developer's questionnaire for ChatGPT, who will make the art. A reference pack was made at `.tools/button-art-pack.zip` (not in Git). **Wait for an approved flattened composition before any layer work; do not change the tale.** Reported but not changed: the Supper lamps glow leans orange. ("Give an Ember Truffle" is corrected in source, after Playtest 38.)
 

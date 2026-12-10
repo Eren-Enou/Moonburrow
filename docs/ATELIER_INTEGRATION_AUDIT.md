@@ -190,7 +190,7 @@ Milestones 1 and 2 can run together. To meet the December 20 freeze, milestone 1
 - Choices are readable and easy to tap at both screen sizes.
 - The main installation and its save stay byte-identical.
 
-**Progress, December 9, late:** milestone 2 is done on this branch, not yet checked on a phone. With the editor's new fields, a trial package passed all ten acceptance checks (the worst look holds 32.0 MiB).
+**Progress, December 9, late:** milestone 2 is done on this branch and checked on the Moto G with today's art (playtest 39, ANDROID_QA.md). With the editor's new fields, a trial package passed all ten acceptance checks (the worst look holds 32.0 MiB).
 
 ![The prepared editor with the trial package](art-review/atelier-audit/editor-prepared.png)
 ![The prepared editor with today's art](art-review/atelier-audit/editor-prepared-today.png)

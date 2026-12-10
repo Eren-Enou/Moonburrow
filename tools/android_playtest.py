@@ -86,6 +86,9 @@ def main():
         commands.add_parser(action)
     commands.add_parser('capture').add_argument('label')
     commands.add_parser('tap').add_argument('point', type=int, nargs=2)
+    burst = commands.add_parser('burst', help='tap, then capture several screens quickly, with the time each was begun')
+    burst.add_argument('point', type=int, nargs=2)
+    burst.add_argument('--count', type=int, default=6)
     commands.add_parser('tapprobe', help='tap, then read the frames presented since (SurfaceFlinger keeps only ~1.5 s)').add_argument('point', type=int, nargs=2)
     commands.add_parser('text', help='type plain letters, digits and spaces into the focused field').add_argument('words')
     commands.add_parser('swipe').add_argument('points', type=int, nargs='+', help='x1 y1 x2 y2 [milliseconds]; a slow drag does not fling')
@@ -102,6 +105,18 @@ def main():
         play.device.shell('am', 'force-stop', PLAYTEST_PACKAGE)
     elif args.action == 'tap':
         play.device.input('tap', args.point)
+    elif args.action == 'burst':
+        if not 1 <= args.count <= 12: raise ValueError('Take 1-12 captures')
+        play.device.foreground()
+        play.device.input('tap', args.point)
+        started, shots = time.monotonic(), []
+        for _ in range(args.count):
+            begun = time.monotonic() - started
+            shots.append((begun, play.device.adb('exec-out', 'screencap', '-p', binary=True)))
+        # Kept only if the app was still in front when the last one was taken.
+        play.device.foreground()
+        for index, (begun, data) in enumerate(shots): (play.output/f'burst-{index}.png').write_bytes(data)
+        print(json.dumps({'begun_ms_after_tap_returned': [round(begun * 1000) for begun, _ in shots]}))
     elif args.action == 'tapprobe':
         from android_idle_probe import sample
         play.device.input('tap', args.point)
