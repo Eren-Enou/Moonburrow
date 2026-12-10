@@ -1,6 +1,14 @@
 # Pilot v3 art workstream status
 
-## B3i expressive makeup review completed — awaiting artistic approval
+## B3j contact/occlusion correction — current review supersedes B3i contact confidence
+
+December 9, 2026. The developer identified real lines through eyes/lashes in the previous makeup package. B3i's passing deep-intrusion tests were insufficient; its contact-readiness claim is reopened. [B3j report](art-review/keeper-pilot-v3/b3j-contact-correction/REPORT.md), [all-eye gallery](art-review/keeper-pilot-v3/b3j-contact-correction/index.html), [integration notes](art-review/keeper-pilot-v3/b3j-contact-correction/INTEGRATION_NOTES.md) and [art handoff](art-review/keeper-pilot-v3/b3j-contact-correction/HANDOFF.md) are the correction checkpoint. Source0983afc starts from b15d818 on the same isolated artwork branch. No new original paintings, application/save/renderer changes or device access.
+
+Root cause: incomplete whites/iris detection could mistake pupil detail for upper-lid ink; above-eye ordering exposed those bad roots over the eye. Refitted63masks/seven styles/nine eyes use exterior top-ink contact, full aperture protection and existing numeric order shadow69.2/liner69.4/lashes69.6, below preserved eye70/iris71. **Masks and order must be staged together**. Original art and3,476historical files stay unchanged, including the same24unfiltered recipes. Failed detached-root study is retained. Source3,690; shared35; existing-contract/import697; actual source/imported occlusion275 pass. All126historical rendered negative controls damage sampled original opaque paint; corrected126preserve it. No GPU/Android/final artistic acceptance claim. Review before app staging; no catalogue expansion, main merge or gift-release completion is implied. Older sections below are historical and do not override this correction.
+
+Final B3j capture includes419actual cells across16sheets, all579inputs frozen and reproduced byte-for-byte. Delivery audit1,223passes; source/imported proofs and actual results are linked from the current gallery. The completed correction is ready for developer review, with app/device staging still separate.
+
+## B3i expressive makeup review completed — historical, contact correction required above
 
 The developer's December9bounded pass is delivered: [full gallery](art-review/keeper-pilot-v3/b3i-expressive-makeup/index.html), [assessment/evidence](art-review/keeper-pilot-v3/b3i-expressive-makeup/REPORT.md), [delivery audit](art-review/keeper-pilot-v3/b3i-expressive-makeup/DELIVERY_AUDIT.json) and [handoff/reproduction](art-review/keeper-pilot-v3/b3i-expressive-makeup/HANDOFF.md). Startbc04989; source checkpoint5b00d3f; same artwork branch/worktree. No device lease, app, saves, shared renderer or schema changes. All B3h sources/reviews remain immutable. Stop at developer artistic review, not mass production or integration.
 

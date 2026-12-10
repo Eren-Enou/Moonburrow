@@ -1,0 +1,14 @@
+{
+  "study-detached-roots.png": {
+    "status": "unsuccessful historical correction study",
+    "columns": ["makeup off", "B3i before", "intermediate correction, not final B3j"],
+    "contact": "smooth exterior solid-ink fit plus2 source pixels",
+    "aperture_guard": "MaxFilter5 dilation, GaussianBlur0.8 external feather",
+    "orders": {"shadow": 69.2, "liner": 69.4, "lashes": 69.6},
+    "finding": "Diagonal crossings removed, but fine lash roots still detached. Final correction extends to max(raw first ink, robust fit)+4, uses MaxFilter3 and GaussianBlur0.5. Original painted eye supplies final occlusion."
+  },
+  "paint-components.png": {
+    "method": "Enlarged nearest-neighbor crops of preserved fixed eye, iris tint coverage and old fan mask",
+    "finding": "Opaque upper iris/pupil belongs to the fixed eye layer, not solely to tintable iris coverage. Old fan root crosses pupil."
+  }
+}

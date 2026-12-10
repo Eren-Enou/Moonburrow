@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": 1223,
+  "capture_cells": 419,
+  "capture_sheets": 16,
+  "frozen_input_files": 579,
+  "scope": "Art-only source/imported CPU correction; no live/GPU/device acceptance."
+}

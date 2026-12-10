@@ -1,0 +1,1016 @@
+{
+  "checks": 275,
+  "failures": [],
+  "passed": true,
+  "rows": [
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 97,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 134,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 129,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 124,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 104,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 88,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 97,
+      "imported": false,
+      "original_opaque_samples": 264,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 94,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 168,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 123,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 169,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 150,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 102,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 130,
+      "imported": false,
+      "original_opaque_samples": 401,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 96,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 146,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 131,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 119,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 102,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 84,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 105,
+      "imported": false,
+      "original_opaque_samples": 244,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 94,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 146,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 120,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 142,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 123,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 92,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 105,
+      "imported": false,
+      "original_opaque_samples": 290,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 91,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 140,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 140,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 124,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 104,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 81,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 107,
+      "imported": false,
+      "original_opaque_samples": 281,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 89,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 143,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 122,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 139,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 126,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 85,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 100,
+      "imported": false,
+      "original_opaque_samples": 283,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 90,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 146,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 109,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 159,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 149,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 97,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 126,
+      "imported": false,
+      "original_opaque_samples": 431,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 99,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 160,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 143,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 138,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 114,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 93,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 108,
+      "imported": false,
+      "original_opaque_samples": 272,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 94,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 152,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 144,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 150,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 142,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 89,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 118,
+      "imported": false,
+      "original_opaque_samples": 330,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 23,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 50,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 35,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 49,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 43,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 31,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond",
+      "historical_changed": 32,
+      "imported": true,
+      "original_opaque_samples": 127,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 26,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 39,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 27,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 53,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 52,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 25,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round",
+      "historical_changed": 35,
+      "imported": true,
+      "original_opaque_samples": 163,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 25,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 45,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 40,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 49,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 42,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 31,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy",
+      "historical_changed": 38,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 22,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 36,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 26,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 46,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 40,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 26,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_soft",
+      "historical_changed": 31,
+      "imported": true,
+      "original_opaque_samples": 112,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 16,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 38,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 30,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 38,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 32,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 20,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_liner_prod",
+      "historical_changed": 23,
+      "imported": true,
+      "original_opaque_samples": 118,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 18,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 46,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 33,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 51,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 48,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 28,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_taller_exp",
+      "historical_changed": 32,
+      "imported": true,
+      "original_opaque_samples": 126,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 17,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 35,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 21,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 45,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 38,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 22,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_round_taller_exp",
+      "historical_changed": 35,
+      "imported": true,
+      "original_opaque_samples": 150,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 21,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 44,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 37,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 49,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 42,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 25,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_dreamy_taller_exp",
+      "historical_changed": 30,
+      "imported": true,
+      "original_opaque_samples": 97,
+      "style": "lashes_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 18,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_classic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 34,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_dramatic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 28,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "liner_gothic_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 38,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "shadow_smoky_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 37,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "shadow_soft_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 23,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "lashes_wispy_b3h"
+    },
+    {
+      "corrected_changed": 0,
+      "eye": "eyes_almond_larger_exp",
+      "historical_changed": 28,
+      "imported": true,
+      "original_opaque_samples": 113,
+      "style": "lashes_dramatic_b3h"
+    }
+  ],
+  "scope": "Actual source-PNG and imported-Texture2D CPU portraits. Opaque original fixed-eye paint sampled independently; no GPU/device claim."
+}
