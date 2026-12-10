@@ -179,6 +179,9 @@ func editor_checks() -> void:
 	check(waves != null and waves.icon != null and not waves.text.is_empty(), "Each choice has a picture and a name")
 	check(app.find_child("KeeperPart_fringe_wisps", true, false) == null, "Retired pieces are not offered")
 	check(not view.thumbs.waiting.is_empty(), "The pictures are queued to be drawn")
+	var blanks := {}
+	for key in view.thumbs.waiting: blanks[view.thumbs.waiting[key].texture.atlas] = true
+	check(blanks.size() == 1, "Pictures not drawn yet share one blank: %d" % blanks.size())
 	for key in view.thumbs.waiting:
 		var asked: Dictionary = view.thumbs.waiting[key]
 		var drawn := MoonKeeperPortrait.new()
@@ -192,6 +195,13 @@ func editor_checks() -> void:
 	await settle()
 	check((app.find_child("KeeperNone_fringe", true, false) as Button).text.begins_with("✓"), "A retired piece that draws nothing shows as None")
 	view.undo()
+
+	var tab_places := {}
+	for key in MoonKeeperView.CATEGORIES:
+		press(app, "KeeperTab" + key)
+		await settle()
+		tab_places[(app.find_child("KeeperTabFace", true, false) as Control).global_position] = true
+	check(tab_places.size() == 1, "The tabs stay in the same place on every page: %s" % str(tab_places.keys()))
 
 	press(app, "KeeperTabFace")
 	await settle()

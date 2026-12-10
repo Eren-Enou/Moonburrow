@@ -451,8 +451,7 @@ func editor() -> void:
 	thumbs.begin()
 	# The live preview is pinned in the action bar so it stays visible while
 	# options scroll, like a portrait maker's fixed canvas.
-	if tab == "Hair": app.heading(title(draft.value), "Every piece is free to try and change.")
-	else: app.content.add_child(MoonUI.label(title(draft.value), 32, MoonUI.IVORY))
+	app.content.add_child(MoonUI.label(title(draft.value), 32, MoonUI.IVORY))
 	# Three to a row: every name stays on one line, which leaves more of the
 	# screen for the choices.
 	var tabs := GridContainer.new()
@@ -462,6 +461,8 @@ func editor() -> void:
 		var tab_button := small_button(("• " if tab == key else "") + ("Colours" if key == "Colors" else key), "KeeperTab" + key, category.bind(key))
 		tabs.add_child(tab_button)
 	tabs.add_child(small_button("✦ Surprise me", "KeeperSurprise", offer_surprises))
+	# Below the tabs, so that they stay where they are on every page.
+	if tab == "Hair": app.content.add_child(MoonUI.label("Every piece is free to try and change.", 18, Color("bfb0cc")))
 	match tab:
 		"Colors": colors(appearance)
 		"Name": notes_editor()

@@ -43,7 +43,7 @@ var stage: SubViewport
 var current := ""
 var files: Array = []    # held while the current picture is drawn
 var frames := 0
-var blank: Image
+var blank: Texture2D   # shown by every picture until its own is drawn
 
 func _ready() -> void:
 	set_process(not waiting.is_empty())
@@ -69,10 +69,14 @@ func picture(appearance: Dictionary, view: String) -> Texture2D:
 		kept[key] = found
 		return found
 	if waiting.has(key): return waiting[key].texture
-	if blank == null or blank.get_size() != size:
-		blank = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
-		blank.fill(BACKDROP)
-	var texture := ImageTexture.create_from_image(blank)
+	if blank == null or Vector2i(blank.get_size()) != size:
+		var empty := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
+		empty.fill(BACKDROP)
+		blank = ImageTexture.create_from_image(empty)
+	# One choice of hair asks for every picture on the page again: a picture
+	# gets memory of its own only when there is something to put in it.
+	var texture := AtlasTexture.new()
+	texture.atlas = blank
 	waiting[key] = {"texture": texture, "appearance": appearance, "view": view, "size": size}
 	set_process(true)
 	return texture
@@ -110,7 +114,7 @@ func _process(_delta: float) -> void:
 		if not entry.is_empty() and image != null and not image.is_empty():
 			image.convert(Image.FORMAT_RGB8)
 			image.resize(entry.size.x, entry.size.y, Image.INTERPOLATE_LANCZOS)
-			entry.texture.update(image)
+			entry.texture.atlas = ImageTexture.create_from_image(image)
 			kept[current] = entry.texture
 			if kept.size() > MAX_KEPT: kept.erase(kept.keys()[0])
 		waiting.erase(current)
