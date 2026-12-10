@@ -2,7 +2,7 @@
 
 The developer confirmed the **primary visual target**: Samsung Galaxy S26 Ultra (SM-S948U), 6.9-inch AMOLED, 1440×3120, 19.5:9, up to 120 Hz. The **Moto G stays the compatibility and performance target**.
 
-**Update, same evening: the developer approved the six recommendations and they are in** (`07d0091`, Playtest 36). What changed and what it measured is in the next section; the report after it is as first written. Nothing has run on a real S26 Ultra. The Moto G has since run it (ANDROID_QA.md): its real cutout is about 77 pixels, the spacing holds, and memory stays at 224–264 MiB.
+**Update, same evening: the developer approved the six recommendations and they are in** (`07d0091`, Playtest 36). What changed and what it measured is in the next section; the report after it is as first written. Nothing has run on a real S26 Ultra. The Moto G has since run it (ANDROID_QA.md): its real cutout is about 77 pixels, the spacing holds, and memory stays at 219–258 MiB.
 
 ## What was done
 

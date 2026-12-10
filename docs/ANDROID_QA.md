@@ -19,7 +19,7 @@
 | Hint in a tale begun before the treat question | **Fixed in `517932f`.** It said "Make the  in Craft"; now "Make the treat in Craft" |
 | **Hex's tale and practice cauldron** (37) | **Pass.** Foraged, merged, stored, brewed and given with taps; the cauldron changes colour, stirring and steam |
 | **Velvet's tale and guest** (37) | **Pass.** The changed Keeper is offered, brought, and framed in the ending |
-| Memory (process, single samples) | 224–264 MiB from the board to Home to a finished tale: within the earlier 235–265 MiB, with the larger paintings |
+| Memory (process, single samples) | 219–258 MiB from the board to Home to a finished tale: within the earlier 235–265 MiB, with the larger paintings |
 | Log | No script errors |
 
 **Not done on the phone:** opening a saved picture in a gallery app (that would have shown personal pictures); Button's afterwords (every third tap at Home); the larger Keeper layers (no painted Keepers are in the game); frame times with the larger paintings. The test saved two pictures of "Wren" in the phone's Downloads; they may be deleted. **Restart Fresh and Established from the chooser before a human session.**
