@@ -190,6 +190,7 @@ func screens() -> void:
 		await settle(6)
 		(app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical = 100000)
 	await shot("settings", func() -> void: app.show_settings())
+	await shot("first_keeper", func() -> void: app.show_first_keeper())
 	var view: MoonKeeperView = app.atelier_view.keeper_view
 	await shot("keeper_editor", func() -> void: view.open_keeper(keeper()))
 	await shot("keeper_colours", func() -> void:

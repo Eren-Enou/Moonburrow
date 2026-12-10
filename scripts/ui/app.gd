@@ -1704,9 +1704,18 @@ func show_first_keeper() -> void:
 		var column := VBoxContainer.new()
 		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(column)
-		var picture := CenterContainer.new()
-		column.add_child(picture)
-		picture.add_child(atelier_view.keeper_view.portrait(look, 260))
+		# The picture answers a tap as the name below it does.
+		var picture := atelier_view.keeper_view.portrait(look, 260)
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var opener := MoonUI.button("", choose_first_keeper.bind(item.id))
+		opener.name = "FirstPicture_" + item.id
+		opener.tooltip_text = str(item.name)
+		opener.flat = true
+		opener.custom_minimum_size = picture.custom_minimum_size
+		opener.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		for state_name in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state_name, StyleBoxEmpty.new())
+		opener.add_child(picture)
+		column.add_child(opener)
 		var choose := MoonUI.button(str(item.name), choose_first_keeper.bind(item.id))
 		choose.name = "FirstLook_" + item.id
 		choose.custom_minimum_size.y = 56

@@ -149,6 +149,24 @@ func first_session_checks() -> void:
 	var wish: Node = app.content.find_child("SmallWish", true, false)
 	check(wish != null and wish.find_child("WishAction", true, false) != null, "The small wish says what is at the door and leads on")
 	await close(app)
+	# A finger on the portrait itself, not on the name beneath it.
+	var touched := await fresh_app("user://test-first-picture.json")
+	touched.begin_tutorial()
+	await settle()
+	var portrait := touched.overlay.find_child("FirstPicture_moss_wanderer", true, false) as Control
+	check(portrait != null and portrait.size.y >= 250.0, "Each first look's portrait is as large as it was")
+	for down in [true, false]:
+		var touch := InputEventMouseButton.new()
+		touch.button_index = MOUSE_BUTTON_LEFT
+		touch.pressed = down
+		touch.position = portrait.get_global_transform_with_canvas() * (portrait.size / 2.0)
+		touch.global_position = touch.position
+		root.push_input(touch, true)
+		await process_frame
+	await settle()
+	var chosen: Array = touched.state.value.atelier.keeper_designs
+	check(chosen.size() == 1 and chosen[0].appearance.parts.clothing == "mosswild_collar" and touched.page == "Home", "A tap on a portrait chooses that look, once")
+	await close(touched)
 	var later := await fresh_app("user://test-first-later.json")
 	later.begin_tutorial()
 	await settle()
