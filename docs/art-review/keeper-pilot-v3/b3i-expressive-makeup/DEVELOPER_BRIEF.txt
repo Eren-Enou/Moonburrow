@@ -1,0 +1,138 @@
+Moonburrow Atelier — bounded expressive makeup refinement pass
+Goal
+Refine the current Atelier makeup set so that eye makeup reads more clearly and feels more expressive, while preserving the existing modular foundation.
+
+This is not a major repaint or overhaul.
+Do not replace the existing head system, hair system, clothing system, or overall face proportions.
+
+We want a bounded polish pass focused on:
+1. making the current eyeliner / eyeshadow options more visibly distinct,
+2. improving clarity of upper-lid accents,
+3. preserving alignment across eye geometries and complexions.
+Creative direction
+The target is romanticized adulthood:
+- expressive adult fantasy faces,
+- painterly and attractive,
+- more visually interesting than current conservative makeup,
+- still cohesive with Moonburrow’s soft storybook aesthetic.
+Makeup should feel:
+- elegant,
+- alternative-friendly,
+- slightly more stylized,
+- readable at mobile size,
+- clearly intentional.
+Current problem:
+- several makeup options are too subtle to justify being separate styles,
+- some upper-eye accents can read like a second set of lashes rather than makeup,
+- dramatic options are not yet dramatic enough.
+Constraints
+Preserve
+- existing heads
+- current facial proportions
+- hair assets
+- clothing assets
+- general skin palette set
+- overall rendering style
+- existing modular structure
+- existing asset naming and review workflow where possible
+Avoid
+- full facial repaint
+- geometry overhaul
+- major rework of lips / noses / face shapes in this pass
+- adding lots of new makeup categories
+- changing the painterly Moonburrow style into glossy modern beauty rendering
+Primary tasks
+1. Refine existing eye makeup styles
+Revisit the current eye makeup set and push the distinctiveness of the styles.
+Keep subtle / light styles subtle
+These can remain restrained:
+- Soft wash
+- Wispy lashes
+- Classic wing
+Push the dramatic styles further
+These should be more visibly different at a glance:
+- Dramatic wing
+- Gothic fork
+- Smoky outer V
+- Dramatic fan
+Desired adjustments by style
+Classic wing
+- keep elegant and readable
+- slightly sharpen if needed, but no major change
+Dramatic wing
+- lengthen and thicken the outer wing
+- increase visual drama without becoming harsh or messy
+- must read clearly at mobile size
+Gothic fork
+- make the forked structure more recognizable
+- keep it tasteful and painterly, not graphic-vector harsh
+- the “fork” should clearly look intentional
+Smoky outer V
+- increase visible pigment coverage on outer lid
+- improve blend depth so it reads as shadow, not dirt/smudging
+- should still feel soft and painterly
+Soft wash
+- preserve subtle everyday feel
+- ensure it remains visibly distinct from “no makeup”
+Wispy lashes
+- preserve delicate feel
+- clarify lash rhythm and separation just enough to read cleanly
+Dramatic fan
+- increase lash volume / flare / lift
+- should feel clearly fuller than wispy lashes
+- must not become clumpy or cartoonish
+2. Clarify upper-lid colored accents
+Some current looks create the impression of a second colored lash row or ambiguous duplicate lashes.
+
+Refine these so they read clearly as one of the following:
+- eyeliner accent,
+- shadow accent,
+- or stylized lash tint.
+Do not let them look like accidental double lashes.
+
+If a colored accent line is retained:
+- keep it clearly separated from the main dark lash line,
+- make its purpose legible,
+- ensure it looks like intentional makeup design.
+3. Preserve alignment across all eye geometries
+All revised eye makeup must remain properly aligned across supported eye shapes / eye geometries.
+
+Check that:
+- liner follows the lid shape correctly,
+- shadow stays placed on the intended lid/outer-corner region,
+- lashes do not float too high or collapse into the eye whites,
+- makeup does not clip awkwardly into the iris or inner corners.
+4. Preserve complexion compatibility
+Review makeup readability across all supported complexions, including fantasy skins.
+
+Make sure the refined cosmetics:
+- remain readable on darker skin,
+- remain readable on moon-blue / lilac / moss complexions,
+- do not produce edge contamination,
+- do not create muddy or low-contrast eye areas.
+The goal is not identical appearance across all skins, but consistent quality and intentionality.
+Secondary polish if easy
+If this can be done without expanding scope too much:
+- improve lip / eye cosmetic harmony so selected looks feel more cohesive
+- slightly improve pigment integration so makeup feels painted into the face rather than sitting on top
+- preserve soft painterly blending
+These are secondary. The main priority is the eyes.
+Validation requirements
+Before signoff, generate review sheets that show:
+1. each revised makeup style across the existing supported eye geometries
+2. a small comparison of before vs after for the most dramatic styles
+3. a mobile-scale preview showing whether the differences remain visible at target display size
+4. a complexion comparison using several natural + fantasy skin tones
+Please specifically confirm:
+- no existing head assets were overhauled,
+- no hair/clothing assets were changed,
+- the pass is limited to makeup refinement and associated alignment cleanup.
+Deliverable expectation
+Deliver a bounded polish pass, not a reinvention.
+
+Success means:
+- makeup is more expressive,
+- dramatic styles are actually dramatic,
+- upper-lid accents read clearly,
+- the current system remains intact,
+- the Atelier feels more attractive and intentional without starting over.

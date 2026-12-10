@@ -1,0 +1,57 @@
+{
+  "dramatic": {
+    "prompt": "Use case: precise-object-edit. Edit ONLY this experimental Moonburrow DRAMATIC UPPER EYELINER pigment source. Preserve the mirrored pair, front-facing orientation, transparent surround and matte subtly painted charcoal. Make the outer third deliberately more dramatic: a longer rising swept wing and a thicker convex outer-lid body, with a graceful broad taper into a single pointed tip. The wing should be immediately distinguishable from a fine classic flick when reduced for a game portrait. Keep the lower contact arc smooth and continuous and the inner half restrained. More organic hand-painted taper/edges, not a sterile vector or glossy beauty photograph. Keep complete shapes comfortably within the canvas, with transparent margins; no clipping, detached floating strokes, eyes, skin, brows, lashes, labels or new objects. Only the two liner pigment shapes.",
+    "tool": "built-in image_gen",
+    "input": "assets/keepers/pilot-v3/b3h-cosmetics/styles/source/dramatic.png",
+    "native_file": "exec-c01b8f16-9fa4-4b10-897b-cb5599d07fce.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "gothic": {
+    "prompt": "Use case: precise-object-edit. Refine ONLY the supplied experimental GOTHIC FORK EYELINER pigment pair for Moonburrow. Keep the mirrored frontal upper-lid contact bands and true transparent background. Make the TWO CONNECTED OUTER PRONGS substantially easier to recognize when reduced: widen the clean negative-space wedge between them; give the lower outward prong a deliberate shorter broad taper and the upper rising prong a longer curved taper. Thicken their shared outer-corner attachment so the fork remains visibly connected, not two accidental lash strokes. Keep the inner liner fine and graceful. Sophisticated adult romantic gothic makeup; subtly soft painted charcoal edges and matte pigment, not harsh vector graphics. No additional spikes or floating crease lines, no skin, eyes, brows, lashes, text, labels or background. Entire shapes visible with transparent margins.",
+    "tool": "built-in image_gen",
+    "input": "assets/keepers/pilot-v3/b3h-cosmetics/styles/source/gothic.png",
+    "native_file": "exec-820e7eb5-c840-47d1-bc7b-fe60e1316ba9.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "smoky": {
+    "prompt": "Use case: precise-object-edit. Refine ONLY this experimental paired SMOKY OUTER-V cosmetic pigment overlay. Preserve two mirrored front-facing transparent pigment shapes, left outer corner on left/right mirrored. Make a more expressive outer-lid smoky treatment: visibly deeper dense pigment in the outer third forming a softly blended outward V, fading smoothly toward a much lighter inner third and feathering into transparent on all outer edges. Broader outer-corner coverage and soft crease blend, no hard triangular lump or isolated dot. Grayscale charcoal smoke pigment only, matte finely painted, NOT a skin-colored eyelid or shiny plate. A low curved contact edge below, substantial velvety gradient above; no spikes or lashlike strokes. Transparent surround, generous clear margins, complete shapes visible. No eyes, skin, brows, eyelashes, liner, glitter, words, labels or extra objects. It must read clearly as eyeshadow rather than a second lash row.",
+    "tool": "built-in image_gen",
+    "input": "assets/keepers/pilot-v3/b3h-cosmetics/styles/source/smoky-refined.png",
+    "native_file": "exec-bffdd295-cd80-4792-accc-3e8466d9d0ef.png",
+    "selected": true,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "fan-initial": {
+    "prompt": "Use case: precise-object-edit. Refine the supplied experimental Moonburrow UPPER LASH FAN source. Produce a generous close-up landscape pair of mirrored frontal upper lash pigment shapes on genuine transparency, rather than a whole blank portrait canvas. Keep the original idea of an arched continuous root with outward flared clusters, but increase adult dramatic volume and lift: layered long finely tapered curved strands rising from ONE fine continuous root, more lift on the outer third, some shorter strands between long clusters, clear transparent gaps. Full and romantic compared to everyday wispy lashes, never clumpy triangles or a solid feathery wedge. Individual strands should be painterly, matte charcoal with soft antialiasing. No downward teeth or double root arcs, no detached second row above the root. Each strand visibly meets the same lower root arc. Only lash pigment, no eye, eyelid, skin, eyebrows, liner wings, lower lashes, text or new objects; complete tips and generous transparent margins. Upper lashes grow UPWARD from their lower contact edge.",
+    "tool": "built-in image_gen",
+    "input": "assets/keepers/pilot-v3/facial-options-v1/makeup_lashes/makeup_lashes_100_b3g.png",
+    "native_file": "exec-5bb5e023-5f26-4362-a283-b5d1af923418.png",
+    "selected": false,
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  },
+  "fan": {
+    "prompt": "Refine ONLY the last experimental lash fan. It is currently too webbed and clumpy. Remove most of the filled pigment webbing between the upward lash clusters. Keep a genuinely THIN single arched root line; above it show about twelve separated tapered curved strands per eye, mixed long and shorter wisps, with generous transparent gaps all the way down nearly to the root. Three long outer flaring wisps give lift and volume, not broad triangular fins. Retain the mirrored landscape pair and original upper-lid curve, matte charcoal painted strands, full tips and genuine transparent background. This must be a fuller lifted lash fan than everyday wispy lashes but remain elegant and organic; no solid crescent band, dense feather wedge, duplicate arc or downward spikes. No eye, skin, liner or new objects.",
+    "tool": "built-in image_gen",
+    "input": "assets/keepers/pilot-v3/b3i-makeup/source/fan-initial.png",
+    "native_file": "exec-14b06016-b9e9-4605-a7c7-ad960bfa8c80.png",
+    "selected": false,
+    "seed": "not exposed",
+    "model_version": "not exposed",
+    "note": "Assembled full-strength fan was too hook-curled; retained historical candidate."
+  },
+  "fan-final": {
+    "prompt": "Targeted edit of this experimental lash fan only. Keep the same single arched root and separated fuller lash arrangement, transparent background and mirrored pair. The lashes are too thick and hook-curled. Make strands about HALF as thick, mostly straight-to-gently-curved and swept upward/outward; remove C-shaped hooks and circular curls. Taper every strand into a fine hairlike point, with two or three subtle neighboring wisps in longer outer clusters. Preserve long outer flare and shorter inner strands, leaving clear transparent gaps. Adult romantic painterly false lashes, not cartoon eyelashes, not vector swooshes, not clumpy fins. One continuous fine lower root only, no double row or detached strands. No eyes, skin, liner or new objects.",
+    "input": "assets/keepers/pilot-v3/b3i-makeup/source/fan.png",
+    "native_file": "exec-3840db3a-9f89-4a56-b05c-616e57eef5a0.png",
+    "selected": true,
+    "tool": "built-in image_gen",
+    "seed": "not exposed",
+    "model_version": "not exposed"
+  }
+}

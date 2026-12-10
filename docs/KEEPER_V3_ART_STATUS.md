@@ -1,5 +1,11 @@
 # Pilot v3 art workstream status
 
+## Active bounded B3i expressive makeup refinement
+
+The developer's December9brief requests stronger/distinct eye makeup and clearer colored accents without replacing the modular foundation. See [plan](art-review/keeper-pilot-v3/b3i-expressive-makeup/PLAN.md), exact DEVELOPER_BRIEF.txt and [source checkpoint](art-review/keeper-pilot-v3/b3i-expressive-makeup/CHECKPOINT_01.md). Work begins from bc04989 on the same art branch/worktree; no device lease or app changes. All B3h art/reviews remain immutable.
+
+Current source audit3,795checks/126paired contacts passes and3,085historical asset/review files are preserved. Classic stays exact; wispy geometry stays exact with a darker tint root; soft wash stays restrained; four dramatic designs have original source refinements. Complete all-case/mobile/complexion/colored-role capture, visual inspection and final review audit are still in progress. No production-final or integration approval is claimed. B3h below is the previous completed review, not approval to integrate painted cosmetics.
+
 ## B3h review package completed — awaiting cosmetic artistic approval
 
 December9,2026. The B3h desktop artistic-review deliverable is complete. Open the [full gallery](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/styles/index.html), [assessment/evidence report](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/REPORT.md), [complete requirements audit](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/REQUIREMENTS_AUDIT.json) and [art handoff](art-review/keeper-pilot-v3/b3h-cosmetic-refinement/ART_HANDOFF.md). All phases of the developer brief are represented; this is not production-final cosmetic approval, app integration or completion of the overall gift-release goal. Stop bounded catalogue expansion for developer review.

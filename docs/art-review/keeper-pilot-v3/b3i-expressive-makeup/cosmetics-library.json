@@ -1,0 +1,281 @@
+{
+  "cosmetics": {
+    "shadow": {
+      "name": "Eyeshadow",
+      "order": 71.5,
+      "tint": "ramp",
+      "default_color": [
+        0.28,
+        0.16,
+        0.31,
+        1.0
+      ],
+      "styles": [
+        {
+          "id": "shadow_smoky_b3h",
+          "name": "Smoky outer V",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond_larger_exp.png"
+          }
+        },
+        {
+          "id": "shadow_soft_b3h",
+          "name": "Soft wash",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond_larger_exp.png"
+          }
+        }
+      ]
+    },
+    "blush": {
+      "name": "Blush",
+      "order": 63,
+      "tint": "ramp",
+      "default_color": [
+        0.66,
+        0.25,
+        0.32,
+        1.0
+      ],
+      "styles": [
+        {
+          "id": "blush_soft_b3h",
+          "name": "Soft blush",
+          "art": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png"
+        }
+      ]
+    },
+    "liner": {
+      "name": "Eyeliner",
+      "order": 72,
+      "tint": "ramp",
+      "default_color": [
+        0.09,
+        0.06,
+        0.12,
+        1.0
+      ],
+      "styles": [
+        {
+          "id": "liner_classic_b3h",
+          "name": "Classic wing",
+          "art": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/liner/liner_classic_b3h__eyes_almond_larger_exp.png"
+          }
+        },
+        {
+          "id": "liner_dramatic_b3h",
+          "name": "Dramatic wing",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond_larger_exp.png"
+          }
+        },
+        {
+          "id": "liner_gothic_b3h",
+          "name": "Gothic fork",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond_larger_exp.png"
+          }
+        }
+      ]
+    },
+    "lashes": {
+      "name": "Lashes",
+      "order": 73,
+      "tint": "ramp",
+      "default_color": [
+        0.09,
+        0.06,
+        0.12,
+        1.0
+      ],
+      "styles": [
+        {
+          "id": "lashes_wispy_b3h",
+          "name": "Wispy lashes",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond_larger_exp.png"
+          }
+        },
+        {
+          "id": "lashes_dramatic_b3h",
+          "name": "Dramatic fan",
+          "art": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond_larger_exp.png",
+          "eyes": [
+            "eyes_almond",
+            "eyes_round",
+            "eyes_dreamy",
+            "eyes_soft",
+            "eyes_liner_prod",
+            "eyes_almond_taller_exp",
+            "eyes_round_taller_exp",
+            "eyes_dreamy_taller_exp",
+            "eyes_almond_larger_exp"
+          ],
+          "art_by_eyes": {
+            "eyes_almond": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond.png",
+            "eyes_round": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_round.png",
+            "eyes_dreamy": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_dreamy.png",
+            "eyes_soft": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_soft.png",
+            "eyes_liner_prod": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_liner_prod.png",
+            "eyes_almond_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond_taller_exp.png",
+            "eyes_round_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_round_taller_exp.png",
+            "eyes_dreamy_taller_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_dreamy_taller_exp.png",
+            "eyes_almond_larger_exp": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond_larger_exp.png"
+          }
+        }
+      ]
+    },
+    "lipstick": {
+      "name": "Lip pigment",
+      "order": 84.5,
+      "tint": "ramp",
+      "default_color": [
+        0.55,
+        0.22,
+        0.29,
+        1.0
+      ],
+      "styles": [
+        {
+          "id": "lip_pigment_b3h",
+          "name": "Lip pigment",
+          "masks": {
+            "mouth_smile": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_pigment_coverage.png",
+            "mouth_beam_b3": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_beam_b3_pigment_coverage.png",
+            "mouth_calm": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_pigment_coverage.png",
+            "mouth_smirk": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smirk_pigment_coverage.png",
+            "mouth_smile_fuller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_smile_fuller_exp_pigment_coverage.png",
+            "mouth_calm_fuller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_fuller_exp_pigment_coverage.png",
+            "mouth_cupid_b3g": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_cupid_b3g_pigment_coverage.png",
+            "mouth_plush_b3g": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_plush_b3g_pigment_coverage.png",
+            "mouth_asymmetric_b3g": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_asymmetric_b3g_pigment_coverage.png",
+            "mouth_cupid_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_cupid_polished_b3h.png",
+            "mouth_plush_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_plush_polished_b3h.png",
+            "mouth_asymmetric_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_asymmetric_polished_b3h.png"
+          }
+        }
+      ]
+    }
+  }
+}

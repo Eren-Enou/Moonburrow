@@ -1,0 +1,2215 @@
+{
+  "passed": true,
+  "checks": 3795,
+  "failures": [],
+  "contacts": [
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9720387429325683,
+        0.05902774648427567
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9634225541511796,
+        0.07048966085017128
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8713484415750372,
+        0.10818134973101223
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9436233928206548,
+        0.09521087779512527
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9629820648824534,
+        0.08643354922492108
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9744949567977983,
+        0.06400040214577984
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9651586050157448,
+        0.0872580894189241
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.937816816888585,
+        0.0456292726414631
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9279399408552536,
+        0.08023030132676467
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8968743099139829,
+        0.05910479299961935
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9822456600128362,
+        0.09025433456395149
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9607064967782435,
+        0.09018163940561408
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9969012029080204,
+        0.11953849864278254
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8863911934291764,
+        0.09425698873963029
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9636178421845898,
+        0.0884126650195185
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9119200057918988,
+        0.0498210680267448
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9519929736123913,
+        0.09179383586183576
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9971438423655172,
+        0.06346973649306165
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8963042202346969,
+        0.0862220919984793
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8748931160696429,
+        0.10486070085266874
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9169720210820742,
+        0.1286515584249628
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9996025883190214,
+        0.12025367104206452
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8920973499796219,
+        0.09263059299814813
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9449180333178901,
+        0.10504379805161079
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9384529902307577,
+        0.09908850885142328
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8819044470130848,
+        0.09992810694541276
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9097346895290457,
+        0.08056658923840132
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8797794366743119,
+        0.10534660084874758
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9261591487503438,
+        0.07448676629906004
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9496485351226056,
+        0.09018163940561408
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9360486345844947,
+        0.11953849864278254
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9393871229905244,
+        0.09425698873963029
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9115873349804815,
+        0.09496232276001138
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9119200057918988,
+        0.11674885742570495
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9376337871939313,
+        0.10609495219739529
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8568556736358914,
+        0.12209532638360088
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9409722535157243,
+        0.0862220919984793
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9634225541511796,
+        0.10486070085266874
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8918186502689878,
+        0.1286515584249628
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9436233928206548,
+        0.12025367104206452
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.940054771871246,
+        0.11949619570862069
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9449180333178901,
+        0.10504379805161079
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9686695496782249,
+        0.09908850885142328
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9978346723918321,
+        0.09992810694541276
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9279399408552536,
+        0.10868289443556023
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8946533991512524,
+        0.10312569008601713
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9060641765380524,
+        0.09025433456395149
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -1.0030206410959863,
+        0.09018163940561408
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8962512612150704,
+        0.1500766941647953
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9574274758575712,
+        0.12419152717529869
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.87065752282831,
+        0.09496232276001138
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9557319746392068,
+        0.08846047777035437
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9519929736123913,
+        0.1058819115831966
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9685603425209592,
+        0.10144124073406147
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.5098441456212868,
+        -0.4055840189810169
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 0.9863013698630136,
+      "root_offsets": [
+        -2.7086537689980332,
+        -0.3996200854970766
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.8356354664939545,
+        -0.3926043670327317
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -3.245451338238695,
+        -0.43749351380358803
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 0.9866666666666667,
+      "root_offsets": [
+        -2.4365285679514272,
+        -0.41755785790030586
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 0.9863013698630136,
+      "root_offsets": [
+        -1.9449180333178901,
+        -0.4784845643858944
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.9512407790202815,
+        -0.3670800825742617
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.561618920449064,
+        -0.45823993995009005
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 0.9852941176470589,
+      "root_offsets": [
+        -2.085192746142411,
+        -0.4099549961759976
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 0.9852941176470589,
+      "root_offsets": [
+        -2.752646669791261,
+        -0.414138212466014
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.0590741790581433,
+        -0.41240889021344174
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.477372839837926,
+        -0.4596705714111522
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.8997021054445895,
+        -0.4038421155986498
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.487969489103307,
+        -0.39280006639910425
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.154661244571912,
+        -0.38970830286166347
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.744803274206788,
+        -0.44654770295301205
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.3690733534555193,
+        -0.39822020115354917
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.6388293975254555,
+        -0.4033728367155618
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -1.805714872638987,
+        -0.6997882879813915
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.4242109950450867,
+        -0.6947301231767824
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.215085210440634,
+        -0.6674332679049257
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.245451338238695,
+        -0.6745720363030614
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.139495222721621,
+        -0.6961382501922344
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.368657898612696,
+        -0.6614182582079593
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.0095673134851495,
+        -0.7025764752283976
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.1102723546390507,
+        -0.6964081522014567
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2606942141372883,
+        -0.6710604627108978
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2247244373063495,
+        -0.7028605506955046
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -1.9097456654360485,
+        -0.6465997862046606
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.060893854828578,
+        -0.6729787735218906
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2247683077192733,
+        -0.7117982180189983
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2955463175219393,
+        -0.6430865354709567
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2283189628136597,
+        -0.6874640914134034
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.2442418876233887,
+        -0.6749330034865579
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.1498166531450806,
+        -0.657494868526328
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -2.226931135613313,
+        -0.6702664825212423
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9137779080015207,
+        0.07918336643126622
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.929265217137754,
+        0.07048966085017128
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8713484415750372,
+        0.10818134973101223
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9101605217890665,
+        0.09918345449580102
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8920973499796219,
+        0.09263059299814813
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9449180333178901,
+        0.06400040214577984
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9512407790202815,
+        0.06817589152217352
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9000718930545872,
+        0.08783606768997743
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9279399408552536,
+        0.08056658923840132
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8968743099139829,
+        0.05910479299961935
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9097456654360485,
+        0.09393582346194762
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9141045345709244,
+        0.09018163940561408
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9585799247512341,
+        0.10795057775123951
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9574274758575712,
+        0.09425698873963029
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9466457120256564,
+        0.09496232276001138
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9115395222296456,
+        0.0880799942081012
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8939050478026047,
+        0.1058819115831966
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.8985587592659385,
+        0.06346973649306165
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9684621584353863,
+        0.07918336643126622
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9634225541511796,
+        0.04974076427095042
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9367084095172231,
+        0.0830279789179258
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9237697069011119,
+        0.09023052088480199
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9992475944318358,
+        0.04988982018085153
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.953225503638123,
+        0.06400040214577984
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_soft",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9946217519523088,
+        0.07635883594957704
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_soft",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9743901651202123,
+        0.07621555943535441
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9619021850243143,
+        0.07628619844865625
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9471869336074406,
+        0.025891517093100447
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9343954475499459,
+        0.06436699340895302
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9607064967782435,
+        0.05035146487739439
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9589027178931246,
+        0.0414200752487659
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -1.0035029059731642,
+        0.06598928713367513
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9705525977429943,
+        0.0529735787458776
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9757379306244047,
+        0.04426802536079322
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 0,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9519929736123913,
+        0.06236621280606869
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "side": 1,
+      "deep_opening_pixels": 0,
+      "coverage": 1.0,
+      "root_offsets": [
+        -0.9583549169566368,
+        0.06346973649306165
+      ]
+    }
+  ],
+  "change_metrics": [
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        24,
+        24
+      ],
+      "width_before_after": [
+        321,
+        321
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        28,
+        28
+      ],
+      "width_before_after": [
+        343,
+        343
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        13,
+        13
+      ],
+      "width_before_after": [
+        315,
+        315
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        25,
+        25
+      ],
+      "width_before_after": [
+        322,
+        322
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        23,
+        23
+      ],
+      "width_before_after": [
+        305,
+        305
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        27,
+        27
+      ],
+      "width_before_after": [
+        326,
+        326
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        32,
+        32
+      ],
+      "width_before_after": [
+        349,
+        349
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        14,
+        14
+      ],
+      "width_before_after": [
+        324,
+        324
+      ]
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        28,
+        28
+      ],
+      "width_before_after": [
+        328,
+        328
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 2.1446104954243763,
+      "height_before_after": [
+        45,
+        62
+      ],
+      "width_before_after": [
+        391,
+        419
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 2.14317401194044,
+      "height_before_after": [
+        49,
+        70
+      ],
+      "width_before_after": [
+        424,
+        459
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 2.1466887689963348,
+      "height_before_after": [
+        32,
+        52
+      ],
+      "width_before_after": [
+        381,
+        413
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 2.142400849938402,
+      "height_before_after": [
+        47,
+        65
+      ],
+      "width_before_after": [
+        396,
+        426
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 2.149456749601696,
+      "height_before_after": [
+        41,
+        58
+      ],
+      "width_before_after": [
+        367,
+        395
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 2.144015402074103,
+      "height_before_after": [
+        48,
+        66
+      ],
+      "width_before_after": [
+        398,
+        429
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 2.1331153330061094,
+      "height_before_after": [
+        53,
+        75
+      ],
+      "width_before_after": [
+        434,
+        470
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 2.135599858816564,
+      "height_before_after": [
+        36,
+        55
+      ],
+      "width_before_after": [
+        397,
+        427
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 2.1459053256025,
+      "height_before_after": [
+        50,
+        68
+      ],
+      "width_before_after": [
+        403,
+        434
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 2.0132529299536657,
+      "height_before_after": [
+        37,
+        52
+      ],
+      "width_before_after": [
+        377,
+        396
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 2.0177540962891203,
+      "height_before_after": [
+        40,
+        64
+      ],
+      "width_before_after": [
+        414,
+        436
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 2.041378283104116,
+      "height_before_after": [
+        26,
+        49
+      ],
+      "width_before_after": [
+        373,
+        392
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 2.028873208763448,
+      "height_before_after": [
+        39,
+        56
+      ],
+      "width_before_after": [
+        387,
+        404
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 2.047567442264785,
+      "height_before_after": [
+        35,
+        49
+      ],
+      "width_before_after": [
+        358,
+        376
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 2.027003220812499,
+      "height_before_after": [
+        41,
+        56
+      ],
+      "width_before_after": [
+        389,
+        407
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 2.023924158569284,
+      "height_before_after": [
+        44,
+        66
+      ],
+      "width_before_after": [
+        421,
+        441
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 1.998860106332066,
+      "height_before_after": [
+        28,
+        53
+      ],
+      "width_before_after": [
+        388,
+        405
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 2.027343176934561,
+      "height_before_after": [
+        42,
+        59
+      ],
+      "width_before_after": [
+        391,
+        411
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 1.2697321665916206,
+      "height_before_after": [
+        31,
+        32
+      ],
+      "width_before_after": [
+        315,
+        313
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 1.300953082019294,
+      "height_before_after": [
+        39,
+        38
+      ],
+      "width_before_after": [
+        336,
+        332
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 1.2692339371708774,
+      "height_before_after": [
+        23,
+        28
+      ],
+      "width_before_after": [
+        310,
+        308
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 1.281129102971146,
+      "height_before_after": [
+        35,
+        36
+      ],
+      "width_before_after": [
+        317,
+        313
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 1.2546278491398097,
+      "height_before_after": [
+        28,
+        28
+      ],
+      "width_before_after": [
+        299,
+        297
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 1.278466969735817,
+      "height_before_after": [
+        34,
+        36
+      ],
+      "width_before_after": [
+        320,
+        317
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 1.3074138269928346,
+      "height_before_after": [
+        45,
+        41
+      ],
+      "width_before_after": [
+        341,
+        338
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 1.280949760660703,
+      "height_before_after": [
+        25,
+        30
+      ],
+      "width_before_after": [
+        317,
+        314
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 1.2818193509666909,
+      "height_before_after": [
+        35,
+        37
+      ],
+      "width_before_after": [
+        322,
+        319
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 0.843583601728519,
+      "height_before_after": [
+        23,
+        23
+      ],
+      "width_before_after": [
+        296,
+        289
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 0.8808325076614668,
+      "height_before_after": [
+        35,
+        33
+      ],
+      "width_before_after": [
+        314,
+        305
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 0.8434410856585941,
+      "height_before_after": [
+        16,
+        20
+      ],
+      "width_before_after": [
+        290,
+        284
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 0.8547776183644189,
+      "height_before_after": [
+        28,
+        29
+      ],
+      "width_before_after": [
+        296,
+        288
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 0.8225688987695964,
+      "height_before_after": [
+        20,
+        19
+      ],
+      "width_before_after": [
+        281,
+        275
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 0.8550780015725234,
+      "height_before_after": [
+        26,
+        26
+      ],
+      "width_before_after": [
+        300,
+        293
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 0.8884277564017513,
+      "height_before_after": [
+        40,
+        37
+      ],
+      "width_before_after": [
+        318,
+        309
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 0.8583032360065561,
+      "height_before_after": [
+        18,
+        22
+      ],
+      "width_before_after": [
+        297,
+        290
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 0.8579271017298976,
+      "height_before_after": [
+        26,
+        27
+      ],
+      "width_before_after": [
+        303,
+        295
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        31,
+        31
+      ],
+      "width_before_after": [
+        317,
+        317
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        39,
+        39
+      ],
+      "width_before_after": [
+        339,
+        339
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        21,
+        21
+      ],
+      "width_before_after": [
+        312,
+        312
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        34,
+        34
+      ],
+      "width_before_after": [
+        319,
+        319
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        30,
+        30
+      ],
+      "width_before_after": [
+        301,
+        301
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        35,
+        35
+      ],
+      "width_before_after": [
+        322,
+        322
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        43,
+        43
+      ],
+      "width_before_after": [
+        344,
+        344
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        23,
+        23
+      ],
+      "width_before_after": [
+        319,
+        319
+      ]
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 1.0,
+      "height_before_after": [
+        36,
+        36
+      ],
+      "width_before_after": [
+        325,
+        325
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond",
+      "alpha_area_ratio": 0.9766499334493193,
+      "height_before_after": [
+        39,
+        45
+      ],
+      "width_before_after": [
+        316,
+        324
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round",
+      "alpha_area_ratio": 1.1502296344896188,
+      "height_before_after": [
+        46,
+        52
+      ],
+      "width_before_after": [
+        337,
+        347
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "alpha_area_ratio": 0.964293758164537,
+      "height_before_after": [
+        31,
+        35
+      ],
+      "width_before_after": [
+        310,
+        319
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_soft",
+      "alpha_area_ratio": 1.0283608366000798,
+      "height_before_after": [
+        43,
+        48
+      ],
+      "width_before_after": [
+        317,
+        326
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "alpha_area_ratio": 0.8925580140313006,
+      "height_before_after": [
+        39,
+        44
+      ],
+      "width_before_after": [
+        299,
+        307
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "alpha_area_ratio": 1.022170788738285,
+      "height_before_after": [
+        43,
+        50
+      ],
+      "width_before_after": [
+        321,
+        330
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "alpha_area_ratio": 1.1995836258638952,
+      "height_before_after": [
+        50,
+        56
+      ],
+      "width_before_after": [
+        342,
+        352
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "alpha_area_ratio": 1.0216360459075238,
+      "height_before_after": [
+        33,
+        37
+      ],
+      "width_before_after": [
+        318,
+        327
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "alpha_area_ratio": 1.0418810522089104,
+      "height_before_after": [
+        43,
+        51
+      ],
+      "width_before_after": [
+        323,
+        332
+      ]
+    }
+  ],
+  "scope": "Numerical preservation/contact/geometry and area metrics, not a beauty score or physical-device validation."
+}

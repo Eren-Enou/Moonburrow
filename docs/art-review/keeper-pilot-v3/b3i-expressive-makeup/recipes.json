@@ -1,0 +1,2429 @@
+{
+  "records": [
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            365,
+            450
+          ],
+          "source_y_scale": 0.14129956485601133,
+          "output_support_window": [
+            297,
+            486,
+            158,
+            70
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            575,
+            657
+          ],
+          "source_y_scale": 0.13601194251202542,
+          "output_support_window": [
+            571,
+            485,
+            153,
+            72
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            356,
+            456
+          ],
+          "source_y_scale": 0.16623478218354273,
+          "output_support_window": [
+            276,
+            488,
+            185,
+            78
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            568,
+            665
+          ],
+          "source_y_scale": 0.16089217589837154,
+          "output_support_window": [
+            564,
+            484,
+            179,
+            78
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            365,
+            449
+          ],
+          "source_y_scale": 0.1396372170341759,
+          "output_support_window": [
+            298,
+            490,
+            156,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            570,
+            652
+          ],
+          "source_y_scale": 0.13601194251202542,
+          "output_support_window": [
+            566,
+            491,
+            153,
+            60
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            365,
+            453
+          ],
+          "source_y_scale": 0.1462866083215176,
+          "output_support_window": [
+            295,
+            487,
+            163,
+            73
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            568,
+            657
+          ],
+          "source_y_scale": 0.1476227180923203,
+          "output_support_window": [
+            564,
+            484,
+            165,
+            73
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            372,
+            449
+          ],
+          "source_y_scale": 0.12800078228132789,
+          "output_support_window": [
+            310,
+            492,
+            144,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            573,
+            650
+          ],
+          "source_y_scale": 0.1277185313832434,
+          "output_support_window": [
+            569,
+            488,
+            144,
+            69
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            363,
+            452
+          ],
+          "source_y_scale": 0.14794895614335304,
+          "output_support_window": [
+            292,
+            483,
+            165,
+            73
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            573,
+            659
+          ],
+          "source_y_scale": 0.14264667141505108,
+          "output_support_window": [
+            569,
+            482,
+            160,
+            76
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            354,
+            458
+          ],
+          "source_y_scale": 0.17288417347088444,
+          "output_support_window": [
+            271,
+            486,
+            192,
+            82
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            566,
+            667
+          ],
+          "source_y_scale": 0.16752690480139718,
+          "output_support_window": [
+            562,
+            482,
+            186,
+            81
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            361,
+            451
+          ],
+          "source_y_scale": 0.14961130396518846,
+          "output_support_window": [
+            289,
+            486,
+            167,
+            66
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            568,
+            654
+          ],
+          "source_y_scale": 0.14264667141505108,
+          "output_support_window": [
+            564,
+            488,
+            160,
+            63
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/dramatic.png",
+      "source_sha256": "7decc97a33a331ce283b0eb265e49079426899b686770d0c7091202600db3a63",
+      "body_fractions": [
+        0.43,
+        0.995
+      ],
+      "vertical_factor": 0.85,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_dramatic_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            409.15,
+            920.475
+          ],
+          "target_x": [
+            362,
+            453
+          ],
+          "source_y_scale": 0.1512736517870239,
+          "output_support_window": [
+            289,
+            481,
+            169,
+            76
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            163.535,
+            675.99
+          ],
+          "target_x": [
+            573,
+            660
+          ],
+          "source_y_scale": 0.14430535364080746,
+          "output_support_window": [
+            569,
+            480,
+            162,
+            78
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            365,
+            450
+          ],
+          "source_y_scale": 0.14467537870907957,
+          "output_support_window": [
+            307,
+            497,
+            148,
+            59
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            575,
+            657
+          ],
+          "source_y_scale": 0.140210886292391,
+          "output_support_window": [
+            571,
+            494,
+            143,
+            63
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            356,
+            456
+          ],
+          "source_y_scale": 0.1702063278930348,
+          "output_support_window": [
+            288,
+            500,
+            173,
+            69
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            568,
+            665
+          ],
+          "source_y_scale": 0.16585921915075524,
+          "output_support_window": [
+            564,
+            495,
+            168,
+            67
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            365,
+            449
+          ],
+          "source_y_scale": 0.1429733154301492,
+          "output_support_window": [
+            307,
+            500,
+            147,
+            59
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            570,
+            652
+          ],
+          "source_y_scale": 0.140210886292391,
+          "output_support_window": [
+            566,
+            499,
+            143,
+            59
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            365,
+            453
+          ],
+          "source_y_scale": 0.14978156854587063,
+          "output_support_window": [
+            305,
+            498,
+            153,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            568,
+            657
+          ],
+          "source_y_scale": 0.152180108292961,
+          "output_support_window": [
+            564,
+            494,
+            155,
+            63
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            372,
+            449
+          ],
+          "source_y_scale": 0.13105887247763678,
+          "output_support_window": [
+            319,
+            502,
+            135,
+            55
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            573,
+            650
+          ],
+          "source_y_scale": 0.1316614420062696,
+          "output_support_window": [
+            569,
+            497,
+            135,
+            60
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            363,
+            452
+          ],
+          "source_y_scale": 0.15148363182480098,
+          "output_support_window": [
+            302,
+            494,
+            155,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            573,
+            659
+          ],
+          "source_y_scale": 0.14705044172128814,
+          "output_support_window": [
+            569,
+            491,
+            150,
+            67
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            354,
+            458
+          ],
+          "source_y_scale": 0.17701458100875617,
+          "output_support_window": [
+            283,
+            499,
+            180,
+            71
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            566,
+            667
+          ],
+          "source_y_scale": 0.17269877457965235,
+          "output_support_window": [
+            562,
+            493,
+            175,
+            70
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            361,
+            451
+          ],
+          "source_y_scale": 0.1531856951037313,
+          "output_support_window": [
+            299,
+            497,
+            157,
+            63
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            568,
+            654
+          ],
+          "source_y_scale": 0.14705044172128814,
+          "output_support_window": [
+            564,
+            497,
+            150,
+            61
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/gothic.png",
+      "source_sha256": "bff53b94379b1ad16e03b5defaaaeb2020330286887a4d1025c8b5939f20f99a",
+      "body_fractions": [
+        0.39,
+        0.995
+      ],
+      "vertical_factor": 0.9,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/liner/liner_gothic_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            432.86,
+            961.63
+          ],
+          "target_x": [
+            362,
+            453
+          ],
+          "source_y_scale": 0.15488775838266167,
+          "output_support_window": [
+            300,
+            492,
+            158,
+            65
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            125.35000000000001,
+            651.6999999999999
+          ],
+          "target_x": [
+            573,
+            660
+          ],
+          "source_y_scale": 0.14876033057851243,
+          "output_support_window": [
+            569,
+            489,
+            152,
+            69
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            365,
+            450
+          ],
+          "source_y_scale": 0.05209397344228805,
+          "output_support_window": [
+            352,
+            511,
+            103,
+            44
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            575,
+            657
+          ],
+          "source_y_scale": 0.05093448913673632,
+          "output_support_window": [
+            571,
+            511,
+            100,
+            45
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            356,
+            456
+          ],
+          "source_y_scale": 0.06128702757916242,
+          "output_support_window": [
+            341,
+            509,
+            121,
+            56
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            568,
+            665
+          ],
+          "source_y_scale": 0.06025177373491981,
+          "output_support_window": [
+            563,
+            509,
+            117,
+            52
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            365,
+            449
+          ],
+          "source_y_scale": 0.05148110316649643,
+          "output_support_window": [
+            352,
+            515,
+            102,
+            36
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            570,
+            652
+          ],
+          "source_y_scale": 0.05093448913673632,
+          "output_support_window": [
+            566,
+            513,
+            100,
+            38
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            365,
+            453
+          ],
+          "source_y_scale": 0.05393258426966292,
+          "output_support_window": [
+            352,
+            509,
+            106,
+            51
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            568,
+            657
+          ],
+          "source_y_scale": 0.05528255528255528,
+          "output_support_window": [
+            564,
+            511,
+            107,
+            46
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            372,
+            449
+          ],
+          "source_y_scale": 0.04719101123595506,
+          "output_support_window": [
+            360,
+            516,
+            94,
+            38
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            573,
+            650
+          ],
+          "source_y_scale": 0.047828727604008504,
+          "output_support_window": [
+            569,
+            515,
+            94,
+            42
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            363,
+            452
+          ],
+          "source_y_scale": 0.05454545454545455,
+          "output_support_window": [
+            350,
+            509,
+            107,
+            47
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            573,
+            659
+          ],
+          "source_y_scale": 0.05341909836291859,
+          "output_support_window": [
+            569,
+            509,
+            104,
+            49
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            354,
+            458
+          ],
+          "source_y_scale": 0.0637385086823289,
+          "output_support_window": [
+            339,
+            507,
+            125,
+            60
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            566,
+            667
+          ],
+          "source_y_scale": 0.06273638296110205,
+          "output_support_window": [
+            561,
+            506,
+            122,
+            57
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            361,
+            451
+          ],
+          "source_y_scale": 0.05515832482124617,
+          "output_support_window": [
+            347,
+            513,
+            110,
+            38
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            568,
+            654
+          ],
+          "source_y_scale": 0.05341909836291859,
+          "output_support_window": [
+            564,
+            511,
+            104,
+            40
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/smoky.png",
+      "source_sha256": "d0e9b68e22926b346693ee359d387cd86b22685b50ee38352430b8db1b357a48",
+      "body_fractions": [
+        0.1,
+        0.99
+      ],
+      "vertical_factor": 0.45,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_smoky_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            98.5,
+            832.75
+          ],
+          "target_x": [
+            362,
+            453
+          ],
+          "source_y_scale": 0.05577119509703779,
+          "output_support_window": [
+            348,
+            508,
+            111,
+            49
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            261.14,
+            985.6
+          ],
+          "target_x": [
+            573,
+            660
+          ],
+          "source_y_scale": 0.054040250669464156,
+          "output_support_window": [
+            569,
+            508,
+            105,
+            50
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            365,
+            450
+          ],
+          "source_y_scale": 0.09122284961644936,
+          "output_support_window": [
+            345,
+            504,
+            110,
+            51
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            575,
+            657
+          ],
+          "source_y_scale": 0.08791369448285524,
+          "output_support_window": [
+            571,
+            501,
+            106,
+            55
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            356,
+            456
+          ],
+          "source_y_scale": 0.10732099954876397,
+          "output_support_window": [
+            333,
+            504,
+            128,
+            61
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            568,
+            665
+          ],
+          "source_y_scale": 0.10399546786386536,
+          "output_support_window": [
+            564,
+            503,
+            124,
+            58
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            365,
+            449
+          ],
+          "source_y_scale": 0.09014963962096173,
+          "output_support_window": [
+            345,
+            507,
+            109,
+            44
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            570,
+            652
+          ],
+          "source_y_scale": 0.08791369448285524,
+          "output_support_window": [
+            566,
+            506,
+            106,
+            45
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            365,
+            453
+          ],
+          "source_y_scale": 0.09444247960291229,
+          "output_support_window": [
+            345,
+            504,
+            113,
+            56
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            568,
+            657
+          ],
+          "source_y_scale": 0.09541852206065997,
+          "output_support_window": [
+            564,
+            501,
+            115,
+            56
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            372,
+            449
+          ],
+          "source_y_scale": 0.08263716965254826,
+          "output_support_window": [
+            354,
+            508,
+            100,
+            46
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            573,
+            650
+          ],
+          "source_y_scale": 0.08255310335585189,
+          "output_support_window": [
+            569,
+            503,
+            100,
+            54
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            363,
+            452
+          ],
+          "source_y_scale": 0.09551568959839993,
+          "output_support_window": [
+            342,
+            502,
+            115,
+            54
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            573,
+            659
+          ],
+          "source_y_scale": 0.09220216738445795,
+          "output_support_window": [
+            569,
+            498,
+            111,
+            60
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            354,
+            458
+          ],
+          "source_y_scale": 0.11161383953071452,
+          "output_support_window": [
+            331,
+            501,
+            132,
+            66
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            566,
+            667
+          ],
+          "source_y_scale": 0.10828394076546806,
+          "output_support_window": [
+            562,
+            501,
+            129,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            361,
+            451
+          ],
+          "source_y_scale": 0.09658889959388757,
+          "output_support_window": [
+            340,
+            505,
+            116,
+            46
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            568,
+            654
+          ],
+          "source_y_scale": 0.09220216738445795,
+          "output_support_window": [
+            564,
+            504,
+            111,
+            47
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3i-makeup/source/fan-final.png",
+      "source_sha256": "ae427d3e7cc4ccdfa55aabe057849a23453b56fd0de99417ea49c328323eb12b",
+      "body_fractions": [
+        0.16,
+        0.995
+      ],
+      "vertical_factor": 0.88,
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_dramatic_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            229.12,
+            1049.0900000000001
+          ],
+          "target_x": [
+            362,
+            453
+          ],
+          "source_y_scale": 0.0976621095893752,
+          "output_support_window": [
+            341,
+            500,
+            117,
+            57
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            31.915000000000006,
+            852.7199999999999
+          ],
+          "target_x": [
+            573,
+            660
+          ],
+          "source_y_scale": 0.09327428560985862,
+          "output_support_window": [
+            569,
+            496,
+            112,
+            62
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ]
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            365,
+            450
+          ],
+          "source_y_scale": 0.09465729815723188,
+          "output_support_window": [
+            359,
+            520,
+            98,
+            35
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            575,
+            657
+          ],
+          "source_y_scale": 0.09201175527651617,
+          "output_support_window": [
+            569,
+            521,
+            95,
+            35
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_round.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            356,
+            456
+          ],
+          "source_y_scale": 0.1113615272438022,
+          "output_support_window": [
+            350,
+            516,
+            113,
+            49
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            568,
+            665
+          ],
+          "source_y_scale": 0.10884317392465936,
+          "output_support_window": [
+            562,
+            516,
+            110,
+            45
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_dreamy.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            365,
+            449
+          ],
+          "source_y_scale": 0.09354368288479385,
+          "output_support_window": [
+            359,
+            524,
+            97,
+            27
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            570,
+            652
+          ],
+          "source_y_scale": 0.09201175527651617,
+          "output_support_window": [
+            564,
+            521,
+            95,
+            30
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_soft.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            365,
+            453
+          ],
+          "source_y_scale": 0.09799814397454594,
+          "output_support_window": [
+            359,
+            518,
+            101,
+            42
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            568,
+            657
+          ],
+          "source_y_scale": 0.09986641731231632,
+          "output_support_window": [
+            562,
+            521,
+            102,
+            36
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_liner_prod.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            372,
+            449
+          ],
+          "source_y_scale": 0.08574837597772769,
+          "output_support_window": [
+            366,
+            524,
+            90,
+            30
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            573,
+            650
+          ],
+          "source_y_scale": 0.08640128239380178,
+          "output_support_window": [
+            567,
+            524,
+            90,
+            33
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            363,
+            452
+          ],
+          "source_y_scale": 0.09911175924698397,
+          "output_support_window": [
+            357,
+            518,
+            102,
+            38
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            573,
+            659
+          ],
+          "source_y_scale": 0.09650013358268769,
+          "output_support_window": [
+            567,
+            519,
+            99,
+            39
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_round_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            354,
+            458
+          ],
+          "source_y_scale": 0.11581598833355428,
+          "output_support_window": [
+            348,
+            514,
+            117,
+            53
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            566,
+            667
+          ],
+          "source_y_scale": 0.1133315522308309,
+          "output_support_window": [
+            560,
+            514,
+            114,
+            49
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_dreamy_taller_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            361,
+            451
+          ],
+          "source_y_scale": 0.10022537451942198,
+          "output_support_window": [
+            355,
+            522,
+            103,
+            29
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            568,
+            654
+          ],
+          "source_y_scale": 0.09650013358268769,
+          "output_support_window": [
+            562,
+            519,
+            99,
+            32
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/source/soft.png",
+      "source_sha256": "8c26d5f924a0f239740f3932cc5931947aaeeaa157cd5906b5957be9cc619121",
+      "vertical_factor": 0.84,
+      "body_fractions": [
+        0.025,
+        0.975
+      ],
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/shadow/shadow_soft_b3h__eyes_almond_larger_exp.png",
+      "sides": [
+        {
+          "side": 0,
+          "source_body_x": [
+            105.85,
+            860.15
+          ],
+          "target_x": [
+            362,
+            453
+          ],
+          "source_y_scale": 0.10133898979186,
+          "output_support_window": [
+            356,
+            518,
+            104,
+            39
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        },
+        {
+          "side": 1,
+          "source_body_x": [
+            222.70000000000002,
+            971.3
+          ],
+          "target_x": [
+            573,
+            660
+          ],
+          "source_y_scale": 0.09762222815923056,
+          "output_support_window": [
+            567,
+            519,
+            100,
+            39
+          ],
+          "method": "per-column pigment contact bound to measured original lid; outside corners preserve painted wings; premultiplied bilinear sampling"
+        }
+      ],
+      "intent": "slightly broader diffuse wash, no new illustration"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_almond.png",
+      "source_sha256": "6ea20470d0e5e873d1a67ffe61fdd9c86962910a6806d7302a1e128d7e0b4e3e",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_round.png",
+      "source_sha256": "4e3cf3cff354f1113760cb25b251e35f446fbc4ee09640799e932eaca3f6ce29",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_round.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_dreamy.png",
+      "source_sha256": "6691bc3396a6a610e03fc5d47941e0dbb948bde8b263d911a5a1afdddf6c7fe5",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_dreamy.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_soft",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_soft.png",
+      "source_sha256": "c8e3efb779c494fa8c106d054f54019a191737bf29168a33e991c534f108471f",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_soft.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_liner_prod",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_liner_prod.png",
+      "source_sha256": "340751f5545fb6aa4992c940e9329915fc0fa856d0d90b1c380d6b39868f64f2",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_liner_prod.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_almond_taller_exp.png",
+      "source_sha256": "5ed3a56971b5259612a5b52b01486121c96466124cdc14ad04efb2fa05b5014c",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond_taller_exp.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_round_taller_exp.png",
+      "source_sha256": "7d3600fa144cbf4c1e703759ab8b391cd71c372ea28f84045ff49b3ee87e66a2",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_round_taller_exp.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_dreamy_taller_exp.png",
+      "source_sha256": "e84b41e533d0ff0d0fecbb8707b59111838927f589d42907b7ef0b9071f773ff",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_dreamy_taller_exp.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "source": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lashes/lashes_wispy_b3h__eyes_almond_larger_exp.png",
+      "source_sha256": "31846e96d57f349d5a9db48fb48fedde7bf333e2382cbc18f0e8b46349d01818",
+      "output": "res://assets/keepers/pilot-v3/b3i-makeup/lashes/lashes_wispy_b3h__eyes_almond_larger_exp.png",
+      "intent": "alpha and silhouette unchanged; dark root value .10 -> .50 within 3 source px above measured contact"
+    }
+  ],
+  "root_value": "lash value .10 at contact -> .50 at 3px above; alpha unchanged by value treatment",
+  "smoky_density": "source_alpha * clamp((.60-source_luminance)/.48,.35,.80), then existing 16-native-px feather",
+  "shadow_connection": "source-alpha cumulative maximum downward to measured lid minus2px; Gaussian2.5source px; clamp above contact with 2px fade; neutral gray127 throughout expanded support; soft-wash density .65",
+  "no_new_saved_fields": true
+}
