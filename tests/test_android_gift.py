@@ -1,0 +1,111 @@
+"""Host-only: the QR code, and what may go into the gift. No network, no ADB."""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
+import gift_package
+import qr
+
+
+def read(grid):
+    """A reader written from the standard, not from the writer: finds the
+    version by size, the mask from the format bits, walks the modules, undoes
+    the interleaving and checks every block's syndromes."""
+    size = len(grid)
+    version = (size-17)//4
+    word = 0
+    for row, column in [(8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 7), (8, 8), (7, 8), (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8)]:
+        word = word << 1 | grid[row][column]
+    word ^= 0b101010000010010
+    assert word >> 13 == 0, 'level M'
+    mask = word >> 10 & 7
+
+    def function(r, c):
+        if (r < 9 and c < 9) or (r < 9 and c >= size-8) or (r >= size-8 and c < 9) or r == 6 or c == 6:
+            return True
+        return version > 1 and size-9 <= r <= size-5 and size-9 <= c <= size-5
+
+    flip = [lambda i, j: (i+j) % 2, lambda i, j: i % 2, lambda i, j: j % 3, lambda i, j: (i+j) % 3, lambda i, j: (i//2+j//3) % 2,
+            lambda i, j: (i*j) % 2+(i*j) % 3, lambda i, j: ((i*j) % 2+(i*j) % 3) % 2, lambda i, j: ((i+j) % 2+(i*j) % 3) % 2][mask]
+    bits = []
+    for pair, right in enumerate([c for c in range(size-1, 6, -2)]+[5, 3, 1]):
+        rows = range(size-1, -1, -1) if pair % 2 == 0 else range(size)
+        for r in rows:
+            for c in (right, right-1):
+                if not function(r, c):
+                    bits.append(int(grid[r][c]) ^ (flip(r, c) == 0))
+    words = [int(''.join(map(str, bits[i:i+8])), 2) for i in range(0, len(bits)//8*8, 8)]
+    count, data, ec = {1: (1, 16, 10), 2: (1, 28, 16), 3: (1, 44, 26), 4: (2, 32, 18), 5: (2, 43, 24), 6: (4, 27, 16)}[version]
+    blocks = [[words[i*count+b] for i in range(data)]+[words[data*count+i*count+b] for i in range(ec)] for b in range(count)]
+
+    def times(a, b):
+        total = 0
+        while b:
+            if b & 1:
+                total ^= a
+            a = a << 1 ^ (0x11d if a & 128 else 0)
+            b >>= 1
+        return total
+    for block in blocks:
+        root = 1
+        for _ in range(ec):
+            value = 0
+            for item in block:
+                value = times(value, root) ^ item
+            assert value == 0, 'a block does not check'
+            root = times(root, 2)
+    stream = ''.join(format(item, '08b') for block in blocks for item in block[:data])
+    assert stream[:4] == '0100'
+    length = int(stream[4:12], 2)
+    return bytes(int(stream[12+8*i:20+8*i], 2) for i in range(length)).decode()
+
+
+class GiftTests(unittest.TestCase):
+    def test_published_values(self):
+        # The worked example every QR tutorial uses: "HELLO WORLD", 1-M.
+        data = [32, 91, 11, 120, 209, 114, 220, 77, 67, 64, 236, 17, 236, 17, 236, 17]
+        self.assertEqual(qr.correction(data, 10), [196, 35, 39, 119, 235, 215, 231, 226, 93, 23])
+        self.assertEqual(format(qr.format_bits(0), '015b'), '101010000010010')
+        self.assertEqual(format(qr.format_bits(5), '015b'), '100000011001110')
+
+    def test_every_length_reads_back(self):
+        for length in range(1, 107):
+            text = ('https://example.com/'+'moon-burrow/'*9)[:length]
+            self.assertEqual(read(qr.matrix(text)), text)
+        with self.assertRaises(ValueError):
+            qr.matrix('x'*107)
+
+    def test_only_the_game_itself_is_a_gift(self):
+        good = {'signer': gift_package.SIGNER, 'debuggable': False, 'permissions': ['android.permission.VIBRATE'], 'package': gift_package.PACKAGE}
+        self.assertEqual(gift_package.problems(good, False), [])
+        for change in [{'signer': 'other'}, {'debuggable': True}, {'permissions': ['android.permission.INTERNET', 'android.permission.VIBRATE']}, {'package': gift_package.PACKAGE+'.playtest'}]:
+            self.assertEqual(len(gift_package.problems({**good, **change}, False)), 1)
+        self.assertEqual(gift_package.problems({**good, 'package': gift_package.PACKAGE+'.playtest'}, True), [])
+
+    def test_the_folder(self):
+        with tempfile.TemporaryDirectory() as folder:
+            apk = Path(folder)/'game.apk'
+            apk.write_bytes(b'not really')
+            facts = {'version': '1.0.0', 'code': 100, 'package': gift_package.PACKAGE, 'signer': gift_package.SIGNER, 'size': 67_000_000,
+                     'sha': __import__('hashlib').sha256(b'not really').hexdigest()}
+            out = Path(folder)/'gift'
+            name = gift_package.build(apk, 'https://example.com/a', out, False, facts)
+            page = (out/'page/index.html').read_text(encoding='utf-8')
+            self.assertIn('href="%s"' % name, page)
+            self.assertIn(facts['sha'], page)
+            self.assertIn('noindex', page)
+            self.assertNotIn('{', page.split('</style>')[1])
+            self.assertNotIn('DRAFT', page)
+            self.assertIn(facts['sha'], (out/'page'/(name+'.sha256')).read_text())
+            for text in [page, (out/'archive/ABOUT.txt').read_text(), (out/'card/card.html').read_text(encoding='utf-8')]:
+                self.assertNotIn('Users', text)
+            with self.assertRaises(SystemExit):
+                gift_package.build(apk, 'https://example.com/a', out, False, facts)
+            with self.assertRaises(SystemExit):
+                gift_package.build(apk, 'http://example.com/a', Path(folder)/'other', False, facts)
+
+
+if __name__ == '__main__':
+    unittest.main()

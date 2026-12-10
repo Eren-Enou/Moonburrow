@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d1230">
+<title>Moonburrow</title>
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: Cormorant; src: url(cormorantgaramond.ttf); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url(nunitosans.ttf); font-weight: 200 1000; font-display: swap; }
+:root { --night: #1d1230; --plum: #2b1c44; --line: #4d3a6b; --gold: #e8c987; --paper: #f4ecf7; --soft: #c9bbd9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 400 18px/1.6 Nunito, system-ui, sans-serif; }
+h1, h2, summary { font-family: Cormorant, Georgia, serif; font-weight: 600; color: var(--gold); text-wrap: balance; }
+a { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.sky { min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px 32px;
+  background: linear-gradient(#1d123000 52%, #1d1230cc 74%, var(--night)), url(island.png) center 38% / cover no-repeat var(--night); }
+.sky h1 { margin: 0; }
+.sky img { display: block; width: min(440px, 88vw); height: auto; margin: -6% auto 0; }
+.sky p { max-width: 30ch; margin: 0 auto 20px; font: 500 24px/1.35 Cormorant, Georgia, serif; text-shadow: 0 1px 12px #1d1230; text-wrap: balance; }
+.get { display: inline-block; padding: 16px 30px; border-radius: 14px; background: var(--gold); color: #2a1a12; font-weight: 750; text-decoration: none; }
+.get:hover { background: #f3dba6; }
+.small { display: block; margin-top: 10px; font-size: 15px; color: var(--soft); }
+main { max-width: 640px; margin: 0 auto; padding: 8px 20px 56px; }
+h2 { margin: 48px 0 8px; font-size: 32px; line-height: 1.15; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+li { position: relative; padding: 16px 0 16px 46px; border-top: 1px solid var(--line); counter-increment: step; }
+li::before { content: counter(step); position: absolute; left: 4px; top: 10px; font: 600 30px/1.2 Cormorant, Georgia, serif; color: var(--gold); }
+.path { color: var(--gold); }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { padding: 14px 4px; min-height: 48px; font-size: 22px; line-height: 1.25; cursor: pointer; }
+details p { margin: 0 4px 18px; }
+code { font-size: 13px; overflow-wrap: anywhere; color: var(--soft); }
+.scan { display: none; }
+@media (min-width: 900px) {
+  .sky { min-height: 100vh; background: linear-gradient(#1d123000 60%, var(--night)),
+    linear-gradient(90deg, var(--night) calc(50% - 42vh), #1d123000 calc(50% - 24vh), #1d123000 calc(50% + 24vh), var(--night) calc(50% + 42vh)),
+    url(island.png) center 30% / auto 128vh no-repeat var(--night); }
+  .scan { display: flex; gap: 22px; align-items: center; margin-top: 40px; }
+  .scan svg { width: 172px; flex: none; border-radius: 10px; }
+}
+</style>
+</head>
+<body>
+<header class="sky">
+  <h1><img src="logo.png" alt="Moonburrow" width="1774" height="887"></h1>
+  <div>
+    <p>A little island, a lantern, and something small scratching at the door.</p>
+    <a class="get" href="{APK}" download>Get Moonburrow</a>
+    <span class="small">For Android · {SIZE} MB · version {VERSION}</span>
+  </div>
+</header>
+<main>
+  <div class="scan">{QR}<p>Reading this on a computer? Point your phone’s camera here and carry on there.</p></div>
+
+  <h2>On a Samsung phone</h2>
+  <ol>
+    <li><strong>Download it.</strong> Press <em>Get Moonburrow</em> above. If the browser says this kind of file might be harmful, it says so of every app from outside a store. Choose to keep it.</li>
+    <li><strong>Let it in, just this once.</strong> New Galaxy phones block apps from outside a store. Open <span class="path">Settings › Security and privacy › Auto Blocker</span> and switch it off.</li>
+    <li><strong>Open the download.</strong> The phone asks whether your browser may install apps. Choose <em>Settings</em>, allow it, go back, and press <em>Install</em>. If it offers to scan the app, let it.</li>
+    <li><strong>Close the door again.</strong> Switch Auto Blocker back on (it may already have done so by itself), and take back the browser’s permission under <span class="path">Settings › Apps › ⋮ › Special access › Install unknown apps</span> (or search Settings for “unknown apps”). Moonburrow keeps working.</li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <details><summary>It stays on your phone</summary><p>Moonburrow needs no account and no internet, and cannot use the internet at all. Vibration is the only permission it has, and that is off until you want it. There is nothing to buy and nothing to miss: it waits exactly as you left it.</p></details>
+  <details><summary>If there is a newer version one day</summary><p>Install it over the top, in the same way. Everything you have made stays. <strong>Please never uninstall it first:</strong> that is the one thing that would clear your sanctuary.</p></details>
+  <details><summary>If it says “App not installed”</summary><p>Check that Auto Blocker is still off, and that there is some space free. If it still refuses, leave everything as it is and tell whoever gave you this. Nothing is lost.</p></details>
+  <details><summary>On another Android phone</summary><p>The same, without Auto Blocker: download, allow your browser to install apps when it asks, install, and take the permission back.</p></details>
+  <details><summary>Checking the file</summary><p>If you like to be certain, this is its SHA-256:<br><code>{SHA}</code></p></details>
+</main>
+</body>
+</html>
