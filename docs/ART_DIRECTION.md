@@ -40,9 +40,9 @@ Source dimensions are not gameplay constants. Import caps limit the longest edge
 | Twelve ingredients | 1254×1254 PNG | 256 | Board icon max 64, tier badge separate; recipe icon 32×32 |
 | Eight offerings | 1254×1254 PNG | 256 | Cauldron art 112×112 |
 | Decorations | Versioned PNG, often 1536×1024; check manifest | 512 | Shop 96×96; room uses category slot box |
-| Home interior | 1189×1323 PNG | 1024 | Fitted within a room control using the 540×600 reference |
-| Forage scenery | 1122×1402 PNG | 1024 | Passive background beneath native board/UI |
-| Discovery altar | 1448×1086 PNG | 1024 | Passive stage behind separate familiar art |
+| Home interior | 1189×1323 PNG | none | Fitted within a room control using the 540×600 reference |
+| Forage scenery | 1122×1402 PNG | none | Passive background beneath native board/UI |
+| Discovery altar | 1448×1086 PNG | none | Passive stage behind separate familiar art |
 | Wordmark | 1774×887 PNG | 1024 | Intro and native boot, no forced wait |
 | Island opening art | 1024×1536 PNG | 1024 | Intro illustration |
 | Launcher SVG family | Legacy 512; adaptive 432 | Rasterized per platform density | Independent legacy/foreground/background/monochrome sources |

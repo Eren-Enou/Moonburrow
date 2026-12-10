@@ -36,6 +36,18 @@ static func theme() -> Theme:
 	result.set_stylebox("disabled", "Button", style(Color("292433"), Color("42384e")))
 	result.set_stylebox("focus", "Button", style(Color.TRANSPARENT, GOLD))
 	result.set_stylebox("panel", "PanelContainer", style(PLUM))
+	# A slim bar in the game's own colours, with a gap between it and whatever
+	# it stands beside. The same eight units wide as before in all.
+	var track := StyleBoxEmpty.new()
+	track.content_margin_left = 8
+	result.set_stylebox("scroll", "VScrollBar", track)
+	result.set_stylebox("scroll_focus", "VScrollBar", StyleBoxEmpty.new())
+	for grabber in [["grabber", Color(LILAC, 0.55)], ["grabber_highlight", LILAC], ["grabber_pressed", GOLD]]:
+		var bar := StyleBoxFlat.new()
+		bar.bg_color = grabber[1]
+		bar.set_corner_radius_all(2)
+		bar.expand_margin_left = -4.0
+		result.set_stylebox(grabber[0], "VScrollBar", bar)
 	result.set_constant("separation", "VBoxContainer", 12)
 	result.set_constant("separation", "HBoxContainer", 10)
 	return result

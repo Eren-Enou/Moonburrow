@@ -4,7 +4,7 @@ extends SceneTree
 # graphics card, and saves a picture of each main screen plus measurements.
 # Run it through tools/viewport_review.py, which keeps the window off screen.
 # Review evidence only: it is not the phone (no Android, other GPU and colour).
-#   ... --script tools/viewport_review.gd -- WIDTH HEIGHT OUT_DIR [SCREEN,...]
+#   ... --script tools/viewport_review.gd -- WIDTH HEIGHT OUT_DIR [CUTOUT_PIXELS [SCREEN,...]]
 # The app never sees these numbers as anything but its window size.
 
 const SAVE := "user://viewport-review.json"
@@ -27,7 +27,10 @@ func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	pixels = Vector2i(int(args[0]), int(args[1]))
 	out = args[2]
-	if args.size() > 3: only = Array(args[3].split(","))
+	var cutout := int(args[3]) if args.size() > 3 else 0
+	if cutout > 0: MoonSafeArea.trial = Rect2i(0, cutout, pixels.x, pixels.y - cutout)
+	if args.size() > 4 and not args[4].is_empty(): only = Array(args[4].split(","))
+	report["cutout_pixels"] = cutout
 	# The project's own stretch rule (canvas_items, expand), from its settings.
 	var base := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 	var factor := minf(pixels.x / base.x, pixels.y / base.y)
@@ -101,9 +104,57 @@ func screens() -> void:
 	await shot("tale_table", func() -> void:
 		app.tales.arrange("button_table", "tea", "celestial")
 		app.tales_view.arrange("button_table"))
+	await button_tale()
 	await shot("tale_cauldron", func() -> void: app.tales_view.practise_with("hex_spell"))
 	await shot("settings", func() -> void: app.show_settings())
 	await shot("keeper_editor", func() -> void: app.atelier_view.keeper_view.open_keeper(keeper()))
+
+# Button's whole tale, played through: for the artists and for the phone's eye.
+func button_tale() -> void:
+	const ID := "button_table"
+	var view: MoonTalesView = app.tales_view
+	var kept: Dictionary = app.tales.record().active[ID].duplicate(true)
+	app.tales.record().active.erase(ID)
+	await shot("button_1_offer", func() -> void: view.open(ID))
+	app.tales.start(ID)
+	await shot("button_1_invitation", func() -> void: view.open(ID))
+	app.tales.answer(ID, "join", "love")
+	app.tales.advance(ID, "")
+	await shot("button_2_recipe", func() -> void: view.open(ID))
+	app.tales.advance(ID, "midnight_macaron")
+	await shot("button_2_share", journal_card.bind(ID))
+	app.tales.advance(ID, "midnight_macaron")
+	for part in [["cloth", "rose_velvet"], ["tea", "wildflower"], ["centre", "lantern"]]: app.tales.arrange(ID, part[0], part[1])
+	await shot("button_3_cupboard", func() -> void: view.open(ID))
+	await shot("button_3_choosing", func() -> void:
+		view.choose_part(ID, "cloth", "moss_linen", "")
+		view.choose_part(ID, "centre", "flowers", ""))
+	await shot("button_3_choosing_other", func() -> void:
+		view.choose_part(ID, "cloth", "midnight_blue", "")
+		view.choose_part(ID, "tea", "celestial", "")
+		view.choose_part(ID, "centre", "fallen_star", ""))
+	await shot("button_3_card", journal_card.bind(ID))
+	app.tales.advance(ID, "")
+	await shot("button_4_moment", func() -> void: view.converse(ID, 2))
+	await shot("button_4_quiet", func() -> void: view.answer_beat(ID, 2, "quiet"))
+	await shot("button_5_ending", func() -> void: view.advance(ID, ""))
+	if not only.is_empty() and "button_5_ending" not in only: app.tales.advance(ID, "")
+	app.tales.record().done.erase(ID)
+	app.tales.record().active[ID] = {"stage": "moment", "picks": {"on_the_table": "midnight_macaron", "together": "quiet"}}
+	await shot("button_5_ending_table", func() -> void:
+		view.advance(ID, "")
+		await settle(4)
+		var below := app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+		below.scroll_vertical = 100000)
+	await shot("button_6_memory", func() -> void: view.remember(ID))
+	app.tales.record().done.erase(ID)
+	app.tales.record().active[ID] = kept
+
+func journal_card(id: String) -> void:
+	app.show_page("Journal")
+	await settle(4)
+	var card: Control = app.content.find_child("Tale_" + id, true, false)
+	if card != null: app.scroll.scroll_vertical += int(card.get_global_rect().position.y - app.scroll.get_global_rect().position.y)
 
 func shot(id: String, show: Callable) -> void:
 	if not only.is_empty() and id not in only: return

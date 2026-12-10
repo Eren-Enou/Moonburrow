@@ -27,6 +27,9 @@ PHONES = {
     'moto-g': (720, 1600),          # compatibility and performance target
     'short-16x9': (1080, 1920),     # the shortest shape still supported
 }
+# Pixels the camera hole takes from the top. A guess until the phones say so
+# themselves; --cutout overrides it.
+CUTOUTS = {'s26-ultra': 130, 's26-ultra-fhd': 98, 'moto-g': 64}
 DESKTOP = 'MoonburrowReview'
 GENERIC_ALL = 0x10000000
 CREATE_NO_WINDOW = 0x08000000
@@ -88,6 +91,7 @@ def main():
     parser.add_argument('phone', help='one of %s, or WIDTHxHEIGHT' % ', '.join(PHONES))
     parser.add_argument('--screens', default='', help='only these, separated by commas')
     parser.add_argument('--out', type=Path, default=None)
+    parser.add_argument('--cutout', type=int, default=None, help='pixels held back at the top for the camera')
     parser.add_argument('--seconds', type=int, default=240)
     args = parser.parse_args()
     if sys.platform != 'win32':
@@ -98,9 +102,8 @@ def main():
     (out / 'report.json').unlink(missing_ok=True)
     log = out / 'godot.log'
     command = [GODOT, '--path', ROOT, '--rendering-driver', 'opengl3', '--audio-driver', 'Dummy', '--resolution', '320x320',
-               '--log-file', log, '--script', 'tools/viewport_review.gd', '--', size[0], size[1], out.as_posix()]
-    if args.screens:
-        command.append(args.screens)
+               '--log-file', log, '--script', 'tools/viewport_review.gd', '--', size[0], size[1], out.as_posix(),
+               CUTOUTS.get(args.phone, 0) if args.cutout is None else args.cutout, args.screens]
     code = run_hidden(command, args.seconds)
     if code is None:
         print(f'Stopped after {args.seconds} s; see {log}')

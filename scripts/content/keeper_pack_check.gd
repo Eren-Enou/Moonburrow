@@ -13,6 +13,9 @@ extends RefCounted
 const FORMATS := ["svg", "png", "webp"]
 const GRAY_TOLERANCE := 0.09
 const TEXTURE_CAP := 512
+# A pack may add a larger copy of a layer, in a "large" folder beside it, for
+# portraits drawn big (MoonKeeperPortrait). Same file, higher import limit.
+const LARGE_CAP := 1024
 # Per-file provenance for produced packs (catalog key "manifest").
 const MANIFEST_FIELDS := ["file", "sha256", "parts", "role", "tint", "channel", "bases", "version", "source", "prompt_id", "template", "review"]
 const ROLES := ["base", "color", "ink", "detail", "shine", "shade", "background"]
@@ -63,6 +66,25 @@ func check_import_caps(data: Dictionary) -> PackedStringArray:
 		if seen.has(file.path) or not ResourceLoader.exists(file.path): continue
 		seen[file.path] = true
 		over_cap(file.path, found)
+	found.append_array(check_large_copies(seen.keys()))
+	return found
+
+# All or none (a face of mixed sharpness looks wrong), and byte for byte the
+# approved layer, so an approval never covers a picture nobody saw.
+static func check_large_copies(paths: Array) -> PackedStringArray:
+	var found := PackedStringArray()
+	var copies := {}
+	for path in paths:
+		var copy := MoonKeeperPortrait.large_copy(path)
+		if not copy.is_empty(): copies[path] = copy
+	if copies.is_empty(): return found
+	for path in paths:
+		if not copies.has(path):
+			found.append("No larger copy of this layer, though others have one (tools/make_large_keeper_layers.py): " + path)
+			continue
+		if FileAccess.get_sha256(copies[path]) != FileAccess.get_sha256(path): found.append("Larger copy is not the same picture: " + copies[path])
+		var texture := load(copies[path]) as Texture2D
+		if texture == null or maxi(texture.get_width(), texture.get_height()) > LARGE_CAP: found.append("Larger copy exceeds %d px (run tools/make_large_keeper_layers.py): %s" % [LARGE_CAP, copies[path]])
 	return found
 
 static func over_cap(path: String, found: PackedStringArray) -> void:
@@ -172,12 +194,9 @@ static func mask_import_errors(path: String) -> PackedStringArray:
 static func import_settings_errors(settings: String, path: String) -> PackedStringArray:
 	var found := PackedStringArray()
 	for line in ["compress/mode=0", "mipmaps/generate=false", "detect_3d/compress_to=0"]:
-		if not settings.contains("
-" + line): found.append("Dye mask import needs %s: %s" % [line, path])
-	var cap := settings.find("
-process/size_limit=")
-	var limit := int(settings.substr(cap + 20).get_slice("
-", 0)) if cap >= 0 else 0
+		if not settings.contains("\n" + line): found.append("Dye mask import needs %s: %s" % [line, path])
+	var cap := settings.find("\nprocess/size_limit=")
+	var limit := int(settings.substr(cap + 20).get_slice("\n", 0)) if cap >= 0 else 0
 	if limit < 1 or limit > TEXTURE_CAP: found.append("Dye mask import needs process/size_limit 1–%d: %s" % [TEXTURE_CAP, path])
 	return found
 

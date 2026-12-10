@@ -48,6 +48,11 @@ var wardrobe: MoonWardrobe
 var ideas: MoonIdeas
 var ideas_hidden := false  # "Not now" hides the ideas card until the next launch
 var collections_view: MoonCollectionsView
+# The phone's own safe area (MoonSafeArea), and what is laid out by it.
+var safe: Dictionary = MoonSafeArea.none()
+var safe_wait := 0.0
+var page_margin: MarginContainer
+var dialog_margin: MarginContainer
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -105,7 +110,9 @@ func _ready() -> void:
 	if not tales.validate(catalog, wandering).is_empty():
 		push_error("Invalid Familiar Tales content: " + str(tales.validate(catalog, wandering)))
 		return
+	safe = MoonSafeArea.read(get_viewport_rect().size)
 	build_shell()
+	get_viewport().size_changed.connect(check_safe_area)
 	effects = MoonEffects.new()
 	add_child(effects)
 	show_page("Home")
@@ -132,7 +139,28 @@ var keyboard_room: Control
 
 var keyboard_supported := DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD)
 
-func _process(_delta: float) -> void:
+# Pages and dialogs stay clear of the camera. The phone may answer only once
+# the window is up, and may change its answer (a fold, a display setting).
+func check_safe_area() -> void:
+	var now := MoonSafeArea.read(get_viewport_rect().size)
+	if now == safe: return
+	safe = now
+	apply_safe_area()
+
+func apply_safe_area() -> void:
+	keep_clear(page_margin, {"left": 20, "top": 24, "right": 20, "bottom": 20})
+	if is_instance_valid(dialog_margin): keep_clear(dialog_margin, {"left": 28, "top": 28, "right": 28, "bottom": 28})
+	var room := content.get_node_or_null("Room") as Control
+	if room != null: room.custom_minimum_size.y = room_height()
+
+func keep_clear(margin: MarginContainer, usual: Dictionary) -> void:
+	for side in usual: margin.add_theme_constant_override("margin_" + side, MoonSafeArea.margin(usual[side], safe[side]))
+
+func _process(delta: float) -> void:
+	safe_wait += delta
+	if safe_wait >= 1.0:
+		safe_wait = 0.0
+		check_safe_area()
 	if not keyboard_supported: return
 	var pixels := DisplayServer.virtual_keyboard_get_height()
 	var focus := get_viewport().gui_get_focus_owner()
@@ -215,15 +243,12 @@ func build_shell() -> void:
 	forage_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	forage_background.modulate.a = 0.65
 	add_child(forage_background)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 20)
-	margin.add_theme_constant_override("margin_top", 24)
-	margin.add_theme_constant_override("margin_bottom", 20)
-	add_child(margin)
+	page_margin = MarginContainer.new()
+	page_margin.name = "PageMargin"
+	page_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page_margin)
 	body = VBoxContainer.new()
-	margin.add_child(body)
+	page_margin.add_child(body)
 	header = HBoxContainer.new()
 	body.add_child(header)
 	var title := MoonUI.label("☾  MOONBURROW", 24, MoonUI.GOLD)
@@ -275,6 +300,7 @@ func build_shell() -> void:
 		column.add_child(caption)
 		navigation.add_child(button)
 		navigation_buttons[destination] = button
+	apply_safe_area()
 
 func clear_content() -> void:
 	for child in content.get_children():
@@ -426,7 +452,7 @@ func home() -> void:
 	var room := Control.new()
 	room.name = "Room"
 	room.mouse_filter = Control.MOUSE_FILTER_PASS
-	room.custom_minimum_size.y = 440
+	room.custom_minimum_size.y = room_height()
 	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(room)
 	var environment := MoonUI.image(catalog.data.presentation.environment, Vector2.ZERO)
@@ -592,6 +618,15 @@ func go_to(destination: String, target: String = "") -> void:
 				sanctuary_view.open_nook(target, "")
 		_: show_page(destination)
 
+# The sanctuary grows with the screen: whatever height a phone has beyond the
+# design's own goes to the room, until the painting fills the column. A short
+# screen keeps the original size, so what follows stays within reach.
+func room_height() -> float:
+	var screen := get_viewport_rect().size
+	var column := screen.x - page_margin.get_theme_constant("margin_left") - page_margin.get_theme_constant("margin_right")
+	var designed := float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	return clampf(440.0 + screen.y - safe.top - safe.bottom - designed, 440.0, maxf(440.0, column * 600.0 / 540.0))
+
 func layout_room(room: Control) -> void:
 	var scale_factor := minf(room.size.x / 540.0, room.size.y / 600.0)
 	var origin := (room.size - Vector2(540, 600) * scale_factor) * 0.5
@@ -648,7 +683,9 @@ func portrait_visit(id: String) -> void:
 	var box := dialog(view.title(record))
 	var stage := CenterContainer.new()
 	box.add_child(stage)
-	stage.add_child(view.portrait(record.appearance, 460, "PortraitVisitImage"))
+	var picture := view.portrait(record.appearance, 460, "PortraitVisitImage")
+	picture.detailed = true
+	stage.add_child(picture)
 	if not str(record.notes).is_empty(): box.add_child(MoonUI.label(record.notes, 18))
 	var friend := atelier.companion(id)
 	var choose := MoonUI.button("Companion: " + (catalog.find_entry("familiars", friend).name if not friend.is_empty() else "choose a friend"), choose_companion.bind(id), store.writable and not state.value.familiars.is_empty())
@@ -1229,13 +1266,13 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	veil.color = Color(0.04, 0.03, 0.07, 1.0)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(veil)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 28)
-	overlay.add_child(margin)
+	dialog_margin = MarginContainer.new()
+	dialog_margin.name = "DialogMargin"
+	dialog_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(dialog_margin)
+	apply_safe_area()
 	var column := VBoxContainer.new()
-	margin.add_child(column)
+	dialog_margin.add_child(column)
 	column.add_child(MoonUI.label(title, 30, MoonUI.GOLD))
 	var scroller := ScrollContainer.new()
 	scroller.size_flags_vertical = Control.SIZE_EXPAND_FILL

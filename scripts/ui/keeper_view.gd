@@ -173,13 +173,15 @@ func view(id: String) -> void:
 	# The portrait as large as the screen allows, in a candlelit mount.
 	# Room: the dialog's margins (56), the mount's own padding and border, and
 	# a scrollbar's width.
-	var room: Vector2 = app.get_viewport_rect().size
+	var room: Vector2 = app.get_viewport_rect().size - Vector2(app.safe.left + app.safe.right, app.safe.top + app.safe.bottom)
 	var height: float = minf((room.x - 104.0) / 0.8, room.y * 0.56)
 	var mount := PanelContainer.new()
 	mount.name = "KeeperViewMount"
 	mount.add_theme_stylebox_override("panel", MoonUI.style(Color("17131f"), MoonUI.GOLD, 18))
 	mount.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	mount.add_child(portrait(record.appearance, height, "KeeperViewPortrait"))
+	var picture := portrait(record.appearance, height, "KeeperViewPortrait")
+	picture.detailed = true
+	mount.add_child(picture)
 	box.add_child(mount)
 	var facts: Array = []
 	if details.has("pronouns"): facts.append(str(details.pronouns))

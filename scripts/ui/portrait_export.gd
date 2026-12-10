@@ -31,6 +31,8 @@ static func render(host: Node, appearance: Dictionary) -> Image:
 	backdrop.size = Vector2(SIZE)
 	frame.add_child(backdrop)
 	var portrait := MoonKeeperPortrait.new()
+	portrait.detailed = true
+	portrait.patient = false
 	portrait.size = Vector2(SIZE)
 	portrait.set_appearance(appearance)
 	frame.add_child(portrait)

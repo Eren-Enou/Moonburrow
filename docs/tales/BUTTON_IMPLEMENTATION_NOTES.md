@@ -74,5 +74,5 @@ Minimal, needed by the interface; none changes the story:
 
 1. The interface words above.
 2. Painted art, canvas and treat overlays: BUTTON_ART_SPEC.md.
-3. Whether the supporting pictures (recipe page, cupboard) are wanted; the `picture` fields already support them with no code.
+3. Whether the supporting pictures (recipe page, cupboard) are wanted; the recipe page needs only a data entry; the cupboard needs a small change, because an `arrange` stage shows only its scene.
 4. Whether a shared-treat layer on the table is wanted (a small extension; the ordering already allows it, since the treat is shared before the table is set).

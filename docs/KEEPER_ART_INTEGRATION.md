@@ -50,12 +50,14 @@ Exports now exclude `assets/keepers/pilot-v2/*` (70 files, about 1 MB) and `cont
 - Layers import with lossless compression and a 512 px size limit (`process/size_limit=512`, enforced by `tools/set_import_cap.py`). A 512×640 RGBA layer is about 1.3 MB of texture memory.
 - A composed Keeper uses roughly 20–25 layers. Godot caches each texture once, so a screen with several Keepers that share parts costs far less than the sum of their layers. Worst case, a fully distinct Keeper is about 30 MB.
 - The phone's measured process memory during QA24 was 224–274 MiB with pilot v1 (SVG layers rasterised to the same cap), so the painted set is expected to be the same order of size. **Measure on the Moto G before approving a swap**: `tools/android_keeper_pilot_qa.py` records memory around the Sketchbook and editor.
+- **Larger copies for large portraits (optional, painted packs only).** A pack may hold a second copy of every layer in a `large/` folder beside it: the same file, imported at up to 1024 px. `MoonKeeperPortrait` uses them only where a portrait is shown for its own sake (the viewer, a visited frame, a saved picture) **and** is drawn at least 1.6 times larger than its ordinary layers. So the S26 Ultra's viewer uses them and the Moto G's does not; a saved picture uses them on both. On screen the ordinary layers show first and the face sharpens all at once. `check_import_caps` refuses a partial set or a copy whose bytes differ. Make them with `tools/make_large_keeper_layers.py`. Cost: about 3.2 MiB per layer while shown.
+  - Tried on the v3 pilot pack in a throwaway copy (43 layers, 22 in the portrait): sharp after 67 ms on this PC, about 71 MiB more while open, released on closing. **Not measured on a phone.**
 - Thumbnail caching is **not** implemented: there is no measurement showing composition is slow. Add it only if the Sketchbook with the maximum number of Keepers measures badly on the device.
 
 ## 6. Order of a swap (after developer approval)
 
 1. The art branch reports 0 gaps against the live catalogue and passes `keeper_component_pack_test.gd`.
-2. On `feat/keepers-atelier`, copy the approved catalogue to `content/keeper_portraits.json` and the art into its folder. Exclude the retired folder from exports.
+2. On `feat/keepers-atelier`, copy the approved catalogue to `content/keeper_portraits.json` and the art into its folder. Exclude the retired folder from exports. Run `tools/make_large_keeper_layers.py` (§5), import, and run it again.
 3. Run `run_checks.ps1`, including `keeper_integration_test.gd`.
 4. Build a QA APK, update the QA app non-destructively and check an existing Keeper, a saved outfit and a wardrobe look on the phone, plus memory.
 5. Record the decision in DECISIONS.md.

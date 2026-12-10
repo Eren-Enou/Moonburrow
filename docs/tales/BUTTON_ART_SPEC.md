@@ -2,13 +2,15 @@
 
 Answers to the art workspace's pre-production questions (December 9, 2026), from the code as it is on `feat/keepers-atelier`. **Established** means the game does this today. **Optional** means it would need approval (and sometimes a small code change). Narrative: BUTTON_A_PLACE_AT_THE_TABLE.md; mapping: BUTTON_IMPLEMENTATION_NOTES.md.
 
+> **Updated December 9, evening.** The fuller [questionnaire answers](BUTTON_ART_ANSWERS.md) win wherever the two differ. Production size is now **1280 × 800**, not 960 × 600, because the primary phone draws the picture 1067 pixels wide.
+
 ## 1. Technical specification (summary)
 
 | | |
 |---|---|
 | Frame | **16:10**, every layer the same full frame, no offsets. Placeholder: 640 × 400 |
 | Master | **1280 × 800** recommended (kept in the art workspace, not shipped) |
-| Production | **960 × 600** PNG per layer, in `assets/tales/button_table/` (about 1.8× the largest on-screen size) |
+| Production | **1280 × 800** PNG per layer, in `assets/tales/button_table/` (1.2× the largest on-screen size, on the S26 Ultra) |
 | On screen (Moto G, 720 × 1600) | Tale dialog, ending, memory: **400 × 250 game units ≈ 533 × 333 pixels**. Journal card: 272 × 170 units ≈ 363 × 227 pixels |
 | Scaling | Uniform, aspect kept, centred (letterboxed inside its row). **Never cropped or stretched.** The row is the dialog's full width; the picture is limited by its height |
 | Overlap | None. The picture is a block in a scrolling dialog: Button's portrait and lines above, choice buttons below. Nothing is drawn over it |
@@ -27,16 +29,16 @@ Paths in the repository (attach these files to the art workspace; they are not r
 | Burrow interior (earlier) | `assets/environments/burrow-painted-v1.png` | 1190 × 1322 |
 | The four treats (painted, used in Craft) | `assets/offerings/{clover_biscuit,dreamcap_tea,ember_truffle,midnight_macaron}-painted-v1.png` | 1254 × 1254 each |
 | Current placeholder table, all 27 compositions | `docs/art-review/button-table-27-placeholder.png` | |
-| Phone screenshots of the tale | **Not captured yet** (the phone was unreachable): they will be `docs/art-review/button-table-phone-*.png` | 720 × 1600 |
+| Phone screenshots of the tale | PC renders at both phones' sizes are in the reference pack (BUTTON_ART_ANSWERS.md §12). **Real captures: not yet**; they will be `docs/art-review/button-table-phone-*.png` | 720 × 1600 |
 
 - **Where:** the narrative says only "Button pulls a small table into place", inside the burrow. The scene is a close view of that table; it does not need to match a spot in the room painting. The room's floor treasures (rug, cushion) are the player's own and vary, so **do not paint a specific rug or cushion into the base**.
 - **The table:** there is no table among the burrow's treasures. It is Button's own small table, brought out for the occasion ("pulls a small table into place"). Its look is an art decision.
 
 ## 3. Canvas and display
 
-- **1280 × 800 as master:** yes. The game only needs every layer in one frame of one size; any 16:10 size works. 960 × 600 production copies keep memory low (four layers are drawn at once, ten files exist); Claude can produce them from the masters with the same high-quality resize used for the Wanderings icons.
+- **1280 × 800 as master:** yes. The game only needs every layer in one frame of one size; any 16:10 size works. Production is the same size; a larger 16:10 master would be reduced once.
 - **Safe area:** the whole frame is always visible. But it is small: 533 × 333 pixels in the dialog, 363 × 227 on the journal card. Keep each object's silhouette readable at that size, keep important objects inside the central ~90% (the frame's edge meets the dialog background), and avoid detail finer than about 3 master pixels.
-- **Background:** the dialog behind the picture is dark plum (`#17131f`–`#241d2f`). An opaque base with its own surroundings is allowed and recommended, so the picture has one consistent light.
+- **Background:** the dialog behind the picture is near-black (`#0A0812`), and plum (`#362C44`) on the journal card. An opaque base with its own surroundings is allowed and recommended, so the picture has one consistent light.
 
 ## 4. Layer compositing
 
@@ -55,7 +57,7 @@ row in the dialog (full width × 250 units)
 - **Interleaving:** an option may have **more than one file**, each with its own order. For example, a tea set at 20 with a saucer rim that should pass in front of the centrepiece at 35. Ask for this per object; the default is one file per option.
 - **Shadows:** translucent contact shadows are fine inside each object's own layer (normal alpha blending). Keep them local to the object, so they are right on every cloth.
 - **Glow:** a lantern or star may include its own soft, translucent glow in its layer. It is **normal blending**: it tints what is beneath, it does not add light. Additive light would be a small code change (not planned). A glow must not depend on what is beneath it, since there are 9 cloth/tea-set combinations under it.
-- **Limits:** no masks or clipping between layers; no per-layer colour change in this tale (the approved cloths are their own colours). Memory: each 960 × 600 layer is about 2.3 MB in memory; four drawn at once is comfortable on the test phone. Avoid partly transparent "matte" fringes: export straight alpha without a background colour.
+- **Limits:** no masks or clipping between layers; no per-layer colour change in this tale (the approved cloths are their own colours). Memory: each 1280 × 800 layer is 3.9 MiB in memory; four drawn at once is about 16 MiB, to be measured on the test phone. Avoid partly transparent "matte" fringes: export straight alpha without a background colour.
 
 ## 5. Button's presence, and the Keeper's
 
@@ -82,7 +84,7 @@ row in the dialog (full width × 250 units)
 
 | Priority | Asset id / file | Use | Size (master → production) | Transparency | Order |
 |---|---|---|---|---|---|
-| P1 | `table_base.png` | The table and close surroundings, no cloth | 1280×800 → 960×600 | Opaque allowed | 0 |
+| P1 | `table_base.png` | The table and close surroundings, no cloth | 1280×800 | Opaque allowed | 0 |
 | P1 | `cloth_rose_velvet.png` | Tablecloth option `rose_velvet` | same | Transparent outside the cloth | 10 |
 | P1 | `cloth_moss_linen.png` | `moss_linen` | same | same | 10 |
 | P1 | `cloth_midnight_blue.png` | `midnight_blue` | same | same | 10 |
@@ -93,8 +95,8 @@ row in the dialog (full width × 250 units)
 | P1 | `centre_flowers.png` | `flowers` (Wildflowers) | same | same | 30 |
 | P1 | `centre_fallen_star.png` | `fallen_star` | same | same, glow allowed | 30 |
 | P1 | `reference_default.png` | **Flattened** default composition, for checking alignment (not shipped) | 1280×800 | Opaque | — |
-| P3 (Decision 4) | `treat_clover_biscuit.png`, `treat_dreamcap_tea.png`, `treat_ember_truffle.png`, `treat_midnight_macaron.png` | The treat actually shared, on one serving plate | 1280×800 → 960×600 | Transparent | 25 |
-| P3 (Decision 5) | `recipe_page.png`, `cupboard.png` | Supporting pictures | 1280×800 → 960×600 | Opaque | — |
+| P3 (Decision 4) | `treat_clover_biscuit.png`, `treat_dreamcap_tea.png`, `treat_ember_truffle.png`, `treat_midnight_macaron.png` | The treat actually shared, on one serving plate | 1280×800 | Transparent | 25 |
+| P3 (Decision 5) | `recipe_page.png`, `cupboard.png` | Supporting pictures | 1280×800 | Opaque | — |
 | — | Button character art and expressions | None needed: the existing portrait is used | | | |
 | — | Interface icons, decorative elements | None needed | | | |
 
@@ -111,7 +113,7 @@ Option ids (the part after `cloth_`, `tea_`, `centre_`) are permanent and match 
   4. All 27 compositions are rendered (`tools/tale_scene_review_raster.gd -- button_table OUT.png`) for overlap, clipping, contrast and readability. Any combination that fails is reported, not hidden.
   5. Phone screenshots of the arrangement, the ending and the memory at real size, and phone memory measured.
 - **Decisions needing your approval:**
-  1. Master 1280 × 800, production 960 × 600 (or another 16:10 size).
+  1. Master and production 1280 × 800 (**settled** December 9 with the S26 Ultra adjustments).
   2. Opaque base with its own surroundings (recommended) or a transparent table on the dialog.
   3. Two place settings, and whether Button's is smaller.
   4. The shared-treat layer (four files and a small code change), or no treat on the table.

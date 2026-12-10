@@ -77,7 +77,7 @@ All five ids lists in the briefs were checked: every find, treasure, collection,
 
 ## Common art rules (for any optional picture)
 
-- `picture` and `ending_picture`: one image, 16:10, shown at the dialog's width and about 250 units tall (≈ 533 × 333 pixels on the test phone). Master 1280 × 800, production 960 × 600 PNG. Opaque is fine.
+- `picture` and `ending_picture`: one image, 16:10, shown at the dialog's width and about 250 units tall (≈ 533 × 333 pixels on the test phone). Master and production 1280 × 800 PNG. Opaque is fine.
 - Scenes: see [BUTTON_ART_SPEC.md](BUTTON_ART_SPEC.md) (one shared frame, layer orders, transparency, validation).
 - No picture is required for any of the five to be complete.
 
