@@ -412,6 +412,7 @@ func show_guest(box: VBoxContainer, snapshot: Dictionary, now: String) -> void:
 	holder.name = "TaleGuest"
 	box.add_child(holder)
 	var mount := PanelContainer.new()
+	mount.mouse_filter = Control.MOUSE_FILTER_PASS
 	mount.add_theme_stylebox_override("panel", MoonUI.style(Color("17131f"), MoonUI.GOLD, 14))
 	holder.add_child(mount)
 	mount.add_child(app.atelier_view.keeper_view.portrait(snapshot.appearance, 230, "TaleGuestPortrait"))

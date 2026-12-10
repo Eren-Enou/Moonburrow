@@ -103,6 +103,8 @@ func scene() -> void:
 	app.heading(item.name, "%d of %d discoveries · tap a glimmer to look closer" % [count.x, count.y])
 	var stage := Control.new()
 	stage.name = "PlaceScene"
+	# The painting fills most of the screen: a swipe on it scrolls the page.
+	stage.mouse_filter = Control.MOUSE_FILTER_PASS
 	stage.custom_minimum_size.y = 520
 	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stage.clip_contents = true
@@ -121,6 +123,7 @@ func scene() -> void:
 	for guest in domain.visitors(place):
 		var familiar: Dictionary = app.catalog.find_entry("familiars", guest.familiar)
 		var friend := TextureButton.new()
+		friend.mouse_filter = Control.MOUSE_FILTER_PASS
 		friend.name = "Visitor_" + guest.familiar
 		friend.texture_normal = MoonUI.texture(familiar.art)
 		friend.ignore_texture_size = true
@@ -168,6 +171,7 @@ func remembered_colours(item: Dictionary) -> void:
 	for palette in colours:
 		var rgba: Array = domain.data.palettes[palette].rgba
 		var swatch := ColorRect.new()
+		swatch.mouse_filter = Control.MOUSE_FILTER_PASS
 		swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
 		swatch.custom_minimum_size = Vector2(44, 44)
 		swatch.tooltip_text = domain.data.palettes[palette].name
@@ -193,6 +197,7 @@ func marker(entry: Dictionary) -> Button:
 	var found := domain.found(entry.id)
 	var button := Button.new()
 	button.name = "Point_" + entry.id
+	button.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.tooltip_text = entry.name
 	var ring := MoonUI.style(Color(0.13, 0.11, 0.18, 0.55 if found else 0.72), MoonUI.GOLD if not found else Color("7d6f8c"), 44)
 	ring.set_border_width_all(3 if not found else 2)
@@ -245,6 +250,7 @@ func look(point_id: String) -> void:
 	if not colour.is_empty():
 		var swatch := ColorRect.new()
 		swatch.name = "FindSwatch"
+		swatch.mouse_filter = Control.MOUSE_FILTER_PASS
 		var rgba: Array = domain.data.palettes[colour].rgba
 		swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
 		swatch.custom_minimum_size = Vector2(0, 44)
@@ -257,6 +263,7 @@ func look(point_id: String) -> void:
 func find_stage(box: VBoxContainer, entry: Dictionary) -> Control:
 	var stage := Control.new()
 	stage.name = "FindStage"
+	stage.mouse_filter = Control.MOUSE_FILTER_PASS
 	stage.custom_minimum_size.y = 300
 	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stage.clip_contents = true

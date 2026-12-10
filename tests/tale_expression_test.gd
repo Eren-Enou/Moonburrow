@@ -313,6 +313,9 @@ func compatibility_checks() -> void:
 	var state: MoonState = w.state
 	# Saved at the retired "a place to sit" stage, having answered the
 	# retired "what is a table for?" question.
+	# A tale left at sharing by a build that never asked which treat (seen on the phone).
+	state.value.tales = {"active": {ID: {"stage": "on_the_table", "picks": {"table_for": "tea"}}}, "done": {}}
+	check(tales.hint(ID, tales.stage(ID)).begins_with("Make the treat in Craft."), "With no treat ever chosen, the hint has no gap: " + tales.hint(ID, tales.stage(ID)))
 	state.value.tales = {"active": {ID: {"stage": "a_place", "picks": {"table_for": "tea"}}}, "done": {}}
 	check(tales.valid_record(state.value.tales), "A record at a retired stage, with a retired answer, is valid")
 	check(tales.stage(ID).id == "treat", "It resumes at the treat (nothing about the room is asked any more)")

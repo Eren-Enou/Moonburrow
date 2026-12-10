@@ -814,6 +814,7 @@ func forage_screen() -> void:
 		var id: String = state.value.board[i]
 		var tile := Button.new()
 		tile.name = "Tile%d" % i
+		tile.mouse_filter = Control.MOUSE_FILTER_PASS
 		tile.custom_minimum_size = Vector2(0, 72)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.add_theme_stylebox_override("normal", MoonUI.tile_style(MoonUI.PLUM, Color("56465f")))
@@ -1464,6 +1465,7 @@ func show_discovery(id: String) -> void:
 	var box := moment(dialog("A new soul finds you"))
 	var stage := Control.new()
 	stage.name = "DiscoveryStage"
+	stage.mouse_filter = Control.MOUSE_FILTER_PASS
 	stage.custom_minimum_size.y = 320
 	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stage.clip_contents = true

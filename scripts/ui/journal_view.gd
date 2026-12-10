@@ -117,6 +117,7 @@ func reward_preview(box: VBoxContainer, palette: String) -> void:
 	var rgba: Array = app.wandering.data.palettes[palette].rgba
 	var swatch := ColorRect.new()
 	swatch.name = "ProjectSwatch"
+	swatch.mouse_filter = Control.MOUSE_FILTER_PASS
 	swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
 	swatch.custom_minimum_size = Vector2(0, 40)
 	box.add_child(swatch)

@@ -62,6 +62,7 @@
           "id": "treat",
           "type": "choose",
           "title": "Prepare something to share with Button",
+          "unsaid": "treat",
           "prompt": [
             "Button has spread an old recipe page across the table. Its corners are curled, and a small floury pawprint covers part of the instructions.",
             "“I found this tucked inside an old teapot. An unusual place to keep a recipe, but a very sensible place to keep it dry.”",

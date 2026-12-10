@@ -347,8 +347,10 @@ func format_line(id: String, text: String) -> String:
 	for found in pattern.search_all(text):
 		var word := ""
 		if found.get_string(1) == "choice":
-			var option := option_of(choice_entry(item, found.get_string(2)), str(picks_of(id).get(found.get_string(2), "")))
-			word = str(option.get("word", option.get("text", "")))
+			var choice := choice_entry(item, found.get_string(2))
+			var option := option_of(choice, str(picks_of(id).get(found.get_string(2), "")))
+			# A tale begun before the question existed has no answer to name.
+			word = str(option.get("word", option.get("text", choice.get("unsaid", ""))))
 		elif found.get_string(1) == "keeper":
 			word = guest_name(guest(id, found.get_string(2)))
 		else:

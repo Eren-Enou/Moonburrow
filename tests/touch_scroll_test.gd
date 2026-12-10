@@ -91,6 +91,75 @@ func check_drag(target: Control, message: String, scroller: ScrollContainer = nu
 	if available > 0 and target is BaseButton and not (target as BaseButton).button_pressed:
 		check(not target.has_focus(),message+" is not left outlined as if chosen")
 
+# Whatever would swallow a swipe: a picture frame or colour bar inside a
+# scrolling page must let the touch through. Text fields and sliders use it.
+func let_through(where: String) -> void:
+	await settle()
+	var blocking: Array = []
+	var front: Node = app.overlay if is_instance_valid(app.overlay) else app
+	for scroller in front.find_children("*","ScrollContainer",true,false):
+		for node in scroller.find_children("*","Control",true,false):
+			if node is LineEdit or node is TextEdit or node is Range: continue
+			if node.is_visible_in_tree() and node.mouse_filter == Control.MOUSE_FILTER_STOP: blocking.append("%s (%s)" % [node.name,node.get_class()])
+	check(blocking.is_empty(),where+" scrolls from anywhere; blocked by " + ", ".join(blocking))
+
+func through_checks() -> void:
+	await reset_page("Home")
+	var value: Dictionary = app.state.value
+	value.familiars = app.catalog.section("familiars").map(func(entry: Dictionary) -> String: return str(entry.id))
+	for place in app.wandering.data.locations:
+		for entry in place.points:
+			if entry.id not in value.wander.found: value.wander.found.append(entry.id)
+	var made: Dictionary = app.atelier.save_keeper("", "Rosalind", "", app.atelier.keepers.data.review_looks[0].appearance)
+	check(made.ok,"a Keeper for the framed pictures")
+	var keeper := str(made.id if made.has("id") else app.state.value.atelier.keeper_designs[0].id)
+	for page in ["Home","Wander","Forage","Craft","Grimoire","Decor","Journal","Collections","Atelier"]:
+		app.show_page(page)
+		await let_through(page)
+	for place in app.wandering.data.locations:
+		app.wander_view.visit(str(place.id))
+		await let_through(str(place.id))
+		app.store.save(app.state)
+		await check_drag(app.content.find_child("PlaceScene",true,false),"the painting of "+str(place.id))
+		for entry in place.points:
+			app.state.value.wander.found.erase(entry.id)
+			app.wander_view.look(str(entry.id))
+			await let_through(str(entry.id))
+			app.close_overlay()
+	app.atelier_view.keeper_view.view(keeper)
+	await let_through("the Keeper viewer")
+	app.close_overlay()
+	app.show_profile("button")
+	await let_through("a familiar's page")
+	app.close_overlay()
+	app.show_settings()
+	await let_through("settings")
+	app.close_overlay()
+	app.tales.record().done["hex_spell"] = {"picks": {}}
+	for dialog in [["the first Keeper", app.show_first_keeper], ["a friend arriving", app.show_discovery.bind("button")], ["the credits", app.show_credits],
+		["the lights", app.sanctuary_view.preview_lights.bind("candlelit")], ["a nook", app.sanctuary_view.open_nook.bind("wall", "")],
+		["a companion", app.choose_companion.bind(keeper)], ["Hex's cauldron", app.tales_view.practise_with.bind("hex_spell")]]:
+		dialog[1].call()
+		check(is_instance_valid(app.overlay),"opened: "+str(dialog[0]))
+		await let_through(str(dialog[0]))
+		app.close_overlay()
+	for look in ["hearthside", "moss_wanderer"]:
+		app.atelier_view.keeper_view.open_keeper(keeper)
+		app.atelier_view.keeper_view.preview_look(look)
+		await let_through("trying a look")
+		app.close_overlay()
+	var tales: MoonTales = app.tales
+	tales.record().active["velvet_masquerade"] = {"stage": "guest", "picks": {}}
+	app.tales_view.open("velvet_masquerade")
+	await let_through("choosing who comes")
+	app.tales_view.advance("velvet_masquerade", keeper)
+	check(tales.stage("velvet_masquerade").id == "mask","a guest is brought")
+	app.tales_view.advance("velvet_masquerade", "moth")
+	await let_through("Velvet's ending")
+	app.tales_view.remember("velvet_masquerade")
+	await let_through("Velvet's memory")
+	app.close_overlay()
+
 func find_button(node: Node) -> Button:
 	for child in node.get_children():
 		if child is Button: return child
@@ -101,7 +170,7 @@ func find_button(node: Node) -> Button:
 func run() -> void:
 	app = load("res://scenes/main.tscn").instantiate()
 	app.save_path = "user://test-touch-scroll.json"
-	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(app.save_path+suffix)
+	for suffix in ["", ".bak", ".tmp", ".keeper-draft", ".keeper-draft.tmp", ".animal-draft", ".atelier-draft"]: DirAccess.remove_absolute(app.save_path+suffix)
 	root.add_child(app)
 	await settle()
 	for dimensions in [Vector2i(540,960),Vector2i(360,640),Vector2i(720,1600),Vector2i(600,800)]:
@@ -160,6 +229,7 @@ func run() -> void:
 		var toggle := app.overlay.find_children("*","CheckButton",true,false)[0] as CheckButton
 		if "--legacy-stop" in OS.get_cmdline_user_args(): toggle.mouse_filter = Control.MOUSE_FILTER_STOP
 		await check_drag(toggle,"settings toggle %s" % dimensions,toggle.get_parent().get_parent() as ScrollContainer)
+	await through_checks()
 	print("TOUCH SCROLL: %d checks; %d failures; four sizes, buttons/art/room/familiars/toggles, no accidental actions, ordinary jitter taps" % [checks,failures])
 	app.audio.stop_all()
 	await create_timer(.15).timeout

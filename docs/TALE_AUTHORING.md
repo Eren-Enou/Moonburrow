@@ -84,7 +84,7 @@ Add `"tale": "<other tale id>"` to a `choice` or `scene` test to read **another*
 |---|---|
 | `{friends}` | Everyone who lives here: "Button, Hex and Cinder" |
 | `{others}` | Everyone but this tale's familiar |
-| `{choice:seats}` | The chosen option's `word` (or its button text): "by the lantern" |
+| `{choice:seats}` | The chosen option's `word` (or its button text): "by the lantern". If a save from before the question existed has no answer, the question's optional `unsaid` is used ("Make the **treat** in Craft"); without it there would be a gap |
 | `{scene:button_table_setting.cloth}` | The chosen scene option's `word` (or its name, lower case): "lace-edged" |
 | `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
 

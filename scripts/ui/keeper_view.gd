@@ -177,6 +177,7 @@ func view(id: String) -> void:
 	var height: float = minf((room.x - 104.0) / 0.8, room.y * 0.56)
 	var mount := PanelContainer.new()
 	mount.name = "KeeperViewMount"
+	mount.mouse_filter = Control.MOUSE_FILTER_PASS
 	mount.add_theme_stylebox_override("panel", MoonUI.style(Color("17131f"), MoonUI.GOLD, 18))
 	mount.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var picture := portrait(record.appearance, height, "KeeperViewPortrait")
