@@ -41,6 +41,20 @@ var thumbs: MoonKeeperThumbs
 var makeup_kind := ""
 const MAKEUP_AMOUNTS := [["Light", 0.35], ["Medium", 0.65], ["Full", 1.0]]
 var write_timer: Timer
+# How a larger sketchbook is shown: "pictures", "details", or "" for whichever
+# suits how many Keepers there are.
+var library_mode := ""
+# Colours chosen lately, newest first, for this session.
+var recent_colours: Array = []
+var surprise_scope := "all"
+var surprises: Array = []
+# What each kind of surprise may touch. Everything else stays as it is.
+const SURPRISES := {
+	"all": {"name": "Everything"},
+	"hair": {"name": "Hair", "slots": ["rear_hair", "front_hair", "fringe"], "colors": ["hair_primary", "hair_secondary"]},
+	"face": {"name": "Face", "slots": ["eyes", "mouth", "brows", "nose", "ears", "markings", "facial_shading"], "colors": ["eye_left", "eye_right", "lip"]},
+	"outfit": {"name": "Outfit", "slots": ["clothing", "head_feature", "hair_clip", "glasses", "earrings", "piercing", "choker", "necklace"], "colors": ["cloth_primary"]},
+	"colors": {"name": "Colours", "slots": [], "colors": ["hair_primary", "hair_secondary", "eye_left", "eye_right", "cloth_primary", "lip"]}}
 
 func _init(host: Control, rules: MoonAtelier) -> void:
 	app = host
@@ -151,6 +165,15 @@ func library(parent: Node) -> void:
 		parent.add_child(MoonUI.label("Draw yourself, a friend or someone entirely new. Hair, faces, fashion and fantasy pieces are all free to try, as often as you like."))
 	elif records.size() > 1:
 		parent.add_child(button("View the gallery · %d Keepers" % records.size(), "KeeperGallery", view.bind(str(records[0].id))))
+	var pictures: bool = library_mode == "pictures" or (library_mode.is_empty() and records.size() > 6)
+	if records.size() > 2:
+		var ways := HBoxContainer.new()
+		parent.add_child(ways)
+		ways.add_child(chip_button("Pictures", "LibraryPictures", show_library.bind("pictures"), pictures))
+		ways.add_child(chip_button("Details", "LibraryDetails", show_library.bind("details"), not pictures))
+	if pictures:
+		picture_library(parent, records)
+		return
 	for record in records:
 		var card := MoonUI.card(parent)
 		card.get_parent().name = "Keeper_" + record.id
@@ -193,6 +216,42 @@ func library(parent: Node) -> void:
 		if not app.state.value.familiars.is_empty():
 			more.add_child(small_button("Companion", "KeeperCompanion_" + record.id, app.choose_companion.bind(record.id), app.store.writable))
 		more.add_child(small_button("Remove…", "DeleteKeeper_" + record.id, confirm_delete.bind(record.id), app.store.writable))
+
+func show_library(mode: String) -> void:
+	library_mode = mode
+	app.show_page("Atelier", true)
+
+# Everyone at a glance, three to a row. A tap opens the Keeper, where
+# everything that can be done with them is.
+func picture_library(parent: Node, records: Array) -> void:
+	var grid := GridContainer.new()
+	grid.name = "KeeperPictures"
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 10)
+	parent.add_child(grid)
+	var width := floorf((app.get_viewport_rect().size.x - 77.0) / 3.0)
+	for record in records:
+		var tile := VBoxContainer.new()
+		tile.name = "Keeper_" + record.id
+		tile.add_theme_constant_override("separation", 2)
+		grid.add_child(tile)
+		var opener := MoonUI.button("", view.bind(str(record.id)))
+		opener.name = "KeeperThumbOpen_" + record.id
+		opener.flat = true
+		opener.tooltip_text = title(record)
+		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		var thumb := portrait(record.appearance, width * 1.25, "KeeperThumb_" + record.id)
+		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		opener.custom_minimum_size = thumb.custom_minimum_size
+		opener.add_child(thumb)
+		tile.add_child(opener)
+		var name_line := MoonUI.label(title(record), 16, MoonUI.GOLD)
+		name_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_line.custom_minimum_size.x = width
+		name_line.max_lines_visible = 2
+		name_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tile.add_child(name_line)
 
 # --- Gallery: one Keeper at a time, full screen ----------------------------
 
@@ -268,6 +327,19 @@ func view(id: String) -> void:
 	saved.hide()
 	box.add_child(button("Save as a picture", "KeeperViewPicture", save_picture.bind(record.duplicate(true), box)))
 	box.add_child(saved)
+	var more := GridContainer.new()
+	more.name = "KeeperViewMore"
+	more.columns = 2
+	box.add_child(more)
+	if domain.displayed_frame(id).is_empty(): more.add_child(small_button("Hang portrait", "KeeperViewHang", hang.bind(id), app.store.writable))
+	else: more.add_child(small_button("Take down", "KeeperViewUnhang", unhang.bind(id), app.store.writable))
+	if not app.state.value.familiars.is_empty(): more.add_child(small_button("Companion", "KeeperViewCompanion", app.choose_companion.bind(id), app.store.writable))
+	more.add_child(small_button("Duplicate", "KeeperViewDuplicate", func() -> void:
+		var outcome := domain.duplicate_keeper(id)
+		if feedback(outcome):
+			refresh()
+			view(str(outcome.id)), app.store.writable))
+	more.add_child(small_button("Remove…", "KeeperViewRemove", confirm_delete.bind(id), app.store.writable))
 
 # A copy of the portrait in the phone's own pictures, only when asked.
 func save_picture(record: Dictionary, box: Node) -> void:
@@ -326,7 +398,10 @@ func duplicate_keeper(id: String) -> void:
 	if feedback(domain.duplicate_keeper(id)): refresh()
 
 func confirm_delete(id: String) -> void:
-	var box: VBoxContainer = app.dialog("Remove this Keeper?", "Keep this Keeper")
+	var box: VBoxContainer = app.moment(app.dialog("Remove this Keeper?", "Keep this Keeper"))
+	var picture := CenterContainer.new()
+	picture.add_child(portrait(domain.keeper(id).get("appearance", {}), 300, "KeeperLeaving"))
+	box.add_child(picture)
 	box.add_child(MoonUI.label("This removes " + title(domain.keeper(id)) + " from your sketchbook and empties any frame it hangs in. Your other Keepers, familiar designs and every unlocked piece stay yours."))
 	box.add_child(button("Remove Keeper", "ConfirmDeleteKeeper", delete_keeper.bind(id)))
 
@@ -368,7 +443,7 @@ func editor() -> void:
 	for key in CATEGORIES:
 		var tab_button := small_button(("• " if tab == key else "") + ("Colours" if key == "Colors" else key), "KeeperTab" + key, category.bind(key))
 		tabs.add_child(tab_button)
-	tabs.add_child(small_button("✦ Surprise me", "KeeperSurprise", surprise))
+	tabs.add_child(small_button("✦ Surprise me", "KeeperSurprise", offer_surprises))
 	match tab:
 		"Colors": colors(appearance)
 		"Name": notes_editor()
@@ -669,6 +744,7 @@ func colors(appearance: Dictionary) -> void:
 			patterns.add_child(small_button(("✓ " if appearance.hair_pattern == pattern else "") + PATTERN_NAMES.get(pattern, pattern.capitalize()), "KeeperPattern_" + pattern, choose_pattern.bind(pattern)))
 		if appearance.hair_pattern == "solid": app.content.add_child(MoonUI.label("Choose split dye, streaks or ombré to show the second hair colour.", 17))
 	app.content.add_child(MoonUI.label(("Second hair" if channel == "hair_secondary" else CHANNELS[channel]) + " colour", 24, MoonUI.GOLD))
+	if channel != "skin": handy_colours(appearance)
 	var swatches := GridContainer.new()
 	swatches.columns = 3
 	app.content.add_child(swatches)
@@ -692,6 +768,41 @@ func colors(appearance: Dictionary) -> void:
 	if channel in ["eye_left", "eye_right"]:
 		var other := "eye_right" if channel == "eye_left" else "eye_left"
 		app.content.add_child(small_button("Match " + CHANNELS[other].to_lower() + " to this", "KeeperMatchEyes", choose_color.bind(other, appearance.colors[channel])))
+
+# The colours already on this Keeper, then those chosen lately: the two
+# palettes someone matching an outfit keeps going back to.
+func handy_colours(appearance: Dictionary) -> void:
+	var handy: Array = []
+	var seen: Array = [JSON.stringify(appearance.colors[channel])]
+	for key in CHANNELS:
+		if key == "skin": continue
+		var written := JSON.stringify(appearance.colors[key])
+		if written in seen: continue
+		seen.append(written)
+		handy.append(appearance.colors[key])
+	for rgba in recent_colours:
+		var written := JSON.stringify(rgba)
+		if written in seen: continue
+		seen.append(written)
+		handy.append(rgba)
+	if handy.is_empty(): return
+	app.content.add_child(MoonUI.label("On this Keeper, or chosen lately", 17, Color("bfb0cc")))
+	var row := HFlowContainer.new()
+	row.name = "KeeperHandyColours"
+	app.content.add_child(row)
+	for index in mini(handy.size(), 8):
+		var rgba: Array = handy[index]
+		var chip := small_button("", "KeeperHandy_%d" % index, choose_color.bind(channel, rgba))
+		chip.custom_minimum_size = Vector2(56, 56)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		for state in ["normal", "hover", "pressed"]: chip.add_theme_stylebox_override(state, MoonUI.tile_style(Color(rgba[0], rgba[1], rgba[2]), MoonUI.GOLD if state == "pressed" else Color("8a7a96")))
+		row.add_child(chip)
+
+func remember_colour(rgba: Array) -> void:
+	var written := JSON.stringify(rgba)
+	recent_colours = recent_colours.filter(func(kept: Array) -> bool: return JSON.stringify(kept) != written)
+	recent_colours.push_front(rgba.duplicate())
+	if recent_colours.size() > 8: recent_colours.pop_back()
 
 # Starter swatches from the portrait catalog, then colours found while
 # wandering (permanent, shared by every Keeper). Saves store the colour values
@@ -748,6 +859,9 @@ func notes_editor() -> void:
 	var counter := MoonUI.label("%d / %d" % [notes.text.length(), MoonSaveStore.MAX_NOTES], 16, Color("bfb0cc"))
 	counter.name = "KeeperNotesCount"
 	app.content.add_child(counter)
+	if not str(draft.value.id).is_empty():
+		app.content.add_child(small_button("Save as a new Keeper", "SaveKeeperAsNew", save_as_new, domain.keeper_owned(draft.value.appearance) and app.store.writable))
+		app.content.add_child(MoonUI.label("Keeps the one you opened exactly as it was, and tucks this in beside it.", 16, Color("bfb0cc")))
 	notes.text_changed.connect(func() -> void:
 		if not app.store.valid_notes(notes.text):
 			# Refuse the overflowing edit instead of silently truncating saved words.
@@ -771,12 +885,19 @@ func action_bar(appearance: Dictionary) -> void:
 	var first := HBoxContainer.new()
 	controls.add_child(first)
 	first.add_child(small_button("Undo", "KeeperUndo", undo, not draft.history.is_empty()))
-	first.add_child(small_button("Start over", "KeeperReset", reset_appearance))
+	first.add_child(small_button("Redo", "KeeperRedo", redo, not draft.undone.is_empty()))
+	var between := HBoxContainer.new()
+	controls.add_child(between)
+	between.add_child(small_button("Compare", "KeeperCompare", compare))
+	between.add_child(small_button("Start over", "KeeperReset", reset_appearance))
 	var second := HBoxContainer.new()
 	controls.add_child(second)
 	var owned := domain.keeper_owned(appearance)
 	second.add_child(small_button("Save Keeper", "SaveKeeper", save, owned and app.store.writable))
 	second.add_child(small_button("Cancel", "CancelKeeper", request_leave.bind("Atelier")))
+	# Three rows beside the portrait take no more height than the portrait.
+	for line in controls.get_children():
+		for control in line.get_children(): control.custom_minimum_size.y = 56
 	if not owned: app.content.add_child(MoonUI.label("This preview includes a locked piece. Craft it or remove it before saving.", 20, MoonUI.GOLD))
 
 # The pinned preview: the whole portrait, or the face while the face is being
@@ -887,6 +1008,7 @@ func choose_makeup_amount(kind: String, amount: float) -> void:
 		if appearance.get("cosmetics", {}).has(kind): appearance.cosmetics[kind].amount = amount)
 
 func choose_makeup_color(kind: String, rgba: Array) -> void:
+	remember_colour(rgba)
 	edit(func(appearance: Dictionary) -> void:
 		if appearance.get("cosmetics", {}).has(kind): appearance.cosmetics[kind].color = rgba.duplicate())
 
@@ -903,40 +1025,94 @@ func choose_part(slot: String, id: String) -> void:
 		else: appearance.parts[slot] = id)
 
 func choose_color(key: String, rgba: Array) -> void:
+	remember_colour(rgba)
 	edit(func(appearance: Dictionary) -> void: appearance.colors[key] = rgba.duplicate())
 
 func choose_pattern(pattern: String) -> void:
 	edit(func(appearance: Dictionary) -> void: appearance.hair_pattern = pattern)
 
-# Picrew-style random look from owned, compatible pieces and the palette.
-# Undoable like any other change; never grants or spends anything.
+# A handful of looks to choose from, rather than one to take or undo.
+# Nothing changes until one is tapped, and Undo takes it back off.
+func offer_surprises() -> void:
+	surprises.clear()
+	for index in 4: surprises.append(surprised(draft.value.appearance, surprise_scope))
+	show_surprises()
+
+func show_surprises() -> void:
+	var box: VBoxContainer = app.dialog("Surprise me", "Keep it as it is")
+	box.name = "SurpriseDialog"
+	var scopes := GridContainer.new()
+	scopes.columns = 3
+	box.add_child(scopes)
+	for key in SURPRISES:
+		scopes.add_child(chip_button(SURPRISES[key].name, "SurpriseScope_" + key, func() -> void:
+			surprise_scope = key
+			offer_surprises(), key == surprise_scope))
+	scopes.add_child(small_button("✦ Others", "SurpriseAgain", offer_surprises))
+	var room: Vector2 = app.get_viewport_rect().size - Vector2(app.safe.left + app.safe.right, app.safe.top + app.safe.bottom)
+	var height: float = minf((room.x - 70.0) * 0.5 / 0.8, (room.y - 420.0) * 0.5)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	box.add_child(grid)
+	for index in surprises.size():
+		var pick := MoonUI.button("", func() -> void:
+			app.close_overlay()
+			wear(surprises[index]))
+		pick.name = "SurprisePick_%d" % index
+		var picture := portrait(surprises[index], height, "SurprisePicture_%d" % index)
+		var middle := CenterContainer.new()
+		middle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		middle.add_child(picture)
+		pick.custom_minimum_size = Vector2(0, height + 12.0)
+		pick.add_child(middle)
+		grid.add_child(pick)
+
+# One surprise of everything, put straight on.
 func surprise() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
+	wear(surprised(draft.value.appearance, "all"))
+
+# A random look from owned, compatible pieces and the palette, touching only
+# what the scope names. Never grants or spends anything.
+func surprised(from: Dictionary, scope: String = "all", rng: RandomNumberGenerator = null) -> Dictionary:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	for attempt in 12:
+		var result := roll(from, scope, rng)
+		if domain.keeper_owned(result) and JSON.stringify(result) != JSON.stringify(from): return result
+	return from.duplicate(true)
+
+func roll(from: Dictionary, scope: String, rng: RandomNumberGenerator) -> Dictionary:
 	var data: Dictionary = domain.keepers.data
 	var unlocked: Array = domain.state.value.atelier.unlocked
-	edit(func(appearance: Dictionary) -> void:
-		var parts := {}
-		appearance.base = data.bases[rng.randi_range(0, data.bases.size() - 1)].id
-		for slot in data.slots:
-			# A hairstyle painted whole needs no side locks or fringe over it.
-			if slot in ["front_hair", "fringe"] and domain.keepers.entry("parts", str(parts.get("rear_hair", ""))).get("whole_hairstyle", false): continue
-			var choices: Array = domain.keepers.offered_parts(slot, appearance.base).filter(func(part: Dictionary) -> bool: return domain.keepers.owned(part, unlocked))
-			if choices.is_empty(): continue
-			# Optional extras appear sometimes, so results stay readable.
-			var chance: float = 1.0 if data.slots[slot].required or slot in ["rear_hair", "front_hair", "facial_shading"] else (0.6 if slot == "fringe" else 0.3)
-			if rng.randf() < chance: parts[slot] = choices[rng.randi_range(0, choices.size() - 1)].id
-		for slot in parts.keys():
-			for excluded in domain.keepers.entry("parts", parts[slot]).excludes:
-				for other in parts.keys():
-					if parts[other] == excluded: parts.erase(other)
-		appearance.parts = parts
-		appearance.hair_pattern = data.hair_patterns[rng.randi_range(0, data.hair_patterns.size() - 1)]
-		for key in CHANNELS:
-			var ids := swatch_ids(key)
-			appearance.colors[key] = swatch_color(ids[rng.randi_range(0, ids.size() - 1)]).duplicate()
-		if rng.randf() < 0.7: appearance.colors.eye_right = appearance.colors.eye_left.duplicate()
-		surprise_makeup(rng, appearance))
+	var all := scope == "all"
+	var slots: Array = data.slots.keys() if all else SURPRISES[scope].slots
+	var appearance: Dictionary = from.duplicate(true)
+	if all: appearance.base = data.bases[rng.randi_range(0, data.bases.size() - 1)].id
+	var parts: Dictionary = {} if all else appearance.parts.duplicate()
+	for slot in slots: parts.erase(slot)
+	for slot in data.slots:
+		if slot not in slots: continue
+		# A hairstyle painted whole needs no side locks or fringe over it.
+		if slot in ["front_hair", "fringe"] and domain.keepers.entry("parts", str(parts.get("rear_hair", ""))).get("whole_hairstyle", false): continue
+		var choices: Array = domain.keepers.offered_parts(slot, appearance.base).filter(func(part: Dictionary) -> bool: return domain.keepers.owned(part, unlocked))
+		if choices.is_empty(): continue
+		# Optional extras appear sometimes, so results stay readable.
+		var chance: float = 1.0 if data.slots[slot].required or slot in ["rear_hair", "front_hair", "facial_shading"] else (0.6 if slot == "fringe" else 0.3)
+		if rng.randf() < chance: parts[slot] = choices[rng.randi_range(0, choices.size() - 1)].id
+	for slot in parts.keys():
+		for excluded in domain.keepers.entry("parts", str(parts.get(slot, ""))).get("excludes", []):
+			for other in parts.keys():
+				if parts[other] == excluded and (all or other in slots): parts.erase(other)
+	appearance.parts = parts
+	if all or scope in ["hair", "colors"]: appearance.hair_pattern = data.hair_patterns[rng.randi_range(0, data.hair_patterns.size() - 1)]
+	for key in CHANNELS if all else SURPRISES[scope].colors:
+		var ids := swatch_ids(key)
+		appearance.colors[key] = swatch_color(ids[rng.randi_range(0, ids.size() - 1)]).duplicate()
+	if (all or "eye_left" in SURPRISES[scope].colors) and rng.randf() < 0.7: appearance.colors.eye_right = appearance.colors.eye_left.duplicate()
+	if all or scope == "face": surprise_makeup(rng, appearance)
+	return appearance
 
 # Makeup sometimes, never all of it every time, and only styles that fit.
 func surprise_makeup(rng: RandomNumberGenerator, appearance: Dictionary) -> void:
@@ -956,21 +1132,87 @@ func surprise_makeup(rng: RandomNumberGenerator, appearance: Dictionary) -> void
 func undo() -> void:
 	# Undo appearance only; typed names/notes stay as written.
 	if draft.history.is_empty(): return
+	draft.undone.append({"appearance": draft.value.appearance.duplicate(true)})
 	draft.value.appearance = draft.history.pop_back().appearance
 	flush()
 	app.show_page("Atelier", true)
+
+func redo() -> void:
+	if draft.undone.is_empty(): return
+	draft.history.append(draft.value.duplicate(true))
+	draft.value.appearance = draft.undone.pop_back().appearance
+	flush()
+	app.show_page("Atelier", true)
+
+# --- Two looks side by side --------------------------------------------------
+
+# What the sketch is measured against: a look set aside, or else the Keeper
+# as last saved, or the plain Keeper a new one starts from.
+func other_look() -> Dictionary:
+	if not draft.aside.is_empty(): return draft.aside
+	var kept: Dictionary = domain.keeper(str(draft.value.id)).get("appearance", {})
+	return kept if not kept.is_empty() else domain.keepers.default_appearance()
+
+func compare() -> void:
+	var box: VBoxContainer = app.moment(app.dialog("Which do you like?", "Keep sketching"))
+	box.name = "CompareLooks"
+	var row := HBoxContainer.new()
+	box.add_child(row)
+	var other := other_look()
+	var height: float = minf((app.get_viewport_rect().size.x - 70.0) * 0.5 / 0.8, 420.0)
+	var beside := "Set aside" if not draft.aside.is_empty() else ("Last saved" if not str(draft.value.id).is_empty() else "Where you began")
+	for side in [[beside, other, "CompareOther"], ["Now", draft.value.appearance, "CompareSketch"]]:
+		var column := VBoxContainer.new()
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(column)
+		var heading := MoonUI.label(side[0], 20, MoonUI.GOLD)
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(heading)
+		var holder := CenterContainer.new()
+		column.add_child(holder)
+		holder.add_child(portrait(side[1], height, side[2]))
+	var same: bool = JSON.stringify(other) == JSON.stringify(draft.value.appearance)
+	var choices := HBoxContainer.new()
+	box.add_child(choices)
+	choices.add_child(small_button("Go back to this", "CompareBack", func() -> void:
+		app.close_overlay()
+		wear(other), not same))
+	choices.add_child(small_button("Set this aside", "CompareAside", func() -> void:
+		draft.aside = draft.value.appearance.duplicate(true)
+		app.status = "Set aside. Carry on, and Compare will show the two together."
+		app.close_overlay()
+		app.show_page("Atelier", true)))
+	box.add_child(MoonUI.label("Going back is a change like any other: Undo returns to now.", 17, Color("bfb0cc")))
+
+# Puts a whole look on the sketch, as one change.
+func wear(look: Dictionary) -> void:
+	edit(func(appearance: Dictionary) -> void:
+		appearance.clear()
+		appearance.merge(look.duplicate(true)))
 
 func reset_appearance() -> void:
 	draft.change(domain.keepers.default_appearance())
 	flush()
 	app.show_page("Atelier", true)
 
+# The sketch as a Keeper of its own; the one that was opened is untouched.
+func save_as_new() -> void:
+	var source := str(draft.value.id)
+	draft.value.id = ""
+	if str(draft.value.name) == str(domain.keeper(source).get("name", "")) and not str(draft.value.name).is_empty(): draft.value.name = str(draft.value.name).left(33) + " (new)"
+	save()
+	# Refused (a full sketchbook, for one): still the same Keeper's sketch.
+	if not draft.value.is_empty(): draft.value.id = source
+
 func save(destination: String = "Atelier") -> void:
+	var first_time: bool = str(draft.value.id).is_empty()
 	var outcome := domain.save_keeper(draft.value.id, draft.value.name, draft.value.notes, draft.value.appearance, int(draft.value.revision) if not draft.value.id.is_empty() else -1, draft.value.get("identity", {}))
 	if feedback(outcome):
 		draft.discard()
 		app.close_overlay()
 		app.show_page(destination)
+		# Someone new: meet them properly, with what can be done next.
+		if first_time and destination == "Atelier": view(str(outcome.id))
 
 func request_leave(destination: String) -> void:
 	flush()

@@ -62,3 +62,20 @@ using one never gives a light or a treasure that is not kept.
 
 Evidence: `tests/arrangements_test.gd`; pictures `decor_room`, `decor_treasures`,
 `decor_lights`, `decor_try`, `decor_kept`, `decor_compare`.
+
+## 4. The Atelier over a long evening
+
+| Before | Now |
+|---|---|
+| Undo only, 20 steps | Undo and **Redo**, 40 steps |
+| No way to weigh two looks but memory | **Compare**: the sketch beside the Keeper as last saved, or beside a look set aside on purpose. Going back is itself undoable |
+| Surprise me replaced everything at once | Four looks to choose from, for everything, or only the hair, face, outfit or colours. Nothing changes until one is tapped |
+| Every colour was a fresh search through the list | Colours already on the Keeper and those chosen lately sit in one row at the top |
+| A large sketchbook was one tall card each | Pictures, three to a row, with a switch to details. Everything that can be done with a Keeper is also in their portrait view |
+| A first save returned to the top of a list | It opens the finished portrait, with hang, export, duplicate and companion beside it |
+| A variation meant duplicate, find, open | **Save as a new Keeper** from the editor; the original is untouched |
+| Removing named the Keeper | It shows them too |
+
+The catalogue, its IDs, the saved recipe and the package brief are unchanged.
+Evidence: `tests/keeper_session_test.gd`; pictures `keeper_colours`,
+`keeper_compare`, `keeper_surprise`, `keeper_library`.

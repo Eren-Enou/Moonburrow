@@ -134,7 +134,18 @@ func screens() -> void:
 	await button_tale()
 	await shot("tale_cauldron", func() -> void: app.tales_view.practise_with("hex_spell"))
 	await shot("settings", func() -> void: app.show_settings())
-	await shot("keeper_editor", func() -> void: app.atelier_view.keeper_view.open_keeper(keeper()))
+	var view: MoonKeeperView = app.atelier_view.keeper_view
+	await shot("keeper_editor", func() -> void: view.open_keeper(keeper()))
+	await shot("keeper_colours", func() -> void:
+		view.category("Colors")
+		view.choose_channel("cloth_primary")
+		view.choose_color("cloth_primary", app.atelier.keepers.data.palettes.teal)
+		view.choose_color("cloth_primary", app.atelier.keepers.data.palettes.moss))
+	await shot("keeper_compare", func() -> void: view.compare())
+	await shot("keeper_surprise", func() -> void: view.offer_surprises())
+	view.leave("Home")
+	for index in 7: app.atelier.save_keeper("", "Keeper %d" % (index + 3), "", view.surprised(app.atelier.keepers.default_appearance()))
+	await shot("keeper_library", func() -> void: app.show_page("Atelier"))
 
 # The first minutes and the first friend, on a save that has neither; the
 # lived-in sanctuary is put back afterwards.

@@ -4,6 +4,10 @@ extends RefCounted
 var value: Dictionary = {}
 var baseline := ""
 var history: Array[Dictionary] = []
+# What Undo took away, newest last, until something new is chosen.
+var undone: Array[Dictionary] = []
+# A look set aside to compare with. Only while this sketch is open.
+var aside: Dictionary = {}
 var domain: MoonAtelier
 var path: String
 # "familiar" keeps the original animal draft format; "keeper" adds notes and
@@ -44,6 +48,8 @@ func open(id: String = "") -> void:
 		value.identity = design.get("identity", {}).duplicate()
 	baseline = snapshot()
 	history.clear()
+	undone.clear()
+	aside = {}
 
 func dirty() -> bool:
 	return not value.is_empty() and baseline != snapshot()
@@ -51,7 +57,8 @@ func dirty() -> bool:
 func change(appearance: Dictionary) -> void:
 	if appearance == value.appearance: return
 	history.append(value.duplicate(true))
-	if history.size() > 20: history.pop_front()
+	if history.size() > 40: history.pop_front()
+	undone.clear()
 	value.appearance = appearance.duplicate(true)
 
 func undo() -> void:
@@ -87,6 +94,8 @@ func recover() -> bool:
 func discard() -> void:
 	value = {}
 	history.clear()
+	undone.clear()
+	aside = {}
 	baseline = ""
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(path + ".tmp")

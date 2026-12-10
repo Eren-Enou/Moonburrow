@@ -91,6 +91,7 @@ def run(output, serial=None):
     memory('editor-a')
     runner.click(name='SaveKeeper')
     saved = runner.snapshot('saved-a')
+    runner.click(name='DialogAction')  # a first save opens the finished portrait
     check(len(added(saved)) == 1 and added(saved)[0]['name'] == 'QAKeeperA' and keepers(saved)[:len(existing)] == existing, 'New Keeper commits with its typed name; earlier Keepers unchanged')
     a = added(saved)[0]
     check(a['appearance']['parts'].get('rear_hair') == 'rear_curls' and a['appearance']['hair_pattern'] == 'split'
@@ -117,6 +118,7 @@ def run(output, serial=None):
     type_text('KeeperName', 'QAKeeperB')
     runner.click(name='SaveKeeper')
     two = runner.snapshot('saved-b')
+    runner.click(name='DialogAction')  # a first save opens the finished portrait
     check(len(added(two)) == 2 and added(two)[0] == a, 'Second Keeper is independent of the first')
     b = added(two)[1]
     # Cancel an edit through the dirty prompt.
