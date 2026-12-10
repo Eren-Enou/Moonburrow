@@ -3,7 +3,7 @@
 December 10, 2026 · `feat/keepers-atelier`, after Playtest 41 (`991022c`)
 
 Made and checked on the desktop, then walked through by machine on the Moto G
-as Playtests 42 and 43 the same day (ANDROID_QA.md). **Nobody has played any of
+as Playtests 42 to 44 the same day (ANDROID_QA.md). **Nobody has played any of
 this yet**, so nothing below claims that it is enjoyable.
 
 ## 1. What a finished player can now do
@@ -141,12 +141,12 @@ on its own.
 | The three tales, read by the checker | No errors, no warnings |
 | The layered artwork check | Finds both known faults of the placeholder table |
 | Screens looked at | Desktop simulation at the Moto G's size, some at the S26 Ultra's |
-| On the Moto G, Playtests 42 and 43 | The new features work by touch and survive a forced close. Six small faults found and fixed. All six corrections confirmed on the phone. The Keeper editor is level at 305 MiB; Surprise me reaches 329 while open (the aim was 320) |
-| Full suite on `a963ac0`, with two later editor fixes | Passed. Playtest 44 is built from it and not installed |
+| On the Moto G, Playtests 42 to 44 | The new features work by touch and survive a forced close. Six small faults found and fixed. All six corrections confirmed on the phone. The Keeper editor now takes 282 to 296 MiB, and 320 with Surprise me open (the limit set is 320) |
+| Full suite on `a963ac0`, with two later editor fixes | Passed. Playtest 44 is built from it and is on the phone |
 | By a person | **Nothing** |
 
 ## 8. Still missing
 
-- **Phone:** the opening of a new game, and Playtest 44 (AGENT_HANDOFF.md).
+- **Phone:** the opening of a new game (AGENT_HANDOFF.md).
 - **People:** whether somebody who has finished everything wants to come back.
   No test here can say.

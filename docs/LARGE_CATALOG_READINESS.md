@@ -53,7 +53,7 @@ At ×10 a tap costs one or two more missed frames than today: worst cases of 45�
 - The painted catalogue's *texture* memory is not measured here, because the fixture reuses the shipped files. It depends on how many distinct painted layers are on screen at once (one portrait in the editor; up to 12 rail pictures and a Sketchbook page), at 512×640 each. Measure it in the integration rehearsal with the real pack (KEEPER_ART_INTEGRATION.md §8).
 - This is not human usability acceptance.
 
-**Playtest 43 (December 10), since the choices have pictures:** at ×1 a hair choice costs 11 to 45 ms; at ×10 it costs 22 to 202 ms, above the 100 ms set below. Each choice asked for a new texture for every picture on the page. From 44 they share one blank until drawn; not measured on the phone yet. The game has 42 pieces. **If a package brings the catalogue near 200 pieces, measure, and if needed update the editor in place as described here.**
+**Playtest 43 (December 10), since the choices have pictures:** at ×1 a hair choice costs 11 to 45 ms; at ×10 it costs 22 to 202 ms, above the 100 ms set below. Each choice asked for a new texture for every picture on the page. From 44 they share one blank until drawn: at ×10 most choices cost 22 to 45 ms, and two of six 123 ms. The game has 42 pieces. **If a package brings the catalogue near 200 pieces, measure, and if needed update the editor in place as described here.**
 
 ## When to act
 

@@ -1,5 +1,18 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 10, night — Playtest 44 on Moto G: the two editor corrections
+
+**Build:** 44 (source `a963ac0`, SHA-256 `879c55de…820963`), same-key update over 43, **installed now**; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/44` (ignored). Automated taps and screenshots by Claude, not human acceptance.
+
+| Area | Result |
+|---|---|
+| The editor's tabs | **Pass.** In the same place on Hair and Face; a second tap on Face stays on Face |
+| Choices, real catalogue | Worst frame 11 to 45 ms, as on 43 |
+| **Choices, ten times the pieces** | Better: 22 to 45 ms in four of six hair choices, **123 ms in the other two** (43: up to 202) |
+| **Memory (PSS, MiB, single samples)** | Home 262, 275 after two rounds of the pages; sketchbook 298; **editor 282 to 296** (43: about 305); **Surprise me 320** (43: 329), 299 after it closes. Ten times the pieces: editor 290 to 307 (43: 317 to 340), Surprise me 342 (43: 356) |
+| The first start after the install | Home 293 once; 262 after a restart |
+| Log | No errors |
+
 ## December 10, evening — Playtest 43 on Moto G: the six corrections, and the rest of the list
 
 **Build:** 43 (source `7fca6c1`, SHA-256 `487bc625…ff51e05`), same-key update over 42, **installed now**; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/43` (ignored). Charging throughout.

@@ -4,7 +4,7 @@
 
 **Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
 
-**Phone:** Playtest 42, then 43 were installed with the developer's yes and the whole list was worked through (ANDROID_QA.md). 43 is on the phone and its six corrections hold. **Playtest 44 is built** (`a963ac0`): the editor's tabs no longer move, and its waiting pictures share one blank. It waits for a yes of its own.
+**Phone:** Playtests 42, 43 and 44 were installed in turn, each with the developer's own yes, and the list was worked through (ANDROID_QA.md). **44 is on the phone** (`a963ac0`) and its corrections hold. The next build needs its own yes too.
 
 **For whoever writes or paints next**
 - A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.
@@ -15,10 +15,9 @@
 **Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
 
 **Still to do on the phone** (playtest app only)
-1. With 44: the editor's tabs stay still from Hair to Face; a hair choice in the ten-times catalogue (43: 22 to 202 ms) and the editor's memory there (43: 317 to 340 MiB).
-2. The opening of a new game, once the developer has restarted Fresh: the wish, then the first friend.
-3. Before a person plays: the developer restarts both sanctuaries from the chooser.
-4. Memory again with the painted art (43: editor 305, Surprise me 329 MiB).
+1. The opening of a new game, once the developer has restarted Fresh: the wish, then the first friend.
+2. Before a person plays: the developer restarts both sanctuaries from the chooser.
+3. Memory again with the painted art (44: editor 282 to 296, Surprise me 320 MiB).
 Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
 
 ## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026
