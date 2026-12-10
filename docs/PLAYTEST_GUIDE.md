@@ -81,6 +81,17 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - Do they share a treat with a friend? Do they find the island's story pages?
 - Do they follow a collection? Do they open a look preview?
 
+**New on December 10** (playtest 41; what changed is in GAMEPLAY_POLISH_REPORT.md)
+- **A new player's first minute**: the wish is now the first thing on Home. Do they follow it without help?
+- **Handful and Store ✦** on the board: do they notice them once they appear, and do they feel like a kindness or like skipping the game?
+- **Friends talking to each other, and treasures that answer a tap**: do they notice on their own? Do they laugh, or does a line come back too often?
+- **Keeping an arrangement, and comparing it** in Decor: do they keep a second room, or never think of it?
+- **Compare and "Surprise me" in the Atelier**: do they use Compare before saving? Do they keep making Keepers once the first one is done?
+- **Memories**: do they open them at all? Do they read a tale again?
+- **Sound on the phone's own speaker, and the vibration**: too much, too little, or not noticed? Does anyone turn it off, and which part?
+- **Speed**: any page or tap that makes them wait or tap twice?
+- **Friend seven and eight, and the shared treats**: the longest gathering (54 to 59 taps). Slow, or restful?
+
 **Overall**
 - What did they come back to without being asked?
 - Anything they tried to tap that didn't respond? Any text too small, cut off or confusing?
@@ -94,7 +105,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 39 is the one for the next human session; its phone checks passed (ANDROID_QA.md).** It adds pictures for every Keeper choice. Restart Fresh and Established from the chooser first. Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
+- **Playtest 41 is meant for the next human session, once it is installed and its phone checks pass (AGENT_HANDOFF.md). Until then, 39:** its phone checks passed (ANDROID_QA.md). It adds pictures for every Keeper choice. Restart Fresh and Established from the chooser first. Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
 - Earlier: **Playtest 27 was the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
 - Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 

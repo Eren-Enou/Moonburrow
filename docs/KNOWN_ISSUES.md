@@ -1,5 +1,11 @@
 # Known issues, limits and open gates
 
+- **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").
+- **Small pictures are now held between pages, about 30 MB at most.** They make pages open sooner on the desktop. Whether the Moto G has the memory to spare is to be measured; `MoonUI.KEPT_SIZE` in `scripts/ui/ui_kit.gd` is the one place to change it.
+- **Compact buttons are about 43 dp tall on the Moto G and 40 dp on the S26 Ultra**, under Android's advised 48. Main buttons are above it. Left as they are: taller ones push choices off the screen. Watch for missed taps in a playtest.
+- **Every placement waits for the save**, about 20 ms on the desktop with 64 Keepers. Deliberate: it is written, read back, checked and copied before the game goes on.
+- **Moon Dust has no use once every treasure is kept** (PROGRESSION_PROPOSALS.md, P5; a decision).
+
 - **Playtest 33 and 35 have not been walked on the phone** (Dec 9; it left the network after 33 installed). Button's approved tale, the Keeper stage, Hex's cauldron and the portrait export rest on headless tests only. Steps: AGENT_HANDOFF.md.
 - **"Save as a picture" is unproven on Android.** Drawing and writing are tested separately on the host; the phone decides whether it stays. It is expected to need Android 11 or later; an older phone is told kindly that it could not save.
 - **On a short screen (16:9), choosing in a scene returns to the picture at the top**, so the last row needs a small scroll each time (Button's table, about 100 logical px). On the Moto G everything fits once the first choice is made. Left as is: the picture is what changed. Watch for it in a playtest.

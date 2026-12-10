@@ -2,6 +2,8 @@
 
 What a Christmas release needs, what is already proven, and what still needs the developer. **Nothing here designates a final release.** No signing identity was created, replaced, moved or copied while writing it.
 
+**Since December 10:** how the gift is handed over is in [GIFT_DELIVERY.md](GIFT_DELIVERY.md) (it replaces section 7 here), and every build is checked by `tools/preflight.py` ([ANDROID_BUILD.md](ANDROID_BUILD.md)): a release cannot be built from files the full suite has not passed.
+
 Related: RELEASE_SIGNING.md (identity and backup procedure), RELEASE_CHECKLIST.md (the gate), ANDROID_RELEASE_QA.md (isolated update evidence), BUILD_VERIFICATION.md (artifact hashes), KNOWN_ISSUES.md.
 
 ## 1. Signing
