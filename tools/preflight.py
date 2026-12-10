@@ -104,7 +104,9 @@ def check_references(report, root, names, excluded):
     for name in names:
         if not name.endswith((".json", ".gd", ".tscn", ".tres", ".godot")):
             continue
-        if any(fnmatch.fnmatch(name, rule) for rule in excluded):
+        # The playtest's own entry names missing art on purpose, to show how
+        # that looks; it is never in the game itself.
+        if any(fnmatch.fnmatch(name, rule) for rule in excluded) or re.fullmatch(r"(playtest|qa)_runtime/entry\.gd", name):
             continue
         for reference in sorted(set(REFERENCE.findall((root / name).read_text(encoding="utf-8")))):
             target = reference[len("res://"):]
