@@ -40,6 +40,8 @@ func valid_version(data: Variant, version: int) -> bool:
 	# The journal record is additive within v4; the earliest v4 builds lack it.
 	if version >= 4 and data.has("journal") and not journal.valid_record(data.journal): return false
 	if version >= 4 and data.has("atmosphere") and not sanctuary.valid_choice(data.atmosphere): return false
+	# Kept room arrangements: additive and optional, like the light itself.
+	if data.has("arrangements") and (version < 4 or not sanctuary.valid_arrangements(data.arrangements, catalog, data.owned_decor)): return false
 	# Schema v5: Familiar Tales progress, required (migration adds it).
 	if version >= 5 and not tales.valid_record(data.get("tales"), func(appearance: Variant) -> bool: return keepers.valid_appearance(appearance, unlocked_of(data))): return false
 	if version < 5 and data.has("tales"): return false
@@ -77,8 +79,7 @@ func valid_identity(identity: Variant) -> bool:
 		if not IDENTITY_LIMITS.has(key): return false
 		var text: Variant = identity[key]
 		if not text is String or text.is_empty() or text != text.strip_edges(): return false
-		if text.length() > int(IDENTITY_LIMITS[key]) or text.contains("
-") or text.contains(""): return false
+		if text.length() > int(IDENTITY_LIMITS[key]) or text.contains("\n") or text.contains("\r"): return false
 	return true
 
 func valid_keeper(record: Variant, entitlements: Array, version: int = MoonState.VERSION) -> bool:

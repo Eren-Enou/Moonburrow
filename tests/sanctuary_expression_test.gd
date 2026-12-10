@@ -42,6 +42,8 @@ func run() -> void:
 	check(tally != null and tally.text.contains("3 treasures kept") and tally.text.contains("3 put away"), "Decor says how many treasures are out and put away: " + (tally.text if tally else "none"))
 	# Lights: compare without changing anything.
 	var before: String = app.state.value.get("atmosphere", "")
+	(app.content.find_child("Section_lights", true, false) as Button).pressed.emit()
+	await settle()
 	(app.content.find_child("CompareLights", true, false) as Button).pressed.emit()
 	await settle()
 	check(app.overlay.find_child("LightsDialog", true, false) != null and app.overlay.find_child("PreviewRoom", true, false) != null, "Compare shows the room in a light")

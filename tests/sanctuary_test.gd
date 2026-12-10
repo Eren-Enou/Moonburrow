@@ -143,8 +143,10 @@ func ui_checks() -> void:
 	await settle()
 	check(app.state.value.placements == {"shelf": "crystal_ball"} and MoonSaveStore.new(app.catalog, app.save_path).load_state().value.placements == {"shelf": "crystal_ball"}, "Undo puts it back, and saves")
 	check(app.content.find_child("UndoPlacement", true, false) == null, "Nothing left to undo")
-	# Atmospheres.
-	check((app.content.find_child("Atmosphere_aurora", true, false) as Button).disabled and app.content.find_child("AtmosphereHint", true, false) != null, "Unearned lights are shown, marked, and explained")
+	# Atmospheres, in their own part of the page.
+	(app.content.find_child("Section_lights", true, false) as Button).pressed.emit()
+	await settle()
+	check(app.content.find_child("Atmosphere_aurora", true, false) == null and app.content.find_child("AtmosphereHint", true, false) != null, "Unearned lights are shown, marked, and explained")
 	(app.content.find_child("Atmosphere_candlelit", true, false) as Button).pressed.emit()
 	await settle()
 	check(app.state.value.atmosphere == "candlelit" and (app.content.find_child("Atmosphere_candlelit", true, false) as Button).text.begins_with("✓"), "Choosing candlelight takes effect and is marked")

@@ -64,6 +64,7 @@ func run() -> void:
 					app.state.value.owned_decor.append(previous)
 					app.state.value.placements[slot.id] = previous
 					break
+			app.sanctuary_view.section = "treasures"
 			app.show_page("Decor")
 			await settle()
 			var card: Control = app.content.find_child("Decor_" + decor.id, true, false)
@@ -76,12 +77,18 @@ func run() -> void:
 			await settle()
 			check(decor.id in app.state.value.owned_decor and app.state.value.dust == 0, "exact purchase price: " + decor.id)
 			card = app.content.find_child("Decor_" + decor.id, true, false)
-			var placement: Button = card.find_child("Place_" + slot.id, true, false)
+			var placement: Button = card.find_child("Try", true, false)
 			check(placement != null, "compatible placement action: " + decor.id)
 			if placement == null: continue
 			check(app.scroll.get_global_rect().encloses(card.get_parent().get_global_rect()), "purchased card auto-focus: " + decor.id)
 			await capture(decor.id + "-shop", dimensions)
 			placement.pressed.emit()
+			await settle()
+			var there: Button = app.overlay.find_child("TryAt_" + slot.id, true, false)
+			if there != null:
+				there.pressed.emit()
+				await settle()
+			(app.overlay.find_child("ConfirmTry", true, false) as Button).pressed.emit()
 			await settle()
 			check(app.state.value.placements.get(slot.id) == decor.id, "slot replacement: " + decor.id)
 			check(previous.is_empty() or previous in app.state.value.owned_decor, "replacement keeps prior treasure: " + decor.id)

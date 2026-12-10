@@ -43,3 +43,22 @@ provisional, in one file: docs/HOUSEHOLD_AUTHORING.md. Three older Button lines
 that made Button anxious were brought into line with the approved personality.
 
 Evidence: `tests/household_test.gd`; pictures `home_exchange`, `home_treasure`.
+
+## 3. Making the sanctuary yours
+
+| Before | Now |
+|---|---|
+| Ten nooks by name, ten lights and 18 treasures in one long page | Three short views: **Room**, **Treasures**, **Lights**, and two buttons under the room on Home that go straight to them |
+| Nooks were a list; the player had to know where "Moonlit sill" is | Tap the nook itself, in a picture of the room |
+| A treasure could be seen in the room only after it was bought | **Try it** shows any treasure in the room first, in each nook it suits, and says what would be put away |
+| Treasures in catalogue order, no filter | Grouped by collection with how many are kept, which looks they go with, and whose favourite each is; filters for in the room, put away and still to find |
+| "Keep for 75" was grey with no reason | It says how much more is needed |
+| Undo covered treasures only | Undo covers treasures, lights and whole arrangements (20 steps, this session) |
+| One room at a time | **Up to six arrangements kept**, each with its light, a picture, a name, and a one-tap comparison with the room as it is |
+
+Saved arrangements are one optional list in the save (`arrangements`). There is
+no schema change: a save without it is unchanged, an older build ignores it, and
+using one never gives a light or a treasure that is not kept.
+
+Evidence: `tests/arrangements_test.gd`; pictures `decor_room`, `decor_treasures`,
+`decor_lights`, `decor_try`, `decor_kept`, `decor_compare`.

@@ -139,6 +139,7 @@ def run(output, serial=None):
         event = runner.snapshot()
         check(event['placements'] == placements, 'Undo restores the previous arrangement')
     atmosphere = event.get('atmosphere') or 'moonlit'
+    runner.click(name='Section_lights')
     target = 'candlelit' if atmosphere != 'candlelit' else 'deep_night'
     runner.click(name='Atmosphere_' + target)
     event = runner.snapshot()

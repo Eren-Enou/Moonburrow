@@ -576,6 +576,11 @@ func home() -> void:
 			shimmer.tween_property(star, "modulate:a", 0.9, 2.0).set_trans(Tween.TRANS_SINE)
 	sanctuary_view.apply_atmosphere(room)
 	home_life(room)
+	if not state.value.owned_decor.is_empty():
+		var changes := HBoxContainer.new()
+		content.add_child(changes)
+		for entry in [["HomeArrange", "Arrange the room", "room"], ["HomeLight", "Change the light", "lights"]]:
+			changes.add_child(sanctuary_view.small(entry[1], entry[0], sanctuary_view.open_section.bind(entry[2])))
 	if not alone: wish_card()
 	ideas_card()
 	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
@@ -698,7 +703,12 @@ func go_to(destination: String, target: String = "") -> void:
 			show_page("Craft")
 			if not target.is_empty(): focus_recipe(target)
 		"Decor":
+			if not target.is_empty(): sanctuary_view.section = "treasures" if not catalog.find_entry("decorations", target).is_empty() else "room"
 			show_page("Decor")
+			if not catalog.find_entry("decorations", target).is_empty():
+				sanctuary_view.showing = "all"
+				show_page("Decor")
+				focus_decoration(target)
 			if catalog.section("slots").any(func(slot: Dictionary) -> bool: return slot.id == target):
 				sanctuary_view.open_nook(target, "")
 		"Atelier":
@@ -1245,58 +1255,25 @@ func grimoire_screen() -> void:
 		card.add_child(MoonUI.button("Read their page" if found else "A whisper in the margins", show_profile.bind(familiar.id)))
 
 func decor_screen() -> void:
-	heading("Treasures & trinkets", "A home that feels like you. Owned treasures can be placed, moved, or tucked away.")
-	sanctuary_view.arrange_card()
-	for decor in catalog.section("decorations"):
-		var card := MoonUI.card(content)
-		card.name = "Decor_" + decor.id
-		var row := HBoxContainer.new()
-		card.add_child(row)
-		var art := MoonUI.image(decor.art, Vector2(96, 96))
-		art.name = "DecorArt"
-		row.add_child(art)
-		row.add_child(MoonUI.label(decor.name, 23, MoonUI.GOLD))
-		card.add_child(MoonUI.label(decor.collection + " · " + decor.category.capitalize(), 17))
-		card.add_child(MoonUI.label(decor.description, 18, Color("bfb0cc")))
-		if decor.id not in state.value.owned_decor:
-			var purchase := MoonUI.button("Keep for %d Moon Dust" % int(decor.price), buy.bind(decor.id), state.value.dust >= int(decor.price))
-			purchase.name = "Buy"
-			card.add_child(purchase)
-		else:
-			var placed := false
-			for slot in catalog.section("slots"):
-				if state.value.placements.get(slot.id) == decor.id:
-					placed = true
-					var remove := MoonUI.button("Tuck away · " + slot.name, place.bind(slot.id, ""))
-					remove.name = "Remove"
-					card.add_child(remove)
-					var visit := MoonUI.button("See in sanctuary", show_page.bind("Home"))
-					visit.name = "Visit"
-					card.add_child(visit)
-			if not placed:
-				for slot in catalog.section("slots"):
-					if decor.category in slot.categories:
-						var placement := MoonUI.button("Place · " + slot.name, place.bind(slot.id, decor.id))
-						placement.name = "Place_" + slot.id
-						card.add_child(placement)
+	sanctuary_view.screen()
 
 func buy(id: String) -> void:
 	act(progression.buy(id))
-	focus_decoration(id)
+	if page == "Decor": focus_decoration(id)
 
 func place(slot: String, id: String, move: bool = false) -> void:
 	var previous := str(state.value.placements.get(slot, ""))
-	var before: Dictionary = state.value.placements.duplicate()
+	var before := room_snapshot()
 	var result := progression.place(slot, id, move)
 	if result.ok:
-		placement_history.append(before)
-		if placement_history.size() > 20: placement_history.pop_front()
+		remember_room(before)
 		pending_placement = id
 		result["cue"] = "place"
 	act(result)
 	focus_decoration(id if not id.is_empty() else previous)
 	if result.ok and not id.is_empty():
-		feedback_after_layout("place", "DecorArt", 0, "Decor_" + id)
+		if sanctuary_view.current_section() == "room": feedback_after_layout("place", "Preview_" + id, 0, "ArrangingRoom")
+		else: feedback_after_layout("place", "DecorArt", 0, "Decor_" + id)
 
 # From the nook picker: the chosen treasure moves here if it was elsewhere.
 func arrange(slot: String, id: String) -> void:
@@ -1311,11 +1288,53 @@ func arrange(slot: String, id: String) -> void:
 
 func undo_placement() -> void:
 	if placement_history.is_empty(): return
-	state.value.placements = placement_history.pop_back()
+	var before: Dictionary = placement_history.pop_back()
+	state.value.placements = before.placements
+	if before.atmosphere.is_empty(): state.value.erase("atmosphere")
+	else: state.value["atmosphere"] = before.atmosphere
 	act({"ok": true, "message": "Put back the way it was.", "cue": "place"})
 
+# The room as it is: what is out, and the light. Undo covers both.
+func room_snapshot() -> Dictionary:
+	return {"placements": state.value.placements.duplicate(), "atmosphere": str(state.value.get("atmosphere", ""))}
+
+func remember_room(before: Dictionary) -> void:
+	if before == room_snapshot(): return
+	placement_history.append(before)
+	if placement_history.size() > 20: placement_history.pop_front()
+
 func choose_atmosphere(id: String) -> void:
-	act(sanctuary.choose(id))
+	var before := room_snapshot()
+	var result := sanctuary.choose(id)
+	if result.ok: remember_room(before)
+	act(result)
+
+# A short name, asked for in a dialog. `confirm` is given the text and says
+# whether it would do.
+func ask_name(title: String, current: String, confirm: Callable) -> void:
+	var box := dialog(title, "Keep the old name")
+	box.name = "AskName"
+	var field := LineEdit.new()
+	field.name = "AskNameField"
+	field.max_length = MoonSaveStore.MAX_NAME
+	field.text = current
+	field.select_all_on_focus = true
+	field.custom_minimum_size.y = 66
+	field.add_theme_font_size_override("font_size", 25)
+	box.add_child(field)
+	var done := func() -> void:
+		DisplayServer.virtual_keyboard_hide()
+		var outcome: Dictionary = confirm.call(field.text)
+		if not outcome.ok:
+			status = outcome.message
+			toast.text = status
+			return
+		close_overlay()
+		act(outcome)
+	var save := MoonUI.button("Save the name", done, store.writable)
+	save.name = "AskNameSave"
+	box.add_child(save)
+	field.text_submitted.connect(func(_text: String) -> void: done.call())
 
 func focus_decoration(id: String) -> void:
 	await get_tree().process_frame
@@ -1471,7 +1490,7 @@ func speech_bubble(rabbit: Control, text: String) -> Label:
 	style.set_content_margin_all(10)
 	bubble.add_theme_stylebox_override("normal", style)
 	# As wide as the words need, up to three lines' worth on the narrowest phone.
-	var written := bubble.get_theme_default_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0
+	var written := bubble.get_theme_default_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 26.0
 	var width := clampf(written, 120.0, minf(room.size.x - 16.0, 320.0))
 	bubble.custom_minimum_size.x = width
 	bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

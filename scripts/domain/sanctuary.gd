@@ -62,6 +62,78 @@ func validate(journal: MoonJournal) -> PackedStringArray:
 			projects.append(item.project)
 	return errors
 
+# --- Kept arrangements ------------------------------------------------------
+# The room as it once was: which treasure in which nook, and the light. An
+# optional, additive list in the save. Treasures are never used up by it, and
+# using one gives nothing: it only puts things where they were.
+
+const MAX_ARRANGEMENTS := 6
+
+func arrangements() -> Array:
+	return state.value.get("arrangements", [])
+
+# The kept light, or the default while that light is not (yet) kept.
+func kept_light(item: Dictionary) -> Dictionary:
+	return atmosphere(item.atmosphere if available(str(item.atmosphere)) else data.default)
+
+# Which kept arrangement the room is in now, or -1.
+func matching_arrangement() -> int:
+	var kept := arrangements()
+	for index in kept.size():
+		if kept[index].placements == state.value.placements and kept_light(kept[index]).id == current().id: return index
+	return -1
+
+static func tidy_name(text: String) -> String:
+	return text.replace("\n", " ").replace("\r", " ").strip_edges().left(MoonSaveStore.MAX_NAME).strip_edges()
+
+func keep_arrangement(title: String) -> Dictionary:
+	title = tidy_name(title)
+	if title.is_empty(): return {"ok": false, "message": "It needs a name, even a small one."}
+	if arrangements().size() >= MAX_ARRANGEMENTS: return {"ok": false, "message": "Let one go to make room for another."}
+	if state.value.placements.is_empty(): return {"ok": false, "message": "Put something out first."}
+	if matching_arrangement() != -1: return {"ok": false, "message": "The room is already kept just like this."}
+	if not state.value.has("arrangements"): state.value["arrangements"] = []
+	state.value.arrangements.append({"name": title, "placements": state.value.placements.duplicate(), "atmosphere": str(current().id)})
+	return {"ok": true, "message": "Kept as “%s”." % title, "cue": "place"}
+
+func rename_arrangement(index: int, title: String) -> Dictionary:
+	title = tidy_name(title)
+	if index < 0 or index >= arrangements().size(): return {"ok": false, "message": "That arrangement is no longer kept."}
+	if title.is_empty(): return {"ok": false, "message": "It needs a name, even a small one."}
+	state.value.arrangements[index].name = title
+	return {"ok": true, "message": "Now called “%s”." % title}
+
+func remove_arrangement(index: int) -> Dictionary:
+	if index < 0 or index >= arrangements().size(): return {"ok": false, "message": "That arrangement is no longer kept."}
+	var title := str(state.value.arrangements[index].name)
+	state.value.arrangements.remove_at(index)
+	if state.value.arrangements.is_empty(): state.value.erase("arrangements")
+	return {"ok": true, "message": "“%s” is no longer kept. Nothing in the room has changed." % title}
+
+func use_arrangement(index: int) -> Dictionary:
+	if index < 0 or index >= arrangements().size(): return {"ok": false, "message": "That arrangement is no longer kept."}
+	var item: Dictionary = arrangements()[index]
+	state.value.placements = item.placements.duplicate()
+	state.value["atmosphere"] = str(kept_light(item).id)
+	return {"ok": true, "message": "The room settles back into “%s”." % item.name, "cue": "place"}
+
+# Save validation for the optional "arrangements" field.
+func valid_arrangements(value: Variant, catalog: MoonCatalog, owned: Array) -> bool:
+	if not value is Array or value.is_empty() or value.size() > MAX_ARRANGEMENTS: return false
+	for item in value:
+		if not item is Dictionary or item.size() != 3: return false
+		if not item.get("name") is String or item.name != tidy_name(item.name) or item.name.is_empty(): return false
+		if not valid_choice(item.get("atmosphere")): return false
+		if not item.get("placements") is Dictionary or item.placements.is_empty(): return false
+		var used: Array = []
+		for slot_id in item.placements:
+			var slot := catalog.find_entry("slots", str(slot_id))
+			var decor_id: Variant = item.placements[slot_id]
+			if slot.is_empty() or not decor_id is String or decor_id in used or decor_id not in owned: return false
+			if catalog.find_entry("decorations", decor_id).get("category", "") not in slot.categories: return false
+			used.append(decor_id)
+	return true
+
 # Save validation for the optional v4 "atmosphere" field.
 func valid_choice(value: Variant) -> bool:
 	return value is String and not atmosphere(value).is_empty()

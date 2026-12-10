@@ -102,6 +102,23 @@ func screens() -> void:
 		app.treasure_touched("star_garland"))
 	for page in ["Home", "Wander", "Forage", "Craft", "Grimoire", "Decor", "Journal", "Collections", "Atelier"]:
 		await shot(page.to_lower(), func() -> void: app.show_page(page))
+	for part in ["room", "treasures", "lights"]:
+		await shot("decor_" + part, func() -> void: app.sanctuary_view.open_section(part))
+	await shot("decor_try", func() -> void:
+		app.state.value.owned_decor.erase("moss_cushion")
+		app.sanctuary_view.try_treasure("moss_cushion", ""))
+	await shot("decor_kept", func() -> void:
+		var out: Dictionary = app.state.value.placements.duplicate()
+		app.sanctuary.keep_arrangement("Moonlit dream")
+		app.state.value.placements = {"wall": "crescent_mirror", "rug": "midnight_rug", "shelf": "crystal_ball", "cushion": "velvet_cushion", "lighting": "star_lantern"}
+		app.state.value["atmosphere"] = "candlelit"
+		app.sanctuary.keep_arrangement("Midnight, by candle")
+		app.state.value.placements = out
+		app.state.value["atmosphere"] = "moonlit"
+		app.sanctuary_view.open_section("room")
+		await settle(6)
+		app.scroll.scroll_vertical = 100000)
+	await shot("decor_compare", func() -> void: app.sanctuary_view.compare(1, true))
 	for place in app.wandering.data.locations:
 		await shot("place_" + str(place.id), func() -> void: app.wander_view.visit(str(place.id)))
 	for place in app.wandering.data.locations:
