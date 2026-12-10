@@ -1,5 +1,12 @@
 # Development log
 
+## December 9, 2026, night — the Moto G is back: five fixes
+
+Results: ANDROID_QA.md. What to remember:
+- **Characters no bundled font has** fall to the phone's own fonts, and Android has emoji for some (♥). Draw such marks (`MoonUI.heart`); companions_test refuses a typed heart.
+- **Saved pictures on Android go to Downloads only.** Godot 4.5 registers a new file in Pictures without an image type, and Android refuses. A file written directly is not listed for galleries until `MediaScannerConnection.scanFile` is called, which `JavaClassWrapper` can do with no plugin or permission.
+- **`Control`, `PanelContainer` and `ColorRect` stop touches by default.** Inside a scrolling page they need `MOUSE_FILTER_PASS`, or a swipe that begins there does nothing. touch_scroll_test now looks at every page and dialog.
+
 ## December 9, 2026 — S26 Ultra adjustments; answers for Button's table art
 
 - **Six adjustments** (`07d0091`), all from what the phone reports or the window's own size; no device is named in the game. Results: S26_ULTRA_REVIEW.md.

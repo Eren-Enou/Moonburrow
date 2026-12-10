@@ -29,7 +29,7 @@ Paths in the repository (attach these files to the art workspace; they are not r
 | Burrow interior (earlier) | `assets/environments/burrow-painted-v1.png` | 1190 × 1322 |
 | The four treats (painted, used in Craft) | `assets/offerings/{clover_biscuit,dreamcap_tea,ember_truffle,midnight_macaron}-painted-v1.png` | 1254 × 1254 each |
 | Current placeholder table, all 27 compositions | `docs/art-review/button-table-27-placeholder.png` | |
-| Phone screenshots of the tale | PC renders at both phones' sizes are in the reference pack (BUTTON_ART_ANSWERS.md §12). **Real captures: not yet**; they will be `docs/art-review/button-table-phone-*.png` | 720 × 1600 |
+| Phone screenshots of the tale | PC renders at both phones' sizes are in the reference pack (BUTTON_ART_ANSWERS.md §12). Real captures from the Moto G: `docs/art-review/button-table-phone-rose.png`, `-moss.png`, `-midnight.png` | 720 × 1600 |
 
 - **Where:** the narrative says only "Button pulls a small table into place", inside the burrow. The scene is a close view of that table; it does not need to match a spot in the room painting. The room's floor treasures (rug, cushion) are the player's own and vary, so **do not paint a specific rug or cushion into the base**.
 - **The table:** there is no table among the burrow's treasures. It is Button's own small table, brought out for the occasion ("pulls a small table into place"). Its look is an art decision.

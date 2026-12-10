@@ -1,5 +1,29 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 9, evening — S26 adjustments, Button's whole tale, saved pictures on Moto G (playtest 33, 36–38)
+
+**Builds:** 33 was already installed; 36 (source `07d0091`), 37 (`49ec3f3`) and **38 (`517932f`, SHA-256 `b225aecc…4f2c3`), installed now**. Permanent certificate, same-key updates; the tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p33`, `p36`–`p38` (ignored); three table captures are in `docs/art-review/button-table-phone-*.png`.
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance.**
+
+| Area | Result |
+|---|---|
+| **Old tale record across an update** | **Pass.** The retired record opened at Part 4 on 33. Left mid-conversation, it continued on 36 and finished with its midnight-blue table. It says "the treat", because that record never named one |
+| **Button's approved tale, Act I to the end** (36) | **Pass.** Tea was chosen, an Ember Truffle given: one spent, and the memory names the truffle. A force-stop before "That's it" kept the moss, mismatched and wildflower table exactly. Rewards, memory and "You asked Button about the little cupboard" all show |
+| Camera cutout | **Pass.** The phone reports a cutout of about 77 pixels (the previews had assumed 64). Pages and dialogs start below it |
+| Keyboard with the new safe area | **Pass.** Notes, the lowest field, sits whole above the keyboard, and the page settles back after Back |
+| **Save as a picture** | **Fail on 36, fixed in `49ec3f3`.** The file was correct, but in Downloads and missing from Android's media index, so a gallery would not show it. On 37 it is listed as an image. Nothing was asked of the player. Pictures is always refused through Godot on Android 11 and later, so the game goes straight to Downloads |
+| **Hearts over content friends** | **Fail on 36, fixed in `49ec3f3`.** Android showed a red emoji; the heart is now drawn in the game's pink |
+| Outline after a scroll | **Fixed in `49ec3f3`.** A button a swipe began on stayed outlined in gold, as if chosen |
+| **Swiping on a picture** | **Fail on 37, fixed in `517932f`.** Exploration paintings, framed portraits, find pictures and colour bars swallowed the swipe. On 38 the Meadow painting scrolls the page, and a tap on a find still opens it |
+| Hint in a tale begun before the treat question | **Fixed in `517932f`.** It said "Make the  in Craft"; now "Make the treat in Craft" |
+| **Hex's tale and practice cauldron** (37) | **Pass.** Foraged, merged, stored, brewed and given with taps; the cauldron changes colour, stirring and steam |
+| **Velvet's tale and guest** (37) | **Pass.** The changed Keeper is offered, brought, and framed in the ending |
+| Memory (process, single samples) | 224–264 MiB from the board to Home to a finished tale: within the earlier 235–265 MiB, with the larger paintings |
+| Log | No script errors |
+
+**Not done on the phone:** opening a saved picture in a gallery app (that would have shown personal pictures); Button's afterwords (every third tap at Home); the larger Keeper layers (no painted Keepers are in the game); frame times with the larger paintings. The test saved two pictures of "Wren" in the phone's Downloads; they may be deleted. **Restart Fresh and Established from the chooser before a human session.**
+
 ## December 9 — Keeper gallery and the new Wanderings art on Moto G (playtest 28–31)
 
 **Builds:** playtest 28 (source `b47c302`, SHA-256 `58ee0e0c…bf3d6d1c`), 29 (`cb41492`, `4937e2e1…8397b5bf`), 30 (see below) and 31 (`e3d4d72`, `104093a9…2ced5b85`, 74,555,171 bytes). Each has the permanent certificate and installed as a same-key update; the tool reported the main save byte-equal and the QA app unchanged every time. Captures are in `.tools/android-playtest/p28`–`p31` (ignored).

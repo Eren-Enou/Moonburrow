@@ -2,10 +2,14 @@
 
 ## S26 Ultra adjustments and Button art answers — December 9, 2026, evening (latest)
 
-**Branch** feat/keepers-atelier, pushed. `07d0091`: the six approved adjustments (S26_ULTRA_REVIEW.md, "What was done"). The full `run_checks.ps1` passed with them (new: screen_fit_test, 22). **Playtest 36** is built from it, not installed. It replaces 35 in the phone list below, with three more checks:
-- the top of pages and dialogs against the Moto G's own camera hole (its reported inset is unknown to us; the previews assume 64 pixels);
-- process memory at Home, on the board and in each place, against the earlier 235–265 MiB;
-- the keyboard while naming a Keeper: some phones report it as part of the safe area, and the code ignores anything over 12% of a side.
+**Branch** feat/keepers-atelier, pushed:
+- `07d0091`: the six approved S26 Ultra adjustments (S26_ULTRA_REVIEW.md, "What was done");
+- `49ec3f3`, `517932f`: fixes for what the Moto G showed (ANDROID_QA.md, first section);
+- then these docs.
+
+The full `run_checks.ps1` passed at 517932f's content (screen_fit_test 22, touch_scroll_test 355, tale_expression_test 154).
+
+**Phone: checked.** Playtest 38 is installed on the Moto G and is the one for a human playtest. Every item of the phone list in the checkpoint below is done, except opening a saved picture in a gallery app and Button's afterwords. Restart Fresh and Established from the chooser before a human session.
 
 **Button's table art:** BUTTON_ART_ANSWERS.md answers the developer's questionnaire for ChatGPT, who will make the art. A reference pack was made at `.tools/button-art-pack.zip` (not in Git). **Wait for an approved flattened composition before any layer work; do not change the tale.** Reported but not changed: the Supper lamps glow leans orange; "Give a Ember Truffle".
 
@@ -26,7 +30,7 @@
 
 The full `run_checks.ps1` passed at cc55915's content. New tests: tale_keeper_test (45), hex_practice_test (24), portrait_export_test (20). Rewritten: tale_expression_test (153). tales_test 131, keeper_gallery_test 49, keeper_candidate_check_test 24, playtest_entry_test 26.
 
-**Phone: NOT yet checked.** Playtest 33 (daa573e) is installed and opened to its chooser; main save byte-equal, QA app unchanged. Then the phone left the network (no ADB or mDNS). **Playtest 35** (cc55915) is built, not installed; it replaces 34. To do, in this order:
+**Phone: since checked** (the checkpoint above); what follows is as written then. Playtest 33 (daa573e) is installed and opened to its chooser; main save byte-equal, QA app unchanged. Then the phone left the network (no ADB or mDNS). **Playtest 35** (cc55915) is built, not installed; it replaces 34. To do, in this order:
 1. On **33**, open "Tale rehearsal": that build still seeds the *retired* record (`the_table`, `table_for`), so it is a real compatibility check. Finish the tale.
 2. Install **35**. Open the rehearsal again: Act I to the end, changing the treat once; interrupt it; "Remember it"; afterwords.
 3. Keeper viewer → "Save as a picture". Confirm the file is in Pictures (or Downloads), opens in the phone's gallery, matches the Atelier, and asked for nothing. **If it is unreliable, remove the button** (keeper_view.gd, portrait_export.gd): the goal only wants it if it is dependable.

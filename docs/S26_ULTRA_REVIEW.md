@@ -2,7 +2,7 @@
 
 The developer confirmed the **primary visual target**: Samsung Galaxy S26 Ultra (SM-S948U), 6.9-inch AMOLED, 1440×3120, 19.5:9, up to 120 Hz. The **Moto G stays the compatibility and performance target**.
 
-**Update, same evening: the developer approved the six recommendations and they are in** (`07d0091`, Playtest 36). What changed and what it measured is in the next section; the report after it is as first written. Nothing has run on a real S26 Ultra, and the Moto G has not seen this build.
+**Update, same evening: the developer approved the six recommendations and they are in** (`07d0091`, Playtest 36). What changed and what it measured is in the next section; the report after it is as first written. Nothing has run on a real S26 Ultra. The Moto G has since run it (ANDROID_QA.md): its real cutout is about 77 pixels, the spacing holds, and memory stays at 224–264 MiB.
 
 ## What was done
 
@@ -15,7 +15,7 @@ The developer confirmed the **primary visual target**: Samsung Galaxy S26 Ultra 
 | 5 | Button's table at 1280 × 800 in the game | Specification updated; the placeholders already import at that size (0.8×) |
 | 6 | Navigation icons import larger; the scrollbar is slim, lilac and stands clear of the buttons | Icons 0.95×; no side effects at the Moto G's size |
 
-The app file grew from 75.3 to 80.1 MB. **Still to measure on the Moto G:** memory with the larger paintings.
+The app file grew from 75.3 to 80.1 MB.
 
 This is the report as first written, before the changes.
 

@@ -15,7 +15,7 @@ Automated runs show that everything is reachable. They cannot show whether it is
 
 ## Building and installing (agent or developer)
 
-Playtest code 33 is installed on the Moto G now (Dec 9); 36 is built. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+Playtest code 38 is installed on the Moto G now (Dec 9). To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
 
 ```powershell
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20
@@ -69,7 +69,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 **Keepers' gallery and details** (playtest 28+)
 - Do they find "About them" in the Name tab? Do they fill in a title or pronouns, or skip it? Does "only for you" reassure them?
 - Do they open a portrait full screen, and page through with Next? Does the gallery feel like a collection worth looking at?
-- Do they find "Save as a picture" in the full-screen viewer (playtest 36)? Do they know where the picture went?
+- Do they find "Save as a picture" in the full-screen viewer (playtest 38)? Do they know where the picture went?
 - Can they always see what they are typing? (The keyboard fix is in playtest 32.)
 
 **The new places** (playtest 31): do Mosswild, Moonwater and Starfall feel like different places now? Do the glimmers sit where they would expect to look?
@@ -93,7 +93,7 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 36 is meant for the next human session, after its phone checks pass (AGENT_HANDOFF.md). Until then, playtest 32.** Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
+- **Playtest 38 is the one for the next human session; its phone checks passed (ANDROID_QA.md).** Restart Fresh and Established from the chooser first. Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
 - Earlier: **Playtest 27 was the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
 - Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 
