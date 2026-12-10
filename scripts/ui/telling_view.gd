@@ -1,0 +1,87 @@
+class_name MoonTellingView
+extends MoonTalesView
+
+# "Tell it again": a finished tale, from its beginning, for the pleasure of
+# it. The story's own dialogs over a MoonTelling, so every choice can be made
+# differently. The first memory stays unless the player prefers this one.
+
+var first: MoonTales
+var told := ""
+var back := Callable()
+# Told to its end: the next telling starts afresh. (The view itself is kept
+# until then; a button does not keep alive what it calls.)
+var ended := false
+
+func _init(host, real: MoonTales, id: String, return_to: Callable) -> void:
+	super(host, MoonTelling.new(real, id))
+	first = real
+	told = id
+	back = return_to
+
+# Nothing here is saved.
+func keep() -> void:
+	pass
+
+func begin_telling() -> void:
+	var item := domain.tale(told)
+	var box := scene(item, "Leave it there")
+	lines(box, domain.say(told, item.opening))
+	box.add_child(MoonUI.label("The same story, told again for its own sake. Choose as you did, or don't.", 17, Color("bfb0cc")))
+	add_button(box, str(item.accept), open.bind(told), "TellingBegin_" + told)
+
+# Leaving keeps the place until the game is closed.
+func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
+	if footer == "Not now": footer = "Leave it there"
+	var leave := footer_action if footer_action.is_valid() else back
+	var box := super(item, footer, leave, portrait_height)
+	app.overlay.set_meta("back", leave)
+	return box
+
+func open(id: String) -> void:
+	var item := domain.tale(id)
+	var current := domain.stage(id)
+	match str(current.get("type", "")):
+		"gather":
+			var box := scene(item, "Leave it there")
+			lines(box, [current.title])
+			box.add_child(MoonUI.label("You know this part by heart. The story goes straight past it.", 18, Color("d8cce4")))
+			add_button(box, "Carry on", advance.bind(id, ""), "TellingPast_" + id)
+		"give":
+			var box := scene(item, "Leave it there")
+			lines(box, [current.title])
+			for offering in domain.offerings_ready(id):
+				add_button(box, "Give %s" % MoonCatalog.one(app.catalog.find_entry("recipes", offering).name), advance.bind(id, offering), "TellingGive_%s_%s" % [id, offering])
+			pass_button(box, item, current)
+		_: super(id)
+
+func show_result(id: String, result: Dictionary) -> void:
+	if not result.ok:
+		app.toast.text = result.message
+		return
+	app.audio.play_cue(str(result.get("cue", "page")))
+	var item := domain.tale(id)
+	if not result.get("finished", false):
+		var box := scene(item, "Leave it there")
+		lines(box, result.lines)
+		add_button(box, "Carry on", open.bind(id), "TellingOnward_" + id)
+		return
+	ended = true
+	var same := JSON.stringify(tidy((domain as MoonTelling).remembered())) == JSON.stringify(tidy(first.record().done.get(id, {})))
+	var box := scene(item, "Close the book" if same else "Keep the first telling")
+	lines(box, result.lines)
+	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
+	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+	if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")
+	if same: return
+	box.add_child(MoonUI.label("Which telling shall Memories keep? Only one fits on the page, and the other is forgotten.", 18, Color("d8cce4")))
+	add_button(box, "Remember it this way", remember_this, "TellingKeep_" + id)
+
+# The same memory however it was written down.
+static func tidy(memory: Dictionary) -> Dictionary:
+	return JSON.parse_string(JSON.stringify(memory, "", true)) if not memory.is_empty() else {}
+
+func remember_this() -> void:
+	var result := (domain as MoonTelling).replace_memory(first)
+	app.close_overlay()
+	app.act(result)
+	back.call()

@@ -83,6 +83,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/large_catalo
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_candidate_check_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tales_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_expression_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_retelling_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_keeper_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/portrait_export_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/screen_fit_test.gd')

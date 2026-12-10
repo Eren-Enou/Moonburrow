@@ -169,6 +169,14 @@ func screens() -> void:
 	await shot("sketchbook_ideas", func() -> void: app.sketchbook_view.show_ideas())
 	await shot("keeper_view_looks", func() -> void: app.atelier_view.keeper_view.view(keeper()))
 	await shot("keeper_look", func() -> void: app.sketchbook_view.show_look(keeper(), 1, Callable()))
+	await shot("company_place", func() -> void:
+		app.company_view.sit("morel", app.show_profile.bind("morel"))
+		await settle()
+		app.company_view.touched())
+	await shot("company_home", func() -> void:
+		app.company_view.where = ""
+		app.company_view.draw())
+	await shot("telling_start", func() -> void: app.tales_view.tell_again("hex_spell", app.close_overlay))
 	await shot("tale_table", func() -> void:
 		app.tales.arrange("button_table", "tea", "celestial")
 		app.tales_view.arrange("button_table"))

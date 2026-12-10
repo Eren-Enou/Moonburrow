@@ -50,6 +50,7 @@ var journal_view: MoonJournalView
 var tales: MoonTales
 var tales_view: MoonTalesView
 var memories_view: MoonMemoriesView
+var company_view: MoonCompanyView
 var tales_ready_seen := 0
 # Journal projects already announced as ready (session only).
 var journal_ready_seen := 0
@@ -99,6 +100,7 @@ func _ready() -> void:
 	tales = MoonTales.new(state, catalog, journal)
 	tales_view = MoonTalesView.new(self, tales)
 	memories_view = MoonMemoriesView.new(self, wandering)
+	company_view = MoonCompanyView.new(self)
 	household = MoonHousehold.new(state, catalog, companions, tales)
 	tales_ready_seen = tales_view.ready_count()
 	sanctuary = MoonSanctuary.new(state)
@@ -1742,6 +1744,7 @@ func show_profile(id: String, back: Callable = Callable()) -> void:
 	if found:
 		box.add_child(MoonUI.label(familiar.affinity + " · " + familiar.rarity + " · " + familiar.species.capitalize(), 20, MoonUI.GOLD))
 		box.add_child(MoonUI.passage(familiar.description + " " + familiar.personality, 20))
+		memories_view.link(box, "Sit with %s a while" % familiar.name, "ProfileCompany", company_view.sit.bind(id, here))
 		var noticed: Array = wandering.data.notes.filter(func(entry: Dictionary) -> bool: return entry.familiar == id)
 		var known: Array = noticed.filter(func(entry: Dictionary) -> bool: return entry.id in state.value.wander.notes)
 		if not noticed.is_empty():

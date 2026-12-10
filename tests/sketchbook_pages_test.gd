@@ -191,6 +191,24 @@ func run() -> void:
 	app.undo_placement()
 	check(app.state.value.atelier.portrait_displays == {frame: first} and app.placement_history.size() == history, "Undoing a light leaves a portrait hung since alone")
 
+	# --- Sitting with a friend: places, lights and words, and nothing else ---
+	var quiet := JSON.stringify(app.state.value)
+	app.show_profile("hex")
+	await settle()
+	await press("ProfileCompany")
+	var said := {}
+	for turn in 4:
+		app.company_view.touched()
+		said[(app.find_child("CompanyWords", true, false) as Label).text] = true
+	check(said.size() == 4, "They say something new each time")
+	for turn in app.company_view.places().size(): await press("CompanyPlace")
+	app.company_view.where = ""
+	app.company_view.draw()
+	await press("CompanyLight")
+	await press("DialogAction")
+	check(app.find_child("ProfileCompany", true, false) != null and JSON.stringify(app.state.value) == quiet, "And getting up again leaves everything as it was")
+	app.close_overlay()
+
 	# --- Saved, closed, opened ---
 	check(app.store.save(app.state), "All of it saves")
 	var whole := JSON.stringify(app.state.value)

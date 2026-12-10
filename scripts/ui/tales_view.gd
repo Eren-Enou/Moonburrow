@@ -15,10 +15,15 @@ var declined: Array = []
 # comes now and then, not on every tap).
 var said := {}
 var taps := {}
+# Tellings left half-way this session, by tale id.
+var tellings := {}
 
 func _init(host, tales: MoonTales) -> void:
 	app = host
 	domain = tales
+
+func keep() -> void:
+	app.store.save(app.state)
 
 func ready_count() -> int:
 	return domain.data.tales.filter(func(item: Dictionary) -> bool: return domain.active(item.id) and domain.ready(item.id)).size()
@@ -319,7 +324,7 @@ func answer_beat(id: String, index: int, option_id: String) -> void:
 	if not result.ok:
 		app.toast.text = result.message
 		return
-	app.store.save(app.state)
+	keep()
 	converse(id, index + 1, result.lines)
 
 # Arranging a scene with the familiar: every category at once, the picture
@@ -426,7 +431,7 @@ func choose_part(id: String, category_id: String, option_id: String, color_id: S
 	if not result.ok:
 		app.toast.text = result.message
 		return
-	if domain.active(id): app.store.save(app.state)
+	if domain.active(id): keep()
 	app.audio.play_cue("select")
 	arrange(id, str(result.reaction))
 
@@ -453,6 +458,7 @@ func remember(id: String, back: Callable = Callable()) -> void:
 	var here := remember.bind(id, back)
 	var links: Control = app.memories_view.row_of(box)
 	app.memories_view.link(links, "%s's page" % familiar(item).name, "MemoryToFriend", app.show_profile.bind(str(item.familiar), here))
+	app.memories_view.link(links, "Carry on telling it" if half_told(id) else "Tell it again", "MemoryTellAgain", tell_again.bind(id, here))
 	if str(memory.keeper_now) in ["same", "changed"]:
 		app.memories_view.link(links, "%s now" % MoonTales.guest_name(memory.keeper).capitalize() if str(memory.keeper.get("name", "")).is_empty() else "%s now" % memory.keeper.name, "MemoryToKeeper", func() -> void:
 			app.close_overlay()
@@ -461,6 +467,18 @@ func remember(id: String, back: Callable = Callable()) -> void:
 		app.memories_view.link(links, "Collections", "MemoryToCollections", func() -> void:
 			app.close_overlay()
 			app.show_page("Collections"))
+
+# A finished tale from the beginning, over a copy: see MoonTellingView.
+func half_told(id: String) -> bool:
+	return tellings.has(id) and not tellings[id].ended
+
+func tell_again(id: String, back: Callable) -> void:
+	if half_told(id):
+		tellings[id].back = back
+		tellings[id].open(id)
+		return
+	tellings[id] = MoonTellingView.new(app, domain, id, back)
+	tellings[id].begin_telling()
 
 # --- Naming something ------------------------------------------------------
 
@@ -510,7 +528,7 @@ func cast(id: String) -> void:
 	var box := scene(item, "Not now")
 	if current.has("picture"): box.add_child(picture(id, "", 220, str(current.picture)))
 	lines(box, domain.say(id, MoonTales.as_lines(current.prompt)))
-	var keepers: Array = app.state.value.atelier.get("keeper_designs", [])
+	var keepers: Array = domain.state.value.atelier.get("keeper_designs", [])
 	if keepers.is_empty():
 		box.add_child(MoonUI.label("Make a Keeper in the Atelier first; any Keeper will do.", 18, Color("d8cce4")))
 		add_button(box, "Go to the Atelier", func() -> void:
