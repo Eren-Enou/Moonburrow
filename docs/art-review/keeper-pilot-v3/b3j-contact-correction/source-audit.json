@@ -1,0 +1,511 @@
+{
+  "passed": true,
+  "checks": 3690,
+  "variants": [
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 513,
+      "retained_alpha_fraction": 0.46633969915335505
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 825,
+      "retained_alpha_fraction": 0.48030725094608423
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 460,
+      "retained_alpha_fraction": 0.45221768763854076
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 611,
+      "retained_alpha_fraction": 0.4756084151883888
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 464,
+      "retained_alpha_fraction": 0.41910989242775787
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 589,
+      "retained_alpha_fraction": 0.4925605728915439
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 907,
+      "retained_alpha_fraction": 0.5038798339286038
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 583,
+      "retained_alpha_fraction": 0.4771719021661789
+    },
+    {
+      "style": "liner_classic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 648,
+      "retained_alpha_fraction": 0.4911309930173787
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 768,
+      "retained_alpha_fraction": 0.8965661606873592
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1280,
+      "retained_alpha_fraction": 0.9000061988752014
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 585,
+      "retained_alpha_fraction": 0.8955136735843854
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 928,
+      "retained_alpha_fraction": 0.899057767097733
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 723,
+      "retained_alpha_fraction": 0.8884862435693743
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 900,
+      "retained_alpha_fraction": 0.9012968400635759
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1487,
+      "retained_alpha_fraction": 0.9051732450312436
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 773,
+      "retained_alpha_fraction": 0.9018154224582061
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1015,
+      "retained_alpha_fraction": 0.9020099039347447
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 494,
+      "retained_alpha_fraction": 0.8051323604916282
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 803,
+      "retained_alpha_fraction": 0.8110400013856293
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 442,
+      "retained_alpha_fraction": 0.8009657686498515
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 594,
+      "retained_alpha_fraction": 0.8099199568306502
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 446,
+      "retained_alpha_fraction": 0.7912190512297459
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 569,
+      "retained_alpha_fraction": 0.8144697321295655
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 897,
+      "retained_alpha_fraction": 0.8190275280674417
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 557,
+      "retained_alpha_fraction": 0.8118800726254805
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 619,
+      "retained_alpha_fraction": 0.8144588232810488
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 807,
+      "retained_alpha_fraction": 0.910659186064861
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1343,
+      "retained_alpha_fraction": 0.8991091032985892
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 547,
+      "retained_alpha_fraction": 0.9036526365073657
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 962,
+      "retained_alpha_fraction": 0.9093234525744766
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 721,
+      "retained_alpha_fraction": 0.9081885662601753
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1024,
+      "retained_alpha_fraction": 0.9166556116703739
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1675,
+      "retained_alpha_fraction": 0.9037878466377144
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 774,
+      "retained_alpha_fraction": 0.9094131331418122
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1200,
+      "retained_alpha_fraction": 0.9145692644779949
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 742,
+      "retained_alpha_fraction": 0.8891903403829772
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1245,
+      "retained_alpha_fraction": 0.8931541170530298
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 488,
+      "retained_alpha_fraction": 0.8870471585403712
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 892,
+      "retained_alpha_fraction": 0.89226664936792
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 664,
+      "retained_alpha_fraction": 0.8812925893186828
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 954,
+      "retained_alpha_fraction": 0.8965325406446685
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1575,
+      "retained_alpha_fraction": 0.8990159693779458
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 716,
+      "retained_alpha_fraction": 0.8958552027293006
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 1124,
+      "retained_alpha_fraction": 0.8958383295761587
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 413,
+      "retained_alpha_fraction": 0.4612255219958438
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 671,
+      "retained_alpha_fraction": 0.47164625936544646
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 356,
+      "retained_alpha_fraction": 0.4518247842815837
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 480,
+      "retained_alpha_fraction": 0.45598574213749776
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 370,
+      "retained_alpha_fraction": 0.43108066343875556
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 478,
+      "retained_alpha_fraction": 0.46815997767011586
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 774,
+      "retained_alpha_fraction": 0.4781574775409547
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 444,
+      "retained_alpha_fraction": 0.47596124488591257
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 539,
+      "retained_alpha_fraction": 0.47538187175312085
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond",
+      "protected_pixels": 4728,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 513,
+      "retained_alpha_fraction": 0.6492608488316642
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round",
+      "protected_pixels": 9423,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 854,
+      "retained_alpha_fraction": 0.6433748441086631
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy",
+      "protected_pixels": 3860,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 420,
+      "retained_alpha_fraction": 0.645639853558649
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_soft",
+      "protected_pixels": 5509,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 619,
+      "retained_alpha_fraction": 0.6484605775258299
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_liner_prod",
+      "protected_pixels": 3934,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 463,
+      "retained_alpha_fraction": 0.6288917372017885
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_taller_exp",
+      "protected_pixels": 5678,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 636,
+      "retained_alpha_fraction": 0.6554785313507884
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_round_taller_exp",
+      "protected_pixels": 11260,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 990,
+      "retained_alpha_fraction": 0.6553079380093858
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_dreamy_taller_exp",
+      "protected_pixels": 4696,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 545,
+      "retained_alpha_fraction": 0.6579347735885591
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "eye": "eyes_almond_larger_exp",
+      "protected_pixels": 6225,
+      "corrected_aperture_overlap": 0,
+      "historical_aperture_overlap": 693,
+      "retained_alpha_fraction": 0.6581960284478905
+    }
+  ],
+  "negative_control": "Old B3i must overlap the new full aperture for every style; no deep-only threshold or corner trimming. Original eye/head/hair bytes unchanged."
+}
