@@ -31,6 +31,8 @@ static var VIEWS := {
 	"piercing": [Rect2(171, 255, 170, 135), FACE + ["piercing"]],
 	"choker": [Rect2(136, 400, 240, 191), ["base", "clothing", "choker"]], "necklace": [Rect2(136, 430, 240, 191), ["base", "clothing", "necklace"]],
 	"background": [Rect2(0, 0, 512, 407), ["background"]],
+	# Everything they wear, head and shoulders ([] is every piece).
+	"look": [Rect2(-44, 60, 600, 480), []],
 	"shadow": [EYES, FACE + ["makeup"]], "liner": [EYES, FACE + ["makeup"]], "lashes": [EYES, FACE + ["makeup"]],
 	"blush": [Rect2(131, 230, 250, 199), FACE + ["makeup"]], "lipstick": [MOUTH, FACE + ["makeup"]]}
 

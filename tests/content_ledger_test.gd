@@ -52,6 +52,8 @@ func facts() -> Dictionary:
 		for decor in catalog.section("decorations"):
 			if decor.category in slot.categories: say.call("treasure %s fits %s" % [decor.id, slot.id])
 	for decor in catalog.section("decorations"): say.call("treasure %s" % decor.id)
+	# A sketchbook page remembers the idea it began with.
+	for item in MoonSketchbook.shared_data().prompts: say.call("idea %s" % item.id)
 	var animals := MoonAtelierCatalog.new()
 	for part in animals.data.parts:
 		say.call("companion piece %s is %s, %s" % [part.id, part.slot, "free" if part.starter else "earned"])

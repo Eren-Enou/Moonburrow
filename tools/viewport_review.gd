@@ -86,6 +86,22 @@ func prepare() -> void:
 	app.tales.record().done["hex_spell"] = {"picks": {}}
 	app.tales.record().active["button_table"] = {"stage": "the_table", "picks": {"treat": "dreamcap_tea", "on_the_table": "dreamcap_tea"}}
 
+# A sketchbook with a few pages in it, and a Keeper with three looks.
+func lived_in_sketchbook() -> void:
+	var book: MoonSketchbook = app.sketchbook
+	if not book.pages().is_empty(): return
+	var looks: Array = app.atelier.keepers.data.review_looks
+	for index in 4: app.atelier.save_keeper("", ["Fern", "Ottilie of the Upper Stair", "Juniper", "Pim"][index], "", looks[(index + 2) % looks.size()].appearance)
+	var ids: Array = app.state.value.atelier.keeper_designs.map(func(record: Dictionary) -> String: return str(record.id))
+	book.new_page("Two who met on the path", "two_who_met")
+	for id in [ids[0], ids[3]]: book.toggle(0, id)
+	book.new_page("Everyone with a hat", "")
+	for id in ids: book.toggle(1, id)
+	book.new_page("Someone Hex would recruit", "after_hex")
+	book.toggle(2, ids[1])
+	book.set_finished(2, true)
+	for index in 3: book.keep_look(ids[0], looks[(index * 2) % looks.size()].appearance, ["Everyday", "For the long winter", ""][index])
+
 func keeper() -> String:
 	return str(app.state.value.atelier.keeper_designs[0].id)
 
@@ -145,6 +161,14 @@ func screens() -> void:
 			app.wander_view.look(str(place.points.back().id)))
 	await shot("familiar_page", func() -> void: app.show_profile("button"))
 	await shot("keeper_view", func() -> void: app.atelier_view.keeper_view.view(keeper()))
+	await shot("sketchbook_pages", func() -> void:
+		lived_in_sketchbook()
+		app.sketchbook_view.show_pages())
+	await shot("sketchbook_page", func() -> void: app.sketchbook_view.show_page(0))
+	await shot("sketchbook_choose", func() -> void: app.sketchbook_view.choose_keepers(0))
+	await shot("sketchbook_ideas", func() -> void: app.sketchbook_view.show_ideas())
+	await shot("keeper_view_looks", func() -> void: app.atelier_view.keeper_view.view(keeper()))
+	await shot("keeper_look", func() -> void: app.sketchbook_view.show_look(keeper(), 1, Callable()))
 	await shot("tale_table", func() -> void:
 		app.tales.arrange("button_table", "tea", "celestial")
 		app.tales_view.arrange("button_table"))

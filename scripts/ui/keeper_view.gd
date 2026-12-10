@@ -163,8 +163,10 @@ func library(parent: Node) -> void:
 	var records: Array = domain.state.value.atelier.keeper_designs
 	if records.is_empty():
 		parent.add_child(MoonUI.label("Draw yourself, a friend or someone entirely new. Hair, faces, fashion and fantasy pieces are all free to try, as often as you like."))
-	elif records.size() > 1:
-		parent.add_child(button("View the gallery · %d Keepers" % records.size(), "KeeperGallery", view.bind(str(records[0].id))))
+	else:
+		var pages: int = app.sketchbook.pages().size()
+		if records.size() > 1: parent.add_child(button("View the gallery · %d Keepers" % records.size(), "KeeperGallery", view.bind(str(records[0].id))))
+		parent.add_child(button("Pages & ideas" + (" · %d" % pages if pages > 0 else ""), "SketchbookPages", app.sketchbook_view.show_pages))
 	var pictures: bool = library_mode == "pictures" or (library_mode.is_empty() and records.size() > 6)
 	if records.size() > 2:
 		var ways := HBoxContainer.new()
@@ -242,16 +244,21 @@ func picture_library(parent: Node, records: Array, shelf: MoonKeeperShelf) -> vo
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		shelf.add(opener, width * 1.25, portrait.bind(record.appearance, width * 1.25, "KeeperThumb_" + str(record.id)))
 		tile.add_child(opener)
-		var name_line := MoonUI.label(title(record), 16, MoonUI.GOLD)
-		name_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_line.custom_minimum_size.x = width
-		name_line.max_lines_visible = 2
-		name_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		tile.add_child(name_line)
+		tile.add_child(caption(title(record), width, 16, MoonUI.GOLD))
+
+# A name under a small picture, whole: a wrapping label that also trims with
+# an ellipsis reports no height at all, and the name disappears.
+func caption(text: String, width: float, size: int, colour: Color) -> Label:
+	var line := MoonUI.label(text, size, colour)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.custom_minimum_size.x = width
+	line.max_lines_visible = 3
+	return line
 
 # --- Gallery: one Keeper at a time, full screen ----------------------------
 
-func view(id: String) -> void:
+# `back` is where closing returns to, when it was opened from somewhere.
+func view(id: String, back: Callable = Callable()) -> void:
 	var records: Array = domain.state.value.atelier.keeper_designs
 	var index := -1
 	for i in records.size():
@@ -259,7 +266,7 @@ func view(id: String) -> void:
 	if index == -1: return
 	var record: Dictionary = records[index]
 	# Centred as one piece: name, title, portrait and what is known of them.
-	var box: VBoxContainer = app.moment(app.dialog(title(record), "Close"))
+	var box: VBoxContainer = app.moment(app.linked(title(record), back, "Close"))
 	box.name = "KeeperViewer"
 	box.set_meta("keeper", id)
 	var details: Dictionary = record.get("identity", {})
@@ -303,7 +310,7 @@ func view(id: String) -> void:
 		nav.name = "KeeperViewNav"
 		nav.add_theme_constant_override("separation", 10)
 		box.add_child(nav)
-		var previous := small_button("‹ Previous", "KeeperViewPrevious", view.bind(str(records[(index - 1 + records.size()) % records.size()].id)))
+		var previous := small_button("‹ Previous", "KeeperViewPrevious", view.bind(str(records[(index - 1 + records.size()) % records.size()].id), back))
 		previous.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(previous)
 		var place := MoonUI.label("%d of %d" % [index + 1, records.size()], 17, Color("bfb0cc"))
@@ -311,9 +318,10 @@ func view(id: String) -> void:
 		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(place)
-		var next := small_button("Next ›", "KeeperViewNext", view.bind(str(records[(index + 1) % records.size()].id)))
+		var next := small_button("Next ›", "KeeperViewNext", view.bind(str(records[(index + 1) % records.size()].id), back))
 		next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(next)
+	app.sketchbook_view.looks_row(box, record, back)
 	box.add_child(button("Edit this Keeper", "KeeperViewEdit", func() -> void:
 		app.close_overlay()
 		open_keeper(id)))
@@ -330,6 +338,7 @@ func view(id: String) -> void:
 	if domain.displayed_frame(id).is_empty(): more.add_child(small_button("Hang portrait", "KeeperViewHang", hang.bind(id), app.store.writable))
 	else: more.add_child(small_button("Take down", "KeeperViewUnhang", unhang.bind(id), app.store.writable))
 	if not app.state.value.familiars.is_empty(): more.add_child(small_button("Companion", "KeeperViewCompanion", app.choose_companion.bind(id), app.store.writable))
+	more.add_child(small_button("Pages", "KeeperViewPages", app.sketchbook_view.pages_of.bind(id, back)))
 	more.add_child(small_button("Duplicate", "KeeperViewDuplicate", func() -> void:
 		var outcome := domain.duplicate_keeper(id)
 		if feedback(outcome):
@@ -580,7 +589,10 @@ func slot_choices(slot: String, appearance: Dictionary) -> void:
 func looks(appearance: Dictionary) -> void:
 	var wardrobe: MoonWardrobe = app.wardrobe
 	app.content.add_child(MoonUI.label("A look changes the outfit, extras and backdrop. Your Keeper's face and hair shape stay their own, and Undo takes it straight back off.", 18, Color("d8cce4")))
+	own_looks(appearance)
 	app.content.add_child(MoonUI.label("Your outfit rail", 24, MoonUI.GOLD))
+	var shelf := MoonKeeperShelf.new(app.scroll)
+	app.content.add_child(shelf)
 	var rail: Array = domain.outfits()
 	var keep := small_button("Save this outfit to the rail", "KeeperSaveOutfit", save_outfit, app.store.writable and domain.keeper_owned(appearance) and rail.size() < MoonWardrobe.MAX_OUTFITS)
 	app.content.add_child(keep)
@@ -595,7 +607,10 @@ func looks(appearance: Dictionary) -> void:
 		var worn: Dictionary = app.wardrobe.dress(appearance, outfit.parts, outfit.colors)
 		dressed.parts = worn.parts
 		dressed.colors = worn.colors
-		row.add_child(portrait(dressed, 96, "OutfitPicture_" + outfit.id))
+		var holder := Control.new()
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		shelf.add(holder, 96, portrait.bind(dressed, 96, "OutfitPicture_" + outfit.id))
+		row.add_child(holder)
 		var wear := small_button("Wear · " + str(outfit.name), "WearOutfit_" + outfit.id, wear_outfit.bind(outfit.id))
 		wear.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -640,6 +655,23 @@ func looks(appearance: Dictionary) -> void:
 			how.name = "LookHow_" + item.id
 			app.content.add_child(how)
 	app.content.add_child(small_button("See every collection", "KeeperCollections", app.collections_view.show_dialog))
+
+# Whole looks this one Keeper keeps: hair, face and clothes together. Only a
+# saved Keeper can keep them; wearing one here is an edit like any other.
+func own_looks(appearance: Dictionary) -> void:
+	var id := str(draft.value.id)
+	if id.is_empty(): return
+	var kept: Array = app.sketchbook.looks(id)
+	app.content.add_child(MoonUI.label("Their own looks", 24, MoonUI.GOLD))
+	app.content.add_child(MoonUI.label("Everything about them at once, hair and face too, to change between whenever you like." if kept.is_empty() else "Everything at once, hair and face too. Saving your Keeper still decides what they wear.", 17, Color("bfb0cc")))
+	if not kept.is_empty():
+		var grid := choice_grid()
+		for index in kept.size():
+			var tile := choice(str(kept[index].name), "WearKeptLook_%d" % index, wear.bind(kept[index].appearance), MoonSketchbook.same(kept[index].appearance, appearance), kept[index].appearance, "look")
+			grid.add_child(tile)
+	var already: int = app.sketchbook.kept_as(id, appearance)
+	app.content.add_child(small_button("Keep this look for them" if already == -1 else "This look is kept, as “%s”" % kept[already].name, "KeepDraftLook", func() -> void:
+		if feedback(app.sketchbook.keep_look(id, draft.value.appearance)): app.show_page("Atelier", true), app.store.writable and already == -1 and domain.keeper_owned(appearance) and app.sketchbook.room_for_look(id)))
 
 func save_outfit() -> void:
 	var title := "Outfit %d" % (domain.outfits().size() + 1)
@@ -1209,7 +1241,11 @@ func save(destination: String = "Atelier") -> void:
 		app.close_overlay()
 		app.show_page(destination)
 		# Someone new: meet them properly, with what can be done next.
-		if first_time and destination == "Atelier": view(str(outcome.id))
+		if first_time and destination == "Atelier":
+			var page: int = app.sketchbook_view.joining
+			app.sketchbook_view.joined(str(outcome.id))
+			view(str(outcome.id), app.sketchbook_view.show_page.bind(page) if page != -1 else Callable())
+		app.sketchbook_view.joining = -1
 
 func request_leave(destination: String) -> void:
 	flush()
@@ -1222,6 +1258,7 @@ func request_leave(destination: String) -> void:
 	box.add_child(button("Discard these edits", "DiscardKeeperEdits", leave.bind(destination)))
 
 func leave(destination: String) -> void:
+	app.sketchbook_view.joining = -1
 	draft.discard()
 	app.close_overlay()
 	app.show_page(destination)

@@ -12,6 +12,7 @@ var journal := MoonJournal.new()
 var sanctuary := MoonSanctuary.new()
 var wardrobe := MoonWardrobe.new()
 var tales := MoonTales.new()
+var sketchbook := MoonSketchbook.new()
 var frames: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/sanctuary_frames.json")).frames
 var migration_source := ""
 # Source schema of migration_source; selects the immutable .vN-original backup.
@@ -44,7 +45,7 @@ func valid_version(data: Variant, version: int) -> bool:
 	if version >= 4 and data.has("journal") and not journal.valid_record(data.journal): return false
 	if version >= 4 and data.has("atmosphere") and not sanctuary.valid_choice(data.atmosphere): return false
 	# Kept room arrangements: additive and optional, like the light itself.
-	if data.has("arrangements") and (version < 4 or not sanctuary.valid_arrangements(data.arrangements, catalog, data.owned_decor)): return false
+	if data.has("arrangements") and (version < 4 or not sanctuary.valid_arrangements(data.arrangements, catalog, data.owned_decor, frames.map(func(frame: Dictionary) -> String: return str(frame.id)), keeper_ids_of(data))): return false
 	# Schema v5: Familiar Tales progress, required (migration adds it).
 	if version >= 5 and not tales.valid_record(data.get("tales"), func(appearance: Variant) -> bool: return keepers.valid_appearance(appearance, unlocked_of(data))): return false
 	if version < 5 and data.has("tales"): return false
@@ -72,6 +73,13 @@ static func unlocked_of(data: Variant) -> Array:
 	var atelier_value: Variant = data.get("atelier") if data is Dictionary else null
 	var unlocked: Variant = atelier_value.get("unlocked") if atelier_value is Dictionary else null
 	return unlocked if unlocked is Array else []
+
+# Every saved Keeper's id ([] if there are none or the Atelier is malformed).
+static func keeper_ids_of(data: Variant) -> Array:
+	var atelier_value: Variant = data.get("atelier") if data is Dictionary else null
+	var records: Variant = atelier_value.get("keeper_designs") if atelier_value is Dictionary else null
+	if not records is Array: return []
+	return records.filter(func(record: Variant) -> bool: return record is Dictionary).map(func(record: Dictionary) -> Variant: return record.get("id"))
 
 func valid_record_id(id: Variant) -> bool:
 	return id is String and id.length() == 32 and id.is_valid_hex_number(false)
@@ -188,6 +196,9 @@ func valid_atelier(value: Variant, version: int = MoonState.VERSION, familiars: 
 	# Each Keeper may have one companion familiar who already lives here.
 	# Absent in the earliest v4 documents; migration adds an empty record.
 	if value.has("keeper_outfits") and not wardrobe.valid_outfits(value.keeper_outfits, unlocked): return false
+	# Sketchbook pages and each Keeper's other looks: additive, optional, v5.
+	if value.has("keeper_pages") and (version < 5 or not sketchbook.valid_pages(value.keeper_pages, keeper_ids)): return false
+	if value.has("keeper_looks") and (version < 5 or not sketchbook.valid_looks(value.keeper_looks, keeper_ids, func(appearance: Variant) -> bool: return keepers.valid_appearance(appearance, unlocked))): return false
 	var links: Variant = value.get("keeper_companions", {})
 	if not links is Dictionary: return false
 	for keeper_id in links:

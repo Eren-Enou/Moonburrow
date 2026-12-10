@@ -58,6 +58,8 @@ var sanctuary_view: MoonSanctuaryView
 # Earlier arrangements this session, for Undo (not saved).
 var placement_history: Array = []
 var wardrobe: MoonWardrobe
+var sketchbook: MoonSketchbook
+var sketchbook_view: MoonSketchbookView
 var ideas: MoonIdeas
 var ideas_hidden := false  # "Not now" hides the ideas card until the next launch
 var collections_view: MoonCollectionsView
@@ -85,7 +87,9 @@ func _ready() -> void:
 	foraging = MoonForaging.new(state, catalog)
 	progression = MoonProgression.new(state, catalog)
 	atelier = MoonAtelier.new(state, store)
+	sketchbook = MoonSketchbook.new(atelier)
 	atelier_view = MoonAtelierView.new(self, atelier)
+	sketchbook_view = MoonSketchbookView.new(self, sketchbook)
 	wandering = MoonWandering.new(state, catalog)
 	wander_view = MoonWanderView.new(self, wandering)
 	companions = MoonCompanions.new(state, catalog)
@@ -122,6 +126,9 @@ func _ready() -> void:
 		return
 	if not wardrobe.validate().is_empty():
 		push_error("Invalid wardrobe content: " + str(wardrobe.validate()))
+		return
+	if not sketchbook.validate(catalog, wandering).is_empty():
+		push_error("Invalid sketchbook ideas: " + str(sketchbook.validate(catalog, wandering)))
 		return
 	if not tales.validate(catalog, wandering).is_empty():
 		push_error("Invalid Familiar Tales content: " + str(tales.validate(catalog, wandering)))
@@ -1327,14 +1334,22 @@ func undo_placement() -> void:
 	state.value.placements = before.placements
 	if before.atmosphere.is_empty(): state.value.erase("atmosphere")
 	else: state.value["atmosphere"] = before.atmosphere
+	# Portraits too, where the change had moved them; only Keepers who are
+	# still in the sketchbook go back on the wall.
+	if before.has("portraits"): state.value.atelier.portrait_displays = {}
+	for frame in before.get("portraits", {}):
+		if not atelier.keeper(str(before.portraits[frame])).is_empty(): state.value.atelier.portrait_displays[frame] = before.portraits[frame]
 	act({"ok": true, "message": "Put back the way it was.", "cue": "place"})
 
 # The room as it is: what is out, and the light. Undo covers both.
-func room_snapshot() -> Dictionary:
+# Portraits only when asked for: a treasure moved back must not take down a
+# portrait hung since.
+func room_snapshot(with_portraits: bool = false) -> Dictionary:
+	if with_portraits: return room_snapshot().merged({"portraits": state.value.atelier.portrait_displays.duplicate()})
 	return {"placements": state.value.placements.duplicate(), "atmosphere": str(state.value.get("atmosphere", ""))}
 
 func remember_room(before: Dictionary) -> void:
-	if before == room_snapshot(): return
+	if before == room_snapshot(before.has("portraits")): return
 	placement_history.append(before)
 	if placement_history.size() > 20: placement_history.pop_front()
 
@@ -1346,8 +1361,8 @@ func choose_atmosphere(id: String) -> void:
 
 # A short name, asked for in a dialog. `confirm` is given the text and says
 # whether it would do.
-func ask_name(title: String, current: String, confirm: Callable) -> void:
-	var box := dialog(title, "Keep the old name")
+func ask_name(title: String, current: String, confirm: Callable, after: Callable = Callable(), refuse: String = "Keep the old name") -> void:
+	var box := dialog(title, refuse)
 	box.name = "AskName"
 	var field := LineEdit.new()
 	field.name = "AskNameField"
@@ -1365,7 +1380,8 @@ func ask_name(title: String, current: String, confirm: Callable) -> void:
 			toast.text = status
 			return
 		close_overlay()
-		act(outcome)
+		if after.is_valid(): after.call(outcome)
+		else: act(outcome)
 	var save := MoonUI.button("Save the name", done, store.writable)
 	save.name = "AskNameSave"
 	box.add_child(save)

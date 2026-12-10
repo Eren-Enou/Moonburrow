@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "provenance": "prompts-v1 · provisional ideas for sketchbook pages (2026-12-10). Invitations only: nothing in the game looks at whether a Keeper suits one. Words may be changed freely; an id that has shipped must stay, because a page remembers the idea it began with. `about` hides an idea until that friend lives here, that place is open or that light is kept.",
+  "kinds": {
+    "together": "Several Keepers",
+    "wardrobe": "One Keeper, several looks",
+    "friend": "After a friend",
+    "colour": "From a colour",
+    "place": "From the island",
+    "light": "By a certain light"
+  },
+  "prompts": [
+    {"id": "two_who_met", "kind": "together", "name": "Two who met on the path", "idea": "One was going out, the other coming home. They share a single colour and have not noticed yet."},
+    {"id": "old_friends", "kind": "together", "name": "Old friends", "idea": "Two people who have borrowed each other's clothes for so long that nobody remembers whose collar that was."},
+    {"id": "three_sisters_or_so", "kind": "together", "name": "A family, probably", "idea": "Three Keepers with something in common. It might be the ears. It might be the way they look at you."},
+    {"id": "opposite_numbers", "kind": "together", "name": "Opposite numbers", "idea": "One Keeper, and someone who chose the other thing every single time. They get on very well."},
+    {"id": "guest_list", "kind": "together", "name": "The guest list", "idea": "Whoever you would like to find in the kitchen on a wet evening."},
+    {"id": "keepers_before", "kind": "together", "name": "Others who kept the light", "idea": "There were Keepers before you, and there will be after. A few of them, as you imagine them."},
+    {"id": "four_seasons", "kind": "wardrobe", "name": "Four seasons", "idea": "One Keeper across a year: what they wear when the grass is wet, and what they wear when it is not."},
+    {"id": "ordinary_and_grand", "kind": "wardrobe", "name": "Ordinary and grand", "idea": "The same Keeper on a Tuesday, and at the one party they did not leave early."},
+    {"id": "younger_and_older", "kind": "wardrobe", "name": "Then and now", "idea": "One Keeper at two ends of a long story. Something about them has stayed exactly the same."},
+    {"id": "borrowed_clothes", "kind": "wardrobe", "name": "Borrowed clothes", "idea": "Your Keeper, dressed entirely out of somebody else's cupboard."},
+    {"id": "after_button", "kind": "friend", "about": {"familiar": "button"}, "name": "Someone Button would invite", "idea": "A person who would notice which cup they had been given."},
+    {"id": "after_morel", "kind": "friend", "about": {"familiar": "morel"}, "name": "Someone Morel would feed", "idea": "They came back from the wood with moss in their hair and said it was on purpose."},
+    {"id": "after_hex", "kind": "friend", "about": {"familiar": "hex"}, "name": "Someone Hex would recruit", "idea": "There is a small scorch mark somewhere on them, and a very good explanation."},
+    {"id": "after_wisp", "kind": "friend", "about": {"familiar": "wisp"}, "name": "Someone Wisp half remembers", "idea": "You have seen this person before, or you are about to."},
+    {"id": "after_selene", "kind": "friend", "about": {"familiar": "selene"}, "name": "Someone Selene would permit", "idea": "Moonlight falls on them in particular. Selene has decided to allow it."},
+    {"id": "after_cinder", "kind": "friend", "about": {"familiar": "cinder"}, "name": "Someone Cinder would sit beside", "idea": "Warm, quiet, and in no hurry to explain the blanket."},
+    {"id": "after_velvet", "kind": "friend", "about": {"familiar": "velvet"}, "name": "Someone Velvet would announce", "idea": "They paused in the doorway for exactly as long as a doorway allows."},
+    {"id": "after_nyx", "kind": "friend", "about": {"familiar": "nyx"}, "name": "Someone Nyx would follow home", "idea": "Most of them is in shadow. The part that is not looks kind."},
+    {"id": "one_colour_only", "kind": "colour", "name": "Only one colour", "idea": "Choose a colour and let it have everything: the hair, the collar, the weather behind them."},
+    {"id": "colour_out_of_place", "kind": "colour", "name": "One thing out of place", "idea": "A Keeper in quiet colours, and one loud thing they will not be talked out of."},
+    {"id": "found_colour", "kind": "colour", "name": "A colour you found", "idea": "Pick something you once found on the island, and dress somebody in the colour it was."},
+    {"id": "from_the_meadow", "kind": "place", "about": {"place": "meadow"}, "name": "From the Moonlit Meadow", "idea": "They know which of the mushrooms is listening."},
+    {"id": "from_the_ruins", "kind": "place", "about": {"place": "ruins"}, "name": "From the Moon Altar Ruins", "idea": "Lace, candle smoke, and a key to something that fell down long ago."},
+    {"id": "from_mosswild", "kind": "place", "about": {"place": "mosswild"}, "name": "From Mosswild Grove", "idea": "Somebody who stood still in the grove for a while, and was grown on a little."},
+    {"id": "from_moonwater", "kind": "place", "about": {"place": "moonwater"}, "name": "From Moonwater Shallows", "idea": "A Keeper, and the person their reflection takes after."},
+    {"id": "from_starfall", "kind": "place", "about": {"place": "starfall"}, "name": "From Starfall Clearing", "idea": "Whoever stays up to see that the stars land gently."},
+    {"id": "by_candlelight", "kind": "light", "about": {"light": "candlelit"}, "name": "By candlelight", "idea": "Put on your candlelit room, then draw who is reading in it."},
+    {"id": "room_and_person", "kind": "light", "name": "A room and its person", "idea": "Arrange the sanctuary for someone who does not exist yet. Then draw them, and hang the portrait."}
+  ]
+}

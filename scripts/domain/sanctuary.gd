@@ -67,7 +67,7 @@ func validate(journal: MoonJournal) -> PackedStringArray:
 # optional, additive list in the save. Treasures are never used up by it, and
 # using one gives nothing: it only puts things where they were.
 
-const MAX_ARRANGEMENTS := 6
+const MAX_ARRANGEMENTS := 12
 
 func arrangements() -> Array:
 	return state.value.get("arrangements", [])
@@ -80,8 +80,13 @@ func kept_light(item: Dictionary) -> Dictionary:
 func matching_arrangement() -> int:
 	var kept := arrangements()
 	for index in kept.size():
-		if kept[index].placements == state.value.placements and kept_light(kept[index]).id == current().id: return index
+		if kept[index].placements == state.value.placements and kept_light(kept[index]).id == current().id and (not kept[index].has("portraits") or kept[index].portraits == hanging()): return index
 	return -1
+
+# Whose portraits hang where now. An arrangement remembers them too, so a
+# room can be kept together with the person it was arranged for.
+func hanging() -> Dictionary:
+	return state.value.get("atelier", {}).get("portrait_displays", {})
 
 static func tidy_name(text: String) -> String:
 	return text.replace("\n", " ").replace("\r", " ").strip_edges().left(MoonSaveStore.MAX_NAME).strip_edges()
@@ -93,7 +98,9 @@ func keep_arrangement(title: String) -> Dictionary:
 	if state.value.placements.is_empty(): return {"ok": false, "message": "Put something out first."}
 	if matching_arrangement() != -1: return {"ok": false, "message": "The room is already kept just like this."}
 	if not state.value.has("arrangements"): state.value["arrangements"] = []
-	state.value.arrangements.append({"name": title, "placements": state.value.placements.duplicate(), "atmosphere": str(current().id)})
+	var item := {"name": title, "placements": state.value.placements.duplicate(), "atmosphere": str(current().id)}
+	if not hanging().is_empty(): item["portraits"] = hanging().duplicate()
+	state.value.arrangements.append(item)
 	return {"ok": true, "message": "Kept as “%s”." % title, "cue": "place"}
 
 func rename_arrangement(index: int, title: String) -> Dictionary:
@@ -115,13 +122,27 @@ func use_arrangement(index: int) -> Dictionary:
 	var item: Dictionary = arrangements()[index]
 	state.value.placements = item.placements.duplicate()
 	state.value["atmosphere"] = str(kept_light(item).id)
+	# One kept without portraits says nothing about them: the wall stays as it is.
+	if item.has("portraits"): state.value.atelier.portrait_displays = item.portraits.duplicate()
 	return {"ok": true, "message": "The room settles back into “%s”." % item.name, "cue": "place"}
 
-# Save validation for the optional "arrangements" field.
-func valid_arrangements(value: Variant, catalog: MoonCatalog, owned: Array) -> bool:
+# A Keeper who has left the sketchbook hangs in no kept room either.
+static func forget_keeper(value: Dictionary, keeper_id: String) -> void:
+	for item in value.get("arrangements", []):
+		for frame in item.get("portraits", {}).keys():
+			if item.portraits[frame] == keeper_id: item.portraits.erase(frame)
+		if item.get("portraits", {"": ""}).is_empty(): item.erase("portraits")
+
+# Save validation for the optional "arrangements" field. `portraits` may only
+# name frames and Keepers that exist.
+func valid_arrangements(value: Variant, catalog: MoonCatalog, owned: Array, frames: Array = [], keeper_ids: Array = []) -> bool:
 	if not value is Array or value.is_empty() or value.size() > MAX_ARRANGEMENTS: return false
 	for item in value:
-		if not item is Dictionary or item.size() != 3: return false
+		if not item is Dictionary or item.size() != (4 if item.has("portraits") else 3): return false
+		if item.has("portraits"):
+			if not item.portraits is Dictionary or item.portraits.is_empty(): return false
+			for frame in item.portraits:
+				if frame not in frames or not item.portraits[frame] is String or item.portraits[frame] not in keeper_ids: return false
 		if not item.get("name") is String or item.name != tidy_name(item.name) or item.name.is_empty(): return false
 		if not valid_choice(item.get("atmosphere")): return false
 		if not item.get("placements") is Dictionary or item.placements.is_empty(): return false

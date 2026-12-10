@@ -166,6 +166,8 @@ func delete_keeper(id: String) -> Dictionary:
 	for frame in candidate.value.atelier.portrait_displays.keys():
 		if candidate.value.atelier.portrait_displays[frame] == id: candidate.value.atelier.portrait_displays.erase(frame)
 	candidate.value.atelier.keeper_companions.erase(id)
+	MoonSketchbook.forget_keeper(candidate.value.atelier, id)
+	MoonSanctuary.forget_keeper(candidate.value, id)
 	return commit(candidate, "Sketch removed. Its sanctuary frame is empty again.")
 
 # A Keeper's companion is one familiar who lives in the burrow. A familiar

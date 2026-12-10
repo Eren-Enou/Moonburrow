@@ -49,7 +49,7 @@ func apply_atmosphere(room: Control, item: Dictionary = {}) -> void:
 	if room.size.x > 0.0: app.layout_room(room)
 
 # A non-interactive copy of the room for previews.
-func preview_room(placements: Dictionary, height: float = 300.0, friends: bool = true) -> Control:
+func preview_room(placements: Dictionary, height: float = 300.0, friends: bool = true, portraits: Dictionary = {}) -> Control:
 	var room := Control.new()
 	room.name = "PreviewRoom"
 	room.custom_minimum_size.y = height
@@ -79,6 +79,14 @@ func preview_room(placements: Dictionary, height: float = 300.0, friends: bool =
 		friend.z_index = 3 + index
 		room.add_child(friend)
 		index += 1
+	for frame in app.store.frames:
+		var record: Dictionary = app.atelier.keeper(str(portraits.get(frame.id, "")))
+		if record.is_empty(): continue
+		var hung: Button = app.portrait_frame(frame, record)
+		hung.disabled = true
+		hung.add_theme_stylebox_override("disabled", hung.get_theme_stylebox("normal"))
+		hung.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		room.add_child(hung)
 	room.resized.connect(app.layout_room.bind(room))
 	apply_atmosphere(room)
 	return room
@@ -206,7 +214,8 @@ func arrangements() -> void:
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(words)
 		words.add_child(MoonUI.label(("✓ " if index == same else "") + str(item.name), 20, MoonUI.GOLD))
-		words.add_child(MoonUI.label("%d %s · %s" % [item.placements.size(), "treasure" if item.placements.size() == 1 else "treasures", domain.kept_light(item).name], 16, Color("d8cce4")))
+		var who: Array = item.get("portraits", {}).values().map(func(id: String) -> String: return app.atelier_view.keeper_view.title(app.atelier.keeper(id)))
+		words.add_child(MoonUI.label("%d %s · %s%s" % [item.placements.size(), "treasure" if item.placements.size() == 1 else "treasures", domain.kept_light(item).name, " · with " + MoonUI.names(who) if not who.is_empty() else ""], 16, Color("d8cce4")))
 		var tools := HBoxContainer.new()
 		words.add_child(tools)
 		tools.add_child(chip("Rename", "RenameArrangement_%d" % index, rename_arrangement.bind(index), false))
@@ -261,7 +270,9 @@ func compare(index: int, kept_one: bool) -> void:
 	box.add_child(tabs)
 	tabs.add_child(chip("The room now", "CompareNow", compare.bind(index, false), not kept_one))
 	tabs.add_child(chip(str(item.name), "CompareKept", compare.bind(index, true), kept_one))
-	var room := preview_room(item.placements if kept_one else app.state.value.placements, 440.0)
+	# Portraits are shown where this arrangement has something to say of them.
+	var hung: Dictionary = item.get("portraits", domain.hanging()) if kept_one else domain.hanging()
+	var room := preview_room(item.placements if kept_one else app.state.value.placements, 440.0, true, hung)
 	apply_atmosphere(room, domain.kept_light(item) if kept_one else domain.current())
 	box.add_child(room)
 	var use := MoonUI.button("Arrange it like this", use_arrangement.bind(index), kept_one and index != domain.matching_arrangement() and app.store.writable)
@@ -271,7 +282,7 @@ func compare(index: int, kept_one: bool) -> void:
 
 func use_arrangement(index: int) -> void:
 	app.close_overlay()
-	var before: Dictionary = app.room_snapshot()
+	var before: Dictionary = app.room_snapshot(domain.arrangements()[index].has("portraits"))
 	var outcome := domain.use_arrangement(index)
 	if outcome.ok: app.remember_room(before)
 	app.act(outcome)

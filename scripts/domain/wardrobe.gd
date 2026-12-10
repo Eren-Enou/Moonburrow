@@ -8,7 +8,7 @@ extends RefCounted
 # read from those records, so nothing new is stored and nothing can be lost.
 # Collections group looks, colours, decor and atmospheres by theme.
 
-const MAX_OUTFITS := 12
+const MAX_OUTFITS := 24
 
 static var shared: Dictionary = {}
 var data: Dictionary = shared_data()
