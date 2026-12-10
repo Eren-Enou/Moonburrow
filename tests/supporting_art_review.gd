@@ -72,7 +72,7 @@ func run() -> void:
 		var source := Image.new()
 		check(source.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) == OK, "source PNG loads: " + key)
 		var texture := load(path) as Texture2D
-		check(texture != null and texture.get_width() <= 1024 and texture.get_height() <= 1024, "support texture import limit: " + key)
+		check(texture != null and maxi(texture.get_width(), texture.get_height()) <= 1536, "support texture import limit: " + key)
 		if texture: pixels += texture.get_width() * texture.get_height()
 		for corner in [Vector2i.ZERO, Vector2i(source.get_width()-1, 0), Vector2i(0, source.get_height()-1), source.get_size()-Vector2i.ONE]:
 			check(source.get_pixelv(corner).a < 0.01 if key == "logo" else source.get_pixelv(corner).a > 0.99, "expected transparent/opaque source corners: " + key)

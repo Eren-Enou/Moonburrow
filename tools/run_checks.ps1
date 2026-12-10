@@ -106,4 +106,7 @@ if ($Render) {
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/supporting_art_review.gd')
     Invoke-GodotCheck @('--path', '.', '--script', 'tests/effects_review.gd')
 }
+# What passed, for tools/preflight.py: a build needs the suite's pass on exactly
+# this game.
+& $Python tools/preflight.py stamp
 Write-Output 'All requested Moonburrow checks and host Android safety tests passed without Godot error logs.'

@@ -6,13 +6,23 @@ param(
     [string]$BackupDirectory,
     [Security.SecureString]$BackupPassword,
     [string]$OutputApk,
-    [ValidateRange(0,2000000000)][int]$QaVersionCode=0
+    [ValidateRange(0,2000000000)][int]$QaVersionCode=0,
+    # Isolated packages only: build although the suite has not passed on this game.
+    [switch]$AcceptUnverified
 )
 $ErrorActionPreference='Stop'
 if($Action -in @('Build','BuildQA','BuildPlaytest')){
     $moonSessionPython=(Get-Command python -ErrorAction Stop).Source
     & $moonSessionPython (Join-Path $PSScriptRoot 'agent_session.py') assert-owner
     if($LASTEXITCODE -ne 0){throw 'Claim the exclusive Moonburrow agent session and run this build through agent_session.py run.'}
+    # Playtest 30 must not happen again: stop here if the sources, their import
+    # settings, the package identity or the suite's pass are not in order.
+    if($AcceptUnverified -and $Action -eq 'Build'){throw 'The game itself is never built unverified. Run tools/run_checks.ps1 first.'}
+    $moonPreflightArgs=@((Join-Path $PSScriptRoot 'preflight.py'),'source')
+    if($Action -ne 'Build'){$moonPreflightArgs+=@('--variant',$(if($Action -eq 'BuildPlaytest'){'playtest'}else{'qa'}),'--code',"$QaVersionCode")}
+    if($AcceptUnverified){$moonPreflightArgs+='--accept-unverified'}
+    & $moonSessionPython @moonPreflightArgs | Out-Host
+    if($LASTEXITCODE -ne 0){throw 'Preflight found something that would not work. Nothing was built.'}
 }
 if([Environment]::OSVersion.Platform -ne 'Win32NT'){throw 'This local secret store uses Windows current-user DPAPI.'}
 try {Add-Type -AssemblyName System.Security.Cryptography.ProtectedData} catch {Add-Type -AssemblyName System.Security}
@@ -185,6 +195,8 @@ try {
             $moonImportPath=Join-Path $moonRoot ('.tools/release-qa-import-'+$moonQaStamp+'.log')
             $moonImportLog=Invoke-PrivateProgram $godot @('--headless','--editor','--path',$moonBuildProject,'--import') $moonImportPath
             if($moonImportLog -match 'ERROR:|Parse Error'){throw 'QA import reported errors; inspect the redacted local log.'}
+            & $moonPython (Join-Path $moonRoot 'tools/preflight.py') 'stage' $moonBuildProject | Out-Host
+            if($LASTEXITCODE -ne 0){throw 'The copied game does not work. Nothing was exported.'}
         }
         $log=Invoke-PrivateProgram $godot @('--headless','--path',$moonBuildProject,'--export-release',$moonBuildPreset,$OutputApk) $moonExportLog
         if($log -match 'ERROR:|Export failed'){throw 'Release export reported errors; inspect the redacted local log.'}
@@ -197,6 +209,10 @@ try {
         if($badging -notmatch ("^package: name='"+[regex]::Escape($moonExpectedPackage)+"'") -or $badging -match 'application-debuggable'){throw 'Unexpected package identity or a debuggable release APK.'}
         $permissions=[regex]::Matches($badging,"uses-permission: name='([^']+)'")
         if($permissions.Count -ne 1 -or $permissions[0].Groups[1].Value -ne 'android.permission.VIBRATE'){throw 'Unexpected release permissions.'}
+        $moonApkArgs=@((Join-Path $moonRoot 'tools/preflight.py'),'apk',$OutputApk)
+        if($Action -in @('BuildQA','BuildPlaytest')){$moonApkArgs+=@('--stage',$moonStage)}
+        & $moonSessionPython @moonApkArgs | Out-Host
+        if($LASTEXITCODE -ne 0){throw 'The package does not match its sources. Do not install it.'}
         Write-Output "Signed development candidate: $OutputApk"
         if($Action -eq 'BuildQA'){Write-Output 'Isolated QA package with read-only test instrumentation; production project is unchanged.'}
         if($Action -eq 'BuildPlaytest'){Write-Output 'Isolated playtest package (fresh and established sanctuaries); production project and other packages are unchanged.'}

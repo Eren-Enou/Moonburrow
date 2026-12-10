@@ -27,6 +27,30 @@ If setting up another computer, install matching official templates, JDK and SDK
 
 Local `.tools/debug.keystore` is a conventional Android development key, excluded from Git. It is not the permanent release identity. Never regenerate a shipping key casually. A debug-to-release signer change does not install as an ordinary same-package update: do not gift the debug build as if it were the final release.
 
+## Preflight: what stops a build (Dec 10)
+
+`tools/release_signing.ps1` runs `tools/preflight.py` by itself, three times:
+
+| When | What stops it |
+|---|---|
+| Before anything is copied | A game file changed or not in Git. A picture, sound or font that the content, scripts or scenes name and that is missing, spelled with other capitals, or left out of the export. A picture without import settings, or with ones that would damage it (dye masks most of all). A wrong package, version code, permission or backup setting. Signing material, the recipient's name or unapproved content. A full suite that has not passed on exactly this game |
+| After the copy is imported | The copy itself, started headless: content rules, every picture, the shipped ledger, a new sanctuary and a v1 one on every page, the original bytes kept |
+| After export | The APK against its sources, file by file |
+
+Playtest 30 (new art on disk, not in Git) fails at the first. `-AcceptUnverified`
+skips only the suite's pass, only for the isolated packages, and says so.
+
+```powershell
+python tools/preflight.py source --variant playtest --code 41   # at any time, a few seconds
+python tools/preflight.py package ../Moonburrow-Art              # art waiting elsewhere, read only
+```
+
+**When Codex's painted package arrives:** `preflight.py package` on its
+checkout, then `tools/keeper_candidate_check.gd` (KEEPER_ART_INTEGRATION.md
+§8). Neither copies or changes anything. The swap itself still waits for the
+developer. New content that is ready to ship is added to the ledger with
+`tests/content_ledger_test.gd -- --update`, which only ever adds.
+
 ## Permanent release identity — created locally, backup pending
 
 A new RSA-3072 identity was created privately after the developer confirmed a new keystore was needed. Use tools/release_signing.ps1 -Action Verify or Build; do not rerun New or replace the key. Full fingerprint, DPAPI/ACL protection, candidate status and the interactive portable backup procedure are in RELEASE_SIGNING.md. Backup/recovery on separate storage and final shipping-package acceptance remain open; isolated permanent-key QA installation/update now passes. The standard environment overrides are:
