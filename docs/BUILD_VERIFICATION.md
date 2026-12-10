@@ -37,8 +37,11 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-41.apk | 80,830,240 | 1cebc98bd78d3765e9a9504445453b5f191f53d39f63b17e0103016a8760cb01 |
 | build/release-qa/moonburrow-0.3.0-playtest-42.apk | 80,872,106 | 476b878c90205ca9f6bbba1ba073f64663083112c8d9607008a5951584b75a0c |
 | build/release-qa/moonburrow-0.3.0-playtest-43.apk | 80,872,106 | 487bc625b11094e7fe0db3a1d0e318883a5ae85971b74bd88ff34f376ff51e05 |
+| build/release-qa/moonburrow-0.3.0-playtest-44.apk | 80,872,106 | 879c55deeef1ae77f46da97c7a7c5b40eb8857d2da7159f3a18da08c65820963 |
 
-**Playtest 43** is from source `7fca6c1` (game files as in `d682202`): 42 with the six faults a finger found put right. **Playtest 42** is from `e508d1d` (game files as in `6fd0071`): the creative work of December 10. For both the full suite passed on exactly these files, the preflight passed at all three stages with nothing waived, and the certificate is the permanent one. 42 is **installed** on the Moto G (ANDROID_QA.md); 43 is **built, not installed**.
+**Playtest 44** is from source `a963ac0`: 43 with the editor's tabs standing still and a lighter wait for its pictures. Full suite, preflight and certificate as for 43. **Built, not installed.**
+
+**Playtest 43** is from source `7fca6c1` (game files as in `d682202`): 42 with the six faults a finger found put right. **Playtest 42** is from `e508d1d` (game files as in `6fd0071`): the creative work of December 10. For both the full suite passed on exactly these files, the preflight passed at all three stages with nothing waived, and the certificate is the permanent one. 43 is **installed** on the Moto G (ANDROID_QA.md).
 
 **Playtest 41** is from source `991022c` (game files as in `b80f69c`): all of the December 10 gameplay polish. The full suite passed on exactly these files, and the preflight passed at all three stages (source, stage, APK) with nothing waived. Permanent certificate. **Built, not installed:** the phone was off the network. Playtest 40 was a measuring build and need not be installed.
 

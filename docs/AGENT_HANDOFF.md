@@ -4,7 +4,7 @@
 
 **Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
 
-**Phone, afternoon:** it is back, and Playtest 42 was installed over 39 with the developer's yes. The first things checked and six small faults are in ANDROID_QA.md. **Playtest 43 has the corrections; it is built and waits for a yes of its own.**
+**Phone:** Playtest 42, then 43 were installed with the developer's yes and the whole list was worked through (ANDROID_QA.md). 43 is on the phone and its six corrections hold. **Playtest 44 is built** (`a963ac0`): the editor's tabs no longer move, and its waiting pictures share one blank. It waits for a yes of its own.
 
 **For whoever writes or paints next**
 - A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.
@@ -14,15 +14,11 @@
 
 **Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
 
-**Still to do on the phone, with 43** (playtest app only)
-1. Memory again, first of all: the editor over all its tabs, then Surprise me (42: 293 to 320, then 348 MiB). Under 320 is the aim. If it is still over, look at the portraits that stay drawn behind a dialog.
-2. The six corrections: no lit nook after a swipe in Decor; a room kept again with its portrait, then the first one, then Undo; names in Details; the gold frame; a tale told again without an empty page.
-3. Fresh, to the first friend. Nothing of Fresh was looked at on 42.
-4. Three looks for one Keeper: turn through them, change into one, change back.
-5. The outfit rail past 12: smooth, and how much memory?
-6. Two tales begun at once, the phone put away between two sentences.
-7. Save a Keeper as a picture and leave at once, then look in Downloads.
-8. The ten-times catalogue and the 15-minute idle (ANDROID_BENCHMARK.md, steps 6 and 8). The phone reached 39 °C while charging; note it again.
+**Still to do on the phone** (playtest app only)
+1. With 44: the editor's tabs stay still from Hair to Face; a hair choice in the ten-times catalogue (43: 22 to 202 ms) and the editor's memory there (43: 317 to 340 MiB).
+2. The opening of a new game, once the developer has restarted Fresh: the wish, then the first friend.
+3. Before a person plays: the developer restarts both sanctuaries from the chooser.
+4. Memory again with the painted art (43: editor 305, Surprise me 329 MiB).
 Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
 
 ## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026

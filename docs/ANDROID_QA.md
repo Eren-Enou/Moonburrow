@@ -1,5 +1,31 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 10, evening — Playtest 43 on Moto G: the six corrections, and the rest of the list
+
+**Build:** 43 (source `7fca6c1`, SHA-256 `487bc625…ff51e05`), same-key update over 42, **installed now**; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/43` (ignored). Charging throughout.
+
+**Automated taps and screenshots by Claude, not human usability or enjoyment acceptance.** The art is still Pilot v1.
+
+| Area | Result |
+|---|---|
+| **The six corrections** | **All pass on the phone:** no lit nook after swipes ending on the window; the room kept again "with" its portrait; names beside the picture in Details; whole gold frames; no empty page in Button's tale told again; the editor lets go of pictures |
+| **Memory (PSS, MiB, single samples)** | Home 267 with a portrait hung, level over three rounds of the pages; sketchbook 297; **editor about 305 and level over three rounds of all its tabs** (42: up to 313); **Surprise me 329** (42: 345 to 348), back to 309 when it closes. The aim was 320: the editor is under it, Surprise me just over while open |
+| Kept rooms | **Pass.** Light changed, the kept room compared and used, Undo brings back the changed light |
+| Three looks for one Keeper | **Pass.** Kept, turned through in the editor, changed into from the Keeper's page; the others stay |
+| 14 outfits on the rail | **Pass.** Scrolling at 86 to 89 frames a second, worst frame 34 ms, 289 MiB |
+| Save as a picture, leaving at once | **Pass.** The file is in Downloads |
+| Two tales at once | **Pass.** Button's put away between two sentences, Hex's begun, then a force-stop: both are kept, and Button's goes on after the answer given |
+| A tale told again and remembered the new way | **Pass** (Hex's, on Established). Hex's practice cauldron opens |
+| An early game from an older build (Fresh) | **Pass.** Opens as it was left; every page opens; Home 257 MiB |
+| Editor choices, real catalogue | Worst frame 11 to 45 ms, 95% within 11.3 ms |
+| **Ten times the pieces** (rehearsal) | **Slower than before:** a hair choice holds the screen 22 to 202 ms (39: 78; 23: 45, before the choices had pictures). Editor 317 to 340 MiB, Surprise me 356. Not the real game; see LARGE_CATALOG_READINESS.md |
+| 15 minutes idle at Home | **Pass.** 83 to 88 frames a second, worst frame 67 ms, memory 261 to 268 and back to 261 |
+| Warmth | 34.0 °C before the idle, 34.1 °C after |
+| **The editor's tabs** | **Found here, fixed after 43.** Leaving Hair moved all nine tabs up, so a second tap could land on the wrong one |
+| Log | No errors |
+
+**Not done:** the opening of a new game. It needs Fresh restarted, which erases that playtest save; that is the developer's to press. More test data is on Established now (14 outfits, three looks for Juniper, a second kept room), and four test pictures of Keepers are in the phone's Downloads (`moonburrow-…png`, December 9 and 10).
+
 ## December 10 — Playtest 42 on Moto G: pages, looks, rooms, a tale told again
 
 **Build:** 42 (source `e508d1d`, SHA-256 `476b878c…b75a0c`), same-key update over 39; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/42` (ignored). The phone was charging throughout.

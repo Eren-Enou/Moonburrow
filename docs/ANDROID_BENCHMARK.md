@@ -16,7 +16,9 @@ A fixed sequence for comparing builds on the same phone. It uses only the isolat
   - Art swap rehearsal (360,1051)
   - Large catalogue (360,1248)
 
-  Tabs at y=1515: Home 89, Atelier button (354,386).
+  Tabs at y=1515: Home 89, Wander 224, Craft 359, Grimoire 493, Decor 628. Home: Atelier (187,450), Moon Journal (550,450).
+
+  The Keeper editor, from Playtest 44: Hair (134,378), Colours (352,378), Face (570,378), Outfit (134,466), Extras (352,466), Backdrop (570,466), Looks (134,554), Name (352,554), Surprise me (570,554). In 39 to 43 the Hair page has every tab 58 lower.
 
 ## Sequence (about 25 minutes)
 
@@ -25,7 +27,7 @@ A fixed sequence for comparing builds on the same phone. It uses only the isolat
 | 1 | Cold start ×3 | `$P stop`, `$P launch` (prints `am start -W` TotalTime) | ms to the chooser |
 | 2 | Established Home | tap (360,597), wait 8 s, `$P memory` | PSS KiB |
 | 3 | Tab cycle ×5 | Wander, Craft, Grimoire, Decor, Home (2 s each), `$P memory` after each cycle | PSS per cycle: should rise once, then stay flat |
-| 4 | Editor taps at ×1 | Atelier (354,386), Create (354,386), then `$P tapprobe` on Hair tab (106,380), three hair choices, Face (436,380), Colours (271,380) | worst / p95 interval ms per tap |
+| 4 | Editor taps at ×1 | Atelier, Create (360,442), then `$P tapprobe` on Hair, three hair choices, Face, Colours. If an old sketch is offered, resume it first and look at a capture | worst / p95 interval ms per tap |
 | 5 | Interruption | `$P home`, wait 20 s, `$P launch` | state kept; PSS |
 | 6 | Editor taps at ×10 | `$P stop`, `$P launch`, Large catalogue (360,1248), Atelier, Create, the same taps as step 4 | worst / p95 per tap |
 | 7 | GPU dye check | `$P stop`, `$P launch`, rehearsal (360,1051), `$P capture dye` | crown pixels of "Mask · split": R≈B (sRGB would give R≫B) |
