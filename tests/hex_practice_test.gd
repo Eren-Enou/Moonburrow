@@ -81,7 +81,7 @@ func domain_checks() -> void:
 				if not found.is_empty(): with_effect += 1
 				for effect in found:
 					seen_effects[effect.id] = true
-					if not ("effect_" + str(effect.id)) in names: all_ok = false
+					if effect.has("layers") and not ("effect_" + str(effect.id)) in names: all_ok = false
 	check(combinations == 27 and all_ok, "All 27 combinations work and each draws its three choices")
 	check(seen_effects.size() == scene.effects.size(), "Every effect can be reached")
 	print("  %d of %d combinations add an effect; the rest are just themselves" % [with_effect, combinations])

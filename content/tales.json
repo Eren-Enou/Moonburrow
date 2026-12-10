@@ -380,10 +380,24 @@
       "id": "hex_spell",
       "familiar": "hex",
       "name": "An Unfinished Spell",
-      "practice": {"scene": "hex_practice_cauldron", "button": "Practise spells with Hex", "prompt": "Hex has a practice cauldron, for spells that are only a little bit serious. Put anything in, stir it any way, say the last word however you like. They all work."},
+      "practice": {
+        "scene": "hex_practice_cauldron",
+        "button": "Practise spells with Hex",
+        "prompt": "Hex has a practice cauldron, for spells that are only a little bit serious. Put anything in, stir it any way, say the last word however you like. They all work.",
+        "cast_button": "Cast it",
+        "cast": [
+          "The cauldron says “bloop”. Hex writes it down, and underlines it.",
+          "Something happens behind you. By the time you look, it has finished happening.",
+          "The steam makes a very small hat, and then, after some thought, a smaller one.",
+          "It works. Neither of you is certain what it did, but the room is in a better mood."
+        ]
+      },
       "offer": "Hex is holding a scorched page very carefully, and upside down.",
       "requires": [
-        {"kind": "familiar", "id": "hex"}
+        {
+          "kind": "familiar",
+          "id": "hex"
+        }
       ],
       "opening": [
         "Hex has found half a spell. The top half. The bottom half is scorched, which Hex says is how you can tell it is powerful.",
@@ -400,10 +414,32 @@
           "go": "Wander",
           "need": 2,
           "conditions": [
-            {"kind": "found", "ids": ["ruins_scorch"], "text": "The scorch marks at the ruins"},
-            {"kind": "found", "ids": ["ruins_crystals"], "text": "The humming crystals at the ruins"},
-            {"kind": "found", "ids": ["star_moth"], "text": "The moth that sat on the page"},
-            {"kind": "placed", "collection": "Arcane", "text": "An Arcane treasure for Hex to consult"}
+            {
+              "kind": "found",
+              "ids": [
+                "ruins_scorch"
+              ],
+              "text": "The scorch marks at the ruins"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "ruins_crystals"
+              ],
+              "text": "The humming crystals at the ruins"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "star_moth"
+              ],
+              "text": "The moth that sat on the page"
+            },
+            {
+              "kind": "placed",
+              "collection": "Arcane",
+              "text": "An Arcane treasure for Hex to consult"
+            }
           ],
           "lines": [
             "The scorch is star-shaped. The crystals hum when Hex says “sparkle”. Hex says “sparkle” eleven more times, to be sure.",
@@ -417,9 +453,24 @@
           "hint": "Light, not heat. Wrong guesses cost nothing.",
           "prompt": "The spell ends “with something that shines, but was never lit”. Hex has three ideas and total confidence in each of them.",
           "options": [
-            {"id": "candle", "text": "A skull candle", "reply": "Hex lights it to check. It was lit, which is rather the problem. The skull looks embarrassed for everyone.", "advance": false},
-            {"id": "truffle", "text": "An ember truffle", "reply": "It glows, but only because it is warm. Hex decides it is a snack, not an ingredient, and puts it back for later.", "advance": false},
-            {"id": "elixir", "text": "A ghostlight elixir", "reply": "Of course. It glows all on its own and nobody has ever lit it. Hex says that was the first idea, really.", "advance": true}
+            {
+              "id": "candle",
+              "text": "A skull candle",
+              "reply": "Hex lights it to check. It was lit, which is rather the problem. The skull looks embarrassed for everyone.",
+              "advance": false
+            },
+            {
+              "id": "truffle",
+              "text": "An ember truffle",
+              "reply": "It glows, but only because it is warm. Hex decides it is a snack, not an ingredient, and puts it back for later.",
+              "advance": false
+            },
+            {
+              "id": "elixir",
+              "text": "A ghostlight elixir",
+              "reply": "Of course. It glows all on its own and nobody has ever lit it. Hex says that was the first idea, really.",
+              "advance": true
+            }
           ]
         },
         {
@@ -428,7 +479,9 @@
           "title": "Bring Hex a ghostlight elixir",
           "hint": "Brew one in Craft.",
           "go": "Craft",
-          "offerings": ["ghostlight_elixir"],
+          "offerings": [
+            "ghostlight_elixir"
+          ],
           "lines": [
             "Hex lets one careful drop fall on the page. The scorched line glows, reads itself aloud and looks quite pleased with itself."
           ]
@@ -439,9 +492,24 @@
           "title": "Help Hex say the last word",
           "prompt": "Every spell ends with a word. Hex would like to know how you think it should be said.",
           "options": [
-            {"id": "whisper", "text": "Whispered", "reply": "Hex whispers it. The burrow hears anyway, and shivers into sparkles from the floor up.", "advance": true},
-            {"id": "sung", "text": "Sung", "reply": "Hex sings it, mostly in tune. The sparkles arrive in time with the chorus, and one stays for an encore.", "advance": true},
-            {"id": "shouted", "text": "Shouted, with both arms up", "reply": "Hex shouts it with both arms up. The sparkles arrive all at once, with a small, polite bang.", "advance": true}
+            {
+              "id": "whisper",
+              "text": "Whispered",
+              "reply": "Hex whispers it. The burrow hears anyway, and shivers into sparkles from the floor up.",
+              "advance": true
+            },
+            {
+              "id": "sung",
+              "text": "Sung",
+              "reply": "Hex sings it, mostly in tune. The sparkles arrive in time with the chorus, and one stays for an encore.",
+              "advance": true
+            },
+            {
+              "id": "shouted",
+              "text": "Shouted, with both arms up",
+              "reply": "Hex shouts it with both arms up. The sparkles arrive all at once, with a small, polite bang.",
+              "advance": true
+            }
           ]
         }
       ],
@@ -449,7 +517,11 @@
         "The spell works. Technically. The burrow sparkles very gently, and one cushion has begun to hum.",
         "Hex says this was the plan from the beginning, and writes “the plan” on the page to prove it."
       ],
-      "reward": {"palette": "spellspark", "light": "spellspark", "note": "hex_spell"}
+      "reward": {
+        "palette": "spellspark",
+        "light": "spellspark",
+        "note": "hex_spell"
+      }
     },
     {
       "id": "velvet_masquerade",
@@ -459,7 +531,10 @@
       "ending_keeper": "guest",
       "offer": "Velvet has found a lace ribbon and is holding it up to the light, dramatically.",
       "requires": [
-        {"kind": "familiar", "id": "velvet"}
+        {
+          "kind": "familiar",
+          "id": "velvet"
+        }
       ],
       "opening": [
         "Velvet found a lace ribbon tied to a pillar at the ruins, and on it a dance card. Every line is filled in with paw prints.",
@@ -476,10 +551,34 @@
           "go": "Wander",
           "need": 2,
           "conditions": [
-            {"kind": "found", "ids": ["ruins_lace"], "text": "Lace on a pillar"},
-            {"kind": "found", "ids": ["ruins_candles"], "text": "Candle stubs in the arches"},
-            {"kind": "found", "ids": ["ruins_window"], "text": "The rose window"},
-            {"kind": "found", "ids": ["star_moth"], "text": "A moth in its finery"}
+            {
+              "kind": "found",
+              "ids": [
+                "ruins_lace"
+              ],
+              "text": "Lace on a pillar"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "ruins_candles"
+              ],
+              "text": "Candle stubs in the arches"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "ruins_window"
+              ],
+              "text": "The rose window"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "star_moth"
+              ],
+              "text": "A moth in its finery"
+            }
           ],
           "lines": [
             "Lace, candlelight, a little drama. Velvet has chosen a theme. The theme is “more”."
@@ -493,10 +592,30 @@
           "go": "Decor",
           "need": 2,
           "conditions": [
-            {"kind": "placed", "collection": "Gothic", "text": "Something Gothic on display"},
-            {"kind": "placed", "category": "lighting", "text": "Candles or lamps lit"},
-            {"kind": "light", "lights": ["candlelit", "violet_hour", "lantern_festival"], "text": "An evening light: candlelit, violet hour or lantern festival"},
-            {"kind": "placed", "collection": "Dream", "text": "Something from the Dream collection, for whimsy"}
+            {
+              "kind": "placed",
+              "collection": "Gothic",
+              "text": "Something Gothic on display"
+            },
+            {
+              "kind": "placed",
+              "category": "lighting",
+              "text": "Candles or lamps lit"
+            },
+            {
+              "kind": "light",
+              "lights": [
+                "candlelit",
+                "violet_hour",
+                "lantern_festival"
+              ],
+              "text": "An evening light: candlelit, violet hour or lantern festival"
+            },
+            {
+              "kind": "placed",
+              "collection": "Dream",
+              "text": "Something from the Dream collection, for whimsy"
+            }
           ],
           "lines": [
             "Velvet moves one curtain by a whisker and declares the room “nearly adequate”, which from Velvet is a standing ovation."
@@ -510,7 +629,10 @@
           "go": "Atelier",
           "need": 1,
           "conditions": [
-            {"kind": "keeper_changed", "text": "A new Keeper, or a change to one you have"}
+            {
+              "kind": "keeper_changed",
+              "text": "A new Keeper, or a change to one you have"
+            }
           ],
           "lines": [
             "Velvet circles your Keeper twice, very slowly. “Darling. Yes.”"
@@ -531,10 +653,30 @@
           "title": "Choose a mask for the evening",
           "prompt": "Every guest wears a mask, even if the mask is only an idea. What is yours?",
           "options": [
-            {"id": "moth", "text": "Moth wings", "reply": "Soft, dusty and a little mysterious. Velvet approves, and asks for the name of your tailor.", "advance": true},
-            {"id": "rose", "text": "A single rose", "reply": "Classic. Romantic. Velvet pretends not to be moved, and is moved.", "advance": true},
-            {"id": "stars", "text": "A scatter of stars", "reply": "Velvet says you will be very easy to find in the dark, which is the point of stars.", "advance": true},
-            {"id": "none", "text": "No mask, just your face", "reply": "Bold. Nobody has ever come as themselves before. Velvet is thrilled to be scandalised.", "advance": true}
+            {
+              "id": "moth",
+              "text": "Moth wings",
+              "reply": "Soft, dusty and a little mysterious. Velvet approves, and asks for the name of your tailor.",
+              "advance": true
+            },
+            {
+              "id": "rose",
+              "text": "A single rose",
+              "reply": "Classic. Romantic. Velvet pretends not to be moved, and is moved.",
+              "advance": true
+            },
+            {
+              "id": "stars",
+              "text": "A scatter of stars",
+              "reply": "Velvet says you will be very easy to find in the dark, which is the point of stars.",
+              "advance": true
+            },
+            {
+              "id": "none",
+              "text": "No mask, just your face",
+              "reply": "Bold. Nobody has ever come as themselves before. Velvet is thrilled to be scandalised.",
+              "advance": true
+            }
           ]
         }
       ],
@@ -542,7 +684,11 @@
         "The masquerade lasts one evening. {friends} come in their finest, and Velvet announces each of them at the door.",
         "Velvet declares it the best masquerade the island has ever held. It is also the only one anybody remembers, which Velvet feels is beside the point."
       ],
-      "reward": {"palette": "masquerade", "look": "masquerade", "note": "velvet_masquerade"}
+      "reward": {
+        "palette": "masquerade",
+        "look": "masquerade",
+        "note": "velvet_masquerade"
+      }
     }
   ],
   "scenes": [
@@ -823,7 +969,7 @@
     {
       "id": "hex_practice_cauldron",
       "name": "Hex's practice cauldron",
-      "status": "provisional: placeholder art and lines (Dec 9), a technical demo of combination effects",
+      "status": "provisional: placeholder art and lines (Dec 9, Dec 10), a technical demo of combination effects",
       "base": [
         {
           "art": "res://assets/tales/placeholder/hex_cauldron/cauldron.svg",
@@ -926,7 +1072,8 @@
                   "art": "res://assets/tales/placeholder/hex_cauldron/word_whisper.svg",
                   "order": 60
                 }
-              ]
+              ],
+              "manner": "soft"
             },
             {
               "id": "sung",
@@ -937,7 +1084,8 @@
                   "art": "res://assets/tales/placeholder/hex_cauldron/word_sung.svg",
                   "order": 60
                 }
-              ]
+              ],
+              "manner": "lilting"
             },
             {
               "id": "backwards",
@@ -948,7 +1096,8 @@
                   "art": "res://assets/tales/placeholder/hex_cauldron/word_backwards.svg",
                   "order": 60
                 }
-              ]
+              ],
+              "manner": "turning"
             }
           ]
         }
@@ -966,7 +1115,8 @@
               "order": 70
             }
           ],
-          "reaction": "The notes catch the gold dust and hang there as a tiny constellation. Hex names it after you, then after Hex, then after you again."
+          "reaction": "The notes catch the gold dust and hang there as a tiny constellation. Hex names it after you, then after Hex, then after you again.",
+          "name": "a small constellation"
         },
         {
           "id": "rain_up",
@@ -980,7 +1130,8 @@
               "order": 70
             }
           ],
-          "reaction": "The moonwater begins to rain upwards, very politely, into the rafters. Hex holds up a paw to check, and it is dry."
+          "reaction": "The moonwater begins to rain upwards, very politely, into the rafters. Hex holds up a paw to check, and it is dry.",
+          "name": "rain, upwards"
         },
         {
           "id": "sprout",
@@ -994,7 +1145,8 @@
               "order": 70
             }
           ],
-          "reaction": "A clover sprouts from the rim and hiccups. Hex says that is exactly the right amount of hiccup."
+          "reaction": "A clover sprouts from the rim and hiccups. Hex says that is exactly the right amount of hiccup.",
+          "name": "a clover with hiccups"
         },
         {
           "id": "nap",
@@ -1008,7 +1160,45 @@
               "order": 70
             }
           ],
-          "reaction": "Nothing stirs. The spell curls up in the steam and takes a nap, which Hex counts as a complete success."
+          "reaction": "Nothing stirs. The spell curls up in the steam and takes a nap, which Hex counts as a complete success.",
+          "name": "a spell that napped"
+        },
+        {
+          "id": "chorus",
+          "name": "a clover chorus",
+          "when": {
+            "ingredient": "clover",
+            "word": "sung"
+          },
+          "reaction": "The clover joins in on the second verse. Nobody had told it the words, and Hex is trying not to look impressed."
+        },
+        {
+          "id": "star_puddle",
+          "name": "a puddle of stars",
+          "when": {
+            "ingredient": "moonwater",
+            "stir": "clockwise",
+            "word": "whisper"
+          },
+          "reaction": "The water goes perfectly flat and shows the ceiling, but with more stars in it than the ceiling has."
+        },
+        {
+          "id": "late_word",
+          "name": "a word that came back",
+          "when": {
+            "ingredient": "moonwater",
+            "word": "backwards"
+          },
+          "reaction": "The word goes in backwards and comes out forwards, one bubble at a time. The last bubble says “pardon”."
+        },
+        {
+          "id": "dust_moth",
+          "name": "a moth made of dust",
+          "when": {
+            "ingredient": "moth_dust",
+            "stir": "still"
+          },
+          "reaction": "The dust settles into the shape of a moth, thinks it over, and flies off as dust again."
         }
       ]
     }

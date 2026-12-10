@@ -150,6 +150,13 @@ func screens() -> void:
 		app.tales_view.arrange("button_table"))
 	await button_tale()
 	await shot("tale_cauldron", func() -> void: app.tales_view.practise_with("hex_spell"))
+	await shot("tale_cauldron_cast", func() -> void:
+		app.tales_view.practise_with("hex_spell")
+		app.tales.arrange("hex_spell", "ingredient", "clover")
+		app.tales.arrange("hex_spell", "word", "sung")
+		app.tales_view.cast_spell("hex_spell")
+		await settle(6)
+		(app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical = 100000)
 	await shot("settings", func() -> void: app.show_settings())
 	var view: MoonKeeperView = app.atelier_view.keeper_view
 	await shot("keeper_editor", func() -> void: view.open_keeper(keeper()))

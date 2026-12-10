@@ -2,7 +2,7 @@
 
 A **Familiar Tale** is a short story shared with one familiar: a few parts in order, a beginning and an ending, told in that familiar's voice. It sits beside the Moon Journal, which holds the household's open-ended projects.
 
-**No code is needed to write a tale.** Everything is in `content/tales.json`: the tale, its conversations, its arrangement scenes, its memory and its afterwords. A reward also needs its own entry in the file that owns it (see Rewards). This guide describes what the game supports **today** (December 9, 2026). Anything beyond it is listed under "Current limitations".
+**No code is needed to write a tale.** Everything is in `content/tales.json`: the tale, its conversations, its arrangement scenes, its memory and its afterwords. A reward also needs its own entry in the file that owns it (see Rewards). This guide describes what the game supports **today** (December 10, 2026). Anything beyond it is listed under "Current limitations".
 
 **Status of the content:** the framework is implemented and tested. Button's "A Place at the Table" is the reference tale. **Its words and its table art are provisional**: the developer's final narrative and approved artwork will replace them. Hex's and Velvet's tales are unchanged since December 9 (proposals: TALE_REVIEW_HEX_VELVET.md).
 
@@ -54,7 +54,8 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 
 **Retiring ids** (rewriting a tale that is already in saves). Never delete an id a save may hold; retire it:
 - tale `"retired": {"stages": {"<old stage>": "<current stage to resume at>"}, "questions": [{"id", "options": [{"id", "text", "word", "remember"}]}]}`. A record saved at a retired stage resumes at the mapped stage (the record is rewritten only when it moves on); a retired answer stays valid, and its `remember` line still appears in the memory, but nothing new is recorded against it and no current line may depend on it;
-- scene category `"retired_options"` (full options, with layers, so an old arrangement still draws) and `"retired_colors"`. They are never offered; choosing anew drops a retired colour.
+- scene category `"retired_options"` (full options, with layers, so an old arrangement still draws) and `"retired_colors"`. They are never offered; choosing anew drops a retired colour;
+- `"retired": {"names": [{"id", "unsaid", "remember"}]}` for a `name` stage that is gone.
 - Do not reuse an id with a different meaning. Button's mapping: `docs/tales/BUTTON_IMPLEMENTATION_NOTES.md`.
 
 ## Lines
@@ -66,7 +67,7 @@ Everywhere a tale has lines (opening, stage lines, replies, ending, memory, afte
 {"text": "Hex arrives late with a candle that was not on the list.", "if": {"home": "hex"}}
 ```
 
-A line with `if` is said only when its test holds. **One test per line:**
+A line with `if` is said only when its test holds. The same tests decide whether a **stage** or a conversation **beat** is part of this telling (Paths and optional parts):
 
 | Test | True when |
 |---|---|
@@ -75,8 +76,12 @@ A line with `if` is said only when its test holds. **One test per line:**
 | `{"tale_done": "hex_spell"}` | That tale is finished |
 | `{"choice": "table_for", "is": "tea"}` | The player answered `tea` to that question in this tale. `is` may be a list: `["talking", "tea"]` |
 | `{"scene": "button_table_setting", "category": "cloth", "is": "lace"}` | The player put the lace cloth on the table in this tale. `is` may be a list |
+| `{"named": "island"}` | The player named something at that `name` stage |
+| `{"brought": "guest"}` | A Keeper was chosen at that `keeper` stage (it may be optional) |
+| `{"all": [test, test, …]}` | Every one of them holds |
+| `{"not": test}` | That test does not hold |
 
-Add `"tale": "<other tale id>"` to a `choice` or `scene` test to read **another** tale's record (for example, a later tale remembering Button's table).
+Add `"tale": "<other tale id>"` to a `choice`, `scene`, `named` or `brought` test to read **another** tale's record (for example, a later tale remembering Button's table).
 
 **Placeholders** in any line:
 
@@ -87,6 +92,7 @@ Add `"tale": "<other tale id>"` to a `choice` or `scene` test to read **another*
 | `{choice:seats}` | The chosen option's `word` (or its button text): "by the lantern". If a save from before the question existed has no answer, the question's optional `unsaid` is used ("Make the **treat** in Craft"); without it there would be a gap |
 | `{scene:button_table_setting.cloth}` | The chosen scene option's `word` (or its name, lower case): "lace-edged" |
 | `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
+| `{name:island}` | What the player named at that `name` stage, or the stage's `unsaid` |
 
 The validator checks every test and placeholder against real familiars, tales, questions, options and scene categories. Placeholders work in lines, replies, prompts, questions (`ask`), hints and reactions. Tale names, offers, stage titles, button texts and idea texts are shown exactly as written, so a placeholder there is refused.
 
@@ -105,6 +111,14 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 
 **Prompts** (`choose`, `arrange`, `keeper`) may be one line or a list of lines, said in order before the question. **A give stage** may add `"remembers": true` (the offering actually given is kept in `picks` under the stage id, so lines can test `{"choice": "<stage id>", "is": "<recipe id>"}`) and `"chosen_by": "<question id>"` (a question whose answer ids are recipe ids: that treat is offered first and named by `{choice:…}` in the hint; any listed treat may still be given, and if the chosen one is not in Craft yet the hint says when it will be). A **conversation may end on a question**: the reply is shown with "Carry on".
 | `keeper` | `prompt` | The player brings one of their Keepers: every Keeper is offered with its portrait, and any choice moves on. With no Keepers yet, the card points to the Atelier and the stage waits. The tale **remembers that Keeper as they were then** (TALE_KEEPER_MEMORY.md). Precede it with a `gather` stage using `keeper_changed` to have the player make or change one for the occasion |
+
+| `name` | `prompt`, `suggestions` (two to six), `unsaid`, optional `remember` | The player names something: a suggestion (one tap) or anything of their own, one line of up to 24 characters. Lines use it as `{name:<stage id>}`. `unsaid` is what lines say if it was never named ("the little island"). It is stored only in this save, and shown only as text |
+
+### Paths and optional parts
+
+- **`"if": <test>`** on a stage or a beat: it is part of this telling only when the test holds. Two stages testing different answers to the same question make a **branch**; the stages after them are shared. "Part 2 of 5" counts only the parts of this way. The first stage cannot have an `if`. Both ways should be equally good, and both lead to the same ending and reward.
+- **`"optional": true`** on a `gather`, `give`, `keeper` or `name` stage: the card and the dialog get a button (`"pass": "Go alone"`, otherwise "Skip this part") that moves on without it. `skip_lines` are said instead of `lines`. Nothing is spent or recorded, so later lines must test for it (`brought`, `named`, `choice` for a give stage that `remembers`) or read well either way.
+- Leaving at any point, closing the game or losing power resumes at the same part. `tests/tale_framework_test.gd` plays a fixture with all of these, closing and reopening after every step; copy its stages as a starting point.
 
 **Question and option ids** are unique within a tale (a `choose` stage's id is its question id). Make every `gather` stage finishable in more than one way (`need` smaller than the number of conditions).
 
@@ -129,7 +143,7 @@ A scene lives in the top-level `scenes` list:
 
 ### Practice scenes: experimenting with no stakes
 
-A finished tale can offer a **practice** scene (Hex's cauldron is the provisional reference: what goes in, how it is stirred, the last word; 27 combinations, four effects). The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
+A finished tale can offer a **practice** scene (Hex's cauldron is the provisional reference: what goes in, how it is stirred, the last word; 27 combinations, eight named moments). `practice` may also have `cast_button` ("Cast it") and `cast` (ordinary lines for when nothing special happens). Casting answers with the moment a combination makes, or an ordinary line; casting again says something else if there is more to say. An effect with a `name` is listed as seen for as long as the game is open. An option's `manner` (`soft`, `lilting`, `turning`) sets how the picture moves when it is cast; reduced motion turns that off. The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
 
 ### Image layer requirements
 
@@ -156,7 +170,7 @@ The v5 save keeps, per tale:
 }
 ```
 
-`picks` holds answers by question id; `scenes` holds arrangements; `keepers` holds, by `keeper` stage id, the Keeper chosen there: `{"id", "name", "appearance"}`, copied when chosen. The appearance is checked exactly as a Keeper's own. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
+`picks` holds answers by question id; `scenes` holds arrangements; `names` holds what was named, by `name` stage id; `keepers` holds, by `keeper` stage id, the Keeper chosen there: `{"id", "name", "appearance"}`, copied when chosen. The appearance is checked exactly as a Keeper's own. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
 
 ## Conditions
 
@@ -247,8 +261,7 @@ New art must be imported once (`Godot … --headless --editor --quit --path .`).
 
 ## Current limitations
 
-- **One question per beat**, and answers do not branch into different stages: every path goes through the same parts. Different answers change lines, not structure.
-- **Tests are single**: a line has one test. Combine by writing two lines, or by testing a list of answers with `is`.
+- **One question per beat.** Branches are `if` on stages; there is no jumping back, and every way reaches the same ending and reward.
 - **Scenes** have fixed categories and full-frame layers only: no dragging, positions, scaling or free placement (deliberately not a decoration editor). Up to 4 scenes per tale.
 - **Colours** are per category, from the scene's own list, not the Keeper colours.
 - **Keepers in tales**: one Keeper per `keeper` stage, shown as their own framed portrait. Drawing a Keeper *inside* a scene (wearing the chosen mask, say) needs layers made for the portrait frame; not built.

@@ -69,6 +69,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/household_te
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/arrangements_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_session_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/memories_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_framework_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/route_probe.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/edge_cases_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/dye_mask_test.gd')

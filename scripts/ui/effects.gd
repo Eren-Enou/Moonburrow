@@ -115,6 +115,31 @@ func bounce(target: Control) -> void:
 	animation.tween_property(target, "position:y", origin.y - 10.0, 0.13).set_trans(Tween.TRANS_SINE)
 	animation.tween_property(target, "position:y", origin.y, 0.2).set_trans(Tween.TRANS_BOUNCE)
 
+# A spell going off in a picture: its light swells once in the manner it was
+# cast, and a few motes rise. Under a second, and the picture ends as it was.
+func cast(target: Control, manner: String = "") -> void:
+	if not enabled: return
+	# The dialog has just been laid out anew; wait for it to have a size.
+	var revision := generation
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if revision != generation or not is_instance_valid(target) or not target.is_inside_tree(): return
+	target.pivot_offset = target.size * 0.5
+	var swell := target.create_tween()
+	match manner:
+		"soft":
+			swell.tween_property(target, "modulate", Color(1.0, 1.0, 1.0, 0.45), 0.3).set_trans(Tween.TRANS_SINE)
+			swell.tween_property(target, "modulate", Color.WHITE, 0.5).set_trans(Tween.TRANS_SINE)
+		"lilting":
+			for lean in [0.035, -0.035, 0.0]: swell.tween_property(target, "rotation", lean, 0.2).set_trans(Tween.TRANS_SINE)
+		"turning":
+			swell.tween_property(target, "scale", Vector2(-1, 1), 0.3).set_trans(Tween.TRANS_SINE)
+			swell.tween_property(target, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE)
+		_:
+			swell.tween_property(target, "scale", Vector2.ONE * 1.04, 0.2).set_trans(Tween.TRANS_SINE)
+			swell.tween_property(target, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE)
+	burst(target.get_global_rect().get_center(), "craft", {"soft": Color("bcd6f2"), "lilting": MoonUI.GOLD, "turning": Color("c9a3e0")}.get(manner, MoonUI.GOLD))
+
 func reveal(target: Control) -> void:
 	if not enabled:
 		target.modulate.a = 1.0

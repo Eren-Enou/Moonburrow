@@ -98,3 +98,21 @@ Memories only read: the test compares the whole save before and after opening
 every one of them. Evidence: `tests/memories_test.gd`; pictures
 `journal_memories`, `memory_album`, `memory_find`, `memory_story`,
 `memory_tale`, `familiar_page`.
+
+## 6. The tale framework, ready for the remaining five
+
+No shipped story was changed. Button's, Hex's and Velvet's tales read exactly
+as before; Hex's practice cauldron (provisional, outside the story) grew.
+
+| Before | Now |
+|---|---|
+| Every telling went through the same parts | Parts and beats can depend on an earlier answer, who lives here, or another tale. "Part 2 of 5" counts only this way |
+| Every part was required | `gather`, `give`, `keeper` and `name` parts can be optional, with their own words for leaving them |
+| The player could choose, but never name | A `name` part: a suggestion or up to 24 characters of their own, checked on entry and on load, usable in any line as `{name:…}` |
+| One test per line | `all`, `not`, `named` and `brought` combine |
+| Choosing in an arrangement jumped back to the top | It stays where it was |
+| The cauldron reacted only to a change | **Cast it** and **Surprise me**; eight named moments and four ordinary lines; whispered, sung and backwards each move the picture differently (not with reduced motion). Still free, unsaved and endless |
+
+Evidence: `tests/tale_framework_test.gd` plays 24 tellings of a fixture,
+closing and reopening the save after every step; authoring:
+`docs/TALE_AUTHORING.md`.

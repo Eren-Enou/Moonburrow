@@ -86,7 +86,7 @@ func card(item: Dictionary) -> void:
 				box.add_child(practise)
 		"active":
 			var current := domain.stage(item.id)
-			text.add_child(MoonUI.label("Part %d of %d · %s" % [domain.stage_number(item.id), item.stages.size(), current.title], 18, Color("d8cce4")))
+			text.add_child(MoonUI.label("Part %d of %d · %s" % [domain.stage_number(item.id), domain.path(item.id).size(), current.title], 18, Color("d8cce4")))
 			stage_body(box, item, current)
 
 func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
@@ -105,6 +105,7 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 				var need := int(current.need)
 				box.add_child(MoonUI.label(("Any %d of these, in any way you like. " % need if need < current.conditions.size() else "") + domain.hint(item.id, current), 17, Color("bfb0cc")))
 				guide(box, item, current)
+				pass_button(box, item, current)
 		"give":
 			var ready := domain.offerings_ready(item.id)
 			for offering in ready:
@@ -113,6 +114,7 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 			if ready.is_empty():
 				box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 				guide(box, item, current)
+			pass_button(box, item, current)
 		"choose", "talk", "conversation":
 			add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
 			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
@@ -125,6 +127,19 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 			else:
 				box.add_child(MoonUI.label("Make a Keeper in the Atelier first; any Keeper will do.", 17, Color("bfb0cc")))
 				guide(box, item, {"go": "Atelier"})
+				pass_button(box, item, current)
+		"name":
+			add_button(box, str(current.title), open.bind(item.id), "TaleName_" + item.id)
+
+# An optional part can always be left for another telling.
+func pass_button(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
+	if not current.get("optional", false): return
+	var leave := MoonUI.button(str(current.get("pass", "Skip this part")), func() -> void:
+		app.close_overlay()
+		show_result(item.id, domain.pass_by(item.id)), app.store.writable)
+	leave.name = "TalePass_" + item.id
+	leave.add_theme_font_size_override("font_size", 18)
+	box.add_child(leave)
 
 func guide(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
 	if not current.has("go"): return
@@ -165,6 +180,7 @@ func open(id: String) -> void:
 				"conversation": converse(id, domain.resume_beat(id))
 				"arrange": arrange(id)
 				"keeper": cast(id)
+				"name": name_it(id)
 				_: app.show_page("Journal")
 
 func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
@@ -264,6 +280,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	var item := domain.tale(id)
 	var current := domain.stage(id)
 	var beats: Array = current.get("beats", [])
+	index = domain.next_beat(id, index)
 	if index >= beats.size():
 		# A conversation that ends on a question: the reply first, then on.
 		if not reply.is_empty():
@@ -310,7 +327,11 @@ func arrange(id: String, reaction: String = "") -> void:
 	var practising := not domain.active(id)
 	var scene_data := MoonTales.scene_def(domain.arranging(id))
 	if scene_data.is_empty(): return
-	var box := scene(item, "Done" if practising else "Not now", Callable(), 120)
+	var at := 0
+	if is_instance_valid(app.overlay) and app.overlay.has_meta("arranging") and app.overlay.get_meta("arranging") == id:
+		at = (app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical
+	var box := scene(item, "Done" if practising else "Not now", Callable(), 90 if practising else 120)
+	app.overlay.set_meta("arranging", id)
 	if practising: box.get_parent().name = "TalePracticeView"
 	var prompt := str(item.practice.prompt) if practising else str(domain.stage(id).prompt)
 	if reaction.is_empty(): lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
@@ -319,6 +340,16 @@ func arrange(id: String, reaction: String = "") -> void:
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
 		said_line.name = "TaleReaction"
 		box.add_child(said_line)
+	if practising:
+		# Beside the picture, so what a spell does is seen where it is cast.
+		var tries := HBoxContainer.new()
+		box.add_child(tries)
+		app.memories_view.link(tries, str(item.practice.get("cast_button", "Cast it")), "TaleCastSpell", cast_spell.bind(id))
+		app.memories_view.link(tries, "Surprise me", "TaleSpellSurprise", func() -> void:
+			domain.surprise_practice(id)
+			cast_spell(id))
+	# Choosing redraws the dialog; it stays where the player had it.
+	if at > 0: box.get_parent().set_deferred("scroll_vertical", at)
 	var chosen := domain.selection(id, scene_data.id)
 	for category in scene_data.categories:
 		box.add_child(MoonUI.label(str(category.name), 22, MoonUI.GOLD))
@@ -353,12 +384,39 @@ func arrange(id: String, reaction: String = "") -> void:
 				chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				swatch.add_child(chip)
 				colours.add_child(swatch)
-	if not practising: add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+	if not practising:
+		add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+		return
+	var seen: Array = domain.seen_effects.get(id, [])
+	if not seen.is_empty():
+		var noted := MoonUI.label("So far this evening: " + ", ".join(seen) + ".", 17, Color("bfb0cc"))
+		noted.name = "TaleSpellsSeen"
+		box.add_child(noted)
 
 # A finished tale's practice scene: try any combination, as often as you
 # like. Nothing is saved, spent or given; every combination works.
 func practise_with(id: String) -> void:
 	if domain.begin_practice(id): arrange(id)
+
+# The same arrangement, set off: the picture answers in the manner of the
+# way it was cast, and Hex (or whoever it is) says what happened.
+func cast_spell(id: String) -> void:
+	var scene_data := MoonTales.scene_def(domain.practice_scene(id))
+	if scene_data.is_empty(): return
+	var happened := domain.cast_practice(id)
+	arrange(id, str(happened.line))
+	app.audio.play_cue("discovery" if not happened.names.is_empty() else "craft")
+	var drawn: Control = app.overlay.find_child("TaleScene_" + str(scene_data.id), true, false)
+	if drawn != null: app.effects.cast(drawn, manner(id, scene_data))
+
+# How the last option that names a `manner` would have it: "soft", "lilting"
+# or "turning".
+func manner(id: String, scene_data: Dictionary) -> String:
+	var found := ""
+	var chosen := domain.selection(id, str(scene_data.id))
+	for category in scene_data.categories:
+		found = str(MoonTales.scene_option(scene_data, str(category.id), str(chosen[category.id].option)).get("manner", found))
+	return found
 
 func choose_part(id: String, category_id: String, option_id: String, color_id: String) -> void:
 	var result := domain.arrange(id, category_id, option_id, color_id)
@@ -401,6 +459,44 @@ func remember(id: String, back: Callable = Callable()) -> void:
 			app.close_overlay()
 			app.show_page("Collections"))
 
+# --- Naming something ------------------------------------------------------
+
+# The player names something for the tale to remember: a suggestion, one tap,
+# or anything of their own. It is kept in this save and nowhere else.
+func name_it(id: String) -> void:
+	var item := domain.tale(id)
+	var current := domain.stage(id)
+	var box := scene(item, "Not now", Callable(), 150)
+	box.name = "TaleNaming"
+	if current.has("picture"): box.add_child(picture(id, "", 200, str(current.picture)))
+	lines(box, domain.say(id, MoonTales.as_lines(current.prompt)))
+	var field := LineEdit.new()
+	field.name = "TaleNameField"
+	field.max_length = MoonTales.MAX_GIVEN_NAME
+	field.placeholder_text = "A name of your own"
+	field.custom_minimum_size.y = 66
+	field.add_theme_font_size_override("font_size", 25)
+	var ideas := HFlowContainer.new()
+	ideas.alignment = FlowContainer.ALIGNMENT_CENTER
+	for index in current.suggestions.size():
+		app.memories_view.link(ideas, str(current.suggestions[index]), "TaleNameIdea_%d" % index, func() -> void: field.text = str(current.suggestions[index]))
+	box.add_child(ideas)
+	box.add_child(field)
+	var refused := MoonUI.label("", 18, Color("e7a3c0"))
+	refused.name = "TaleNameRefused"
+	refused.hide()
+	var settle_on := func() -> void:
+		if not MoonTales.valid_given_name(field.text.strip_edges()):
+			refused.text = "Anything from one to %d letters, or one of the ideas above." % MoonTales.MAX_GIVEN_NAME
+			refused.show()
+			return
+		DisplayServer.virtual_keyboard_hide()
+		advance(id, field.text.strip_edges())
+	field.text_submitted.connect(func(_text: String) -> void: settle_on.call())
+	add_button(box, "That's its name", settle_on, "TaleNameDone_" + id)
+	box.add_child(refused)
+	pass_button(box, item, current)
+
 # --- Keepers in tales ----------------------------------------------------
 
 # Who comes along: every Keeper in the sketchbook, in sketchbook order.
@@ -417,6 +513,7 @@ func cast(id: String) -> void:
 		add_button(box, "Go to the Atelier", func() -> void:
 			app.close_overlay()
 			app.go_to("Atelier", ""), "TaleGo_" + id)
+		pass_button(box, item, current)
 		return
 	for keeper in keepers:
 		var row := HBoxContainer.new()
@@ -431,6 +528,7 @@ func cast(id: String) -> void:
 		var button := MoonUI.button("Bring them", advance.bind(id, str(keeper.id)), app.store.writable)
 		button.name = "TaleCast_%s_%s" % [id, keeper.id]
 		side.add_child(button)
+	pass_button(box, item, current)
 
 # A remembered Keeper, framed, as they were when chosen. `now` says how they
 # compare with the sketchbook today; the memory never changes either way.
