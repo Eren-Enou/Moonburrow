@@ -505,6 +505,8 @@ func ui_checks() -> void:
 	app.close_overlay()
 	app.show_page("Journal", true)
 	await settle()
+	check(press(app, "JournalMemories"), "Memories are one tap away")
+	await settle()
 	check(press(app, "TaleMemory_" + ID), "A finished tale can be remembered")
 	await settle()
 	check(app.overlay.find_child("TaleScene_" + SCENE, true, false) != null and overlay_text(app).contains("You shared an Ember Truffle") and overlay_text(app).contains("traveling merchant"), "The memory shows the table, the treat and the moment")

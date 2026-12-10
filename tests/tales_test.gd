@@ -363,6 +363,8 @@ func ui_checks() -> void:
 	app.close_overlay()
 	app.show_page("Journal")
 	await settle()
+	check(press(app, "JournalMemories"), "Memories are one tap away")
+	await settle()
 	check(app.content.find_child("TaleKept_hex_spell", true, false) != null, "The finished tale remembers what it gave")
 	var path: String = app.save_path
 	app.audio.stop_all()

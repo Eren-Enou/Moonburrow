@@ -7,6 +7,9 @@ extends RefCounted
 
 var app
 var domain: MoonWardrobe
+# The collection whose whole list is showing. The rest are folded to what is
+# owned and what comes next, so eight of them can be taken in at a glance.
+var unfolded := ""
 
 func _init(host, wardrobe: MoonWardrobe) -> void:
 	app = host
@@ -27,6 +30,7 @@ func show_dialog() -> void:
 # navigable: show "Next" buttons that leave this page (not over the editor).
 func fill(parent: Control, navigable: bool) -> void:
 	var followed: String = app.journal.following()
+	if unfolded.is_empty(): unfolded = followed
 	for group in domain.data.collections:
 		var count := domain.progress(group.id)
 		var box := MoonUI.card(parent)
@@ -58,10 +62,33 @@ func fill(parent: Control, navigable: bool) -> void:
 			next.custom_minimum_size.y = 56
 			next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			row.add_child(next)
-		for item in domain.members(group.id):
+		var members: Array = domain.members(group.id)
+		if unfolded != group.id:
+			var mine: Array = members.filter(func(item: Dictionary) -> bool: return item.owned)
+			if not mine.is_empty():
+				var names: Array = mine.slice(0, 4).map(func(item: Dictionary) -> String: return str(item.name))
+				box.add_child(MoonUI.label("Yours: " + ", ".join(names) + (" and %d more" % (mine.size() - 4) if mine.size() > 4 else ""), 17))
+			var all := MoonUI.button("See all %d" % members.size(), unfold.bind(group.id))
+			all.name = "CollectionAll_" + group.id
+			all.add_theme_font_size_override("font_size", 18)
+			all.custom_minimum_size.y = 56
+			box.add_child(all)
+			continue
+		for item in members:
 			var line := MoonUI.label(("✓ " if item.owned else "○ ") + KIND_NAMES[item.kind] + " · " + str(item.name) + ("" if item.owned else " — " + str(item.how)), 18, MoonUI.IVORY if item.owned else Color("bfb0cc"))
 			line.name = "Member_%s_%s" % [item.kind, item.id]
 			box.add_child(line)
+
+func unfold(id: String) -> void:
+	unfolded = id
+	if is_instance_valid(app.overlay) and app.overlay.find_child("CollectionsDialog", true, false) != null:
+		show_dialog()
+		return
+	app.show_page("Collections", true)
+	await app.get_tree().process_frame
+	await app.get_tree().process_frame
+	var card := app.content.find_child("Collection_" + id, true, false) as Control
+	if app.page == "Collections" and card != null: app.scroll.scroll_vertical += int(card.get_global_rect().position.y - app.scroll.get_global_rect().position.y) - 8
 
 func follow_collection(id: String) -> void:
 	app.journal.follow(id)

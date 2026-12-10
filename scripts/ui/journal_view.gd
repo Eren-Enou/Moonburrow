@@ -7,6 +7,10 @@ extends RefCounted
 
 var app
 var domain: MoonJournal
+# "now" for what is open, "memories" for what is finished.
+var tab := "now"
+# A card to bring into view once the page is drawn.
+var wanted := ""
 
 func _init(host, journal: MoonJournal) -> void:
 	app = host
@@ -24,8 +28,17 @@ func entry_text() -> String:
 
 func render() -> void:
 	var shown := domain.visible_projects()
-	var finished: int = domain.record().done.size()
-	app.heading("Moon Journal", "Little projects, whenever you feel like one. Finish any of them in your own way; nothing expires. %d finished." % finished)
+	var remembering := tab == "memories"
+	app.heading("Moon Journal", "Everything here already happened, just as you did it." if remembering else "Tales and little projects, whenever you feel like one. Nothing here expires.")
+	var tabs := HBoxContainer.new()
+	app.content.add_child(tabs)
+	var remembered: int = app.memories_view.count()
+	tabs.add_child(app.atelier_view.keeper_view.chip_button("Now", "JournalNow", switch_to.bind("now"), not remembering))
+	tabs.add_child(app.atelier_view.keeper_view.chip_button("Memories" + (" · %d" % remembered if remembered > 0 else ""), "JournalMemories", switch_to.bind("memories"), remembering))
+	if not wanted.is_empty(): bring_into_view.call_deferred()
+	if remembering:
+		app.memories_view.render()
+		return
 	var shelf := MoonUI.button("Collections · looks, colours & more", app.show_page.bind("Collections"))
 	shelf.name = "OpenCollections"
 	app.content.add_child(shelf)
@@ -34,11 +47,15 @@ func render() -> void:
 		var projects := MoonUI.label("Projects", 26, MoonUI.GOLD)
 		projects.name = "JournalProjects"
 		app.content.add_child(projects)
-	# Ready first, then in progress, then finished.
+	# Ready first, then in progress; finished ones are in Memories.
 	# Little projects first, then the longer dreams, each ready-first.
 	for dreams in [false, true]:
 		var order: Array = shown.filter(func(item: Dictionary) -> bool: return item.get("aspiration", false) == dreams)
 		if order.is_empty(): continue
+		order = order.filter(func(item: Dictionary) -> bool: return not domain.done(item.id))
+		if order.is_empty():
+			if not dreams: app.content.add_child(MoonUI.label("Every page so far is finished. They are all in Memories.", 18, Color("d8cce4")))
+			continue
 		order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a) < rank(b))
 		if dreams:
 			var title := MoonUI.label("Longer dreams", 26, MoonUI.GOLD)
@@ -50,8 +67,37 @@ func render() -> void:
 	if waiting > 0:
 		app.content.add_child(MoonUI.label("%d more pages fill in as friends arrive." % waiting, 18, Color("bfb0cc")))
 
+func switch_to(side: String) -> void:
+	tab = side
+	app.show_page("Journal")
+
+func open_memories() -> void:
+	wanted = "Top"
+	tab = "memories"
+	app.show_page("Journal")
+
+# The card for a project or a tale, on whichever side of the journal it is.
+func open_at(id: String) -> void:
+	wanted = "Journal"
+	if not domain.project(id).is_empty():
+		wanted = "Project_" + id
+		tab = "memories" if domain.done(id) else "now"
+	elif not app.tales.tale(id).is_empty():
+		wanted = "Tale_" + id
+		tab = "memories" if app.tales.done(id) else "now"
+	else: tab = "now"
+	app.show_page("Journal")
+
+func bring_into_view() -> void:
+	var target := wanted
+	wanted = ""
+	await app.get_tree().process_frame
+	await app.get_tree().process_frame
+	if app.page != "Journal": return
+	var card := app.content.find_child(target, true, false) as Control
+	if card != null: app.scroll.scroll_vertical += int(card.get_global_rect().position.y - app.scroll.get_global_rect().position.y) - 8
+
 func rank(item: Dictionary) -> int:
-	if domain.done(item.id): return 2
 	return 0 if domain.progress(item).ready else 1
 
 func card(item: Dictionary) -> void:
@@ -98,6 +144,9 @@ func finish_project(id: String) -> void:
 	app.act(result)
 	var item := domain.project(id)
 	var box: VBoxContainer = app.moment(app.dialog(item.name, "Back to the journal"))
+	app.memories_view.link(box, "See it in your memories", "ProjectToMemories", func() -> void:
+		app.close_overlay()
+		open_at(id))
 	box.name = "ProjectDialog"
 	var art := MoonUI.image(item.icon, Vector2(0, 150))
 	box.add_child(art)

@@ -214,6 +214,8 @@ func ui_checks() -> void:
 	app.atelier.save_keeper(first.id, "Wren", "", looks[2].appearance)
 	app.show_page("Journal", true)
 	await settle()
+	check(press(app, "JournalMemories"), "Memories are one tap away")
+	await settle()
 	check(press(app, "TaleMemory_" + ID), "The finished masquerade can be remembered")
 	await settle()
 	var portrait := app.overlay.find_child("TaleGuestPortrait", true, false) as MoonKeeperPortrait

@@ -25,14 +25,15 @@ func ready_count() -> int:
 
 # The journal section: tales begun, ready to begin or finished.
 func section() -> void:
-	var shown := domain.shown()
+	var shown := domain.shown().filter(func(item: Dictionary) -> bool: return not domain.done(item.id))
 	if shown.is_empty() and domain.waiting_count() == 0: return
 	var title := MoonUI.label("Familiar Tales", 26, MoonUI.GOLD)
 	title.name = "FamiliarTales"
 	app.content.add_child(title)
 	app.content.add_child(MoonUI.label("Little stories with a friend, told in their own time. Wrong guesses cost nothing, and nothing expires.", 17, Color("bfb0cc")))
 	shown.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a.id) < rank(b.id))
-	for item in shown: card(item)
+	for item in shown:
+		if not domain.done(item.id): card(item)
 	var waiting := domain.waiting_count()
 	if waiting > 0:
 		var later := MoonUI.label("%d more %s begin as friends arrive." % [waiting, "tale" if waiting == 1 else "tales"], 18, Color("bfb0cc"))
@@ -54,7 +55,9 @@ func card(item: Dictionary) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	box.add_child(row)
+	var guest: Dictionary = domain.memory(item.id).get("keeper", {}) if domain.done(item.id) else {}
 	row.add_child(MoonUI.image(familiar(item).portrait, Vector2(78, 84)))
+	if not guest.is_empty(): row.add_child(app.atelier_view.keeper_view.portrait(guest.appearance, 105, "TaleCardKeeper_" + item.id))
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)
@@ -66,6 +69,9 @@ func card(item: Dictionary) -> void:
 			add_button(box, "Hear %s out" % familiar(item).name, open.bind(item.id), "TaleBegin_" + item.id)
 		"done":
 			text.add_child(MoonUI.label(str(domain.say(item.id, item.ending).back()), 18, Color("d8cce4")))
+			if guest.is_empty():
+				var shown := illustration(item, 170)
+				if shown != null: box.add_child(shown)
 			var kept := MoonUI.label("Yours to keep: " + kept_text(item), 17, Color("e7a3c0"))
 			kept.name = "TaleKept_" + item.id
 			box.add_child(kept)
@@ -185,6 +191,14 @@ func picture(id: String, scene_id: String, height: float, path: String = "") -> 
 		image.set_meta("art", layer.art)
 		frame.add_child(image)
 	return frame
+
+# What a finished tale looks like: its last scene as it was arranged, its
+# closing picture, or the cauldron that goes on being used. Null if none.
+func illustration(item: Dictionary, height: float) -> Control:
+	if item.has("ending_scene"): return picture(item.id, str(item.ending_scene), height)
+	if item.has("ending_picture"): return picture(item.id, "", height, str(item.ending_picture))
+	if item.has("practice") and not domain.practice_scene(item.id).is_empty(): return picture(item.id, domain.practice_scene(item.id), height)
+	return null
 
 func lines(box: VBoxContainer, text: Array) -> void:
 	for line in text:
@@ -357,21 +371,35 @@ func choose_part(id: String, category_id: String, option_id: String, color_id: S
 
 # A finished tale, remembered: the scene as it was arranged, what the player
 # chose, and how it ended. Nothing is given again and nothing changes.
-func remember(id: String) -> void:
+func remember(id: String, back: Callable = Callable()) -> void:
 	var item := domain.tale(id)
 	var memory := domain.memory(id)
 	if memory.is_empty(): return
-	var box := scene(item, "Close", Callable(), 150)
+	var box: VBoxContainer = app.moment(app.linked(item.name, back, "Close"))
+	box.name = "TaleDialog"
 	box.get_parent().name = "TaleMemory"
-	if not str(memory.scene).is_empty(): box.add_child(picture(id, str(memory.scene), 250))
-	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+	var shown := illustration(item, 250)
+	if shown != null: box.add_child(shown)
 	show_guest(box, memory.keeper, str(memory.keeper_now))
-	for line in memory.lines:
-		var remembered := MoonUI.label(str(line), 21, MoonUI.GOLD)
-		remembered.name = "TaleRemembered"
-		box.add_child(remembered)
-	for line in memory.ending:
-		box.add_child(MoonUI.label(str(line), 19, Color("d8cce4")))
+	if not memory.lines.is_empty():
+		var chosen := MoonUI.card(box)
+		chosen.add_child(MoonUI.label("As you told it", 18, Color("e7a3c0")))
+		for line in memory.lines:
+			var remembered := MoonUI.label(str(line), 20, MoonUI.GOLD)
+			remembered.name = "TaleRemembered"
+			chosen.add_child(remembered)
+	for line in memory.ending: box.add_child(MoonUI.passage(str(line), 20, Color("e4d9ee")))
+	var here := remember.bind(id, back)
+	var links: Control = app.memories_view.row_of(box)
+	app.memories_view.link(links, "%s's page" % familiar(item).name, "MemoryToFriend", app.show_profile.bind(str(item.familiar), here))
+	if str(memory.keeper_now) in ["same", "changed"]:
+		app.memories_view.link(links, "%s now" % MoonTales.guest_name(memory.keeper).capitalize() if str(memory.keeper.get("name", "")).is_empty() else "%s now" % memory.keeper.name, "MemoryToKeeper", func() -> void:
+			app.close_overlay()
+			app.atelier_view.keeper_view.view(str(memory.keeper.id)))
+	if item.reward.has("look") or item.reward.has("palette"):
+		app.memories_view.link(links, "Collections", "MemoryToCollections", func() -> void:
+			app.close_overlay()
+			app.show_page("Collections"))
 
 # --- Keepers in tales ----------------------------------------------------
 
@@ -460,7 +488,13 @@ func show_result(id: String, result: Dictionary) -> void:
 	app.act(result)
 	var item := domain.tale(id)
 	var finished: bool = result.get("finished", false)
-	var box := scene(item, "Back to the journal" if app.page == "Journal" else "Carry on", back_to_journal if app.page == "Journal" else Callable())
+	var onward := Callable()
+	if app.page == "Journal":
+		# A finished tale has just moved to Memories; go there with it.
+		onward = back_to_journal if not finished else func() -> void:
+			app.close_overlay()
+			app.journal_view.open_at(id)
+	var box := scene(item, "Carry on" if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward)
 	lines(box, result.lines)
 	if finished:
 		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))

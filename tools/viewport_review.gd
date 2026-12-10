@@ -119,6 +119,23 @@ func screens() -> void:
 		await settle(6)
 		app.scroll.scroll_vertical = 100000)
 	await shot("decor_compare", func() -> void: app.sanctuary_view.compare(1, true))
+	var kept: Array = app.state.value.wander.notes
+	app.state.value.wander.notes = ["button_supper", "button_cushions", "hex_scorch", "wisp_books", "selene_pool"]
+	app.state.value.journal.done = ["cosy_corner", "lived_in"]
+	await shot("journal_memories", func() -> void: app.journal_view.open_memories())
+	await shot("journal_memories_below", func() -> void:
+		app.journal_view.open_memories()
+		await settle(8)
+		app.scroll.scroll_vertical = 620)
+	await shot("memory_album", func() -> void: app.memories_view.album("moonwater"))
+	await shot("memory_find", func() -> void: app.memories_view.look_back("meadow_signpost", app.memories_view.album.bind("meadow")))
+	await shot("memory_story", func() -> void: app.wander_view.show_story())
+	await shot("memory_tale", func() -> void:
+		app.tales.record().done["velvet_masquerade"] = {"picks": {}, "keepers": {str(app.tales.tale("velvet_masquerade").ending_keeper): app.tales.keeper_record(keeper()).duplicate(true)}}
+		app.tales_view.remember("velvet_masquerade"))
+	app.tales.record().done.erase("velvet_masquerade")
+	app.state.value.wander.notes = kept
+	app.state.value.journal.done = []
 	for place in app.wandering.data.locations:
 		await shot("place_" + str(place.id), func() -> void: app.wander_view.visit(str(place.id)))
 	for place in app.wandering.data.locations:

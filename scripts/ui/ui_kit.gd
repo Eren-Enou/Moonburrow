@@ -72,6 +72,12 @@ static func label(text: String, size: int = 19, color: Color = IVORY) -> Label:
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return node
 
+# Something to read rather than glance at: a little more air between lines.
+static func passage(text: String, size: int = 20, color: Color = IVORY) -> Label:
+	var node := label(text, size, color)
+	node.add_theme_constant_override("line_spacing", 7)
+	return node
+
 # A small pink heart. Drawn rather than typed: no bundled font has one, and
 # Android fills in a bright red emoji.
 static func heart(across: float) -> TextureRect:

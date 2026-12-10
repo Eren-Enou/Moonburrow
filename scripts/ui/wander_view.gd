@@ -77,8 +77,11 @@ func show_story() -> void:
 	box.name = "StoryDialog"
 	var pages: Array = domain.story_pages()
 	for entry in pages:
-		box.add_child(MoonUI.label(str(entry.name), 23, MoonUI.GOLD))
-		var page := MoonUI.label(str(entry.text), 20)
+		box.add_child(MoonUI.image(entry.icon, Vector2(0, 130)))
+		var heading := MoonUI.label(str(entry.name), 24, MoonUI.GOLD)
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(heading)
+		var page := MoonUI.passage(str(entry.text), 20)
 		page.name = "StoryPage_" + str(entry.id)
 		box.add_child(page)
 	if pages.size() < domain.story_total():
@@ -227,10 +230,7 @@ func marker(entry: Dictionary) -> Button:
 func look(point_id: String) -> void:
 	var entry := domain.point(point_id)
 	if domain.found(point_id):
-		var memory: VBoxContainer = app.moment(app.dialog(entry.name, "Keep wandering"))
-		find_stage(memory, entry)
-		memory.add_child(MoonUI.label(entry.text, 21))
-		memory.add_child(MoonUI.label("You found this already. It is still lovely.", 17, Color("bfb0cc")))
+		app.memories_view.look_back(point_id)
 		return
 	var result: Dictionary = domain.investigate(point_id)
 	if not result.ok:
@@ -241,7 +241,7 @@ func look(point_id: String) -> void:
 	var box: VBoxContainer = app.moment(app.dialog(entry.name, "Keep wandering"))
 	box.name = "FindDialog"
 	var art := find_stage(box, entry)
-	box.add_child(MoonUI.label(entry.text, 21))
+	box.add_child(MoonUI.passage(entry.text, 21))
 	for line in result.rewards:
 		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 		reward.name = "FindReward"
@@ -268,7 +268,7 @@ func find_stage(box: VBoxContainer, entry: Dictionary) -> Control:
 	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stage.clip_contents = true
 	box.add_child(stage)
-	var item := domain.location(place)
+	var item := domain.location_of(entry.id)
 	var backdrop := MoonUI.image(item.art, Vector2.ZERO)
 	backdrop.texture = scene_texture(item)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

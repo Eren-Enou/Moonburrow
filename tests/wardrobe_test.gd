@@ -186,6 +186,8 @@ func ui_checks() -> void:
 	await settle()
 	check(press(app, "OpenCollections"), "The journal links to Collections")
 	await settle()
+	check(press(app, "CollectionAll_hearth"), "Each collection unfolds to everything in it")
+	await settle()
 	check(app.page == "Collections" and app.content.find_child("Collection_hearth", true, false) != null and app.content.find_child("Member_look_hearthside", true, false) != null, "Collections list every theme and member")
 	app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	await settle()

@@ -79,3 +79,22 @@ Evidence: `tests/arrangements_test.gd`; pictures `decor_room`, `decor_treasures`
 The catalogue, its IDs, the saved recipe and the package brief are unchanged.
 Evidence: `tests/keeper_session_test.gd`; pictures `keeper_colours`,
 `keeper_compare`, `keeper_surprise`, `keeper_library`.
+
+## 5. The Moon Journal and memories
+
+| Before | Now |
+|---|---|
+| Finished tales and projects sat below the open ones, on one long page | Two sides of the same page: **Now** (tales under way, open projects) and **Memories**. No new navigation destination |
+| Discoveries could be seen again only by finding the same glimmer in the same place | An album for each place, with before and after. What is not found yet is a number, never a name |
+| A tale's memory listed the choices and the ending in one run of text | The scene as it was arranged, the Keeper who came (as they were), "As you told it" for the choices, then the ending |
+| Pages were dead ends | Links from a tale to its friend, from the friend to their favourite place, its album and their tales, and to the Keeper as they are now. Back and Android's Back retrace the same steps |
+| A friend's page named the Keeper beside them | It shows them |
+| Links to a project or tale opened the top of the journal | They open the right side of it, at that card |
+| Every collection listed all its members at once | Folded to what is yours and what comes next; the followed one is open |
+| Long passages were set as tightly as labels | Story text has its own, airier setting |
+| Empty sections were missing | Each says kindly what will be kept there |
+
+Memories only read: the test compares the whole save before and after opening
+every one of them. Evidence: `tests/memories_test.gd`; pictures
+`journal_memories`, `memory_album`, `memory_find`, `memory_story`,
+`memory_tale`, `familiar_page`.

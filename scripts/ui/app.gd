@@ -49,6 +49,7 @@ var journal: MoonJournal
 var journal_view: MoonJournalView
 var tales: MoonTales
 var tales_view: MoonTalesView
+var memories_view: MoonMemoriesView
 var tales_ready_seen := 0
 # Journal projects already announced as ready (session only).
 var journal_ready_seen := 0
@@ -92,6 +93,7 @@ func _ready() -> void:
 	journal_ready_seen = journal.ready_count()
 	tales = MoonTales.new(state, catalog, journal)
 	tales_view = MoonTalesView.new(self, tales)
+	memories_view = MoonMemoriesView.new(self, wandering)
 	household = MoonHousehold.new(state, catalog, companions, tales)
 	tales_ready_seen = tales_view.ready_count()
 	sanctuary = MoonSanctuary.new(state)
@@ -243,7 +245,8 @@ func _notification(what: int) -> void:
 			DisplayServer.virtual_keyboard_hide()
 			return
 		if is_instance_valid(overlay):
-			close_overlay()
+			if overlay.has_meta("back"): overlay.get_meta("back").call()
+			else: close_overlay()
 		elif page == "Place" or (page == "Forage" and int(state.value.tutorial) >= 6):
 			show_page("Wander")
 		elif page == "Collections":
@@ -344,6 +347,9 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		return
 	var position := scroll.scroll_vertical if preserve_scroll else 0
 	var changed := page != destination
+	# The journal opens on what is happening now, unless a link asked for
+	# something remembered.
+	if changed and destination == "Journal" and journal_view.wanted.is_empty() and page != "Collections": journal_view.tab = "now"
 	if changed and status == status_seen: status = RESTING_LINE
 	if changed and destination != "Craft": opened_recipe = ""
 	effects.clear()
@@ -716,6 +722,7 @@ func go_to(destination: String, target: String = "") -> void:
 				atelier_view.recovery_offered = true
 				atelier_view.keeper_view.resume_sketch()
 			else: show_page("Atelier")
+		"Journal": journal_view.open_at(target)
 		_: show_page(destination)
 
 # The sanctuary grows with the screen: whatever height a phone has beyond the
@@ -1236,9 +1243,15 @@ func summon(id: String) -> void:
 	act(result)
 
 func grimoire_screen() -> void:
-	var sketchbook := MoonUI.button("Your Atelier sketchbook", show_page.bind("Atelier"))
+	var shelves := HBoxContainer.new()
+	content.add_child(shelves)
+	var sketchbook := MoonUI.button("Atelier sketchbook", show_page.bind("Atelier"))
 	sketchbook.name = "OpenSketchbook"
-	content.add_child(sketchbook)
+	var memories := MoonUI.button("Memories", journal_view.open_memories)
+	memories.name = "OpenMemories"
+	for shelf in [sketchbook, memories]:
+		shelf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		shelves.add_child(shelf)
 	heading("The familiar grimoire", "%d of %d friends · %d%% of a little constellation" % [state.value.familiars.size(), catalog.section("familiars").size(), roundi(float(state.value.familiars.size()) / catalog.section("familiars").size() * 100)])
 	for familiar in catalog.section("familiars"):
 		var found: bool = familiar.id in state.value.familiars
@@ -1550,6 +1563,13 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	column.add_child(footer)
 	return inner
 
+# A dialog reached from another one. Its footer, and Android's Back, return
+# there; opened on its own it simply closes.
+func linked(title: String, back: Callable, otherwise: String = "Carry on") -> VBoxContainer:
+	var box := dialog(title, "Back" if back.is_valid() else otherwise, back)
+	if back.is_valid(): overlay.set_meta("back", back)
+	return box
+
 # A reward or story moment: short content sits in the middle of the screen
 # instead of under the title with a tall empty gap above the footer. Long
 # content still scrolls from the top. Pickers and forms stay top-aligned.
@@ -1666,25 +1686,26 @@ func finish_guide() -> void:
 	close_overlay()
 	show_page("Forage")
 
-func show_profile(id: String) -> void:
+func show_profile(id: String, back: Callable = Callable()) -> void:
 	var familiar := catalog.find_entry("familiars", id)
 	var found: bool = id in state.value.familiars
 	if found and id in state.value.new_familiars:
 		state.value.new_familiars.erase(id)
 		store.save(state)
-		show_page("Grimoire", true)
-	var box := moment(dialog(familiar.name if found else "A whisper in the margins"))
+		if page == "Grimoire": show_page("Grimoire", true)
+	var box := moment(linked(familiar.name if found else "A whisper in the margins", back))
+	var here := show_profile.bind(id, back)
 	var art := MoonUI.image(familiar.portrait, Vector2(240, 260), not found)
 	box.add_child(art)
 	if found:
 		box.add_child(MoonUI.label(familiar.affinity + " · " + familiar.rarity + " · " + familiar.species.capitalize(), 20, MoonUI.GOLD))
-		box.add_child(MoonUI.label(familiar.description + "\n\n" + familiar.personality, 22))
+		box.add_child(MoonUI.passage(familiar.description + " " + familiar.personality, 20))
 		var noticed: Array = wandering.data.notes.filter(func(entry: Dictionary) -> bool: return entry.familiar == id)
 		var known: Array = noticed.filter(func(entry: Dictionary) -> bool: return entry.id in state.value.wander.notes)
 		if not noticed.is_empty():
 			box.add_child(MoonUI.label("Things you have noticed · %d of %d" % [known.size(), noticed.size()], 20, MoonUI.GOLD))
 			for entry in known:
-				var line := MoonUI.label("✎ " + entry.text, 19)
+				var line := MoonUI.passage("✎ " + entry.text, 19)
 				line.name = "FamiliarNote"
 				box.add_child(line)
 			if known.size() < noticed.size():
@@ -1692,9 +1713,23 @@ func show_profile(id: String) -> void:
 		var bond := companions.profile(id)
 		var loves: String = bond.favorite_label if companions.note_known(id) else "something you have not noticed yet"
 		box.add_child(MoonUI.label("Loves: " + loves, 19, Color("e7a3c0")))
-		if wandering.open(bond.place): box.add_child(MoonUI.label("Often found at: " + wandering.location(bond.place).name, 19))
 		var keeper := companions.companion_of(id)
-		if not keeper.is_empty(): box.add_child(MoonUI.label("Keeps company with " + str(keeper.name), 19, MoonUI.GOLD))
+		if not keeper.is_empty():
+			var together := HBoxContainer.new()
+			together.name = "ProfileKeeper"
+			together.add_theme_constant_override("separation", 14)
+			box.add_child(together)
+			together.add_child(atelier_view.keeper_view.portrait(keeper.appearance, 120))
+			var beside := MoonUI.label("Keeps company with " + atelier_view.keeper_view.title(keeper), 19, MoonUI.GOLD)
+			beside.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			beside.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			together.add_child(beside)
+		for tale in tales.data.tales:
+			if tale.familiar == id and tales.done(tale.id): memories_view.link(box, "Remember “%s”" % tale.name, "ProfileTale_" + tale.id, tales_view.remember.bind(str(tale.id), here))
+		if wandering.open(bond.place):
+			var haunt: String = wandering.location(bond.place).name
+			if wandering.progress(bond.place).x > 0: memories_view.link(box, "Often found at %s" % haunt, "ProfilePlace", memories_view.album.bind(str(bond.place), here))
+			else: box.add_child(MoonUI.label("Often found at: " + haunt, 19))
 	box.add_child(MoonUI.label("Favourite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if found:
 		if int(state.value.offerings.get(familiar.offering, 0)) > 0:

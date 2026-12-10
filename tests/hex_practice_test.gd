@@ -126,6 +126,8 @@ func ui_checks() -> void:
 	var saved := FileAccess.get_file_as_bytes(app.save_path)
 	app.show_page("Journal", true)
 	await settle()
+	check(press(app, "JournalMemories"), "Memories are one tap away")
+	await settle()
 	check(press(app, "TalePractice_" + ID), "The finished card offers practice")
 	await settle()
 	check(app.overlay.find_child("TalePracticeView", true, false) != null and app.overlay.find_child("TaleArrangeDone_" + ID, true, false) == null, "Practice opens, with no 'That's it' to finish anything")
