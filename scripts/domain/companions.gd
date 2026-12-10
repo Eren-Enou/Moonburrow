@@ -17,6 +17,10 @@ var turns := {}
 var said := {}
 # The welcome-home greeting is offered once per session; never saved.
 var welcomed := false
+# More lines for a familiar, from the household as a whole: what they notice
+# (said once a session) and what they say on any day (taken in turn).
+var more_context: Callable
+var more_everyday: Callable
 
 static func shared_data() -> Dictionary:
 	if shared.is_empty():
@@ -65,7 +69,7 @@ func speak(id: String) -> Dictionary:
 		if not said.has(key):
 			said[key] = true
 			return {"text": line, "note": ""}
-	var lines: Array = entry.idle.duplicate()
+	var lines: Array = everyday_lines(id)
 	lines.append(entry.loves if content(id) else entry.hint)
 	var keeper := companion_of(id)
 	if not keeper.is_empty(): lines.append(str(entry.companion).format({"keeper": keeper.name}))
@@ -90,7 +94,13 @@ func context_lines(id: String) -> Array:
 		if point_id in state.value.wander.found: lines.append(entry.finds[point_id])
 	for friend in entry.get("friends", {}):
 		if friend in state.value.familiars: lines.append(entry.friends[friend])
+	if more_context.is_valid(): lines.append_array(more_context.call(id))
 	return lines.filter(func(line: String) -> bool: return not line.is_empty())
+
+func everyday_lines(id: String) -> Array:
+	var lines: Array = profile(id).get("idle", []).duplicate()
+	if more_everyday.is_valid(): lines.append_array(more_everyday.call(id))
+	return lines
 
 # What the household has done that is worth noticing on coming home.
 func accomplished(kind: String) -> bool:
@@ -136,7 +146,7 @@ func ambient(id: String) -> String:
 		if not said.has(key):
 			said[key] = true
 			return line
-	var lines: Array = entry.idle
+	var lines: Array = everyday_lines(id)
 	var turn := int(turns.get(id, 0))
 	turns[id] = turn + 1
 	return str(lines[turn % lines.size()])

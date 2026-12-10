@@ -28,6 +28,12 @@ var status := RESTING_LINE
 # The line already shown on an earlier page: news is said once, where it
 # happened, and does not follow the player around.
 var status_seen := ""
+var household: MoonHousehold
+# Who rests where, until the household changes or the player has been away
+# from Home for a while. Never saved.
+var seating := {}
+var seating_key := ""
+var last_home := 0
 var forage_status := "Choose a trail. Tap matching tiles to merge."
 var save_path := "user://moonburrow.json"
 var exiting := false
@@ -86,6 +92,7 @@ func _ready() -> void:
 	journal_ready_seen = journal.ready_count()
 	tales = MoonTales.new(state, catalog, journal)
 	tales_view = MoonTalesView.new(self, tales)
+	household = MoonHousehold.new(state, catalog, companions, tales)
 	tales_ready_seen = tales_view.ready_count()
 	sanctuary = MoonSanctuary.new(state)
 	sanctuary_view = MoonSanctuaryView.new(self, sanctuary)
@@ -115,6 +122,9 @@ func _ready() -> void:
 		return
 	if not tales.validate(catalog, wandering).is_empty():
 		push_error("Invalid Familiar Tales content: " + str(tales.validate(catalog, wandering)))
+		return
+	if not household.validate(wandering).is_empty():
+		push_error("Invalid household content: " + str(household.validate(wandering)))
 		return
 	safe = MoonSafeArea.read(get_viewport_rect().size)
 	build_shell()
@@ -486,6 +496,17 @@ func home() -> void:
 		art.set_meta("room_size", Vector2(float(dimensions[0]), float(dimensions[1])))
 		art.z_index = int(slot.z)
 		room.add_child(art)
+		# Touching a treasure asks about it. Inside the picture, so whoever
+		# sits in front of it is still the one who is tapped.
+		var touch := MoonUI.button("", treasure_touched.bind(str(decor.id)))
+		touch.name = "Touch_" + decor.id
+		touch.flat = true
+		touch.tooltip_text = decor.name
+		touch.custom_minimum_size = Vector2.ZERO
+		touch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for style_name in ["normal", "hover", "pressed", "focus"]: touch.add_theme_stylebox_override(style_name, StyleBoxEmpty.new())
+		art.add_child(touch)
+	var seats := resting_places()
 	var index := 0
 	for familiar_entry in catalog.section("familiars"):
 		var id: String = familiar_entry.id
@@ -511,10 +532,10 @@ func home() -> void:
 			rabbit.name = "CustomGuest_" + id
 			rabbit.pressed.connect(atelier_guest.bind(custom_id))
 		rabbit.mouse_filter = Control.MOUSE_FILTER_PASS
-		var position_data: Array = familiar.get("sanctuary_position", [155 + (index % 3) * 112, 410 + (index / 3) * 60])
-		rabbit.set_meta("room_position", Vector2(float(position_data[0]), float(position_data[1])))
+		rabbit.set_meta("room_position", seats[id])
 		rabbit.set_meta("room_size", Vector2(118, 118) * float(familiar.get("sanctuary_scale", 1.0)))
-		rabbit.z_index = 3 + index
+		# Whoever sits nearer the front is drawn in front.
+		rabbit.z_index = 3 + seats.values().filter(func(spot: Vector2) -> bool: return spot.y < seats[id].y).size()
 		rabbit.tooltip_text = familiar.name if custom_id.is_empty() else atelier_view.title(atelier.design(custom_id))
 		if custom_id.is_empty() and companions.content(id):
 			# Something they love is placed: a quiet heart, nothing to maintain.
@@ -528,9 +549,7 @@ func home() -> void:
 			rabbit.add_child(heart)
 		room.add_child(rabbit)
 		if not state.value.settings.reduced_motion:
-			var breathing := rabbit.create_tween().set_loops()
-			breathing.tween_property(rabbit, "scale:y", 1.025, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
-			breathing.tween_property(rabbit, "scale:y", 1.0, 1.6 + index * 0.12).set_trans(Tween.TRANS_SINE)
+			breathe(rabbit, household.manner(id) if custom_id.is_empty() else {"breath": 1.6 + index * 0.12, "rise": 0.025})
 		index += 1
 	for frame in store.frames:
 		var keeper_id: String = state.value.atelier.portrait_displays.get(frame.id, "")
@@ -566,6 +585,37 @@ func home() -> void:
 	companion.add_child(MoonUI.button("Cat sounds: on" if state.value.atelier.resident.sound else "Cat sounds: off", toggle_resident_sound))
 	if personalization.get("enabled", false):
 		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
+
+# Where everyone rests: shared out anew each time the household changes or
+# the player comes home from a longer while elsewhere, and steady in between.
+func resting_places() -> Dictionary:
+	var guests: Array = state.value.atelier.displays.keys().filter(func(id: String) -> bool: return not str(state.value.atelier.displays[id]).is_empty())
+	var present: Array = state.value.familiars.duplicate()
+	for id in guests:
+		if id not in present: present.append(id)
+	var key := JSON.stringify([present, guests, state.value.placements])
+	var now := Time.get_ticks_msec()
+	if seating.is_empty() or seating_key != key or now - last_home > RESEAT_AFTER_MSEC:
+		seating = household.seating(present, guests)
+		seating_key = key
+	last_home = now
+	return seating
+
+# Each friend's own small way of keeping still.
+func breathe(rabbit: Control, way: Dictionary) -> void:
+	var length := float(way.breath)
+	var breathing := rabbit.create_tween().set_loops()
+	breathing.tween_property(rabbit, "scale:y", 1.0 + float(way.rise), length).set_trans(Tween.TRANS_SINE)
+	breathing.tween_property(rabbit, "scale:y", 1.0, length).set_trans(Tween.TRANS_SINE)
+	if way.has("sway"):
+		var swaying := rabbit.create_tween().set_loops()
+		var tilt := deg_to_rad(float(way.sway))
+		swaying.tween_property(rabbit, "rotation", tilt, length * 2.3).set_trans(Tween.TRANS_SINE)
+		swaying.tween_property(rabbit, "rotation", -tilt, length * 2.3).set_trans(Tween.TRANS_SINE)
+	if way.has("fade"):
+		var fading := rabbit.create_tween().set_loops()
+		fading.tween_property(rabbit, "self_modulate:a", float(way.fade), length * 1.9).set_trans(Tween.TRANS_SINE)
+		fading.tween_property(rabbit, "self_modulate:a", 1.0, length * 1.9).set_trans(Tween.TRANS_SINE)
 
 # What the next little soul is hoping for, and the way there.
 func wish_card() -> void:
@@ -1281,6 +1331,8 @@ func focus_decoration(id: String) -> void:
 # words: nothing is saved, owed or revealed, and nothing waits on the player.
 const AMBIENT_SECONDS := 28.0
 const AMBIENT_PER_VISIT := 3
+const EXCHANGE_CHANCE := 0.6
+const RESEAT_AFTER_MSEC := 180000
 
 func home_life(room: Control) -> void:
 	var greeting := companions.welcome()
@@ -1307,20 +1359,83 @@ func ambient_line(room: Control, ticker: Timer) -> void:
 	if remaining <= 0 or page != "Home" or is_instance_valid(overlay) or room.get_node_or_null("SpeechBubble") != null: return
 	var present: Array = room.get_children().filter(func(node: Node) -> bool: return str(node.name).begins_with("Familiar_"))
 	if present.is_empty(): return
+	var here: Array = present.map(func(node: Node) -> String: return str(node.name).trim_prefix("Familiar_"))
+	# Sometimes two of them have something to say to each other instead.
+	if here.size() > 1 and household.rng.randf() < EXCHANGE_CHANCE:
+		var exchange := household.next_moment(here)
+		if not exchange.is_empty():
+			ticker.set_meta("remaining", remaining - 1)
+			play_exchange(room, exchange, 0)
+			return
 	var friend := present[randi() % present.size()] as Control
 	var line := companions.ambient(str(friend.name).trim_prefix("Familiar_"))
 	if line.is_empty(): return
 	ticker.set_meta("remaining", remaining - 1)
 	speech_bubble(friend, line)
 
+# One line at a time, each after the last has had time to be read. It stops
+# the moment the player taps anyone, opens anything or leaves.
+func play_exchange(room: Control, exchange: Dictionary, index: int) -> void:
+	var line: Dictionary = exchange.lines[index]
+	var speaker := room.get_node_or_null("Familiar_" + str(line.by)) as Control
+	if speaker == null: return
+	var bubble := speech_bubble(speaker, str(line.text))
+	if bubble == null: return
+	if not state.value.settings.reduced_motion: lean(speaker, room, exchange)
+	if index + 1 >= exchange.lines.size(): return
+	# A timer of the bubble's own: if anything replaces the bubble, or the
+	# player leaves, the rest of the exchange goes with it.
+	var pause := Timer.new()
+	pause.one_shot = true
+	pause.wait_time = MoonHousehold.reading_time(str(line.text)) * 0.75
+	pause.timeout.connect(func() -> void:
+		if page == "Home" and not is_instance_valid(overlay): play_exchange(room, exchange, index + 1))
+	bubble.add_child(pause)
+	pause.start()
+
+# A small tilt toward whoever is being spoken to, and back.
+func lean(speaker: Control, room: Control, exchange: Dictionary) -> void:
+	for id in MoonHousehold.speakers(exchange):
+		var other := room.get_node_or_null("Familiar_" + str(id)) as Control
+		if other == null or other == speaker: continue
+		var tilt := deg_to_rad(4.0 if other.position.x > speaker.position.x else -4.0)
+		var leaning := speaker.create_tween()
+		leaning.tween_property(speaker, "rotation", tilt, 0.35).set_trans(Tween.TRANS_SINE)
+		leaning.tween_interval(1.4)
+		leaning.tween_property(speaker, "rotation", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+
+# The player has just done something here: let it be quiet for a while.
+func quiet_now() -> void:
+	var ticker := content.get_node_or_null("Room/AmbientLife") as Timer
+	if ticker != null and ticker.is_inside_tree(): ticker.start()
+
+func treasure_touched(decor_id: String) -> void:
+	var room := content.get_node_or_null("Room") as Control
+	var art := room.get_node_or_null("Placed_" + decor_id) as Control if room != null else null
+	if art == null: return
+	quiet_now()
+	var here: Array = state.value.familiars.filter(func(id: String) -> bool: return room.get_node_or_null("Familiar_" + id) != null)
+	var said := household.about_treasure(decor_id, here)
+	if said.is_empty(): return
+	var speaker: Control = null
+	if not str(said.familiar).is_empty(): speaker = room.get_node_or_null("Familiar_" + str(said.familiar)) as Control
+	status = said.text
+	toast.text = status
+	speech_bubble(speaker if speaker != null else art, said.text)
+	audio.play_cue("tap" if speaker == null else "familiar")
+	if speaker != null: effects.bounce(speaker)
+
 func interact(id: String, rabbit: Control) -> void:
 	var familiar := catalog.find_entry("familiars", id)
+	quiet_now()
 	if tales_view.wants_to_talk(id):
 		audio.play_cue("familiar")
 		effects.bounce(rabbit)
 		tales_view.open(tales.talk_for(id))
 		return
-	var remembered: String = tales_view.afterword(id)
+	# Turning to someone who was just talking carries on from there.
+	var remembered: String = household.follow(id)
+	if remembered.is_empty(): remembered = tales_view.afterword(id)
 	if not remembered.is_empty():
 		status = remembered
 		toast.text = remembered
@@ -1341,9 +1456,9 @@ func interact(id: String, rabbit: Control) -> void:
 
 # The familiar's line, in full, just above them. One at a time; it fades on
 # its own and never blocks a tap.
-func speech_bubble(rabbit: Control, text: String) -> void:
+func speech_bubble(rabbit: Control, text: String) -> Label:
 	var room := rabbit.get_parent() as Control
-	if room == null or text.is_empty(): return
+	if room == null or text.is_empty(): return null
 	var previous := room.get_node_or_null("SpeechBubble")
 	if previous != null:
 		room.remove_child(previous)
@@ -1355,7 +1470,9 @@ func speech_bubble(rabbit: Control, text: String) -> void:
 	var style := MoonUI.style(Color(MoonUI.INK, 0.94), Color("e7a3c0"), 12)
 	style.set_content_margin_all(10)
 	bubble.add_theme_stylebox_override("normal", style)
-	var width := minf(room.size.x - 16.0, 320.0)
+	# As wide as the words need, up to three lines' worth on the narrowest phone.
+	var written := bubble.get_theme_default_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0
+	var width := clampf(written, 120.0, minf(room.size.x - 16.0, 320.0))
 	bubble.custom_minimum_size.x = width
 	bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	room.add_child(bubble)
@@ -1363,12 +1480,25 @@ func speech_bubble(rabbit: Control, text: String) -> void:
 	bubble.reset_size()
 	var above := rabbit.get_meta("rest_position", rabbit.position) as Vector2
 	var x := clampf(above.x + rabbit.size.x * 0.5 - width * 0.5, 8.0, maxf(8.0, room.size.x - width - 8.0))
-	var y := maxf(4.0, above.y - bubble.get_combined_minimum_size().y - 4.0)
+	var tall := bubble.get_combined_minimum_size().y
+	var y := above.y - tall - 4.0
+	# Nothing above a high shelf: say it beneath instead.
+	if y < 4.0: y = maxf(4.0, minf(above.y + rabbit.size.y + 4.0, room.size.y - tall - 4.0))
 	bubble.position = Vector2(x, y)
+	# A small point toward whoever is speaking: with eight friends close
+	# together, a box alone does not say whose words they are.
+	var below := y > above.y
+	var tip := Polygon2D.new()
+	tip.name = "Tail"
+	tip.color = Color("e7a3c0")
+	tip.polygon = PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(0, -9 if below else 9)])
+	tip.position = Vector2(clampf(above.x + rabbit.size.x * 0.5 - x, 18.0, width - 18.0), 0.0 if below else tall)
+	bubble.add_child(tip)
 	var fade := bubble.create_tween()
-	fade.tween_interval(6.0)
+	fade.tween_interval(MoonHousehold.reading_time(text))
 	fade.tween_property(bubble, "modulate:a", 0.0, 0.6)
 	fade.tween_callback(bubble.queue_free)
+	return bubble
 
 func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
 	close_overlay()

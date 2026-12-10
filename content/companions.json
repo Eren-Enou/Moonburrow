@@ -14,12 +14,12 @@
         "Button has tidied the same corner three times. It is, apparently, nearly right.",
         "Button presents you with a button. You did not lose a button. You have one now."
       ],
-      "loves": "Button pats the hearthside treasures as if checking they are still there. They are. Button is very relieved.",
+      "loves": "Button pats the hearthside treasures as if checking they are still there. They are. Button pats them once more, because it was nice.",
       "hint": "Button keeps looking at the floor as if imagining something warm and handmade there.",
       "companion": "Button sits beneath {keeper}'s portrait and straightens it, slightly, with one ear.",
       "lights": {
         "candlelit": "Button approves of candlelight. Everything looks tidier when it flickers.",
-        "lantern_festival": "Button has counted the lanterns twice. All present. Button is very relieved."
+        "lantern_festival": "Button has counted the lanterns twice. All present, and two of them exceptional."
       },
       "explored": "Button says the meadow is fully explored now, and has sorted its leaves accordingly.",
       "treat": {
@@ -37,7 +37,7 @@
         "ruins_story": "Button wants to know whether the names in the stone belonged to tidy people. Button suspects so."
       },
       "friends": {
-        "cinder": "Button has given Cinder the second-best cushion. Cinder has not noticed it is the second-best. Button is relieved.",
+        "cinder": "Button has given Cinder the second-best cushion. Cinder has not noticed. The best one is for guests, and Button has told nobody who is a guest.",
         "velvet": "Button and Velvet disagree about where the velvet cushion belongs. They are sitting on it together while they disagree."
       },
       "welcome": "Button has dusted while you were away. Not because it needed it. Just in case."

@@ -91,6 +91,15 @@ func keeper() -> String:
 
 func screens() -> void:
 	await beginnings()
+	await shot("home_exchange", func() -> void:
+		app.companions.welcomed = true
+		app.show_page("Home")
+		await settle(4)
+		app.play_exchange(app.content.get_node("Room"), app.household.data.moments.filter(func(entry: Dictionary) -> bool: return entry.id == "cushion_count")[0], 0))
+	await shot("home_treasure", func() -> void:
+		app.show_page("Home")
+		await settle(4)
+		app.treasure_touched("star_garland"))
 	for page in ["Home", "Wander", "Forage", "Craft", "Grimoire", "Decor", "Journal", "Collections", "Atelier"]:
 		await shot(page.to_lower(), func() -> void: app.show_page(page))
 	for place in app.wandering.data.locations:

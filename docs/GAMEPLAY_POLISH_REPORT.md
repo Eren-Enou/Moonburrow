@@ -25,3 +25,21 @@ back after a break.
 
 Evidence: `tests/player_experience_test.gd`, and the pictures `new_home`,
 `early_home`, `early_forage`, `early_craft` in `tools/viewport_review.gd`.
+
+## 2. A more inhabited sanctuary
+
+| Before | Now |
+|---|---|
+| Eight fixed seats, the same every visit | The same eight places, shared out differently each visit; a friend often sits beside a treasure they love. Nobody moves while the player only looks at another page |
+| Everyone breathed the same way | Each has a way of keeping still: Cinder slow, Hex quick, Wisp a little see-through. All off with reduced motion |
+| Treasures were scenery | Touch one, and a friend who cares about it answers, or it describes itself |
+| Friends spoke only to the player | 28 small exchanges between two friends, 17 of them about something the player placed, found, chose or finished. At most three unprompted lines or exchanges a visit; one bubble at a time; any tap ends it |
+| Tapping someone mid-thought started an unrelated line | They carry on from what was just said |
+| 3 everyday lines each | 6 each, and 32 things friends notice about the player's choices |
+| A bubble among eight friends did not show who was speaking | It points at them, is only as wide as its words, and stays up long enough to read |
+
+Nothing is saved, scored, needed or said about being away. All new writing is
+provisional, in one file: docs/HOUSEHOLD_AUTHORING.md. Three older Button lines
+that made Button anxious were brought into line with the approved personality.
+
+Evidence: `tests/household_test.gd`; pictures `home_exchange`, `home_treasure`.

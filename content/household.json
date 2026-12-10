@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "provenance": "household-v1 · Claude, Dec 2026 · PROVISIONAL writing, easy to replace: everyday lines, things friends notice, and small exchanges between them. Voices per docs/WORLD_GUIDE.md; Button per docs/tales/BUTTON_A_PLACE_AT_THE_TABLE.md. docs/HOUSEHOLD_AUTHORING.md says how each part is used.",
+  "everyday": {
+    "button": [
+      "“I've two spoons I'd call favourites,” Button says. “I try not to let the others know.”",
+      "Button has folded the tea towels into thirds. Quarters were considered.",
+      "Button has found a jar with no lid and a lid with no jar, and has introduced them."
+    ],
+    "morel": [
+      "Morel offers you a leaf. “It's a starter,” Morel explains.",
+      "“I dug a small hole,” Morel reports. “Then I filled it in. It was a practice hole.”",
+      "Morel is lying on the floor to see what mushrooms see. Mostly, Morel says, it is ankles."
+    ],
+    "hex": [
+      "Hex bows to the wardrobe. The wardrobe, says Hex, is thinking about it.",
+      "“Today I shall be invisible,” says Hex. And then, a moment later: “Can you see me? Don't say.”",
+      "Hex has drawn a magic circle in flour. It is also, Hex concedes, the start of a biscuit."
+    ],
+    "wisp": [
+      "“It's nearly yesterday,” Wisp says, kindly.",
+      "Wisp is listening to the teapot. “It's thinking about rain,” Wisp says.",
+      "Wisp passes you on the left and then, a moment later, on the left again."
+    ],
+    "selene": [
+      "“You may stand there,” Selene says, “if you don't mind being outshone.” She has moved over to make room.",
+      "Selene has written the moon a letter. It is mostly a portrait.",
+      "“I am not posing,” says Selene, not moving at all."
+    ],
+    "cinder": [
+      "“Adequate,” says Cinder, about the day, without looking at it.",
+      "Cinder has been thinking about getting up. Cinder has thought it all the way through, and no.",
+      "“You're standing in the warm bit,” Cinder says. And then: “Stay. You're warm too.”"
+    ],
+    "velvet": [
+      "Velvet enters the room. She was already in the room. It is the principle of the thing.",
+      "“One accessory too many,” Velvet murmurs, adding another, “is exactly enough.”",
+      "Velvet has tied a ribbon around the doorknob. “Now it opens with feeling,” she says."
+    ],
+    "nyx": [
+      "“You're up,” Nyx says. So, it turns out, is Nyx.",
+      "Somebody has straightened the blanket by the door. Nyx is looking the other way.",
+      "Nyx is asleep on the highest shelf. There was no way onto the highest shelf."
+    ]
+  },
+  "notices": [
+    {
+      "familiar": "button",
+      "if": [
+        {
+          "kind": "outfits",
+          "count": 1
+        }
+      ],
+      "text": "“Your Keepers' clothes have a rail of their own now,” Button says. “I've put two good hangers aside, and one exceptional one.”"
+    },
+    {
+      "familiar": "button",
+      "if": [
+        {
+          "kind": "placed",
+          "count": 10
+        }
+      ],
+      "text": "Every nook has something in it. Button has walked the whole way round twice, for the pleasure of arriving."
+    },
+    {
+      "familiar": "button",
+      "if": [
+        {
+          "kind": "placed_collections",
+          "count": 4
+        }
+      ],
+      "text": "“A little from everywhere,” Button says of the room. “It's what I look for in a cupboard, too.”"
+    },
+    {
+      "familiar": "button",
+      "if": [
+        {
+          "kind": "explored",
+          "count": 3
+        }
+      ],
+      "text": "“You've been a long way,” Button says. “I've warmed the cup you like. Tell me the small parts first.”"
+    },
+    {
+      "familiar": "morel",
+      "if": [
+        {
+          "kind": "placed",
+          "collection": "Woodland",
+          "count": 3
+        }
+      ],
+      "text": "“Three woodland things in one room,” Morel says. “That's how forests start.”"
+    },
+    {
+      "familiar": "morel",
+      "if": [
+        {
+          "kind": "project",
+          "id": "grove_at_home"
+        }
+      ],
+      "text": "Morel says the burrow smells properly of moss now. This is the nicest thing Morel has ever said about a burrow."
+    },
+    {
+      "familiar": "morel",
+      "if": [
+        {
+          "kind": "finds",
+          "count": 12
+        }
+      ],
+      "text": "Morel asks to see your pockets after every walk. Purely to admire them."
+    },
+    {
+      "familiar": "morel",
+      "if": [
+        {
+          "kind": "tale",
+          "id": "hex_spell"
+        }
+      ],
+      "text": "Morel watched Hex's spell from behind a cushion. It was, Morel says, a very good cushion."
+    },
+    {
+      "familiar": "hex",
+      "if": [
+        {
+          "kind": "placed",
+          "collection": "Arcane",
+          "count": 3
+        }
+      ],
+      "text": "Hex has declared this an Official Place of Magic. There is a sign. The sign is smoking, but only a little."
+    },
+    {
+      "familiar": "hex",
+      "if": [
+        {
+          "kind": "secrets",
+          "count": 1
+        }
+      ],
+      "text": "“You found something that wasn't there the first time,” Hex says. “That's the best sort of magic. Mine is usually the other way round.”"
+    },
+    {
+      "familiar": "hex",
+      "if": [
+        {
+          "kind": "light",
+          "lights": [
+            "spellspark"
+          ]
+        }
+      ],
+      "text": "“Did you do this light on purpose?” Hex asks, delighted. “I've never managed on purpose.”"
+    },
+    {
+      "familiar": "hex",
+      "if": [
+        {
+          "kind": "looks",
+          "count": 8
+        }
+      ],
+      "text": "Hex has counted your Keepers' looks and found none with enough hat."
+    },
+    {
+      "familiar": "wisp",
+      "if": [
+        {
+          "kind": "placed",
+          "collection": "Dream",
+          "count": 3
+        }
+      ],
+      "text": "Wisp has fallen asleep in mid-air. Everything soft is nearby, so there seemed no reason to come down."
+    },
+    {
+      "familiar": "wisp",
+      "if": [
+        {
+          "kind": "found",
+          "ids": [
+            "water_otherside"
+          ]
+        }
+      ],
+      "text": "“You went through,” Wisp says, and looks at you for rather a long time. “Most people only knock.”"
+    },
+    {
+      "familiar": "wisp",
+      "if": [
+        {
+          "kind": "keepers",
+          "count": 1
+        }
+      ],
+      "text": "Wisp has been reading your sketchbook with the pages closed. Wisp says everyone in it seems kind."
+    },
+    {
+      "familiar": "wisp",
+      "if": [
+        {
+          "kind": "project",
+          "id": "island_memory"
+        }
+      ],
+      "text": "“It's all written down now,” Wisp says of the island. “It can stop humming.” It has not stopped humming."
+    },
+    {
+      "familiar": "selene",
+      "if": [
+        {
+          "kind": "placed",
+          "collection": "Midnight",
+          "count": 3
+        }
+      ],
+      "text": "Three midnight treasures. Selene calls this “a beginning”, which from Selene is a standing ovation."
+    },
+    {
+      "familiar": "selene",
+      "if": [
+        {
+          "kind": "hung",
+          "count": 1
+        }
+      ],
+      "text": "Selene has noticed a portrait in this room that is not of her. She is being very brave about it."
+    },
+    {
+      "familiar": "selene",
+      "if": [
+        {
+          "kind": "lights",
+          "count": 6
+        }
+      ],
+      "text": "Selene has ranked every light you have found. Moonlight came first. She also came first, somehow."
+    },
+    {
+      "familiar": "selene",
+      "if": [
+        {
+          "kind": "project",
+          "id": "celestial_sanctuary"
+        }
+      ],
+      "text": "“You have put the sky indoors,” Selene says. For a moment she forgets to be in front of it."
+    },
+    {
+      "familiar": "cinder",
+      "if": [
+        {
+          "kind": "placed",
+          "category": "lighting",
+          "count": 3
+        }
+      ],
+      "text": "“Three lights,” says Cinder. “Adequate.” Cinder has not moved since."
+    },
+    {
+      "familiar": "cinder",
+      "if": [
+        {
+          "kind": "placed",
+          "category": "cushion",
+          "count": 2
+        }
+      ],
+      "text": "Two soft things within reach. Cinder has stopped making plans."
+    },
+    {
+      "familiar": "cinder",
+      "if": [
+        {
+          "kind": "explored",
+          "count": 5
+        }
+      ],
+      "text": "“Been everywhere, then,” Cinder says. “Good. Sit down.”"
+    },
+    {
+      "familiar": "cinder",
+      "if": [
+        {
+          "kind": "light",
+          "lights": [
+            "supper_lamps"
+          ]
+        }
+      ],
+      "text": "“Lamps are low. Somebody's eaten. Nobody's talking,” Cinder says. “This is the good part.”"
+    },
+    {
+      "familiar": "velvet",
+      "if": [
+        {
+          "kind": "placed",
+          "collection": "Gothic",
+          "count": 3
+        }
+      ],
+      "text": "Lace, candles, velvet. Velvet has stopped in the middle of a sentence to look at the room. She never stops in the middle of a sentence."
+    },
+    {
+      "familiar": "velvet",
+      "if": [
+        {
+          "kind": "wearing",
+          "count": 1
+        }
+      ],
+      "text": "“That Keeper is wearing a whole look,” Velvet breathes. “Head to hem. I may need to sit. Elegantly.”"
+    },
+    {
+      "familiar": "velvet",
+      "if": [
+        {
+          "kind": "outfits",
+          "count": 3
+        }
+      ],
+      "text": "Velvet has been through your outfit rail and put it in order of drama."
+    },
+    {
+      "familiar": "velvet",
+      "if": [
+        {
+          "kind": "tale",
+          "id": "velvet_masquerade"
+        }
+      ],
+      "text": "Velvet keeps a mask beside the door, in case an evening arrives without warning."
+    },
+    {
+      "familiar": "nyx",
+      "if": [
+        {
+          "kind": "explored",
+          "count": 5
+        }
+      ],
+      "text": "“Everywhere,” Nyx says. “I know. I was just behind you.”"
+    },
+    {
+      "familiar": "nyx",
+      "if": [
+        {
+          "kind": "secrets",
+          "count": 2
+        }
+      ],
+      "text": "“You look twice,” Nyx says. From Nyx, this is a speech."
+    },
+    {
+      "familiar": "nyx",
+      "if": [
+        {
+          "kind": "friends",
+          "count": 8
+        }
+      ],
+      "text": "Nyx counts the household every night. Nobody has seen her do it. Everybody sleeps rather well."
+    },
+    {
+      "familiar": "nyx",
+      "if": [
+        {
+          "kind": "companions",
+          "count": 1
+        }
+      ],
+      "text": "“Your portrait has company,” Nyx says. “Good. So do you.”"
+    }
+  ],
+  "moments": [
+    {
+      "id": "cushion_count",
+      "lines": [
+        {
+          "by": "button",
+          "text": "“Four cushions. I counted twice, because it was pleasant.”"
+        },
+        {
+          "by": "cinder",
+          "text": "“Five. I'm on one.”"
+        }
+      ],
+      "follow": {
+        "button": "Button has corrected the count to five, and added a small drawing of Cinder.",
+        "cinder": "“I was asleep for the counting,” Cinder says. “Best way.”"
+      }
+    },
+    {
+      "id": "teaspoon",
+      "lines": [
+        {
+          "by": "hex",
+          "text": "“Watch closely. This teaspoon is about to disappear.”"
+        },
+        {
+          "by": "button",
+          "text": "“It's under your hat. Do mind it, it's one of the particularly good ones.”"
+        }
+      ],
+      "follow": {
+        "hex": "“The hat was part of the spell,” says Hex. There is a second spoon under the hat.",
+        "button": "“I've lent Hex a spoon to practise with,” Button says. “It was getting bored in the drawer.”"
+      }
+    },
+    {
+      "id": "lunchtime",
+      "lines": [
+        {
+          "by": "morel",
+          "text": "“Is it lunchtime?”"
+        },
+        {
+          "by": "wisp",
+          "text": "“It was. It will be again.”"
+        }
+      ],
+      "follow": {
+        "morel": "Morel has decided that this means yes.",
+        "wisp": "“Lunch is mostly a feeling,” Wisp says, and drifts on."
+      }
+    },
+    {
+      "id": "tired_moon",
+      "lines": [
+        {
+          "by": "selene",
+          "text": "“Does the moon look tired to you tonight?”"
+        },
+        {
+          "by": "velvet",
+          "text": "“Darling, the moon looks like someone who dresses in the dark.”"
+        }
+      ],
+      "follow": {
+        "selene": "Selene has told the moon what Velvet said. The moon, she reports, laughed.",
+        "velvet": "“I said it with love,” Velvet says. “I say everything with love, and a little volume.”"
+      }
+    },
+    {
+      "id": "sneaking",
+      "lines": [
+        {
+          "by": "hex",
+          "text": "“This time I shall sneak up on Nyx.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“No.”"
+        }
+      ],
+      "follow": {
+        "hex": "Hex would like to know how long Nyx had been standing there. Nobody can say.",
+        "nyx": "“Since before Hex thought of it,” Nyx says."
+      }
+    },
+    {
+      "id": "truffle",
+      "lines": [
+        {
+          "by": "morel",
+          "text": "“Found a truffle!”"
+        },
+        {
+          "by": "cinder",
+          "text": "“That's my foot.”"
+        }
+      ],
+      "follow": {
+        "morel": "Morel stands by the identification, in principle.",
+        "cinder": "“Easy mistake,” Cinder allows. “It's a good foot.”"
+      }
+    },
+    {
+      "id": "moon_moved",
+      "lines": [
+        {
+          "by": "wisp",
+          "text": "“The moon moved.”"
+        },
+        {
+          "by": "selene",
+          "text": "“It wanted a better look at me.”"
+        }
+      ],
+      "follow": {
+        "wisp": "Wisp waves at the window. After a while Wisp waves again, in case the first one was slow to arrive.",
+        "selene": "Selene has shifted very slightly to the left, so that the moon need not strain."
+      }
+    },
+    {
+      "id": "napkin_swan",
+      "lines": [
+        {
+          "by": "velvet",
+          "text": "“A napkin folded into a swan? Button. The drama.”"
+        },
+        {
+          "by": "button",
+          "text": "“It was only a napkin. It seemed to want to be a swan.”"
+        }
+      ],
+      "follow": {
+        "velvet": "Velvet is wearing the swan.",
+        "button": "Button is folding a second swan, so that the first has somebody to sit beside."
+      }
+    },
+    {
+      "id": "my_spot",
+      "lines": [
+        {
+          "by": "cinder",
+          "text": "“You're in my spot.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“It's dark. How would you know?”"
+        }
+      ],
+      "follow": {
+        "cinder": "“She can stay,” Cinder mutters. “It's warmer with two. Don't repeat that.”",
+        "nyx": "Nyx blinks, once. It will not be repeated."
+      }
+    },
+    {
+      "id": "pockets",
+      "lines": [
+        {
+          "by": "nyx",
+          "text": "“There's a leaf in your fur.”"
+        },
+        {
+          "by": "morel",
+          "text": "“That's lunch.”"
+        }
+      ],
+      "follow": {
+        "nyx": "“There are four leaves,” Nyx says, after a while.",
+        "morel": "Morel offers you lunch. It is a leaf."
+      }
+    },
+    {
+      "id": "doorways",
+      "lines": [
+        {
+          "by": "wisp",
+          "text": "“You don't use doors either.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“I use them last.”"
+        }
+      ],
+      "follow": {
+        "wisp": "Wisp and Nyx are both somewhere else in the room now. Nobody moved.",
+        "nyx": "The door opens a little, then closes. Nyx is already inside."
+      }
+    },
+    {
+      "id": "future_figure",
+      "lines": [
+        {
+          "by": "hex",
+          "text": "“I see a tall, mysterious figure in your future.”"
+        },
+        {
+          "by": "selene",
+          "text": "“That is my reflection. But do go on.”"
+        }
+      ],
+      "follow": {
+        "hex": "Hex has looked again. The figure is now waving, so Hex is counting it.",
+        "selene": "“Remarkably accurate,” Selene says of the crystal ball. “It has excellent taste in subjects.”"
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "crystal_ball"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_label",
+      "lines": [
+        {
+          "by": "morel",
+          "text": "“The little red one says good morning.”"
+        },
+        {
+          "by": "button",
+          "text": "“Then it ought to have a label. I've a very small pen.”"
+        }
+      ],
+      "follow": {
+        "morel": "Morel has read the new label aloud to the mushroom, twice, slowly.",
+        "button": "The very small label says “Good Morning, Red”, in Button's best handwriting."
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "mushroom_terrarium"
+        }
+      ]
+    },
+    {
+      "id": "the_index",
+      "lines": [
+        {
+          "by": "wisp",
+          "text": "“I finished your book. Everybody in it is in alphabetical order.”"
+        },
+        {
+          "by": "hex",
+          "text": "“That's the index.”"
+        }
+      ],
+      "follow": {
+        "wisp": "“It was a lovely index,” Wisp says.",
+        "hex": "Hex has now read the index too. There were more spells in the book than Hex expected."
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "spellbook_stack"
+        }
+      ]
+    },
+    {
+      "id": "shy_star",
+      "lines": [
+        {
+          "by": "selene",
+          "text": "“A whole garland, and not one star has dimmed on my account.”"
+        },
+        {
+          "by": "wisp",
+          "text": "“The little one is shy. It's doing its best.”"
+        }
+      ],
+      "follow": {
+        "selene": "Selene has decided to find the shy star charming.",
+        "wisp": "Wisp is keeping the shy star company. It says very little. They get on."
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "star_garland"
+        }
+      ]
+    },
+    {
+      "id": "good_sort",
+      "lines": [
+        {
+          "by": "cinder",
+          "text": "“New one hasn't moved all day. Good sort.”"
+        },
+        {
+          "by": "button",
+          "text": "“The new one is a plush.”"
+        },
+        {
+          "by": "cinder",
+          "text": "“I know. Good sort.”"
+        }
+      ],
+      "follow": {
+        "cinder": "“Doesn't fidget. Doesn't hum. Never took a cushion,” Cinder says of the rabbit plush.",
+        "button": "Button has set out a very small cup for the rabbit plush. It is only polite."
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "rabbit_plush"
+        }
+      ]
+    },
+    {
+      "id": "empty_mirror",
+      "lines": [
+        {
+          "by": "velvet",
+          "text": "“Nyx, you aren't in the mirror.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“I'm behind you.”"
+        }
+      ],
+      "follow": {
+        "velvet": "“Every entrance,” says Velvet, one paw to her ribbon. “Every single one. I am sick with envy.”",
+        "nyx": "Nyx looks very slightly pleased."
+      },
+      "if": [
+        {
+          "kind": "decor",
+          "id": "crescent_mirror"
+        }
+      ]
+    },
+    {
+      "id": "counting_ears",
+      "lines": [
+        {
+          "by": "button",
+          "text": "“Eight at home. I counted the ears, to be thorough.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“Sixteen.”"
+        }
+      ],
+      "follow": {
+        "button": "“Sixteen ears,” Button says happily. “It divides beautifully.”",
+        "nyx": "“Count again,” Nyx says. “It's nice.”"
+      },
+      "if": [
+        {
+          "kind": "friends",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "secret_patch",
+      "lines": [
+        {
+          "by": "morel",
+          "text": "“The mushroom patch is a secret. I've told everyone.”"
+        },
+        {
+          "by": "hex",
+          "text": "“And I've put a spell on it, so nobody can say where it is.”"
+        },
+        {
+          "by": "morel",
+          "text": "“It's by the big log.”"
+        }
+      ],
+      "follow": {
+        "morel": "“It's a very good spell,” Morel says loyally. “It nearly worked on me.”",
+        "hex": "Hex is adding the words “especially Morel” to the spell."
+      },
+      "if": [
+        {
+          "kind": "found",
+          "ids": [
+            "moss_patch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squeaky_door",
+      "lines": [
+        {
+          "by": "button",
+          "text": "“Somebody has left a door standing in the reeds. I thought I might oil it.”"
+        },
+        {
+          "by": "wisp",
+          "text": "“It likes the squeak.”"
+        }
+      ],
+      "follow": {
+        "button": "Button has left the squeak alone, and sent the door a mat.",
+        "wisp": "“Which side were you on?” Wisp asks, with interest."
+      },
+      "if": [
+        {
+          "kind": "found",
+          "ids": [
+            "water_door"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "last_page",
+      "lines": [
+        {
+          "by": "wisp",
+          "text": "“The last page smelled of candles.”"
+        },
+        {
+          "by": "nyx",
+          "text": "“Good.”"
+        }
+      ],
+      "follow": {
+        "wisp": "Wisp is humming something slow and circular. It goes all the way round.",
+        "nyx": "Nyx has moved the candle a little nearer the window."
+      },
+      "if": [
+        {
+          "kind": "story",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "portrait_notes",
+      "lines": [
+        {
+          "by": "velvet",
+          "text": "“Who lit that portrait? It's wickedly flattering.”"
+        },
+        {
+          "by": "selene",
+          "text": "“The moon did. I gave notes.”"
+        }
+      ],
+      "follow": {
+        "velvet": "Velvet is standing where the portrait can see her good side. Both of them are.",
+        "selene": "“One offers guidance,” says Selene modestly. It is the only thing she has ever done modestly."
+      },
+      "if": [
+        {
+          "kind": "hung",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sketchbook_supper",
+      "lines": [
+        {
+          "by": "hex",
+          "text": "“Do you suppose the Keepers in the sketchbook talk at night?”"
+        },
+        {
+          "by": "morel",
+          "text": "“I left them a snack, to find out.”"
+        }
+      ],
+      "follow": {
+        "hex": "Hex has put an ear to the sketchbook. It was the wrong way up, but it was a very attentive ear.",
+        "morel": "The snack was gone by morning. Morel would rather not say who else was up."
+      },
+      "if": [
+        {
+          "kind": "keepers",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "second_entrance",
+      "lines": [
+        {
+          "by": "velvet",
+          "text": "“Lamps like these, and nobody making an entrance?”"
+        },
+        {
+          "by": "button",
+          "text": "“Come in again. I'll look up.”"
+        }
+      ],
+      "follow": {
+        "velvet": "Velvet has now come in three times. Button looked up every time.",
+        "button": "“She does it very well,” Button says. “The third had a pause in it.”"
+      },
+      "if": [
+        {
+          "kind": "light",
+          "lights": [
+            "supper_lamps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glowing",
+      "lines": [
+        {
+          "by": "cinder",
+          "text": "“Who's glowing?”"
+        },
+        {
+          "by": "wisp",
+          "text": "“Sorry.”"
+        },
+        {
+          "by": "cinder",
+          "text": "“Didn't say stop.”"
+        }
+      ],
+      "follow": {
+        "cinder": "Cinder has turned over to toast the other side.",
+        "wisp": "Wisp is glowing a little more on one side, where Cinder is."
+      },
+      "if": [
+        {
+          "kind": "light",
+          "lights": [
+            "deep_night"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dream_aurora",
+      "lines": [
+        {
+          "by": "hex",
+          "text": "“The aurora? That was me.”"
+        },
+        {
+          "by": "selene",
+          "text": "“You were asleep.”"
+        },
+        {
+          "by": "hex",
+          "text": "“I did it in a dream.”"
+        }
+      ],
+      "follow": {
+        "hex": "Hex is trying to fall asleep on purpose, for practice.",
+        "selene": "“I shall allow it,” Selene says. “The colours do suit me.”"
+      },
+      "if": [
+        {
+          "kind": "light",
+          "lights": [
+            "aurora"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "party_over",
+      "lines": [
+        {
+          "by": "cinder",
+          "text": "“Is the party over?”"
+        },
+        {
+          "by": "velvet",
+          "text": "“Darling, a party is over when I sit down.”"
+        }
+      ],
+      "follow": {
+        "cinder": "“Somebody get her a chair,” says Cinder.",
+        "velvet": "Velvet is leaning, with great style, on the back of a chair."
+      },
+      "if": [
+        {
+          "kind": "tale",
+          "id": "velvet_masquerade"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "lines": [
+        {
+          "by": "button",
+          "text": "“There's still a little glitter in the good saucepan.”"
+        },
+        {
+          "by": "hex",
+          "text": "“That isn't glitter. That's evidence.”"
+        }
+      ],
+      "follow": {
+        "button": "“I've decided it's a glittery saucepan,” Button says. “We were short of one.”",
+        "hex": "Hex has labelled the saucepan PROOF."
+      },
+      "if": [
+        {
+          "kind": "tale",
+          "id": "hex_spell"
+        }
+      ]
+    }
+  ],
+  "manners": {
+    "button": {
+      "breath": 1.7,
+      "rise": 0.025
+    },
+    "morel": {
+      "breath": 1.45,
+      "rise": 0.032
+    },
+    "hex": {
+      "breath": 1.3,
+      "rise": 0.03,
+      "sway": 1.2
+    },
+    "wisp": {
+      "breath": 2.6,
+      "rise": 0.03,
+      "fade": 0.8
+    },
+    "selene": {
+      "breath": 2.2,
+      "rise": 0.022
+    },
+    "cinder": {
+      "breath": 2.9,
+      "rise": 0.035
+    },
+    "velvet": {
+      "breath": 2.0,
+      "rise": 0.024,
+      "sway": 1.4
+    },
+    "nyx": {
+      "breath": 2.4,
+      "rise": 0.015,
+      "fade": 0.86
+    }
+  }
+}
