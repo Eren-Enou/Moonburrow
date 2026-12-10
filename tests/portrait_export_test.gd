@@ -100,6 +100,11 @@ func run() -> void:
 	check(JSON.stringify(app.state.value) == state_before, "The sanctuary's save is untouched")
 	await spoken_checks(app)
 	check(FileAccess.get_file_as_string("res://export_presets.cfg").count("storage=true") == 0, "No storage permission is requested")
+	# And so is closing the game at that very moment. A script error here
+	# fails the whole suite.
+	app.atelier_view.keeper_view.view(app.state.value.atelier.keeper_designs[0].id)
+	await process_frame
+	app.overlay.find_child("KeeperViewPicture", true, false).pressed.emit()
 	app.audio.stop_all()
 	app.queue_free()
 	await create_timer(0.3).timeout

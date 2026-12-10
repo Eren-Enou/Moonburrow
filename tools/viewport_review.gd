@@ -202,6 +202,15 @@ func screens() -> void:
 	view.leave("Home")
 	for index in 7: app.atelier.save_keeper("", "Keeper %d" % (index + 3), "", view.surprised(app.atelier.keepers.default_appearance()))
 	await shot("keeper_library", func() -> void: app.show_page("Atelier"))
+	# Every place in the sketchbook taken, and all of them asked to a party.
+	var few: Array = app.state.value.atelier.keeper_designs.duplicate(true)
+	var active: Dictionary = app.tales.record().active.duplicate(true)
+	for index in range(few.size(), MoonSaveStore.MAX_KEEPERS): app.state.value.atelier.keeper_designs.append(few[index % few.size()].merged({"id": "%032x" % (index + 1)}, true))
+	await shot("keeper_library_full", func() -> void: app.show_page("Atelier"))
+	app.tales.record().active["velvet_masquerade"] = {"stage": "guest", "picks": {}}
+	await shot("tale_guest", func() -> void: app.tales_view.open("velvet_masquerade"))
+	app.tales.record().active = active
+	app.state.value.atelier.keeper_designs = few
 
 # The first minutes and the first friend, on a save that has neither; the
 # lived-in sanctuary is put back afterwards.

@@ -159,8 +159,14 @@ func defer_recovery() -> void:
 func library(parent: Node) -> void:
 	thumbs.forget()
 	if sketch_waiting(): waiting_card(parent)
-	parent.add_child(button("Create a Keeper", "CreateKeeper", open_keeper.bind("")))
 	var records: Array = domain.state.value.atelier.keeper_designs
+	# Said before anybody is drawn, not after.
+	var full := records.size() >= MoonSaveStore.MAX_KEEPERS
+	parent.add_child(button("Create a Keeper", "CreateKeeper", open_keeper.bind(""), not full))
+	if full:
+		var note := MoonUI.label("The sketchbook holds %d Keepers, and every place is taken. Let one go to draw someone new, or keep another look for somebody already here." % MoonSaveStore.MAX_KEEPERS, 17, Color("bfb0cc"))
+		note.name = "SketchbookFull"
+		parent.add_child(note)
 	if records.is_empty():
 		parent.add_child(MoonUI.label("Draw yourself, a friend or someone entirely new. Hair, faces, fashion and fantasy pieces are all free to try, as often as you like."))
 	else:
@@ -352,6 +358,7 @@ func save_picture(record: Dictionary, box: Node) -> void:
 	if keep.disabled: return
 	keep.disabled = true
 	var picture: Image = await MoonPortraitExport.render(app, record.appearance)
+	if not is_instance_valid(app): return
 	var outcome := MoonPortraitExport.write(picture, MoonPortraitExport.file_name(str(record.get("name", "")), Time.get_datetime_dict_from_system()))
 	if not is_instance_valid(box) or not is_instance_valid(keep): return
 	var saved: Label = box.get_node("KeeperViewSaved")
@@ -361,7 +368,8 @@ func save_picture(record: Dictionary, box: Node) -> void:
 	keep.disabled = outcome.ok
 	# The line lands below the button, often past the screen's edge: bring it
 	# into view once the dialog has made room, or the tap seems to do nothing.
-	for pass_index in 2: await app.get_tree().process_frame
+	var tree: SceneTree = app.get_tree()
+	for pass_index in 2: await tree.process_frame
 	if not is_instance_valid(saved): return
 	var scroller := box.get_parent() as ScrollContainer
 	if scroller != null: scroller.ensure_control_visible(saved)

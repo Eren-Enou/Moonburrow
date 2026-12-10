@@ -39,7 +39,10 @@ static func render(host: Node, appearance: Dictionary) -> Image:
 	portrait.set_appearance(appearance)
 	frame.add_child(portrait)
 	host.add_child(frame)
-	for pass_index in 3: await host.get_tree().process_frame
+	# The game may be closed while the picture is drawn; then there is none.
+	var tree := host.get_tree()
+	for pass_index in 3: await tree.process_frame
+	if not is_instance_valid(frame): return null
 	var picture: Image = null
 	if DisplayServer.get_name() != "headless": picture = frame.get_texture().get_image()
 	frame.queue_free()

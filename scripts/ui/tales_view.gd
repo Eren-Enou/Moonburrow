@@ -536,11 +536,16 @@ func cast(id: String) -> void:
 			app.go_to("Atelier", ""), "TaleGo_" + id)
 		pass_button(box, item, current)
 		return
+	# Only the portraits on the screen are drawn, however many Keepers there are.
+	var shelf: MoonKeeperShelf = app.sketchbook_view.shelf_in(box)
 	for keeper in keepers:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		box.add_child(row)
-		row.add_child(app.atelier_view.keeper_view.portrait(keeper.appearance, 132, "TaleCastPortrait_" + str(keeper.id)))
+		var place := Control.new()
+		place.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(place)
+		shelf.add(place, 132, app.atelier_view.keeper_view.portrait.bind(keeper.appearance, 132, "TaleCastPortrait_" + str(keeper.id)))
 		var side := VBoxContainer.new()
 		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		side.alignment = BoxContainer.ALIGNMENT_CENTER

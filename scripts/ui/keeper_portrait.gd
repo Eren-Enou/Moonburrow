@@ -39,7 +39,9 @@ static func large_copy(path: String) -> String:
 func enlargement(texture: Texture2D) -> float:
 	if texture == null or texture.get_height() == 0: return 0.0
 	var units := canvas.size.y * absf(canvas.get_global_transform().get_scale().y) if is_inside_tree() else canvas.size.y
-	var pixels := absf(get_viewport().get_screen_transform().get_scale().y) if is_inside_tree() else 1.0
+	# A picture being saved is drawn at its own size, away from the screen.
+	var on_screen := is_inside_tree() and not get_viewport() is SubViewport
+	var pixels := absf(get_viewport().get_screen_transform().get_scale().y) if on_screen else 1.0
 	return units * pixels / texture.get_height()
 
 func sharpen() -> void:
