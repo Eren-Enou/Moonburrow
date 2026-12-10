@@ -108,7 +108,8 @@ The developer's /goal is to turn the systems into a connected, replayable creati
   - [x] Codex's B3h candidate checked read only; not integrated (ART_COORDINATION.md).
   - [ ] Keeper portrait export: built and host-tested; **kept only if the phone check passes**.
   - [ ] Phone verification and the presentation review at real size (playtest 33, then 35; layouts already measured on the host; the phone was unreachable; steps in AGENT_HANDOFF.md).
-- [ ] **Primary visual target: Samsung Galaxy S26 Ultra** (confirmed Dec 9; the Moto G stays the compatibility and performance target). Reviewed on the host, nothing changed yet; six recommended adjustments await the developer: S26_ULTRA_REVIEW.md.
+- [ ] **Primary visual target: Samsung Galaxy S26 Ultra** (confirmed Dec 9; the Moto G stays the compatibility and performance target). Reviewed on the host; the six adjustments were approved and made (`07d0091`, Playtest 36): S26_ULTRA_REVIEW.md. Not yet seen on either phone.
+- [ ] **Button's table art** (ChatGPT makes it): questionnaire answered in docs/tales/BUTTON_ART_ANSWERS.md; waiting for a flattened composition for the developer to approve, then layers.
 - [ ] **Next:**
   - a human playtest with playtest 35, once the phone checks pass (PLAYTEST_GUIDE.md; until then, 32);
   - the portable signing backup (developer);

@@ -1,6 +1,19 @@
 # Agent handoff — Moonburrow
 
-## Adventure readiness checkpoint — December 9, 2026 (latest)
+## S26 Ultra adjustments and Button art answers — December 9, 2026, evening (latest)
+
+**Branch** feat/keepers-atelier, pushed. `07d0091`: the six approved adjustments (S26_ULTRA_REVIEW.md, "What was done"). The full `run_checks.ps1` passed with them (new: screen_fit_test, 22). **Playtest 36** is built from it, not installed. It replaces 35 in the phone list below, with three more checks:
+- the top of pages and dialogs against the Moto G's own camera hole (its reported inset is unknown to us; the previews assume 64 pixels);
+- process memory at Home, on the board and in each place, against the earlier 235–265 MiB;
+- the keyboard while naming a Keeper: some phones report it as part of the safe area, and the code ignores anything over 12% of a side.
+
+**Button's table art:** BUTTON_ART_ANSWERS.md answers the developer's questionnaire for ChatGPT, who will make the art. A reference pack was made at `.tools/button-art-pack.zip` (not in Git). **Wait for an approved flattened composition before any layer work; do not change the tale.** Reported but not changed: the Supper lamps glow leans orange; "Give a Ember Truffle".
+
+**When painted Keepers are approved:** run `tools/make_large_keeper_layers.py` in the swap (KEEPER_ART_INTEGRATION.md §5–6).
+
+**Careful:** `tools/update_asset_manifest.py` rewrites ASSET_MANIFEST.md at once, whatever its arguments, and drops the sections written by hand. Restore them if you run it.
+
+## Adventure readiness checkpoint — December 9, 2026
 
 **Branch** feat/keepers-atelier, all pushed:
 - 0eebdc0: a Familiar Tale can bring a Keeper and remember them (Velvet is the technical reference; TALE_KEEPER_MEMORY.md);
@@ -20,11 +33,11 @@ The full `run_checks.ps1` passed at cc55915's content. New tests: tale_keeper_te
 4. Hex's practice cauldron; Velvet's guest portrait; the finds' icons and the three places ("On the phone" in ART_REVIEW_WANDERINGS.md).
 5. Screenshots of the table for the art workspace: `docs/art-review/button-table-phone-*.png` (BUTTON_ART_SPEC.md names them; they do not exist yet).
 
-**New primary visual target: Samsung Galaxy S26 Ultra** (1440×3120). S26_ULTRA_REVIEW.md has the findings and six recommendations, **none applied; wait for the developer's go-ahead**. Preview any phone's shape with `tools/viewport_review.py` (real rendering on a hidden desktop, no visible window; needs to run outside the command sandbox). Do not hardcode screen sizes in the game.
+**New primary visual target: Samsung Galaxy S26 Ultra** (1440×3120). S26_ULTRA_REVIEW.md has the findings and the six adjustments, since applied (above). Preview any phone's shape with `tools/viewport_review.py` (real rendering on a hidden desktop, no visible window; needs to run outside the command sandbox). Do not hardcode screen sizes in the game.
 
 **Art branch** (`bc04989`, B3h cosmetics): complete as a *review package*, not a drop-in, and waiting for the developer's cosmetic approval. The makeup library fits the live contract (ART_COORDINATION.md). The 12 missing IDs remain. Nothing was integrated.
 
-**Open, needing the developer:** the six table-art decisions (BUTTON_ART_SPEC.md §9); Button's added interface words (BUTTON_IMPLEMENTATION_NOTES.md); Cinder's optional treat and the five narratives (ADVENTURE_READINESS.md; by about December 16 for the freeze); B3h cosmetic approval; the 12 IDs; approval of the Wanderings paintings; the portable signing backup; a human playtest.
+**Open, needing the developer:** the eight table-art decisions (BUTTON_ART_ANSWERS.md §11); Button's added interface words (BUTTON_IMPLEMENTATION_NOTES.md); Cinder's optional treat and the five narratives (ADVENTURE_READINESS.md; by about December 16 for the freeze); B3h cosmetic approval; the 12 IDs; approval of the Wanderings paintings; the portable signing backup; a human playtest.
 
 ## Keeper gallery and Wanderings art checkpoint — December 9, 2026
 

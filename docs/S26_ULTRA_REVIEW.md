@@ -2,7 +2,22 @@
 
 The developer confirmed the **primary visual target**: Samsung Galaxy S26 Ultra (SM-S948U), 6.9-inch AMOLED, 1440×3120, 19.5:9, up to 120 Hz. The **Moto G stays the compatibility and performance target**.
 
-This is a report. Nothing in the game has been changed. Each recommendation below waits for the developer's go-ahead.
+**Update, same evening: the developer approved the six recommendations and they are in** (`07d0091`, Playtest 36). What changed and what it measured is in the next section; the report after it is as first written. Nothing has run on a real S26 Ultra, and the Moto G has not seen this build.
+
+## What was done
+
+| # | Change | Result in the preview |
+|---|---|---|
+| 1 | Pages and dialogs keep clear of the safe area the phone reports (`scripts/ui/safe_area.gd`), read again every second in case it changes | Titles sit below an assumed cutout of 130 pixels. No cutout, no change. The real size and the real phone's answer are unconfirmed |
+| 2 | Larger layer copies for painted Keeper packs, used only where a portrait is drawn large (KEEPER_ART_INTEGRATION.md §5) | Tried on the v3 pilot art in a throwaway copy: 2.8× enlargement becomes 1.4×, visibly sharper. **The live Keepers look as before** until painted art is approved and brought in |
+| 3 | The six place paintings in use import at their own size | 1.1× for four of them, 1.3× Ruins, and 2.2× for the dimmed forest behind the board (was 3.1×). About 2–3 MiB more each |
+| 4 | The sanctuary gets the height a tall screen has to spare, up to the full width | A quarter larger on both phones; unchanged at 16:9. With the assumed cutout, and the Journal button showing, the lowest strip of floor on the S26 Ultra is a short scroll away |
+| 5 | Button's table at 1280 × 800 in the game | Specification updated; the placeholders already import at that size (0.8×) |
+| 6 | Navigation icons import larger; the scrollbar is slim, lilac and stands clear of the buttons | Icons 0.95×; no side effects at the Moto G's size |
+
+The app file grew from 75.3 to 80.1 MB. **Still to measure on the Moto G:** memory with the larger paintings.
+
+This is the report as first written, before the changes.
 
 ## How it was reviewed
 

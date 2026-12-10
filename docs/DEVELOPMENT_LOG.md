@@ -1,5 +1,12 @@
 # Development log
 
+## December 9, 2026 — S26 Ultra adjustments; answers for Button's table art
+
+- **Six adjustments** (`07d0091`), all from what the phone reports or the window's own size; no device is named in the game. Results: S26_ULTRA_REVIEW.md.
+- **Larger Keeper layers** load in the background and swap in together, so a face is never half sharp. Closing early still collects them, or the loader would keep about 70 MiB. The pack check refuses partial or differing copies.
+- **Headless runs report a 0×0 window** from the display server; the safe area now uses the root window's size, which is right in both.
+- **Button's art questionnaire** answered (BUTTON_ART_ANSWERS.md). `viewport_review.py` can now play the whole tale through and picture each step.
+
 ## December 9, 2026 — S26 Ultra named the primary visual target
 
 - **`tools/viewport_review.py`**: the real app drawn at a phone's pixel size, in a window on a hidden Windows desktop; 21 screens plus measurements. The first version drew into a SubViewport, which softened panel borders and put a dark stripe through round markers. Comparing with a real Moto G capture exposed it; a real window matches the phone.
