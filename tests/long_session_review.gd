@@ -8,6 +8,8 @@ extends SceneTree
 
 const SAVE := "user://long-session.json"
 const ROUNDS := 5
+var held_count := 0
+var held_size := 0.0
 var checks := 0
 var failures := 0
 var app: Control
@@ -44,9 +46,13 @@ func counts() -> Dictionary:
 
 func evening(round: int) -> void:
 	for page in ["Home", "Forage", "Craft", "Grimoire", "Decor", "Wander", "Journal", "Atelier"]: await timed("page " + page, app.show_page.bind(page))
+	held_count = MoonUI.kept.size()
+	held_size = 0.0
+	for path in MoonUI.kept: held_size = held_size + MoonUI.kept[path].get_width() * MoonUI.kept[path].get_height() * 4 / 1048576.0
 	var view: MoonKeeperView = app.atelier_view.keeper_view
 	var keepers: Array = app.state.value.atelier.keeper_designs
 	await timed("open a Keeper", view.open_keeper.bind(str(keepers[round % keepers.size()].id)))
+	check(MoonUI.kept.is_empty(), "The editor holds no friend or treasure")
 	var palette: Array = app.atelier.keepers.data.palettes.values()
 	for index in 60: await timed("choose a colour", view.choose_color.bind("hair_primary" if index % 2 else "cloth_primary", palette[(index * 7 + round) % palette.size()]))
 	var parts: Array = app.atelier.keepers.data.parts.filter(func(part: Dictionary) -> bool: return part.starter)
@@ -126,10 +132,8 @@ func run() -> void:
 	# larger steps; a loop of plain empty Controls shows the same. Anything the
 	# game kept would be far more than that.
 	check(last.kib - warm.kib < 6 * 1024, "Memory settles: %d KiB then %d KiB" % [warm.kib, last.kib])
-	var held := 0.0
-	for path in MoonUI.kept: held += MoonUI.kept[path].get_width() * MoonUI.kept[path].get_height() * 4 / 1048576.0
-	check(MoonUI.kept.size() >= 30 and held < 40.0, "The pictures held between pages stay few: %d, %.0f MB" % [MoonUI.kept.size(), held])
-	print("  %d pictures held between pages, %.0f MB" % [MoonUI.kept.size(), held])
+	check(held_count >= 30 and held_size < 40.0, "The pictures held between pages stay few: %d, %.0f MB" % [held_count, held_size])
+	print("  %d pictures held between pages, %.0f MB" % [held_count, held_size])
 	print("  %d actions. Time each holds the game here (middle / worst, ms):" % taps)
 	for label in times:
 		var list: Array = times[label]
