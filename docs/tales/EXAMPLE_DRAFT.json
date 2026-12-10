@@ -1,0 +1,27 @@
+{
+  "_about": "A pattern to copy, not a story. Review it with: python tools/tale_preview.py open example --draft docs/tales/EXAMPLE_DRAFT.json",
+  "tales": [
+    {
+      "id": "example", "familiar": "button", "name": "A Pattern to Copy", "status": "example only; never ships",
+      "offer": "Button has a question.",
+      "requires": [{"kind": "familiar", "id": "button"}],
+      "opening": ["The first line says where we are."],
+      "accept": "Listen",
+      "stages": [
+        {"id": "talk", "type": "conversation", "title": "A conversation", "hint": "Tap Button at Home, or carry on here.", "beats": [
+          {"lines": ["A beat is a few lines, then a tap."], "picture": "res://assets/tales/example/not_painted_yet.png"},
+          {"id": "which", "ask": "A question?", "options": [
+            {"id": "one", "text": "One answer", "reply": "A reply of its own.", "word": "the first way", "remember": "You answered the first way."},
+            {"id": "two", "text": "Another answer", "reply": ["Another reply.", {"text": "Morel has an opinion.", "if": {"home": "morel"}}], "word": "the second way", "remember": "You answered the second way."}
+          ]}
+        ]},
+        {"id": "goodbye", "type": "conversation", "title": "Afterwards", "hint": "Tap Button at Home, or carry on here.", "beats": [
+          {"lines": ["It went {choice:which}."]}
+        ]}
+      ],
+      "ending": ["Every tale ends with a line that is always said."],
+      "reward": {"note": "example_note_not_written_yet"}
+    }
+  ],
+  "scenes": []
+}

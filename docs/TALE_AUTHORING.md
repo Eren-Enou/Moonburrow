@@ -15,6 +15,25 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 - Each tale should, in time, have one **distinctive interactive moment**: Button's is setting the table. How much mechanism each tale gets is decided tale by tale with the developer.
 - Everything stays optional and comfortable. Nothing expires, nothing is timed, nothing is lost by stopping.
 
+## Previewing a tale (start here when reviewing)
+
+Nothing has to be played first. All of this runs on the PC, in a throwaway save, and none of it is in the game a player gets.
+
+| Command | What it gives |
+|---|---|
+| `python tools/tale_preview.py list` | Every tale, its parts, its questions and the ids of their answers |
+| `python tools/tale_preview.py open [TALE]` | **The writer's desk**: a window with the real app. Choose a tale, begin at any part, change who lives here and which tales have been told, look at the memory and at every arrangement |
+| `python tools/tale_preview.py script TALE --out FILE.md` | The whole tale on paper: every line with its condition in words, every answer and its reply. The best way to proofread |
+| `python tools/tale_preview.py read TALE` | One telling, start to end. `--answers treat=dreamcap_tea`, `--home alone` or `--home button,hex`, `--done hex_spell`, `--stage the_table` |
+| `python tools/tale_preview.py report [TALE]` | What a machine can find: unreachable parts and lines, answers without replies, callbacks with nothing to say, friends mentioned who may be away, missing or placeholder art, rewards given twice, parts that cannot be finished alone, long passages, errands without directions |
+| `python tools/tale_preview.py shots [TALE]` | A picture of every part, every answer, the memory and every arrangement, at phone size (`--phone moto-g`, `s26-ultra`…), with no window shown. The same names every time, so two versions can be laid side by side |
+
+**A tale that is not in the game yet:** put it in a file of its own, `{"tales": [...], "scenes": [...]}`, and add `--draft FILE.json` to any command. Rewards and pictures that do not exist yet get a stand-in, and the command says which are still to make. [docs/tales/EXAMPLE_DRAFT.json](tales/EXAMPLE_DRAFT.json) is a pattern to copy. A draft with the id of a tale in the game takes its place for that run only, which is how to compare a rewrite.
+
+Agents put the command behind `python tools/agent_session.py run --agent NAME -- ` as usual, and use `shots`, never `open` (no visible windows).
+
+`report` has three levels. **ERROR** would break the story for a player; the full test run fails on it (`tests/tale_lint_test.gd`). **look at** may be right as it is. **note** is a fact. It cannot tell whether a story is good, kind or in character; only reading can.
+
 ## Where players meet tales
 
 - **Moon Journal page**, section "Familiar Tales", above the projects. One card per tale: begun, ready to begin, or finished. A finished card has **Remember it**.
