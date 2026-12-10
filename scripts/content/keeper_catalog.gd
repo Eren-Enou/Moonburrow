@@ -35,9 +35,10 @@ func cosmetic_style(kind: String, id: String) -> Dictionary:
 func cosmetic_art(kind: String, style: Dictionary, appearance: Dictionary) -> String:
 	if style.is_empty(): return ""
 	var parts: Dictionary = appearance.get("parts", {})
-	if style.has("masks"): return str(style.masks.get(parts.get("mouth", ""), ""))
-	if style.has("eyes") and parts.get("eyes", "") not in style.eyes: return ""
-	return str(style.get("art_by_eyes", {}).get(parts.get("eyes", ""), style.get("art", "")))
+	var eyes := drawn(str(parts.get("eyes", "")))
+	if style.has("masks"): return str(style.masks.get(drawn(str(parts.get("mouth", ""))), ""))
+	if style.has("eyes") and eyes not in style.eyes: return ""
+	return str(style.get("art_by_eyes", {}).get(eyes, style.get("art", "")))
 
 func valid_cosmetics(value: Variant) -> bool:
 	if not value is Dictionary or value.size() > COSMETIC_KINDS.size(): return false
@@ -54,6 +55,57 @@ func entry(section: String, id: String) -> Dictionary:
 	for item in data.get(section, []):
 		if item.id == id: return item
 	return {}
+
+# A retired piece keeps its ID, so every save that names it still loads, but
+# it is no longer offered. `retired_to` says what is drawn instead: another
+# piece of the same slot, or "" for nothing. Which pieces may be retired is the
+# developer's decision (MoonKeeperPackCheck.APPROVED_RETIREMENTS).
+func drawn(id: String) -> String:
+	return str(entry("parts", id).get("retired_to", id))
+
+func offered(part: Dictionary, base_id: String) -> bool:
+	return not part.has("retired_to") and base_id in part.compatible_bases
+
+func offered_parts(slot: String, base_id: String) -> Array:
+	return data.parts.filter(func(part: Dictionary) -> bool: return part.slot == slot and offered(part, base_id))
+
+# The same Keeper with another face shape. A piece the new shape cannot wear is
+# taken off, or replaced by the first free one where a Keeper must have one.
+func reshaped(appearance: Dictionary, base_id: String) -> Dictionary:
+	var result: Dictionary = appearance.duplicate(true)
+	if entry("bases", base_id).is_empty(): return result
+	result.base = base_id
+	for slot in appearance.parts:
+		if base_id in entry("parts", appearance.parts[slot]).get("compatible_bases", []): continue
+		result.parts.erase(slot)
+		if not data.slots[slot].required: continue
+		for part in offered_parts(slot, base_id):
+			if part.starter:
+				result.parts[slot] = part.id
+				break
+	return result
+
+# Optional proportions: the same eyes, nose or mouth drawn at several sizes.
+# A family lists one feature's sizes; a missing size uses the nearest smaller.
+func resized(appearance: Dictionary, size_id: String) -> Dictionary:
+	var result: Dictionary = appearance.duplicate(true)
+	var ids: Array = data.get("proportions", {}).get("sizes", []).map(func(size: Dictionary) -> String: return size.id)
+	for slot in appearance.parts:
+		for family in data.get("proportions", {}).get("families", []):
+			if drawn(appearance.parts[slot]) not in family.values(): continue
+			for index in range(ids.find(size_id), -1, -1):
+				if not family.has(ids[index]): continue
+				if appearance.base in entry("parts", family[ids[index]]).compatible_bases: result.parts[slot] = family[ids[index]]
+				break
+	return result
+
+# The sizes that make a visible difference on this Keeper: [{id, name, parts}].
+func sizes_for(appearance: Dictionary) -> Array:
+	var found: Array = []
+	for size in data.get("proportions", {}).get("sizes", []):
+		var parts: Dictionary = resized(appearance, size.id).parts
+		if not found.any(func(other: Dictionary) -> bool: return other.parts == parts): found.append({"id": size.id, "name": size.name, "parts": parts})
+	return found if found.size() > 1 else []
 
 func default_appearance() -> Dictionary:
 	return data.default_appearance.duplicate(true)
@@ -91,22 +143,29 @@ func valid_appearance(value: Variant, entitlements: Array, preview: bool = false
 
 func layers(appearance: Dictionary) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for contribution in entry("bases", appearance.base).layers: result.append(contribution.duplicate(true))
-	for id in appearance.parts.values():
-		for contribution in entry("parts", id).layers: result.append(contribution.duplicate(true))
+	for contribution in entry("bases", appearance.base).layers: result.append(contribution.merged({"slot": "base"}))
+	# In the catalogue's slot order, never the order the player chose in.
+	for slot in data.slots:
+		if not appearance.parts.has(slot): continue
+		for contribution in entry("parts", drawn(appearance.parts[slot])).get("layers", []): result.append(contribution.merged({"slot": slot}))
 	# Makeup sits above the feature it decorates (orders from the catalogue);
 	# zero amount draws nothing, so the legacy face is exact.
 	var worn: Dictionary = appearance.get("cosmetics", {})
-	for kind in worn:
+	for kind in COSMETIC_KINDS:
+		if not worn.has(kind): continue
 		var definition: Dictionary = data.get("cosmetics", {}).get(kind, {})
 		var art := cosmetic_art(kind, cosmetic_style(kind, worn[kind].style), appearance)
 		if art.is_empty() or float(worn[kind].amount) <= 0.0: continue
-		result.append({"art": art, "order": definition.order, "channel": "", "hair_pattern": false, "cosmetic": kind, "color": worn[kind].color.duplicate(), "amount": float(worn[kind].amount), "tint": definition.get("tint", "ramp")})
-	for contribution in result:
+		result.append({"art": art, "slot": "makeup", "order": definition.order, "channel": "", "hair_pattern": false, "cosmetic": kind, "color": worn[kind].color.duplicate(), "amount": float(worn[kind].amount), "tint": definition.get("tint", "ramp")})
+	for index in result.size():
+		var contribution: Dictionary = result[index]
+		contribution.place = index
 		# A future validated anatomy variant can override a contribution's
 		# placement in the stack through data, without combination code.
 		contribution.order = contribution.get("order_by_base", {}).get(appearance.base, contribution.order)
-	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
+	# sort_custom may reorder equals, so equal orders fall back to `place`: the
+	# same Keeper is always drawn the same way.
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.place < b.place if a.order == b.order else a.order < b.order)
 	return result
 
 func validate_cosmetics() -> PackedStringArray:
@@ -172,8 +231,53 @@ func validate_dye_masks(owner: String, contribution: Dictionary) -> PackedString
 		elif not FileAccess.file_exists(path): errors.append("Missing dye mask: " + str(path))
 	return errors
 
-func validate() -> PackedStringArray:
+func validate_retired() -> PackedStringArray:
 	var errors := PackedStringArray()
+	for part in data.parts:
+		if not part.has("retired_to"):
+			if part.layers.is_empty(): errors.append("Keeper piece draws nothing: " + part.id)
+			continue
+		if not part.retired_to is String:
+			errors.append("retired_to must be an ID or empty: " + part.id)
+			continue
+		if not part.layers.is_empty(): errors.append("A retired piece has no layers of its own: " + part.id)
+		if part.id in data.default_appearance.parts.values(): errors.append("The free Keeper wears a retired piece: " + part.id)
+		if part.retired_to == "":
+			if data.slots.get(part.slot, {}).get("required", false): errors.append("A retired piece needs a replacement in a required slot: " + part.id)
+			continue
+		var other := entry("parts", part.retired_to)
+		if other.is_empty() or other.slot != part.slot or other.has("retired_to"): errors.append("A retired piece needs a current one of its slot: %s/%s" % [part.id, part.retired_to])
+		else:
+			for base_id in part.compatible_bases:
+				if base_id not in other.compatible_bases: errors.append("A retired piece's replacement does not fit %s: %s" % [base_id, part.id])
+	return errors
+
+func validate_proportions() -> PackedStringArray:
+	var errors := PackedStringArray()
+	var defined: Variant = data.get("proportions", {})
+	if not defined is Dictionary: return PackedStringArray(["Proportions must be an object of sizes and families"])
+	var ids: Array = []
+	for size in defined.get("sizes", []):
+		if str(size.get("id", "")).is_empty() or size.id in ids or str(size.get("name", "")).is_empty(): errors.append("Each proportion needs its own id and a name")
+		ids.append(size.get("id", ""))
+	var used: Array = []
+	for family in defined.get("families", []):
+		var slot := ""
+		for size_id in family:
+			var part := entry("parts", str(family[size_id]))
+			if size_id not in ids: errors.append("Unknown proportion: " + str(size_id))
+			if part.is_empty() or part.has("retired_to"):
+				errors.append("Proportion of an unknown or retired piece: " + str(family[size_id]))
+				continue
+			if part.id in used: errors.append("A piece belongs to one proportion family: " + part.id)
+			used.append(part.id)
+			if not slot.is_empty() and part.slot != slot: errors.append("A proportion family mixes slots: " + part.id)
+			slot = part.slot
+	return errors
+
+func validate() -> PackedStringArray:
+	var errors := validate_retired()
+	errors.append_array(validate_proportions())
 	for section in ["bases", "parts"]:
 		var seen: Array = []
 		for item in data[section]:

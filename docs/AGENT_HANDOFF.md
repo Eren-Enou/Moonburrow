@@ -1,8 +1,20 @@
 # Agent handoff — Moonburrow
 
-## Atelier integration audit — December 9, 2026, night (latest)
+## Atelier editor prepared; package brief with Codex — December 9, 2026, late (latest)
 
-**Audit only; nothing integrated.** ATELIER_INTEGRATION_AUDIT.md compares the live Atelier (Pilot v1) with the art branch at B3j (`47359be`) and proposes milestones. **Do not merge, replace the catalogue, change saves or start integration until the developer has answered its section 6.**
+**Decided:** the developer approved all eight audit recommendations (DECISIONS.md).
+
+**Waiting on Codex:** CODEX_ATELIER_PACKAGE_BRIEF.md, by about December 14. Nothing painted is in this branch, and `content/keeper_portraits.json` is unchanged.
+
+**Done here (milestone 2):** picture choices, one facial feature at a time, closer preview, face-shape and proportion pickers, a better "Surprise me", retired pieces, stable drawing order, and C9 at imported size. New test: `keeper_editor_test` (56). The full `run_checks.ps1` passed. Fields: KEEPER_ART_INTEGRATION.md §7a.
+
+**Evidence:** a trial package in the brief's format (old versions of the five unpainted pieces) passed all ten acceptance checks in a throwaway copy: 32.0 MiB for the worst look, five test saves. Reviewed on a hidden desktop at Moto G and S26 Ultra sizes. **The new editor has not been on a phone.** Check there: how fast the pictures fill in, memory in the Hair tab, and scrolling over the pictures.
+
+**Next, when the package arrives (milestone 3):** KEEPER_ART_INTEGRATION.md §8, playtest app only. The live switch needs separate approval.
+
+## Atelier integration audit — December 9, 2026, night
+
+**Audit only; nothing integrated.** ATELIER_INTEGRATION_AUDIT.md compares the live Atelier (Pilot v1) with the art branch at B3j (`47359be`) and proposes milestones. Its section 6 is now answered (above).
 
 - No app code, catalogue or save changed. The art worktree was only read.
 - Phone: Playtest 38 was opened on Established for screenshots; the editor was cancelled without saving and the app stopped.

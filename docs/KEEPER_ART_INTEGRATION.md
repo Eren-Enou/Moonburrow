@@ -74,6 +74,22 @@ Discrepancies to resolve before a swap (none changes Codex's branch):
 3. **Draw order.** B3f puts front glasses, earrings and necklace at 95, under front hair at 100. **Reconciled Dec 9:** the pipeline doc now requires only a numeric order and treats its bands as a convention.
 4. **Validation hardened.** The catalogue now refuses a layer without `art`, `channel` or `hair_pattern` (the portrait reads all three), and a hair-pattern layer without a colour channel.
 
+## 7a. Optional catalogue fields for the painted package (Dec 9)
+
+All are optional; the live catalogue uses none. `validate()` checks them and `tests/keeper_editor_test.gd` covers them.
+
+| Field | Where | Meaning |
+|---|---|---|
+| `retired_to` | part | The ID stays so saves load, but the piece is not offered. `""` draws nothing; an ID draws that piece. `layers` must be empty. Only the developer's approved list passes C2 (`MoonKeeperPackCheck.APPROVED_RETIREMENTS`) |
+| `whole_hairstyle` | `rear_hair` part | Paints its own front hair; "Surprise me" adds no side locks or fringe |
+| `proportions` | top level | `sizes` and `families`: the same feature drawn at several sizes |
+| `facial_shading` | slot | Optional shading, shown as "Shading" in the Face tab |
+| `name` | base | Shown in the face-shape picker, which appears with two or more bases |
+
+Layers with equal orders are drawn in the catalogue's slot order, never in the order the player chose them.
+
+**C10 does not notice old stand-ins.** A playtest may still use Pilot v1 files for pieces not painted yet. The live switch may not: exclude `assets/keepers/pilot-v1/*` first, which makes C10 fail if anything still uses them.
+
 ## 8. Candidate acceptance check and swap procedure (Dec 9)
 
 `tools/keeper_candidate_check.gd` gives a candidate catalogue an objective verdict. It reads only: no content, save or art is written. Each criterion is PASS, FAIL or NOT RUN. The verdict is **READY for developer approval review** only when every criterion passed. A criterion that could not run never counts as a pass, and no gap is waived.
@@ -88,7 +104,7 @@ Discrepancies to resolve before a swap (none changes Codex's branch):
 | C6 | The **live** default (what every existing Keeper started from), the candidate default, every wardrobe look and every review look stay valid |
 | C7 | Every given player save (copies, never originals) loads under the live catalogue **and** under the candidate |
 | C8 | Every look composes through `MoonKeeperPortrait` with no fallback and no missing art *(art inside the project only)* |
-| C9 | Worst single Keeper is at most 40 MiB of estimated texture memory (distinct files × 512×640×4) |
+| C9 | Worst single Keeper is at most 40 MiB of layers, counting each distinct file at its **imported** size (or at the 512 px cap for art outside the project) |
 | C10 | Exports ship exactly the Keeper art folders in use *(art inside the project only)* |
 
 `tests/keeper_candidate_check_test.gd` (in the suite) proves:

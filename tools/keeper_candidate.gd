@@ -9,7 +9,8 @@ extends RefCounted
 # is READY only when every criterion passed: a criterion that could not run
 # is never counted as a pass, and no gap is waived.
 
-const LAYER_BYTES := 512 * 640 * 4
+# A 4:5 layer at the 512 px import cap, for art not imported here yet.
+const CAPPED_BYTES := 410 * 512 * 4
 const WORST_KEEPER_MIB := 40.0
 
 var report := {"criteria": [], "facts": {}}
@@ -87,7 +88,7 @@ func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -
 	else:
 		add("C8", "Composition through the game renderer", "not run", ["Needs the art inside this project (procedure step 3)."])
 
-	add_memory(remapped, looks, catalog)
+	add_memory(remapped, looks, catalog, in_project)
 	if in_project: add_exports(remapped)
 	else: add("C10", "Exports ship exactly the art in use", "not run", ["Checked after the art is copied in (procedure step 3)."])
 
@@ -117,8 +118,15 @@ func add_saves(candidate: Dictionary, saves: Array) -> void:
 		MoonKeeperCatalog.shared = previous
 	add("C7", "Given player saves stay loadable (%d)" % saves.size(), "pass" if problems.is_empty() else "fail", problems)
 
-# Texture memory, estimated from distinct layer files at the 512 px cap.
-func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog) -> void:
+# What one layer holds in memory once imported: its real imported size here,
+# or the import cap for art kept elsewhere.
+func layer_bytes(path: String, in_project: bool) -> int:
+	if not in_project or not ResourceLoader.exists(path): return CAPPED_BYTES
+	var texture := load(path) as Texture2D
+	return texture.get_width() * texture.get_height() * 4 if texture != null else CAPPED_BYTES
+
+# Texture memory of distinct layer files, at their imported size.
+func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog, in_project: bool) -> void:
 	var all := {}
 	for section in ["bases", "parts"]:
 		for item in data.get(section, []):
@@ -126,11 +134,16 @@ func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog) -> v
 				all[contribution.art] = true
 				for mask in contribution.get("dye_masks", {}).values(): all[mask] = true
 	for file in MoonKeeperPackCheck.cosmetic_files(data): all[file.path] = true
+	var whole := 0
+	for path in all:
+		all[path] = layer_bytes(path, in_project)
+		whole += all[path]
 	# Looks carry no makeup, so allow for one file of every kind on top.
 	var makeup := 0
 	for kind in data.get("cosmetics", {}):
 		if not data.cosmetics[kind].get("styles", []).is_empty(): makeup += 1
 	var worst := 0
+	var worst_bytes := 0
 	var worst_name := ""
 	for entry in looks:
 		if not catalog.valid_appearance(entry[1], [], true): continue
@@ -139,16 +152,19 @@ func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog) -> v
 			used[contribution.art] = true
 			var mask := MoonKeeperCatalog.dye_mask_path(contribution, entry[1].hair_pattern)
 			if not mask.is_empty(): used[mask] = true
-		if used.size() > worst:
+		var bytes := 0
+		for path in used: bytes += int(all.get(path, CAPPED_BYTES))
+		if bytes > worst_bytes:
 			worst = used.size()
+			worst_bytes = bytes
 			worst_name = entry[0]
 	worst += makeup
-	var worst_mib := worst * LAYER_BYTES / 1048576.0
+	var worst_mib := (worst_bytes + makeup * CAPPED_BYTES) / 1048576.0
 	report.facts.distinct_files = all.size()
-	report.facts.whole_catalogue_mib_estimate = snappedf(all.size() * LAYER_BYTES / 1048576.0, 0.1)
+	report.facts.whole_catalogue_mib_estimate = snappedf(whole / 1048576.0, 0.1)
 	report.facts.worst_keeper = worst_name
 	report.facts.worst_keeper_layers = worst
-	add("C9", "Worst single Keeper ≤ %d MiB estimated texture memory (%.1f MiB, %d files, %s)" % [WORST_KEEPER_MIB, worst_mib, worst, worst_name], "pass" if worst_mib <= WORST_KEEPER_MIB else "fail")
+	add("C9", "Worst single Keeper ≤ %d MiB of layers at their %s size (%.1f MiB, %d files, %s)" % [WORST_KEEPER_MIB, "imported" if in_project else "capped", worst_mib, worst, worst_name], "pass" if worst_mib <= WORST_KEEPER_MIB else "fail")
 
 # Every art folder the candidate uses must ship; every other Keeper art
 # folder must be excluded from every export preset.

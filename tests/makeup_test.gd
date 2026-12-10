@@ -268,6 +268,8 @@ func ui_checks() -> void:
 	await settle()
 	check(press(app, "KeeperTabFace"), "Open the Face tab")
 	await settle()
+	check(press(app, "KeeperFeature_makeup"), "The Face tab lists makeup among its features")
+	await settle()
 	check(app.content.find_child("KeeperMakeup", true, false) != null, "The Face tab offers makeup when the catalogue has styles")
 	check(not keeper_view.draft.value.appearance.has("cosmetics"), "A new Keeper starts with none")
 	check(press(app, "KeeperMakeupKind_blush"), "Choose blush")

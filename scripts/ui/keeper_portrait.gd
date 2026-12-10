@@ -27,6 +27,9 @@ var large_source: Callable = large_copy
 # ordinary layers first and sharpens them as the copies arrive.
 var patient := true
 var awaited: Array = []
+# Slots to draw ("base" and "makeup" included), or empty for everything. Used
+# for close-ups of one choice; the recipe itself is always complete.
+var shown: Array = []
 
 static func large_copy(path: String) -> String:
 	var copy := path.get_base_dir().path_join("large").path_join(path.get_file())
@@ -70,7 +73,8 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	set_process(not awaited.is_empty())
-	sharpen()
+	# A size given before joining the tree sends no `resized`.
+	layout()
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -93,6 +97,7 @@ func set_appearance(recipe: Dictionary) -> void:
 		canvas.remove_child(child)
 		child.queue_free()
 	for contribution in registry.layers(appearance):
+		if not shown.is_empty() and contribution.slot not in shown: continue
 		var image: TextureRect
 		if contribution.has("cosmetic"):
 			image = TextureRect.new()

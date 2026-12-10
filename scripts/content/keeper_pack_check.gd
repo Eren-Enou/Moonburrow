@@ -270,6 +270,11 @@ static func unsupported_fields(pack: Dictionary) -> PackedStringArray:
 	for key in counts: found.append("Ignored by this app version: %s (%d layers)" % [key, counts[key]])
 	return found
 
+# Shipped pieces the developer approved retiring (DECISIONS.md, December 9,
+# 2026), and what each draws instead. Adding one needs the same approval.
+const APPROVED_RETIREMENTS := {"front_swept": "", "front_short": "", "fringe_wisps": "", "fringe_curl": "",
+	"star_marks": "", "crescent_piercing": "", "nose_angular": "nose_soft"}
+
 func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 	var found := PackedStringArray()
 	var bases := {}
@@ -288,6 +293,9 @@ func check_replacement(live: Dictionary, pack: Dictionary) -> PackedStringArray:
 		if next.entitlement != part.entitlement or next.starter != part.starter: found.append("Replacement changes ownership of: " + part.id)
 		for base_id in part.compatible_bases:
 			if base_id not in next.compatible_bases: found.append("Replacement drops base compatibility: %s/%s" % [part.id, base_id])
+		if next.has("retired_to"):
+			if not APPROVED_RETIREMENTS.has(part.id) or APPROVED_RETIREMENTS[part.id] != next.retired_to: found.append("Retirement not approved: %s -> \"%s\"" % [part.id, next.retired_to])
+			continue
 		# Colours are chosen per channel and kept in saves and outfits. A
 		# repaint may add layers but must keep every channel a piece could be
 		# recoloured on, and a hair-pattern layer if it had one; otherwise a

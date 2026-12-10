@@ -82,7 +82,7 @@ def run(output, serial=None):
     runner.click(name='CreateKeeper')
     for name in ['KeeperPart_rear_curls', 'KeeperPart_fringe_blunt', 'KeeperTabColors', 'KeeperPattern_split',
                  'KeeperChannel_hair_secondary', 'KeeperSwatch_hair_secondary_teal', 'KeeperChannel_eye_left',
-                 'KeeperSwatch_eye_left_cobalt', 'KeeperTabFace', 'KeeperPart_mouth_fangs', 'KeeperPart_ears_elf']:
+                 'KeeperSwatch_eye_left_cobalt', 'KeeperTabFace', 'KeeperFeature_mouth', 'KeeperPart_mouth_fangs', 'KeeperFeature_ears', 'KeeperPart_ears_elf']:
         runner.click(name=name)
     runner.click(name='KeeperTabName')
     editing = type_text('KeeperName', 'QAKeeperA')

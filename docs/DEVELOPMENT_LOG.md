@@ -1,5 +1,14 @@
 # Development log
 
+## December 9, 2026, late — the Keeper editor is ready for painted art
+
+- **Picture choices.** Every piece is shown on the player's own Keeper, close up (`MoonKeeperThumbs`). Pictures are drawn one at a time in a small offscreen viewport and kept, so only one option's full layers are in memory at once and no thumbnail files are needed.
+- **The Face tab shows one feature at a time.** The pinned preview moves closer for the face; a tap switches to the whole portrait.
+- **New when the catalogue has them:** face shapes, proportions, shading. Today's art has none of these, so none is shown.
+- **Equal drawing orders were unstable** (`sort_custom` may reorder equals): the same Keeper could be drawn two ways. Now settled by slot order.
+- **A Control's size set before it joins the tree sends no `resized`.** The portrait now lays itself out when it enters.
+- A new `class_name` file needs `--headless --editor --import` before tests can see it.
+
 ## December 9, 2026, night — the Moto G is back: five fixes
 
 Results: ANDROID_QA.md. What to remember:
