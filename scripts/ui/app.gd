@@ -9,6 +9,8 @@ var audio: MoonAudio
 var effects: MoonEffects
 var presented_dust := 0
 var pending_placement := ""
+# A folded recipe the player opened, until they leave the page.
+var opened_recipe := ""
 var page := "Home"
 var selected := -1
 var trail := "botanical"
@@ -21,7 +23,11 @@ var forage_background: TextureRect
 var toast: Label
 var overlay: Control
 var scroll: ScrollContainer
-var status := "Nothing here will mind how long you’ve been away."
+const RESTING_LINE := "Nothing here will mind how long you’ve been away."
+var status := RESTING_LINE
+# The line already shown on an earlier page: news is said once, where it
+# happened, and does not follow the player around.
+var status_seen := ""
 var forage_status := "Choose a trail. Tap matching tiles to merge."
 var save_path := "user://moonburrow.json"
 var exiting := false
@@ -328,6 +334,8 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		return
 	var position := scroll.scroll_vertical if preserve_scroll else 0
 	var changed := page != destination
+	if changed and status == status_seen: status = RESTING_LINE
+	if changed and destination != "Craft": opened_recipe = ""
 	effects.clear()
 	effects.enabled = not state.value.settings.reduced_motion
 	page = destination
@@ -353,6 +361,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 		"Atelier": atelier_view.render()
 	scroll.set_deferred("scroll_vertical", position)
 	toast.text = status
+	status_seen = status
 	if changed:
 		effects.enter(content)
 		audio.play_cue("tap")
@@ -447,16 +456,14 @@ func home() -> void:
 		if state.value.familiars.size() >= int(milestone.count):
 			milestone_name = milestone.name
 	heading("Your little refuge", milestone_name)
-	var atelier_entry := MoonUI.button("Keeper’s Atelier · create & dress", show_page.bind("Atelier"))
-	atelier_entry.name = "OpenAtelier"
-	content.add_child(atelier_entry)
-	if not state.value.familiars.is_empty():
-		var journal_entry := MoonUI.button(journal_view.entry_text(), show_page.bind("Journal"))
-		journal_entry.name = "OpenJournal"
-		journal_entry.icon = MoonUI.texture("res://assets/ui/grimoire.svg")
-		journal_entry.expand_icon = true
-		journal_entry.add_theme_constant_override("icon_max_width", 40)
-		content.add_child(journal_entry)
+	# Until the first friend arrives there is one thing to do, so it comes
+	# before the empty room rather than below the edge of the screen.
+	var alone: bool = state.value.familiars.is_empty()
+	if alone: wish_card()
+	var doors := HBoxContainer.new()
+	content.add_child(doors)
+	doors.add_child(door("OpenAtelier", "Keeper’s Atelier", "create & dress", show_page.bind("Atelier")))
+	if not alone: doors.add_child(door("OpenJournal", "Moon Journal", journal_view.entry_text(), show_page.bind("Journal")))
 	var room := Control.new()
 	room.name = "Room"
 	room.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -550,6 +557,18 @@ func home() -> void:
 			shimmer.tween_property(star, "modulate:a", 0.9, 2.0).set_trans(Tween.TRANS_SINE)
 	sanctuary_view.apply_atmosphere(room)
 	home_life(room)
+	if not alone: wish_card()
+	ideas_card()
+	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
+	var companion := MoonUI.card(content)
+	companion.add_child(MoonUI.label("A curious visitor", 24, MoonUI.GOLD))
+	companion.add_child(MoonUI.button("Invite the little cat" if not state.value.atelier.resident.visible else "Let the cat rest elsewhere", toggle_resident))
+	companion.add_child(MoonUI.button("Cat sounds: on" if state.value.atelier.resident.sound else "Cat sounds: off", toggle_resident_sound))
+	if personalization.get("enabled", false):
+		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
+
+# What the next little soul is hoping for, and the way there.
+func wish_card() -> void:
 	var next := next_familiar()
 	if not next.is_empty():
 		var card := MoonUI.card(content)
@@ -572,23 +591,29 @@ func home() -> void:
 		card.add_child(wish_action)
 	else:
 		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
-	ideas_card()
-	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
-	var companion := MoonUI.card(content)
-	companion.add_child(MoonUI.label("A curious visitor", 24, MoonUI.GOLD))
-	companion.add_child(MoonUI.button("Invite the little cat" if not state.value.atelier.resident.visible else "Let the cat rest elsewhere", toggle_resident))
-	companion.add_child(MoonUI.button("Cat sounds: on" if state.value.atelier.resident.sound else "Cat sounds: off", toggle_resident_sound))
-	if personalization.get("enabled", false):
-		content.add_child(MoonUI.button("A letter for the Keeper", show_letter))
+
+# A way into one of the burrow's books: its name, and what waits inside.
+func door(node_name: String, title: String, detail: String, action: Callable) -> Button:
+	var button := MoonUI.button("%s\n%s" % [title, detail], action)
+	button.name = node_name
+	button.add_theme_font_size_override("font_size", 20)
+	button.add_theme_constant_override("line_spacing", 0)
+	button.custom_minimum_size = Vector2(0, 76)
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return button
 
 # A few optional next things, once the first friend is home. One tap each.
 func ideas_card() -> void:
 	if state.value.familiars.is_empty() or ideas_hidden: return
 	var list := ideas.suggestions(3)
+	if atelier_view.keeper_view.sketch_waiting():
+		# Whatever was interrupted comes first: it is the player's own work.
+		list.push_front({"kind": "sketch", "text": "A Keeper sketch is waiting where you left it", "page": "Atelier", "target": "sketch"})
+		list = list.slice(0, 3)
 	var tale := tales.suggestion()
 	if not tale.is_empty():
 		# A collection the player chose to follow keeps first place.
-		var place := 1 if not list.is_empty() and list[0].kind == "follow" else 0
+		var place := 1 if not list.is_empty() and list[0].kind in ["follow", "sketch"] else 0
 		list.insert(place, {"kind": "tale", "text": str(tale.text), "page": "Journal", "target": str(tale.target)})
 		list = list.slice(0, 3)
 	if list.is_empty(): return
@@ -619,12 +644,18 @@ func go_to(destination: String, target: String = "") -> void:
 	match destination:
 		"Place": wander_view.visit(target)
 		"Craft":
+			opened_recipe = target
 			show_page("Craft")
 			if not target.is_empty(): focus_recipe(target)
 		"Decor":
 			show_page("Decor")
 			if catalog.section("slots").any(func(slot: Dictionary) -> bool: return slot.id == target):
 				sanctuary_view.open_nook(target, "")
+		"Atelier":
+			if target == "sketch":
+				atelier_view.recovery_offered = true
+				atelier_view.keeper_view.resume_sketch()
+			else: show_page("Atelier")
 		_: show_page(destination)
 
 # The sanctuary grows with the screen: whatever height a phone has beyond the
@@ -876,6 +907,11 @@ func forage_screen() -> void:
 		var wish := MoonUI.backed_label(wish_text, 16)
 		wish.name = "PantryWish"
 		content.add_child(wish)
+	elif visitor.is_empty():
+		# Everyone is home: say what gathering is still for.
+		var purpose := MoonUI.backed_label("Everyone is home. Gather for treats to share, or harvest Moon Dust for treasures.", 16)
+		purpose.name = "BoardPurpose"
+		content.add_child(purpose)
 	var selected_name := tutorial_hint() if int(state.value.tutorial) < 6 else forage_status
 	if selected >= 0 and not state.value.board[selected].is_empty():
 		var item := catalog.ingredient(state.value.board[selected])
@@ -902,6 +938,21 @@ func forage_screen() -> void:
 	pairs.tooltip_text = "Merge every matching pair once, as if you tapped each"
 	pairs.custom_minimum_size.y = 56
 	helpers.add_child(pairs)
+	# Two more helpers once the first friend has arrived, so the first
+	# minutes stay simple. Both only do several taps at once.
+	if int(state.value.tutorial) >= 6:
+		var handful := MoonUI.button("Handful", forage_handful)
+		handful.name = "ForageHandful"
+		handful.tooltip_text = "Forage five at once on this trail"
+		helpers.add_child(handful)
+		if not wish_ids.is_empty():
+			var keep := MoonUI.button("Store ✦", store_wanted, not foraging.storable(catalog.find_entry("recipes", wish_visitor.offering).requirements).is_empty())
+			keep.name = "StoreWanted"
+			keep.tooltip_text = "Store every finished ingredient the wish still needs"
+			helpers.add_child(keep)
+		for helper in helpers.get_children():
+			helper.custom_minimum_size.y = 56
+			helper.add_theme_font_size_override("font_size", 20)
 
 func choose_trail(family: String) -> void:
 	trail = family
@@ -933,6 +984,15 @@ func pair_up() -> void:
 	selected = -1
 	act(foraging.pair_up())
 
+func forage_handful() -> void:
+	selected = -1
+	act(foraging.handful(trail))
+
+func store_wanted() -> void:
+	selected = -1
+	var visitor := next_familiar()
+	if not visitor.is_empty(): act(foraging.store_wanted(catalog.find_entry("recipes", visitor.offering).requirements))
+
 func collect_selected(harvest: bool) -> void:
 	var result := foraging.collect(selected, harvest)
 	if result.ok and harvest:
@@ -949,6 +1009,12 @@ func craft_screen() -> void:
 			ordered_recipes.append(recipe)
 		else:
 			locked_recipes.append(recipe)
+	# What can happen now comes first: an offering ready for the altar, then
+	# one that can be brewed for someone, then who is still to be called, then
+	# treats with an untold story. Finished pages follow, folded small.
+	var ranks := {}
+	for recipe in ordered_recipes: ranks[recipe.id] = recipe_rank(recipe) * 100 + ordered_recipes.find(recipe)
+	ordered_recipes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return ranks[a.id] < ranks[b.id])
 	ordered_recipes.append_array(locked_recipes)
 	var projects_added := false
 	for recipe in ordered_recipes:
@@ -961,6 +1027,9 @@ func craft_screen() -> void:
 		if not unlocked:
 			card.add_child(MoonUI.label("A sealed page", 24, MoonUI.GOLD))
 			card.add_child(MoonUI.label("Welcome %s to unseal this recipe." % remaining_friend_phrase(int(recipe.unlock))))
+			continue
+		if recipe_rank(recipe) == 4 and recipe.id != opened_recipe:
+			folded_recipe(card, recipe)
 			continue
 		var preview := VBoxContainer.new()
 		preview.name = "OfferingPreview"
@@ -1018,6 +1087,40 @@ func craft_screen() -> void:
 					card.add_child(MoonUI.label("%s would love to share one with you. There is a story in it." % familiar.name, 17, Color("e7a3c0")))
 	if not projects_added: atelier_view.project_card(content)
 
+# 0 ready for the altar, 1 can be brewed for someone, 2 someone still to
+# call, 3 a treat with a story not yet told, 4 nothing new to see.
+func recipe_rank(recipe: Dictionary) -> int:
+	var friend: Dictionary = {}
+	for familiar in catalog.section("familiars"):
+		if familiar.offering == recipe.id: friend = familiar
+	var prepared := int(state.value.offerings.get(recipe.id, 0)) > 0
+	if friend.id not in state.value.familiars:
+		if prepared: return 0
+		return 1 if progression.can_craft(recipe) else 2
+	if not companions.treat_known(friend.id): return 1 if prepared or progression.can_craft(recipe) else 3
+	return 4
+
+# A recipe whose friend is home and whose story is told: one line, opened
+# when the player wants it.
+func folded_recipe(card: VBoxContainer, recipe: Dictionary) -> void:
+	var row := HBoxContainer.new()
+	card.add_child(row)
+	row.add_child(MoonUI.image(recipe.art, Vector2(56, 56)))
+	var owned := int(state.value.offerings.get(recipe.id, 0))
+	var text := MoonUI.label(recipe.name + (" · %d prepared" % owned if owned > 0 else ""), 20, MoonUI.GOLD)
+	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(text)
+	var open := MoonUI.button("Open", open_recipe.bind(recipe.id))
+	open.name = "OpenRecipe_" + recipe.id
+	open.size_flags_horizontal = Control.SIZE_SHRINK_END
+	open.custom_minimum_size = Vector2(110, 56)
+	open.add_theme_font_size_override("font_size", 20)
+	row.add_child(open)
+
+func open_recipe(id: String) -> void:
+	opened_recipe = id
+	show_page("Craft", true)
+
 # How to make an ingredient, in one line: forage the first tier, merge two of
 # the tier below for the rest.
 func route_text(id: String) -> String:
@@ -1038,6 +1141,7 @@ func gather_for(recipe_id: String) -> void:
 	show_page("Forage")
 
 func craft(id: String) -> void:
+	opened_recipe = id
 	var result := progression.craft(id)
 	act(result)
 	if result.ok:
@@ -1487,6 +1591,11 @@ func show_discovery(id: String) -> void:
 	var reward_text := MoonUI.label(status, 18, MoonUI.GOLD)
 	reward_text.name = "DiscoveryReward"
 	box.add_child(reward_text)
+	var home_button := MoonUI.button("See %s at home" % familiar.name, func() -> void:
+		close_overlay()
+		show_page("Home"))
+	home_button.name = "DiscoveryHome"
+	box.add_child(home_button)
 	effects.reveal(art)
 
 func show_letter() -> void:

@@ -90,6 +90,7 @@ func keeper() -> String:
 	return str(app.state.value.atelier.keeper_designs[0].id)
 
 func screens() -> void:
+	await beginnings()
 	for page in ["Home", "Wander", "Forage", "Craft", "Grimoire", "Decor", "Journal", "Collections", "Atelier"]:
 		await shot(page.to_lower(), func() -> void: app.show_page(page))
 	for place in app.wandering.data.locations:
@@ -108,6 +109,23 @@ func screens() -> void:
 	await shot("tale_cauldron", func() -> void: app.tales_view.practise_with("hex_spell"))
 	await shot("settings", func() -> void: app.show_settings())
 	await shot("keeper_editor", func() -> void: app.atelier_view.keeper_view.open_keeper(keeper()))
+
+# The first minutes and the first friend, on a save that has neither; the
+# lived-in sanctuary is put back afterwards.
+func beginnings() -> void:
+	var lived: Dictionary = app.state.value
+	app.state.value = MoonState.new().value
+	app.state.value.settings = lived.settings.duplicate()
+	await shot("new_home", func() -> void: app.show_page("Home"))
+	await shot("new_forage", func() -> void: app.show_page("Forage"))
+	app.state.value.familiars = ["button"]
+	app.state.value.tutorial = 6
+	app.state.value.board[0] = "fungal_2"
+	for index in range(3, 9): app.state.value.board[index] = "fungal_1"
+	await shot("early_home", func() -> void: app.show_page("Home"))
+	await shot("early_forage", func() -> void: app.show_page("Forage"))
+	await shot("early_craft", func() -> void: app.show_page("Craft"))
+	app.state.value = lived
 
 # Button's whole tale, played through: for the artists and for the phone's eye.
 func button_tale() -> void:

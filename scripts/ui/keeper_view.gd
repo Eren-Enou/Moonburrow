@@ -93,7 +93,7 @@ func portrait(appearance: Dictionary, height: float, node_name: String = "") -> 
 # --- Recovery -------------------------------------------------------------
 
 func offer_recovery() -> bool:
-	if not FileAccess.file_exists(draft.path): return false
+	if not sketch_waiting(): return false
 	var valid := draft.recover()
 	var box: VBoxContainer = app.moment(app.dialog("A Keeper sketch was left open", "Keep it for later", defer_recovery))
 	# Shown, not just described: the player recognises the sketch at a glance.
@@ -105,6 +105,31 @@ func offer_recovery() -> bool:
 	if valid: box.add_child(button("Resume Keeper sketch", "ResumeKeeperSketch", refresh))
 	box.add_child(button("Discard Keeper sketch", "DiscardKeeperSketch", discard_recovery))
 	return true
+
+# A sketch kept for later: on disk, and not open now.
+# One that was opened and never changed is nothing to come back to.
+func sketch_waiting() -> bool:
+	if not draft.value.is_empty() or not FileAccess.file_exists(draft.path): return false
+	if draft.recover() and not draft.dirty():
+		draft.discard()
+		return false
+	draft.value = {}
+	return true
+
+func resume_sketch() -> void:
+	if draft.recover(): refresh()
+	else:
+		draft.value = {}
+		offer_recovery()
+
+func waiting_card(parent: Node) -> void:
+	var card := MoonUI.card(parent)
+	card.get_parent().name = "WaitingSketch"
+	card.add_child(MoonUI.label("An unfinished sketch", 26, MoonUI.GOLD))
+	card.add_child(MoonUI.label("Kept just as you left it.", 18))
+	var row := HBoxContainer.new()
+	card.add_child(row)
+	row.add_child(small_button("Carry on sketching", "ResumeWaitingSketch", resume_sketch))
 
 func discard_recovery() -> void:
 	draft.discard()
@@ -119,6 +144,7 @@ func defer_recovery() -> void:
 
 func library(parent: Node) -> void:
 	thumbs.forget()
+	if sketch_waiting(): waiting_card(parent)
 	parent.add_child(button("Create a Keeper", "CreateKeeper", open_keeper.bind("")))
 	var records: Array = domain.state.value.atelier.keeper_designs
 	if records.is_empty():
@@ -264,6 +290,24 @@ func save_picture(record: Dictionary, box: Node) -> void:
 	if scroller != null: scroller.ensure_control_visible(saved)
 
 func open_keeper(id: String) -> void:
+	# Opening another Keeper must never write over a sketch kept for later.
+	if sketch_waiting() and draft.recover():
+		if draft.dirty() and draft.value.id != id:
+			var waiting := title(draft.value)
+			draft.value = {}
+			var box: VBoxContainer = app.moment(app.dialog("A sketch is still waiting", "Not now"))
+			box.name = "SketchInTheWay"
+			box.add_child(MoonUI.label("%s is unfinished. Carry on with that sketch first, or let it go and open this one." % waiting))
+			box.add_child(button("Carry on sketching", "ResumeWaitingSketch", resume_sketch))
+			box.add_child(button("Let the sketch go", "ReplaceWaitingSketch", func() -> void:
+				draft.discard()
+				app.close_overlay()
+				open_keeper(id)))
+			return
+		if draft.dirty():
+			# The same Keeper: carry on where the sketch was left.
+			refresh()
+			return
 	draft.open(id)
 	tab = "Hair"
 	channel = "hair_primary"

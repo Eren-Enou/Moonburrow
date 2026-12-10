@@ -56,7 +56,7 @@ func fill(parent: Control, navigable: bool) -> void:
 			next.tooltip_text = str(step.how)
 			next.add_theme_font_size_override("font_size", 18)
 			next.custom_minimum_size.y = 56
-			next.clip_text = true
+			next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			row.add_child(next)
 		for item in domain.members(group.id):
 			var line := MoonUI.label(("✓ " if item.owned else "○ ") + KIND_NAMES[item.kind] + " · " + str(item.name) + ("" if item.owned else " — " + str(item.how)), 18, MoonUI.IVORY if item.owned else Color("bfb0cc"))

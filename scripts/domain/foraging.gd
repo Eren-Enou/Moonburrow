@@ -48,6 +48,45 @@ func collect(index: int, harvest: bool) -> Dictionary:
 	state.value.inventory[id] = int(state.value.inventory.get(id, 0)) + 1
 	return {"ok": true, "message": item.name + " tucked into your pantry."}
 
+# Several finds in one tap, as many as there is room for.
+func handful(family: String, count: int = 5) -> Dictionary:
+	var found := 0
+	var last := {}
+	for i in count:
+		last = forage(family)
+		if not last.ok: break
+		found += 1
+	if found == 0: return last
+	return {"ok": true, "message": "%s × %d found." % [last_found(family), found], "found": found}
+
+func last_found(family: String) -> String:
+	for ingredient in catalog.section("ingredients"):
+		if ingredient.family == family and int(ingredient.tier) == 1: return ingredient.name
+	return ""
+
+# Board tiles holding a finished ingredient the recipe still needs, never more
+# of it than it needs.
+func storable(requirements: Dictionary) -> Array:
+	var result: Array = []
+	for id in requirements:
+		var need := int(requirements[id]) - int(state.value.inventory.get(id, 0))
+		for index in state.value.board.size():
+			if need <= 0: break
+			if state.value.board[index] != id: continue
+			result.append(index)
+			need -= 1
+	return result
+
+func store_wanted(requirements: Dictionary) -> Dictionary:
+	var tiles := storable(requirements)
+	if tiles.is_empty(): return {"ok": false, "message": "Nothing here is finished for the wish yet."}
+	var names: Array = []
+	for index in tiles:
+		var title: String = catalog.ingredient(state.value.board[index]).name
+		if title not in names: names.append(title)
+		collect(index, false)
+	return {"ok": true, "message": "%s tucked into your pantry." % " and ".join(names), "stored": tiles.size()}
+
 # Congestion helpers. Both only do what tapping could do, all at once; nothing
 # is spent, lost or skipped.
 
