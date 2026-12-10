@@ -558,7 +558,7 @@ func home() -> void:
 		var recipe := catalog.find_entry("recipes", next.offering)
 		var step := wish_step(next)
 		var description := "A visitor is waiting for " + str(recipe.name) + "."
-		if state.value.familiars.is_empty(): description = "Something small is scratching at the door. It would love a %s, gathered and brewed by you." % recipe.name
+		if state.value.familiars.is_empty(): description = "Something small is scratching at the door. It would love %s, gathered and brewed by you." % MoonCatalog.one(recipe.name)
 		var action := "Follow the trail"
 		if step == "altar":
 			description = str(recipe.name) + " is prepared. A little soul is ready to meet you."
@@ -1445,7 +1445,7 @@ func show_profile(id: String) -> void:
 	box.add_child(MoonUI.label("Favourite offering: " + catalog.find_entry("recipes", familiar.offering).name, 22))
 	if found:
 		if int(state.value.offerings.get(familiar.offering, 0)) > 0:
-			var share_button := MoonUI.button("Share a %s" % catalog.find_entry("recipes", familiar.offering).name, share_treat.bind(id), store.writable)
+			var share_button := MoonUI.button("Share %s" % MoonCatalog.one(catalog.find_entry("recipes", familiar.offering).name), share_treat.bind(id), store.writable)
 			share_button.name = "ProfileShare"
 			box.add_child(share_button)
 		elif not companions.treat_known(id):

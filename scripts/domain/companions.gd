@@ -158,7 +158,7 @@ func share(id: String) -> Dictionary:
 	if familiar.is_empty() or id not in state.value.familiars: return {"ok": false, "message": "Only friends who live here can share a treat."}
 	var offering: String = familiar.offering
 	if int(state.value.offerings.get(offering, 0)) < 1:
-		return {"ok": false, "message": "Brew a %s in Craft to share it." % catalog.find_entry("recipes", offering).name}
+		return {"ok": false, "message": "Brew %s in Craft to share it." % MoonCatalog.one(catalog.find_entry("recipes", offering).name)}
 	state.value.offerings[offering] = int(state.value.offerings[offering]) - 1
 	var entry := profile(id)
 	if not treat_known(id):

@@ -215,7 +215,7 @@ func advance(id: String, choice: String = "") -> Dictionary:
 		"give":
 			var offering := choice if not choice.is_empty() else str(offerings_ready(id).front() if not offerings_ready(id).is_empty() else "")
 			if offering not in current.offerings: return {"ok": false, "message": "That is not something this tale is waiting for."}
-			if int(state.value.offerings.get(offering, 0)) < 1: return {"ok": false, "message": "Brew a %s in Craft first." % catalog.find_entry("recipes", offering).name}
+			if int(state.value.offerings.get(offering, 0)) < 1: return {"ok": false, "message": "Brew %s in Craft first." % MoonCatalog.one(catalog.find_entry("recipes", offering).name)}
 			state.value.offerings[offering] = int(state.value.offerings[offering]) - 1
 			# What was actually shared, so later lines name the right treat.
 			if current.get("remembers", false): record().active[id].picks[current.id] = offering

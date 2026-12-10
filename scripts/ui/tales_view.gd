@@ -103,7 +103,7 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 			var ready := domain.offerings_ready(item.id)
 			for offering in ready:
 				var recipe: Dictionary = app.catalog.find_entry("recipes", offering)
-				add_button(box, "Give a %s (%d brewed)" % [recipe.name, int(app.state.value.offerings[offering])], advance.bind(item.id, offering), "TaleGive_%s_%s" % [item.id, offering])
+				add_button(box, "Give %s (%d brewed)" % [MoonCatalog.one(recipe.name), int(app.state.value.offerings[offering])], advance.bind(item.id, offering), "TaleGive_%s_%s" % [item.id, offering])
 			if ready.is_empty():
 				box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 				guide(box, item, current)

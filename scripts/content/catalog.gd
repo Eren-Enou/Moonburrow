@@ -19,6 +19,10 @@ func find_entry(section_name: String, id: String) -> Dictionary:
 			return entry
 	return {}
 
+# "a Dreamcap Tea", "an Ember Truffle": a name as it reads in a sentence.
+static func one(item_name: String) -> String:
+	return ("an " if item_name.left(1).to_lower() in ["a", "e", "i", "o", "u"] else "a ") + item_name
+
 func ingredient(id: String) -> Dictionary:
 	return find_entry("ingredients", id)
 

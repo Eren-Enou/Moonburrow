@@ -11,7 +11,7 @@ The full `run_checks.ps1` passed at 517932f's content (screen_fit_test 22, touch
 
 **Phone: checked.** Playtest 38 is installed on the Moto G and is the one for a human playtest. Every item of the phone list in the checkpoint below is done, except opening a saved picture in a gallery app and Button's afterwords. Restart Fresh and Established from the chooser before a human session.
 
-**Button's table art:** BUTTON_ART_ANSWERS.md answers the developer's questionnaire for ChatGPT, who will make the art. A reference pack was made at `.tools/button-art-pack.zip` (not in Git). **Wait for an approved flattened composition before any layer work; do not change the tale.** Reported but not changed: the Supper lamps glow leans orange; "Give a Ember Truffle".
+**Button's table art:** BUTTON_ART_ANSWERS.md answers the developer's questionnaire for ChatGPT, who will make the art. A reference pack was made at `.tools/button-art-pack.zip` (not in Git). **Wait for an approved flattened composition before any layer work; do not change the tale.** Reported but not changed: the Supper lamps glow leans orange. ("Give an Ember Truffle" is corrected in source, after Playtest 38.)
 
 **When painted Keepers are approved:** run `tools/make_large_keeper_layers.py` in the swap (KEEPER_ART_INTEGRATION.md §5–6).
 

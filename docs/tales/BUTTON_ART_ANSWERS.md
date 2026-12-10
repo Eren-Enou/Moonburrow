@@ -266,7 +266,7 @@ The recipe page needs only a data entry. The cupboard would sit above the table 
 
 **Noticed while preparing this; nothing changed:**
 - The tale's reward light, Supper lamps, uses an orange-leaning glow (`#FFB060`). Given the wish to avoid orange, it could move toward champagne gold. One value; needs a yes.
-- The give button reads "Give a Ember Truffle"; it should say "an".
+- The give button read "Give a Ember Truffle"; since corrected to "an".
 
 ## 12. The reference pack
 
