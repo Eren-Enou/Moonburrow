@@ -1,6 +1,15 @@
 # Agent handoff — Moonburrow
 
-## S26 Ultra adjustments and Button art answers — December 9, 2026, evening (latest)
+## Atelier integration audit — December 9, 2026, night (latest)
+
+**Audit only; nothing integrated.** ATELIER_INTEGRATION_AUDIT.md compares the live Atelier (Pilot v1) with the art branch at B3j (`47359be`) and proposes milestones. **Do not merge, replace the catalogue, change saves or start integration until the developer has answered its section 6.**
+
+- No app code, catalogue or save changed. The art worktree was only read.
+- Phone: Playtest 38 was opened on Established for screenshots; the editor was cancelled without saving and the app stopped.
+- `0928770` and `b368fcd` ("an Ember Truffle") are newer than Playtest 38.
+- A possible way to retire unpainted pieces without a save migration is described there (keep the ID, draw nothing, hide it). KEEPER_ID_MIGRATION_PLAN.md is superseded if it is approved.
+
+## S26 Ultra adjustments and Button art answers — December 9, 2026, evening
 
 **Branch** feat/keepers-atelier, pushed:
 - `07d0091`: the six approved S26 Ultra adjustments (S26_ULTRA_REVIEW.md, "What was done");

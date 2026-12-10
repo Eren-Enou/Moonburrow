@@ -101,6 +101,12 @@ An early run listed 83 missing makeup files. That was an error in the app's chec
 
 **Open:** the developer's approval of the painted makeup. After it, the makeup alone still cannot go live: it is fitted to B3h's eyes and mouths, so it ships with the painted faces, not onto the Pilot v1 placeholders.
 
+## Status at B3j (`47359be`), December 9
+
+ATELIER_INTEGRATION_AUDIT.md is the full comparison. In short: the app's renderer reproduces B3j's four curated portraits, but **an integration-ready package does not exist yet**. The request to Codex is in section 7 of that document. **It waits for the developer's decisions (section 6); do not start it before then.**
+
+B3j's makeup orders (69.2, 69.4, 69.6) replace the 71.5 to 73 orders mentioned below, and must be used with B3j's masks.
+
 ## Open: needs the developer or a joint decision
 
 1. **The 12 missing IDs.** The front and fringe IDs matter most: every saved Keeper made from the default wears `fringe_wisps` (and the default `front_parted`, which B3f now has). Options:

@@ -25,6 +25,8 @@ Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality an
 
 The developer approved painted modular raster art on master templates, produced by Codex image generation. Codex works in `C:\Users\Aaron\CoderViber2\Moonburrow-Art` on `art/keeper-pilot-v3` per CODEX_PILOT_V3_BRIEF.md and KEEPER_V3_ART_PIPELINE.md. v1 stays the functional live art and v2 is the historical fallback. Claude continues game development here; the only dependency on the art workstream is the final visual switch, after approval.
 
+**December 9 audit:** ATELIER_INTEGRATION_AUDIT.md records what is and is not integrated, the proposed package and the milestones. It awaits the developer's decisions; no integration has started.
+
 ## Creative sanctuary goal (Dec 8 onward)
 
 The developer's /goal is to turn the systems into a connected, replayable creative sanctuary. See GAMEPLAY_ASSESSMENT.md for the measured baseline and milestones.
