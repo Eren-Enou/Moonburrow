@@ -1017,6 +1017,7 @@ func edit(mutate: Callable) -> void:
 	mutate.call(appearance)
 	draft.change(appearance)
 	flush()
+	app.audio.play_cue("select")
 	app.show_page("Atelier", true)
 
 func choose_part(slot: String, id: String) -> void:

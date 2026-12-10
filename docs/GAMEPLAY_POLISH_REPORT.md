@@ -116,3 +116,24 @@ as before; Hex's practice cauldron (provisional, outside the story) grew.
 Evidence: `tests/tale_framework_test.gd` plays 24 tellings of a fixture,
 closing and reopening the save after every step; authoring:
 `docs/TALE_AUTHORING.md`.
+
+## 7. Sound, movement and touch
+
+| Before | Now |
+|---|---|
+| One plain tone per kind of event, made again on every tap | Soft chimes, made once and kept. Choosing and page turns are the quietest; an arrival is the fullest |
+| The same tap, identical, every time | Each sound steps through small variations, and steps back (to 8 dB) when it repeats quickly, so a long Atelier evening is not a drumroll |
+| A second sound cut off the first | Three voices; the same sound twice in one instant is one sound |
+| Choosing in the Atelier was silent | A very quiet touch of sound |
+| A friend's arrival sounded like any other find | It has its own |
+| Buttons changed colour when pressed | They also give a little under the finger |
+| Dialogs and story beats appeared at once | They arrive over an eighth of a second; a choice redrawn in place does not flicker |
+| Lamps and candles were still | A slow, shallow glow, each in its own time |
+| Vibration was one strength for everything | Barely there for the everyday, a little more for what is rare. Still off unless chosen |
+| Sound sliders had no reading and wrote the save at every step | Each says its level; effects are heard as they are set; the save is written once, on letting go |
+| "Reduced Motion", "Haptics" | "Less movement", "Gentle vibration", each with a sentence about what it does |
+
+Less movement turns all of the movement above off. Nothing blocks: the
+longest effect is under a second and never waits for the player. Evidence:
+`tests/audio_test.gd`, `tests/effects_review.gd`, `tests/ambience_review.gd`.
+How it sounds on a phone's own speaker needs human ears.

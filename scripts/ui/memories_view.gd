@@ -143,6 +143,7 @@ func look_back(point_id: String, back: Callable = Callable()) -> void:
 	var entry := domain.point(point_id)
 	var place := domain.location_of(point_id)
 	if entry.is_empty() or not domain.found(point_id): return
+	app.audio.play_cue("page")
 	var box: VBoxContainer = app.moment(app.linked(entry.name, back, "Close"))
 	box.name = "FindMemory"
 	app.wander_view.find_stage(box, entry)

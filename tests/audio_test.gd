@@ -46,7 +46,7 @@ func run() -> void:
 		var stream := player.stream as AudioStreamWAV
 		print("SOUNDSCAPE PLAYBACK: ",stream.resource_path,"; format ",stream.format,"; frames ",stream.loop_end,"; wrap ",player.get_playback_position())
 	var unique: Array[int] = []
-	for kind in ["tap","merge","craft","discovery","place","familiar"]:
+	for kind in MoonAudio.CUES:
 		audio.play_cue(kind)
 		var stream := audio.effects.stream as AudioStreamWAV
 		check(stream != null and stream.format == AudioStreamWAV.FORMAT_16_BITS and not stream.stereo and stream.mix_rate == 22050,"valid original PCM cue: "+kind)
@@ -57,21 +57,47 @@ func run() -> void:
 			if sample >= 32768: sample -= 65536
 			peak = maxi(peak,absi(sample))
 		var signature := hash(stream.data)
-		check(signature not in unique and stream.get_length() >= 0.05 and stream.get_length() <= 0.3 and peak > 0 and peak <= 8192,"distinct bounded cue with peak headroom: "+kind)
+		check(signature not in unique and stream.get_length() >= 0.05 and stream.get_length() <= 0.85 and peak > 0 and peak <= 8192,"distinct bounded cue with peak headroom: "+kind)
 		unique.append(signature)
+	# Choosing is the quietest of them, and an arrival may be the fullest.
+	check(MoonAudio.CUES.keys().all(func(kind: String) -> bool: return MoonAudio.CUES[kind].level >= MoonAudio.CUES.select.level),"what happens most is what is quietest")
+	# Again and again: never the same twice, quieter each time, to a floor.
+	audio.heard.clear()
+	var before: AudioStream = null
+	var level := 100.0
+	for times in 8:
+		audio.heard["select"] = {"at": Time.get_ticks_msec() - 200, "times": times, "which": times}
+		audio.play_cue("select")
+		check(audio.effects.stream != before and audio.effects.volume_db <= level and audio.effects.volume_db >= audio.sfx_db + MoonAudio.QUIETEST - 0.01,"a repeated sound varies and steps back")
+		before = audio.effects.stream
+		level = audio.effects.volume_db
+	check(level < audio.sfx_db - 4.0,"and ends up well behind the music")
+	var cue_before := audio.effects
+	audio.play_cue("select")
+	check(audio.effects == cue_before and audio.effects.stream == before,"two at the same instant are one")
+	audio.heard.clear()
+	audio.play_cue("select")
+	check(absf(audio.effects.volume_db - audio.sfx_db) < 0.01,"after some quiet it is itself again")
+	check(audio.cue("craft") == audio.cue("craft"),"a sound is made once and kept")
+	var started := Time.get_ticks_usec()
+	for kind in MoonAudio.CUES:
+		for which in MoonAudio.CUES[kind].vary.size(): audio.cue(kind,which)
+	print("CUES: made in %d ms in all" % ((Time.get_ticks_usec()-started)/1000))
 	for mask in 8:
 		var settings := {"music":0.5 if mask&1 else 0.0,"ambience":0.5 if mask&2 else 0.0,"sfx":0.5 if mask&4 else 0.0}
 		audio.apply_settings(settings)
 		for entry in [[audio.music,"music"],[audio.ambience,"ambience"],[audio.effects,"sfx"]]:
 			check(absf(db_to_linear(entry[0].volume_db)-settings[entry[1]]) < 0.0001,"independent music/ambience/SFX mix and mute")
+		audio.heard.clear()
 		if settings.sfx == 0.0:
 			var previous := audio.effects.stream
 			audio.play_cue("craft")
 			check(audio.effects.stream == previous,"muted cue allocates no replacement stream")
 	audio.apply_settings({"music":0.5,"sfx":0.5})
 	check(db_to_linear(audio.ambience.volume_db) == 0.0,"legacy two-channel settings keep new ambience silent")
+	before = null
 	audio.stop_all()
-	await create_timer(0.12).timeout
+	await create_timer(0.35).timeout
 	for player in [audio.music,audio.ambience,audio.effects]:
 		check(not player.playing and player.stream == null,"shutdown releases every channel")
 	print("AUDIO CHECK: %d checks; %d failures; two decoded loops, six cues, eight independent mix combinations, pause/resume and shutdown" % [checks,failures])

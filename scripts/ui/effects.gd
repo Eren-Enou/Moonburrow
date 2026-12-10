@@ -33,6 +33,16 @@ func active_count() -> int:
 		if not child.is_queued_for_deletion(): count += 1
 	return count
 
+# A pressed button gives a little under the finger and comes back.
+func press(target: Control, down: bool) -> void:
+	if not enabled and target.scale == Vector2.ONE: return
+	target.pivot_offset = target.size * 0.5
+	var previous: Variant = target.get_meta("press_tween", null)
+	if previous is Tween and previous.is_valid(): previous.kill()
+	var move := target.create_tween()
+	target.set_meta("press_tween", move)
+	move.tween_property(target, "scale", Vector2.ONE * (0.975 if down else 1.0), 0.05 if down else 0.12).set_trans(Tween.TRANS_SINE)
+
 func enter(target: Control) -> void:
 	if not enabled: return
 	entry_target = target

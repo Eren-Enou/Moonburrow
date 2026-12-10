@@ -132,6 +132,7 @@ func _ready() -> void:
 	build_shell()
 	get_viewport().size_changed.connect(check_safe_area)
 	effects = MoonEffects.new()
+	MoonUI.answer_press = effects.press
 	add_child(effects)
 	show_page("Home")
 	if not store.notice.is_empty():
@@ -380,7 +381,7 @@ func show_page(destination: String, preserve_scroll: bool = false) -> void:
 	status_seen = status
 	if changed:
 		effects.enter(content)
-		audio.play_cue("tap")
+		audio.play_cue("page")
 	if page == "Home" and not pending_placement.is_empty():
 		var id := pending_placement
 		pending_placement = ""
@@ -403,14 +404,21 @@ func act(result: Dictionary) -> void:
 		if tales_ready > tales_ready_seen and not result.has("lines"):
 			status += "  ✦ A Familiar Tale can carry on, in the Moon Journal."
 		tales_ready_seen = tales_ready
-		audio.play_cue("discovery" if result.has("discovered") else ("merge" if result.get("merged", false) else result.get("cue", "tap")))
-		if state.value.settings.haptics and OS.get_name() == "Android":
-			Input.vibrate_handheld(20)
+		var cue: String = "arrival" if result.has("discovered") else ("merge" if result.get("merged", false) else str(result.get("cue", "tap")))
+		audio.play_cue(cue)
+		feel(cue)
 	show_page(page, true)
 	if result.has("discovered"):
 		show_discovery(result.discovered)
 	if result.ok and gained > 0:
 		feedback_after_layout("reward", "DiscoveryStage" if result.has("discovered") else str(result.get("feedback_target", "")), gained)
+
+# A small touch to go with what happened, if vibration is on: barely there
+# for the everyday, a little more for what is rare.
+const TOUCHES := {"select": 8, "tap": 10, "merge": 14, "place": 16, "craft": 22, "discovery": 30, "arrival": 45}
+
+func feel(cue: String) -> void:
+	if state.value.settings.haptics and OS.get_name() == "Android": Input.vibrate_handheld(int(TOUCHES.get(cue, 10)))
 
 func feedback_after_layout(kind: String, target_name: String, amount: int = 0, scope_name: String = "") -> void:
 	var revision := effects.generation
@@ -502,6 +510,7 @@ func home() -> void:
 		art.set_meta("room_size", Vector2(float(dimensions[0]), float(dimensions[1])))
 		art.z_index = int(slot.z)
 		room.add_child(art)
+		if str(decor.category) == "lighting" and effects.enabled: glow(art)
 		# Touching a treasure asks about it. Inside the picture, so whoever
 		# sits in front of it is still the one who is tapped.
 		var touch := MoonUI.button("", treasure_touched.bind(str(decor.id)))
@@ -613,6 +622,14 @@ func resting_places() -> Dictionary:
 	return seating
 
 # Each friend's own small way of keeping still.
+# Lamps and candles are never quite still: a slow, shallow brightening that
+# no two of them keep the same time with.
+func glow(art: Control) -> void:
+	var slow := 1.9 + 0.7 * absf(sin(float(str(art.name).hash() % 1000)))
+	var light := art.create_tween().set_loops()
+	light.tween_property(art, "self_modulate", Color(1.12, 1.09, 1.02), slow).set_trans(Tween.TRANS_SINE)
+	light.tween_property(art, "self_modulate", Color(0.96, 0.95, 0.94), slow * 1.3).set_trans(Tween.TRANS_SINE)
+
 func breathe(rabbit: Control, way: Dictionary) -> void:
 	var length := float(way.breath)
 	var breathing := rabbit.create_tween().set_loops()
@@ -1533,10 +1550,13 @@ func speech_bubble(rabbit: Control, text: String) -> Label:
 	return bubble
 
 func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
+	# The same dialog drawn again after a choice simply changes in place.
+	var again: bool = is_instance_valid(overlay) and overlay.get_meta("title", "") == title
 	close_overlay()
 	overlay = Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.z_index = 30
+	overlay.set_meta("title", title)
 	add_child(overlay)
 	var veil := ColorRect.new()
 	veil.color = Color(0.04, 0.03, 0.07, 1.0)
@@ -1561,6 +1581,7 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	var footer := MoonUI.button(footer_text, action)
 	footer.name = "DialogAction"
 	column.add_child(footer)
+	if not again: effects.enter(scroller)
 	return inner
 
 # A dialog reached from another one. Its footer, and Android's Back, return
@@ -1789,7 +1810,12 @@ func show_letter() -> void:
 func show_settings() -> void:
 	var box := dialog("A quieter kind of magic")
 	for key in ["music", "ambience", "sfx"]:
-		box.add_child(MoonUI.label({"music":"Music", "ambience":"Ambience", "sfx":"Sound effects"}[key], 22))
+		var sound_name: String = {"music":"Music", "ambience":"Ambience", "sfx":"Sound effects"}[key]
+		var level := MoonUI.label("", 22)
+		level.name = "Level_" + key
+		var write := func(value: float) -> void: level.text = sound_name + (" · off" if value <= 0.0 else " · %d%%" % roundi(value * 100.0))
+		write.call(float(state.value.settings[key]))
+		box.add_child(level)
 		var slider := HSlider.new()
 		slider.name = "Volume_" + key
 		slider.min_value = 0
@@ -1798,15 +1824,25 @@ func show_settings() -> void:
 		slider.value = state.value.settings[key]
 		slider.custom_minimum_size.y = 72
 		box.add_child(slider)
-		slider.value_changed.connect(set_setting.bind(key))
+		# Heard as it moves; written once it is let go.
+		slider.value_changed.connect(func(value: float) -> void:
+			write.call(value)
+			state.value.settings[key] = value
+			audio.apply_settings(state.value.settings)
+			settings_changed = true
+			if key == "sfx": audio.play_cue("craft"))
+		slider.drag_ended.connect(func(_moved: bool) -> void: save_settings())
+	overlay.tree_exiting.connect(save_settings)
 	for key in ["reduced_motion", "haptics"]:
 		var toggle := CheckButton.new()
 		toggle.mouse_filter = Control.MOUSE_FILTER_PASS
-		toggle.text = key.replace("_", " ").capitalize()
+		toggle.text = {"reduced_motion": "Less movement", "haptics": "Gentle vibration"}[key]
+		toggle.name = "Toggle_" + key
 		toggle.button_pressed = state.value.settings[key]
 		toggle.custom_minimum_size.y = 72
 		box.add_child(toggle)
 		toggle.toggled.connect(set_setting.bind(key))
+		box.add_child(MoonUI.label({"reduced_motion": "Friends sit still, pages change at once, and nothing drifts or sparkles.", "haptics": "A small touch when something happens. Phones only."}[key], 16, Color("bfb0cc")))
 	box.add_child(MoonUI.button("Read the field guide again", show_tutorial))
 	box.add_child(MoonUI.button("Credits & a little gratitude", show_credits))
 	box.add_child(MoonUI.label("Progress saves automatically after each action.\n" + ("Your save is safe." if store.writable else store.notice), 18))
@@ -1822,10 +1858,19 @@ func show_licenses() -> void:
 	for path in ["res://THIRD_PARTY_NOTICES.txt", "res://assets/licenses/GODOT-LICENSE.txt", "res://assets/fonts/cormorantgaramond-OFL.txt", "res://assets/fonts/nunitosans-OFL.txt", "res://assets/licenses/GODOT-COPYRIGHT.txt"]:
 		box.add_child(MoonUI.label(FileAccess.get_file_as_string(path), 16))
 
+var settings_changed := false
+
+func save_settings() -> void:
+	if not settings_changed: return
+	settings_changed = false
+	store.save(state)
+
 func set_setting(value: Variant, key: String) -> void:
 	state.value.settings[key] = value
 	audio.apply_settings(state.value.settings)
+	settings_changed = false
 	store.save(state)
+	if key == "haptics" and value: feel("discovery")
 	if key == "reduced_motion":
 		show_page(page, true)
 

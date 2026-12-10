@@ -100,6 +100,9 @@ static func heart_line(text: String, size: int) -> HBoxContainer:
 	row.add_child(label(text, size, Color("e7a3c0")))
 	return row
 
+# Set by the app: how a button answers being pressed (button, is it down).
+static var answer_press: Callable
+
 static func button(text: String, action: Callable, enabled: bool = true) -> Button:
 	var node := Button.new()
 	# Let an ancestor ScrollContainer observe touch presses/drags. Godot
@@ -111,6 +114,9 @@ static func button(text: String, action: Callable, enabled: bool = true) -> Butt
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	node.disabled = not enabled
 	node.pressed.connect(action)
+	if answer_press.is_valid():
+		node.button_down.connect(func() -> void: if answer_press.is_valid(): answer_press.call(node, true))
+		node.button_up.connect(func() -> void: if answer_press.is_valid(): answer_press.call(node, false))
 	return node
 
 static func text_backing() -> StyleBoxFlat:

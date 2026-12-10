@@ -295,6 +295,9 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		return
 	var beat: Dictionary = beats[index]
 	var box := scene(item, "Not now")
+	# Each beat arrives softly, like a page turning.
+	app.effects.enter(box)
+	if index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
 	for line in reply:
 		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
@@ -424,7 +427,7 @@ func choose_part(id: String, category_id: String, option_id: String, color_id: S
 		app.toast.text = result.message
 		return
 	if domain.active(id): app.store.save(app.state)
-	app.audio.play_cue("tap")
+	app.audio.play_cue("select")
 	arrange(id, str(result.reaction))
 
 # A finished tale, remembered: the scene as it was arranged, what the player
