@@ -1,0 +1,86 @@
+{
+  "kit": "button_table_setting",
+  "scene": "button_table_setting",
+  "canvas": [
+    1280,
+    800
+  ],
+  "defaults": {
+    "cloth": "rose_velvet",
+    "tea": "wildflower",
+    "centre": "lantern"
+  },
+  "layers": [
+    {
+      "file": "table_base.png",
+      "group": "base",
+      "order": 0,
+      "status": "draft",
+      "opaque": true
+    },
+    {
+      "file": "cloth_rose_velvet.png",
+      "group": "cloth",
+      "option": "rose_velvet",
+      "order": 10,
+      "status": "draft"
+    },
+    {
+      "file": "cloth_moss_linen.png",
+      "group": "cloth",
+      "option": "moss_linen",
+      "order": 10,
+      "status": "draft"
+    },
+    {
+      "file": "cloth_midnight_blue.png",
+      "group": "cloth",
+      "option": "midnight_blue",
+      "order": 10,
+      "status": "draft"
+    },
+    {
+      "file": "tea_wildflower.png",
+      "group": "tea",
+      "option": "wildflower",
+      "order": 20,
+      "status": "draft"
+    },
+    {
+      "file": "tea_mismatched.png",
+      "group": "tea",
+      "option": "mismatched",
+      "order": 20,
+      "status": "draft"
+    },
+    {
+      "file": "tea_celestial.png",
+      "group": "tea",
+      "option": "celestial",
+      "order": 20,
+      "status": "draft"
+    },
+    {
+      "file": "centre_lantern.png",
+      "group": "centre",
+      "option": "lantern",
+      "order": 30,
+      "status": "draft"
+    },
+    {
+      "file": "centre_flowers.png",
+      "group": "centre",
+      "option": "flowers",
+      "order": 30,
+      "status": "draft"
+    },
+    {
+      "file": "centre_fallen_star.png",
+      "group": "centre",
+      "option": "fallen_star",
+      "order": 30,
+      "status": "draft"
+    }
+  ],
+  "reference": "reference_default.png"
+}

@@ -106,6 +106,7 @@ Option ids (the part after `cloth_`, `tea_`, `centre_`) are permanent and match 
 
 - **Directories:** masters stay in the art workspace (or the art inbox). Production files go to `res://assets/tales/button_table/` (new folder; the placeholders in `assets/tales/placeholder/button_table/` stay until the swap, then the scene's layer paths are pointed at the new files in one change).
 - **Delivery:** the ten P1 layers plus the flattened `reference_default.png`, all at exactly the same size.
+- **Checking it yourself:** [LAYER_KIT.md](../LAYER_KIT.md) does points 1 to 4 below in one command, and makes a page to try all 27 tables.
 - **How Claude validates (before integrating):**
   1. Every file: PNG, RGBA, identical dimensions, 16:10.
   2. Every non-base layer has real transparency (checked from the alpha channel, not by eye), no opaque background or "checkerboard" painted in, and no partly transparent matte fringe.
