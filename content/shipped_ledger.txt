@@ -1,0 +1,498 @@
+# What saves may rely on. Never edit or remove a line by hand; see tests/content_ledger_test.gd.
+collection astral_reverie
+collection dreamtide_carnival
+collection hearth
+collection hollowveil
+collection mosswild_grove
+collection neon_menagerie
+collection patchwork_atelier
+collection velvet_reverie
+colour amethyst
+colour astral
+colour aurora
+colour candlelight
+colour comet
+colour dusk_violet
+colour fern_shadow
+colour frog_choir
+colour frog_glow
+colour gilded
+colour hearth_amber
+colour hearthwood
+colour lamplight
+colour lavender_frost
+colour lichen
+colour masquerade
+colour midnight_ink
+colour moonstone
+colour nebula
+colour old_page
+colour otherside
+colour pearl
+colour rose_quartz
+colour sea_glass
+colour spellspark
+colour starglass
+colour tidepool
+colour twilight_pink
+colour velvet_noir
+colour velvet_rose
+colour wayfarer
+companion bases lop
+companion bases upright
+companion eyes amber
+companion eyes moss
+companion eyes violet
+companion piece lace_bonnet fits lop
+companion piece lace_bonnet fits upright
+companion piece lace_bonnet is head, free
+companion piece moon_bow fits lop
+companion piece moon_bow fits upright
+companion piece moon_bow is neck, free
+companion piece moon_pendant fits lop
+companion piece moon_pendant fits upright
+companion piece moon_pendant is neck, earned
+companion piece spectacles fits lop
+companion piece spectacles fits upright
+companion piece spectacles is eyes, free
+companion piece star_clip fits lop
+companion piece star_clip fits upright
+companion piece star_clip is head, free
+find meadow_arrow in meadow
+find meadow_hollow in meadow
+find meadow_signpost in meadow
+find meadow_sporering in meadow
+find meadow_starglass in meadow
+find meadow_story in meadow
+find moss_choir in mosswild
+find moss_frogs in mosswild
+find moss_log in mosswild
+find moss_loom in mosswild
+find moss_patch in mosswild
+find moss_sprouts in mosswild
+find moss_story in mosswild
+find ruins_candles in ruins
+find ruins_candles_lit in ruins
+find ruins_chart in ruins
+find ruins_crystals in ruins
+find ruins_lace in ruins
+find ruins_scorch in ruins
+find ruins_story in ruins
+find ruins_window in ruins
+find star_bloom in starfall
+find star_comet in starfall
+find star_constellation in starfall
+find star_moth in starfall
+find star_second_stone in starfall
+find star_stone in starfall
+find star_story in starfall
+find water_bubbles in moonwater
+find water_door in moonwater
+find water_glass in moonwater
+find water_mirror in moonwater
+find water_otherside in moonwater
+find water_pearl in moonwater
+find water_story in moonwater
+frame burrow_portrait
+friend button
+friend cinder
+friend hex
+friend morel
+friend nyx
+friend selene
+friend velvet
+friend wisp
+ingredient botanical_1
+ingredient botanical_2
+ingredient botanical_3
+ingredient botanical_4
+ingredient fungal_1
+ingredient fungal_2
+ingredient fungal_3
+ingredient fungal_4
+ingredient mineral_1
+ingredient mineral_2
+ingredient mineral_3
+ingredient mineral_4
+keeper always has: background, brows, clothing, ears, eyes, mouth, nose
+keeper base keeper_bust_v1
+keeper colour channels: cloth_primary, eye_left, eye_right, hair_primary, hair_secondary, lip, skin
+keeper hair pattern gradient
+keeper hair pattern solid
+keeper hair pattern split
+keeper hair pattern streaks
+keeper piece back_midnight fits keeper_bust_v1
+keeper piece back_midnight goes with everything
+keeper piece back_midnight is background, free
+keeper piece back_moss fits keeper_bust_v1
+keeper piece back_moss goes with everything
+keeper piece back_moss is background, free
+keeper piece back_prism fits keeper_bust_v1
+keeper piece back_prism goes with everything
+keeper piece back_prism is background, free
+keeper piece brows_bold fits keeper_bust_v1
+keeper piece brows_bold goes with everything
+keeper piece brows_bold is brows, free
+keeper piece brows_playful fits keeper_bust_v1
+keeper piece brows_playful goes with everything
+keeper piece brows_playful is brows, free
+keeper piece brows_soft fits keeper_bust_v1
+keeper piece brows_soft goes with everything
+keeper piece brows_soft is brows, free
+keeper piece cat_ears fits keeper_bust_v1
+keeper piece cat_ears goes with everything
+keeper piece cat_ears is head_feature, free
+keeper piece celestial_drape fits keeper_bust_v1
+keeper piece celestial_drape goes with everything
+keeper piece celestial_drape is clothing, free
+keeper piece crescent_piercing fits keeper_bust_v1
+keeper piece crescent_piercing goes with everything
+keeper piece crescent_piercing is piercing, free
+keeper piece ears_elf fits keeper_bust_v1
+keeper piece ears_elf goes with everything
+keeper piece ears_elf is ears, free
+keeper piece ears_human fits keeper_bust_v1
+keeper piece ears_human goes with everything
+keeper piece ears_human is ears, free
+keeper piece evening_clip fits keeper_bust_v1
+keeper piece evening_clip goes with everything
+keeper piece evening_clip is hair_clip, free
+keeper piece eyes_almond fits keeper_bust_v1
+keeper piece eyes_almond goes with everything
+keeper piece eyes_almond is eyes, free
+keeper piece eyes_dreamy fits keeper_bust_v1
+keeper piece eyes_dreamy goes with everything
+keeper piece eyes_dreamy is eyes, free
+keeper piece eyes_round fits keeper_bust_v1
+keeper piece eyes_round goes with everything
+keeper piece eyes_round is eyes, free
+keeper piece eyes_soft fits keeper_bust_v1
+keeper piece eyes_soft goes with everything
+keeper piece eyes_soft is eyes, free
+keeper piece freckles fits keeper_bust_v1
+keeper piece freckles goes with everything
+keeper piece freckles is markings, free
+keeper piece fringe_blunt fits keeper_bust_v1
+keeper piece fringe_blunt goes with everything
+keeper piece fringe_blunt is fringe, free
+keeper piece fringe_curl fits keeper_bust_v1
+keeper piece fringe_curl goes with everything
+keeper piece fringe_curl is fringe, free
+keeper piece fringe_wisps fits keeper_bust_v1
+keeper piece fringe_wisps goes with everything
+keeper piece fringe_wisps is fringe, free
+keeper piece front_parted fits keeper_bust_v1
+keeper piece front_parted goes with everything
+keeper piece front_parted is front_hair, free
+keeper piece front_short fits keeper_bust_v1
+keeper piece front_short goes with everything
+keeper piece front_short is front_hair, free
+keeper piece front_swept fits keeper_bust_v1
+keeper piece front_swept goes with everything
+keeper piece front_swept is front_hair, free
+keeper piece hearth_sweater fits keeper_bust_v1
+keeper piece hearth_sweater goes with everything
+keeper piece hearth_sweater is clothing, free
+keeper piece hoop_earrings fits keeper_bust_v1
+keeper piece hoop_earrings goes with everything
+keeper piece hoop_earrings is earrings, free
+keeper piece keeper_keepsake fits keeper_bust_v1
+keeper piece keeper_keepsake goes with everything
+keeper piece keeper_keepsake is necklace, earned by moon_pendant
+keeper piece little_horns fits keeper_bust_v1
+keeper piece little_horns goes with everything
+keeper piece little_horns is head_feature, free
+keeper piece midnight_lace fits keeper_bust_v1
+keeper piece midnight_lace goes with everything
+keeper piece midnight_lace is clothing, free
+keeper piece mosswild_collar fits keeper_bust_v1
+keeper piece mosswild_collar goes with everything
+keeper piece mosswild_collar is clothing, free
+keeper piece mouth_calm fits keeper_bust_v1
+keeper piece mouth_calm goes with everything
+keeper piece mouth_calm is mouth, free
+keeper piece mouth_fangs fits keeper_bust_v1
+keeper piece mouth_fangs goes with everything
+keeper piece mouth_fangs is mouth, free
+keeper piece mouth_smile fits keeper_bust_v1
+keeper piece mouth_smile goes with everything
+keeper piece mouth_smile is mouth, free
+keeper piece mouth_smirk fits keeper_bust_v1
+keeper piece mouth_smirk goes with everything
+keeper piece mouth_smirk is mouth, free
+keeper piece nose_angular fits keeper_bust_v1
+keeper piece nose_angular goes with everything
+keeper piece nose_angular is nose, free
+keeper piece nose_soft fits keeper_bust_v1
+keeper piece nose_soft goes with everything
+keeper piece nose_soft is nose, free
+keeper piece rear_bob fits keeper_bust_v1
+keeper piece rear_bob goes with everything
+keeper piece rear_bob is rear_hair, free
+keeper piece rear_crop fits keeper_bust_v1
+keeper piece rear_crop goes with everything
+keeper piece rear_crop is rear_hair, free
+keeper piece rear_curls fits keeper_bust_v1
+keeper piece rear_curls goes with everything
+keeper piece rear_curls is rear_hair, free
+keeper piece rear_waves fits keeper_bust_v1
+keeper piece rear_waves goes with everything
+keeper piece rear_waves is rear_hair, free
+keeper piece round_glasses fits keeper_bust_v1
+keeper piece round_glasses goes with everything
+keeper piece round_glasses is glasses, free
+keeper piece star_marks fits keeper_bust_v1
+keeper piece star_marks goes with everything
+keeper piece star_marks is markings, free
+keeper piece velvet_choker fits keeper_bust_v1
+keeper piece velvet_choker goes with everything
+keeper piece velvet_choker is choker, free
+light aurora from project naturalists_notebook
+light candlelit from the start
+light deep_night from the start
+light lantern_festival from project lived_in
+light moonlit from the start
+light rose_dawn from project delighted_household
+light sea_glass from project sea_glass_study
+light spellspark from tale hex_spell
+light supper_lamps from tale button_table
+light violet_hour from project violet_hour
+look carnival_star from project familiar_fashion
+look celestial from starter true
+look comet_runner from find star_comet
+look dawn_ribbon from project delighted_household
+look fireside_nap from familiar cinder
+look frog_lantern from find moss_frogs
+look half_awake from familiar wisp
+look hearthside from starter true
+look hollow_witch from familiar hex
+look keepsake_keeper from part keeper_keepsake
+look lantern_evening from project lived_in
+look masquerade from tale velvet_masquerade
+look midnight_lace from starter true
+look moonlit_vanity from familiar selene
+look moss_wanderer from starter true
+look moth_salon from project midnight_salon
+look mushroom_picnic from familiar morel
+look neon_tide from project sea_glass_study
+look patchwork_painter from project keeper_of_your_own
+look starfall_drape from find star_constellation
+look tidy_apprentice from familiar button
+look velvet_rose_gown from familiar velvet
+milestone sanctuary_0
+milestone sanctuary_1
+milestone sanctuary_2
+milestone sanctuary_3
+milestone sanctuary_4
+offering clover_biscuit
+offering dreamcap_tea
+offering eclipse_charm
+offering ember_truffle
+offering ghostlight_elixir
+offering lunar_incense
+offering midnight_macaron
+offering rose_curio
+page celestial_sanctuary gives colour nebula
+page complete_wardrobe gives colour velvet_noir
+page cosy_corner gives colour hearth_amber
+page delighted_household gives colour rose_quartz
+page every_mood gives colour twilight_pink
+page every_story gives colour hearthwood
+page familiar_fashion gives colour lavender_frost
+page grove_at_home gives colour fern_shadow
+page island_memory gives colour old_page
+page keeper_of_your_own gives colour gilded
+page lived_in gives colour moonstone
+page many_places gives colour wayfarer
+page midnight_salon gives colour midnight_ink
+page naturalists_notebook gives colour aurora
+page sea_glass_study gives colour tidepool
+page violet_hour gives colour amethyst
+place meadow opens with 0 friends
+place moonwater opens with 3 friends
+place mosswild opens with 2 friends
+place ruins opens with 1 friends
+place starfall opens with 5 friends
+scene button_table_setting centre can be candles
+scene button_table_setting centre can be fallen_star
+scene button_table_setting centre can be flowers
+scene button_table_setting centre can be lantern
+scene button_table_setting centre can be moss
+scene button_table_setting centre without a colour
+scene button_table_setting cloth can be gingham
+scene button_table_setting cloth can be lace
+scene button_table_setting cloth can be linen
+scene button_table_setting cloth can be midnight_blue
+scene button_table_setting cloth can be moss_linen
+scene button_table_setting cloth can be rose_velvet
+scene button_table_setting cloth in midnight
+scene button_table_setting cloth in moss
+scene button_table_setting cloth in oat
+scene button_table_setting cloth in rose
+scene button_table_setting cloth without a colour
+scene button_table_setting tea can be celestial
+scene button_table_setting tea can be mismatched
+scene button_table_setting tea can be moon
+scene button_table_setting tea can be thimbles
+scene button_table_setting tea can be wildflower
+scene button_table_setting tea without a colour
+scene hex_practice_cauldron ingredient can be clover
+scene hex_practice_cauldron ingredient can be moonwater
+scene hex_practice_cauldron ingredient can be moth_dust
+scene hex_practice_cauldron ingredient without a colour
+scene hex_practice_cauldron stir can be clockwise
+scene hex_practice_cauldron stir can be still
+scene hex_practice_cauldron stir can be widdershins
+scene hex_practice_cauldron stir without a colour
+scene hex_practice_cauldron word can be backwards
+scene hex_practice_cauldron word can be sung
+scene hex_practice_cauldron word can be whisper
+scene hex_practice_cauldron word without a colour
+story button_biscuit of button
+story button_cushions of button
+story button_supper of button
+story button_sweeping of button
+story cinder_truffle of cinder
+story cinder_warmth of cinder
+story hex_crystal of hex
+story hex_macaron of hex
+story hex_scorch of hex
+story hex_spell of hex
+story morel_labels of morel
+story morel_patch of morel
+story morel_tea of morel
+story nyx_charm of nyx
+story nyx_rug of nyx
+story nyx_watch of nyx
+story selene_incense of selene
+story selene_mirror of selene
+story selene_pool of selene
+story velvet_curio of velvet
+story velvet_gothic of velvet
+story velvet_lace of velvet
+story velvet_masquerade of velvet
+story wisp_books of wisp
+story wisp_door of wisp
+story wisp_dream of wisp
+story wisp_elixir of wisp
+tale button_table can be at a_place
+tale button_table can be at invitation
+tale button_table can be at moment
+tale button_table can be at on_the_table
+tale button_table can be at seats
+tale button_table can be at the_table
+tale button_table can be at treat
+tale button_table gives light supper_lamps
+tale button_table gives note button_supper
+tale button_table keeps the scene button_table_setting
+tale button_table remembers join: love
+tale button_table remembers join: occasion
+tale button_table remembers join: sit_with_me
+tale button_table remembers on_the_table: clover_biscuit
+tale button_table remembers on_the_table: dreamcap_tea
+tale button_table remembers on_the_table: ember_truffle
+tale button_table remembers on_the_table: midnight_macaron
+tale button_table remembers seats: anywhere
+tale button_table remembers seats: lantern
+tale button_table remembers seats: window
+tale button_table remembers table_for: sitting
+tale button_table remembers table_for: talking
+tale button_table remembers table_for: tea
+tale button_table remembers together: adventure
+tale button_table remembers together: cupboard
+tale button_table remembers together: quiet
+tale button_table remembers treat: clover_biscuit
+tale button_table remembers treat: dreamcap_tea
+tale button_table remembers treat: ember_truffle
+tale button_table remembers treat: midnight_macaron
+tale button_table with button
+tale hex_spell can be at brew
+tale hex_spell can be at cast
+tale hex_spell can be at clues
+tale hex_spell can be at ingredient
+tale hex_spell gives light spellspark
+tale hex_spell gives note hex_spell
+tale hex_spell gives palette spellspark
+tale hex_spell remembers cast: shouted
+tale hex_spell remembers cast: sung
+tale hex_spell remembers cast: whisper
+tale hex_spell remembers ingredient: elixir
+tale hex_spell with hex
+tale velvet_masquerade can be at costume
+tale velvet_masquerade can be at guest
+tale velvet_masquerade can be at inspiration
+tale velvet_masquerade can be at mask
+tale velvet_masquerade can be at the_room
+tale velvet_masquerade gives look masquerade
+tale velvet_masquerade gives note velvet_masquerade
+tale velvet_masquerade gives palette masquerade
+tale velvet_masquerade remembers a Keeper at guest
+tale velvet_masquerade remembers mask: moth
+tale velvet_masquerade remembers mask: none
+tale velvet_masquerade remembers mask: rose
+tale velvet_masquerade remembers mask: stars
+tale velvet_masquerade with velvet
+treasure black_lace_curtain
+treasure black_lace_curtain fits curtain_hook
+treasure black_lace_curtain fits wall
+treasure cloud_pillow
+treasure cloud_pillow fits cushion
+treasure cloud_pillow fits floor
+treasure cozy_lantern
+treasure cozy_lantern fits lighting
+treasure cozy_lantern fits shelf
+treasure cozy_lantern fits sill_left
+treasure cozy_lantern fits sill_right
+treasure crescent_mirror
+treasure crescent_mirror fits curtain_hook
+treasure crescent_mirror fits wall
+treasure crystal_ball
+treasure crystal_ball fits shelf
+treasure crystal_ball fits sill_left
+treasure crystal_ball fits sill_right
+treasure dreamcatcher
+treasure dreamcatcher fits curtain_hook
+treasure dreamcatcher fits wall
+treasure hanging_ivy
+treasure hanging_ivy fits botanical
+treasure hanging_ivy fits curtain_hook
+treasure hanging_ivy fits sill_right
+treasure midnight_rug
+treasure midnight_rug fits rug
+treasure moss_cushion
+treasure moss_cushion fits cushion
+treasure moss_cushion fits floor
+treasure mushroom_terrarium
+treasure mushroom_terrarium fits shelf
+treasure mushroom_terrarium fits sill_left
+treasure mushroom_terrarium fits sill_right
+treasure patchwork_rug
+treasure patchwork_rug fits rug
+treasure potion_shelf
+treasure potion_shelf fits curtain_hook
+treasure potion_shelf fits wall
+treasure rabbit_plush
+treasure rabbit_plush fits botanical
+treasure rabbit_plush fits cushion
+treasure rabbit_plush fits floor
+treasure rabbit_plush fits sill_left
+treasure skull_candle
+treasure skull_candle fits lighting
+treasure skull_candle fits shelf
+treasure skull_candle fits sill_left
+treasure skull_candle fits sill_right
+treasure spellbook_stack
+treasure spellbook_stack fits shelf
+treasure spellbook_stack fits sill_left
+treasure spellbook_stack fits sill_right
+treasure star_garland
+treasure star_garland fits curtain_hook
+treasure star_garland fits wall
+treasure star_lantern
+treasure star_lantern fits lighting
+treasure star_lantern fits shelf
+treasure star_lantern fits sill_left
+treasure star_lantern fits sill_right
+treasure velvet_cushion
+treasure velvet_cushion fits cushion
+treasure velvet_cushion fits floor

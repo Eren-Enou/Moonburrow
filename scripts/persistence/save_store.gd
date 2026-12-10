@@ -230,7 +230,7 @@ func read_file(path: String) -> Variant:
 
 func load_state() -> MoonState:
 	var state := MoonState.new()
-	if not FileAccess.file_exists(base_path) and not FileAccess.file_exists(base_path + ".bak"):
+	if not FileAccess.file_exists(base_path) and not FileAccess.file_exists(base_path + ".bak") and not FileAccess.file_exists(base_path + ".tmp"):
 		return state
 	var data = read_file(base_path)
 	if data is Dictionary and whole(data.get("version", 0)) and data.get("version", 0) > MoonState.VERSION:
@@ -242,6 +242,20 @@ func load_state() -> MoonState:
 		migration_source = base_path if migration_version < MoonState.VERSION else ""
 		state.value = migrated(data)
 		add_audio_defaults(state)
+		return state
+	# A finished .tmp beside a missing or damaged save is a save that was
+	# stopped just before it took its place: newer than the copy in .bak.
+	# Only ever read in this version; what it replaces keeps its own copy.
+	data = read_file(base_path + ".tmp")
+	if valid(data):
+		state.value = migrated(data)
+		add_audio_defaults(state)
+		if FileAccess.file_exists(base_path):
+			preserve_file(base_path)
+			notice = "Your last safe save was recovered. The damaged file has been preserved."
+		return state
+	# The very first save, stopped before it was whole: nothing is lost.
+	if not FileAccess.file_exists(base_path) and not FileAccess.file_exists(base_path + ".bak"):
 		return state
 	data = read_file(base_path + ".bak")
 	if valid_source(data):

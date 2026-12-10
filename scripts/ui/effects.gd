@@ -37,7 +37,7 @@ func active_count() -> int:
 func press(target: Control, down: bool) -> void:
 	if not enabled and target.scale == Vector2.ONE: return
 	target.pivot_offset = target.size * 0.5
-	var previous: Variant = target.get_meta("press_tween", null)
+	var previous: Variant = target.get_meta("press_tween") if target.has_meta("press_tween") else null
 	if previous is Tween and previous.is_valid(): previous.kill()
 	var move := target.create_tween()
 	target.set_meta("press_tween", move)

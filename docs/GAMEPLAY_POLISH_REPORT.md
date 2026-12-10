@@ -137,3 +137,45 @@ Less movement turns all of the movement above off. Nothing blocks: the
 longest effect is under a second and never waits for the player. Evidence:
 `tests/audio_test.gd`, `tests/effects_review.gd`, `tests/ambience_review.gd`.
 How it sounds on a phone's own speaker needs human ears.
+
+## 8. Can everything be reached, and kept?
+
+`tests/progression_audit.gd` lives 39 lives: 24 from a fresh save and five
+from each of three older ones. Each player picks at random among what the game
+offers at that moment, and sometimes just moves things about. The Forage board
+is taken as given; Moon Dust is not.
+
+| Question | Answer |
+|---|---|
+| Is anything unreachable? | No. All 8 friends, 18 treasures, 35 finds, 27 stories, 31 colours, 16 pages, 3 tales, 22 looks, 10 lights, 5 milestones and the keepsake, in every life, in any order |
+| How long does it take? | 201 to 448 choices (middle 281) from a fresh save |
+| Is grinding for Dust needed? | No. The game hands out 985 along the way; all treasures together cost 750 |
+| Is anything ever taken away? | No. Checked after every choice, including looks and lights, which depend on other things |
+| Is anything given twice? | No. At the end everything is asked for again; nothing changes |
+| Does "what next" ever mislead? | No. Every suggested next step in a collection was open at that moment |
+
+The greedy journey bot still finds its longest quiet stretches while gathering
+for Nyx (59 taps) and for the shared treats (54 and 57). Nothing was changed
+there: a person has to say whether that is slow or restful.
+Two things are left for a decision (PROGRESSION_PROPOSALS.md): Neon Menagerie
+has no early look, and Dust has no use once every treasure is kept.
+
+## 9. Saves that survive
+
+| Before | Now |
+|---|---|
+| A save stopped just before it took its place was ignored if the main file was missing or damaged | The finished copy is used: it is the newest. Only then the older one |
+| Retiring or renaming content could make an older save unreadable, noticed only by someone's phone | `content/shipped_ledger.txt` lists 497 things saves rely on. The check fails if one stops being true |
+| Every pressed button logged an engine error (new in section 7, found by the full suite) | Fixed |
+
+| Treated badly | Result |
+|---|---|
+| A real process killed 30 times while saving a large sanctuary (`tools/save_kill_review.py`, desktop) | Nothing announced as saved was lost |
+| Stopped at every step of a write (30 states of the three files) | The last thing done, or the one before; then the game goes on |
+| 160 truncated or scrambled files | Never overwritten; with a copy, recovered and the damaged file kept; without one, saving pauses and says so |
+| 6000 documents with one value replaced | Each judged without a fault |
+| The largest possible save (64 Keepers, 64 companions, 24 outfits, 6 rooms) | 110 KB; unchanged after 25 rounds |
+| The game closed after brewing, at an arrival, while placing, between two answers, while sketching, at a reward | Each is kept whole, once |
+
+No save format change. Migration from v1 and v2 keeps the original bytes as
+before (`tests/save_safety_test.gd`, `tests/baseline_save_test.gd`).
