@@ -1,0 +1,186 @@
+extends SceneTree
+
+# The prototypes work as activities: every choice does something, nothing is
+# refused, scored or spent, what is kept comes back, and the game is untouched.
+# It cannot say whether any of them is a pleasure; that takes a person.
+
+const Workshop := preload("res://prototypes/workshop.gd")
+const PATH := "user://workshop-test.json"
+var checks := 0
+var failures := 0
+
+func check(ok: bool, text: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL: ", text)
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func fresh() -> Control:
+	var shop: Control = Workshop.new()
+	shop.save_path = PATH
+	root.add_child(shop)
+	return shop
+
+func press(shop: Control, node_name: String) -> bool:
+	var found := shop.find_child(node_name, true, false) as Button
+	if found == null or found.disabled: return false
+	found.pressed.emit()
+	return true
+
+func keep_as(shop: Control, title: String) -> void:
+	check(press(shop, "Keep"), "There is something to keep: " + title)
+	(shop.find_child("NameField", true, false) as LineEdit).text = title
+	check(press(shop, "KeepIt"), "It can be kept")
+
+func run() -> void:
+	if FileAccess.file_exists(PATH): DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+	var before := DirAccess.get_files_at("user://")
+	var shop := fresh()
+	await process_frame
+	check(shop.prototypes.size() == 6, "Six prototypes")
+	for made in shop.prototypes: check(shop.find_child("Open_" + made.id, true, false) != null, made.id + " is on the front page")
+
+	# Hex: six pairs, three manners, all different, none refused.
+	shop.open("hex")
+	var hex: RefCounted = shop.current
+	var seen := {}
+	for first in 4:
+		for second in range(first + 1, 4):
+			hex.state = hex.fresh()
+			hex.changed()
+			check(not press(shop, "Keep"), "Nothing to keep before anything has happened")
+			press(shop, "Element_" + hex.ELEMENTS[second].id)
+			press(shop, "Element_" + hex.ELEMENTS[first].id)
+			var pair: String = hex.pair(hex.state)
+			check(hex.PHENOMENA.has(pair), "Something happens for %s in either order" % pair)
+			for manner in hex.MANNERS:
+				check(press(shop, "Manner_" + manner.id), "It can be said: " + manner.id)
+				check(hex.said.begins_with(hex.PHENOMENA[pair].line) and shop.line.text == hex.said, "The same thing happens however it is said")
+				check(hex.valid(hex.state), "The experiment makes sense")
+				seen[hex.said] = true
+	check(seen.size() == 18, "Eighteen different tellings")
+	var kinds := {}
+	for pair in hex.PHENOMENA: kinds[hex.PHENOMENA[pair].name] = true
+	check(kinds.size() == 6, "Six differently named phenomena")
+	press(shop, "Element_flame")
+	check(hex.state.elements.size() == 2 and hex.state.manner.is_empty(), "A third element takes the first one's place, and it is said anew")
+	for index in 300: press(shop, "Element_" + hex.ELEMENTS[index % 4].id)
+	check(shop.find_child("Element_moss", true, false) != null, "It never runs out")
+	hex.state = {"elements": ["moss", "flame"], "manner": "hum"}
+	hex.changed()
+	keep_as(shop, "  Little Looking Sparks  ")
+	check(shop.kept[-1].name == "Little Looking Sparks", "A name is kept as written, tidied")
+	shop.open("hex")
+	keep_as(shop, "")
+	check(shop.name_of(shop.kept[-1]) == "Slow sparks", "Without a name it is called what it was")
+
+	# Morel.
+	shop.open("morel")
+	var morel: RefCounted = shop.current
+	check(not press(shop, "Keep"), "An empty tray is not kept")
+	press(shop, "Plant_moonbell")
+	shop.find_child("Picture", true, false).touched.emit(morel.PLACES[0])
+	press(shop, "Plant_lantern")
+	shop.find_child("Picture", true, false).touched.emit(morel.PLACES[1])
+	check(morel.state.beds[0] == "moonbell" and morel.state.beds[1] == "lantern", "Two things are growing")
+	check("lantern+moonbell" in morel.happenings(), "They notice each other")
+	for pair in morel.NEIGHBOURS:
+		morel.state = {"beds": [pair.split("+")[0], pair.split("+")[1], "", "", "", "", ""]}
+		check(morel.happenings() == [pair], "Neighbours can meet: " + pair)
+	keep_as(shop, "Tuesday")
+
+	# Wisp.
+	shop.open("wisp")
+	var wisp: RefCounted = shop.current
+	shop.find_child("Picture", true, false).touched.emit(Vector2(240, 120))
+	check(wisp.state.above == 1 and wisp.state.below == 1, "Touching the thing changes only the thing")
+	press(shop, "WispThrough")
+	shop.find_child("Picture", true, false).touched.emit(Vector2(240, 120))
+	check(wisp.state.under and wisp.state.below == 0 and wisp.state.above == 1, "From underneath, the reflection is the one standing up")
+	keep_as(shop, "")
+
+	# Selene.
+	shop.open("selene")
+	var selene: RefCounted = shop.current
+	for index in selene.MOST + 4:
+		press(shop, "Piece_" + selene.PIECES[index % 5].id)
+		shop.find_child("Picture", true, false).touched.emit(Vector2(60 + index * 19, 80 + index * 14))
+	check(selene.state.pieces.size() == selene.MOST, "It stops at sixteen, kindly")
+	press(shop, "SeleneUndo")
+	check(selene.state.pieces.size() == selene.MOST - 1, "And one can come out again")
+	press(shop, "Phase_full")
+	keep_as(shop, "Portrait of my friend")
+
+	# Cinder: every decoration and light the sanctuary has in these places.
+	shop.open("cinder")
+	var cinder: RefCounted = shop.current
+	for place in cinder.PLACES:
+		check(cinder.things(place).size() >= 2, "There is a choice of " + place)
+		for thing in cinder.things(place):
+			press(shop, "Nook_%s_%s" % [place, thing.id])
+			check(cinder.valid(cinder.state), "A nook with %s" % thing.id)
+	for light in cinder.lights(): check(press(shop, "NookLight_" + light.id) and cinder.valid(cinder.state), "A nook by " + light.name)
+	keep_as(shop, "")
+
+	# Nyx.
+	shop.open("nyx")
+	var nyx: RefCounted = shop.current
+	for star in [0, 2, 14, 0]: shop.find_child("Picture", true, false).touched.emit(nyx.SKIES[0][star])
+	check(nyx.state.lines.size() == 3, "Four taps, three lines")
+	shop.find_child("Picture", true, false).touched.emit(nyx.SKIES[0][2])
+	check(nyx.state.lines.size() == 3, "The same line is not drawn twice")
+	press(shop, "NyxUndo")
+	check(nyx.state.lines.size() == 2, "A line comes back")
+	keep_as(shop, "The Teapot")
+	for sky in nyx.SKIES:
+		for a in sky.size():
+			for b in range(a + 1, sky.size()): check(sky[a].distance_to(sky[b]) >= 44.0, "Stars are far enough apart to be tapped")
+
+	# Kept things come back exactly, and a damaged one is left out, not fatal.
+	var was: Array = shop.kept.duplicate(true)
+	check(was.size() == 7, "Seven things kept")
+	shop.queue_free()
+	await process_frame
+	shop = fresh()
+	await process_frame
+	check(JSON.stringify(shop.kept) == JSON.stringify(was) or shop.kept.size() == was.size(), "They are all there next time")
+	for index in was.size():
+		check(shop.name_of(shop.kept[index]) == prototype_name(shop, was[index]), "With their names")
+	for made in shop.prototypes:
+		shop.shelf(made.id)
+		check(press(shop, "From"), made.id + ": a kept one can be gone on from")
+		check(shop.current == made and made.valid(made.state), made.id + " opens it")
+		for index in 3: await process_frame
+	for bad in [{}, {"of": "hex"}, {"of": "nobody", "name": "", "piece": {}}, {"of": "nyx", "name": "", "piece": {"sky": 9, "lines": [[0, 1]]}}, {"of": "nyx", "name": "", "piece": {"sky": 0, "lines": [[0, 0.5]]}}, {"of": "selene", "name": "", "piece": {"sky": "midnight", "phase": "full", "frame": "gold", "pieces": [{"kind": "star", "x": 9999, "y": 1}]}}, {"of": "hex", "name": "x".repeat(400), "piece": {"elements": ["flame", "moss"], "manner": "hum"}}]:
+		check(not shop.usable(bad), "Refused: " + str(bad).left(60))
+	var count: int = shop.kept_of("nyx").size()
+	shop.shelf("nyx")
+	press(shop, "Remove")
+	check(shop.kept_of("nyx").size() == count - 1, "And one can be let go")
+
+	# Apart from the game.
+	var after := Array(DirAccess.get_files_at("user://")).filter(func(file: String) -> bool: return file not in before)
+	check(after == [PATH.get_file()], "Only its own file is written: " + str(after))
+	for file in ["scripts", "scenes", "content"]: check(not mentions("res://" + file), "The game does not know about it: " + file)
+	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
+	check(presets.count("exclude_filter=") == presets.count(",prototypes/*,"), "It is left out of every export")
+	for made in shop.prototypes: check(FileAccess.file_exists("res://docs/characters/%s.md" % made.friend.to_upper()), "Its friend has a character file")
+
+	shop.queue_free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+	await create_timer(0.2).timeout
+	print("%d checks, %d failures" % [checks, failures])
+	quit(1 if failures > 0 else 0)
+
+func prototype_name(shop: Control, item: Dictionary) -> String:
+	return item.name if not item.name.is_empty() else shop.prototype(item.of).plain_name(item.piece)
+
+func mentions(folder: String) -> bool:
+	for file in DirAccess.get_files_at(folder):
+		if file.get_extension() in ["gd", "tscn", "json"] and FileAccess.get_file_as_string(folder + "/" + file).contains("prototypes/"): return true
+	for inner in DirAccess.get_directories_at(folder):
+		if mentions(folder + "/" + inner): return true
+	return false

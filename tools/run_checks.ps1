@@ -26,7 +26,7 @@ function Invoke-HostSafetyChecks {
     # that as NativeCommandError; decide success from the real exit status.
     $ErrorActionPreference = 'Continue'
     $global:LASTEXITCODE = $null
-    $hostCheckOutput = & $Python -m unittest discover -s tests -p 'test_android_*.py' 2>&1
+    $hostCheckOutput = & $Python -m unittest discover -s tests -p 'test_*.py' 2>&1
     $hostCheckExit = $LASTEXITCODE
     $hostCheckOutput | ForEach-Object { Write-Output $_.ToString() }
     if ($null -eq $hostCheckExit -or $hostCheckExit -ne 0) {
@@ -85,6 +85,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tales_test.g
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_expression_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_retelling_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_lint_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/workshop_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_keeper_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/portrait_export_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/screen_fit_test.gd')
