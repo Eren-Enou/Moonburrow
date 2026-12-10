@@ -1,5 +1,7 @@
 # B3i — bounded expressive makeup refinement
 
+Delivered: index.html, REPORT.md, HANDOFF.md and DELIVERY_AUDIT.json. This execution plan is retained for rationale; no catalogue expansion or app integration should resume before developer artistic review.
+
 Developer brief: DEVELOPER_BRIEF.txt. Session starts from bc04989490e0901f367ed24ea9a1717ad68afc26 on art/keeper-pilot-v3 in Moonburrow-Art. Protected shared baseline1beb8de remains an ancestor. Claude owns the application checkout and phone; Codex holds only the artwork writer lease.
 
 ## Scope

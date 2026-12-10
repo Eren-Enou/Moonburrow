@@ -47,7 +47,8 @@ def main():
   # Whole images share every non-cosmetic input. The eye region is a source-
   # derived nominal display crop, not a device/GPU measurement or beauty score.
   box=(slice(77,122),slice(38,150));delta=np.abs(after-before)[box]
-  metrics.append({'style':c['mobile_looks'][row*3]['name'].split('/')[0],'changed_eye_pixels_rgb_delta_gt3':int((delta.max(axis=2)>3).sum()),'mean_eye_channel_delta':float(delta.mean()),'before_after_identical':bool(np.array_equal(before,after))})
+  off_delta=np.abs(after-off)[box]
+  metrics.append({'style':c['mobile_looks'][row*3]['name'].split('/')[0],'changed_eye_pixels_rgb_delta_gt3':int((delta.max(axis=2)>3).sum()),'mean_eye_channel_delta':float(delta.mean()),'off_vs_after_changed_eye_pixels_rgb_delta_gt3':int((off_delta.max(axis=2)>3).sum()),'before_after_identical':bool(np.array_equal(before,after))})
   style_names.append(c['mobile_looks'][row*3]['name'].split('/')[0])
  table(mobile,'mobile-comparison.png',['Off','B3h .85','B3i .85'],style_names,'Nominal mobile target —188×235px each','Whole-frame imported-input CPU output, no enlargement. Not an Android capture or human-readability verdict.')
  p.dump(HERE/'mobile-metrics.json',{'target':[188,235],'metrics':metrics,'scope':'Desktop image differences at source-derived nominal phone size; not aesthetic/GPU/Android acceptance.'})

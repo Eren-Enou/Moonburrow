@@ -1,5 +1,7 @@
 # B3i source checkpoint — complete review capture pending
 
+Historical source checkpoint at5b00d3f. Superseded by the completed review/evidence in REPORT.md and DELIVERY_AUDIT.json; the remaining-work wording below records that checkpoint, not the current handoff.
+
 December 9, 2026. Art branch art/keeper-pilot-v3, starting bc04989. This is a bounded refinement of the existing seven eye styles, not a new category catalogue or facial repaint. Live app/saves/device/shared renderer remain untouched.
 
 Four selected original image_gen edits strengthen dramatic wing, gothic fork, smoky outer V and dramatic fan. Two rejected fan versions remain with exact prompts. The first assembled comparison exposed an isolated smoky blob and over-curled fan; history/first-assembled-comparison.png preserves it. Source-derived shadow coverage now connects down to the measured lid, has a lower/broader blend, and uses neutral RGB throughout feathered alpha to avoid dark fringe contamination. Finer fan tips retain lift without the initial filled webbing. The existing soft-wash source gains a slightly broader diffuse field; wispy alpha/silhouette stays exact while its root value darkens to anchor tinted strands. Classic wing stays byte-identical.

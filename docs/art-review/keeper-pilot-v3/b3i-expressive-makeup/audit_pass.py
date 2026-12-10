@@ -9,6 +9,7 @@ def main():
  c=p.read(HERE/'catalog.json');old=p.read(b.PREVIOUS/'catalog.json');lib=p.read(HERE/'cosmetics-library.json')['cosmetics'];geometry=p.read(HERE.parent/'b3h-cosmetic-refinement/eye_geometry.json')['eyes'];contacts=[];changes=[]
  for file,digest in p.read(HERE/'preservation.json')['sha256'].items():check(p.io.sha(p.ROOT/file)==digest,'preserved '+file)
  for key in ['bases','parts','default_appearance','hair_patterns','slots']:check(c[key]==old[key],'unchanged '+key)
+ for key in ['curated_looks','random_looks','proportion_looks']:check(c[key]==old[key],'unchanged appearance recipes '+key)
  for kind in ['blush','lipstick']:check(lib[kind]==old['cosmetics'][kind],'unchanged '+kind+' source/material contract')
  for kind in lib:check([s['id']for s in lib[kind]['styles']]==[s['id']for s in old['cosmetics'][kind]['styles']],'same style IDs '+kind)
  for e in p.read(HERE/'manifest.json')['files']:

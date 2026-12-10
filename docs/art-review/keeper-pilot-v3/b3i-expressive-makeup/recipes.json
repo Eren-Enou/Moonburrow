@@ -2425,5 +2425,6 @@
   "root_value": "lash value .10 at contact -> .50 at 3px above; alpha unchanged by value treatment",
   "smoky_density": "source_alpha * clamp((.60-source_luminance)/.48,.35,.80), then existing 16-native-px feather",
   "shadow_connection": "source-alpha cumulative maximum downward to measured lid minus2px; Gaussian2.5source px; clamp above contact with 2px fade; neutral gray127 throughout expanded support; soft-wash density .65",
+  "smoky_falloff": "inside measured lid span, 2*clamp(1-distance_above_contact/(36*(.9-.5*u)),0,1)^1.2; u is outer->inner normalized eye x; final alpha clamped255",
   "no_new_saved_fields": true
 }

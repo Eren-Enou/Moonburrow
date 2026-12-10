@@ -19,6 +19,16 @@ def connected_shadow(im,geometry,soft=False):
  coverage=np.asarray(Image.fromarray(coverage).filter(p.ImageFilter.GaussianBlur(2.5))).astype(float)
  for geo in geometry:
   for x,y in zip(geo['x'],geo['upper']):coverage[:,x]*=np.clip((y-np.arange(1280))/2.,0,1)
+ if not soft:
+  # A distance falloff makes the selected outer pigment strongest near the
+  # lash line and feather upward, instead of displaying a detached dark peak.
+  # Only the source-derived field is attenuated; no new face/eye is drawn.
+  for side,geo in enumerate(geometry):
+   xx=geo['x']
+   for j,(x,y)in enumerate(zip(xx,geo['upper'])):
+    u=j/(len(xx)-1)if side==0 else 1-j/(len(xx)-1)
+    height=36*(.9-.5*u);d=np.maximum(0,y-np.arange(1280))
+    coverage[:,x]*=2.*np.clip(1-d/height,0,1)**1.2
  a[:,:,3]=np.clip(coverage*(.65 if soft else 1.),0,255).astype('uint8')
  # Blur creates coverage beyond the original RGB support. Keep that pigment
  # neutral gray too, rather than revealing black transparent-border pixels.
@@ -103,7 +113,7 @@ def main():
  c['review_looks']=copy.deepcopy(c['curated_looks']);c['provenance']='b3i-bounded-expressive-makeup';c['manifest']=p.res(HERE/'manifest.json')
  entries=copy.deepcopy(p.read(PREVIOUS/'manifest.json')['files'])
  for e in p.io.FILES.values():e.update(version='b3i-expressive-makeup-v1',source='Original image_gen cosmetic source refinement / source-derived contact and value fields');entries.append(e)
- p.dump(HERE/'catalog.json',c);p.dump(HERE/'cosmetics-library.json',{'cosmetics':library});p.dump(HERE/'manifest.json',{'files':entries});p.dump(HERE/'recipes.json',{'records':recipes,'root_value':'lash value .10 at contact -> .50 at 3px above; alpha unchanged by value treatment','smoky_density':'source_alpha * clamp((.60-source_luminance)/.48,.35,.80), then existing 16-native-px feather','shadow_connection':'source-alpha cumulative maximum downward to measured lid minus2px; Gaussian2.5source px; clamp above contact with 2px fade; neutral gray127 throughout expanded support; soft-wash density .65','no_new_saved_fields':True})
+ p.dump(HERE/'catalog.json',c);p.dump(HERE/'cosmetics-library.json',{'cosmetics':library});p.dump(HERE/'manifest.json',{'files':entries});p.dump(HERE/'recipes.json',{'records':recipes,'root_value':'lash value .10 at contact -> .50 at 3px above; alpha unchanged by value treatment','smoky_density':'source_alpha * clamp((.60-source_luminance)/.48,.35,.80), then existing 16-native-px feather','shadow_connection':'source-alpha cumulative maximum downward to measured lid minus2px; Gaussian2.5source px; clamp above contact with 2px fade; neutral gray127 throughout expanded support; soft-wash density .65','smoky_falloff':'inside measured lid span, 2*clamp(1-distance_above_contact/(36*(.9-.5*u)),0,1)^1.2; u is outer->inner normalized eye x; final alpha clamped255','no_new_saved_fields':True})
  after=snapshot();assert before==after,'Historical artwork or review changed';p.dump(HERE/'preservation.json',{'passed':True,'files':len(before),'sha256':before})
  prompts=p.read(p.ROOT/'docs/keeper_v3_art_prompts.json')
  for name,receipt in p.read(HERE/'source-receipts.json').items():prompts['b3i_'+name]=receipt['prompt']

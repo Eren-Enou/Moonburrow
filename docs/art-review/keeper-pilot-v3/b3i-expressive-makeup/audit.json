@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checks": 3795,
+  "checks": 3798,
   "failures": [],
   "contacts": [
     {
@@ -604,8 +604,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.5098441456212868,
-        -0.4055840189810169
+        -1.5098441456212868,
+        -0.2363641745928362
       ]
     },
     {
@@ -613,10 +613,10 @@
       "eye": "eyes_almond",
       "side": 1,
       "deep_opening_pixels": 0,
-      "coverage": 0.9863013698630136,
+      "coverage": 1.0,
       "root_offsets": [
-        -2.7086537689980332,
-        -0.3996200854970766
+        -2.4242109950450867,
+        -0.23788914235126413
       ]
     },
     {
@@ -626,8 +626,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.8356354664939545,
-        -0.3926043670327317
+        -1.968055968431031,
+        -0.215085210440634
       ]
     },
     {
@@ -637,8 +637,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -3.245451338238695,
-        -0.43749351380358803
+        -2.245451338238695,
+        -0.23347735710433426
       ]
     },
     {
@@ -646,10 +646,10 @@
       "eye": "eyes_dreamy",
       "side": 0,
       "deep_opening_pixels": 0,
-      "coverage": 0.9866666666666667,
+      "coverage": 1.0,
       "root_offsets": [
-        -2.4365285679514272,
-        -0.41755785790030586
+        -1.5994802660740106,
+        -0.23785828862628478
       ]
     },
     {
@@ -657,10 +657,10 @@
       "eye": "eyes_dreamy",
       "side": 1,
       "deep_opening_pixels": 0,
-      "coverage": 0.9863013698630136,
+      "coverage": 1.0,
       "root_offsets": [
-        -1.9449180333178901,
-        -0.4784845643858944
+        -2.0157688474963606,
+        -0.23822906406110178
       ]
     },
     {
@@ -670,8 +670,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.9512407790202815,
-        -0.3670800825742617
+        -1.9512407790202815,
+        -0.2611416179834123
       ]
     },
     {
@@ -681,8 +681,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.561618920449064,
-        -0.45823993995009005
+        -2.0567226616154812,
+        -0.2713176838694835
       ]
     },
     {
@@ -690,10 +690,10 @@
       "eye": "eyes_liner_prod",
       "side": 0,
       "deep_opening_pixels": 0,
-      "coverage": 0.9852941176470589,
+      "coverage": 1.0,
       "root_offsets": [
-        -2.085192746142411,
-        -0.4099549961759976
+        -2.2606942141372883,
+        -0.2151537184007566
       ]
     },
     {
@@ -701,10 +701,10 @@
       "eye": "eyes_liner_prod",
       "side": 1,
       "deep_opening_pixels": 0,
-      "coverage": 0.9852941176470589,
+      "coverage": 1.0,
       "root_offsets": [
-        -2.752646669791261,
-        -0.414138212466014
+        -1.752646669791261,
+        -0.25274192571964704
       ]
     },
     {
@@ -714,8 +714,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.0590741790581433,
-        -0.41240889021344174
+        -1.9097456654360485,
+        -0.2295365638971134
       ]
     },
     {
@@ -725,8 +725,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.477372839837926,
-        -0.4596705714111522
+        -2.060893854828578,
+        -0.2648975380656111
       ]
     },
     {
@@ -736,8 +736,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.8997021054445895,
-        -0.4038421155986498
+        -1.9188378761793956,
+        -0.22476830771927325
       ]
     },
     {
@@ -747,8 +747,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.487969489103307,
-        -0.39280006639910425
+        -1.7159241792019202,
+        -0.21365402511219145
       ]
     },
     {
@@ -758,8 +758,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.154661244571912,
-        -0.38970830286166347
+        -2.0777714254696775,
+        -0.22414767701036453
       ]
     },
     {
@@ -769,8 +769,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.744803274206788,
-        -0.44654770295301205
+        -1.744803274206788,
+        -0.2329600771454352
       ]
     },
     {
@@ -780,8 +780,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.3690733534555193,
-        -0.39822020115354917
+        -1.7468997608756354,
+        -0.24482926618884449
       ]
     },
     {
@@ -791,8 +791,8 @@
       "deep_opening_pixels": 0,
       "coverage": 1.0,
       "root_offsets": [
-        -2.6388293975254555,
-        -0.4033728367155618
+        -1.853814313617704,
+        -0.2949979388704378
       ]
     },
     {
@@ -1745,7 +1745,7 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_almond",
-      "alpha_area_ratio": 1.2697321665916206,
+      "alpha_area_ratio": 1.5947887224612247,
       "height_before_after": [
         31,
         32
@@ -1758,7 +1758,7 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_round",
-      "alpha_area_ratio": 1.300953082019294,
+      "alpha_area_ratio": 1.5249815969935299,
       "height_before_after": [
         39,
         38
@@ -1771,10 +1771,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_dreamy",
-      "alpha_area_ratio": 1.2692339371708774,
+      "alpha_area_ratio": 1.5983098405934777,
       "height_before_after": [
         23,
-        28
+        27
       ],
       "width_before_after": [
         310,
@@ -1784,10 +1784,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_soft",
-      "alpha_area_ratio": 1.281129102971146,
+      "alpha_area_ratio": 1.5720287334447853,
       "height_before_after": [
         35,
-        36
+        37
       ],
       "width_before_after": [
         317,
@@ -1797,7 +1797,7 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_liner_prod",
-      "alpha_area_ratio": 1.2546278491398097,
+      "alpha_area_ratio": 1.6245609312104197,
       "height_before_after": [
         28,
         28
@@ -1810,10 +1810,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_almond_taller_exp",
-      "alpha_area_ratio": 1.278466969735817,
+      "alpha_area_ratio": 1.5760746299565118,
       "height_before_after": [
         34,
-        36
+        35
       ],
       "width_before_after": [
         320,
@@ -1823,10 +1823,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_round_taller_exp",
-      "alpha_area_ratio": 1.3074138269928346,
+      "alpha_area_ratio": 1.5031610171005843,
       "height_before_after": [
         45,
-        41
+        43
       ],
       "width_before_after": [
         341,
@@ -1836,10 +1836,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_dreamy_taller_exp",
-      "alpha_area_ratio": 1.280949760660703,
+      "alpha_area_ratio": 1.5764157053326646,
       "height_before_after": [
         25,
-        30
+        29
       ],
       "width_before_after": [
         317,
@@ -1849,10 +1849,10 @@
     {
       "style": "shadow_smoky_b3h",
       "eye": "eyes_almond_larger_exp",
-      "alpha_area_ratio": 1.2818193509666909,
+      "alpha_area_ratio": 1.56939264467022,
       "height_before_after": [
         35,
-        37
+        36
       ],
       "width_before_after": [
         322,

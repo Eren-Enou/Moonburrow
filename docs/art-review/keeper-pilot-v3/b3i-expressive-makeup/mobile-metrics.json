@@ -1,0 +1,58 @@
+{
+  "target": [
+    188,
+    235
+  ],
+  "metrics": [
+    {
+      "style": "liner_classic_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 0,
+      "mean_eye_channel_delta": 0.0,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 92,
+      "before_after_identical": true
+    },
+    {
+      "style": "liner_dramatic_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 202,
+      "mean_eye_channel_delta": 1.5244047619047618,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 249,
+      "before_after_identical": false
+    },
+    {
+      "style": "liner_gothic_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 170,
+      "mean_eye_channel_delta": 0.8447751322751322,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 200,
+      "before_after_identical": false
+    },
+    {
+      "style": "shadow_smoky_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 73,
+      "mean_eye_channel_delta": 0.15529100529100529,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 94,
+      "before_after_identical": false
+    },
+    {
+      "style": "shadow_soft_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 41,
+      "mean_eye_channel_delta": 0.062169312169312166,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 65,
+      "before_after_identical": false
+    },
+    {
+      "style": "lashes_wispy_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 3,
+      "mean_eye_channel_delta": 0.01779100529100529,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 83,
+      "before_after_identical": false
+    },
+    {
+      "style": "lashes_dramatic_b3h",
+      "changed_eye_pixels_rgb_delta_gt3": 110,
+      "mean_eye_channel_delta": 0.37116402116402114,
+      "off_vs_after_changed_eye_pixels_rgb_delta_gt3": 141,
+      "before_after_identical": false
+    }
+  ],
+  "scope": "Desktop image differences at source-derived nominal phone size; not aesthetic/GPU/Android acceptance."
+}

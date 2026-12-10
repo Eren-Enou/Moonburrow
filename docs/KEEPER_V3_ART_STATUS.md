@@ -1,10 +1,10 @@
 # Pilot v3 art workstream status
 
-## Active bounded B3i expressive makeup refinement
+## B3i expressive makeup review completed — awaiting artistic approval
 
-The developer's December9brief requests stronger/distinct eye makeup and clearer colored accents without replacing the modular foundation. See [plan](art-review/keeper-pilot-v3/b3i-expressive-makeup/PLAN.md), exact DEVELOPER_BRIEF.txt and [source checkpoint](art-review/keeper-pilot-v3/b3i-expressive-makeup/CHECKPOINT_01.md). Work begins from bc04989 on the same art branch/worktree; no device lease or app changes. All B3h art/reviews remain immutable.
+The developer's December9bounded pass is delivered: [full gallery](art-review/keeper-pilot-v3/b3i-expressive-makeup/index.html), [assessment/evidence](art-review/keeper-pilot-v3/b3i-expressive-makeup/REPORT.md), [delivery audit](art-review/keeper-pilot-v3/b3i-expressive-makeup/DELIVERY_AUDIT.json) and [handoff/reproduction](art-review/keeper-pilot-v3/b3i-expressive-makeup/HANDOFF.md). Startbc04989; source checkpoint5b00d3f; same artwork branch/worktree. No device lease, app, saves, shared renderer or schema changes. All B3h sources/reviews remain immutable. Stop at developer artistic review, not mass production or integration.
 
-Current source audit3,795checks/126paired contacts passes and3,085historical asset/review files are preserved. Classic stays exact; wispy geometry stays exact with a darker tint root; soft wash stays restrained; four dramatic designs have original source refinements. Complete all-case/mobile/complexion/colored-role capture, visual inspection and final review audit are still in progress. No production-final or integration approval is claimed. B3h below is the previous completed review, not approval to integrate painted cosmetics.
+Final source audit3,798checks/126paired contacts; shared35; existing-contract/import773; delivery audit3,745, all passing. Frozen capture covers252all-eye/style/amount cells,36off-before-after cells,84complexion cases,72colored-role cases,21literal188×235imported-input mobile previews, four existing curated and the same24unfiltered seeded looks. Repeat preparation reproduced344outputs/metadata byte-for-byte;114new lossless import files verified. All3,085historical asset/review files, heads/hair/clothes/lips/noses/proportions/palettes and prior appearance recipes are unchanged. Classic is exact; wispy alpha/geometry exact; soft wash restrained; four dramatic designs refined. Shadow failures/selected falloff and rejected fan sources are retained honestly. No physical Android/GPU or production-final approval claim. B3h below is historical; the current review is B3i.
 
 ## B3h review package completed — awaiting cosmetic artistic approval
 
