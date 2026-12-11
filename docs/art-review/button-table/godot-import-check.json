@@ -1,0 +1,391 @@
+{
+  "composites": [
+    {
+      "id": 1.0,
+      "path": "01.png"
+    },
+    {
+      "id": 2.0,
+      "path": "02.png"
+    },
+    {
+      "id": 3.0,
+      "path": "03.png"
+    },
+    {
+      "id": 4.0,
+      "path": "04.png"
+    },
+    {
+      "id": 5.0,
+      "path": "05.png"
+    },
+    {
+      "id": 6.0,
+      "path": "06.png"
+    },
+    {
+      "id": 7.0,
+      "path": "07.png"
+    },
+    {
+      "id": 8.0,
+      "path": "08.png"
+    },
+    {
+      "id": 9.0,
+      "path": "09.png"
+    },
+    {
+      "id": 10.0,
+      "path": "10.png"
+    },
+    {
+      "id": 11.0,
+      "path": "11.png"
+    },
+    {
+      "id": 12.0,
+      "path": "12.png"
+    },
+    {
+      "id": 13.0,
+      "path": "13.png"
+    },
+    {
+      "id": 14.0,
+      "path": "14.png"
+    },
+    {
+      "id": 15.0,
+      "path": "15.png"
+    },
+    {
+      "id": 16.0,
+      "path": "16.png"
+    },
+    {
+      "id": 17.0,
+      "path": "17.png"
+    },
+    {
+      "id": 18.0,
+      "path": "18.png"
+    },
+    {
+      "id": 19.0,
+      "path": "19.png"
+    },
+    {
+      "id": 20.0,
+      "path": "20.png"
+    },
+    {
+      "id": 21.0,
+      "path": "21.png"
+    },
+    {
+      "id": 22.0,
+      "path": "22.png"
+    },
+    {
+      "id": 23.0,
+      "path": "23.png"
+    },
+    {
+      "id": 24.0,
+      "path": "24.png"
+    },
+    {
+      "id": 25.0,
+      "path": "25.png"
+    },
+    {
+      "id": 26.0,
+      "path": "26.png"
+    },
+    {
+      "id": 27.0,
+      "path": "27.png"
+    }
+  ],
+  "passed": true,
+  "scope": "Godot4.5.2 headless imported Texture2D CPU alpha composition. No application/GPU/device validation.",
+  "textures": [
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "table_base",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "cloth_rose_velvet",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "cloth_moss_linen",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "cloth_midnight_blue",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "tea_wildflower",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "tea_mismatched",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "tea_celestial",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "centre_lantern",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "centre_flowers",
+      "width": 1280
+    },
+    {
+      "bytes": 4096000,
+      "height": 800,
+      "name": "centre_fallen_star",
+      "width": 1280
+    }
+  ],
+  "comparisons": [
+    {
+      "id": 1,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 114431
+    },
+    {
+      "id": 2,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 106641
+    },
+    {
+      "id": 3,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 98975
+    },
+    {
+      "id": 4,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 112390
+    },
+    {
+      "id": 5,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 104600
+    },
+    {
+      "id": 6,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 96934
+    },
+    {
+      "id": 7,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 114668
+    },
+    {
+      "id": 8,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 106878
+    },
+    {
+      "id": 9,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 99212
+    },
+    {
+      "id": 10,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 111814
+    },
+    {
+      "id": 11,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 103459
+    },
+    {
+      "id": 12,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 95947
+    },
+    {
+      "id": 13,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 109914
+    },
+    {
+      "id": 14,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 101559
+    },
+    {
+      "id": 15,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 94047
+    },
+    {
+      "id": 16,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 111652
+    },
+    {
+      "id": 17,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 103297
+    },
+    {
+      "id": 18,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 95785
+    },
+    {
+      "id": 19,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 119883
+    },
+    {
+      "id": 20,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 111868
+    },
+    {
+      "id": 21,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 103656
+    },
+    {
+      "id": 22,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 116927
+    },
+    {
+      "id": 23,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 108912
+    },
+    {
+      "id": 24,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 100700
+    },
+    {
+      "id": 25,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 119997
+    },
+    {
+      "id": 26,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 111982
+    },
+    {
+      "id": 27,
+      "maximum_channel_difference": 2,
+      "differing_channel_values": 103770
+    }
+  ],
+  "texture_pixel_checks": [
+    {
+      "file": "centre_fallen_star.png",
+      "pixels_exact": true,
+      "source_sha256": "82304ab36990915bce5cb2200d7eb38da88998866a9cb0d723d8a017794cbc88"
+    },
+    {
+      "file": "centre_flowers.png",
+      "pixels_exact": true,
+      "source_sha256": "32be2acde13b9520fb5d870d65758c4423b90a3f903406191f1140a20b10a0c8"
+    },
+    {
+      "file": "centre_lantern.png",
+      "pixels_exact": true,
+      "source_sha256": "bcfe93e28e17f76e09703843fcd8a8920836589de64f78c63176bf44ae9262db"
+    },
+    {
+      "file": "cloth_midnight_blue.png",
+      "pixels_exact": true,
+      "source_sha256": "be847be32e38fb16e75df9a92f5f01348bd450c0cd6f7fd6851150b53ff2c02c"
+    },
+    {
+      "file": "cloth_moss_linen.png",
+      "pixels_exact": true,
+      "source_sha256": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12"
+    },
+    {
+      "file": "cloth_rose_velvet.png",
+      "pixels_exact": true,
+      "source_sha256": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f"
+    },
+    {
+      "file": "table_base.png",
+      "pixels_exact": true,
+      "source_sha256": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd"
+    },
+    {
+      "file": "tea_celestial.png",
+      "pixels_exact": true,
+      "source_sha256": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088"
+    },
+    {
+      "file": "tea_mismatched.png",
+      "pixels_exact": true,
+      "source_sha256": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54"
+    },
+    {
+      "file": "tea_wildflower.png",
+      "pixels_exact": true,
+      "source_sha256": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317"
+    }
+  ],
+  "staged_source_sha256": {
+    "centre_fallen_star.png": "82304ab36990915bce5cb2200d7eb38da88998866a9cb0d723d8a017794cbc88",
+    "centre_flowers.png": "32be2acde13b9520fb5d870d65758c4423b90a3f903406191f1140a20b10a0c8",
+    "centre_lantern.png": "bcfe93e28e17f76e09703843fcd8a8920836589de64f78c63176bf44ae9262db",
+    "cloth_midnight_blue.png": "be847be32e38fb16e75df9a92f5f01348bd450c0cd6f7fd6851150b53ff2c02c",
+    "cloth_moss_linen.png": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
+    "cloth_rose_velvet.png": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
+    "table_base.png": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
+    "tea_celestial.png": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088",
+    "tea_mismatched.png": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54",
+    "tea_wildflower.png": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317"
+  },
+  "selected_four_layer_RGBA8_bytes": 16384000,
+  "imports_sha256": {
+    "centre_fallen_star.png.import": "77309c83244302ccc2edc27a427fafe657cf608f36140b7bc2ab8714920ab7c4",
+    "centre_flowers.png.import": "2cdc32820b01247ea5592d900834c0456f961bc73e3133a666fc235989da6cff",
+    "centre_lantern.png.import": "336cd83cc68cdb8eb32c53c58aa141d1ebc0b8bd14fd41dd292413efc2b49eba",
+    "cloth_midnight_blue.png.import": "f9e33371b09cd6c9d59fdf19d335ff08daa391d26b86993f6ea20d625272ea73",
+    "cloth_moss_linen.png.import": "9e3a37dce25bf95658d14748f48ddda486cf8fa872c68907008e1905ec4837f1",
+    "cloth_rose_velvet.png.import": "070a4492b3b29e18ff2edc1f9a97b01eefc98ba194074aa99ded62760f73a353",
+    "table_base.png.import": "a13e91b8730d672b61a19f35c91ee61fadb03c05336958c14f8e339a6fb2dd88",
+    "tea_celestial.png.import": "d393b7dfaec8284932cd296b1beeee6a04da7b931d7b318ee212284f43cf7838",
+    "tea_mismatched.png.import": "3b2d6fc72d9a52131ce177960ebc0952bb2fdb929628900b1dc8bbfcbed14e93",
+    "tea_wildflower.png.import": "74d5bd33aa1eff095af6a3db1bda87ffd5a226cb836ba3a1fff9ca27466bd95a"
+  },
+  "interpretation": "Up to3/255 source-over rounding difference allowed. Memory figure is texture-byte arithmetic, not device measurement."
+}

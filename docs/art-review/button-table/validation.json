@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "checks": 359,
+  "failures": [],
+  "warnings": [],
+  "assets": [
+    {
+      "file": "centre_fallen_star.png",
+      "sha256": "82304ab36990915bce5cb2200d7eb38da88998866a9cb0d723d8a017794cbc88",
+      "bytes": 20551,
+      "bbox": [
+        533,
+        304,
+        688,
+        393
+      ],
+      "zero_alpha_pixels": 1015156,
+      "translucent_pixels": 5499
+    },
+    {
+      "file": "centre_flowers.png",
+      "sha256": "32be2acde13b9520fb5d870d65758c4423b90a3f903406191f1140a20b10a0c8",
+      "bytes": 51935,
+      "bbox": [
+        522,
+        188,
+        718,
+        385
+      ],
+      "zero_alpha_pixels": 1004685,
+      "translucent_pixels": 10299
+    },
+    {
+      "file": "centre_lantern.png",
+      "sha256": "bcfe93e28e17f76e09703843fcd8a8920836589de64f78c63176bf44ae9262db",
+      "bytes": 49214,
+      "bbox": [
+        498,
+        202,
+        723,
+        404
+      ],
+      "zero_alpha_pixels": 1000110,
+      "translucent_pixels": 16223
+    },
+    {
+      "file": "cloth_midnight_blue.png",
+      "sha256": "be847be32e38fb16e75df9a92f5f01348bd450c0cd6f7fd6851150b53ff2c02c",
+      "bytes": 376614,
+      "bbox": [
+        46,
+        265,
+        1081,
+        636
+      ],
+      "zero_alpha_pixels": 728119,
+      "translucent_pixels": 8154
+    },
+    {
+      "file": "cloth_moss_linen.png",
+      "sha256": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
+      "bytes": 450670,
+      "bbox": [
+        58,
+        265,
+        1067,
+        625
+      ],
+      "zero_alpha_pixels": 739466,
+      "translucent_pixels": 7710
+    },
+    {
+      "file": "cloth_rose_velvet.png",
+      "sha256": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
+      "bytes": 542746,
+      "bbox": [
+        51,
+        264,
+        1073,
+        653
+      ],
+      "zero_alpha_pixels": 729906,
+      "translucent_pixels": 9268
+    },
+    {
+      "file": "table_base.png",
+      "sha256": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
+      "bytes": 1729015,
+      "bbox": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "zero_alpha_pixels": 0,
+      "translucent_pixels": 0
+    },
+    {
+      "file": "tea_celestial.png",
+      "sha256": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088",
+      "bytes": 209507,
+      "bbox": [
+        143,
+        188,
+        1050,
+        554
+      ],
+      "zero_alpha_pixels": 911381,
+      "translucent_pixels": 45886
+    },
+    {
+      "file": "tea_mismatched.png",
+      "sha256": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54",
+      "bytes": 230134,
+      "bbox": [
+        143,
+        191,
+        1050,
+        554
+      ],
+      "zero_alpha_pixels": 904585,
+      "translucent_pixels": 45351
+    },
+    {
+      "file": "tea_wildflower.png",
+      "sha256": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317",
+      "bytes": 219664,
+      "bbox": [
+        143,
+        190,
+        1050,
+        554
+      ],
+      "zero_alpha_pixels": 911560,
+      "translucent_pixels": 46008
+    }
+  ],
+  "object_overlaps": [],
+  "botanical_connections": [
+    {
+      "point": [
+        496,
+        226
+      ],
+      "connected_to_jug": true
+    },
+    {
+      "point": [
+        530,
+        262
+      ],
+      "connected_to_jug": true
+    },
+    {
+      "point": [
+        549,
+        192
+      ],
+      "connected_to_jug": true
+    },
+    {
+      "point": [
+        445,
+        204
+      ],
+      "connected_to_jug": true
+    },
+    {
+      "point": [
+        422,
+        232
+      ],
+      "connected_to_jug": true
+    },
+    {
+      "point": [
+        455,
+        255
+      ],
+      "connected_to_jug": true
+    }
+  ],
+  "scope": "Desktop source/alpha/spatial/recomposition and preview validation. No live integration/GPU/Android/production-final acceptance."
+}

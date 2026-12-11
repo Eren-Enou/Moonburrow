@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "files": 101,
+  "changed": [],
+  "scope": "Deterministic local extraction/registration from immutable supplied sources, fixed seed, pinned Python packages and stable supplied sRGB profile; no model generation."
+}
