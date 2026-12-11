@@ -1,0 +1,142 @@
+[
+  {
+    "path": "01-foundation/reference_default-v4.png",
+    "original_filename": "moonlit_gothic_tea_table_arrangement.png",
+    "dimensions": [
+      1586,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "68cef0dddd589a3381375ecfcf6282d4583f9a6432397d7145e36ad289030903"
+  },
+  {
+    "path": "01-foundation/table_base-revised.png",
+    "original_filename": "moonlit_tea_table_and_plum_cushion.png",
+    "dimensions": [
+      1586,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf"
+  },
+  {
+    "path": "02-tablecloths/cloth_rose_velvet.png",
+    "original_filename": "moonlit_sanctuary_with_rose_velvet_tablecloth.png",
+    "dimensions": [
+      1586,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a"
+  },
+  {
+    "path": "02-tablecloths/cloth_moss_linen.webp",
+    "original_filename": "image(20261211-000727).webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66"
+  },
+  {
+    "path": "02-tablecloths/cloth_midnight_blue.webp",
+    "original_filename": "image(20261211-000730).webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9"
+  },
+  {
+    "path": "03-porcelain/tea_wildflower.webp",
+    "original_filename": "image(20261211-002232).webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5"
+  },
+  {
+    "path": "03-porcelain/tea_mismatched.webp",
+    "original_filename": "image(20261211-002238).webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5"
+  },
+  {
+    "path": "03-porcelain/tea_celestial.webp",
+    "original_filename": "image(20261211-002244).webp",
+    "dimensions": [
+      1586,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57"
+  },
+  {
+    "path": "04-centerpieces/centre_lantern-v2.webp",
+    "original_filename": "centre_lantern-reference-v2.webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125"
+  },
+  {
+    "path": "04-centerpieces/centre_flowers-v1.webp",
+    "original_filename": "centre_flowers-reference-v1.webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4"
+  },
+  {
+    "path": "04-centerpieces/centre_fallen_star-v3.webp",
+    "original_filename": "image(20261211-091818).webp",
+    "dimensions": [
+      1586,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469"
+  },
+  {
+    "path": "05-alternate-references/centre_lantern-v1.webp",
+    "original_filename": "centre_lantern-reference-v1.webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "6bddb3e83cf9ae18d99beb992caae222f1ba7cc70a4f88d27cd31f5b6ba9ef05"
+  },
+  {
+    "path": "05-alternate-references/centre_fallen_star-v1.webp",
+    "original_filename": "centre_fallen_star-reference-v1.webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "96563d60930e76dcafb17d4fa05971c427ae4a44258b0d302ad527e8fd834b91"
+  },
+  {
+    "path": "05-alternate-references/centre_fallen_star-v2.webp",
+    "original_filename": "centre_fallen_star-reference-v2.webp",
+    "dimensions": [
+      1585,
+      992
+    ],
+    "mode": "RGB",
+    "sha256": "998d90e639917b6e771bbcfbca81408292e22bcfdf24c4db5f33cbb33000684a"
+  }
+]

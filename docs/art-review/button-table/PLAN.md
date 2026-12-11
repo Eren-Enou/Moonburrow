@@ -1,0 +1,11 @@
+# Button technical-art workstream
+
+December11,2026. Worktree Moonburrow-Art, isolated branch art/button-table-technical, baseline47359be. Claude's gameplay checkout/device and Atelier art remain untouched. CODEX_WORK_ORDER.md in the archived supplied sources supersedes questionnaire composition notes. No new illustration generation, optional treats, live integration or approval claim.
+
+Preserve and verify14 source paintings, including alternates and V4. All hashes/dimensions match. Source tool/model/prompts/licensing terms were not supplied; provenance is developer-supplied art, not an invented production credit. Source originals remain immutable under art-source/button_table, with its own .gdignore. Derived masks/components/scripts and review evidence remain separate from the ten staged game PNGs.
+
+The revised bare base is geometry authority. At1280×800, the tabletop is approximately ellipse center(560,414), radii(483,145), with front wood rim below it. Cloth paintings have a shallower surface, approximately center(558,369), radii(479,100). A local vertical warp will expand their surface into the base plane and compress the hanging band, retaining the painted hem silhouette. This is a substantial registration adjustment requiring explicit visual review, not a claim that the supplied scenes align exactly.
+
+Use semantic region masks/trimaps, edge refinement and source-derived RGB cleanup rather than background subtraction alone. Preserve small gaps and handles. Extract porcelain as seven independently registered subject groups, maintaining paired cups/saucers, two separate plates, two napkins and one pot. Reconstruct neutral local contact-shadow components, and independently editable ordinary-alpha champagne illumination. Ten final images are full-frame1280×800, no runtime offsets.
+
+Render all27 actual staged combinations and all four requested preview sizes. Verify alpha/dimensions/color metadata/hashes, cross-option footprint and clearance, masks and component recomposition; visually inspect unfiltered contact sheets and edge plates. Report limitations honestly. Stop at developer artistic review and Claude technical handoff; no production-final or physical-device claim.
