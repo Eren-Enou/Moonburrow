@@ -276,6 +276,36 @@
    "state": "painted",
    "owned": "free"
   },
+  "brows_soft_fine": {
+   "name": "Fine arch",
+   "where": "Face › Brows",
+   "state": "variant",
+   "owned": "free"
+  },
+  "brows_soft_high": {
+   "name": "High arch",
+   "where": "Face › Brows",
+   "state": "variant",
+   "owned": "free"
+  },
+  "brows_bold_fine": {
+   "name": "Fine straight",
+   "where": "Face › Brows",
+   "state": "variant",
+   "owned": "free"
+  },
+  "brows_bold_full": {
+   "name": "Full brows",
+   "where": "Face › Brows",
+   "state": "variant",
+   "owned": "free"
+  },
+  "brows_playful_fine": {
+   "name": "Fine quizzical",
+   "where": "Face › Brows",
+   "state": "variant",
+   "owned": "free"
+  },
   "ears_human": {
    "name": "Round ears",
    "where": "Face › Ears",

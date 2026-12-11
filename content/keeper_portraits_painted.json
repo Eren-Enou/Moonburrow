@@ -459,7 +459,13 @@
       "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
       "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
       "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png"
-     }
+     },
+     "fit": [
+      -54.34,
+      -16.4,
+      624.64,
+      691.2
+     ]
     },
     {
      "art": "res://assets/keepers/pilot-v3/b3f/hair/rear_curls_piece1.png",
@@ -471,13 +477,25 @@
       "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
       "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
       "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png"
-     }
+     },
+     "fit": [
+      -54.34,
+      -16.4,
+      624.64,
+      691.2
+     ]
     },
     {
      "art": "res://assets/keepers/pilot-v3/production-v1/hair/rear_curls_contact.png",
      "order": 98,
      "channel": "",
-     "hair_pattern": false
+     "hair_pattern": false,
+     "fit": [
+      -54.34,
+      -16.4,
+      624.64,
+      691.2
+     ]
     }
    ],
    "whole_hairstyle": true
@@ -1117,7 +1135,7 @@
    "layers": [
     {
      "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_paint.png",
-     "order": 100.5,
+     "order": 99.5,
      "channel": "hair_primary",
      "hair_pattern": true,
      "tint": "ramp",
@@ -1125,13 +1143,25 @@
       "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_split.png",
       "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_streaks.png",
       "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_gradient.png"
-     }
+     },
+     "fit": [
+      -30.72,
+      -85.0,
+      573.44,
+      800.0
+     ]
     },
     {
      "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_contact.png",
      "order": 98.1,
      "channel": "",
-     "hair_pattern": false
+     "hair_pattern": false,
+     "fit": [
+      -30.72,
+      -85.0,
+      573.44,
+      800.0
+     ]
     }
    ]
   },
@@ -2177,6 +2207,161 @@
      "channel": "hair_primary",
      "hair_pattern": false,
      "tint": "ramp"
+    }
+   ]
+  },
+  {
+   "id": "brows_soft_fine",
+   "name": "Fine arch",
+   "slot": "brows",
+   "frame_version": 1,
+   "starter": true,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "requires_anchors": [],
+   "excludes": [],
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+     "order": 75,
+     "channel": "hair_primary",
+     "hair_pattern": false,
+     "tint": "ramp",
+     "fit": [
+      0,
+      91.34,
+      512,
+      396.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brows_soft_high",
+   "name": "High arch",
+   "slot": "brows",
+   "frame_version": 1,
+   "starter": true,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "requires_anchors": [],
+   "excludes": [],
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+     "order": 75,
+     "channel": "hair_primary",
+     "hair_pattern": false,
+     "tint": "ramp",
+     "fit": [
+      0,
+      -65.75,
+      512,
+      800.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brows_bold_fine",
+   "name": "Fine straight",
+   "slot": "brows",
+   "frame_version": 1,
+   "starter": true,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "requires_anchors": [],
+   "excludes": [],
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+     "order": 75,
+     "channel": "hair_primary",
+     "hair_pattern": false,
+     "tint": "ramp",
+     "fit": [
+      0,
+      109.35,
+      512,
+      352.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brows_bold_full",
+   "name": "Full brows",
+   "slot": "brows",
+   "frame_version": 1,
+   "starter": true,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "requires_anchors": [],
+   "excludes": [],
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+     "order": 75,
+     "channel": "hair_primary",
+     "hair_pattern": false,
+     "tint": "ramp",
+     "fit": [
+      -10.24,
+      -72.9,
+      532.48,
+      832.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brows_playful_fine",
+   "name": "Fine quizzical",
+   "slot": "brows",
+   "frame_version": 1,
+   "starter": true,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "requires_anchors": [],
+   "excludes": [],
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_playful_color.png",
+     "order": 75,
+     "channel": "hair_primary",
+     "hair_pattern": false,
+     "tint": "ramp",
+     "fit": [
+      0,
+      85.05,
+      512,
+      416.0
+     ]
     }
    ]
   },

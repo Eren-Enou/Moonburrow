@@ -489,7 +489,9 @@
    "file": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
    "sha256": "416d3748b4730fecf963461d0c00d924981c2372b17be0e15c077a94c60e0d29",
    "parts": [
-    "brows_bold"
+    "brows_bold",
+    "brows_bold_fine",
+    "brows_bold_full"
    ],
    "role": "color",
    "tint": "ramp",
@@ -510,7 +512,8 @@
    "file": "res://assets/keepers/pilot-v3/b3f/brows/brows_playful_color.png",
    "sha256": "1f27c45e14e4dfbae4a4fde2abb06935df3a2669e28c8fbe75e22de6a480ccc0",
    "parts": [
-    "brows_playful"
+    "brows_playful",
+    "brows_playful_fine"
    ],
    "role": "color",
    "tint": "ramp",
@@ -531,7 +534,9 @@
    "file": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
    "sha256": "69bf6e61f601e51a009391279301cea764e6ba7f89da6bc4eed5816355941e33",
    "parts": [
-    "brows_soft"
+    "brows_soft",
+    "brows_soft_fine",
+    "brows_soft_high"
    ],
    "role": "color",
    "tint": "ramp",

@@ -19,6 +19,8 @@ Both are unused. Each has its own save, and "trial art" is written at the top of
 - **It is not ready to go live.** Ten of eleven acceptance criteria pass. C11 fails because of the six old drawings.
 - **It runs well on the Moto G,** but uses more memory than the present art.
 
+**After the developer's look (December 11, afternoon; not on the phone yet).** Gathered coils left skin bare at the temples, and Curtain locks grew out of the forehead under higher hairlines. The app now places both so they fit every head and hairstyle, without changing the paintings. Five more brows, made from the three painted ones, give eight. The developer is generating new art for the old drawings and new brow shapes: [KEEPER_ART_REQUESTS.md](KEEPER_ART_REQUESTS.md), with templates to paint on.
+
 ## 1. Inventory
 
 "Reached" means a test pressed the piece's own button in the real editor and the piece was drawn (`tests/painted_atelier_test.gd`; record in [access.json](art-review/keeper-painted/access.json)).
@@ -32,7 +34,7 @@ Both are unused. Each has its own save, and "trial art" is written at the top of
 | Eyes | 9 | 9 | 9 | 0 | Almond, delicate; Almond, balanced; Almond, larger; Round, delicate; Round, larger; Dreamy, delicate; Dreamy, larger; Soft gaze; Winged gaze |
 | Noses | 7 | 7 | 7 | 0 | Soft, delicate; Soft, larger; Broad, delicate; Broad, larger; Straight; Rounded; Sculpted |
 | Mouths | 9 | 9 | 9 | 1 | Smile, delicate; Smile, larger; Quiet, delicate; Quiet, larger; Open smile; Wry smile; Cupid bow; Full lips; Crooked smile · **old art:** Playful fangs |
-| Brows | 3 | 3 | 3 | 0 | Soft arch; Straight brows; Quizzical brows |
+| Brows | 3 | 3 | 3 | 0 | Soft arch; Straight brows; Quizzical brows · **and five drawn from them:** Fine arch, High arch, Fine straight, Full brows, Fine quizzical |
 | Ears | 1 | 1 | 1 | 1 | Round ears · **old art:** Woodland ears |
 | Markings | 2 | 2 | 2 | 0 | Scattered freckles; Beauty marks |
 | Shading | 1 | 1 | 1 | 0 | Soft shading |
@@ -137,7 +139,7 @@ Real taps and screenshots on the Moto G by Claude, with 46 and then 47 (the same
    The other mouths have two or fewer; noses and brows none.
 2. **The four face shapes are nearly indistinguishable** once there is hair.
 3. **Shaggy crop:** some locks always take the second hair colour, even with Solid dye; and a gap by the ear on the right shows the backdrop.
-4. **Gathered coils:** bare corners of skin beside the hairline at the temples.
+4. ~~**Gathered coils:** bare corners of skin beside the hairline at the temples.~~ Placed wider by the app (KEEPER_ART_REQUESTS.md, section 4), as is Curtain locks.
 5. **Backdrop between jaw and hair** on the Heart and Tapered faces (Hearth Layers, Soft bob, Velvet Sweep). Known since December 9.
 6. **The velvet choker floats** over the Patchwork cardigan.
 7. **Light eyeshadow and blush barely show;** Smoky covers only the outer corner. The blush mask still has its stray mark.

@@ -95,6 +95,7 @@ func set_appearance(recipe: Dictionary) -> void:
 		recipe = registry.default_appearance()
 	set_meta("fallback", fallback)
 	appearance = recipe.duplicate(true)
+	canvas.clip_contents = false
 	for child in canvas.get_children():
 		canvas.remove_child(child)
 		child.queue_free()
@@ -109,6 +110,7 @@ func set_appearance(recipe: Dictionary) -> void:
 			image = MoonUI.image(contribution.art, Vector2.ZERO)
 		image.stretch_mode = TextureRect.STRETCH_SCALE
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if contribution.has("fit"): place(image, contribution.fit)
 		image.set_meta("source_art", contribution.art)
 		image.set_meta("color_channel", contribution.channel)
 		image.set_meta("layer_order", contribution.order)
@@ -143,6 +145,18 @@ func set_appearance(recipe: Dictionary) -> void:
 			image.material = tint
 		canvas.add_child(image)
 	layout()
+
+# A layer drawn somewhere other than exactly over the whole frame: where its
+# picture's corners go, as [left, top, width, height] in the frame's own units.
+# What ends up outside the frame is cut off, as it would be in a painting.
+func place(image: TextureRect, fit: Array) -> void:
+	var frame: Array = registry.entry("bases", appearance.base).canvas
+	image.anchor_left = float(fit[0]) / frame[0]
+	image.anchor_top = float(fit[1]) / frame[1]
+	image.anchor_right = float(fit[0] + fit[2]) / frame[0]
+	image.anchor_bottom = float(fit[1] + fit[3]) / frame[1]
+	image.set_meta("fit", fit)
+	canvas.clip_contents = true
 
 func layout() -> void:
 	if appearance.is_empty(): return

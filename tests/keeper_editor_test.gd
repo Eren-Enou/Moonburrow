@@ -107,6 +107,7 @@ func catalogue_checks() -> void:
 	broken = stand_in()
 	broken.proportions.families[0].larger = "mouth_calm"
 	check(not registry(broken).validate().is_empty(), "A proportion family keeps to one feature")
+	fit_checks()
 
 	# Proportions: each size, and the nearest smaller where one is missing.
 	var larger := keepers.resized(data.default_appearance, "larger")
@@ -127,6 +128,34 @@ func catalogue_checks() -> void:
 	part(data, "eyes_soft").compatible_bases.erase("keeper_bust_round")
 	reshaped = keepers.reshaped(data.default_appearance, "keeper_bust_round")
 	check(not reshaped.parts.has("front_hair") and reshaped.parts.eyes != "eyes_soft" and keepers.valid_appearance(reshaped, []), "Pieces that do not fit the new shape are taken off or replaced")
+
+# A layer's fit: the same picture, drawn somewhere else in the frame.
+func fit_checks() -> void:
+	var data := stand_in()
+	part(data, "rear_curls").layers[0].fit = [-25.6, -16, 563.2, 672]
+	check(Array(registry(data).validate()).is_empty() and MoonKeeperPackCheck.unsupported_fields(data).is_empty(), "A fitted layer validates, and is a field this app draws")
+	for bad in [[0, 0, 512], [0, 0, 0, 640], [0, 0, -512, 640], [0, "0", 512, 640], [0, 0, 512, INF], "whole"]:
+		var broken := stand_in()
+		part(broken, "rear_curls").layers[0].fit = bad
+		check(not registry(broken).validate().is_empty(), "A fit is four numbers with a size: " + str(bad))
+	MoonKeeperCatalog.shared = data
+	var look: Dictionary = data.default_appearance.duplicate(true)
+	look.parts.rear_hair = "rear_curls"
+	var picture := MoonKeeperPortrait.new()
+	picture.size = Vector2(256, 320)
+	root.add_child(picture)
+	picture.set_appearance(look)
+	var art: String = part(data, "rear_curls").layers[0].art
+	var fitted: Array = picture.canvas.get_children().filter(func(image: Control) -> bool: return image.get_meta("source_art") == art)
+	var others: Array = picture.canvas.get_children().filter(func(image: Control) -> bool: return image.get_meta("source_art") != art)
+	check(fitted.size() == 1 and fitted[0].position.is_equal_approx(Vector2(-12.8, -8)) and fitted[0].size.is_equal_approx(Vector2(281.6, 336)), "The portrait draws it where its fit says, at any size: " + str(fitted.map(func(image: Control) -> Rect2: return image.get_rect())))
+	check(others.all(func(image: Control) -> bool: return image.get_rect().is_equal_approx(Rect2(Vector2.ZERO, picture.canvas.size))), "Every other layer still covers the frame exactly")
+	check(picture.canvas.clip_contents, "What a fit pushes past the frame is cut off")
+	look.parts.erase("rear_hair")
+	picture.set_appearance(look)
+	check(not picture.canvas.clip_contents, "And a Keeper with no fitted layer is drawn as before")
+	picture.free()
+	MoonKeeperCatalog.shared = {}
 
 func order_checks() -> void:
 	# Two pieces at the same order, as painted hair is: the result must not

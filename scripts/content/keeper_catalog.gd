@@ -275,6 +275,16 @@ func validate_proportions() -> PackedStringArray:
 			slot = part.slot
 	return errors
 
+# Optional on a layer: where its picture is drawn, as [left, top, width,
+# height] in the frame's units, when not exactly over the whole frame. It
+# places a painting that is the right shape but in the wrong place or size
+# without changing the painting itself.
+static func valid_fit(value: Variant) -> bool:
+	if not value is Array or value.size() != 4: return false
+	for number in value:
+		if not (number is float or number is int) or not is_finite(float(number)) or absf(number) > 4096: return false
+	return value[2] > 0 and value[3] > 0
+
 func validate() -> PackedStringArray:
 	var errors := validate_retired()
 	errors.append_array(validate_proportions())
@@ -296,6 +306,7 @@ func validate() -> PackedStringArray:
 				if contribution.channel != "" and not data.default_appearance.colors.has(contribution.channel): errors.append("Unknown color channel: " + item.id)
 				var tint_mode = contribution.get("tint", "multiply")
 				if tint_mode not in ["multiply", "ramp"] or (tint_mode == "ramp" and contribution.channel == ""): errors.append("Invalid layer tint mode: " + item.id)
+				if contribution.has("fit") and not valid_fit(contribution.fit): errors.append("A layer's fit is [left, top, width, height], with a width and height: " + item.id)
 	for base in data.bases:
 		if base.frame_version != 1 or base.canvas.size() != 2 or base.canvas[0] != 512 or base.canvas[1] != 640: errors.append("Unsupported Keeper frame")
 		for anchor in base.anchors:

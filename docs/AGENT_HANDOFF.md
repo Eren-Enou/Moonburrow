@@ -12,7 +12,9 @@
 - A screenshot label for `tools/android_playtest.py` takes letters, digits and hyphens only.
 - Delete the old log before a full run, and confirm with `python tools/preflight.py stamped`. A stale log was once mistaken for a pass.
 
-**Next:** the developer's look at it. From Codex: six paintings, the corrections in section 4 of the report, and the consolidated package, which then replaces the rebuilt one. The live switch needs separate approval.
+**Since 47 (not on the phone):** after the developer's look, the app places Gathered coils and Curtain locks to fit (a layer's `fit`), and offers five brows drawn from the painted three. The developer is generating the six paintings and new brow shapes from KEEPER_ART_REQUESTS.md; bring them in with `tools/keeper_ingest.gd`, then extend `build_painted_candidate.py`. Templates: `tools/keeper_paint_templates.gd`.
+
+**Next:** the developer's art. From Codex: six paintings, the corrections in section 4 of the report, and the consolidated package, which then replaces the rebuilt one. The live switch needs separate approval.
 
 ## Hex's adventure is in the game, with temporary art — December 11, 2026
 

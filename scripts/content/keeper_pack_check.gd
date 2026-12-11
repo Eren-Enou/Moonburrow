@@ -257,7 +257,7 @@ static func patterned(part: Dictionary) -> bool:
 # Layer fields this app version draws. Anything else in a candidate pack (for
 # example the proposed per-hairstyle "dye_masks") is ignored when drawn, so a
 # swap must say so rather than assume it works.
-const LAYER_FIELDS := ["art", "order", "channel", "hair_pattern", "tint", "order_by_base", "dye_masks"]
+const LAYER_FIELDS := ["art", "order", "channel", "hair_pattern", "tint", "order_by_base", "dye_masks", "fit"]
 
 static func unsupported_fields(pack: Dictionary) -> PackedStringArray:
 	var counts := {}

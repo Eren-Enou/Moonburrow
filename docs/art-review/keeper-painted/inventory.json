@@ -331,6 +331,36 @@
     "name": "Quizzical brows",
     "state": "painted",
     "owned": "free"
+   },
+   {
+    "id": "brows_soft_fine",
+    "name": "Fine arch",
+    "state": "variant",
+    "owned": "free"
+   },
+   {
+    "id": "brows_soft_high",
+    "name": "High arch",
+    "state": "variant",
+    "owned": "free"
+   },
+   {
+    "id": "brows_bold_fine",
+    "name": "Fine straight",
+    "state": "variant",
+    "owned": "free"
+   },
+   {
+    "id": "brows_bold_full",
+    "name": "Full brows",
+    "state": "variant",
+    "owned": "free"
+   },
+   {
+    "id": "brows_playful_fine",
+    "name": "Fine quizzical",
+    "state": "variant",
+    "owned": "free"
    }
   ],
   "ears": [
@@ -540,6 +570,27 @@
   "star_marks": "",
   "crescent_piercing": "",
   "nose_angular": "nose_soft"
+ },
+ "placed": {
+  "rear_curls": [
+   -54.34,
+   -16.4,
+   624.64,
+   691.2
+  ],
+  "front_parted": [
+   -30.72,
+   -85.0,
+   573.44,
+   800.0
+  ]
+ },
+ "variants": {
+  "brows_soft_fine": "brows_soft",
+  "brows_soft_high": "brows_soft",
+  "brows_bold_fine": "brows_bold",
+  "brows_bold_full": "brows_bold",
+  "brows_playful_fine": "brows_playful"
  },
  "excluded": {
   "nose_straight_b3g": "Unpolished first version; its polished form is included",

@@ -85,6 +85,7 @@ All are optional; the live catalogue uses none. `validate()` checks them and `te
 | `proportions` | top level | `sizes` and `families`: the same feature drawn at several sizes |
 | `facial_shading` | slot | Optional shading, shown as "Shading" in the Face tab |
 | `name` | base | Shown in the face-shape picker, which appears with two or more bases |
+| `fit` | layer | `[left, top, width, height]` in frame units: the picture is drawn there instead of over the whole frame, and cut off at the frame's edge. Drawn by the portrait and the review renderer; added Dec 11 for Gathered coils, Curtain locks and five brow variants (KEEPER_ART_REQUESTS.md) |
 
 Layers with equal orders are drawn in the catalogue's slot order, never in the order the player chose them.
 

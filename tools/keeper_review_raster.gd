@@ -58,11 +58,13 @@ func mask_image(path: String, size: Vector2i) -> Image:
 	cache[key] = image
 	return image
 
-func portrait(appearance: Dictionary, scale: float) -> Image:
+# `shown`: the slots to draw ("base" included), or empty for everything.
+func portrait(appearance: Dictionary, scale: float, shown: Array = []) -> Image:
 	var frame: Array = registry.entry("bases", appearance.base).canvas
 	var size := Vector2i(int(frame[0] * scale), int(frame[1] * scale))
 	var canvas := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 	for contribution in registry.layers(appearance):
+		if not shown.is_empty() and contribution.slot not in shown: continue
 		var layer := raster(contribution.art, scale, Vector2i(int(frame[0]), int(frame[1])))
 		if layer == null: continue
 		if contribution.has("cosmetic"):
@@ -79,7 +81,17 @@ func portrait(appearance: Dictionary, scale: float) -> Image:
 				var mask_path := MoonKeeperCatalog.dye_mask_path(contribution, appearance.hair_pattern)
 				if not mask_path.is_empty(): mask = mask_image(mask_path, layer.get_size())
 			layer = MoonPortraitTint.tinted(layer, color_of(appearance.colors[contribution.channel]), secondary, mode, contribution.get("tint", "multiply") == "ramp", mask)
-		canvas.blend_rect(layer, Rect2i(Vector2i.ZERO, layer.get_size()), Vector2i.ZERO)
+		var at := Vector2i.ZERO
+		if contribution.has("fit"):
+			# Placed as the portrait places it; what falls outside is cut off.
+			var fit: Array = contribution.fit
+			layer = layer.duplicate()
+			layer.resize(maxi(1, roundi(fit[2] * scale)), maxi(1, roundi(fit[3] * scale)), Image.INTERPOLATE_LANCZOS)
+			at = Vector2i(roundi(fit[0] * scale), roundi(fit[1] * scale))
+			var inside := Rect2i(Vector2i.ZERO, size).intersection(Rect2i(at, layer.get_size()))
+			layer = layer.get_region(Rect2i(inside.position - at, inside.size))
+			at = inside.position
+		canvas.blend_rect(layer, Rect2i(Vector2i.ZERO, layer.get_size()), at)
 	return canvas
 
 func run() -> void:

@@ -113,6 +113,8 @@ B3j's makeup orders (69.2, 69.4, 69.6) replace the 71.5 to 73 orders mentioned b
 
 **For Codex,** section 4 of that document: the six paintings in order, and eight corrections seen on the phone. The first is the most visible: small holes in the paint of most eyes and four mouths, with a count for each piece. The package still comes as the brief describes and will replace the rebuilt one; same IDs, same paths.
 
+**Later on December 11:** the developer saw it and is generating the old drawings' replacements and new brow shapes themself: KEEPER_ART_REQUESTS.md. The app now places Gathered coils and Curtain locks with a layer's new `fit` field; the package may carry the same values or repaint the two (section 4 there).
+
 ## Open: needs the developer or a joint decision
 
 1. **The 12 missing IDs.** The front and fringe IDs matter most: every saved Keeper made from the default wears `fringe_wisps` (and the default `front_parted`, which B3f now has). Options:

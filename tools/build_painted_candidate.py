@@ -10,7 +10,9 @@ For the isolated Playtest app only, until Codex's own package arrives
 through Git; its checkout is never opened or changed. Every picture is copied
 byte for byte and must match the hash in Codex's own manifests. Nothing is painted,
 edited or invented here: pieces that are not painted yet keep the live game's
-Pilot v1 drawing and say so in their name.
+Pilot v1 drawing and say so in their name. Two paintings are placed differently
+(FITS) and five brows are existing brows drawn finer, higher or fuller
+(VARIANTS), each by a layer's `fit`; their files are still Codex's, unchanged.
 
 Writes
   assets/keepers/pilot-v3/**             only the files the catalogue names
@@ -100,8 +102,29 @@ FAMILIES = [
 LARGER = {'eyes': 'eyes_almond_larger_exp', 'nose': 'nose_soft_defined_exp', 'mouth': 'mouth_smile_fuller_exp', 'facial_shading': 'skin_aware_planes_b3h'}
 # Section 5.4: pieces of different slots that shared an order and can overlap.
 # The new orders follow the catalogue's slot order, which already settled them.
-ORDERS = {'front_parted': {100: 100.5, 98: 98.1}, 'fringe_blunt': {98: 98.2}, 'velvet_choker': {95: 95.2, 95.1: 95.25},
+ORDERS = {'front_parted': {100: 99.5, 98: 98.1}, 'fringe_blunt': {98: 98.2}, 'velvet_choker': {95: 95.2, 95.1: 95.25},
     'hoop_earrings': {95: 95.1}, 'smoky_pendant_v3': {95: 95.3}}
+
+
+def fit(x, y, wide, tall):
+    """A picture scaled about (x, y) of the 512 x 640 frame: [left, top, width, height]."""
+    return [round(x - x * wide, 2), round(y - y * tall, 2), round(512 * wide, 2), round(640 * tall, 2)]
+
+
+# Placed where they fit every head and hairstyle (developer's phone review,
+# December 11). Gathered coils is painted narrower than all four heads and
+# showed bare skin at the temples: it is widened about the head's centre.
+# Curtain locks' roots were painted on the forehead and floated under any
+# higher hairline: it is lengthened upwards from the tips and drawn just
+# behind a hairstyle's front (99.5, under its 100), so the roots tuck under.
+FITS = {'rear_curls': fit(247, 205, 1.22, 1.08), 'front_parted': fit(256, 340, 1.12, 1.25)}
+# More brows until new ones are painted: the three painted brows drawn finer,
+# higher or fuller about the brow line. Provisional IDs, Playtest only.
+BROW_LINE = (256, 243)
+VARIANTS = {
+    'brows_soft_fine': ('brows_soft', 'Fine arch', 1, 0.62, -1), 'brows_soft_high': ('brows_soft', 'High arch', 1, 1.25, -5),
+    'brows_bold_fine': ('brows_bold', 'Fine straight', 1, 0.55, 0), 'brows_bold_full': ('brows_bold', 'Full brows', 1.04, 1.3, 0),
+    'brows_playful_fine': ('brows_playful', 'Fine quizzical', 1, 0.65, 0)}
 PART_FIELDS = ['id', 'name', 'slot', 'frame_version', 'starter', 'entitlement', 'compatible_bases', 'requires_anchors', 'excludes', 'layers']
 LAYER_FIELDS = ['art', 'order', 'channel', 'hair_pattern', 'tint', 'order_by_base', 'dye_masks']
 
@@ -147,12 +170,25 @@ def build():
         part.update(id=piece, name=name, layers=[clean_layer(layer) for layer in part['layers']])
         for layer in part['layers']:
             layer['order'] = ORDERS.get(piece, {}).get(layer['order'], layer['order'])
+            if piece in FITS:
+                layer['fit'] = FITS[piece]
         if piece == 'keeper_keepsake':
             for layer in part['layers']:
                 layer['order'] = 95.4
         if piece in WHOLE:
             part['whole_hairstyle'] = True
         parts.append(part)
+    # In the menu straight after the painted brows.
+    after = max(index for index, item in enumerate(parts) if item['slot'] == 'brows') + 1
+    for piece, (source_piece, name, wide, tall, lift) in VARIANTS.items():
+        part = copy.deepcopy(next(item for item in parts if item['id'] == source_piece))
+        placed = fit(*BROW_LINE, wide, tall)
+        placed[1] = round(placed[1] + lift, 2)
+        part.update(id=piece, name=name)
+        for layer in part['layers']:
+            layer['fit'] = placed
+        parts.insert(after, part)
+        after += 1
     for piece in FALLBACKS + list(RETIRED):
         part = copy.deepcopy(ours[piece])
         part['compatible_bases'] = heads
@@ -266,11 +302,12 @@ def set_imports(used):
 def inventory(source, catalogue):
     kinds = {}
     for part in catalogue['parts']:
-        state = 'retired' if part['id'] in RETIRED else 'old art' if part['id'] in FALLBACKS else 'painted'
+        state = 'retired' if part['id'] in RETIRED else 'old art' if part['id'] in FALLBACKS else 'variant' if part['id'] in VARIANTS else 'painted'
         kinds.setdefault(part['slot'], []).append({'id': part['id'], 'name': part['name'], 'state': state, 'owned': 'free' if part['starter'] else 'earned: ' + part['entitlement']})
     return {'source_commit': COMMIT, 'heads': [{'id': base['id'], 'name': base['name']} for base in catalogue['bases']], 'pieces': kinds,
         'makeup': {kind: [style['name'] for style in entry['styles']] for kind, entry in catalogue['cosmetics'].items()},
         'painted_pieces': len(PIECES), 'old_art': FALLBACKS, 'retired': RETIRED,
+        'placed': {piece: FITS[piece] for piece in FITS}, 'variants': {piece: VARIANTS[piece][0] for piece in VARIANTS},
         'excluded': EXCLUDED | {part['id']: 'Fixed-strength makeup prototype, replaced by the makeup library' for part in source['parts'] if part['slot'] in PROTOTYPES}}
 
 
@@ -293,7 +330,7 @@ def main():
     waiting, changed = set_imports(used)
     painted = [entry for entry in described['files'] if entry['review'] == 'candidate']
     size = sum((ROOT / entry['file'].removeprefix('res://')).stat().st_size for entry in painted)
-    print(f"{len(catalogue['bases'])} heads, {len(PIECES)} painted pieces, {len(FALLBACKS)} with old art, {len(RETIRED)} retired, "
+    print(f"{len(catalogue['bases'])} heads, {len(PIECES)} painted pieces, {len(VARIANTS)} brow variants, {len(FALLBACKS)} with old art, {len(RETIRED)} retired, "
         f"{sum(len(entry['styles']) for entry in catalogue['cosmetics'].values())} makeup styles")
     print(f'{len(painted)} painted files, {size / 1e6:.1f} MB; each as Codex listed it')
     print(f'imports: {changed} set, {waiting} waiting (import the project, then run this again)' if waiting or changed else 'imports: as they should be')
