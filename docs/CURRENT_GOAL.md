@@ -7,6 +7,8 @@ creative_amendment: humanoid-primary-2026-12-08
 
 # Current goal — primary humanoid Keeper Creation
 
+**Art-worktree checkpoint, December 11:** the current bounded Codex task here is Button supporting artwork on `art/button-table-technical`, validated source/evidence checkpoint `a6d1074`. All four recipes,108 compositions and two optional concepts are ready for artistic review; no live integration. Resume art from [BUTTON_SUPPORTING_ART_STATUS.md](BUTTON_SUPPORTING_ART_STATUS.md), not the outdated Keeper art branch mentioned below. Claude's application goal remains separate; the inherited application plan below is historical context in this checkout.
+
 The developer's [Atelier amendment](ATELIER_CREATIVE_AMENDMENT.md) supersedes earlier rabbit-first/deferred-humanoid decisions. Read it with [reconciliation](HUMANOID_ATELIER_PLAN.md), NEXT_DEVELOPMENT_GOAL.md, AGENTS.md and AGENT_HANDOFF.md. General engineering is authorized; the specific coordinated humanoid art direction must be reviewed before mass component production. Do not ask again for routine roadmap approval or silently substitute animal recoloring for this objective.
 
 Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline tag baseline/original-alpha-0.1.12 and known-good artifacts remain protected. Source e80cf46 implements the complementary animal creator; physical evidence commit 0fedc62 records QA18's safe engineering checkpoint. Neither is a humanoid creator. Main phone remains the complete original 0.1.13/schema1 save; isolated permanent-key QA18 is schema2 with two synthetic animal designs. Both apps were stopped at the checkpoint.

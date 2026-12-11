@@ -1,5 +1,9 @@
 # Agent handoff — Moonburrow
 
+## Dedicated artwork checkpoint — December 11, 2026
+
+Artwork source/evidence is committed and pushed at `a6d1074` on `art/button-table-technical` in Moonburrow-Art. Read [Button status](BUTTON_SUPPORTING_ART_STATUS.md), [review](art-review/button-supporting/REPORT.md) and [scoped Claude handoff](art-review/button-supporting/CLAUDE_HANDOFF.md). All108 gatherings, six treat textures, two optional concepts, preservation/rebuild/import evidence and offline gallery are complete for review. Art pixels await review; Dreamcap existing-cup representation is approved. No application, device, saves, signing or Atelier changes. The next action is artistic review, then separately authorized application integration. Lease is released after the final documentation push; verify `held=false` before resuming. No merge authorized. Application details below are inherited historical context; use the latest fetched application branch for its current state.
+
 ## Claude Code takeover checkpoint — December 8, 2026 (latest)
 
 Branch feat/keepers-atelier. Claude validated and committed Codex's uncommitted QA19/20 portrait study (6109a26), then implemented the saved Keeper slice: 2b65169 (schema v3 Keeper Sketchbook/editor/framed display), 99ef26e (real-input device driver + oracle v2 backup hash), a7895ca (version 0.3.0/code 17). Then 8c793e1 (Surprise me randomizer, live name heading, wrapping option labels, rerunnable device driver) and 70a60bb (Keeper catalog parsed once per process; tests/keeper_performance_review.gd). Full `tools/run_checks.ps1` passes, including tests/keeper_sketchbook_test.gd (80 checks).

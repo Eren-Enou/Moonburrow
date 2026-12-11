@@ -1,5 +1,7 @@
 # Moonburrow
 
+**Artwork-branch checkpoint (December 11, 2026):** this checkout is `art/button-table-technical`, with Button supporting art validated at `a6d1074`. Start at [Button supporting art status](docs/BUTTON_SUPPORTING_ART_STATUS.md) and its [review gallery](docs/art-review/button-supporting/index.html). The application summaries below are inherited historical context; current gameplay development continues independently on `origin/feat/keepers-atelier`. No new art is integrated or release-approved by this branch.
+
 An offline, gothic-cute magical sanctuary and personal Christmas gift for December 25, 2026, connecting original characters, expressive fashion, animal companionship, decorating, crafting and discovery.
 
 **Primary creative direction: humanoid Keeper portrait creation.** The [governing amendment](docs/ATELIER_CREATIVE_AMENDMENT.md) and [reconciled plan](docs/HUMANOID_ATELIER_PLAN.md) supersede earlier rabbit-first/deferred-human scope. The working animal creator is retained as Familiar Creation. A coordinated humanoid portrait source/composition pilot now exists; the saved Keeper editor and art approval remain open. See [actual pilot studies](docs/KEEPER_PORTRAIT_PILOT.md); coordinated review precedes mass components.

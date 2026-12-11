@@ -1,5 +1,9 @@
 # Development log
 
+## December 11, 2026 — Button supporting-art review delivery
+
+Dedicated `art/button-table-technical` checkpoint `a6d1074`, following the shared-serving pilot `30d0771`. Three genuinely repainted food servings, three developer-approved existing-cup Dreamcap fits and two optional narrative concepts; source paintings/prompts/rejected studies, editable components, all108 gatherings, twelve sheets and48 nominal previews.687 checks pass;18 exact Godot imports and108 CPU composites within4/255;43 byte-identical rebuild files. All312 protected Phase I files unchanged. Offline gallery checks196 local links. See [report and limitations](art-review/button-supporting/REPORT.md). No application integration or phone use. Next: artistic review, then Claude's app/GPU/physical validation if approved. This entry records art-branch work only; parallel application progress is maintained in Claude's branch.
+
 ## December 8, 2026 — Pilot v3 production package and parallel worktrees
 
 - Added `MoonKeeperIngest` and `tools/keeper_ingest.gd`: fit, extract an edit from its template, region mask, ramp normalization, alpha clean. 9 synthetic checks.

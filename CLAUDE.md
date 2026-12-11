@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Dedicated art-worktree update, December 11:** Button Phase II artwork checkpoint `a6d1074` is on `art/button-table-technical`, not the former Keeper art branch. Read [Button supporting status](docs/BUTTON_SUPPORTING_ART_STATUS.md) and [its integration handoff](docs/art-review/button-supporting/CLAUDE_HANDOFF.md) for the current art deliverable. The application context below is historical in this checkout; fetch the active application branch separately. Do not merge or control Claude's phone from this worktree.
+
 Read [AGENTS.md](AGENTS.md), [current goal](docs/CURRENT_GOAL.md) and [handoff](docs/AGENT_HANDOFF.md) before changing files or using ADB. These instructions apply to both Claude Code and Codex. The repository must explain the work without access to either agent's chats.
 
 The active milestone is **primary humanoid portrait Keeper Creation**, per [the governing amendment](docs/ATELIER_CREATIVE_AMENDMENT.md) and [reconciliation](docs/HUMANOID_ATELIER_PLAN.md). These supersede older rabbit-first/deferred-human instructions. Preserve the working animal creator as a distinct companion system. Coordinated humanoid art review is required before mass production, not before routine engineering or the small pilot. Do not resume from outdated main; use the branch in CURRENT_GOAL.md and fetch first. Preserve the original-alpha tag/builds, existing progress and unrelated user files.

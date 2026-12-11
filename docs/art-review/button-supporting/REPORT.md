@@ -28,6 +28,7 @@ All312 protected Phase I files, including ten candidate PNGs, fourteen original 
 ## Actual validation
 
 - **108/108** actual ordinary-alpha compositions: four logical recipes × three cloths × three porcelain sets × three centerpieces. None excluded. Twelve3×3 sheets and108 full1280×800 JPEG presentation copies; raw pre-encoding RGBA SHA256 retained. Layer sources remain lossless PNG.
+- All twelve contact sheets were visually inspected across the full108 combinations, alongside six enlarged cup-mouth before/after comparisons. This technical-art inspection found no new tableware collision or detached serving; it is not developer artistic approval or phone acceptance.
 - **48** representative nominal previews: every recipe on every cloth, default wildflower/lantern, at1067×667,800×500,533×333 and363×227. Exact size and hash checks pass. Mobile previews are desktop resamples, not screenshots or phone acceptance.
 - **687** preservation/material/placement/artifact checks pass. Food layers clear all existing physical porcelain/centerpiece pigment and cushion/floor; Dreamcap intentionally occupies only inset cup interiors. Per-composition differences remain confined to the new layer mask.
 - **18** exact Godot4.5.2 imported texture readbacks: ten existing table PNGs and eight new PNGs. All108 Godot CPU source-over composites agree with independent Pillow composition within4/255 per channel. The test uses an isolated ignored project, Dummy audio and no live app. No production import settings are changed.
