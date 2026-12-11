@@ -41,8 +41,11 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-45.apk | 80,872,106 | cd57ae5e6a105f4c2833cb13de919607cf41404ebca7d8c4bbf0875c1c17598d |
 | build/release-qa/moonburrow-0.3.0-playtest-46.apk | 86,249,567 | 0ec96b375d9cd2b43d2507842424074a7feaa3b599a72e9fc21c4ecf0f965afe |
 | build/release-qa/moonburrow-0.3.0-playtest-47.apk | 86,249,567 | 3e902717c0825e00faf2ef769bcd94e64a46a23d20d89a6a26d81a8a05efa97d |
+| build/release-qa/moonburrow-0.3.0-playtest-48.apk | 86,249,567 | d02c9c627666968b2fdb955f04877f9d6acf6ee23e4c0e9bc4376ed31685ddbe |
 
-**Playtest 47** is from source `cbf2ac1`: 46, and the sketchbook holds one small picture of each Keeper. Full suite, preflight and certificate as for 43. **Installed** on the Moto G (ANDROID_QA.md). **It carries trial artwork** and is never a release candidate.
+**Playtest 47** is from source `cbf2ac1`: 46, and the sketchbook holds one small picture of each Keeper. Full suite, preflight and certificate as for 43. Installed on the Moto G, replaced by 48. **It carries trial artwork** and is never a release candidate.
+
+**Playtest 48** is from source `7159e0b`: 47, with Gathered coils and Curtain locks fitted and five brow variants. Its catalogue was confirmed inside the APK (47's has neither). Full suite passed on these files; preflight's three stages passed and the acceptance check inside the stage reads NOT READY for C11 only, as intended. Same certificate. **Installed** on the Moto G with the developer's yes. Trial artwork; never a release candidate.
 
 **Playtest 46** is from source `57e860b`: the first with the painted Atelier (PAINTED_ATELIER_PLAYTEST.md), and the first with Hex's adventure. Full suite, preflight and certificate as for 43. It was on the Moto G before 47.
 

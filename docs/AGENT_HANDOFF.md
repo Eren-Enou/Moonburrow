@@ -4,7 +4,7 @@
 
 **Done:** every approved piece from B3j, in the isolated playtest app only. Read PAINTED_ATELIER_PLAYTEST.md first. `content/keeper_portraits.json` is unchanged and no game build carries the paintings.
 
-**On the Moto G:** Playtest 47 (`cbf2ac1`), app stopped, all four sanctuaries unused. 46 was the first painted build; 47 corrects the sketchbook's memory. The developer's goal of December 11 covered installing this candidate. **The next build needs its own yes.** The full suite passed on exactly 47's files.
+**On the Moto G:** Playtest 48 (`7159e0b`), installed with the developer's yes, app stopped. **The developer has played "Painted Atelier" (it says "continue"): leave that save alone.** The other three sanctuaries are unused. **The next build needs its own yes.** The full suite passed on exactly 48's files.
 
 **Good to know**
 - `tools/build_painted_candidate.py` rebuilds the set from the art branch through Git, and refuses anything that does not match Codex's hashes (KEEPER_ART_INTEGRATION.md, section 9).
@@ -12,7 +12,7 @@
 - A screenshot label for `tools/android_playtest.py` takes letters, digits and hyphens only.
 - Delete the old log before a full run, and confirm with `python tools/preflight.py stamped`. A stale log was once mistaken for a pass.
 
-**Since 47 (not on the phone):** after the developer's look, the app places Gathered coils and Curtain locks to fit (a layer's `fit`), and offers five brows drawn from the painted three. The developer is generating the six paintings and new brow shapes from KEEPER_ART_REQUESTS.md; bring them in with `tools/keeper_ingest.gd`, then extend `build_painted_candidate.py`. Templates: `tools/keeper_paint_templates.gd`.
+**In 48, checked on the phone:** after the developer's look, the app places Gathered coils and Curtain locks to fit (a layer's `fit`), and offers five brows drawn from the painted three. The developer is generating the six paintings and new brow shapes from KEEPER_ART_REQUESTS.md; bring them in with `tools/keeper_ingest.gd`, then extend `build_painted_candidate.py`. Templates: `tools/keeper_paint_templates.gd`.
 
 **Next:** the developer's art. From Codex: six paintings, the corrections in section 4 of the report, and the consolidated package, which then replaces the rebuilt one. The live switch needs separate approval.
 

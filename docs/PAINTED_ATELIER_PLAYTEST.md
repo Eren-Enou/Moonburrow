@@ -2,7 +2,7 @@
 
 **December 11, 2026.** Trial artwork in the playtest app only. The live game, its catalogue and its saves are unchanged. Nothing here is final art approval, and no person has played it yet.
 
-**On the Moto G now:** Playtest 47, source `cbf2ac1`. Open **Moonburrow Playtest**:
+**On the Moto G now:** Playtest 48, source `7159e0b` (47, `cbf2ac1`, before it; 48 adds the changes below). Open **Moonburrow Playtest**:
 - **Painted Atelier**: a finished sanctuary with four Keepers and three outfits made before the paintings.
 - **Painted Atelier, new player**: from the first scene, through choosing a first Keeper.
 
@@ -19,7 +19,7 @@ Both are unused. Each has its own save, and "trial art" is written at the top of
 - **It is not ready to go live.** Ten of eleven acceptance criteria pass. C11 fails because of the six old drawings.
 - **It runs well on the Moto G,** but uses more memory than the present art.
 
-**After the developer's look (December 11, afternoon; not on the phone yet).** Gathered coils left skin bare at the temples, and Curtain locks grew out of the forehead under higher hairlines. The app now places both so they fit every head and hairstyle, without changing the paintings. Five more brows, made from the three painted ones, give eight. The developer is generating new art for the old drawings and new brow shapes: [KEEPER_ART_REQUESTS.md](KEEPER_ART_REQUESTS.md), with templates to paint on.
+**After the developer's look (December 11, afternoon; in Playtest 48, checked on the phone).** Gathered coils left skin bare at the temples, and Curtain locks grew out of the forehead under higher hairlines. The app now places both so they fit every head and hairstyle, without changing the paintings. Five more brows, made from the three painted ones, give eight. The developer is generating new art for the old drawings and new brow shapes: [KEEPER_ART_REQUESTS.md](KEEPER_ART_REQUESTS.md), with templates to paint on.
 
 ## 1. Inventory
 

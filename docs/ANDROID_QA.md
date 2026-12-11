@@ -1,8 +1,26 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 11, afternoon — Playtest 48 on Moto G: hair fitted, eight brows
+
+**Build:** 48 (source `7159e0b`, SHA-256 `d02c9c62…685ddbe`) over 47, a same-key update with the developer's yes. **48 is installed now.** Main save byte-equal and QA app unchanged at install.
+
+**Found at the chooser:** "Painted Atelier · continue". The developer had played that sanctuary since 47 was installed, so it was left alone. The check used "Painted Atelier, new player": a first Keeper (Midnight lace) was made, then edited without saving.
+
+| Check, with real taps | Result |
+|---|---|
+| Gathered coils | **Pass.** No skin at the temples |
+| Curtain locks with Ribbon Waves and Astral Cascade | **Pass.** Roots tucked under the hairline |
+| Brows | **Pass.** All eight offered with pictures; Full brows worn and drawn |
+| Editor memory | 290 MiB, wearing Full brows |
+| Log | No script errors |
+
+![Gathered coils, Curtain locks with Ribbon Waves and Astral Cascade, Full brows](art-review/keeper-painted/phone-48-fixes.png)
+
+**Left as found:** the edit was discarded and the "new painted" sanctuary restarted from the chooser, so it is unused again. The developer's painted sanctuary was not opened. The app is stopped.
+
 ## December 11 — Playtests 46 and 47 on Moto G: the painted Atelier
 
-**Builds:** 46 (source `57e860b`, SHA-256 `0ec96b37…965afe`) over 45, then 47 (source `cbf2ac1`, SHA-256 `3e902717…5efa97d`) over 46, same-key updates. **47 is installed now.** Main save byte-equal and QA app unchanged both times. Captures: `.tools/android-playtest/p46` and `p47` (ignored). Automated taps and screenshots by Claude, not human acceptance.
+**Builds:** 46 (source `57e860b`, SHA-256 `0ec96b37…965afe`) over 45, then 47 (source `cbf2ac1`, SHA-256 `3e902717…5efa97d`) over 46, same-key updates. 48 has replaced 47 since. Main save byte-equal and QA app unchanged both times. Captures: `.tools/android-playtest/p46` and `p47` (ignored). Automated taps and screenshots by Claude, not human acceptance.
 
 PAINTED_ATELIER_PLAYTEST.md, section 3, has the results and the comparison; section 4, what the artwork still needs.
 

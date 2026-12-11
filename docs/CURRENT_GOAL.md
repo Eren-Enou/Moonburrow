@@ -27,8 +27,8 @@ PAINTED_ATELIER_PLAYTEST.md has the inventory, the results, what is missing and 
 
 - [x] All 74 approved pieces, rebuilt from B3j and usable in the editor, in the playtest app only. Six old drawings stand in for the unfinished paintings.
 - [x] Acceptance: ten of eleven criteria. C11 (no old drawings) fails, so the verdict is NOT READY for live.
-- [x] Playtests 46 and 47 walked through on the Moto G; the sketchbook's memory corrected. **47 is installed**, its sanctuaries unused.
-- [x] After the developer's look: Gathered coils and Curtain locks placed to fit every head and hairstyle; five brows drawn from the painted three. Not built for the phone yet.
+- [x] Playtests 46 and 47 walked through on the Moto G; the sketchbook's memory corrected.
+- [x] After the developer's look: Gathered coils and Curtain locks placed to fit every head and hairstyle; five brows drawn from the painted three. **Playtest 48** has them and is installed; checked on the phone.
 - [ ] **The developer** is generating the six paintings and new brow shapes (KEEPER_ART_REQUESTS.md, with templates); then Claude brings them in.
 - [ ] **Codex:** the corrections listed there, and the consolidated package.
 - [ ] **The developer:** look at it on the phone; approve the art or say what must change.
