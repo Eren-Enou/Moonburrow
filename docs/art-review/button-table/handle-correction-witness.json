@@ -1,0 +1,10 @@
+{
+  "source": "art-source/button_table/03-porcelain/tea_celestial.webp",
+  "normalized_frame": [1280, 800],
+  "empty_handle_pixel": [890, 331],
+  "source_RGB": [86, 35, 39],
+  "mask_at_checkpoint_2f9ecf8": 255,
+  "corrected_source_mask": 0,
+  "nearby_porcelain_rim_retained": {"point": [890, 334], "source_RGB": [221, 174, 160], "mask": 255},
+  "interpretation": "The individually traced opening removes the source cloth from the larger celestial handle while retaining its actual porcelain rim. Regression samples distinguish background from painted ceramic."
+}

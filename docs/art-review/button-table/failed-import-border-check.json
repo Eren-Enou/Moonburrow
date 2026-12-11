@@ -1,0 +1,8 @@
+{
+  "status": "historical failed diagnostic, corrected in delivered imports",
+  "scope": "first default composite only; comparison stopped at failure",
+  "default_alpha_border_processing": true,
+  "maximum_channel_difference": 9,
+  "differing_channel_values": 116886,
+  "resolution": "Disable process/fix_alpha_border on already-cleaned subject edges. Final imported texture pixels are compared exactly with all ten PNG sources; all27 composites are compared separately."
+}
