@@ -97,15 +97,26 @@ func facts() -> Dictionary:
 		say.call("tale %s with %s" % [item.id, item.familiar])
 		var reward: Array = item.reward.keys().filter(func(kind: String) -> bool: return kind in ["look", "palette", "light", "note"]).map(func(kind: String) -> String: return "%s %s" % [kind, item.reward[kind]])
 		for line in reward: say.call("tale %s gives %s" % [item.id, line])
+		# An older telling a save may still hold is as much a promise.
+		for telling in MoonTales.tellings(item).slice(1):
+			for entry in telling.stages: say.call("tale %s can be at %s" % [item.id, entry.id])
+			for choice in MoonTales.choice_ids(telling):
+				for option in MoonTales.choice_entry(telling, choice).options:
+					if option.get("advance", true): say.call("tale %s remembers %s: %s" % [item.id, choice, option.id])
 		for entry in item.stages + item.get("retired", {}).get("stages", {}).keys().map(func(id: String) -> Dictionary: return {"id": id}):
 			say.call("tale %s can be at %s" % [item.id, entry.id])
 			if entry.get("type") == "keeper": say.call("tale %s remembers a Keeper at %s" % [item.id, entry.id])
 			if entry.get("type") == "arrange": say.call("tale %s keeps the scene %s" % [item.id, entry.scene])
+			if entry.get("type") == "experiment": say.call("tale %s keeps a discovery from %s" % [item.id, entry.experiment])
 			if not MoonTales.name_entry(item, entry.id).is_empty(): say.call("tale %s remembers a name at %s" % [item.id, entry.id])
 		for entry in item.get("retired", {}).get("names", []): say.call("tale %s remembers a name at %s" % [item.id, entry.id])
 		for choice in MoonTales.choice_ids(item) + MoonTales.retired_choice_ids(item):
 			for option in MoonTales.choice_entry(item, choice).options:
 				if option.get("advance", true): say.call("tale %s remembers %s: %s" % [item.id, choice, option.id])
+	for experiment in MoonTales.shared_data().get("experiments", []):
+		for thing in experiment.specimens: say.call("experiment %s specimen %s" % [experiment.id, thing.id])
+		for thing in experiment.methods: say.call("experiment %s method %s" % [experiment.id, thing.id])
+		for thing in experiment.phenomena: say.call("experiment %s %s from %s" % [experiment.id, thing.id, " and ".join(thing.of)])
 	for scene in MoonTales.shared_data().scenes:
 		for category in scene.categories:
 			for option in category.options + category.get("retired_options", []): say.call("scene %s %s can be %s" % [scene.id, category.id, option.id])

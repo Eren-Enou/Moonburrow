@@ -55,6 +55,8 @@ func familiar(item: Dictionary) -> Dictionary:
 	return app.catalog.find_entry("familiars", item.familiar)
 
 func card(item: Dictionary) -> void:
+	# As this player knows it, which may be an older telling.
+	item = domain.tale(item.id)
 	var box := MoonUI.card(app.content)
 	box.get_parent().name = "Tale_" + item.id
 	var row := HBoxContainer.new()
@@ -135,6 +137,9 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 				pass_button(box, item, current)
 		"name":
 			add_button(box, str(current.title), open.bind(item.id), "TaleName_" + item.id)
+		"experiment":
+			add_button(box, "Join %s at the workbench" % familiar(item).name, open.bind(item.id), "TaleExperiment_" + item.id)
+			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 
 # An optional part can always be left for another telling.
 func pass_button(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
@@ -186,11 +191,13 @@ func open(id: String) -> void:
 				"arrange": arrange(id)
 				"keeper": cast(id)
 				"name": name_it(id)
+				"experiment": experiment(id)
 				_: app.show_page("Journal")
 
 func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
 	var box: VBoxContainer = app.moment(app.dialog(item.name, footer, footer_action))
 	box.name = "TaleDialog"
+	if portrait_height <= 0.0: return box
 	var holder := CenterContainer.new()
 	box.add_child(holder)
 	holder.add_child(MoonUI.image(familiar(item).portrait, Vector2(portrait_height * 0.92, portrait_height)))
@@ -216,10 +223,69 @@ func picture(id: String, scene_id: String, height: float, path: String = "") -> 
 # What a finished tale looks like: its last scene as it was arranged, its
 # closing picture, or the cauldron that goes on being used. Null if none.
 func illustration(item: Dictionary, height: float) -> Control:
+	var found := domain.discovery(item.id, str(item.get("ending_discovery", "")))
+	if not found.is_empty(): return found_there(str(item.ending_discovery), found, height)
 	if item.has("ending_scene"): return picture(item.id, str(item.ending_scene), height)
 	if item.has("ending_picture"): return picture(item.id, "", height, str(item.ending_picture))
 	if item.has("practice") and not domain.practice_scene(item.id).is_empty(): return picture(item.id, domain.practice_scene(item.id), height)
 	return null
+
+func calm() -> bool:
+	return bool(app.state.value.settings.reduced_motion)
+
+# What was found at the workbench: the notebook's own page, or a small still
+# picture of it with its name where there is only room for that.
+func found_there(experiment_id: String, found: Dictionary, height: float) -> Control:
+	var of := MoonExperiments.def(experiment_id)
+	if height > 200: return MoonNotebookPage.new(of, found, calm())
+	var small := VBoxContainer.new()
+	small.name = "TaleDiscovery"
+	var holder := CenterContainer.new()
+	small.add_child(holder)
+	var shown := MoonWorkbenchPicture.new(of, true, height)
+	shown.show_discovery(found)
+	holder.add_child(shown)
+	var called := MoonUI.label(MoonExperiments.word(of, found, "name"), 19, MoonUI.GOLD)
+	called.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	small.add_child(called)
+	return small
+
+# Everything laid out on the bench, each with what is known of it.
+func specimens(box: VBoxContainer, experiment_id: String) -> void:
+	for specimen in MoonExperiments.def(experiment_id).specimens:
+		var row := HBoxContainer.new()
+		row.name = "TaleSpecimen_" + specimen.id
+		box.add_child(row)
+		row.add_child(MoonUI.image(str(specimen.art), Vector2(66, 77)))
+		var text := VBoxContainer.new()
+		text.add_theme_constant_override("separation", 2)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(text)
+		text.add_child(MoonUI.label(str(specimen.name), 19, MoonUI.GOLD))
+		text.add_child(MoonUI.label(str(specimen.about), 18))
+
+# The bench as it was when the player chose what to remember, going quiet.
+func fading(box: VBoxContainer, id: String, experiment_id: String) -> void:
+	var shown := MoonWorkbenchPicture.new(MoonExperiments.def(experiment_id), calm())
+	shown.name = "TaleFading"
+	box.add_child(shown)
+	var found := domain.discovery(id, experiment_id)
+	if found.is_empty(): return
+	shown.show_discovery(found)
+	shown.fade_away()
+
+func experiment(id: String) -> void:
+	MoonWorkbenchView.new(self).open(id)
+
+# From one part straight into the next, where nothing needs saying between.
+func go_on(id: String, result: Dictionary) -> void:
+	if not result.ok:
+		app.toast.text = str(result.message)
+		return
+	app.close_overlay()
+	app.act(result)
+	open(id)
 
 func lines(box: VBoxContainer, text: Array) -> void:
 	for line in text:
@@ -299,33 +365,74 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
-	var box := scene(item, "Not now")
+	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") else 206))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
-	if index > 0 or not reply.is_empty(): app.audio.play_cue("page")
+	if beat.has("cue"): app.audio.play_cue(str(beat.cue))
+	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
 	for line in reply:
 		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 		answer.name = "TaleReply"
 		box.add_child(answer)
+	if beat.has("fading"): fading(box, id, str(beat.fading))
+	if beat.has("page"): box.add_child(found_there(str(beat.page), domain.discovery(id, str(beat.page)), 250))
 	lines(box, domain.say(id, beat.get("lines", [])))
+	if beat.has("specimens"): specimens(box, str(beat.specimens))
 	if beat.has("options"):
 		var ask := MoonUI.label(str(domain.format_line(id, str(beat.ask))), 21, MoonUI.GOLD)
 		ask.name = "TaleAsk"
 		box.add_child(ask)
 		for option in beat.options:
-			add_button(box, str(option.text), answer_beat.bind(id, index, str(option.id)), "TaleAnswer_%s_%s_%s" % [id, beat.id, option.id])
+			var action := write_name.bind(id, index, str(option.id)) if option.get("write", false) else answer_beat.bind(id, index, str(option.id))
+			add_button(box, domain.format_line(id, str(option.text)) if beat.has("names") else str(option.text), action, "TaleAnswer_%s_%s_%s" % [id, beat.id, option.id])
 	else:
 		add_button(box, "Carry on", converse.bind(id, index + 1, []), "TaleBeatNext_" + id)
 
-func answer_beat(id: String, index: int, option_id: String) -> void:
+func answer_beat(id: String, index: int, option_id: String, written: String = "") -> void:
 	var beat: Dictionary = domain.stage(id).beats[index]
-	var result := domain.answer(id, str(beat.id), option_id)
+	var result := domain.answer(id, str(beat.id), option_id, written)
 	if not result.ok:
 		app.toast.text = result.message
 		return
 	keep()
 	converse(id, index + 1, result.lines)
+
+# A name of the player's own for what they found, shown afterwards exactly as
+# they wrote it. The names offered before are one tap back.
+func write_name(id: String, index: int, option_id: String) -> void:
+	var beat: Dictionary = domain.stage(id).beats[index]
+	var option := MoonTales.option_of(beat, option_id)
+	var box := scene(domain.tale(id), "Not now", Callable(), 150)
+	box.name = "TaleWriteName"
+	var asked := MoonUI.label(domain.format_line(id, str(option.prompt)), 21, Color("e7a3c0"))
+	asked.name = "TaleReply"
+	box.add_child(asked)
+	var field := LineEdit.new()
+	field.name = "DiscoveryNameField"
+	field.max_length = MoonExperiments.MAX_NAME
+	field.placeholder_text = "Up to %d letters" % MoonExperiments.MAX_NAME
+	for state in ["normal", "focus"]: field.add_theme_stylebox_override(state, MoonUI.style(Color("231e2c"), MoonUI.GOLD if state == "focus" else Color("56465f")))
+	field.custom_minimum_size.y = 66
+	field.add_theme_font_size_override("font_size", 23)
+	box.add_child(field)
+	var refused := MoonUI.label("", 18, Color("e7a3c0"))
+	refused.name = "DiscoveryNameRefused"
+	refused.hide()
+	var settle_on := func() -> void:
+		var name := MoonExperiments.tidy_name(field.text)
+		if not MoonExperiments.valid_name(name):
+			refused.text = "Nothing is written yet. Anything you like will do, or go back to the other names." if name.is_empty() else "Anything from one to %d letters, on one line." % MoonExperiments.MAX_NAME
+			refused.show()
+			return
+		DisplayServer.virtual_keyboard_hide()
+		answer_beat(id, index, option_id, name)
+	field.text_submitted.connect(func(_text: String) -> void: settle_on.call())
+	add_button(box, "That's what we'll call it", settle_on, "DiscoveryNameDone")
+	box.add_child(refused)
+	app.memories_view.link(box, "Back to the other names", "DiscoveryNameBack", func() -> void:
+		DisplayServer.virtual_keyboard_hide()
+		converse(id, index))
 
 # Arranging a scene with the familiar: every category at once, the picture
 # redrawn after each choice, and the familiar's reaction. Each choice is
@@ -404,6 +511,9 @@ func arrange(id: String, reaction: String = "") -> void:
 # A finished tale's practice scene: try any combination, as often as you
 # like. Nothing is saved, spent or given; every combination works.
 func practise_with(id: String) -> void:
+	if domain.begin_visit(id):
+		experiment(id)
+		return
 	if domain.begin_practice(id): arrange(id)
 
 # The same arrangement, set off: the picture answers in the manner of the
@@ -458,7 +568,7 @@ func remember(id: String, back: Callable = Callable()) -> void:
 	var here := remember.bind(id, back)
 	var links: Control = app.memories_view.row_of(box)
 	app.memories_view.link(links, "%s's page" % familiar(item).name, "MemoryToFriend", app.show_profile.bind(str(item.familiar), here))
-	app.memories_view.link(links, "Carry on telling it" if half_told(id) else "Tell it again", "MemoryTellAgain", tell_again.bind(id, here))
+	app.memories_view.link(links, "Carry on telling it" if half_told(id) else ("Tell it again" if not item.has("edition") else "Hear the new story"), "MemoryTellAgain", tell_again.bind(id, here))
 	if str(memory.keeper_now) in ["same", "changed"]:
 		app.memories_view.link(links, "%s now" % MoonTales.guest_name(memory.keeper).capitalize() if str(memory.keeper.get("name", "")).is_empty() else "%s now" % memory.keeper.name, "MemoryToKeeper", func() -> void:
 			app.close_overlay()
@@ -623,6 +733,7 @@ func show_result(id: String, result: Dictionary) -> void:
 	if finished:
 		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
 		elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+		elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 		if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")
 		for line in result.rewards:
 			var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)

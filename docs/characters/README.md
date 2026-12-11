@@ -5,7 +5,7 @@ For anyone writing, painting or building something with a familiar in it. One fi
 | Familiar | Narrative | Distinctive activity |
 |---|---|---|
 | [Button](BUTTON.md) | **Approved** (December 9, 2026) | Setting a table: approved, in the game, art pending |
-| [Hex](HEX.md) | Direction in development; provisional | Experiments: [prototype](../PROTOTYPES.md) |
+| [Hex](HEX.md) | **Approved** (December 11, 2026) | The stone and the workbench: approved, in the game, art pending |
 | [Velvet](VELVET.md) | In the game, not final | Coming as someone: in the game, technical reference |
 | [Morel](MOREL.md) | None (brief only) | A small garden: prototype |
 | [Wisp](WISP.md) | None (brief only) | Reflections: prototype |

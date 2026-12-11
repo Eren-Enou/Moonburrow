@@ -1,6 +1,17 @@
 # Agent handoff — Moonburrow
 
-## Creative play beyond completion — December 10, 2026, midday (latest)
+## Hex's adventure is in the game, with temporary art — December 11, 2026 (latest)
+
+**Done:** *A Most Remarkable Accident*, all five acts, from the document the developer approved. Read docs/tales/HEX_IMPLEMENTATION_NOTES.md first. The full suite passed on these files. Nothing was built or installed: **45 is still on the phone** and tells the older story.
+
+**Good to know**
+- The old story is an *edition* of the same tale, for saves that hold it (TALE_AUTHORING.md, "editions"). Do not delete it or its art.
+- Spoken lines are compared with the approved document by a test. After a wording decision, change both.
+- Painted files can be tried without touching the game: `python tools/tale_preview.py frames --art FOLDER`.
+
+**Next:** the developer's look at it; the art (HEX_ART_SPEC.md, checklist at its end); Playtest 46 **only with the developer's yes**, then HEX_IMPLEMENTATION_NOTES.md, "For the developer".
+
+## Creative play beyond completion — December 10, 2026, midday
 
 **Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
 

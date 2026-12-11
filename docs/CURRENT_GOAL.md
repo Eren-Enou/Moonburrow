@@ -21,6 +21,17 @@ Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline t
 
 Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality and matched performance remain partial, as recorded in ANDROID_QA.md. Preserve functioning code and those limitations; do not spend the next cycle expanding the animal catalogue ahead of the portrait pilot.
 
+## Hex: A Most Remarkable Accident (Dec 11)
+
+The developer approved Hex's character, story and central interaction for production on December 11. The authority is docs/tales/HEX_A_MOST_REMARKABLE_ACCIDENT.md; what was built and why, HEX_IMPLEMENTATION_NOTES.md beside it.
+
+- [x] All five acts, the stone-centred workbench, six phenomena asked three ways, naming, the notebook, the afterwords and free visits afterwards. Temporary art.
+- [x] Every combination, interruption, name and older save checked by machine (`tests/hex_stone_test.gd`).
+- [x] The artist's specification and integration checklist: docs/tales/HEX_ART_SPEC.md.
+- [ ] **Art:** eight files, painted separately, each approved by itself. Hex's own portrait is not part of it.
+- [ ] **Phone:** not in a build yet. The next Playtest (46) needs the developer's own yes before it is installed. Look at how the moving pictures perform and how the sounds carry.
+- [ ] **People:** nobody has played it.
+
 ## Creative play beyond completion, and a pipeline for the tales (Dec 10)
 
 Done after Playtest 41; CREATIVE_LONGEVITY_REPORT.md has what changed, what is approved and what is not, and the decisions in order.

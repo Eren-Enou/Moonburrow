@@ -60,7 +60,10 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 | `ending` | yes | Lines shown when it finishes. At least one line must have no condition |
 | `ending_scene` | no | A scene id: the arrangement is shown with the ending and in the memory |
 | `ending_picture` | no | A picture path shown with the ending and memory (when there is no scene) |
-| `practice` | no | `{"scene", "button", "prompt"}`: once the tale is finished, its card offers this scene to play with freely (below). The scene must not be one the tale keeps |
+| `ending_discovery` | no | An experiment id: what was found is shown, as a page of the notebook, with the ending and in the memory |
+| `ending_cue` | no | The sound it ends on (a name in `scripts/ui/audio.gd`); otherwise the usual one |
+| `editions` | no | Earlier tellings of a tale that has been rewritten (below) |
+| `practice` | no | `{"scene", "button", "prompt"}`, or `"experiment"` in place of `"scene"`: once the tale is finished, its card offers this scene to play with freely (below). The scene must not be one the tale keeps |
 | `ending_keeper` | no | A `keeper` stage id: the Keeper chosen there is shown, framed, with the ending and in the memory |
 | `memory` | no | Lines shown first when the player chooses **Remember it** |
 | `afterwards` | no | Lines the familiar (or a friend, with `by`) says now and then after the tale |
@@ -75,6 +78,7 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 - tale `"retired": {"stages": {"<old stage>": "<current stage to resume at>"}, "questions": [{"id", "options": [{"id", "text", "word", "remember"}]}]}`. A record saved at a retired stage resumes at the mapped stage (the record is rewritten only when it moves on); a retired answer stays valid, and its `remember` line still appears in the memory, but nothing new is recorded against it and no current line may depend on it;
 - scene category `"retired_options"` (full options, with layers, so an old arrangement still draws) and `"retired_colors"`. They are never offered; choosing anew drops a retired colour;
 - `"retired": {"names": [{"id", "unsaid", "remember"}]}` for a `name` stage that is gone.
+- For a tale that became **another story**, keep the old one whole instead: `"editions": [{"edition": "<id>", "unless": "discoveries", "name", "opening", "stages", "ending", …}]`, everything but `id`, `familiar`, `requires` and `reward`. A record part-way through one of its stages, or finished without what `unless` names, is still that story: it can be finished, remembered and practised. Nobody new is offered it, and "Hear the new story" tells the newest. Its stage ids must not be used by the newest telling. Hex is the example (docs/tales/HEX_IMPLEMENTATION_NOTES.md).
 - Do not reuse an id with a different meaning. Button's mapping: `docs/tales/BUTTON_IMPLEMENTATION_NOTES.md`.
 
 ## Lines
@@ -96,6 +100,7 @@ A line with `if` is said only when its test holds. The same tests decide whether
 | `{"choice": "table_for", "is": "tea"}` | The player answered `tea` to that question in this tale. `is` may be a list: `["talking", "tea"]` |
 | `{"scene": "button_table_setting", "category": "cloth", "is": "lace"}` | The player put the lace cloth on the table in this tale. `is` may be a list |
 | `{"named": "island"}` | The player named something at that `name` stage |
+| `{"discovered": "singing_stone", "is": "hearthbloom"}` | That is what the player chose to remember from the experiment. `is` may be a list, or left out for anything at all |
 | `{"brought": "guest"}` | A Keeper was chosen at that `keeper` stage (it may be optional) |
 | `{"all": [test, test, …]}` | Every one of them holds |
 | `{"not": test}` | That test does not hold |
@@ -113,6 +118,10 @@ Add `"tale": "<other tale id>"` to a `choice`, `scene`, `named` or `brought` tes
 | `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
 | `{name:island}` | What the player named at that `name` stage, or the stage's `unsaid` |
 
+| `{discovery:singing_stone.name}` | What the player called it. Also `.phenomenon`, `.specimens` ("a little flame and a little cushion of moss") and `.method` ("We whispered to it.") |
+
+Placeholders are filled in once, from left to right. What a player wrote is never read again, so braces in a name are only braces.
+
 The validator checks every test and placeholder against real familiars, tales, questions, options and scene categories. Placeholders work in lines, replies, prompts, questions (`ask`), hints and reactions. Tale names, offers, stage titles, button texts and idea texts are shown exactly as written, so a placeholder there is refused.
 
 ## Stage types
@@ -122,6 +131,7 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 | Type | Fields | How it continues |
 |---|---|---|
 | `conversation` | `beats` | Beats are shown one at a time. A beat is `{"lines": [...]}` (with "Carry on"), or a **question**: `{"id", "ask", "options"}`. Each option has `id`, `text` (the button), `reply` (a line or a list), optional `word` (for `{choice:}`) and `remember` (shown in the memory). **Every answer moves on.** Answers are saved as they are given; leaving mid-way resumes after the last answer. A beat may have `picture` |
+| `experiment` | `experiment`, `prompt` | The workbench (below). Goes on when something has been chosen to remember |
 | `arrange` | `scene`, `prompt` | The player arranges a scene with the familiar (below). "That's it" moves on; untouched categories keep their defaults. `lines` may test the arrangement |
 | `choose` | `prompt`, `options` | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
@@ -160,9 +170,27 @@ A scene lives in the top-level `scenes` list:
 | layer | `{"art": "res://…", "order": 0..1024, "tint": false}`. Lower orders are drawn first |
 | `effects` | Optional combination effects: `{"id", "when": {"<category>": "<option>" or ["<option>", …]}, "layers", "reaction"}`. When every listed category holds, the effect's layers are drawn too, and the moment it comes together the familiar says its `reaction` instead of the option's own line. Needs layers or a reaction (or both). Works in tale arrangements and in practice |
 
+### Experiments: two things, and a way to ask
+
+A stage of type `experiment` (`"experiment": "<id>"`, `prompt`) opens a workbench: two of several specimens beside something curious, a way to encourage it, and something that happens every time. `experiments` in `content/tales.json` describes it; Hex's `singing_stone` is the only one.
+
+| Field | |
+|---|---|
+| `specimens` | `id`, `name`, `short` (its button), `word` (in a sentence), `about` (what the familiar says of it), `art` |
+| `methods` | `id`, `name`, `told` (how it is remembered), `manner`: `whisper`, `hum` or `call`, how it moves and how loud it is |
+| `phenomena` | One for **every** pair: `id`, `of` (the two), `name`, `description`, `reaction`, `sound`, and `shape`, one of the things `MoonWorkbenchPicture` can draw |
+| `remarks` | `first`, `again`, `several` (at the third, or `several_after`), `chosen` |
+| `bench` | The pictures and where things stand, in the painting's own pixels (docs/tales/HEX_ART_SPEC.md) |
+
+Nothing is spent, missed, counted in sight or better than anything else, and which side a specimen is on changes only the picture. Only "Remember this discovery" chooses; the stage goes on once something is chosen. What is on the bench is saved as it stands.
+
+In conversations: a beat may have `"specimens": "<id>"` (shows them with what is known of each), `"page": "<id>"` (the notebook), `"fading": "<id>"` (the phenomenon goes quiet) and `"cue"` (a sound). A question with `"names": "<id>"` names the discovery: each option has `called` (the name, placeholders allowed) or `"write": true` and a `prompt` for a name of the player's own, 1 to 40 letters.
+
+`python tools/tale_preview.py frames` draws how everything moves. Tests: `tests/hex_stone_test.gd`.
+
 ### Practice scenes: experimenting with no stakes
 
-A finished tale can offer a **practice** scene (Hex's cauldron is the provisional reference: what goes in, how it is stirred, the last word; 27 combinations, eight named moments). `practice` may also have `cast_button` ("Cast it") and `cast` (ordinary lines for when nothing special happens). Casting answers with the moment a combination makes, or an ordinary line; casting again says something else if there is more to say. An effect with a `name` is listed as seen for as long as the game is open. An option's `manner` (`soft`, `lilting`, `turning`) sets how the picture moves when it is cast; reduced motion turns that off. The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
+A finished tale can offer a **practice** scene (the cauldron of Hex's earlier story is the reference: what goes in, how it is stirred, the last word; 27 combinations, eight named moments). `practice` may also have `cast_button` ("Cast it") and `cast` (ordinary lines for when nothing special happens). Casting answers with the moment a combination makes, or an ordinary line; casting again says something else if there is more to say. An effect with a `name` is listed as seen for as long as the game is open. An option's `manner` (`soft`, `lilting`, `turning`) sets how the picture moves when it is cast; reduced motion turns that off. The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
 
 ### Image layer requirements
 
@@ -185,11 +213,12 @@ The v5 save keeps, per tale:
 "tales": {
   "active": {"button_table": {"stage": "the_table", "picks": {"table_for": "tea"},
              "scenes": {"button_table_setting": {"cloth": {"option": "gingham", "color": "moss"}}}}},
-  "done":   {"hex_spell": {"picks": {"ingredient": "elixir", "cast": "sung"}}}
+  "done":   {"hex_spell": {"picks": {"what_to_call_it": "own"},
+             "discoveries": {"singing_stone": {"beside": ["flame", "moss"], "phenomenon": "hearthbloom", "method": "hum", "name": "Ours"}}}}
 }
 ```
 
-`picks` holds answers by question id; `scenes` holds arrangements; `names` holds what was named, by `name` stage id; `keepers` holds, by `keeper` stage id, the Keeper chosen there: `{"id", "name", "appearance"}`, copied when chosen. The appearance is checked exactly as a Keeper's own. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
+`discoveries` holds what was found and chosen, by experiment id, with a name once it is finished; `benches` (only while under way) holds the workbench as it stands. `picks` holds answers by question id; `scenes` holds arrangements; `names` holds what was named, by `name` stage id; `keepers` holds, by `keeper` stage id, the Keeper chosen there: `{"id", "name", "appearance"}`, copied when chosen. The appearance is checked exactly as a Keeper's own. Both are optional for older records. Playtest 24 saves (no answers, no scenes) stay valid. A tale finished before its scene existed is remembered with the scene's defaults. Unknown ids, options and colours make a save invalid, and it is refused rather than misread.
 
 ## Conditions
 
@@ -301,12 +330,12 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 - **The ending is the payoff:** a small scene with the familiar and the Keeper, with cameos from friends who live here, and a reward the player can use.
 - **Stay in the established story.** No curses, danger, tragedy, real people or memorials. The Keeper before you stays a warmth to inherit, never a mystery.
 
-## The tales so far (December 9, 2026)
+## The tales so far (December 11, 2026)
 
 | Tale | Requires | Parts | What the player does | Status |
 |---|---|---|---|---|
 | A Place at the Table (Button) | Button | 5 | A conversation with one question; choose a treat (4); share one made in Craft (any of the 4); set the table (3 × 3 × 3); one moment together (3) | **Narrative approved** (Dec 9). Placeholder art; UI labels and memory lines need review |
-| An Unfinished Spell (Hex) | Hex | 4 | Any 2 of 4 clues; 1 inference (free misses); give 1 ghostlight elixir; 1 choice of 3 | Unchanged; see TALE_REVIEW_HEX_VELVET.md |
+| A Most Remarkable Accident (Hex) | Hex | 5 | Three conversations with a question each; an experiment (6 pairs × 3 ways, as often as liked); a name for what was found | **Narrative approved** (Dec 11). Placeholder art; labels need review. *An Unfinished Spell* is kept as its earlier edition |
 | The Forgotten Masquerade (Velvet) | Velvet | 4 | Any 2 of 4 ruins finds; any 2 of 4 room ideas; change any Keeper; 1 choice of 4 | Unchanged; see TALE_REVIEW_HEX_VELVET.md |
 
 Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story. **Human playtime is not measured.**

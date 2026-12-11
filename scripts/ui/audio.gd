@@ -17,6 +17,16 @@ const CUES := {
 	"familiar": {"note": 523.25, "length": 0.18, "level": 0.11, "chimes": [[0, 0.0], [4, 0.07]], "vary": [0, 2, -3, 5]},
 	"discovery": {"note": 587.33, "length": 0.5, "level": 0.12, "chimes": [[0, 0.0], [5, 0.09], [9, 0.18]], "vary": [0]},
 	"arrival": {"note": 440.0, "length": 0.8, "level": 0.12, "chimes": [[0, 0.0], [5, 0.12], [9, 0.24], [12, 0.38]], "vary": [0]}}
+# Sounds with more to them than a chime: files, so nothing is worked out at
+# the moment they are heard (tools/create_tale_sounds.py).
+const SOUNDS := {
+	"stone": "res://assets/audio/tales/stone.wav",
+	"lantern_bell": "res://assets/audio/tales/lantern_bell.wav",
+	"spark_chimes": "res://assets/audio/tales/spark_chimes.wav",
+	"hearth_note": "res://assets/audio/tales/hearth_note.wav",
+	"moon_echo": "res://assets/audio/tales/moon_echo.wav",
+	"water_trill": "res://assets/audio/tales/water_trill.wav",
+	"meadow_notes": "res://assets/audio/tales/meadow_notes.wav"}
 const RATE := 22050
 # The same sound closer together than this is one sound.
 const TOO_SOON := 45
@@ -95,17 +105,21 @@ func apply_settings(settings: Dictionary) -> void:
 	music.volume_db = linear_to_db(float(settings.music))
 	ambience.volume_db = linear_to_db(float(settings.get("ambience", 0.0)))
 
-func play_cue(kind: String = "tap") -> void:
+static func known(kind: String) -> bool:
+	return CUES.has(kind) or SOUNDS.has(kind)
+
+# `shade` makes one telling of a sound quieter (below 0) or fuller, in decibels.
+func play_cue(kind: String = "tap", shade: float = 0.0) -> void:
 	if sfx_db < -70:
 		return
-	if not CUES.has(kind): kind = "tap"
+	if not known(kind): kind = "tap"
 	var now := Time.get_ticks_msec()
 	var last: Dictionary = heard.get(kind, {"at": -100000, "times": 0, "which": -1})
 	var since: int = now - int(last.at)
 	if since < TOO_SOON: return
 	var times: int = int(last.times) + 1 if since < FAMILIARITY else 0
 	# Steps through its variations, so it is never the same twice running.
-	var which: int = posmod(int(last.which) + 1, CUES[kind].vary.size())
+	var which: int = posmod(int(last.which) + 1, CUES[kind].vary.size()) if CUES.has(kind) else 0
 	heard[kind] = {"at": now, "times": times, "which": which}
 	var voice: AudioStreamPlayer = voices[0]
 	for other in voices:
@@ -115,12 +129,15 @@ func play_cue(kind: String = "tap") -> void:
 		if other.get_playback_position() > voice.get_playback_position(): voice = other
 	effects = voice
 	voice.stream = cue(kind, which)
-	voice.volume_db = sfx_db + maxf(-QUIETER_BY * times, QUIETEST)
+	voice.volume_db = sfx_db + maxf(-QUIETER_BY * times, QUIETEST) + shade
 	voice.play()
 
 func cue(kind: String, which: int = 0) -> AudioStreamWAV:
 	var key := "%s %d" % [kind, which]
 	if made.has(key): return made[key]
+	if SOUNDS.has(kind):
+		made[key] = load(SOUNDS[kind])
+		return made[key]
 	var shape: Dictionary = CUES[kind]
 	var total: int = int(float(shape.length) * RATE)
 	var mixed := PackedFloat32Array()

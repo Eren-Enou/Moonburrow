@@ -189,6 +189,14 @@ func screens() -> void:
 		app.tales_view.cast_spell("hex_spell")
 		await settle(6)
 		(app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical = 100000)
+	# Hex's workbench: nothing yet, something happening, and the page it made.
+	app.tales.record().done["hex_spell"] = {"picks": {}, "discoveries": {"singing_stone": {"beside": ["flame", "moss"], "phenomenon": "hearthbloom", "method": "call", "name": "The Extremely Intentional Accident"}}}
+	await shot("tale_workbench", func() -> void: app.tales_view.practise_with("hex_spell"))
+	await shot("tale_workbench_observed", func() -> void:
+		app.tales_view.practise_with("hex_spell")
+		(app.overlay.find_child("ObserveStone", true, false) as Button).pressed.emit())
+	await shot("tale_notebook", func() -> void: app.tales_view.remember("hex_spell"))
+	app.tales.record().done["hex_spell"] = {"picks": {}}
 	await shot("settings", func() -> void: app.show_settings())
 	await shot("first_keeper", func() -> void: app.show_first_keeper())
 	var view: MoonKeeperView = app.atelier_view.keeper_view

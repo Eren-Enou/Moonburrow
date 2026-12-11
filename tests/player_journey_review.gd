@@ -233,7 +233,13 @@ func play_tales(help: bool) -> void:
 						var index: int = app.tales.resume_beat(id)
 						var beat: Dictionary = stage.beats[mini(index, stage.beats.size() - 1)]
 						if index < stage.beats.size() and beat.has("options"): tap(app.tales_view.answer_beat.bind(id, index, str(beat.options[0].id)))
-						else: tap(app.tales_view.converse.bind(id, stage.beats.size(), []))
+						else:
+							# "Carry on", one beat at a time, to the next question or the end.
+							while index < stage.beats.size() and not stage.beats[index].has("options"):
+								index = app.tales.next_beat(id, index + 1)
+								taps += 1
+							if index < stage.beats.size(): tap(app.tales_view.answer_beat.bind(id, index, str(stage.beats[index].options[0].id)))
+							else: tap(app.tales_view.converse.bind(id, index, []))
 					tap(app.close_overlay)
 					moved = true
 				"arrange":
@@ -242,6 +248,16 @@ func play_tales(help: bool) -> void:
 					var category: Dictionary = MoonTales.scene_def(str(stage.scene)).categories[0]
 					tap(app.tales_view.choose_part.bind(id, str(category.id), str(category.options[1].id), ""))
 					tap(app.tales_view.advance.bind(id, ""))
+					tap(app.close_overlay)
+					moved = true
+				"experiment":
+					# Two things, a way to ask, and one of them remembered, by
+					# the workbench's own buttons.
+					tap(app.tales_view.open.bind(id))
+					var experiment := MoonExperiments.def(str(stage.experiment))
+					for node in ["Specimen_" + str(experiment.specimens[0].id), "Specimen_" + str(experiment.specimens[1].id), "Method_" + str(experiment.methods[0].id), "ObserveStone", "RememberDiscovery", "OpenNotebook"]:
+						var button := app.find_child(node, true, false) as Button
+						if button != null and not button.disabled: tap(button.pressed.emit)
 					tap(app.close_overlay)
 					moved = true
 				"keeper":

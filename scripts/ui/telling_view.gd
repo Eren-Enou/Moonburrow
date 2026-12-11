@@ -26,7 +26,8 @@ func begin_telling() -> void:
 	var item := domain.tale(told)
 	var box := scene(item, "Leave it there")
 	lines(box, domain.say(told, item.opening))
-	box.add_child(MoonUI.label("The same story, told again for its own sake. Choose as you did, or don't.", 17, Color("bfb0cc")))
+	var anew: bool = first.tale(told).has("edition")
+	box.add_child(MoonUI.label("This is a newer story than the one you remember. “%s” stays as it is unless you choose otherwise at the end." % first.tale(told).name if anew else "The same story, told again for its own sake. Choose as you did, or don't.", 17, Color("bfb0cc")))
 	add_button(box, str(item.accept), open.bind(told), "TellingBegin_" + told)
 
 # Leaving keeps the place until the game is closed.
@@ -54,6 +55,9 @@ func open(id: String) -> void:
 			pass_button(box, item, current)
 		_: super(id)
 
+func go_on(id: String, result: Dictionary) -> void:
+	show_result(id, result)
+
 func show_result(id: String, result: Dictionary) -> void:
 	if not result.ok:
 		app.toast.text = result.message
@@ -75,6 +79,7 @@ func show_result(id: String, result: Dictionary) -> void:
 	lines(box, result.lines)
 	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
 	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
+	elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 	if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")
 	if same: return
 	box.add_child(MoonUI.label("Which telling shall Memories keep? Only one fits on the page, and the other is forgotten.", 18, Color("d8cce4")))

@@ -71,12 +71,12 @@ func mentions(errors: PackedStringArray, text: String) -> bool:
 
 func validator_checks() -> void:
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].id = d.tales[0].id), "Duplicate tale"), "Duplicate tale ids are caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].need = 9), "can never finish"), "A gather stage asking for more than it lists is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].need = 9), "can never finish"), "A gather stage asking for more than it lists is caught")
 	check(mentions(broken(func(d: Dictionary) -> void:
-		for option in d.tales[1].stages[1].options: option.advance = false), "can never finish"), "A choice with no way forward is caught")
+		for option in d.tales[1].editions[0].stages[1].options: option.advance = false), "can never finish"), "A choice with no way forward is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[2].offerings = ["moon_cake"]), "unknown offering"), "Unknown offerings are caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0].ids = ["nowhere"]), "unknown find"), "Unknown finds are caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0].kind = "dance"), "unknown condition kind"), "Unknown condition kinds are caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].conditions[0].ids = ["nowhere"]), "unknown find"), "Unknown finds are caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].conditions[0].kind = "dance"), "unknown condition kind"), "Unknown condition kinds are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].stages[2].id = d.tales[0].stages[0].id), "duplicate stage id"), "Duplicate stage ids are caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].reward.palette = d.tales[2].reward.palette), "already another tale"), "The same reward from two tales is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].reward.note = "button_sweeping"), "another source"), "A note that a find already gives is caught")
@@ -103,18 +103,18 @@ func grown_checks() -> void:
 	check(tales.met(fungal_3), "A higher tier kept in the basket counts too")
 	state.value.inventory = {"fungal_4": 0}
 	check(not tales.met(fungal_3), "An empty basket entry does not")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "crystal", "text": "x"}), "unknown ingredient family"), "An unknown family is caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0] = {"kind": "grown", "family": "fungal", "tier": 9, "text": "x"}), "reaches tier 9"), "An unreachable tier is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].conditions[0] = {"kind": "grown", "family": "crystal", "text": "x"}), "unknown ingredient family"), "An unknown family is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].conditions[0] = {"kind": "grown", "family": "fungal", "tier": 9, "text": "x"}), "reaches tier 9"), "An unreachable tier is caught")
 	authoring_checks()
 
 # Words the player reads: placeholders work wherever they are filled in, and
 # are refused wherever they would be shown as written.
 func authoring_checks() -> void:
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].title = "About {choice:x}"), "title is shown as written"), "A placeholder in a title is caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].conditions[0].text = "Find {friends}"), "text is shown as written"), "A placeholder in an idea is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].title = "About {choice:x}"), "title is shown as written"), "A placeholder in a title is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].conditions[0].text = "Find {friends}"), "text is shown as written"), "A placeholder in an idea is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[0].offer = "{friends}"), "offer is shown as written"), "A placeholder in an offer is caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].stages[0].hint = {"text": "x"}), "a hint must be text"), "A hint that is not text is caught")
-	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].practice.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "A wrong placeholder in a practice prompt is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].hint = {"text": "x"}), "a hint must be text"), "A hint that is not text is caught")
+	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].practice.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "A wrong placeholder in a practice prompt is caught")
 	check(mentions(broken(func(d: Dictionary) -> void:
 		for entry in d.tales[2].stages:
 			if entry.type == "keeper": entry.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "…and in a keeper prompt")
@@ -165,7 +165,10 @@ func hex_checks() -> void:
 	var world := fresh(["button", "hex"])
 	var state: MoonState = world.state
 	var tales: MoonTales = world.tales
-	check(tales.start("hex_spell").ok, "Hex's tale begins")
+	# The first telling of Hex's tale, for a save that was part-way through it
+	# when the story was rewritten (hex_stone_test covers the new one).
+	tales.record().active["hex_spell"] = {"stage": "clues", "picks": {}}
+	check(tales.tale("hex_spell").name == "An Unfinished Spell" and tales.valid_record(state.value.tales), "A half-finished older telling is still the story it was")
 	state.value.wander.found = ["ruins_scorch"]
 	check(not tales.ready("hex_spell"), "One clue is not enough")
 	state.value.owned_decor = ["crystal_ball"]
@@ -231,7 +234,7 @@ func save_checks() -> void:
 	tales.record().done["button_table"] = {"picks": {"seats": "lantern"}}
 	check(store.valid(state.value) and store.save(state), "Tale progress saves")
 	var loaded := MoonSaveStore.new(catalog, path).load_state()
-	check(loaded.value.tales.active.hex_spell.stage == "clues" and loaded.value.tales.done.has("button_table"), "Progress survives closing the game mid-tale")
+	check(loaded.value.tales.active.hex_spell.stage == "the_stone" and loaded.value.tales.done.has("button_table"), "Progress survives closing the game mid-tale")
 	var bad_records: Array = [
 		{"active": {}, "done": {"made_up": {"picks": {}}}},
 		{"active": {"hex_spell": {"stage": "nowhere", "picks": {}}}, "done": {}},
@@ -327,9 +330,11 @@ func ui_checks() -> void:
 	check(app.content.find_child("Tale_velvet_masquerade", true, false) == null and app.content.find_child("TalesWaiting", true, false) != null, "Tales for friends not yet home stay hidden, with a count")
 	check(press(app, "TaleBegin_hex_spell") and press(app, "TaleAccept_hex_spell"), "Hearing Hex out and agreeing to help")
 	await settle()
-	check(app.overlay.find_child("TaleFirstStep", true, false) != null, "Beginning says what to do first")
 	check(MoonSaveStore.new(app.catalog, app.save_path).load_state().value.tales.active.has("hex_spell"), "Beginning the tale is saved")
-	check(press(app, "DialogAction"), "Back to the journal")
+	app.close_overlay()
+	# From here, a save that had begun the first telling: it plays to its end.
+	app.state.value.tales.active["hex_spell"] = {"stage": "clues", "picks": {}}
+	app.show_page("Journal", true)
 	await settle()
 	check(app.content.find_child("TaleIdea_hex_spell_0", true, false) != null and labels(app.content).has("✓ The scorch marks at the ruins"), "Clues show what is already true")
 	check(press(app, "TaleContinue_hex_spell"), "Telling Hex about the clues")

@@ -19,15 +19,18 @@ var practice := {}
 # Named moments seen while practising, by tale id, for this session only.
 var seen_effects := {}
 var casts := {}
+# The workbench as it stands when a finished tale's experiment is visited
+# again, by tale id. Never saved either.
+var visiting := {}
 
-const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name"]
+const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
 # Stages that happen in conversation with the familiar, rather than in the world.
-const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name"]
+const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
 # Parts an `optional` stage may be: ones that ask something of the player.
 const OPTIONAL_TYPES := ["gather", "give", "keeper", "name"]
 # What a conditional line may test (TALE_AUTHORING.md, "Lines").
-const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done", "named", "brought", "all", "not"]
-const PLACEHOLDER := "\\{(choice|scene|keeper|name):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
+const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done", "named", "brought", "discovered", "all", "not"]
+const PLACEHOLDER := "\\{(choice|scene|keeper|name|discovery):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?\\}"
 # Conditions only tales use. Every Moon Journal idea kind works too.
 const TALE_KINDS := ["familiar", "found", "grown", "keeper_changed", "tale"]
 const DESTINATIONS := ["Home", "Wander", "Craft", "Decor", "Atelier", "Grimoire", "Journal", "Collections"]
@@ -59,8 +62,34 @@ func _init(s: MoonState = null, c: MoonCatalog = null, projects: MoonJournal = n
 	catalog = c
 	journal = projects if projects != null else MoonJournal.new(s, c, MoonCompanions.new(s, c))
 
+# The tale as this player knows it. One rewritten since they told it is still
+# the story they told (its `editions`), so a memory keeps its own words and
+# one left half-way can be finished. A new telling is always the newest.
 func tale(id: String) -> Dictionary:
-	return find(id)
+	var item := find(id)
+	if state == null or not item.has("editions"): return item
+	if active(id): return edition_for(item, record().active[id])
+	return edition_for(item, record().done[id]) if done(id) else item
+
+static func edition_for(item: Dictionary, entry: Variant) -> Dictionary:
+	if not entry is Dictionary: return item
+	for older in item.get("editions", []):
+		# Under way: at one of its parts. Finished: without what every ending
+		# of the newest telling keeps.
+		if entry.has("stage"):
+			if older.stages.any(func(part: Dictionary) -> bool: return part.id == entry.stage): return edition(item, older)
+		elif not entry.has(str(older.unless)): return edition(item, older)
+	return item
+
+# An edition is a whole telling; only what outlives one is shared.
+static func edition(item: Dictionary, older: Dictionary) -> Dictionary:
+	var shared := {}
+	for key in ["id", "familiar", "requires", "reward"]: shared[key] = item[key]
+	return shared.merged(older)
+
+# Every telling a save may hold a record of, newest first.
+static func tellings(item: Dictionary) -> Array:
+	return [item] + item.get("editions", []).map(func(older: Dictionary) -> Dictionary: return edition(item, older))
 
 func record() -> Dictionary:
 	if not state.value.has("tales"): state.value["tales"] = empty_record()
@@ -88,7 +117,7 @@ func status(id: String) -> String:
 
 # Tales the journal shows: started, finished or ready to start.
 func shown() -> Array:
-	return data.tales.filter(func(item: Dictionary) -> bool: return status(item.id) != "waiting")
+	return data.tales.filter(func(item: Dictionary) -> bool: return status(item.id) != "waiting").map(func(item: Dictionary) -> Dictionary: return tale(item.id))
 
 func waiting_count() -> int:
 	return data.tales.size() - shown().size()
@@ -121,7 +150,7 @@ func met(condition: Dictionary, progress: Dictionary = {}) -> bool:
 	match str(condition.kind):
 		"familiar": return str(condition.id) in state.value.familiars
 		"found": return condition.ids.filter(func(point: String) -> bool: return point in state.value.wander.found).size() >= count
-		"tale": return done(str(condition.id))
+		"tale": return done(str(condition.id)) and (not condition.has("edition") or tale(str(condition.id)).get("edition", "") == condition.edition)
 		"keeper_changed": return keeper_changed(progress.get("seen", {}))
 		"grown": return grown(str(condition.family), int(condition.get("tier", 1)))
 	return journal.met(condition)
@@ -187,7 +216,7 @@ func ready(id: String) -> bool:
 		"talk": return true
 		"gather": return met_count(id) >= int(current.need)
 		"give": return not offerings_ready(id).is_empty()
-		"choose", "conversation", "arrange", "name": return true
+		"choose", "conversation", "arrange", "name", "experiment": return true
 		"keeper": return not state.value.atelier.get("keeper_designs", []).is_empty()
 	return false
 
@@ -267,6 +296,9 @@ func advance(id: String, choice: String = "") -> Dictionary:
 			record().active[id]["scenes"] = record().active[id].get("scenes", {})
 			record().active[id].scenes[str(current.scene)] = chosen
 			lines = say(id, current.get("lines", []))
+		"experiment":
+			if discovery(id, str(current.experiment)).is_empty(): return {"ok": false, "message": "Choose one to remember first. Any of them."}
+			lines = say(id, current.get("lines", []))
 		"keeper":
 			# Who the player brings. Kept as they are now (a snapshot), so the
 			# ending and the memory show them as they came, whatever changes later.
@@ -324,8 +356,14 @@ func finish(id: String, lines: Array) -> Dictionary:
 	var shown_scene := str(item.get("ending_scene", ""))
 	if not shown_scene.is_empty() and not scenes.has(shown_scene): scenes[shown_scene] = selection(id, shown_scene)
 	var given: Dictionary = record().active[id].get("names", {}).duplicate()
+	var found: Dictionary = record().active[id].get("discoveries", {}).duplicate(true)
+	# Whichever way the naming was passed by, what is kept has a name: a
+	# finished record without one would be refused, and every save after it.
+	for experiment_id in found:
+		if not found[experiment_id].has("name"): found[experiment_id]["name"] = MoonExperiments.word(MoonExperiments.def(experiment_id), found[experiment_id], "phenomenon")
 	record().active.erase(id)
 	record().done[id] = {"picks": picks}
+	if not found.is_empty(): record().done[id]["discoveries"] = found
 	if not given.is_empty(): record().done[id]["names"] = given
 	if not scenes.is_empty(): record().done[id]["scenes"] = scenes
 	if not guests.is_empty(): record().done[id]["keepers"] = guests
@@ -344,7 +382,7 @@ func finish(id: String, lines: Array) -> Dictionary:
 		state.value.wander.notes.append(note)
 		gained.append("Something new about %s, in the Grimoire" % catalog.find_entry("familiars", item.familiar).name)
 	var ending := say(id, item.ending)
-	return {"ok": true, "changed": true, "advanced": true, "finished": true, "lines": lines + ending, "rewards": gained, "message": item.name + " — finished.", "cue": "discovery"}
+	return {"ok": true, "changed": true, "advanced": true, "finished": true, "lines": lines + ending, "rewards": gained, "message": item.name + " — finished.", "cue": str(item.get("ending_cue", "discovery"))}
 
 func friends_phrase() -> String:
 	var names: Array = state.value.familiars.map(func(familiar_id: String) -> String: return str(catalog.find_entry("familiars", familiar_id).name))
@@ -382,6 +420,9 @@ func line_holds(id: String, test: Dictionary) -> bool:
 	if test.has("tale_done"): return done(str(test.tale_done))
 	if test.has("named"): return not given_name(subject, str(test.named)).is_empty()
 	if test.has("brought"): return not guest(subject, str(test.brought)).is_empty()
+	if test.has("discovered"):
+		var found := discovery(subject, str(test.discovered))
+		return not found.is_empty() and (not test.has("is") or found.phenomenon in as_lines(test.is))
 	var wanted: Array = as_lines(test.get("is", []))
 	if test.has("choice"): return str(picks_of(subject).get(str(test.choice), "")) in wanted
 	if test.has("scene"):
@@ -399,14 +440,20 @@ func say(id: String, lines: Array) -> Array:
 
 # {friends}: everyone who lives here; {others}: everyone but this tale's
 # familiar; {choice:ID}: the word for what the player chose; {scene:ID.CAT}:
-# the word for what they put in that part of a scene.
+# the word for what they put in that part of a scene; {discovery:ID.name}: what
+# they called what they found. What a player wrote is only ever put in, never
+# read, so braces in it are just braces.
 func format_line(id: String, text: String) -> String:
 	var item := tale(id)
 	text = text.replace("{friends}", friends_phrase()).replace("{others}", others_phrase(str(item.get("familiar", ""))))
 	var pattern := RegEx.create_from_string(PLACEHOLDER)
+	var whole := ""
+	var from := 0
 	for found in pattern.search_all(text):
 		var word := ""
-		if found.get_string(1) == "choice":
+		if found.get_string(1) == "discovery":
+			word = MoonExperiments.word(MoonExperiments.def(found.get_string(2)), discovery(id, found.get_string(2)), found.get_string(3))
+		elif found.get_string(1) == "choice":
 			var choice := choice_entry(item, found.get_string(2))
 			var option := option_of(choice, str(picks_of(id).get(found.get_string(2), "")))
 			# A tale begun before the question existed has no answer to name.
@@ -421,8 +468,9 @@ func format_line(id: String, text: String) -> String:
 			var category := found.get_string(3)
 			var option := scene_option(scene_def(scene_id), category, str(selection(id, scene_id).get(category, {}).get("option", "")))
 			word = str(option.get("word", str(option.get("name", "")).to_lower()))
-		text = text.replace(found.get_string(), word)
-	return text
+		whole += text.substr(from, found.get_start() - from) + word
+		from = found.get_end()
+	return whole + text.substr(from)
 
 # Where a choice lives: a choose stage, an asking beat of a conversation, a
 # give stage that remembers what was given (its options are the offerings),
@@ -454,8 +502,10 @@ static func retired_choice_ids(item: Dictionary) -> Array:
 # answers. Every answer moves the conversation on; answers only change what
 # is said (now and later), never what the player can do or earn.
 
-# Records an answer in the current conversation. The caller saves.
-func answer(id: String, beat_id: String, option_id: String) -> Dictionary:
+# Records an answer in the current conversation. The caller saves. Where the
+# question is what to call a discovery, the answer names it too: `written` is
+# the player's own, for the answer that asks for one.
+func answer(id: String, beat_id: String, option_id: String, written: String = "") -> Dictionary:
 	var current := stage(id)
 	if str(current.get("type", "")) != "conversation": return {"ok": false, "message": "That conversation is over."}
 	var beat: Dictionary = {}
@@ -463,6 +513,12 @@ func answer(id: String, beat_id: String, option_id: String) -> Dictionary:
 		if candidate.get("id") == beat_id: beat = candidate
 	var option := option_of(beat, option_id)
 	if option.is_empty(): return {"ok": false, "message": "Choose one of the answers."}
+	if beat.has("names"):
+		var found := discovery(id, str(beat.names))
+		if found.is_empty(): return {"ok": false, "message": "There is nothing to name yet."}
+		var name := MoonExperiments.tidy_name(written if option.get("write", false) else format_line(id, str(option.get("called", ""))))
+		if not MoonExperiments.valid_name(name): return {"ok": false, "message": "Anything from one to %d letters, on one line." % MoonExperiments.MAX_NAME}
+		found["name"] = name
 	record().active[id].picks[beat_id] = option_id
 	return {"ok": true, "changed": true, "lines": say(id, as_lines(option.reply))}
 
@@ -643,6 +699,117 @@ static func effects(scene: Dictionary, chosen: Dictionary) -> Array:
 		if holds: result.append(effect)
 	return result
 
+# --- Experiments ---------------------------------------------------------
+# Two specimens beside something curious and a way to encourage it
+# (MoonExperiments). The bench is saved as it stands; what the player chose to
+# remember is kept apart from it, and only choosing again replaces it.
+
+# What the player found and chose to remember ({} if nothing yet).
+func discovery(id: String, experiment_id: String) -> Dictionary:
+	var entry: Dictionary = record().active.get(id, record().done.get(id, {}))
+	return entry.get("discoveries", {}).get(experiment_id, {})
+
+# The experiment that can be tried now: the current part's, or the one a
+# finished tale's practice leaves on the bench. "" when there is none.
+func experimenting(id: String) -> String:
+	if active(id):
+		var current := stage(id)
+		return str(current.experiment) if str(current.get("type", "")) == "experiment" else ""
+	return practice_bench(id)
+
+func practice_bench(id: String) -> String:
+	return str(tale(id).get("practice", {}).get("experiment", "")) if done(id) else ""
+
+# Back at the bench for its own sake, with what was remembered set out again.
+func begin_visit(id: String) -> bool:
+	var experiment_id := practice_bench(id)
+	if experiment_id.is_empty(): return false
+	visiting[id] = MoonExperiments.empty_bench()
+	var kept := discovery(id, experiment_id)
+	if not kept.is_empty(): visiting[id].merge({"beside": kept.beside.duplicate(), "method": str(kept.method)}, true)
+	return true
+
+func bench(id: String) -> Dictionary:
+	var experiment_id := experimenting(id)
+	if experiment_id.is_empty(): return MoonExperiments.empty_bench()
+	if not active(id):
+		if not visiting.has(id): visiting[id] = MoonExperiments.empty_bench()
+		return visiting[id]
+	return record().active[id].get("benches", {}).get(experiment_id, MoonExperiments.empty_bench())
+
+func set_bench(id: String, value: Dictionary) -> Dictionary:
+	if not active(id):
+		visiting[id] = value
+		return {"ok": true, "changed": false}
+	var progress: Dictionary = record().active[id]
+	if not progress.has("benches"): progress["benches"] = {}
+	progress.benches[experimenting(id)] = value
+	return {"ok": true, "changed": true}
+
+# Sets a specimen beside the stone, or takes it away again. With both places
+# taken, the one put there longest ago makes room.
+func set_beside(id: String, specimen_id: String) -> Dictionary:
+	var experiment := MoonExperiments.def(experimenting(id))
+	if MoonExperiments.specimen(experiment, specimen_id).is_empty(): return {"ok": false, "message": "That is not one of the specimens."}
+	var now := bench(id).duplicate(true)
+	var at: int = now.beside.find(specimen_id)
+	if at >= 0: now.beside[at] = ""
+	else:
+		at = now.beside.find("")
+		if at < 0: at = int(now.next)
+		now.beside[at] = specimen_id
+		now.next = 1 - at
+	now.seen = false
+	return set_bench(id, now)
+
+func encourage(id: String, method_id: String) -> Dictionary:
+	if MoonExperiments.method(MoonExperiments.def(experimenting(id)), method_id).is_empty(): return {"ok": false, "message": "That is not one of the ways."}
+	var now := bench(id).duplicate(true)
+	now.method = method_id
+	now.seen = false
+	return set_bench(id, now)
+
+func can_observe(id: String) -> bool:
+	var now := bench(id)
+	return not MoonExperiments.together(MoonExperiments.def(experimenting(id)), now.beside).is_empty() and now.method != ""
+
+# Something happens, always. Looking costs nothing and can be done for ever.
+func observe(id: String) -> Dictionary:
+	var experiment := MoonExperiments.def(experimenting(id))
+	if not can_observe(id): return {"ok": false, "message": "Two things beside it, and a way to ask."}
+	var now := bench(id).duplicate(true)
+	now.seen = true
+	now.times = mini(int(now.times) + 1, MoonExperiments.MAX_TIMES)
+	var remarks := {}
+	if active(id) and int(now.times) == 1: remarks["before"] = str(experiment.remarks.first)
+	if active(id) and int(now.times) == int(experiment.get("several_after", 3)): remarks["after"] = str(experiment.remarks.several)
+	var result := set_bench(id, now)
+	return result.merged({"phenomenon": MoonExperiments.together(experiment, now.beside), "remarks": remarks})
+
+# Everything stays where it is; what happened fades.
+func try_again(id: String) -> Dictionary:
+	var now := bench(id).duplicate(true)
+	now.seen = false
+	return set_bench(id, now).merged({"remark": str(MoonExperiments.def(experimenting(id)).get("remarks", {}).get("again", ""))})
+
+# Keeps what is on the bench now as the one to remember. Only in the tale
+# itself: a visit afterwards changes no memory.
+func keep_discovery(id: String) -> Dictionary:
+	var experiment_id := experimenting(id)
+	var now := bench(id)
+	if not active(id) or experiment_id.is_empty() or not now.seen: return {"ok": false, "message": "Observe the stone first."}
+	var experiment := MoonExperiments.def(experiment_id)
+	var progress: Dictionary = record().active[id]
+	if not progress.has("discoveries"): progress["discoveries"] = {}
+	progress.discoveries[experiment_id] = {"beside": now.beside.duplicate(), "phenomenon": str(MoonExperiments.together(experiment, now.beside).id), "method": str(now.method)}
+	return {"ok": true, "changed": true, "remark": str(experiment.remarks.chosen)}
+
+# Whether what is on the bench is the very thing that will be remembered.
+func is_kept(id: String) -> bool:
+	var kept := discovery(id, experimenting(id))
+	var now := bench(id)
+	return not kept.is_empty() and kept.method == now.method and kept.phenomenon == MoonExperiments.together(MoonExperiments.def(experimenting(id)), now.beside).get("id", "")
+
 # --- Memories and afterwords ---------------------------------------------
 
 # A finished tale, remembered: its memory lines, what the player chose and
@@ -658,7 +825,7 @@ func memory(id: String) -> Dictionary:
 	for entry in item.stages + item.get("retired", {}).get("names", []):
 		if not given_name(id, str(entry.id)).is_empty() and entry.has("remember"): lines.append_array(say(id, as_lines(entry.remember)))
 	var shown := guest(id, str(item.get("ending_keeper", "")))
-	return {"lines": lines, "ending": say(id, item.ending), "scene": str(item.get("ending_scene", "")), "keeper": shown, "keeper_now": guest_now(shown)}
+	return {"lines": lines, "ending": say(id, item.ending), "scene": str(item.get("ending_scene", "")), "discovery": discovery(id, str(item.get("ending_discovery", ""))), "keeper": shown, "keeper_now": guest_now(shown)}
 
 # --- Keepers in tales ----------------------------------------------------
 
@@ -689,8 +856,9 @@ func guest_now(snapshot: Dictionary) -> String:
 # by default, or another ("by"), when that friend lives here.
 func afterwords(familiar_id: String) -> Array:
 	var result: Array = []
-	for item in data.tales:
-		if not done(item.id): continue
+	for newest in data.tales:
+		if not done(newest.id): continue
+		var item := tale(newest.id)
 		for line in item.get("afterwards", []):
 			var speaker := str(line.get("by", item.familiar)) if line is Dictionary else str(item.familiar)
 			if speaker != familiar_id or speaker not in state.value.familiars: continue
@@ -712,10 +880,10 @@ func talk_for(familiar_id: String) -> String:
 func suggestion() -> Dictionary:
 	for item in data.tales:
 		if active(item.id) and ready(item.id) and str(stage(item.id).type) in ["gather", "give"]:
-			return {"text": "Ready to continue: %s" % item.name, "target": item.id}
+			return {"text": "Ready to continue: %s" % tale(item.id).name, "target": item.id}
 	for item in data.tales:
 		if active(item.id) and str(stage(item.id).type) in TALK_TYPES:
-			return {"text": "%s: %s" % [item.name, stage(item.id).title], "target": item.id}
+			return {"text": "%s: %s" % [tale(item.id).name, stage(item.id).title], "target": item.id}
 	for item in data.tales:
 		if available(item.id):
 			return {"text": "%s · a Familiar Tale" % item.offer, "target": item.id}
@@ -729,10 +897,15 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 	var wardrobe := MoonWardrobe.new(MoonState.new(), cat)
 	var sanctuary := MoonSanctuary.new(MoonState.new())
 	var rewards := {"palette": [], "look": [], "light": [], "note": []}
+	var every: Array = data.tales.duplicate()
 	for item in data.tales:
+		errors.append_array(check_editions(item))
+		every.append_array(tellings(item).slice(1))
+	for item in every:
+		var older: bool = item.has("edition")
 		var id := str(item.get("id", ""))
 		if id.is_empty() or not id.is_valid_identifier() or id != id.to_lower(): errors.append("Tale id must be lowercase letters, digits and underscores: " + id)
-		if id in ids: errors.append("Duplicate tale: " + id)
+		if id in ids and not older: errors.append("Duplicate tale: " + id)
 		ids.append(id)
 		for key in ["name", "offer", "accept"]:
 			if str(item.get(key, "")).is_empty(): errors.append("Tale %s has no %s" % [id, key])
@@ -752,8 +925,12 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		if item.has("retired"): errors.append_array(check_retired(item, "Tale " + id))
 		if item.has("practice"):
 			var practice_def: Variant = item.practice
-			if not practice_def is Dictionary or scene_def(str(practice_def.get("scene", ""))).is_empty() or str(practice_def.get("button", "")).is_empty() or str(practice_def.get("prompt", "")).is_empty():
-				errors.append("Tale %s: practice needs a known scene, a button and a prompt" % id)
+			var at_bench: bool = practice_def is Dictionary and not MoonExperiments.def(str(practice_def.get("experiment", ""))).is_empty()
+			if not practice_def is Dictionary or (scene_def(str(practice_def.get("scene", ""))).is_empty() and not at_bench) or str(practice_def.get("button", "")).is_empty() or str(practice_def.get("prompt", "")).is_empty():
+				errors.append("Tale %s: practice needs a known scene or experiment, a button and a prompt" % id)
+			elif at_bench:
+				errors.append_array(check_plain(practice_def, "Tale %s practice" % id, ["button"]))
+				errors.append_array(check_lines(item, [practice_def.prompt], "Tale %s practice prompt" % id, cat))
 			elif str(practice_def.scene) == str(item.get("ending_scene", "")) or item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(practice_def.scene)):
 				errors.append("Tale %s: the practice scene must not be one the tale keeps" % id)
 			else:
@@ -761,6 +938,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				if practice_def.has("cast"): errors.append_array(check_lines(item, practice_def.cast, "Tale %s practice cast" % id, cat))
 				errors.append_array(check_lines(item, [practice_def.prompt], "Tale %s practice prompt" % id, cat))
 				errors.append_array(check_reactions(item, str(practice_def.scene), cat))
+		if item.has("ending_discovery") and not str(item.ending_discovery) in experiments_of(item): errors.append("Tale %s: ending_discovery must name an experiment one of its parts holds" % id)
+		if item.has("ending_cue") and not MoonAudio.known(str(item.ending_cue)): errors.append("Tale %s: unknown ending_cue" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
 			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
 		var all_choices := choice_ids(item)
@@ -836,6 +1015,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					if beats.is_empty(): errors.append(where + ": a conversation needs beats")
 					for beat in beats:
 						if beat.has("picture"): errors.append_array(check_picture(beat.picture, where))
+						errors.append_array(check_shown(item, beat, where))
 						if beat.has("if"): errors.append_array(check_test(item, beat["if"], where, cat))
 						errors.append_array(check_lines(item, beat.get("lines", []), where, cat))
 						if beat.has("options"):
@@ -848,7 +1028,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 							for option in beat.options:
 								if str(option.get("id", "")) in answer_ids or str(option.get("id", "")).is_empty(): errors.append(where + ": answer ids must be unique and present")
 								answer_ids.append(str(option.get("id", "")))
-								errors.append_array(check_plain(option, where, ["text"]))
+								if beat.has("names"): errors.append_array(check_naming(item, option, where, cat))
+								else: errors.append_array(check_plain(option, where, ["text"]))
 								if option.has("advance"): errors.append(where + ": every answer in a conversation moves it on; remove advance")
 								if str(option.get("text", "")).is_empty() or as_lines(option.get("reply", [])).is_empty(): errors.append(where + ": every answer needs text and a reply")
 								else: errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
@@ -861,6 +1042,9 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					var ideas: Variant = entry.get("suggestions", [])
 					if not ideas is Array or ideas.size() < 2 or ideas.size() > 6 or not ideas.all(valid_given_name): errors.append(where + ": a name stage needs two to six suggestions, each a name the player could have typed")
 					if entry.has("remember"): errors.append_array(check_lines(item, as_lines(entry.remember), where, cat))
+				"experiment":
+					if MoonExperiments.def(str(entry.get("experiment", ""))).is_empty(): errors.append(where + ": unknown experiment " + str(entry.get("experiment", "")))
+					errors.append_array(check_prompt(item, entry, where, cat))
 				"keeper":
 					if not entry.has("prompt"): errors.append(where + ": a keeper stage needs a prompt")
 					else: errors.append_array(check_prompt(item, entry, where, cat))
@@ -871,6 +1055,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					errors.append_array(check_prompt(item, entry, where, cat))
 				_:
 					errors.append(where + ": unknown stage type " + str(entry.get("type", "")))
+		if older: continue
 		var reward: Dictionary = item.get("reward", {})
 		if reward.is_empty(): errors.append("Tale %s has no reward" % id)
 		for kind in reward:
@@ -895,6 +1080,43 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 						errors.append("Tale %s: note %s already has another source" % [id, value])
 	errors.append_array(cycles())
 	errors.append_array(validate_scenes())
+	errors.append_array(MoonExperiments.validate(data.get("experiments", [])))
+	return errors
+
+static func experiments_of(item: Dictionary) -> Array:
+	return item.get("stages", []).filter(func(entry: Dictionary) -> bool: return entry.get("type") == "experiment").map(func(entry: Dictionary) -> String: return str(entry.get("experiment", "")))
+
+# An older telling is whole, has a name of its own, and can be told apart
+# from the newest by what a save holds.
+static func check_editions(item: Dictionary) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var ids: Array = []
+	var current: Array = item.get("stages", []).map(func(entry: Dictionary) -> String: return str(entry.get("id", "")))
+	for older in item.get("editions", []):
+		var where := "Tale %s edition %s" % [item.get("id", ""), older.get("edition", "?")]
+		if not str(older.get("edition", "")).is_valid_identifier() or older.edition in ids: errors.append(where + ": needs an id of its own")
+		ids.append(older.get("edition", ""))
+		if older.has("reward") or older.has("requires"): errors.append(where + ": the reward and requirements belong to the tale")
+		if str(older.get("unless", "")) != "discoveries" or experiments_of(item).is_empty() or not experiments_of(older).is_empty(): errors.append(where + ": unless must be discoveries, which the newest telling always keeps and this one never does")
+		for entry in older.get("stages", []):
+			if str(entry.get("id", "")) in current: errors.append(where + ": part %s is also a part of the newest telling" % entry.id)
+	return errors
+
+# What a beat shows or sounds besides its lines.
+static func check_shown(item: Dictionary, beat: Dictionary, where: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if beat.has("cue") and not MoonAudio.known(str(beat.cue)): errors.append(where + ": unknown cue " + str(beat.cue))
+	for key in ["specimens", "page", "fading", "names"]:
+		if beat.has(key) and str(beat[key]) not in experiments_of(item): errors.append("%s: %s must name an experiment one of this tale's parts holds" % [where, key])
+	return errors
+
+# An answer that names a discovery: a name to take, or the player's own.
+func check_naming(item: Dictionary, option: Dictionary, where: String, cat: MoonCatalog) -> PackedStringArray:
+	var errors := check_lines(item, [option.get("text", "")], where, cat)
+	if option.get("write", false):
+		if str(option.get("prompt", "")).is_empty(): errors.append(where + ": an answer to write needs a prompt")
+		else: errors.append_array(check_lines(item, [option.prompt], where, cat))
+	else: errors.append_array(check_lines(item, [option.get("called", "")], where + " name", cat))
 	return errors
 
 func validate_scenes() -> PackedStringArray:
@@ -1048,6 +1270,8 @@ func check_lines(item: Dictionary, lines: Variant, where: String, cat: MoonCatal
 		for found in pattern.search_all(text):
 			if found.get_string(1) == "choice":
 				if choice_entry(item, found.get_string(2)).is_empty(): errors.append(where + ": {choice:%s} names no choice in this tale" % found.get_string(2))
+			elif found.get_string(1) == "discovery":
+				if found.get_string(2) not in experiments_of(item) or found.get_string(3) not in MoonExperiments.PARTS: errors.append(where + ": %s names no discovery of this tale" % found.get_string())
 			elif found.get_string(1) == "keeper":
 				if not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == found.get_string(2)): errors.append(where + ": {keeper:%s} names no keeper stage in this tale" % found.get_string(2))
 			elif found.get_string(1) == "name":
@@ -1064,6 +1288,12 @@ func check_test(item: Dictionary, test: Variant, where: String, cat: MoonCatalog
 		if key not in LINE_TESTS and key not in ["is", "category", "tale"]: errors.append(where + ": unknown if key " + str(key))
 	var subject := find(str(test.get("tale", item.get("id", "")))) if test.has("tale") else item
 	if test.has("tale") and subject.is_empty(): errors.append(where + ": unknown tale " + str(test.tale))
+	# Another tale may be remembered in an older telling: whichever has it.
+	if test.has("tale") and test.has("choice"):
+		for telling in tellings(subject):
+			if not choice_entry(telling, str(test.choice)).is_empty():
+				subject = telling
+				break
 	match str(kinds[0]):
 		"all":
 			if not test["all"] is Array or test["all"].size() < 2: errors.append(where + ": all needs a list of at least two tests")
@@ -1074,6 +1304,10 @@ func check_test(item: Dictionary, test: Variant, where: String, cat: MoonCatalog
 			if name_entry(subject, str(test.named)).is_empty(): errors.append(where + ": unknown name stage " + str(test.named))
 		"brought":
 			if not subject.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == test.brought): errors.append(where + ": unknown keeper stage " + str(test.brought))
+		"discovered":
+			if str(test.discovered) not in experiments_of(subject): errors.append(where + ": unknown experiment " + str(test.discovered))
+			for wanted in as_lines(test.get("is", [])):
+				if MoonExperiments.phenomenon(MoonExperiments.def(str(test.discovered)), str(wanted)).is_empty(): errors.append(where + ": %s has no phenomenon %s" % [test.discovered, wanted])
 		"home", "away":
 			if cat.find_entry("familiars", str(test[kinds[0]])).is_empty(): errors.append(where + ": unknown familiar " + str(test[kinds[0]]))
 		"tale_done":
@@ -1117,7 +1351,9 @@ func check_condition(condition: Variant, where: String, cat: MoonCatalog, wander
 			var tiers: Array = cat.section("ingredients").filter(func(ingredient: Dictionary) -> bool: return ingredient.family == family).map(func(ingredient: Dictionary) -> int: return int(ingredient.tier))
 			if tiers.is_empty(): errors.append(where + ": unknown ingredient family " + family)
 			elif int(condition.get("tier", 1)) < 1 or int(condition.get("tier", 1)) > tiers.max(): errors.append(where + ": no %s ingredient reaches tier %d" % [family, int(condition.get("tier", 1))])
-		"tale": if not data.tales.any(func(item: Dictionary) -> bool: return item.get("id") == condition.get("id")): errors.append(where + ": unknown tale " + str(condition.get("id", "")))
+		"tale":
+			if not data.tales.any(func(item: Dictionary) -> bool: return item.get("id") == condition.get("id")): errors.append(where + ": unknown tale " + str(condition.get("id", "")))
+			elif condition.has("edition") and not tellings(find(str(condition.id))).any(func(telling: Dictionary) -> bool: return telling.get("edition", "") == condition.edition): errors.append(where + ": unknown edition " + str(condition.edition))
 		"placed":
 			if condition.has("category") and not cat.section("decorations").any(func(decor: Dictionary) -> bool: return decor.category == condition.category): errors.append(where + ": unknown treasure category " + str(condition.category))
 			if condition.has("collection") and not cat.section("decorations").any(func(decor: Dictionary) -> bool: return decor.collection == condition.collection): errors.append(where + ": unknown treasure collection " + str(condition.collection))
@@ -1166,9 +1402,11 @@ func valid_record(value: Variant, appearance_ok: Callable = Callable()) -> bool:
 		var item := find(str(id))
 		if item.is_empty() or value.active.has(id): return false
 		var entry = value.done[id]
+		item = edition_for(item, entry)
 		if not entry is Dictionary or not entry.has("picks") or not valid_picks(item, entry.picks): return false
 		for key in entry:
-			if key not in ["picks", "scenes", "keepers", "names"]: return false
+			if key not in ["picks", "scenes", "keepers", "names", "discoveries"]: return false
+		if entry.has("discoveries") and not valid_discoveries(item, entry.discoveries, true): return false
 		if entry.has("names") and not valid_names(item, entry.names): return false
 		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
 		if entry.has("keepers") and not valid_guests(item, entry.keepers, appearance_ok): return false
@@ -1176,10 +1414,20 @@ func valid_record(value: Variant, appearance_ok: Callable = Callable()) -> bool:
 		var item := find(str(id))
 		if item.is_empty(): return false
 		var entry = value.active[id]
+		item = edition_for(item, entry)
 		if not entry is Dictionary or not entry.get("stage") is String or not valid_picks(item, entry.get("picks")): return false
 		if not item.stages.any(func(stage_entry: Dictionary) -> bool: return stage_entry.id == entry.stage) and not item.get("retired", {}).get("stages", {}).has(entry.stage): return false
 		for key in entry:
-			if key not in ["stage", "picks", "seen", "scenes", "keepers", "names"]: return false
+			if key not in ["stage", "picks", "seen", "scenes", "keepers", "names", "benches", "discoveries"]: return false
+		if entry.has("discoveries") and not valid_discoveries(item, entry.discoveries, false): return false
+		# Past an experiment, there is always something that was remembered.
+		for part in item.stages:
+			if part.id == entry.get("stage"): break
+			if part.type == "experiment" and entry.get("stage") != "" and not entry.get("discoveries", {}).has(part.experiment): return false
+		if entry.has("benches"):
+			if not entry.benches is Dictionary or entry.benches.is_empty(): return false
+			for experiment_id in entry.benches:
+				if str(experiment_id) not in experiments_of(item) or not MoonExperiments.valid_bench(MoonExperiments.def(str(experiment_id)), entry.benches[experiment_id]): return false
 		if entry.has("names") and not valid_names(item, entry.names): return false
 		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
 		if entry.has("keepers") and not valid_guests(item, entry.keepers, appearance_ok): return false
@@ -1196,6 +1444,14 @@ static func valid_names(item: Dictionary, names: Variant) -> bool:
 	if not names is Dictionary or names.is_empty(): return false
 	for stage_id in names:
 		if name_entry(item, str(stage_id)).is_empty() or not valid_given_name(names[stage_id]): return false
+	return true
+
+# What was found: only in this tale's own experiments. A finished one is
+# always named; one still to be named may not be.
+static func valid_discoveries(item: Dictionary, found: Variant, named: bool) -> bool:
+	if not found is Dictionary or found.is_empty(): return false
+	for experiment_id in found:
+		if str(experiment_id) not in experiments_of(item) or not MoonExperiments.valid_discovery(MoonExperiments.def(str(experiment_id)), found[experiment_id], named): return false
 	return true
 
 static func valid_picks(item: Dictionary, picks: Variant) -> bool:

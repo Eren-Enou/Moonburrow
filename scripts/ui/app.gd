@@ -1791,7 +1791,7 @@ func show_profile(id: String, back: Callable = Callable()) -> void:
 			beside.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			together.add_child(beside)
 		for tale in tales.data.tales:
-			if tale.familiar == id and tales.done(tale.id): memories_view.link(box, "Remember “%s”" % tale.name, "ProfileTale_" + tale.id, tales_view.remember.bind(str(tale.id), here))
+			if tale.familiar == id and tales.done(tale.id): memories_view.link(box, "Remember “%s”" % tales.tale(tale.id).name, "ProfileTale_" + tale.id, tales_view.remember.bind(str(tale.id), here))
 		if wandering.open(bond.place):
 			var haunt: String = wandering.location(bond.place).name
 			if wandering.progress(bond.place).x > 0: memories_view.link(box, "Often found at %s" % haunt, "ProfilePlace", memories_view.album.bind(str(bond.place), here))

@@ -58,6 +58,19 @@ companion piece spectacles is eyes, free
 companion piece star_clip fits lop
 companion piece star_clip fits upright
 companion piece star_clip is head, free
+experiment singing_stone floating_garden from moonwater and moss
+experiment singing_stone hearthbloom from flame and moss
+experiment singing_stone method call
+experiment singing_stone method hum
+experiment singing_stone method whisper
+experiment singing_stone moons_echo from moonwater and crystal
+experiment singing_stone rain_of_little_lanterns from flame and moonwater
+experiment singing_stone singing_meadow from crystal and moss
+experiment singing_stone specimen crystal
+experiment singing_stone specimen flame
+experiment singing_stone specimen moonwater
+experiment singing_stone specimen moss
+experiment singing_stone wandering_sparks from flame and crystal
 find meadow_arrow in meadow
 find meadow_hollow in meadow
 find meadow_signpost in meadow
@@ -434,17 +447,36 @@ tale button_table remembers treat: dreamcap_tea
 tale button_table remembers treat: ember_truffle
 tale button_table remembers treat: midnight_macaron
 tale button_table with button
+tale hex_spell can be at another_question
 tale hex_spell can be at brew
 tale hex_spell can be at cast
 tale hex_spell can be at clues
+tale hex_spell can be at curious_things
 tale hex_spell can be at ingredient
+tale hex_spell can be at the_experiment
+tale hex_spell can be at the_notebook
+tale hex_spell can be at the_stone
 tale hex_spell gives light spellspark
 tale hex_spell gives note hex_spell
 tale hex_spell gives palette spellspark
+tale hex_spell keeps a discovery from singing_stone
+tale hex_spell remembers before_going: glad
+tale hex_spell remembers before_going: more
+tale hex_spell remembers before_going: wonder
 tale hex_spell remembers cast: shouted
 tale hex_spell remembers cast: sung
 tale hex_spell remembers cast: whisper
 tale hex_spell remembers ingredient: elixir
+tale hex_spell remembers what_it_wants: answering
+tale hex_spell remembers what_it_wants: music
+tale hex_spell remembers what_it_wants: saying
+tale hex_spell remembers what_to_call_it: intentional
+tale hex_spell remembers what_to_call_it: our_wonder
+tale hex_spell remembers what_to_call_it: own
+tale hex_spell remembers what_to_call_it: suggested
+tale hex_spell remembers what_will_happen: favorite
+tale hex_spell remembers what_will_happen: how
+tale hex_spell remembers what_will_happen: nothing
 tale hex_spell with hex
 tale velvet_masquerade can be at costume
 tale velvet_masquerade can be at guest

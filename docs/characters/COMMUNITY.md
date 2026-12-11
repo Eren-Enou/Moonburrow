@@ -27,7 +27,8 @@ Shared reference for any scene with more than one familiar in it. Everything her
 | Hex and Nyx | The sneaking up that never works, and that Nyx enjoys. |
 | Hex and Selene | The moon may have winked. The figure in the crystal ball is her reflection. |
 | Hex and Velvet | Bowing lessons, mostly into things. |
-| Hex and Button, after *An Unfinished Spell* | Glitter in the good saucepan. "That's evidence." |
+| Hex and Button, in *A Most Remarkable Accident* | A spoon that floated for an evening. "Button was very patient about it." Only when Button lives there. |
+| Hex and Button, after either of Hex's tales | Glitter in the good saucepan. "That's evidence." |
 | Hex and Wisp | Wisp finished the book. "That's the index." |
 | Wisp and Selene | Silence, shared. The calmest she ever is. |
 | Wisp and Nyx | Neither uses doors. "I use them last." |

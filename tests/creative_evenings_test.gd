@@ -53,7 +53,7 @@ func interrupted() -> void:
 
 func buttons(prefix: String) -> Array:
 	if not is_instance_valid(app.overlay) or app.overlay.is_queued_for_deletion(): return []
-	return app.overlay.find_children(prefix + "*", "BaseButton", true, false).filter(func(node: BaseButton) -> bool: return not node.disabled)
+	return app.overlay.find_children(prefix + "*", "BaseButton", true, false).filter(func(node: BaseButton) -> bool: return not node.disabled and node.is_visible_in_tree())
 
 func press(prefix: String) -> bool:
 	var found := buttons(prefix)
@@ -119,6 +119,16 @@ func several_tales(number: int) -> void:
 			_:
 				if buttons("Tale").is_empty(): app.tales_view.open(id)
 				await settle()
+				# At the workbench: anything at all, in any order, as often as liked.
+				if is_instance_valid(app.overlay) and app.overlay.find_child("Workbench", true, false) != null:
+					if chance.randf() < 0.3 and await press("OpenNotebook"): continue
+					if chance.randf() < 0.6 and await press("RememberDiscovery"): continue
+					if chance.randf() < 0.7 and await press("ObserveStone"): continue
+					await press("Specimen_" if chance.randf() < 0.6 else "Method_")
+				var field := app.overlay.find_child("DiscoveryNameField", true, false) as LineEdit if is_instance_valid(app.overlay) else null
+				if field != null:
+					field.text = ["", "Très petit miracle ✨", "{friends} & [b]us[/b]"][chance.randi() % 3]
+					await press("DiscoveryNameDone")
 				for prefix in ["TaleOption_", "TaleAnswer_", "TaleBeatNext_", "TaleCast_", "TaleSceneOption_" if chance.randf() < 0.6 else "TaleArrangeDone_", "TaleArrangeDone_", "TaleListen_"]:
 					if await press(prefix): break
 		await settle()
@@ -138,7 +148,7 @@ func several_tales(number: int) -> void:
 	check(app.state.value.wander.notes.filter(func(note: String) -> bool: return note in ["button_supper"]).size() == 1, "A keepsake is given once")
 	var gone := 0
 	for item in spent: gone += int(spent[item]) - int(app.state.value.offerings.get(item, 0))
-	check(gone == 2, "Two treats were shared, one for each tale that asks: %d" % gone)
+	check(gone == 1, "One treat was shared, for the tale that asks: %d" % gone)
 	await interrupted()
 	for id in TALES:
 		app.tales_view.remember(id)

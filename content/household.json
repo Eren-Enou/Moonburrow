@@ -120,7 +120,8 @@
       "if": [
         {
           "kind": "tale",
-          "id": "hex_spell"
+          "id": "hex_spell",
+          "edition": "an_unfinished_spell"
         }
       ],
       "text": "Morel watched Hex's spell from behind a cushion. It was, Morel says, a very good cushion."

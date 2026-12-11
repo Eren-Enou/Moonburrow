@@ -55,12 +55,13 @@ Write down what happens, not what you think it means. These questions are prompt
 - Do "Not now" and returning later feel natural, or like a nag?
 - **Button's invitation and the treat**: do they pause over the choices as a matter of taste, or tap the first one? If they choose a treat they have not made, is it clear where to make it, and that any of the four will do?
 - **The quiet moment after the table** (Act IV): does it land, or do they tap through it?
-- **Hex's practice cauldron** (on the finished tale): do they find it? Do they try more than one mixture without being told to?
+- **Hex's stone** (the next build after 45; until then Hex tells the older story): is it clear that two things go beside it? Do they try more than one pair, and does anyone feel they got it wrong or look for the best one? Do whisper, hum and call look different to them? Do they write a name of their own, and does it matter to them afterwards? More: docs/tales/HEX_IMPLEMENTATION_NOTES.md.
+- **Visiting the workbench** (on the finished tale): do they find it? Do they stay?
 - **Velvet's guest**: do they enjoy choosing which Keeper to bring, and notice that Keeper in the ending?
 - **Setting the table**: do they try several options and colours, or accept the defaults? Do they read Button's reactions? Do they look pleased with the picture? How long do they spend there?
 - Does the ending feel like *their* table and *their* answers? Do they notice friends turning up?
 - Do they find "Remember it" on the finished card? Do they notice Button mentioning the table later at Home?
-- At Hex's guess, do they reason from the clues, or try every option? Does a wrong guess feel safe?
+- (Build 45 and earlier) At Hex's guess, do they reason from the clues, or try every option? Does a wrong guess feel safe?
 - Does Velvet's "change your Keeper" step feel like an invitation, or a chore?
 - Is a tale's ending, and its reward, worth the time? Which tale do they talk about afterwards?
 

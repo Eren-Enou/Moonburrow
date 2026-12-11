@@ -191,7 +191,7 @@ func art(item: Dictionary, found: Dictionary) -> void:
 	if files.is_empty(): found.notes.append("no illustrations of its own")
 	elif sketches > 0: found.notes.append("%d of %d pictures are placeholders" % [sketches, files.size()])
 	else: found.notes.append("%d pictures" % files.size())
-	if not item.has("ending_scene") and not item.has("ending_picture"): found.notes.append("no closing illustration")
+	if not item.has("ending_scene") and not item.has("ending_picture") and not item.has("ending_discovery"): found.notes.append("no closing illustration")
 
 static func pictures(item: Dictionary) -> Array:
 	var result: Array = []
@@ -203,6 +203,7 @@ static func pictures(item: Dictionary) -> Array:
 		take.call(str(stage.get("picture", "")))
 		scenes.append(stage.get("scene", ""))
 		for beat in stage.get("beats", []): take.call(str(beat.get("picture", "")))
+		if stage.type == "experiment": for path in MoonExperiments.pictures(MoonExperiments.def(str(stage.experiment))): take.call(path)
 	for scene_id in scenes:
 		var scene := MoonTales.scene_def(str(scene_id))
 		for layer in scene.get("base", []): take.call(str(layer.art))
@@ -217,7 +218,7 @@ static func pictures(item: Dictionary) -> Array:
 func given_once(item: Dictionary, found: Dictionary) -> void:
 	var tales := walker.household(walker.friends())
 	var id := str(item.id)
-	tales.record().active[id] = {"stage": item.stages.back().id, "picks": Walker.answers_before(item, item.stages.back().id)}
+	tales.record().active[id] = Walker.before(item, item.stages.back().id).merged({"stage": item.stages.back().id})
 	var last: Dictionary = tales.stage(id)
 	var options: Array = last.get("options", []).filter(func(option: Dictionary) -> bool: return option.get("advance", true))
 	for recipe in last.get("offerings", []): tales.state.value.offerings[recipe] = 3

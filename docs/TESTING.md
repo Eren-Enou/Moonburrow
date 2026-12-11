@@ -86,6 +86,7 @@ Current catalogue totals are 114 domain actions/163 core taps for collection, no
 - `tests/creative_evenings_test.gd`: three tales told at once in scraps, 64 Keepers, somebody dear let go, 300 evenings of dressing up.
 - `tests/idle_hands_review.gd -- STEPS [PLAYER [SEED]]`: seven players press the game's own buttons. The suite runs 120 steps each; try 900 with several seeds after changing a page. Each player and seed has its own save, so different ones can run together, but never the same one twice.
 - `tests/sketchbook_pages_test.gd`, `tests/tale_retelling_test.gd`, `tests/tale_lint_test.gd`, `tests/workshop_test.gd`, `tests/layer_kit_test.gd`, `tests/test_character_docs.py`: see CREATIVE_LONGEVITY_REPORT.md.
+- `tests/hex_stone_test.gd` (December 11): Hex's adventure. Every spoken line against the approved document; 18 combinations both ways round; names; a second favourite; put away and reopened at every step; saves from before the story was rewritten; telling it again; the visit afterwards.
 - `python tools/save_kill_review.py` (by hand, not in the suite): kills a real process while it saves.
 - A full pass of `tools/run_checks.ps1` stamps exactly these files as tested; `tools/preflight.py` asks for that stamp before a build.
 

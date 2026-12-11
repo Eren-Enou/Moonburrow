@@ -158,8 +158,15 @@ func act(choice: Array) -> void:
 					if not state.value.atelier.keeper_designs.is_empty(): ok = tales.advance(id, str(state.value.atelier.keeper_designs[0].id)).ok
 				"conversation":
 					for beat in stage.beats:
-						if beat.has("options"): tales.answer(id, beat.id, beat.options[rng.randi_range(0, beat.options.size() - 1)].id)
+						if beat.has("options"): tales.answer(id, beat.id, beat.options[rng.randi_range(0, beat.options.size() - 1)].id, "Ours")
 					ok = tales.advance(id, "").ok
+				"experiment":
+					var experiment := MoonExperiments.def(str(stage.experiment))
+					var first := rng.randi_range(0, experiment.specimens.size() - 1)
+					tales.set_beside(id, experiment.specimens[first].id)
+					tales.set_beside(id, experiment.specimens[(first + rng.randi_range(1, experiment.specimens.size() - 1)) % experiment.specimens.size()].id)
+					tales.encourage(id, experiment.methods[rng.randi_range(0, experiment.methods.size() - 1)].id)
+					ok = tales.observe(id).ok and tales.keep_discovery(id).ok and tales.advance(id, "").ok
 				_:
 					if tales.ready(id): ok = tales.advance(id, "").ok
 	check(ok, "%s %s was offered, and works" % choice)

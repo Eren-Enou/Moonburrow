@@ -43,6 +43,8 @@ SECRETS = (".p12", ".pfx", ".jks", ".keystore", ".dpapi", ".key", ".pem")
 # or a soft edge is data, and phone texture compression damages both.
 PICTURE_RULES = {"importer": '"texture"', "type": '"CompressedTexture2D"', "compress/mode": "0", "mipmaps/generate": "false",
                  "process/premult_alpha": "false", "process/normal_map_invert_y": "false", "process/hdr_as_srgb": "false"}
+# Except pictures drawn at several sizes, some much smaller than painted.
+SMOOTHED = ("assets/tales/hex_workbench/", "assets/tales/placeholder/hex_workbench/")
 REFERENCE = re.compile(r'res://[A-Za-z0-9_./\-]+\.[a-z0-9]+')
 
 
@@ -139,7 +141,7 @@ def check_imports(report, root, names):
         settings = import_settings(root / (name + ".import"))
         report.check(settings.get("source_file") == f'"res://{name}"', f"{name}.import belongs to another file: {settings.get('source_file')}")
         if name.endswith(ART):
-            for key, wanted in PICTURE_RULES.items():
+            for key, wanted in (PICTURE_RULES | ({"mipmaps/generate": "true"} if name.startswith(SMOOTHED) else {})).items():
                 report.check(settings.get(key, wanted) == wanted, f"{name}.import has {key}={settings.get(key)}, not {wanted}")
             if name in masks:
                 report.check(settings.get("detect_3d/compress_to") == "0", f"{name} is a dye mask: detect_3d/compress_to must be 0")

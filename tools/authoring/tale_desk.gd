@@ -96,7 +96,7 @@ static func scenes(item: Dictionary) -> Array:
 	var result: Array = []
 	for stage in item.stages:
 		if stage.has("scene"): result.append(str(stage.scene))
-	if item.has("practice"): result.append(str(item.practice.scene))
+	if item.get("practice", {}).has("scene"): result.append(str(item.practice.scene))
 	return result
 
 func pick(id: String) -> void:
@@ -118,7 +118,7 @@ func begin(stage_id: String) -> void:
 	if stage_id.is_empty():
 		telling.begin_telling()
 		return
-	(telling.domain as MoonTelling).begin_at(stage_id, {"picks": Walker.answers_before(app.tales.tale(chosen), stage_id)})
+	(telling.domain as MoonTelling).begin_at(stage_id, Walker.before(app.tales.tale(chosen), stage_id))
 	telling.open(chosen)
 
 func remember_as_finished() -> void:
@@ -208,8 +208,17 @@ func tale_shots(id: String) -> void:
 				await shot("%s_%s" % [label, beat.get("id", "beat%d" % beat_index)])
 			for option in beat.get("options", []):
 				begin(str(stage.id))
-				telling.answer_beat(id, beat_index, str(option.id))
+				if option.get("write", false):
+					telling.write_name(id, beat_index, str(option.id))
+					await shot("%s_%s_%s_writing" % [label, beat.id, option.id])
+				telling.answer_beat(id, beat_index, str(option.id), Walker.OWN_NAME)
 				await shot("%s_%s_%s" % [label, beat.id, option.id])
+		if stage.type == "experiment":
+			for way in Walker.experiments(str(stage.experiment)):
+				begin(str(stage.id))
+				Walker.try_out(telling.domain, id, way)
+				telling.open(id)
+				await shot("%s_%s_%s" % [label, way.phenomenon, way.method])
 		if stage.type in ["choose", "give"]:
 			for value in stage.get("options", []).map(func(option: Dictionary) -> String: return str(option.id)) + stage.get("offerings", []):
 				begin(str(stage.id))

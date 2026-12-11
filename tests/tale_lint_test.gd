@@ -75,6 +75,12 @@ func _initialize() -> void:
 				tales.record().done[item.id].scenes = {scene_id: arrangement}
 				drawn += 1
 				check(tales.valid_record(tales.record()) and tales.scene_layers(item.id, scene_id).all(func(layer: Dictionary) -> bool: return ResourceLoader.exists(str(layer.art))) and not tales.memory(item.id).ending.is_empty(), "%s as %s" % [scene_id, str(arrangement)])
+		# And everything that can be found at a workbench can be kept.
+		for stage in item.stages.filter(func(entry: Dictionary) -> bool: return entry.type == "experiment"):
+			for way in Walker.experiments(str(stage.experiment)):
+				var kept := walker.household([item.familiar], [item.id])
+				kept.record().done[item.id].discoveries = {stage.experiment: way.merged({"name": "Ours"})}
+				check(kept.valid_record(kept.record()) and not kept.memory(item.id).ending.is_empty(), "%s by %s is remembered" % [way.phenomenon, way.method])
 	check(drawn >= 27, "Every table was set")
 
 	check(found(func(_item: Dictionary) -> void: pass, "errors").is_empty(), "The sound tale is sound: " + str(found(func(_item: Dictionary) -> void: pass, "errors")))

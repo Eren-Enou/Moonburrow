@@ -6,6 +6,7 @@ extends RefCounted
 # tests/tale_lint_test.gd; nothing here is part of the game.
 
 const MAX_TELLINGS := 20000
+const OWN_NAME := "Something of our own"  # written wherever a tale asks for a name
 const KEEPER := "00000000000000000000000000000001"  # the one Keeper of every preview
 
 # Notes what is said, and any placeholder that came out empty.
@@ -117,7 +118,41 @@ static func finished_record(item: Dictionary) -> Dictionary:
 		if stage.type == "name":
 			if not result.has("names"): result["names"] = {}
 			result.names[stage.id] = str(stage.suggestions[0])
+		if stage.type == "experiment":
+			if not result.has("discoveries"): result["discoveries"] = {}
+			result.discoveries[stage.experiment] = discovered(str(stage.experiment))
 	return result
+
+# What a tale keeps from an experiment when nobody says otherwise: the first
+# two specimens and the first way, or the phenomenon and way asked for
+# ("hearthbloom" or "hearthbloom/call").
+static func discovered(experiment_id: String, asked: String = "", named: bool = true) -> Dictionary:
+	var ways := experiments(experiment_id)
+	for way in ways:
+		if asked in [way.phenomenon, "%s/%s" % [way.phenomenon, way.method]]: return way.merged({"name": MoonExperiments.word(MoonExperiments.def(experiment_id), way, "phenomenon")}) if named else way
+	return ways[0].merged({"name": MoonExperiments.word(MoonExperiments.def(experiment_id), ways[0], "phenomenon")}) if named else ways[0]
+
+# Everything that can be found: [{beside, phenomenon, method}, ...].
+static func experiments(experiment_id: String) -> Array:
+	var experiment := MoonExperiments.def(experiment_id)
+	var result: Array = []
+	for found in experiment.phenomena:
+		for method in experiment.methods: result.append({"beside": found.of.duplicate(), "phenomenon": str(found.id), "method": str(method.id)})
+	return result
+
+# Tries one of them at the bench as a player would, and chooses it.
+static func try_out(tales: MoonTales, id: String, way: Dictionary) -> Array:
+	var said: Array = []
+	for at in tales.bench(id).beside:
+		if at != "": tales.set_beside(id, at)
+	for at in way.beside: tales.set_beside(id, at)
+	tales.encourage(id, way.method)
+	var seen := tales.observe(id)
+	if not seen.ok: return []
+	if seen.remarks.has("before"): said.append(seen.remarks.before)
+	said.append_array([seen.phenomenon.name, seen.phenomenon.description, seen.phenomenon.reaction])
+	said.append(tales.keep_discovery(id).remark)
+	return said
 
 # Every way to arrange a scene: [{category: {option, color}}, ...]. Colours
 # are tried one by one, not multiplied, unless `colours` is true.
@@ -146,6 +181,7 @@ func moves(telling: MoonTelling, id: String, beat: int) -> Array:
 		"arrange":
 			var ways := arrangements(MoonTales.scene_def(str(current.scene)))
 			return ways.map(func(chosen: Dictionary) -> Array: return ["arrange", chosen])
+		"experiment": return experiments(str(current.experiment)).map(func(way: Dictionary) -> Array: return ["experiment", way])
 		"conversation":
 			var at := telling.next_beat(id, beat)
 			if at >= current.beats.size(): return [["advance", ""]]
@@ -160,6 +196,7 @@ func matters(item: Dictionary, progress: Dictionary) -> String:
 	var kept := {"stage": progress.stage, "picks": {}, "scenes": {}, "others": [progress.get("names", {}).keys(), progress.get("keepers", {}).keys()]}
 	for question in progress.get("picks", {}):
 		if refers(text, question): kept.picks[question] = progress.picks[question]
+	if text.contains("\"discovered\"") or text.contains("{discovery:"): kept["found"] = progress.get("discoveries", {})
 	for scene_id in progress.get("scenes", {}):
 		for category in progress.scenes[scene_id]:
 			if text.contains("\"category\":\"%s\"" % category) or text.contains("{scene:%s.%s}" % [scene_id, category]): kept.scenes[scene_id + "." + category] = progress.scenes[scene_id][category]
@@ -177,6 +214,7 @@ func ways_to_tell(item: Dictionary) -> int:
 			"choose": total *= stage.options.filter(func(option: Dictionary) -> bool: return option.get("advance", true)).size()
 			"give": total *= stage.offerings.size()
 			"arrange": total *= arrangements(MoonTales.scene_def(str(stage.scene))).size()
+			"experiment": total *= experiments(str(stage.experiment)).size()
 		for beat in stage.get("beats", []): total *= maxi(beat.get("options", []).size(), 1)
 	return total
 
@@ -217,8 +255,11 @@ func walk(id: String, home: Array, finished: Array = [], limit: int = MAX_TELLIN
 					var asked: Dictionary = root.stage(id).beats[way[1][0]]
 					root.say(id, asked.get("lines", []))
 					root.say(id, [str(asked.ask)])
-					result = root.answer(id, str(asked.id), str(way[1][1]))
+					result = root.answer(id, str(asked.id), str(way[1][1]), OWN_NAME)
 					beat = int(way[1][0]) + 1
+				"experiment":
+					if try_out(root, id, way[1]).is_empty(): found.stuck.append("%s does nothing for %s" % [stage_id, str(way[1])])
+					result = root.advance(id, "")
 				"arrange":
 					if not root.record().active[id].has("scenes"): root.record().active[id]["scenes"] = {}
 					root.record().active[id].scenes[str(root.stage(id).scene)] = way[1].duplicate(true)
@@ -260,7 +301,7 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 	var item := telling.tale(id)
 	var pages: Array = [["title", item.name]]
 	if not from_stage.is_empty():
-		if not telling.begin_at(from_stage, {"picks": answers_before(item, from_stage, answers)}): return []
+		if not telling.begin_at(from_stage, before(item, from_stage, answers)): return []
 	else:
 		for line in telling.say(id, item.opening): pages.append(["line", line])
 		pages.append(["you", item.accept])
@@ -285,7 +326,9 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 		if answers.has(question):
 			for other in ways:
 				var value: Variant = other[1][1] if other[0] == "answer" else other[1]
-				if other[0] != "arrange" and str(value) == str(answers[question]): way = other
+				if other[0] == "experiment":
+					if str(answers[question]) in [value.phenomenon, "%s/%s" % [value.phenomenon, value.method]]: way = other
+				elif other[0] != "arrange" and str(value) == str(answers[question]): way = other
 		var result := {}
 		match str(way[0]):
 			"beat":
@@ -296,12 +339,17 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 				var asked: Dictionary = current.beats[way[1][0]]
 				for line in telling.say(id, asked.get("lines", [])): pages.append(["line", line])
 				pages.append(["ask", telling.format_line(id, str(asked.ask))])
-				pages.append(["you", MoonTales.option_of(asked, str(way[1][1])).text])
-				result = telling.answer(id, str(asked.id), str(way[1][1]))
+				var said: Dictionary = MoonTales.option_of(asked, str(way[1][1]))
+				pages.append(["you", (telling.format_line(id, str(said.text)) if asked.has("names") else str(said.text)) + (" (%s)" % OWN_NAME if said.get("write", false) else "")])
+				result = telling.answer(id, str(asked.id), str(way[1][1]), OWN_NAME)
 				for line in result.lines: pages.append(["line", line])
 				beat = int(way[1][0]) + 1
 				continue
 			"pass": result = telling.pass_by(id)
+			"experiment":
+				pages.append(["you", "(%s beside it. %s)" % [MoonExperiments.word(MoonExperiments.def(str(current.experiment)), way[1], "specimens"), MoonExperiments.word(MoonExperiments.def(str(current.experiment)), way[1], "method")]])
+				for line in try_out(telling, id, way[1]): pages.append(["line", line])
+				result = telling.advance(id, "")
 			"arrange":
 				telling.record().active[id]["scenes"] = {str(current.scene): way[1].duplicate(true)}
 				pages.append(["you", "(arranges it: %s)" % ", ".join(way[1].values().map(func(part: Dictionary) -> String: return str(part.option)))])
@@ -323,7 +371,17 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 			break
 	return pages
 
-# The first answer to everything asked before a stage, unless told otherwise.
+# Where a telling stands on reaching a stage: the first answer to everything
+# asked before it, and the first thing found, unless told otherwise.
+static func before(item: Dictionary, stage_id: String, answers: Dictionary = {}) -> Dictionary:
+	var result := {"picks": answers_before(item, stage_id, answers)}
+	for stage in item.stages:
+		if stage.id == stage_id: break
+		if stage.type == "experiment":
+			var named: bool = item.stages.any(func(other: Dictionary) -> bool: return other.get("beats", []).any(func(beat: Dictionary) -> bool: return beat.get("names", "") == stage.experiment and result.picks.has(str(beat.id))))
+			result["discoveries"] = result.get("discoveries", {}).merged({stage.experiment: discovered(str(stage.experiment), str(answers.get(stage.id, "")), named)})
+	return result
+
 static func answers_before(item: Dictionary, stage_id: String, answers: Dictionary = {}) -> Dictionary:
 	var result := {}
 	for stage in item.stages:

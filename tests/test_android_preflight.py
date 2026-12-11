@@ -79,6 +79,15 @@ class PreflightTests(unittest.TestCase):
         (self.root/'assets/moon.png').unlink()
         self.assertIn('no file beside it', self.imports()[0])
 
+    def test_a_workbench_picture_is_smoothed(self):
+        folder = 'assets/tales/hex_workbench/'
+        self.put(folder + 'moss.png', 'png')
+        settings = GOOD_IMPORT.replace('assets/moon.png', folder + 'moss.png')
+        self.put(folder + 'moss.png.import', settings)
+        self.assertIn('mipmaps', self.imports()[0])
+        self.put(folder + 'moss.png.import', settings.replace('generate=false', 'generate=true'))
+        self.assertEqual(self.imports(), [])
+
     def test_a_dye_mask_is_never_recompressed(self):
         self.put('content/keeper_portraits.json', '{"parts": [{"layers": [{"dye_masks": {"split": "res://assets/moon.png"}}]}]}')
         self.assertIn('dye mask', self.imports()[0])

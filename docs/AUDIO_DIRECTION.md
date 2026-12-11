@@ -12,6 +12,8 @@ Six distinct original synthesized cues cover interface, merge, craft, discovery,
 
 Ambience now uses the centrally replaceable `MoonAudio.AMBIENCE_PATH`: original `astral-air-v1.wav`, 24 seconds of deterministic periodic filtered noise. `tools/create_ambience.py` preserves seed 25122026, 85/1100 Hz filters, periodic gain and 22050 Hz mono 16 synthesis; no external samples. Peak −17.721 dBFS, RMS −31.477 dBFS, zero DC and join delta 812 PCM versus ordinary step RMS 541.747 are numerical source measurements, not listening approval. Source WAV/import metadata and provenance remain tracked.
 
+Hex's stone and the six things it does have seven short sounds of their own in `assets/audio/tales/` (`MoonAudio.SOUNDS`, December 11, 2026), made by `tools/create_tale_sounds.py` from sine waves alone: no samples or outside material. Provisional until somebody has listened to them on a phone.
+
 All three controls are independent. Fresh games default ambience to 0.25; existing schema-1 saves missing it load silently at 0.0 without rewriting the file. The next meaningful save adds the field and preserves the original backup. Present malformed levels remain invalid. Both loops pause/resume together, short cues are discarded during suspension, and shutdown releases all players.
 
 ## Formats, loops and levels

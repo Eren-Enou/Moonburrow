@@ -379,20 +379,9 @@
     {
       "id": "hex_spell",
       "familiar": "hex",
-      "name": "An Unfinished Spell",
-      "practice": {
-        "scene": "hex_practice_cauldron",
-        "button": "Practise spells with Hex",
-        "prompt": "Hex has a practice cauldron, for spells that are only a little bit serious. Put anything in, stir it any way, say the last word however you like. They all work.",
-        "cast_button": "Cast it",
-        "cast": [
-          "The cauldron says “bloop”. Hex writes it down, and underlines it.",
-          "Something happens behind you. By the time you look, it has finished happening.",
-          "The steam makes a very small hat, and then, after some thought, a smaller one.",
-          "It works. Neither of you is certain what it did, but the room is in a better mood."
-        ]
-      },
-      "offer": "Hex is holding a scorched page very carefully, and upside down.",
+      "name": "A Most Remarkable Accident",
+      "status": "approved narrative (docs/tales/HEX_A_MOST_REMARKABLE_ACCIDENT.md, Dec 11 2026); placeholder art; interface labels are Claude's and need review",
+      "offer": "Hex is sitting beside a small collection of stones. One of them rests on a folded piece of cloth.",
       "requires": [
         {
           "kind": "familiar",
@@ -400,128 +389,455 @@
         }
       ],
       "opening": [
-        "Hex has found half a spell. The top half. The bottom half is scorched, which Hex says is how you can tell it is powerful.",
-        "It is a spell for making the burrow sparkle. Or possibly sneeze. The handwriting is Hex's own, from last week.",
-        "It is basically finished. It only wants an ending, the right ingredient and somebody sensible standing nearby."
+        "Hex is sitting beside a small collection of stones. Most are neatly arranged, but one rests on a folded piece of cloth.",
+        "“Would you sit here a moment? There's something I'd like you to hear.”"
       ],
-      "accept": "Help Hex finish it",
+      "accept": "Sit with Hex",
       "stages": [
         {
-          "id": "clues",
-          "type": "gather",
-          "title": "Look for what the spell left behind",
-          "hint": "Hex practised at the Moon Altar Ruins. Look there in Wander, or give Hex some proper equipment to consult.",
-          "go": "Wander",
-          "need": 2,
-          "conditions": [
+          "id": "the_stone",
+          "type": "conversation",
+          "title": "Listen to the stone",
+          "hint": "Tap Hex at Home, or carry on here.",
+          "beats": [
             {
-              "kind": "found",
-              "ids": [
-                "ruins_scorch"
-              ],
-              "text": "The scorch marks at the ruins"
+              "lines": [
+                "For a little while, nothing happens.",
+                "“It usually does it when I'm not paying attention.”"
+              ]
             },
             {
-              "kind": "found",
-              "ids": [
-                "ruins_crystals"
-              ],
-              "text": "The humming crystals at the ruins"
+              "cue": "stone",
+              "lines": [
+                "Hex deliberately looks in the opposite direction.",
+                "A small, clear note rings from the stone. Hex turns around immediately.",
+                "“There!”"
+              ]
             },
             {
-              "kind": "found",
-              "ids": [
-                "star_moth"
-              ],
-              "text": "The moth that sat on the page"
+              "picture": "res://assets/tales/placeholder/hex_workbench/stone.svg",
+              "lines": [
+                "The stone is unremarkable in appearance. Smooth, dark, and crossed by a thin mineral vein that catches the moonlight.",
+                "“I found it among the ruins. I thought it was rather pretty, so I brought it home.”"
+              ]
             },
             {
-              "kind": "placed",
-              "collection": "Arcane",
-              "text": "An Arcane treasure for Hex to consult"
-            }
-          ],
-          "lines": [
-            "The scorch is star-shaped. The crystals hum when Hex says “sparkle”. Hex says “sparkle” eleven more times, to be sure.",
-            "Between them, the clues give back the missing line: “…and finish with something that shines, but was never lit.”"
-          ]
-        },
-        {
-          "id": "ingredient",
-          "type": "choose",
-          "title": "Work out what shines but was never lit",
-          "hint": "Light, not heat. Wrong guesses cost nothing.",
-          "prompt": "The spell ends “with something that shines, but was never lit”. Hex has three ideas and total confidence in each of them.",
-          "options": [
-            {
-              "id": "candle",
-              "text": "A skull candle",
-              "reply": "Hex lights it to check. It was lit, which is rather the problem. The skull looks embarrassed for everyone.",
-              "advance": false
+              "id": "what_it_wants",
+              "ask": "“It wasn't until I set it beside my other things that it began doing that.”",
+              "options": [
+                {
+                  "id": "saying",
+                  "text": "Perhaps it's trying to say something.",
+                  "reply": "“Possibly. Though its vocabulary appears to be rather limited. We mustn't hold that against it.”"
+                },
+                {
+                  "id": "music",
+                  "text": "Maybe it likes making music.",
+                  "reply": "“I hadn't considered that it might simply enjoy the sound. That's a lovely thought.”"
+                },
+                {
+                  "id": "answering",
+                  "text": "Have you tried making a noise back?",
+                  "reply": [
+                    "“I have, actually. But perhaps it would appreciate a different voice.”",
+                    "The Keeper and Hex imitate the sound. The stone remains perfectly quiet.",
+                    "“A discerning conversationalist, apparently.”"
+                  ]
+                }
+              ]
             },
             {
-              "id": "truffle",
-              "text": "An ember truffle",
-              "reply": "It glows, but only because it is warm. Hex decides it is a snack, not an ingredient, and puts it back for later.",
-              "advance": false
-            },
-            {
-              "id": "elixir",
-              "text": "A ghostlight elixir",
-              "reply": "Of course. It glows all on its own and nobody has ever lit it. Hex says that was the first idea, really.",
-              "advance": true
+              "lines": [
+                "Hex opens a notebook to a page containing several small sketches of the stone.",
+                "“I've noticed it behaves differently depending on what I leave beside it.”",
+                "“I'd quite like to find out what else it can do. Would you help me?”"
+              ]
             }
           ]
         },
         {
-          "id": "brew",
-          "type": "give",
-          "title": "Bring Hex a ghostlight elixir",
-          "hint": "Brew one in Craft.",
-          "go": "Craft",
-          "offerings": [
-            "ghostlight_elixir"
-          ],
-          "lines": [
-            "Hex lets one careful drop fall on the page. The scorched line glows, reads itself aloud and looks quite pleased with itself."
+          "id": "curious_things",
+          "type": "conversation",
+          "title": "Investigate the unusual stone with Hex",
+          "hint": "Hex has laid everything out already. Tap Hex at Home, or carry on here.",
+          "beats": [
+            {
+              "lines": [
+                "Hex leads the Keeper to a little workbench, where several collected objects have been laid out.",
+                {
+                  "text": "Unlike Button's carefully coordinated tableware, Hex's collection is organized according to associations that aren't immediately apparent to anyone else.",
+                  "if": {
+                    "home": "button"
+                  }
+                },
+                {
+                  "text": "Hex's collection is organized according to associations that aren't immediately apparent to anyone else.",
+                  "if": {
+                    "away": "button"
+                  }
+                }
+              ]
+            },
+            {
+              "lines": [
+                "“I've chosen four things that might interest our little friend.”"
+              ],
+              "specimens": "singing_stone"
+            },
+            {
+              "id": "what_will_happen",
+              "ask": "What would you like to ask Hex?",
+              "options": [
+                {
+                  "id": "how",
+                  "text": "How do you know what will happen?",
+                  "reply": "“I don't. I have some ideas, but I'd rather not spoil them by becoming too attached.”"
+                },
+                {
+                  "id": "nothing",
+                  "text": "What if nothing happens?",
+                  "reply": "“Then we'll know something we didn't know before. Though I might fetch a different stone.”"
+                },
+                {
+                  "id": "favorite",
+                  "text": "Which one is your favorite?",
+                  "reply": "“Today? The moss. Yesterday it was the crystal. I try not to make promises.”"
+                }
+              ]
+            }
           ]
         },
         {
-          "id": "cast",
-          "type": "choose",
-          "title": "Help Hex say the last word",
-          "prompt": "Every spell ends with a word. Hex would like to know how you think it should be said.",
-          "options": [
+          "id": "the_experiment",
+          "type": "experiment",
+          "title": "Try something with the stone",
+          "experiment": "singing_stone",
+          "hint": "Nothing on the workbench is ever used up.",
+          "prompt": [
+            "“Let's see how the stone responds when we bring two things close to it.”",
+            "“Choose whichever you find most interesting.”"
+          ]
+        },
+        {
+          "id": "the_notebook",
+          "type": "conversation",
+          "title": "Write it in Hex's notebook",
+          "hint": "Tap Hex at Home, or carry on here.",
+          "beats": [
             {
-              "id": "whisper",
-              "text": "Whispered",
-              "reply": "Hex whispers it. The burrow hears anyway, and shivers into sparkles from the floor up.",
-              "advance": true
+              "lines": [
+                "Hex brings over a well-used notebook, opening it to a fresh page. The previous pages contain little diagrams, pressed leaves, scraps of fabric and observations written at varying angles.",
+                "Hex briefly stops at an older entry.",
+                "“Oh, I'd forgotten about this.”"
+              ]
             },
             {
-              "id": "sung",
-              "text": "Sung",
-              "reply": "Hex sings it, mostly in tune. The sparkles arrive in time with the chorus, and one stays for an encore.",
-              "advance": true
+              "lines": [
+                "A small drawing depicts a spoon floating above an overturned cup.",
+                {
+                  "text": "“It stayed there for nearly an entire evening. Button was very patient about it.”",
+                  "if": {
+                    "home": "button"
+                  }
+                },
+                {
+                  "text": "“It stayed there for nearly an entire evening. I had to use a different spoon.”",
+                  "if": {
+                    "away": "button"
+                  }
+                },
+                "Hex turns the page."
+              ]
             },
             {
-              "id": "shouted",
-              "text": "Shouted, with both arms up",
-              "reply": "Hex shouts it with both arms up. The sparkles arrive all at once, with a small, polite bang.",
-              "advance": true
+              "id": "what_to_call_it",
+              "names": "singing_stone",
+              "ask": "“Now, what shall we call ours?”",
+              "options": [
+                {
+                  "id": "suggested",
+                  "text": "{discovery:singing_stone.phenomenon}",
+                  "reply": "“Yes, that describes it rather nicely.”",
+                  "called": "{discovery:singing_stone.phenomenon}"
+                },
+                {
+                  "id": "our_wonder",
+                  "text": "Our Little Wonder",
+                  "reply": "“Our little wonder. I shall put that at the top.”",
+                  "called": "Our Little Wonder"
+                },
+                {
+                  "id": "intentional",
+                  "text": "The Extremely Intentional Accident",
+                  "reply": "“Extremely intentional. Yes. I think that's an important distinction.”",
+                  "called": "The Extremely Intentional Accident"
+                },
+                {
+                  "id": "own",
+                  "text": "Write a name of your own",
+                  "reply": "“{discovery:singing_stone.name}. How lovely. That's what we'll call it, then.”",
+                  "write": true,
+                  "prompt": "“Oh? What did you have in mind?”"
+                }
+              ]
+            },
+            {
+              "page": "singing_stone",
+              "lines": [
+                "Hex adds a little drawing beside the entry.",
+                "“We should leave some room underneath.”",
+                "“In case we discover something else about it someday.”"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "another_question",
+          "type": "conversation",
+          "title": "Another little question",
+          "hint": "Tap Hex at Home, or carry on here.",
+          "beats": [
+            {
+              "fading": "singing_stone",
+              "lines": [
+                "The magical phenomenon gradually fades, leaving the stone resting quietly on its cloth. Hex examines it once more.",
+                "“Well. I still don't know why it sings.”"
+              ]
+            },
+            {
+              "lines": [
+                "A brief silence.",
+                "“Although I know considerably more about what happens when it does.”",
+                "Hex closes the notebook and sets it beside the stone."
+              ]
+            },
+            {
+              "id": "before_going",
+              "ask": "“I'm glad you came. I don't think I would have tried things in quite the same way on my own.”",
+              "options": [
+                {
+                  "id": "more",
+                  "text": "We'll have to investigate some more sometime.",
+                  "reply": "“I've already thought of something else we could try.”"
+                },
+                {
+                  "id": "wonder",
+                  "text": "I rather like that we don't know everything about it.",
+                  "reply": "“Mm. It would be a shame if there were nothing left to wonder about.”"
+                },
+                {
+                  "id": "glad",
+                  "text": "I'm glad you showed me.",
+                  "reply": "“Of course. I'll come and find you when the next interesting thing happens.”"
+                }
+              ]
             }
           ]
         }
       ],
       "ending": [
-        "The spell works. Technically. The burrow sparkles very gently, and one cushion has begun to hum.",
-        "Hex says this was the plan from the beginning, and writes “the plan” on the page to prove it."
+        "As the Keeper prepares to leave, the stone rings once again. Hex looks back.",
+        "“Oh, now what?”",
+        "A little wonder, discovered together."
       ],
+      "ending_discovery": "singing_stone",
+      "ending_cue": "stone",
+      "afterwards": [
+        "“The stone was particularly musical earlier. I thought you ought to know.”",
+        "“I've left another page blank beside ours. Just in case.”",
+        "“I found something interesting today. Naturally, I thought of you.”",
+        {
+          "text": "“I wonder whether those little lights would follow us if we took them outside.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "rain_of_little_lanterns"
+          }
+        },
+        {
+          "text": "“I've been listening to ordinary crystals. Ours were considerably more sociable.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "wandering_sparks"
+          }
+        },
+        {
+          "text": "“Imagine giving someone flowers that keep their paws warm.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "hearthbloom"
+          }
+        },
+        {
+          "text": "“I still find myself watching reflections rather more closely.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "moons_echo"
+          }
+        },
+        {
+          "text": "“I've been wondering whether a floating garden needs watering from above or below.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "floating_garden"
+          }
+        },
+        {
+          "text": "“I've tried teaching a mushroom to sing. It remains rather reserved.”",
+          "if": {
+            "discovered": "singing_stone",
+            "is": "singing_meadow"
+          }
+        }
+      ],
+      "practice": {
+        "experiment": "singing_stone",
+        "button": "Visit Hex's workbench",
+        "prompt": "The stone is on its cloth, and everything is where the two of you left it. Try whatever you like. Your page in the notebook stays as it is."
+      },
       "reward": {
         "palette": "spellspark",
         "light": "spellspark",
         "note": "hex_spell"
-      }
+      },
+      "editions": [
+        {
+          "edition": "an_unfinished_spell",
+          "unless": "discoveries",
+          "status": "the telling in playtests 24 to 45, kept for saves that hold it",
+          "name": "An Unfinished Spell",
+          "offer": "Hex is holding a scorched page very carefully, and upside down.",
+          "opening": [
+            "Hex has found half a spell. The top half. The bottom half is scorched, which Hex says is how you can tell it is powerful.",
+            "It is a spell for making the burrow sparkle. Or possibly sneeze. The handwriting is Hex's own, from last week.",
+            "It is basically finished. It only wants an ending, the right ingredient and somebody sensible standing nearby."
+          ],
+          "accept": "Help Hex finish it",
+          "stages": [
+            {
+              "id": "clues",
+              "type": "gather",
+              "title": "Look for what the spell left behind",
+              "hint": "Hex practised at the Moon Altar Ruins. Look there in Wander, or give Hex some proper equipment to consult.",
+              "go": "Wander",
+              "need": 2,
+              "conditions": [
+                {
+                  "kind": "found",
+                  "ids": [
+                    "ruins_scorch"
+                  ],
+                  "text": "The scorch marks at the ruins"
+                },
+                {
+                  "kind": "found",
+                  "ids": [
+                    "ruins_crystals"
+                  ],
+                  "text": "The humming crystals at the ruins"
+                },
+                {
+                  "kind": "found",
+                  "ids": [
+                    "star_moth"
+                  ],
+                  "text": "The moth that sat on the page"
+                },
+                {
+                  "kind": "placed",
+                  "collection": "Arcane",
+                  "text": "An Arcane treasure for Hex to consult"
+                }
+              ],
+              "lines": [
+                "The scorch is star-shaped. The crystals hum when Hex says “sparkle”. Hex says “sparkle” eleven more times, to be sure.",
+                "Between them, the clues give back the missing line: “…and finish with something that shines, but was never lit.”"
+              ]
+            },
+            {
+              "id": "ingredient",
+              "type": "choose",
+              "title": "Work out what shines but was never lit",
+              "hint": "Light, not heat. Wrong guesses cost nothing.",
+              "prompt": "The spell ends “with something that shines, but was never lit”. Hex has three ideas and total confidence in each of them.",
+              "options": [
+                {
+                  "id": "candle",
+                  "text": "A skull candle",
+                  "reply": "Hex lights it to check. It was lit, which is rather the problem. The skull looks embarrassed for everyone.",
+                  "advance": false
+                },
+                {
+                  "id": "truffle",
+                  "text": "An ember truffle",
+                  "reply": "It glows, but only because it is warm. Hex decides it is a snack, not an ingredient, and puts it back for later.",
+                  "advance": false
+                },
+                {
+                  "id": "elixir",
+                  "text": "A ghostlight elixir",
+                  "reply": "Of course. It glows all on its own and nobody has ever lit it. Hex says that was the first idea, really.",
+                  "advance": true
+                }
+              ]
+            },
+            {
+              "id": "brew",
+              "type": "give",
+              "title": "Bring Hex a ghostlight elixir",
+              "hint": "Brew one in Craft.",
+              "go": "Craft",
+              "offerings": [
+                "ghostlight_elixir"
+              ],
+              "lines": [
+                "Hex lets one careful drop fall on the page. The scorched line glows, reads itself aloud and looks quite pleased with itself."
+              ]
+            },
+            {
+              "id": "cast",
+              "type": "choose",
+              "title": "Help Hex say the last word",
+              "prompt": "Every spell ends with a word. Hex would like to know how you think it should be said.",
+              "options": [
+                {
+                  "id": "whisper",
+                  "text": "Whispered",
+                  "reply": "Hex whispers it. The burrow hears anyway, and shivers into sparkles from the floor up.",
+                  "advance": true
+                },
+                {
+                  "id": "sung",
+                  "text": "Sung",
+                  "reply": "Hex sings it, mostly in tune. The sparkles arrive in time with the chorus, and one stays for an encore.",
+                  "advance": true
+                },
+                {
+                  "id": "shouted",
+                  "text": "Shouted, with both arms up",
+                  "reply": "Hex shouts it with both arms up. The sparkles arrive all at once, with a small, polite bang.",
+                  "advance": true
+                }
+              ]
+            }
+          ],
+          "ending": [
+            "The spell works. Technically. The burrow sparkles very gently, and one cushion has begun to hum.",
+            "Hex says this was the plan from the beginning, and writes “the plan” on the page to prove it."
+          ],
+          "practice": {
+            "scene": "hex_practice_cauldron",
+            "button": "Practise spells with Hex",
+            "prompt": "Hex has a practice cauldron, for spells that are only a little bit serious. Put anything in, stir it any way, say the last word however you like. They all work.",
+            "cast_button": "Cast it",
+            "cast": [
+              "The cauldron says “bloop”. Hex writes it down, and underlines it.",
+              "Something happens behind you. By the time you look, it has finished happening.",
+              "The steam makes a very small hat, and then, after some thought, a smaller one.",
+              "It works. Neither of you is certain what it did, but the room is in a better mood."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "velvet_masquerade",
@@ -1201,6 +1517,180 @@
           "reaction": "The dust settles into the shape of a moth, thinks it over, and flies off as dust again."
         }
       ]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "singing_stone",
+      "name": "The stone that sang",
+      "status": "approved phenomena, reactions and methods (Dec 11 2026); placeholder art: assets/tales/placeholder/hex_workbench/README.md",
+      "specimens": [
+        {
+          "id": "flame",
+          "name": "A little flame",
+          "short": "Flame",
+          "word": "a little flame",
+          "about": "“Fire is particularly responsive to its surroundings. I suspect it's quite curious itself.”",
+          "art": "res://assets/tales/placeholder/hex_workbench/flame.svg"
+        },
+        {
+          "id": "moonwater",
+          "name": "A vial of moonwater",
+          "short": "Moonwater",
+          "word": "a vial of moonwater",
+          "about": "“It reflects things even when there isn't quite enough light. I haven't worked out how.”",
+          "art": "res://assets/tales/placeholder/hex_workbench/moonwater.svg"
+        },
+        {
+          "id": "crystal",
+          "name": "A curious crystal",
+          "short": "Crystal",
+          "word": "a curious crystal",
+          "about": "“This one hums when certain other crystals are nearby. They seem to get along.”",
+          "art": "res://assets/tales/placeholder/hex_workbench/crystal.svg"
+        },
+        {
+          "id": "moss",
+          "name": "A little cushion of moss",
+          "short": "Moss",
+          "word": "a little cushion of moss",
+          "about": "“It grows toward things I wouldn't expect it to. I wonder what it notices that we don't.”",
+          "art": "res://assets/tales/placeholder/hex_workbench/moss.svg"
+        }
+      ],
+      "methods": [
+        {
+          "id": "whisper",
+          "name": "Whisper to it",
+          "told": "We whispered to it.",
+          "manner": "whisper"
+        },
+        {
+          "id": "hum",
+          "name": "Hum softly",
+          "told": "We hummed to it, softly.",
+          "manner": "hum"
+        },
+        {
+          "id": "call",
+          "name": "Call to it",
+          "told": "We called to it.",
+          "manner": "call"
+        }
+      ],
+      "phenomena": [
+        {
+          "id": "rain_of_little_lanterns",
+          "of": [
+            "flame",
+            "moonwater"
+          ],
+          "name": "The Rain of Little Lanterns",
+          "description": "Drops of moonwater rise from their vessel, each carrying a tiny golden light.",
+          "reaction": "“Oh! They aren't putting one another out. Look, that one's floating higher than the others.”",
+          "shape": "lanterns",
+          "sound": "lantern_bell"
+        },
+        {
+          "id": "wandering_sparks",
+          "of": [
+            "flame",
+            "crystal"
+          ],
+          "name": "The Wandering Sparks",
+          "description": "Small crystalline stars emerge from the stone and drift around the flame.",
+          "reaction": "“They're ringing when they meet! Wait, wait. I think they're answering one another.”",
+          "shape": "sparks",
+          "sound": "spark_chimes"
+        },
+        {
+          "id": "hearthbloom",
+          "of": [
+            "flame",
+            "moss"
+          ],
+          "name": "The Hearthbloom",
+          "description": "Tiny amber flowers unfold across the moss, glowing like candle flames.",
+          "reaction": "“They're warm! Not hot, just warm. Imagine a whole garden of these.”",
+          "shape": "bloom",
+          "sound": "hearth_note"
+        },
+        {
+          "id": "moons_echo",
+          "of": [
+            "moonwater",
+            "crystal"
+          ],
+          "name": "The Moon's Echo",
+          "description": "Ribbons of reflected moonlight unfurl around the stone, passing gently through one another.",
+          "reaction": "“That's extraordinary. The reflection is moving before the light does.”",
+          "shape": "echo",
+          "sound": "moon_echo"
+        },
+        {
+          "id": "floating_garden",
+          "of": [
+            "moonwater",
+            "moss"
+          ],
+          "name": "The Floating Garden",
+          "description": "Little islands of moss lift into the air, carrying suspended droplets beneath them.",
+          "reaction": "“Oh, look at their roots! I wonder whether they even know they're floating.”",
+          "shape": "islands",
+          "sound": "water_trill"
+        },
+        {
+          "id": "singing_meadow",
+          "of": [
+            "crystal",
+            "moss"
+          ],
+          "name": "The Singing Meadow",
+          "description": "Translucent crystal flowers grow from the moss and ring in a delicate, irregular melody.",
+          "reaction": "“A botanical instrument! This raises several entirely new questions.”",
+          "shape": "meadow",
+          "sound": "meadow_notes"
+        }
+      ],
+      "remarks": {
+        "first": "“Oh, I wasn't expecting that at all.”",
+        "again": "“Yes, let's. Leave the notebook open.”",
+        "several": "“I'd intended to write a little description of each one. I'm going to need another page.”",
+        "chosen": "“That one? Good. I'd quite like to remember it too.”"
+      },
+      "several_after": 3,
+      "caption": "“Observed in the company of the Keeper.”",
+      "bench": {
+        "canvas": [
+          1280,
+          1024
+        ],
+        "art": "res://assets/tales/placeholder/hex_workbench/workbench.svg",
+        "stone": "res://assets/tales/placeholder/hex_workbench/stone.svg",
+        "stone_at": [
+          640,
+          742
+        ],
+        "stone_size": [
+          320,
+          240
+        ],
+        "places": [
+          [
+            290,
+            722
+          ],
+          [
+            990,
+            722
+          ]
+        ],
+        "specimen_size": [
+          288,
+          336
+        ],
+        "page": "res://assets/tales/placeholder/hex_workbench/notebook_page.svg"
+      }
     }
   ]
 }

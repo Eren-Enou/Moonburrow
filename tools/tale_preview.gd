@@ -80,6 +80,7 @@ func print_list() -> void:
 			for beat in stage.get("beats", []):
 				if beat.has("options"): asks.append("%s = %s" % [beat.id, " | ".join(beat.options.map(func(option: Dictionary) -> String: return str(option.id)))])
 			if stage.type == "arrange": asks.append("scene %s, %d arrangements" % [stage.scene, Walker.arrangements(MoonTales.scene_def(str(stage.scene))).size()])
+			if stage.type == "experiment": asks.append("%s = %s, each with /%s" % [stage.id, " | ".join(MoonExperiments.def(str(stage.experiment)).phenomena.map(func(found: Dictionary) -> String: return str(found.id))), ", /".join(MoonExperiments.def(str(stage.experiment)).methods.map(func(method: Dictionary) -> String: return str(method.id)))])
 			print("    %s (%s)%s" % [stage.id, stage.type, "  " + "; ".join(asks) if not asks.is_empty() else ""])
 		print("    %d ways to tell it" % walker.ways_to_tell(item))
 
@@ -105,6 +106,7 @@ func in_words(test: Dictionary) -> String:
 	for key in test:
 		match str(key):
 			"home": return "%s lives here" % test.home
+			"discovered": return "%s was remembered%s" % [" or ".join(MoonTales.as_lines(test.get("is", ["something"]))), of]
 			"away": return "%s does not live here" % test.away
 			"tale_done": return "%s is finished" % test.tale_done
 			"named": return "%s was named%s" % [test.named, of]
@@ -145,6 +147,9 @@ func whole_script(item: Dictionary) -> Array:
 		for beat in stage.get("beats", []):
 			if beat.has("if"): page.append_array(["*(this part only if %s)*" % in_words(beat["if"]), ""])
 			page.append_array(paper(beat.get("lines", [])))
+			if beat.has("specimens"):
+				for specimen in MoonExperiments.def(str(beat.specimens)).specimens: page.append("- **%s** %s" % [specimen.name, specimen.about])
+				page.append("")
 			if beat.has("options"):
 				page.append_array(["**%s**" % beat.ask, ""])
 				page.append_array(answers_on_paper(beat.options))
@@ -153,12 +158,23 @@ func whole_script(item: Dictionary) -> Array:
 				page.append_array(["**%s**" % category.name, ""])
 				for option in category.options: page.append("- **%s** %s" % [option.name, option.get("reaction", "")])
 				page.append("")
+		if stage.type == "experiment": page.append_array(experiment_on_paper(MoonExperiments.def(str(stage.experiment))))
 		if stage.has("lines"): page.append_array(paper(stage.lines))
 		if stage.has("skip_lines"): page.append_array(["*If skipped:*", ""] + paper(stage.skip_lines))
 	page.append_array(["## Ending", ""])
 	page.append_array(paper(item.ending))
 	if item.has("memory"): page.append_array(["## Remembered", ""] + paper(item.memory))
 	if item.has("afterwards"): page.append_array(["## Now and then, afterwards", ""] + paper(item.afterwards))
+	return page
+
+func experiment_on_paper(experiment: Dictionary) -> Array:
+	var page: Array = []
+	for found in experiment.phenomena:
+		page.append("- **%s** (%s) %s %s" % [found.name, " and ".join(found.of), found.description, found.reaction])
+	page.append("")
+	page.append("Asked by: %s." % ", ".join(experiment.methods.map(func(method: Dictionary) -> String: return str(method.name))))
+	for remark in experiment.remarks: page.append("- *%s:* %s" % [remark, experiment.remarks[remark]])
+	page.append("")
 	return page
 
 func one_reading(id: String) -> Array:

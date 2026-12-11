@@ -46,7 +46,7 @@ The same thing happens however it is said. Whispering keeps it small and near, h
 
 - **Works well:** six pairs are few enough to try them all in one sitting and different enough to be worth it. Remembering one is cheap: two elements, a manner and a name, about 80 bytes.
 - **Limits:** after eighteen tellings there is nothing left to find, so it is a scene in a story or a thing to show a friend, not an endless pastime. Sound is missing, and whisper, hum and exclaim ask for it more than anything else here does.
-- **Not decided:** whether this belongs to Hex's story. *An Unfinished Spell* and its practice cauldron are untouched.
+- **Decided December 11:** it does. The approved story, *A Most Remarkable Accident*, puts a singing stone where the cauldron was, gives the six pairs their own names, and changes Exclaim to Call. It is in the game ([notes](tales/HEX_IMPLEMENTATION_NOTES.md)); this prototype stays as it was, for the record.
 
 ### Morel: a garden on a tray
 Six things to grow in seven places. Four pairs of neighbours notice each other: moonbells open toward a lantern fungus, a fern leans over a sporecap.
@@ -88,7 +88,7 @@ Twenty-two stars in each of three patches of sky. Tap one, then another. Any sha
 A recommendation, for the developer to accept or not. It is about feasibility and fit; nobody has played these yet.
 
 1. **Nyx's constellation.** Finished-looking as it is, needs no new art, and leaves something personal behind.
-2. **Hex's experiments**, if they suit the story being written. Needs sound and one painted cauldron.
+2. **Hex's experiments.** Made, December 11, with the approved story. Needs painting.
 3. **Selene's picture.** Good value, once things can be moved.
 4. **Morel's garden.** Charming, but waits for painted plants.
 5. **Wisp's reflections.** Best as one scene inside a tale.

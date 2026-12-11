@@ -200,6 +200,7 @@ func check_conditions(entry: Dictionary, wandering: MoonWandering) -> PackedStri
 				if tales.journal.project(str(condition.id)).is_empty(): errors.append("Unknown project: " + about)
 			"tale":
 				if tales.tale(str(condition.id)).is_empty(): errors.append("Unknown tale: " + about)
+				elif condition.has("edition") and not MoonTales.tellings(MoonTales.find(str(condition.id))).any(func(telling: Dictionary) -> bool: return telling.get("edition", "") == condition.edition): errors.append("Unknown edition: " + about)
 			"found":
 				for point in condition.ids:
 					if wandering.point(str(point)).is_empty(): errors.append("Unknown find: " + about)

@@ -23,7 +23,7 @@ func settle(frames: int = 3) -> void:
 
 func buttons(prefix: String) -> Array:
 	if not is_instance_valid(app.overlay): return []
-	return app.overlay.find_children(prefix + "*", "BaseButton", true, false).filter(func(node: BaseButton) -> bool: return not node.disabled)
+	return app.overlay.find_children(prefix + "*", "BaseButton", true, false).filter(func(node: BaseButton) -> bool: return not node.disabled and node.is_visible_in_tree())
 
 func press(prefix: String, which: int = 0) -> bool:
 	var found := buttons(prefix)
@@ -40,7 +40,14 @@ func tell(id: String, which: int) -> int:
 		if not buttons("TellingOnward_").is_empty(): check(app.overlay.find_child("TaleLine", true, false) != null, id + ": no page is left without a word")
 		if not buttons("TellingKeep_").is_empty() or app.tales_view.tellings[id].ended: return steps
 		var moved := false
-		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "TaleAnswer_", "TaleOption_"]:
+		if app.overlay.find_child("Workbench", true, false) != null and buttons("ObserveStone").is_empty() and buttons("RememberDiscovery").is_empty() and buttons("OpenNotebook").is_empty():
+			await press("Specimen_", which)
+			await press("Specimen_", which + 1)
+			await press("Method_", which)
+			moved = true
+		var field := app.overlay.find_child("DiscoveryNameField", true, false) as LineEdit
+		if field != null: field.text = "Another one, {friends}"
+		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "OpenNotebook", "RememberDiscovery", "ObserveStone", "DiscoveryNameDone", "TaleAnswer_", "TaleOption_"]:
 			var turn := which
 			# A wrong guess answers and asks again; then take another.
 			if prefix == "TaleOption_" and app.overlay.find_child("TaleReply", true, false) != null: turn = which + steps
@@ -68,7 +75,7 @@ func run() -> void:
 	# As if each had been told once, with nothing in the cupboard now.
 	var done: Dictionary = app.tales.record().done
 	done["button_table"] = {"picks": {}}
-	done["hex_spell"] = {"picks": {}}
+	done["hex_spell"] = {"picks": {"before_going": "more"}, "discoveries": {"singing_stone": {"beside": ["moss", "flame"], "phenomenon": "hearthbloom", "method": "hum", "name": "Our Little Wonder"}}}
 	done["velvet_masquerade"] = {"picks": {}, "keepers": {"guest": {"id": keeper, "name": "Ash", "appearance": looks[0].appearance}}}
 	check(app.store.save(app.state), "The finished tales are a sound save")
 	check(app.atelier.save_keeper("", "Birch", "", looks[1].appearance).ok and app.atelier.delete_keeper(keeper).ok, "One guest has since left")

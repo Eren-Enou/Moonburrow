@@ -143,6 +143,14 @@ func through_checks() -> void:
 		check(is_instance_valid(app.overlay),"opened: "+str(dialog[0]))
 		await let_through(str(dialog[0]))
 		app.close_overlay()
+	# Hex's workbench, with something happening on it, and the notebook.
+	app.tales.record().done["hex_spell"] = {"picks": {}, "discoveries": {"singing_stone": {"beside": ["flame", "moss"], "phenomenon": "hearthbloom", "method": "hum", "name": "Ours"}}}
+	app.tales_view.practise_with("hex_spell")
+	(app.overlay.find_child("ObserveStone", true, false) as Button).pressed.emit()
+	await let_through("Hex's workbench")
+	app.tales_view.remember("hex_spell")
+	await let_through("a page of Hex's notebook")
+	app.close_overlay()
 	for look in ["hearthside", "moss_wanderer"]:
 		app.atelier_view.keeper_view.open_keeper(keeper)
 		app.atelier_view.keeper_view.preview_look(look)

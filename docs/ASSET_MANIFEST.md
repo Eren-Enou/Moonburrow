@@ -104,3 +104,12 @@ Supplied by the developer in a local art inbox outside Git (`../Moonburrow-Art-I
 | find_star_second_stone | res://assets/discoveries/star_second_stone-painted-v1.png | Moonlit Mossy Stone with Wildflowers.png (second delivery) | 66e9ed886a98102e | 5b5a582a4bcf3cb1 | A watch-stone worn into two hollows, one large, one small |
 
 The batch is complete: three places, five finale and five secret icons. Only the optional Meadow variant with a burrow door is outstanding. Meadow and Ruins keep their existing paintings. Four find texts were adjusted to match their paintings (ART_REVIEW_WANDERINGS.md).
+
+## Hex's adventure (2026-12-11, temporary)
+
+Written by hand; `tools/update_asset_manifest.py` would drop it.
+
+| Files | What | Made by | Approval |
+|---|---|---|---|
+| `assets/tales/placeholder/hex_workbench/*.svg` (7) | Temporary workbench, stone, four specimens, notebook page | Claude, drawn as plain shapes for this project | None sought. To be replaced: docs/tales/HEX_ART_SPEC.md |
+| `assets/audio/tales/*.wav` (7; 32 kHz mono) | The stone's note and one sound for each phenomenon | `tools/create_tale_sounds.py`, sine waves alone; no samples | Provisional; nobody has listened on a phone |
