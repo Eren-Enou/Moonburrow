@@ -40,9 +40,9 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-44.apk | 80,872,106 | 879c55deeef1ae77f46da97c7a7c5b40eb8857d2da7159f3a18da08c65820963 |
 | build/release-qa/moonburrow-0.3.0-playtest-45.apk | 80,872,106 | cd57ae5e6a105f4c2833cb13de919607cf41404ebca7d8c4bbf0875c1c17598d |
 
-**Playtest 45** is from source `26d4024` (game files as in `071ef2e`): 44, and the portraits in a new game answer a tap. Full suite, preflight and certificate as for 43. **Built, not installed.**
+**Playtest 45** is from source `26d4024` (game files as in `071ef2e`): 44, and the portraits in a new game answer a tap. Full suite, preflight and certificate as for 43. **Installed** on the Moto G (ANDROID_QA.md).
 
-**Playtest 44** is from source `a963ac0`: 43 with the editor's tabs standing still and a lighter wait for its pictures. Full suite, preflight and certificate as for 43. **Installed** on the Moto G (ANDROID_QA.md).
+**Playtest 44** is from source `a963ac0`: 43 with the editor's tabs standing still and a lighter wait for its pictures. Full suite, preflight and certificate as for 43. It was on the Moto G before 45.
 
 **Playtest 43** is from source `7fca6c1` (game files as in `d682202`): 42 with the six faults a finger found put right. **Playtest 42** is from `e508d1d` (game files as in `6fd0071`): the creative work of December 10. For both the full suite passed on exactly these files, the preflight passed at all three stages with nothing waived, and the certificate is the permanent one. Both were on the Moto G (ANDROID_QA.md).
 

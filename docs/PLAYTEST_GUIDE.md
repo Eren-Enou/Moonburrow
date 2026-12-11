@@ -15,7 +15,7 @@ Automated runs show that everything is reachable. They cannot show whether it is
 
 ## Building and installing (agent or developer)
 
-Playtest code 44 is installed on the Moto G now (Dec 10); 45 is built. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+Playtest code 45 is installed on the Moto G now (Dec 10), and is the one for the next human session. Fresh is clean; restart Established first. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
 
 ```powershell
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20

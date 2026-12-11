@@ -1,5 +1,9 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 10, night — Playtest 45 on Moto G: the first portraits answer a tap
+
+**Build:** 45 (source `26d4024`, SHA-256 `cd57ae5e…17598d`), same-key update over 44, **installed now**; main save byte-equal, QA app unchanged. In a new game a tap on the Celestial portrait chose it, and it hangs at home: **Pass.** Established opens as it was left, 262 MiB. No errors in the log. Fresh was restarted afterwards and opens on the first scene; Established still holds test data. Automated taps by Claude, not human acceptance.
+
 ## December 10, night — Playtest 44 on Moto G: the two editor corrections
 
 **Build:** 44 (source `a963ac0`, SHA-256 `879c55de…820963`), same-key update over 43, **installed now**; main save byte-equal, QA app unchanged. Captures: `.tools/android-playtest/44` (ignored). Automated taps and screenshots by Claude, not human acceptance.
