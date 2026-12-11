@@ -334,7 +334,8 @@ func restart(path: String, button: Button) -> void:
 	var removed := clear_profile(path.get_file(), "user://")
 	print("PLAYTEST_RESTART ", path.get_file(), " ", removed.size())
 	if is_inside_tree() and get_tree().current_scene != null:
-		get_tree().reload_current_scene()
+		# Once the tap is over: the button being pressed goes with the scene.
+		get_tree().reload_current_scene.call_deferred()
 
 # Removes one profile's save and its sidecars (.bak, .tmp, .vN-original,
 # .damaged-*), which all start with "<file>."; nothing else in the folder.

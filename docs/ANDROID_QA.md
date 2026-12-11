@@ -2,7 +2,9 @@
 
 ## December 10, night — Playtest 45 on Moto G: the first portraits answer a tap
 
-**Build:** 45 (source `26d4024`, SHA-256 `cd57ae5e…17598d`), same-key update over 44, **installed now**; main save byte-equal, QA app unchanged. In a new game a tap on the Celestial portrait chose it, and it hangs at home: **Pass.** Established opens as it was left, 262 MiB. No errors in the log. Fresh was restarted afterwards and opens on the first scene; Established still holds test data. Automated taps by Claude, not human acceptance.
+**Build:** 45 (source `26d4024`, SHA-256 `cd57ae5e…17598d`), same-key update over 44, **installed now**; main save byte-equal, QA app unchanged. In a new game a tap on the Celestial portrait chose it, and it hangs at home: **Pass.** Established opens as it was left, 262 MiB. No errors in the log. Fresh was restarted afterwards and opens on the first scene.
+
+Established was then restarted too, with the developer's yes, and opened once: eight friends, 16 Moon Dust, no Keepers, three tales and the ideas below the room. It was restarted again, so **both sanctuaries are clean for a person.** One engine line in the log (`can_process`, not inside the tree) comes from the chooser's own Restart button, not the game; mended for the next build. Automated taps by Claude, not human acceptance.
 
 ## December 10, night — Playtest 44 on Moto G: the two editor corrections
 

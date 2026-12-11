@@ -15,8 +15,8 @@
 **Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
 
 **Still to do on the phone** (playtest app only)
-1. Before a person plays: the developer restarts Established from the chooser. Fresh is clean.
-2. Memory again with the painted art (44: editor 282 to 296, Surprise me 320 MiB).
+Both sanctuaries are clean for a person (ANDROID_QA.md).
+1. Memory again with the painted art (44: editor 282 to 296, Surprise me 320 MiB).
 Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
 
 ## Gameplay polish finished on the desktop; Playtest 41 waits for the phone — December 10, 2026
