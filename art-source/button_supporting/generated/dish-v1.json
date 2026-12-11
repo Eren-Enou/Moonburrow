@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: illustration-story. Asset type: reusable isolated painted game prop for Moonburrow's intimate tea table. Image1 is a STYLE and CAMERA reference only, do not reproduce its room or table. Create ONE empty, modest, well-loved ivory porcelain sharing plate, no food, no cup, no saucer well, no utensils. Richly textured delicate gouache brushwork, fine dark plum-brown painted contour, handmade slightly uneven shallow dish, thin worn champagne-gold rim, restrained tiny aged glaze marks; not glossy photorealism or vector art. Match the plate perspective of the reference: elevated three-quarter view about30degrees above the tabletop, horizontal ellipse approximately twice as wide as high, entire object visible. Quiet collected china complementing floral, mismatched and celestial sets; no busy decoration. Cream, warm ivory, champagne and subtle lavender-brown shading, no orange-dominant light. Soft cool moonlight with gentle ivory highlights. Center the single wide plate with ample transparent margins. Genuine transparent background; no ground, room, cloth, checkerboard, colored background or cast shadow outside the plate. No writing, lettering, logo, watermark or extra objects. This is new painted source art, not a composite of the reference.",
+  "reference_images": [
+    "docs/art-review/button-table/default-composition.png"
+  ],
+  "transparent_background": true,
+  "status": "initial study; assess quieter rim before pilot",
+  "model_and_seed": "not exposed",
+  "source_sha256": "8ba3b4b598cc368534c6d9925cb2a3c2fb9a836948141db33925e7bce1c03b63",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 679117,
+  "origin_filename": "exec-32aea5d3-7c78-4df4-af2f-5e963d2bbd80.png"
+}

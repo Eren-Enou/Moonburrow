@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Image1 is the EDIT TARGET: the empty shallow ivory sharing plate, already at the correct low elevated three-quarter camera. Preserve its silhouette, viewpoint, worn plain champagne rim, painted gouache surface and transparent surround. Image2 is ONLY the established Clover Biscuit identity reference. Add two small handmade biscuits lying FLAT INSIDE THE PLATE'S WELL, touching and slightly overlapping, suitable for two friends to share. Repaint them genuinely in the plate's perspective: circular top faces must be strongly FORESHORTENED HORIZONTAL ELLIPSES, approximately1.8\u00e2\u20ac\u201c2times wider than high, with a thin baked side edge. They lie parallel to the dish, not upright, not near-circular front views. Give each scalloped golden shortbread edges, delicate porous crumb and small cracks, the established green clover and ivory crescent icing. Decorations obey the same foreshortening. Keep most of the quiet ivory rim visible; food fits inside, no separate items floating outside the plate. Match rich textured storybook gouache and fine dark plum-brown contours, not photographic/vector. Gentle neutral ivory/cool illumination, natural warm baked color only. Genuine transparent background, no table, no cloth, no brown halo or ground shadow outside the plate, no writing, extra props or new ingredients. This must be newly painted perspective, not a stretched version of the icon.",
+  "reference_images": [
+    "art-source/button_supporting/generated/dish-v2.png",
+    "assets/offerings/clover_biscuit-painted-v1.png"
+  ],
+  "transparent_background": true,
+  "status": "plated pilot candidate; genuinely repainted perspective",
+  "model_and_seed": "not exposed",
+  "source_sha256": "397d877e660257461d7ff600d4d36c91ad4c3e9b324f0a0aa92815848af930e2",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 676623,
+  "origin_filename": "exec-5437dbcd-b59c-4623-9fcd-d493ccb277bb.png"
+}

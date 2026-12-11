@@ -1,0 +1,76 @@
+{
+  "read_only_application_revision": "563eb3907d8c36a20c7aef47e9caec613034d413",
+  "recipes": [
+    {
+      "id": "clover_biscuit",
+      "name": "Clover Biscuit",
+      "requirements": {
+        "botanical_2": 1
+      },
+      "unlock": 0,
+      "description": "A warm crumb and a welcome.",
+      "category": "Treat",
+      "art": "res://assets/offerings/clover_biscuit-painted-v1.png",
+      "ingredient_names": {
+        "Moonleaf": 1
+      },
+      "source_art_sha256": "9614b4dac1b52e273270b6372fe62a1ed877b4edf0a68e6287d61a738a95bb4a",
+      "local_art_matches_current_game": true
+    },
+    {
+      "id": "dreamcap_tea",
+      "name": "Dreamcap Tea",
+      "requirements": {
+        "fungal_2": 1,
+        "botanical_1": 1
+      },
+      "unlock": 1,
+      "description": "A woodland brew that smells of rain.",
+      "category": "Treat",
+      "art": "res://assets/offerings/dreamcap_tea-painted-v1.png",
+      "ingredient_names": {
+        "Duskmushroom": 1,
+        "Moonleaf Sprout": 1
+      },
+      "source_art_sha256": "4912001de7819bea1eaefb94932b601192791fdc514f395007bedda687999c76",
+      "local_art_matches_current_game": true
+    },
+    {
+      "id": "midnight_macaron",
+      "name": "Midnight Macaron",
+      "requirements": {
+        "botanical_3": 1,
+        "fungal_2": 1
+      },
+      "unlock": 2,
+      "description": "Sweet mischief under a lavender shell.",
+      "category": "Treat",
+      "art": "res://assets/offerings/midnight_macaron-painted-v1.png",
+      "ingredient_names": {
+        "Silverleaf": 1,
+        "Duskmushroom": 1
+      },
+      "source_art_sha256": "58ae88ad3dac5b48f912bc6b8c146025405bf1a228c75c215edbe341939759c1",
+      "local_art_matches_current_game": true
+    },
+    {
+      "id": "ember_truffle",
+      "name": "Ember Truffle",
+      "requirements": {
+        "fungal_2": 1,
+        "mineral_2": 1
+      },
+      "unlock": 1,
+      "description": "A little warmth for a sleepy visitor.",
+      "category": "Treat",
+      "art": "res://assets/offerings/ember_truffle-painted-v1.png",
+      "ingredient_names": {
+        "Duskmushroom": 1,
+        "Crystal Shard": 1
+      },
+      "source_art_sha256": "fad7ec75488661826c8f3d911e1e1953709864839d68ab6a74a699afbfe44d7f",
+      "local_art_matches_current_game": true
+    }
+  ],
+  "rule": "No changes to IDs, ingredients, unlocks or quantity consumption."
+}

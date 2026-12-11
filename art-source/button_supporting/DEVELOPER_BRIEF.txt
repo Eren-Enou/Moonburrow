@@ -1,0 +1,476 @@
+# Moonburrow — Button Supporting Artwork Production
+## A Place at the Table — Phase II
+
+### 1. Objective
+
+Develop the remaining supporting artwork for Button's Familiar Tale, **A Place at the Table**, building upon the completed modular tabletop collection.
+
+The primary objective is to visually connect the player's recipe selection and preparation to the final personalized gathering.
+
+The secondary objective is to develop additional narrative illustrations that communicate Button's personality through ordinary belongings, hospitality and domestic creativity.
+
+This is a continuation of the existing artwork, not a redesign of the tale or tabletop system.
+
+### 2. Starting point
+
+Work within the dedicated Moonburrow-Art worktree and the existing branch:
+
+`art/button-table-technical`
+
+The previously reviewed technical delivery is checkpoint:
+
+`86d16438805581b8afcb115ad69a1e86aa2dcb68`
+
+Verify the current branch state before beginning.
+
+Review the existing documentation:
+
+- `docs/art-review/button-table/REPORT.md`
+- `docs/art-review/button-table/CLAUDE_HANDOFF.md`
+- `docs/art-review/button-table/asset-manifest.json`
+- `docs/tales/kits/button_table.json`
+- The approved Button narrative and archived reference materials.
+- The established coordinate system and extraction recipes.
+- Existing ingredient, offering and prepared-treat artwork.
+
+Preserve the ten existing tabletop production candidates and all fourteen original source paintings.
+
+Do not modify the Atelier, gameplay implementation, player saves, signing configuration or Android device.
+
+### 3. Artistic direction
+
+Maintain Moonburrow's established **Enchanted Gothic Storybook** aesthetic.
+
+The artwork should feature:
+
+- Richly textured gouache-like rendering.
+- Visible but delicate painterly brushwork.
+- Convincing material textures.
+- Soft atmospheric illumination.
+- Sophisticated and restrained colors.
+- Charming handmade objects.
+- Subtle evidence of loving use and maintenance.
+- Consistency with the existing sanctuary architecture and Button's belongings.
+
+Button is the little curator of ordinary pleasures.
+
+The artwork should communicate hospitality, companionship, domestic warmth and enjoyment of small occasions.
+
+Avoid making Button's belongings excessively pristine, professionally coordinated or extravagantly decorated.
+
+Daelyn's least favorite color is orange. Favor warm ivory, champagne gold, dusty rose, lavender, plum, midnight blue and moss green.
+
+Natural warm colors in baked food are acceptable, but avoid orange-dominant lighting and decoration.
+
+---
+
+# Phase A — Shared treat illustrations
+
+## 4. Narrative purpose
+
+During Act II, the Keeper and Button select and prepare something to share.
+
+During Act III, the player arranges the table.
+
+During Act IV, the prepared treat is brought to the gathering.
+
+The selected treat should eventually appear within the personalized tabletop composition and remain part of the saved memory.
+
+The artwork should visually reward the earlier recipe choice without requiring an additional customization activity.
+
+Confirm the exact recipe descriptions and established appearances from the current game data before developing the illustrations.
+
+Do not invent ingredients or change the approved recipes.
+
+## 5. Required artwork
+
+Produce four interchangeable tabletop treat layers.
+
+### BTN-T01 — Clover Biscuit
+
+Proposed filename:
+
+`treat_clover_biscuit.png`
+
+Artistic direction:
+
+- Small, handmade biscuits with recognizable clover-inspired shapes where consistent with the existing item design.
+- Delicate baked texture.
+- Slightly irregular edges.
+- An inviting presentation suitable for sharing.
+- A restrained serving arrangement.
+
+The biscuits should look lovingly prepared rather than commercially manufactured.
+
+### BTN-T02 — Dreamcap Tea
+
+Proposed filename:
+
+`treat_dreamcap_tea.png`
+
+Artistic direction:
+
+- Preserve the established visual identity of Dreamcap Tea.
+- Communicate its delicate magical or botanical qualities through restrained details.
+- Avoid dramatic potion effects or excessive steam.
+- Ensure the illustration makes narrative and physical sense alongside the existing teapot and two cups.
+
+This particular recipe requires an initial design review because the existing tea sets already include drinking vessels and a teapot.
+
+Determine whether the best treatment is an additional small serving vessel, a botanical accompaniment, a tea-fill overlay or another representation supported by the existing narrative.
+
+Do not introduce redundant tableware merely to force this option into the same structure as the other treats.
+
+Document the proposed solution before finalizing it.
+
+### BTN-T03 — Ember Truffle
+
+Proposed filename:
+
+`treat_ember_truffle.png`
+
+Artistic direction:
+
+- Rich, small handcrafted confectionery.
+- Preserve its established shape and magical identity.
+- Subtle internal warmth or ember-like details where supported by the original artwork.
+- Sophisticated cocoa, plum and warm champagne tones.
+- A restrained presentation suitable for a quiet tea gathering.
+
+Avoid intense fiery effects or bright orange magical illumination.
+
+### BTN-T04 — Midnight Macaron
+
+Proposed filename:
+
+`treat_midnight_macaron.png`
+
+Artistic direction:
+
+- Delicate, handmade macarons.
+- Midnight, amethyst or other colors consistent with the existing item illustration.
+- Convincing pastry texture, filling and subtle surface imperfections.
+- Restrained celestial decoration if supported by the established design.
+- A charming presentation without excessive luxury.
+
+Maintain readability against all three tablecloths.
+
+## 6. Shared serving arrangement
+
+Where appropriate, develop a consistent serving dish independent of the selected tea set.
+
+The dish should:
+
+- Feel like a collected piece of Button's china.
+- Complement all three porcelain collections.
+- Remain readable on rose velvet, moss linen and midnight blue.
+- Have a recognizable but understated design.
+- Preserve sufficient room around both existing place settings.
+
+Avoid creating a separate serving dish variant for every porcelain collection unless a genuine visual problem requires it.
+
+The objective is four additional treat layers, not twelve or more unnecessary variants.
+
+Dreamcap Tea may require a different approach depending on its established narrative and visual presentation.
+
+## 7. Technical specifications
+
+Use the existing tabletop production coordinate system.
+
+- Canvas: 1280 × 800 pixels.
+- Aspect ratio: 16:10.
+- Format: PNG.
+- Color: RGBA8, sRGB.
+- Alpha: Straight alpha.
+- Full-frame top-left registration.
+- Genuine transparency outside the illustrated objects and their localized shadows.
+- Lossless import settings consistent with the existing tabletop package.
+- Proposed layer order: 25.
+
+The existing reserved shared-treat region is approximately:
+
+- Center: `(670, 480)`
+- Horizontal radius: `60`
+- Vertical radius: `32`
+
+Treat this region as the established spatial constraint, not necessarily a requirement for every visible object to have precisely the same silhouette.
+
+Verify actual clearances against the current registered artwork.
+
+The treats must not:
+
+- Obstruct either place setting.
+- Overlap the centerpiece unnaturally.
+- Obstruct Button's cushion.
+- Extend beyond the table.
+- Appear to float.
+- Require changes to the existing table geometry.
+- Contain embedded tablecloth colors or background fragments.
+
+Maintain separate editable source pigment and contact-shadow components where appropriate.
+
+Do not permanently bake the treats into the existing base, cloth, tea or centerpiece assets.
+
+Do not implement the runtime layer in Claude's application checkout.
+
+## 8. Treat artwork review
+
+Before preparing the full collection, establish one successful treat composition as the visual and technical standard.
+
+Provide:
+
+- Existing item artwork beside the proposed tabletop adaptation.
+- Isolated treat illustration.
+- Transparent-edge inspection.
+- Default rose velvet composition.
+- Moss linen composition.
+- Midnight blue composition.
+- Representative mobile-size previews.
+
+Once the treatment is established, produce the remaining three options.
+
+Do not compromise the established painted aesthetic merely to simplify technical extraction.
+
+If genuinely new perspective artwork is required and cannot be produced faithfully using available art-generation capabilities, prepare a detailed generation brief and identify it as an outstanding source requirement.
+
+Do not disguise a stretched, rotated or heavily distorted existing icon as newly painted artwork.
+
+---
+
+# Phase B — Button's recipe page
+
+## 9. BTN-S01 — A Little Something
+
+Develop an exploratory standalone narrative illustration of Button's personal recipe page.
+
+This artwork would potentially appear during Act II.
+
+It should communicate that Button enjoys collecting and preparing little things for friends.
+
+### Visual direction
+
+An aged, well-used recipe page resting naturally on a wooden surface or within a small open recipe book.
+
+Possible elements include:
+
+- Softly curled parchment corners.
+- Delicate flour marks.
+- A small floury rabbit paw print.
+- Botanical ingredient sketches.
+- Illustrations of measuring spoons.
+- Subtle handwritten ornamental marks.
+- A ribbon or stitched binding.
+- Evidence of repeated use.
+
+The page should feel cared for and personal.
+
+Avoid making it look like an ancient magical prophecy, formal spellbook or generic medieval manuscript.
+
+### Text requirements
+
+Do not generate fake English writing.
+
+Do not invent a functional fantasy alphabet.
+
+If readable recipe names, ingredients or instructions are necessary, reserve suitable negative space for Claude to render genuine game text.
+
+Decorative sketches and restrained archaic marks are acceptable.
+
+### Production requirements
+
+First determine how this illustration would fit the current Act II interface.
+
+Provide a composition concept and proposed dimensions.
+
+Do not assume it requires the same 1280 × 800 dimensions as the tabletop.
+
+Do not modify the crafting interface to accommodate the artwork.
+
+---
+
+# Phase C — Button's cupboard
+
+## 10. BTN-S02 — Making Things Lovely
+
+Develop an exploratory illustration of Button's collection of ordinary treasures.
+
+The cupboard should represent the source of the cloths, porcelain and centerpieces used in the tabletop customization activity.
+
+### Visual direction
+
+A small, old wooden cupboard with gently worn edges, handmade construction and subtle Gothic decorative details.
+
+It may contain:
+
+- Folded rose velvet.
+- Folded moss linen.
+- Folded midnight-blue fabric.
+- Carefully arranged cups and saucers.
+- A collected blue cup.
+- Mismatched porcelain.
+- Little brass objects.
+- Folded napkins.
+- Small buttons and ribbons.
+- A modest collection of objects Button considers special.
+
+The cupboard should feel organized according to personal affection rather than retail presentation.
+
+Some objects may be slightly mismatched or imperfect, but everything should feel lovingly maintained.
+
+### Architectural continuity
+
+Preserve the existing sanctuary's:
+
+- Deep plum-brown wood.
+- Gothic architectural language.
+- Soft moonlit atmosphere.
+- Restrained brass details.
+- Painted material textures.
+- Warm ivory and champagne-gold illumination.
+
+Avoid creating an unrelated cottage kitchen or elaborate apothecary.
+
+### Gameplay considerations
+
+Determine whether the cupboard illustration could function as:
+
+- A standalone narrative illustration.
+- A transitional image preceding the tabletop customization.
+- A journal illustration.
+- A future decorative discovery.
+
+These are possibilities, not approved implementation changes.
+
+Do not create additional inventory mechanics, cupboard hotspots or customization systems.
+
+The cupboard is supporting narrative artwork, not a new gameplay feature.
+
+---
+
+# Phase D — Compatibility and validation
+
+## 11. Preserve the existing tabletop
+
+Do not reopen or redesign the ten existing tabletop candidates.
+
+The supporting artwork must adapt to them.
+
+Verify the original asset fingerprints remain unchanged throughout the work.
+
+Preserve the existing coordinate system, registered cloths, tea sets, centerpieces and documented technical evidence.
+
+If the reserved treat area proves insufficient, report the issue with visual evidence rather than silently rearranging the existing artwork.
+
+## 12. Combination testing
+
+The complete tabletop system has 27 existing arrangements.
+
+Four treat choices would create 108 possible completed gatherings.
+
+Where technically practical, render all 108 combinations using the actual registered assets.
+
+Do not handpick only attractive arrangements.
+
+Generate compact contact sheets that allow meaningful review of:
+
+- Treat placement.
+- Color harmony.
+- Plate and cup clearance.
+- Centerpiece clearance.
+- Visual readability.
+- Serving-dish consistency.
+- Lighting and contact shadows.
+
+Produce representative literal-size previews using the established display targets:
+
+- 1067 × 667.
+- 800 × 500.
+- 533 × 333.
+- 363 × 227.
+
+Full-size rendering and nominal mobile previews are sufficient for this technical-art stage.
+
+Do not claim actual Android acceptance.
+
+## 13. Review deliverables
+
+Provide:
+
+- An updated artwork inventory.
+- Versioned source artwork.
+- Isolated production candidates.
+- Source provenance.
+- Editable pigment and shadow components.
+- Asset dimensions and fingerprints.
+- Combination review sheets.
+- Representative mobile previews.
+- A local HTML review gallery.
+- A concise artistic and technical report.
+- A Claude integration handoff.
+
+Explicitly document any reconstruction, source manipulation, masking approximation or unresolved artistic issue.
+
+Keep rejected experiments separate from the preferred production candidates.
+
+## 14. Claude handoff requirements
+
+The eventual implementation should allow the chosen treat to appear at the appropriate narrative moment and remain visible in the saved gathering memory.
+
+Provide Claude with:
+
+- Proposed filenames.
+- Stable recipe-to-asset mappings.
+- Layer order.
+- Placement and import requirements.
+- Narrative timing requirements.
+- Compatibility considerations.
+- Outstanding implementation decisions.
+
+Do not perform gameplay integration yourself.
+
+The existing recipe identifiers and player progress must remain stable.
+
+Recipe-page and cupboard artwork should remain optional until their placement is agreed with Claude.
+
+## 15. Work boundaries and checkpoints
+
+This work order should proceed in the following order:
+
+1. Inspect and document established recipe artwork and narrative requirements.
+2. Establish the shared-treat visual and spatial standard.
+3. Produce the four tabletop treat candidates.
+4. Validate their compatibility with the existing arrangements.
+5. Prepare the recipe-page composition concept.
+6. Prepare the cupboard composition concept.
+7. Publish the review package and handoff.
+
+Prioritize the shared treats.
+
+The recipe page and cupboard are exploratory secondary artwork and should not consume disproportionate development resources.
+
+If artwork-generation limitations prevent satisfactory completion of an asset, provide a specific generation brief for the narrative art studio and continue with any independent technical work that remains useful.
+
+Do not expand the scope into:
+
+- Atelier artwork.
+- Additional familiar stories.
+- New recipes.
+- New furniture choices.
+- Additional tabletop customization categories.
+- Gameplay implementation.
+- Android deployment.
+- Unrelated refactoring.
+
+Preserve all previous work and commit the new artwork and documentation in clear, logically separated checkpoints.
+
+## Definition of success
+
+Button's gathering becomes more visually personal because the player can see the actual treat they chose and prepared.
+
+The new artwork fits the existing tabletop without compromising its approved composition.
+
+The recipe page and cupboard, where appropriate, offer additional insight into Button's personality without becoming unnecessary gameplay systems.
+
+The final result should make A Place at the Table feel like a small occasion that Button genuinely enjoyed preparing.
+
+Quality, coherence and emotional specificity take priority over the number of newly generated assets.

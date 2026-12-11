@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: illustration-story. New painted game-food source on genuinely transparent background. Image1 is ingredient/item identity reference ONLY: do not copy or rotate the icon. Image2 is the camera/style reference for the tea-table scene ONLY, no room or table pixels in the result. Paint TWO small handmade Clover Biscuits, gently overlapping as a modest shareable portion, sitting flat on an implied tabletop seen from elevated three-quarter about30 degrees above the plane; foreshortened round scalloped biscuits with visible narrow baked side edge. Each has the established moss-green clover emblem and ivory crescent icing, uneven golden shortbread crumb, delicate cracks and crumbs attached to biscuit. Match sophisticated rich gouache texture and fine plum-brown contours, no vector/simple cartoon, no photorealism. Warm baked food acceptable but no orange light or fiery glow. Slight natural handmade differences, no commercial perfect copies. Horizontal low grouping, whole objects visible with roomy transparent margins; no plate, no saucer, no table, no cloth, no cast ground shadow, no separate loose props, text, lettering or watermark. Retain the established dessert identity without inventing recipe ingredients. Need genuinely newly painted perspective, not a flattened icon stretched into an ellipse.",
+  "reference_images": [
+    "assets/offerings/clover_biscuit-painted-v1.png",
+    "docs/art-review/button-table/default-composition.png"
+  ],
+  "transparent_background": true,
+  "status": "rejected: too steep a camera; unwanted brown halo; do not distort into final perspective",
+  "model_and_seed": "not exposed",
+  "source_sha256": "19e7587cf6822c10f29d0dcdb7520c071ce7239e7d64abd4bc939b08321ce9a5",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 867059,
+  "origin_filename": "exec-84d42e18-dcbf-40e4-a6d6-0e9a594dfc6c.png"
+}

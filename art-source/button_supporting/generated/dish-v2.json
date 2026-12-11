@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Edit target: this isolated plate. Change only the painted rim decoration: remove all floral flowers/leaves/vines from the porcelain. Leave a quiet plain ivory porcelain rim and the existing fine worn champagne gold edge. Preserve its exact overall silhouette, ellipse perspective, hand-painted gouache material, small glaze wear, illumination, center, canvas and genuine transparent alpha. No extra objects or symbols. The result should be a modest collected everyday sharing dish, not another coordinated floral dinner plate. Do not change plate geometry, add food, a saucer well, lettering or a background.",
+  "reference_images": [
+    "art-source/button_supporting/generated/dish-v1.png"
+  ],
+  "transparent_background": true,
+  "status": "preferred plain shared dish candidate",
+  "model_and_seed": "not exposed",
+  "source_sha256": "28d0170f0ecb59ba3db6c2aa1873ba77f1c69cc15142e0def0f2fb5ceb78ec9b",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 681481,
+  "origin_filename": "exec-fbb764d1-e9f9-441e-9b74-deb112b467a4.png"
+}

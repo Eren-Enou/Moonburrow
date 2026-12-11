@@ -1,0 +1,36 @@
+{
+  "frame": [
+    1280,
+    800
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "records": [
+    {
+      "recipe": "clover_biscuit",
+      "source": "art-source/button_supporting/generated/biscuit-v2.png",
+      "source_sha256": "397d877e660257461d7ff600d4d36c91ad4c3e9b324f0a0aa92815848af930e2",
+      "output": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "order": 25,
+      "source_crop": [
+        76,
+        67,
+        1697,
+        804
+      ],
+      "uniform_target_size": [
+        112,
+        51
+      ],
+      "position": [
+        614,
+        455
+      ],
+      "method": "native alpha; detached fragment cleanup; crop and uniform scale only, no perspective warp"
+    }
+  ],
+  "dish": "one shared plain-dish design, each plated source edited from dish-v2; exact painted pixels may differ, not advertised as detachable foods",
+  "effects": "painted internal food/dish contact retained; independently reconstructed neutral table contact shadow"
+}

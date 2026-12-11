@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "frame": [
+    1280,
+    800
+  ],
+  "mode": "RGBA",
+  "bbox": [
+    614,
+    455,
+    726,
+    509
+  ],
+  "clearances": [
+    {
+      "part": "tea_wildflower",
+      "pixels": 0
+    },
+    {
+      "part": "tea_mismatched",
+      "pixels": 0
+    },
+    {
+      "part": "tea_celestial",
+      "pixels": 0
+    },
+    {
+      "part": "centre_lantern",
+      "pixels": 0
+    },
+    {
+      "part": "centre_flowers",
+      "pixels": 0
+    },
+    {
+      "part": "centre_fallen_star",
+      "pixels": 0
+    }
+  ],
+  "scope": "Desktop composition and nominal-size pilot; artistic judgement separate from pixel assertions"
+}
