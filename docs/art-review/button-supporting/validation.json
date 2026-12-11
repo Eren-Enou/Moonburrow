@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "checks": 687,
+  "rendered_gatherings": 108,
+  "full_system_expected": 108,
+  "missing": [],
+  "assets": [
+    {
+      "recipe": "clover_biscuit",
+      "file": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 19264,
+      "sha256": "aa66ec9a0de347ecf8a917e129211889c34daee519b2596ab6adb0846c1b4a26",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "recipe": "ember_truffle",
+      "file": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 18907,
+      "sha256": "5c2a7d6ee24be4fb85468651177e61ab404892878afde235fac4a921b97fe139",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "recipe": "midnight_macaron",
+      "file": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 19433,
+      "sha256": "827c28b648837d882fbb6db536365fad13785590c0366ac2429fc3b297784c42",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "id": "button_recipe_page-concept-v1",
+      "file": "assets/tales/button_table_supporting/button_recipe_page-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "bytes": 1786097,
+      "sha256": "bda3e16471c3e1a7844cd5138c698c779245551183041b0870626aa39f75d252",
+      "status": "optional concept; placement pending"
+    },
+    {
+      "id": "button_cupboard-concept-v1",
+      "file": "assets/tales/button_table_supporting/button_cupboard-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "bytes": 1738241,
+      "sha256": "f1058954ed2fdac3f543903b1b5918287854d0259a998a896175689de9057259",
+      "status": "optional concept; placement pending"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_wildflower",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9412,
+      "sha256": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_mismatched",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9412,
+      "sha256": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_celestial",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9930,
+      "sha256": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    }
+  ],
+  "scope": "Source/component/spatial/desktop artifact checks; no Android/human/final-release approval."
+}

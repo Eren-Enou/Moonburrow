@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: illustration-story. Optional narrative concept: Button's little cupboard of ordinary treasures, Moonburrow. Image1 is architectural/palette/brushwork reference ONLY; image2 is porcelain identity reference ONLY, particularly the collected blue cup. Create a new landscape3:2 medium-close painted scene, not the tea-table scene copied. A modest small old handmade deep plum-brown wooden cupboard with gently worn edges and restrained shallow pointed-Gothic-arch details; one door open, slightly mismatched little shelves. Organized by affection, not retail symmetry: carefully folded dusty rose velvet, moss linen and midnight-blue fabric, a few assorted maintained cups and saucers including one beloved blue cup, folded ivory napkins, a little button box with only a few buttons and a stitched ribbon, one small aged-brass lantern and a humble moss-green jug. Keep collection modest, lovingly cared for and a little irregular. No bottles of potions, apothecary inventory, elaborate gold carving, jewels everywhere, fantasy runes, modern kitchen, extravagant furniture or food display. Background softly suggests the sanctuary's dark old wood and muted pointed-window moonlight; cabinet is the focus and fills most of frame, all important shapes visible with safe margins. Rich softly textured Enchanted Gothic Storybook gouache, fine plum contours, convincing worn wood/fabric/glazed china/brass, delicate brushwork. Cool moonlight, warm ivory and champagne accents, restrained colors, no orange-dominant illumination. No characters, text, labels, signage, writing, logos or watermark. Full opaque narrative painting, not an inventory UI or new gameplay system.",
+  "reference_images": [
+    "assets/tales/button_table/table_base.png",
+    "assets/tales/button_table/tea_mismatched.png"
+  ],
+  "transparent_background": false,
+  "status": "optional narrative concept; placement not approved or implemented",
+  "model_and_seed": "not exposed",
+  "source_sha256": "722b7865a7f2660bf31765fe3c0387239badf2e1f0419dd13c7f44011221594d",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 0,
+  "origin_filename": "exec-4725a7e6-6eb8-46a8-b956-a1da5acd8f5c.png"
+}

@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: illustration-story. Optional narrative painting for Moonburrow, Button's A Little Something. Reference1 is STYLE/MATERIAL/ARCHITECTURAL PALETTE only, not a composition to reproduce. Landscape3:2 composition. Close domestic still life on worn deep plum-brown wood: one lovingly maintained old cream recipe sheet with softly curled corners and a little stitched dusty-rose ribbon binding at one side, a few delicate flour smudges and ONE small floury rabbit paw print. Two noticeably different measuring spoons beside it, one modest wooden spoon and one smaller worn brass teaspoon, as an affectionate little visual joke. Small unlabelled pencil-like leaf and spoon sketches near page corners; middle two-thirds of parchment remains calm blank space. NO TEXT AT ALL: no English, handwriting lines, pseudo-writing, runes, numerals, labels, recipe title, ingredient list or functional fantasy alphabet. The story's actual words will be rendered by the game, not painted. Gouache texture, visible delicate brushwork, convincing parchment fibers, old wood and brushed brass, fine plum contours, soft cool moonlight with warm ivory/champagne accents. Quiet hospitality, cared-for personal belongings, a little loving wear; not prophecy, spellbook, medieval manuscript or professional cookbook. No characters or food garnish, no orange lighting, no modern utensils, no inventory/UI. Frame all important objects with safe margins, readable simple silhouettes at small display sizes. Opaque painted still-life background, no lettering or watermark.",
+  "reference_images": [
+    "assets/tales/button_table/table_base.png"
+  ],
+  "transparent_background": false,
+  "status": "optional narrative concept; placement not approved or implemented",
+  "model_and_seed": "not exposed",
+  "source_sha256": "6ec03f62c5c6241cfcc7ba8df1b7503e5089c08f7cf5407d15fac8c338b50ba0",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 0,
+  "origin_filename": "exec-37de60f9-d19d-4eef-b677-e78b7fd5b6a9.png"
+}

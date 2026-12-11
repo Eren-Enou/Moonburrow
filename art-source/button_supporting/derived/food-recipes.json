@@ -29,6 +29,50 @@
         455
       ],
       "method": "native alpha; detached fragment cleanup; crop and uniform scale only, no perspective warp"
+    },
+    {
+      "recipe": "ember_truffle",
+      "source": "art-source/button_supporting/generated/truffle-v1.png",
+      "source_sha256": "f872030786ca6099ce8c27a67cce000bf00d770cc20c350ef0e94717affd23e7",
+      "output": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "order": 25,
+      "source_crop": [
+        76,
+        66,
+        1697,
+        805
+      ],
+      "uniform_target_size": [
+        112,
+        51
+      ],
+      "position": [
+        614,
+        455
+      ],
+      "method": "native alpha; detached fragment cleanup; crop and uniform scale only, no perspective warp"
+    },
+    {
+      "recipe": "midnight_macaron",
+      "source": "art-source/button_supporting/generated/macaron-v1.png",
+      "source_sha256": "578961923415548b6645262fbc4de84d4253ac9993b9d15eead1359cd6fc12b7",
+      "output": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "order": 25,
+      "source_crop": [
+        76,
+        64,
+        1697,
+        805
+      ],
+      "uniform_target_size": [
+        112,
+        51
+      ],
+      "position": [
+        614,
+        455
+      ],
+      "method": "native alpha; detached fragment cleanup; crop and uniform scale only, no perspective warp"
     }
   ],
   "dish": "one shared plain-dish design, each plated source edited from dish-v2; exact painted pixels may differ, not advertised as detachable foods",

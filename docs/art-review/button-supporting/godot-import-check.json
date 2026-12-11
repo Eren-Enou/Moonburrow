@@ -1,0 +1,533 @@
+{
+  "passed": true,
+  "engine": "Godot 4.5.2 standard headless Dummy audio",
+  "isolated_project": true,
+  "textures": [
+    {
+      "file": "assets/tales/button_table/centre_fallen_star.png",
+      "source_sha256": "82304ab36990915bce5cb2200d7eb38da88998866a9cb0d723d8a017794cbc88",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/centre_flowers.png",
+      "source_sha256": "32be2acde13b9520fb5d870d65758c4423b90a3f903406191f1140a20b10a0c8",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/centre_lantern.png",
+      "source_sha256": "bcfe93e28e17f76e09703843fcd8a8920836589de64f78c63176bf44ae9262db",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/cloth_midnight_blue.png",
+      "source_sha256": "be847be32e38fb16e75df9a92f5f01348bd450c0cd6f7fd6851150b53ff2c02c",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/cloth_moss_linen.png",
+      "source_sha256": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/cloth_rose_velvet.png",
+      "source_sha256": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/table_base.png",
+      "source_sha256": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/tea_celestial.png",
+      "source_sha256": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/tea_mismatched.png",
+      "source_sha256": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table/tea_wildflower.png",
+      "source_sha256": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/button_cupboard-concept-v1.png",
+      "source_sha256": "f1058954ed2fdac3f543903b1b5918287854d0259a998a896175689de9057259",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/button_recipe_page-concept-v1.png",
+      "source_sha256": "bda3e16471c3e1a7844cd5138c698c779245551183041b0870626aa39f75d252",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "source_sha256": "aa66ec9a0de347ecf8a917e129211889c34daee519b2596ab6adb0846c1b4a26",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "source_sha256": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "source_sha256": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "source_sha256": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "source_sha256": "5c2a7d6ee24be4fb85468651177e61ab404892878afde235fac4a921b97fe139",
+      "pixels_exact": true
+    },
+    {
+      "file": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "source_sha256": "827c28b648837d882fbb6db536365fad13785590c0366ac2429fc3b297784c42",
+      "pixels_exact": true
+    }
+  ],
+  "composites": [
+    {
+      "id": 1,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 2,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 3,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 4,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 5,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 6,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 7,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 8,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 9,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 10,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 11,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 12,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 13,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 14,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 15,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 16,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 17,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 18,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 19,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 20,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 21,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 22,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 23,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 24,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 25,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 26,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 27,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 28,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 29,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 30,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 31,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 32,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 33,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 34,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 35,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 36,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 37,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 38,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 39,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 40,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 41,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 42,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 43,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 44,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 45,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 46,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 47,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 48,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 49,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 50,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 51,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 52,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 53,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 54,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 55,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 56,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 57,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 58,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 59,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 60,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 61,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 62,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 63,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 64,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 65,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 66,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 67,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 68,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 69,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 70,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 71,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 72,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 73,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 74,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 75,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 76,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 77,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 78,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 79,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 80,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 81,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 82,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 83,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 84,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 85,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 86,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 87,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 88,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 89,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 90,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 91,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 92,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 93,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 94,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 95,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 96,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 97,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 98,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 99,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 100,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 101,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 102,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 103,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 104,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 105,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 106,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 107,
+      "maximum_channel_difference": 2
+    },
+    {
+      "id": 108,
+      "maximum_channel_difference": 2
+    }
+  ],
+  "scope": "Imported texture readback and CPU Image.blend_rect; not GPU/application/Android validation. Source-over rounding tolerance4/255. Import settings lossless, no mipmaps, full resolution, alpha-border fix disabled, straight alpha.",
+  "memory_arithmetic": "One 1280x800 RGBA8 texture = 4096000 bytes; five selected table layers = 20480000 bytes, not a device measurement."
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET: preserve the exact plain worn ivory sharing plate, thin champagne-gold rim, silhouette, perspective, gouache texture, canvas and genuine transparent surround. Image2 identity reference ONLY: Midnight Macaron, lavender/amethyst shells with cream filling, ivory crescent and small gold stars. Paint two small handmade macarons resting naturally inside the dish, slightly offset rather than a commercial perfect row. Match this plate's elevated three-quarter camera with visible foreshortened top shells and textured ruffled feet/filling bands; genuinely repaint in perspective, do not paste or distort icons. Preserve soft lavender/plum pastry, pale lavender cream, ivory crescents and restrained champagne stars; slight shell irregularities and delicate baked surface. No new ingredient garnish, fruit, utensils or extra objects. Rich Enchanted Gothic Storybook gouache, fine plum contours, soft cool/ivory illumination, no orange glow or luxury product photography. Leave the quiet ivory rim visible. No writing or watermark. True transparent background, no table/cloth/background fragments, no ground cast shadow or halo outside the plate.",
+  "reference_images": [
+    "art-source/button_supporting/generated/dish-v2.png",
+    "assets/offerings/midnight_macaron-painted-v1.png"
+  ],
+  "transparent_background": true,
+  "status": "preferred plated source candidate; review at registered size",
+  "model_and_seed": "not exposed",
+  "source_sha256": "578961923415548b6645262fbc4de84d4253ac9993b9d15eead1359cd6fc12b7",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 671536,
+  "origin_filename": "exec-5b8ed4ad-cc94-4c30-a85f-350dca3e76e2.png"
+}

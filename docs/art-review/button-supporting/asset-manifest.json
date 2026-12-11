@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "status": "artistic review candidates; not integrated; no final release approval",
+  "baseline": "86d16438805581b8afcb115ad69a1e86aa2dcb68",
+  "candidate_assets": [
+    {
+      "recipe": "clover_biscuit",
+      "file": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 19264,
+      "sha256": "aa66ec9a0de347ecf8a917e129211889c34daee519b2596ab6adb0846c1b4a26",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "recipe": "ember_truffle",
+      "file": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 18907,
+      "sha256": "5c2a7d6ee24be4fb85468651177e61ab404892878afde235fac4a921b97fe139",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "recipe": "midnight_macaron",
+      "file": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 19433,
+      "sha256": "827c28b648837d882fbb6db536365fad13785590c0366ac2429fc3b297784c42",
+      "bbox": [
+        614,
+        455,
+        726,
+        509
+      ],
+      "order": 25,
+      "status": "development candidate; artistic approval pending"
+    },
+    {
+      "id": "button_recipe_page-concept-v1",
+      "file": "assets/tales/button_table_supporting/button_recipe_page-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "bytes": 1786097,
+      "sha256": "bda3e16471c3e1a7844cd5138c698c779245551183041b0870626aa39f75d252",
+      "status": "optional concept; placement pending"
+    },
+    {
+      "id": "button_cupboard-concept-v1",
+      "file": "assets/tales/button_table_supporting/button_cupboard-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "bytes": 1738241,
+      "sha256": "f1058954ed2fdac3f543903b1b5918287854d0259a998a896175689de9057259",
+      "status": "optional concept; placement pending"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_wildflower",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9412,
+      "sha256": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_mismatched",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9412,
+      "sha256": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    },
+    {
+      "recipe": "dreamcap_tea",
+      "tea": "tea_celestial",
+      "file": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "frame": [
+        1280,
+        800
+      ],
+      "bytes": 9930,
+      "sha256": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a",
+      "order": 25,
+      "status": "approved representation; resulting pixels pending artistic review"
+    }
+  ],
+  "generated_sources": [
+    {
+      "id": "biscuit-v1",
+      "file": "art-source/button_supporting/generated/biscuit-v1.png",
+      "receipt": "art-source/button_supporting/generated/biscuit-v1.json",
+      "sha256": "19e7587cf6822c10f29d0dcdb7520c071ce7239e7d64abd4bc939b08321ce9a5",
+      "status": "rejected: too steep a camera; unwanted brown halo; do not distort into final perspective",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "biscuit-v2",
+      "file": "art-source/button_supporting/generated/biscuit-v2.png",
+      "receipt": "art-source/button_supporting/generated/biscuit-v2.json",
+      "sha256": "397d877e660257461d7ff600d4d36c91ad4c3e9b324f0a0aa92815848af930e2",
+      "status": "plated pilot candidate; genuinely repainted perspective",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "cupboard-v1",
+      "file": "art-source/button_supporting/generated/cupboard-v1.png",
+      "receipt": "art-source/button_supporting/generated/cupboard-v1.json",
+      "sha256": "722b7865a7f2660bf31765fe3c0387239badf2e1f0419dd13c7f44011221594d",
+      "status": "optional narrative concept; placement not approved or implemented",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "dish-v1",
+      "file": "art-source/button_supporting/generated/dish-v1.png",
+      "receipt": "art-source/button_supporting/generated/dish-v1.json",
+      "sha256": "8ba3b4b598cc368534c6d9925cb2a3c2fb9a836948141db33925e7bce1c03b63",
+      "status": "initial study; assess quieter rim before pilot",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "dish-v2",
+      "file": "art-source/button_supporting/generated/dish-v2.png",
+      "receipt": "art-source/button_supporting/generated/dish-v2.json",
+      "sha256": "28d0170f0ecb59ba3db6c2aa1873ba77f1c69cc15142e0def0f2fb5ceb78ec9b",
+      "status": "preferred plain shared dish candidate",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "macaron-v1",
+      "file": "art-source/button_supporting/generated/macaron-v1.png",
+      "receipt": "art-source/button_supporting/generated/macaron-v1.json",
+      "sha256": "578961923415548b6645262fbc4de84d4253ac9993b9d15eead1359cd6fc12b7",
+      "status": "preferred plated source candidate; review at registered size",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "recipe-page-v1",
+      "file": "art-source/button_supporting/generated/recipe-page-v1.png",
+      "receipt": "art-source/button_supporting/generated/recipe-page-v1.json",
+      "sha256": "6ec03f62c5c6241cfcc7ba8df1b7503e5089c08f7cf5407d15fac8c338b50ba0",
+      "status": "optional narrative concept; placement not approved or implemented",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "truffle-v1",
+      "file": "art-source/button_supporting/generated/truffle-v1.png",
+      "receipt": "art-source/button_supporting/generated/truffle-v1.json",
+      "sha256": "f872030786ca6099ce8c27a67cce000bf00d770cc20c350ef0e94717affd23e7",
+      "status": "preferred plated source candidate; review at registered size",
+      "dimensions": [
+        1774,
+        887
+      ]
+    }
+  ],
+  "source_ownership": "New sources generated through built-in image_gen from fictional project art and generated dish references. No private photographs/personal artwork used. No independent third-party license asserted. Existing item art retains project provenance; this pass does not relicense it. Exact prompts, tool metadata, reference names and original output hashes are in receipts; model/seed not exposed.",
+  "renders": 108,
+  "nominal_previews": 48,
+  "production_layer_contract": "1280x800 RGBA8 sRGB straight alpha top-left full-frame order25. Optional narrative concepts1200x800 opaque RGBA. No runtime changes."
+}

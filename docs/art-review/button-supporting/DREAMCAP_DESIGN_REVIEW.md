@@ -1,4 +1,4 @@
-# Dreamcap Tea — initial design proposal, awaiting developer response
+# Dreamcap Tea — existing-cup fill direction approved for development
 
 Current catalog: dreamcap_tea, "A woodland brew that smells of rain", one Duskmushroom(fungal_2) and one Moonleaf Sprout(botanical_1). Existing artwork depicts brewed tea in plum porcelain, a floating leaf, and restrained vapor. It is not a dry-leaf recipe. No ingredients or IDs may change.
 
@@ -10,4 +10,4 @@ Treat-aware composition would select the already chosen tea set's fill fit, neve
 
 Possible technical method after approval: reuse original tea's painted liquid material, not its vessel silhouette. Register material into individually measured mouth masks and document this as source-derived texture adaptation, not a newly painted perspective. Preserve the three existing tea PNGs byte-for-byte. Verify rims, empty-handle gaps, both cups and all27 arrangements. If the local adaptation is not visually faithful, request a painted liquid-material source rather than disguising a warped cup icon.
 
-The developer brief explicitly requires initial design review for this option. No final tea-fill candidate is enabled or claimed approved while the response is pending. Independent food and optional concept work may continue.
+The developer brief explicitly requires initial design review for this option. The developer replied "Approve existing-cup fills (recommended)" during this work session. That satisfies the representation gate and authorizes the three fitted fill variants. It is not final release approval of the resulting pixels. No application behavior is enabled here.

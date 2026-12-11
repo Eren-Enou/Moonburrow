@@ -1,0 +1,2163 @@
+{
+  "rendered": 108,
+  "full_system_expected": 108,
+  "logical_treats_available": [
+    "clover_biscuit",
+    "ember_truffle",
+    "midnight_macaron",
+    "dreamcap_tea"
+  ],
+  "pending": [],
+  "records": [
+    {
+      "id": 1,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/001__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "6b747023a83bf027398623df20aec722806336af6f1305a8f4902ecc6cd89bb4",
+      "file_sha256": "420100b231cfe8e0db21da845721df1636835996bad774ca265e30f7681aaacf",
+      "previews": [
+        {
+          "path": "mobile/1067x667/001__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "a7e116195355057882368b10d9af34185327190475f2c5f2f94d8644c086f255"
+        },
+        {
+          "path": "mobile/800x500/001__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "835593074e41b4859e82cc428f9ddef8aef37fb9fb4e91d1c55afa60c57b41cb"
+        },
+        {
+          "path": "mobile/533x333/001__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "a2484ec1587fc9950b88a192145e8247781ab3235b0f66248a9680bdb21f524c"
+        },
+        {
+          "path": "mobile/363x227/001__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "c9ccec32262fef9c11e3c022c402b5c67536d5ec5830e78a6687c0134a02dec4"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/002__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "cae3332f838c0eb4b8bd24887aadd16dcaa2c3900183101af4638c50492de6d3",
+      "file_sha256": "04625e51a83fa96b80cb4f8bfa225f390609b8f2e5d4ba4b59bf38d2a2796e12",
+      "previews": []
+    },
+    {
+      "id": 3,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/003__clover_biscuit__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "7c0b01fe57a61cfd646ef9d8fa32ca7ac90206426b9b87ed428f83fdf8638720",
+      "file_sha256": "9cdbc124f9444bfae00c36a5e87afc8b053a4cc6eb0b82c3e9ed04ba7aef92c4",
+      "previews": []
+    },
+    {
+      "id": 4,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/004__clover_biscuit__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "fd9e6a4f3d800e09af752a55e8bf6893fcbb913f6bfab111ff6d3d8eb12be5a6",
+      "file_sha256": "2fe403e2c15de4eda889a8e76d7677fb7ff316fb20951165e3eea4dd76bded2b",
+      "previews": []
+    },
+    {
+      "id": 5,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/005__clover_biscuit__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "25f4268c510c0ca900fa575d5239dc0a5dd501dc8e97f9760493d0904fdc110a",
+      "file_sha256": "05139d3a7d6cb220c21447f76e0a374d5aa62629504bc8ee7e65c08f7292dd52",
+      "previews": []
+    },
+    {
+      "id": 6,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/006__clover_biscuit__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "98730fc9574bd5372baf29977709e65e27140609f157ef27a3683dbeb7f7799c",
+      "file_sha256": "0696ee3ee83820dff7ad41a08280d81bfb596b3fc1014dbe4d734e8ad9d27408",
+      "previews": []
+    },
+    {
+      "id": 7,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/007__clover_biscuit__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "eaa9bbca42cad4ed96523844fadaf651990003d047ab679761455bd335bf1dc0",
+      "file_sha256": "3b2f9523d566a6bc697aa3369844f749aacdf798998edcf2c29ed3325a8204ee",
+      "previews": []
+    },
+    {
+      "id": 8,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/008__clover_biscuit__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "27129210ea5cee48e33d8ff1bc5b1bb251753141b8d639c72d636070fc929d00",
+      "file_sha256": "00310314e5cd5168b747ea8691a43f347211e4e84b7cd0dd7c39335b4615a466",
+      "previews": []
+    },
+    {
+      "id": 9,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/009__clover_biscuit__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "10063c062a43a3e657dd008d9ac61cc4b829c296770857949f6347cdc87d58ea",
+      "file_sha256": "8ebf96dcb706b9907d8731f19a43be7409722a471b5c1ebd71edb1cffdcfb080",
+      "previews": []
+    },
+    {
+      "id": 10,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/010__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "52c0789eca1c8c3badac24849dd26996ec079b7443d16201cb3cd68129fb27a5",
+      "file_sha256": "dba4ce3c38aa5ac83472ea839e3a6f3404e38633b845616859119a79404d6ad4",
+      "previews": [
+        {
+          "path": "mobile/1067x667/010__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "2546d3c2928945a09a67b04e0d7dab36c7217f4c25bfb100bbd41c9ef08788b8"
+        },
+        {
+          "path": "mobile/800x500/010__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "1dea68840b65713bb3404d38bd016fec7b9e5fe5f313c80d3ffabff287638680"
+        },
+        {
+          "path": "mobile/533x333/010__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "04835b94d48048243d1eed7362dfa30d1849afe43c991f9dca5efb8ab707874d"
+        },
+        {
+          "path": "mobile/363x227/010__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "ab6923b181048b4cc18542c652a66adca709362e1298061132833fc86cddc4fd"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/011__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "0d7bbf00d8f3b23974bdcd6310d061c0d25de1adb4339a94a384068051778d48",
+      "file_sha256": "59a8bbc24e1caad3608b757bf7d19cf42b4da94268f14e1d6b1725b162b947f9",
+      "previews": []
+    },
+    {
+      "id": 12,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/012__clover_biscuit__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "1be580b120280274fb6ab7bad3bec45f6ccaaa4593174827e1e6534564a96923",
+      "file_sha256": "670e1b29da62ea6c6f15d28b2eddca39595642054805f0dd5d5d429b6e2633d1",
+      "previews": []
+    },
+    {
+      "id": 13,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/013__clover_biscuit__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4784151b1f15f094227a77b71d25a4fa82dfeaa70071cf8e0f63c882b988d9ea",
+      "file_sha256": "503f9059710ff09125e568c8d2f6386e78242b01d53d936eeb003246b659d5db",
+      "previews": []
+    },
+    {
+      "id": 14,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/014__clover_biscuit__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "2d973aca70e18ccd800e8397e6d226d92ef5cd7a989071dab172c888095e98bd",
+      "file_sha256": "4dc0eaf37acf8c9d9c4fe1d23509443f56c0420cd4f0099964688ccd174aa153",
+      "previews": []
+    },
+    {
+      "id": 15,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/015__clover_biscuit__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "965528cca342fd41fde9650effb9f96cda1f8f1479882380af6d78f43b4caf41",
+      "file_sha256": "142e939b60b78ad29eb399e5a62885dda373f21ca85a2600575868520ee1cf1f",
+      "previews": []
+    },
+    {
+      "id": 16,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/016__clover_biscuit__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "934e801b2d5401760370e47950506729eb1a09c59ec007cd9eed9c5b9c875611",
+      "file_sha256": "014252f2960d976da191261d13b080adf8475b31c68263bb42f7e9a37f367eff",
+      "previews": []
+    },
+    {
+      "id": 17,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/017__clover_biscuit__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "bc91e10292ceb30091301d827f6eb04fdd30cdfb95959d67e5dd0fc7701aab9f",
+      "file_sha256": "03ba8fbfd9fad69d55b274251c05cf0e1d4ab914d22885b8c1e77ebf425f6c8a",
+      "previews": []
+    },
+    {
+      "id": 18,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/018__clover_biscuit__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "70008e4c1cb04cb7827f78626ce0a4724158fcdbd828a83d47ce59073fe3dc2d",
+      "file_sha256": "683c80892516e4d9d3c2bd739e7e941c1ab239ee7903f6eb40cf131e6b9dee7e",
+      "previews": []
+    },
+    {
+      "id": 19,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/019__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "228c136355cdfc01e6279ad8b9cdbbbe7e3cd14eb963daf76ac73fc98fb1c3fa",
+      "file_sha256": "863e9b619bada5a90bbe0c2194d17898bdb977157eb220ec23a1cb58e96a2232",
+      "previews": [
+        {
+          "path": "mobile/1067x667/019__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "5011f382d4bdc9b361f39c56fe8fb93c72e23fb5b1a87732ee3c0c024ca74f8f"
+        },
+        {
+          "path": "mobile/800x500/019__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "fef2ec58cee9a0a7985266db4dfc34bade1b4efb70b9b191cd7804a3ca07978a"
+        },
+        {
+          "path": "mobile/533x333/019__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "0d545e5bdef9d897697feb72866fabb53b1241fa2b9adfb06c74a4d5eadcc029"
+        },
+        {
+          "path": "mobile/363x227/019__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "5bcc8754a8a2a0e704d501c760efc708eaa33bca226d46f18c83c987f397a443"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/020__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "6533f4c5f3aa13df686699e3b3f4abcb9d5899db49e0db685ebdda0ddcb15a57",
+      "file_sha256": "2db67f529d03ecbd2bdde9b3dfb72815950dc68e87308d916b36e0272316adaf",
+      "previews": []
+    },
+    {
+      "id": 21,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/021__clover_biscuit__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d08c2d814783fd2b18419b3aea05395e2051532ded75e206d93383e7cdf718f6",
+      "file_sha256": "44adb609c0d9fc1f5ee93335fdcbf9092562d2309f738f2cca0bc77aaa835bca",
+      "previews": []
+    },
+    {
+      "id": 22,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/022__clover_biscuit__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "ce74cb7e18b8b118e5b7680bd71efe3872f83ebc989ea5ef4bf4bf22b672caa4",
+      "file_sha256": "9b0075c3838d057efe613c9f9e5e798748fb22797a85f60f769e2ba53e7f616e",
+      "previews": []
+    },
+    {
+      "id": 23,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/023__clover_biscuit__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "2e552593c36fe08a42fe8f2531abce1e0ff8b80077c9246fda0fde77a83daa24",
+      "file_sha256": "c10fd3630aed4a81ea76ca5adafbd8960a3284f4481a0eb778d7fb8af03d0482",
+      "previews": []
+    },
+    {
+      "id": 24,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/024__clover_biscuit__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4e250aee77571a730b87d69b55e3cc5f9fe580972547aa3994ac26f0428cd6ba",
+      "file_sha256": "1ebd31e563c80118404ef7240ef1a9ef2f6743e505ac6470a6a1ff8db7f10119",
+      "previews": []
+    },
+    {
+      "id": 25,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/025__clover_biscuit__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "57418a0ff472da16e95459c2525f8aca9371d090006bdaa02bb8f430fb6e3de6",
+      "file_sha256": "bbfc17cda40c3fdab01b6031ca7527d399f731eb4ae650fb5626828e3f7c8df7",
+      "previews": []
+    },
+    {
+      "id": 26,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/026__clover_biscuit__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "ec2c2b677f86ebb8bf66b948676f95e39ad6c2f053f1bd3a83fc2e6cd816e830",
+      "file_sha256": "9b90ee4beaf8b8f2f90c658e3d6bc1c3c7349e960e941f5d04764ba3ac1b8003",
+      "previews": []
+    },
+    {
+      "id": 27,
+      "recipe": "clover_biscuit",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_clover_biscuit.png",
+      "path": "combinations/027__clover_biscuit__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "fb77669c79c19ec38322ffd568944b8195056cdefe3ed627ce5dd5b5b3decd30",
+      "file_sha256": "c023acd627c1ceef8c4d09075fb68b83ce5846c66693bc7f64c84a9b391d0bc4",
+      "previews": []
+    },
+    {
+      "id": 28,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/028__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "f9993f6f6d95df96f1ffb04f532847d92249929aa5db5858b869e5ab91c13272",
+      "file_sha256": "03d27069116a37fd0cb9b5cc7c3546f54ac3170bcf06190025c0af3f8212d5d3",
+      "previews": [
+        {
+          "path": "mobile/1067x667/028__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "4447c837d88365c0dfd1162448986a3b74b403b5057c7d1b961c96520e95b64f"
+        },
+        {
+          "path": "mobile/800x500/028__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "4c00324a8cc05f99d5f89197acfaaaff2c29f42fc9ff294bf3e5c463adf70381"
+        },
+        {
+          "path": "mobile/533x333/028__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "e13f3611d3651475d826a28d91f380d8d0e0fba4408cb26eaae11ac8e79000ea"
+        },
+        {
+          "path": "mobile/363x227/028__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "9684678319617ca56b04a22b73b7278ada70cb6f3d62e9e8675a3d0e093b04bd"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/029__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d574bdd5a45506a7fee6debd329d07dafa75dde96747710c65605ef6db915789",
+      "file_sha256": "f264b92be2864f8050c13802f5744904779a77a297b163959d7d32117beff60d",
+      "previews": []
+    },
+    {
+      "id": 30,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/030__ember_truffle__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "1e7bf7e16eb68ed19320b30835f6dec84038aaf71744089d2621d0fbd2c60efc",
+      "file_sha256": "a08caa5c2e8ac29a1d5e5bc731e4b944b13a28468e16a50b7aa0d2ce214fa020",
+      "previews": []
+    },
+    {
+      "id": 31,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/031__ember_truffle__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "2de56156e3e1afe9f99daf3b8bb5d069b70c9d1b430f5756dfccf5bd295b1aa8",
+      "file_sha256": "a5a2bc4a00021032f11577925bbec08e96c3b05290e61df3afb8927cec584725",
+      "previews": []
+    },
+    {
+      "id": 32,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/032__ember_truffle__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "13ad4397efe3100d48873f910cc05a81b7c920e10501b0d1dc4fcf09de4c2801",
+      "file_sha256": "e8b097d288e1fce95a5458d4515388c5a72778f589656c2d34a6ebc61ac55a54",
+      "previews": []
+    },
+    {
+      "id": 33,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/033__ember_truffle__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "fc52e7cc47484f3f72bce9af5d8ecab88426fa9ef833e7f0593243e5e7e6ba02",
+      "file_sha256": "2114426281bb082c113acc20b13a1c29437bc79065c9306f4352acad86355926",
+      "previews": []
+    },
+    {
+      "id": 34,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/034__ember_truffle__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "7fa41d8e25149fc770b637e79d1dd331fa2a290d0107b8f165f39d610593ab54",
+      "file_sha256": "04c62c110f76be4b299f6fd1d949605da1ac9aa61acabb60daddbaf750f951f5",
+      "previews": []
+    },
+    {
+      "id": 35,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/035__ember_truffle__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "dc4941f976cfdfde20ab533ccf9b2dd11f5805d10274ee458ddc6cc42645b72c",
+      "file_sha256": "0a483f77150231e179bd874bcf168518011a10b17992f054cb334d29485a8019",
+      "previews": []
+    },
+    {
+      "id": 36,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/036__ember_truffle__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "a44aaa0b33d902b7a9ecf9f90af44625d58de515deca04893cfb7d5712b6d1e2",
+      "file_sha256": "243bfe2eb69c1a8e6da334da92b05f9329f385249995e7f6821c61fa1ab77b37",
+      "previews": []
+    },
+    {
+      "id": 37,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/037__ember_truffle__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "aeb66f716d95736e42e0a1f3d171cd7b2248fb5c8e110ebd1e03c2dbacfdba54",
+      "file_sha256": "ab04d371e097bf7ad7f7ff82658bfd604e136fecd14e69dfc5dc1f29a160abab",
+      "previews": [
+        {
+          "path": "mobile/1067x667/037__ember_truffle__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "f260237ae9e70a8c6c54f6a59627e3b85c79e97e74e54830aee97e3d37b38304"
+        },
+        {
+          "path": "mobile/800x500/037__ember_truffle__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "ae859f550896212a5a2c365d382952849f770a4b6067789b244a6b04d9e39a0f"
+        },
+        {
+          "path": "mobile/533x333/037__ember_truffle__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "24636cb8b4d356bbf87c5f26c70782a89a923e6116df84e1866f84311ff82320"
+        },
+        {
+          "path": "mobile/363x227/037__ember_truffle__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "a89da983d5935d1db604a4e13c22d9ca2b1b2d12ee851b65bf8c52cc0ab80de3"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/038__ember_truffle__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "79bde94f44ba4a3a638af566539db1b38af4dd704eb5697261c72a9c5c30f724",
+      "file_sha256": "147d958264e6c8e06e85bb1b3c11dc471a642bd9815f801c5d62610e43064ee6",
+      "previews": []
+    },
+    {
+      "id": 39,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/039__ember_truffle__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "be00ed03d74b50731a2e38be8a05d718e2e31282176e5c987575612ae80db11b",
+      "file_sha256": "36fe83e9f2cfc74a46b48e45719e41399cb8b379c9cb9c0bca75f77bb438948d",
+      "previews": []
+    },
+    {
+      "id": 40,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/040__ember_truffle__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "16fec9fae7bb54ae68ea14a894d06db904618836f3d216d2270b18518bd98434",
+      "file_sha256": "3bc7cdf3f2d6d9cc4a1061a38bc99969f783cfb2b6d310fa16afb51a217d97c4",
+      "previews": []
+    },
+    {
+      "id": 41,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/041__ember_truffle__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "3d114239e9cd6208491095bd5305280256521c0ccd898a73735fca58ded1ab29",
+      "file_sha256": "e8370026a15412431732e3cb4757e301af77d5f8605bdb88afb27de739b9af0e",
+      "previews": []
+    },
+    {
+      "id": 42,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/042__ember_truffle__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "55859927b4b5d839c3bf90b94ed2b341d2d0a99c8f2beb7b671e3b4d6ea21540",
+      "file_sha256": "fc0ad6d63dafd13a713ebf3ce0f35c44af3374bcb933992b26100ef3b1cae678",
+      "previews": []
+    },
+    {
+      "id": 43,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/043__ember_truffle__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4b1efd481b702cb2a298da297367ab3167298c6c1f4574d0ffc84ae7445c3313",
+      "file_sha256": "0807129201451aa1b13528412fa432ea33ef27dd7fcd63a3659e2ff3e6f94bf4",
+      "previews": []
+    },
+    {
+      "id": 44,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/044__ember_truffle__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "15e718fb0dd7dd8ffe41b786f720dc51a28fe651a0312a20f90a55f7dd0ac3dd",
+      "file_sha256": "dd8a78f8de9cdea5a6df1ade2ca36013ea0f729d5e92ad3df2bab0f7b211ec74",
+      "previews": []
+    },
+    {
+      "id": 45,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/045__ember_truffle__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "fa370dd54cc89103153218581bd5dfd3d6ec438cf547c0237f3844dea3553fec",
+      "file_sha256": "ca73172198cbce639314865f5084dd437e7b5048e4effa56979d6860fbd3510a",
+      "previews": []
+    },
+    {
+      "id": 46,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/046__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "a80f6be60f1ae3517f9b0c96022ca1e6eca90bbde28360918649bb79482a774b",
+      "file_sha256": "5db24de3559f422066befd10d03b41f61a4e98d9ddcd8421b739920fa1d8e3ad",
+      "previews": [
+        {
+          "path": "mobile/1067x667/046__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "42c7bb5595aa0891b3c248ef366beb87d05d36f97bbc6a1fe8b68e1a9aeb3750"
+        },
+        {
+          "path": "mobile/800x500/046__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "45696b5bf729b7a61533d04179bde87cfaa75aaca8b375b7d08d0ca1b8417e16"
+        },
+        {
+          "path": "mobile/533x333/046__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "e51b3bd9ef54e231aec2a30258a5ec5f212590fec4cc4176f01c2c09a9f572f6"
+        },
+        {
+          "path": "mobile/363x227/046__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "3c0a629ff153d24a23a0f4be7c39b8861276f47d6263bb2f6703f41c8b0d8736"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/047__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "245a305fa3d2e4f76d1e42484aa0cb8cecf17159f8f22a1158712ad658c3f5ad",
+      "file_sha256": "2bd8f53c85d26695800a684800f4f5aa577649f12853d9cf5e45563c33476078",
+      "previews": []
+    },
+    {
+      "id": 48,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/048__ember_truffle__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "36222a694729caa3a4d709efcaabe3b9d3d8e21ab0ea69f98dbc4cfa069ae5b5",
+      "file_sha256": "856636774089df216d21fe65424a51d948ba6456f54e08f474fdbbe7e8a9c341",
+      "previews": []
+    },
+    {
+      "id": 49,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/049__ember_truffle__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "aed43bcf78531b6c0b69c9379f9064a40942521c9b33a69796be0260dcb1fa45",
+      "file_sha256": "8e6069cee48be3a3abae9269e0dc577cac89c8ed146b343791087b422912932c",
+      "previews": []
+    },
+    {
+      "id": 50,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/050__ember_truffle__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "ce8a3e6fba4452e8f1d5c5d14bad65f1f973192cd1923db3d54e20ac9ec78bc1",
+      "file_sha256": "31d81a43422ec383b41d6dc58daf8ace21ed6fe8073076118c8a7c9c4c7c1c6b",
+      "previews": []
+    },
+    {
+      "id": 51,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/051__ember_truffle__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "a7bcb64b90668a19ea7d9cb0e42d8d814001dd9af87fac77b5a9ac69fc4d0c64",
+      "file_sha256": "84e0be431dcf27e145e014b2a7d365a0a8f7cfe8fe468528a4a5c3c6c026df0b",
+      "previews": []
+    },
+    {
+      "id": 52,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/052__ember_truffle__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "75c918590fc14c0d76845f2e5c4e30f9505d784408d2515c54594ab0e7295e9f",
+      "file_sha256": "47b703eaba3836e15825cfcfa400fa7f25f0b993f9939c740d6c7c8c83c4abee",
+      "previews": []
+    },
+    {
+      "id": 53,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/053__ember_truffle__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "b5c06040836cdb0df0f89c9f504ac83eefb70d82163bcccc1ed5d378512c3a2a",
+      "file_sha256": "1a27aaa04692ccd2530f97dfd6892c460db3e64fba90f80ac8b1a00d19ebab2c",
+      "previews": []
+    },
+    {
+      "id": 54,
+      "recipe": "ember_truffle",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_ember_truffle.png",
+      "path": "combinations/054__ember_truffle__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "932e9026d6fa3381a8d95867ae213d6c8c44cdc86ef87ba32e4ff40d92f0c21b",
+      "file_sha256": "f279a1d87fa27994be3b3c3813bb3343a0194b018cb33e10830da75b2be19607",
+      "previews": []
+    },
+    {
+      "id": 55,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/055__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "ca1dc1a836a673a2bcd9629ca79fc9d3731076bf7d924e5bc997fa8a1ac7e35a",
+      "file_sha256": "b2448e1aa035b5c45a1f468fb4f722d6716ff0b6159e408df18d65c52ca72eb6",
+      "previews": [
+        {
+          "path": "mobile/1067x667/055__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "02b799bc83f80ba8dd055ab81de3d9aece4a7a0249f80695fc48261735ff2d76"
+        },
+        {
+          "path": "mobile/800x500/055__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "561c3e446fd478403e8e1a7bb01f4581e377c47f1e87bd11dd7601a62c59b23a"
+        },
+        {
+          "path": "mobile/533x333/055__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "6a3954d642f734633e592a4d1c0f676cd85d781bf0f513b36b342754ec16e644"
+        },
+        {
+          "path": "mobile/363x227/055__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "405e34b4375cf56b9f82368395fe9000406cca9c6f67f7da070bd0ad46039d19"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/056__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "e5509dcca175b9d614d63c2a1f2c140557881c0b1351e85f03cfc27f866c3243",
+      "file_sha256": "53a5bbdd672fd477868ae56930a676336faa2064c35b9e55753591fafdce3c2b",
+      "previews": []
+    },
+    {
+      "id": 57,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/057__midnight_macaron__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "e12ae666c78d3da9702d78acffba86e4a8d943000702c941425aabfe1cddd654",
+      "file_sha256": "2a3bc0b94af5431eb5c313c4f619e7e033132f5a7e210d9584f935c0ffc1bc77",
+      "previews": []
+    },
+    {
+      "id": 58,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/058__midnight_macaron__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "1eec898efe8c01bd416edc8ce30370be527fb00f07f913fe0a2c93315cc4ec48",
+      "file_sha256": "ef8d311034192c3320a9eae86277b970fe0c10f4a352361c45416e70e2fae1b6",
+      "previews": []
+    },
+    {
+      "id": 59,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/059__midnight_macaron__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d2aab6b04b5538863e95101fb6b65fea8b2214af72bab51644ddba38c928b1f3",
+      "file_sha256": "86d6f8a1b6e71eb50dc006c7dffc931e815c14f7296133a3f4a2e76c3976c4ae",
+      "previews": []
+    },
+    {
+      "id": 60,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/060__midnight_macaron__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "76929aee0bc745cc3bbf9c804fe9ec7c08d2afce6e02cf88564fdcbcc3f14634",
+      "file_sha256": "06b1dc01cc7a9b4e69b64ed130b050bb2ad354b6952c49de7afe4a9b8a7432df",
+      "previews": []
+    },
+    {
+      "id": 61,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/061__midnight_macaron__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4515a209cf2f3c89c9e45b0c5bf33ffd80cad37aa8bc255c7c1169b9b268a60d",
+      "file_sha256": "914e259e1fe62ad3374f7a15443f98ffbc5308acd6339a6cccd12630d7f1e629",
+      "previews": []
+    },
+    {
+      "id": 62,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/062__midnight_macaron__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "32b1b8a94c76a4a1ec7d3efbd4b8a96af4ad9df1a8a1c42a812a51f78af3eea2",
+      "file_sha256": "dfb66514d40e6d9b8206bb737ba971aaf69d8f28b2b78a5d33dbf9b8105247ad",
+      "previews": []
+    },
+    {
+      "id": 63,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/063__midnight_macaron__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "67c07641b89e2de9b818f2c1be9505a324ed2553a50751d0f3770eab78858ab0",
+      "file_sha256": "669e1973cad5d16e74af44d11615e78e69a16a8bb68b9bf34f2016923dffeb52",
+      "previews": []
+    },
+    {
+      "id": 64,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/064__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d0c5fbb43219f14ec1810803d842dbd85f4bf781adcc8b1184dc30e9da9d8c13",
+      "file_sha256": "1b40fc338218a7b1c1476f96db9a1372101ac6b08e88ec4e5daaaf2f38bf6871",
+      "previews": [
+        {
+          "path": "mobile/1067x667/064__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "e525ce37eb47fda17ecd6944f186ac97f905462b7971db70f831fba29b381135"
+        },
+        {
+          "path": "mobile/800x500/064__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "b74be1522370e3a5aa1553b886c1c5985f925c1c845d64086560b9fa3abd4dd8"
+        },
+        {
+          "path": "mobile/533x333/064__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "698a37d540bf8c79bb644ef6a374a143150d8ff7e1f4171ff7011e4bb8cffe2f"
+        },
+        {
+          "path": "mobile/363x227/064__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "638967fa095641c126d6b1e499cb3cb2c919036abffe935f01af79aa471bb1cf"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/065__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "260461b2f95fa6d87b2f3c8d7bf062f71e24704da173e06806275b3884a2d7a6",
+      "file_sha256": "8d7a6bb82018ecff15f08aab540227a07a2066d754a234e9df6805ad74b780bc",
+      "previews": []
+    },
+    {
+      "id": 66,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/066__midnight_macaron__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "3f31d49587bcd683b96d9bdc711ca65f85cb224ba8c7f303a116a4d589ed4eaf",
+      "file_sha256": "f4747da51acb129db7ad7adce52322ef8634a830fb85b641777b8da63b5f627f",
+      "previews": []
+    },
+    {
+      "id": 67,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/067__midnight_macaron__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "954e1e5d5a46f1135e77d457135996f372d875661e9ffd949100bc860bdb836d",
+      "file_sha256": "f7d1f0cce26add8deeecf2c994b6264dca0f986801b9c5fc5192a9d5f5c91bb4",
+      "previews": []
+    },
+    {
+      "id": 68,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/068__midnight_macaron__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "91c57247e4dcb91e2e12c2fe533747a0f034e63760eb4bce81f15bc2b836ba9d",
+      "file_sha256": "549bbbaacd209cb8f86d37d40eb73e1ad8b3dbe678a8dba7c1699a11853a1a0f",
+      "previews": []
+    },
+    {
+      "id": 69,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/069__midnight_macaron__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "6ce37471324183478f387cfb430229fd7c2de52204d7da0977e172763971b029",
+      "file_sha256": "2ab1527a622cc686de992ad1d88a4c8ca2df6bd61f696770e0c72a3832958172",
+      "previews": []
+    },
+    {
+      "id": 70,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/070__midnight_macaron__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "c202475b1fec0248e4bde226f755c9818ae72b3748756b3c214764ea8cfe481d",
+      "file_sha256": "9c203b43a3e95d1c6eeeab57fae575ea52604649999dfe81e7ed4ac24da5f47e",
+      "previews": []
+    },
+    {
+      "id": 71,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/071__midnight_macaron__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4cd2adee69462b44e81a73f5f5b4e53cd47247927f07751d92734ae0a3069074",
+      "file_sha256": "0d5d3c1c3794528ac741b1afc5428d0d276d5cd04d472d6ad68b374abd284e3c",
+      "previews": []
+    },
+    {
+      "id": 72,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/072__midnight_macaron__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d34c749bc9b5885f9c322c2cb313cc5ace407ad279848d604323764e3a50894b",
+      "file_sha256": "81d1ee8762bf533e189e4b87b686b246361000a211b3ef6058ba7abb689047b3",
+      "previews": []
+    },
+    {
+      "id": 73,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/073__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "7d918f3e4a24f2196de3a4fe80cfe19eb917ec4fdb39347bd2efb23f128d0960",
+      "file_sha256": "52ba5c442e9cfc1f3c0a9bfba278b119b864837340e6c5bff3a13544d432d251",
+      "previews": [
+        {
+          "path": "mobile/1067x667/073__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "bb0bdd13c07af36d29e794a6df8cbd85e94f67d9c6a81e75d5539ff115ad5a87"
+        },
+        {
+          "path": "mobile/800x500/073__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "c8c8d6f2f86320f3e60407a2dfa74cd23a1b870539e79f89951729f02c990d82"
+        },
+        {
+          "path": "mobile/533x333/073__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "2ab551dbb473568e1e54d38596e2cb22b08a59937fe563687540f922206ff3b1"
+        },
+        {
+          "path": "mobile/363x227/073__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "cfbceae301320bde4fbb9c63b84157ab8e30d16dbcdc576e65462a68d96c49c9"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/074__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "feed102935a4ef28b9d557df1fcc60b78776f3e50c2c9dba84c490eb207c6d72",
+      "file_sha256": "676fe1dfc61be3450bc6122e021522e3fcc4cc49bf1b7f5e4a1006906763e360",
+      "previews": []
+    },
+    {
+      "id": 75,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/075__midnight_macaron__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "cabfb067b02d369db7664a55683c8c30ee3575595569198129b50ce69288a721",
+      "file_sha256": "60c36fc258a921e9cdc737ee8d26a55a69ea60ec73cbce679184b93f710a7c50",
+      "previews": []
+    },
+    {
+      "id": 76,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/076__midnight_macaron__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "5378259067546e7241fb0021daecb4109b4de4bee88a8a0929eddfee9e038021",
+      "file_sha256": "97bb163920706dfdfdf91c6b19b997bc96c25b0306e34f26fa006aa22a913595",
+      "previews": []
+    },
+    {
+      "id": 77,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/077__midnight_macaron__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "209dc4a1810a4d97b6e1ccf472974803f4026d8fbf1ba3974c9689de22593435",
+      "file_sha256": "8f3078e11444ddd40b941f8d136e459d05295caef4abe7e67fd0e2d6d839c0ba",
+      "previews": []
+    },
+    {
+      "id": 78,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/078__midnight_macaron__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "1c6aeac56fbd0b4157754a3f74c766f2b393afa4cc746cba0385290ebacb289c",
+      "file_sha256": "35c1247744313a9d666ec6b656cad096de9562b09d9ba185e5dbda584429cdea",
+      "previews": []
+    },
+    {
+      "id": 79,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/079__midnight_macaron__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "500b3f0073560e553cbceec732c4c5f62bf92caf87f176d1abe9ab79f8d9ae07",
+      "file_sha256": "af80a0ce9809776f5ca9bbc4dc99ce1bae4127d3464529c29ffe2cebf2e60702",
+      "previews": []
+    },
+    {
+      "id": 80,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/080__midnight_macaron__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "083024d5b7c52c6e61e96f77da94bc508b876e813f71fea5b865a07d1bbe8328",
+      "file_sha256": "7ea87dfed15c3fc85674e56d9a569e0377814f71ea98d18ac656eb10f477ea7c",
+      "previews": []
+    },
+    {
+      "id": 81,
+      "recipe": "midnight_macaron",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_midnight_macaron.png",
+      "path": "combinations/081__midnight_macaron__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d459c7aaf08fc3aaca7c0909c815e4c8e8294669fa461943017113eaa19d32d3",
+      "file_sha256": "2d911070d5d37d58d352820874a247273d1aa78049a1bbe722a0aa5363868f33",
+      "previews": []
+    },
+    {
+      "id": 82,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/082__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "b3e4b59e437e346512f1ed1885470d0240f73932ad6891ddbf2342475675ab25",
+      "file_sha256": "364551f680c1388025331286fe82ea70ff7c9ea4b37272111b3986b0db0fc248",
+      "previews": [
+        {
+          "path": "mobile/1067x667/082__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "17719abea5c37f0554dc47d4b33cf0d793b3e0dd76973d0d54eb288b65f4efe1"
+        },
+        {
+          "path": "mobile/800x500/082__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "f4441c423626a2d56062d1b080e9d43327b9e865bec6027dcdb5eaf3cd6b47f6"
+        },
+        {
+          "path": "mobile/533x333/082__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "290e9772c013da919029be142903e8132dbbb2ecd4a83e52bf3d72332e69e8db"
+        },
+        {
+          "path": "mobile/363x227/082__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "efe5bcc58d8687227f7214874323e4ac96ae827904ce324b191aa309f512cad3"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/083__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "15f443e3b6b3835392e416e2348249cc1a3d4f7cde0168a8ec7a50ecd19ba99d",
+      "file_sha256": "ed3fd880d720944ee1d2340e6b544a250f86c897b1d8f202def10edd43455560",
+      "previews": []
+    },
+    {
+      "id": 84,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/084__dreamcap_tea__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "15631b5f42faadec4fbd7221670cb2020cdbec2e164cd441f46f6af8a041fb7d",
+      "file_sha256": "77365dc2fd9d6d5e2d12a370684233f72182ee37876b811b9624f33764672a70",
+      "previews": []
+    },
+    {
+      "id": 85,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/085__dreamcap_tea__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d2296e119968ef514a5cf81d2a794233f867c77483831b4b7dee08e3aa6bc277",
+      "file_sha256": "42584e3e62c46d40770a23c34d92bfcf1428907503150111cafdc31dd3ef2bdf",
+      "previews": []
+    },
+    {
+      "id": 86,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/086__dreamcap_tea__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "1df3bc08f53eaee1507ec80cba347c6b784c7ee86a8adade8e3fa69ef937e752",
+      "file_sha256": "3387b6de8ddb81471a2699ff9847a8e505483cd5404f998337a5b21f76e7e724",
+      "previews": []
+    },
+    {
+      "id": 87,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/087__dreamcap_tea__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "dddb169f94c1e0f8d4fc665c6fd141ce3648446d82ecbffc61d65053f9782189",
+      "file_sha256": "6f4abe53404d6d59e0eac8976cb2bc29dc21a35fa0c78a4b8e65a3fa7946028d",
+      "previews": []
+    },
+    {
+      "id": 88,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/088__dreamcap_tea__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "5dbc706c9b03696fa1e40a7a88e9d1050a4c6657dd46a22c0bd9a7ceea09b819",
+      "file_sha256": "5db640c9b3fcaf489a4049a826e5b84ddc775c5b55950b563be5b992e2c17e97",
+      "previews": []
+    },
+    {
+      "id": 89,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/089__dreamcap_tea__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "161844a4a9886ddea3ad423f6ea9ab6144d28433f7045bee1d78bb16ce18a79a",
+      "file_sha256": "7db4c42b4804bf046c3034979f2239bdd822b550948f56de5b28d836ece27b83",
+      "previews": []
+    },
+    {
+      "id": 90,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_rose_velvet",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/090__dreamcap_tea__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "d8cb7dfef87cc7a6137e31e2eebb4129fe1116193e7d67f8b148b2b219a7b3f7",
+      "file_sha256": "61a2aeda2b691fed69b7380090f03030275ea5e2682603930ab6c8b301e4e6af",
+      "previews": []
+    },
+    {
+      "id": 91,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/091__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "aaa7550c969f6ac7739adb8054062bfaedb3cee9a16d7af95052593aaae4949a",
+      "file_sha256": "554a36902eb4c7f27d55ce72ad9d9a08da8e52fb33868780905883c49b11026f",
+      "previews": [
+        {
+          "path": "mobile/1067x667/091__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "af319ad489e91b5bc2ea9107365ebbfc103ba569bfe83a6b6bffcbd150bad7a9"
+        },
+        {
+          "path": "mobile/800x500/091__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "1ee598af026480060d5157323906beeafeacd14911f19b0817c43db048cd6c2b"
+        },
+        {
+          "path": "mobile/533x333/091__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "369fd3d68c849eab4131884b407a5a1870dacdc26e44255ffe3ac57107d22d4c"
+        },
+        {
+          "path": "mobile/363x227/091__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "51e2192a9d7613572501935dc679cd7d4d3d54819dc185837a3b510768d83027"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/092__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4be48aba9bf31cc52a5046045a254731a7e0a476bd05781e06379c0e0431a8bb",
+      "file_sha256": "70d95123e0f86bd5ed29dfb9f9cd5a9614a6ad5e1e94c42af383663393146005",
+      "previews": []
+    },
+    {
+      "id": 93,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/093__dreamcap_tea__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "4e790257fe3d9db3f2e101dd3ae15881ea618aa3a223c0d33eab27b79eec0302",
+      "file_sha256": "89f69974b5450f4a7dc6ca91b66622f349e44a7e84e960212fc916b768e637dc",
+      "previews": []
+    },
+    {
+      "id": 94,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/094__dreamcap_tea__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "747cb34a7021b18afef54140e8cfe6b09b82516f8800c747c01defed6d0beedc",
+      "file_sha256": "e17c1975eb00263928d258939ab1eb598fe6de564ddec136c6591b388d399487",
+      "previews": []
+    },
+    {
+      "id": 95,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/095__dreamcap_tea__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "562860547467bf1123d9100dc3e81f5183441e95b1dfa9ecbd894f61755c4e16",
+      "file_sha256": "d14428fd9717dcb4a1714bb490cf0079b1bf3f5deae530f2e18bc5cf02dc7560",
+      "previews": []
+    },
+    {
+      "id": 96,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/096__dreamcap_tea__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "07e04edd611c2ed290c34785866c84fdf16fd7d5b266a6cc3ef1f0175e6634fb",
+      "file_sha256": "de53b4d9c32ccd75c28de3edc3785d15ed45fbd4a08e39227d53e14949af7915",
+      "previews": []
+    },
+    {
+      "id": 97,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/097__dreamcap_tea__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "cd095a8d52301be1213029f2e2799ae8ce98c447e03b5d4727132bff380f8060",
+      "file_sha256": "3a3476a9b12fd69054e7ee74ccee632e64256c2b88d97e72034cc5d54c35b1c9",
+      "previews": []
+    },
+    {
+      "id": 98,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/098__dreamcap_tea__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "48b57f7f29f8584d8b1bc20a23924f72333f007ddd0bbeede5dadc51bc2c2fb4",
+      "file_sha256": "4de459e7af5dd004a09e98f409b93270f302ad6ecb7fd98e34099fee14a85f96",
+      "previews": []
+    },
+    {
+      "id": 99,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_moss_linen",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/099__dreamcap_tea__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "be52072f5dbc7350de413d9cc0d2b1d85d3244ce328a15b84569740bbb8570da",
+      "file_sha256": "41542fa0ea421fba1acc1ff02ea85a712a70aab16428e1ba48d01b6f8284eae1",
+      "previews": []
+    },
+    {
+      "id": 100,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/100__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "e91189115d9e89b174f5131fa6a95a71a45f274e647dda0d3922bb3be15d8689",
+      "file_sha256": "6a6ff41c5e7c3e6465171c3f82839cfec62fc38f710e85c6faa24a2b06b3c7ce",
+      "previews": [
+        {
+          "path": "mobile/1067x667/100__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            1067,
+            667
+          ],
+          "sha256": "10cc87d2fb37fe4c2655bc2137df53bb4fdafec6bcff7a48a06b196a7626153b"
+        },
+        {
+          "path": "mobile/800x500/100__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            800,
+            500
+          ],
+          "sha256": "378b44e03133eb1cae63eb3236f869bc9327fe9c2fe142217a5e9d7d567f2b1c"
+        },
+        {
+          "path": "mobile/533x333/100__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            533,
+            333
+          ],
+          "sha256": "cb11ee8209d5c617cdbae677ffe6a882c12475faf9b3decf77369e131e15093a"
+        },
+        {
+          "path": "mobile/363x227/100__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
+          "frame": [
+            363,
+            227
+          ],
+          "sha256": "8106f9ce80529ac389028a772ae6b8bb619ee7f75ee86b2762ee50928364c78c"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/101__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "65ebfd95b17013affc79fa1cfe3c3bc71baf62d79f88202b27e4593ef1d3e1a3",
+      "file_sha256": "29966f8aaf59c9571183197499d0b608f140b17a9afec5b59afdf7c91f6b33ae",
+      "previews": []
+    },
+    {
+      "id": 102,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_wildflower",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "path": "combinations/102__dreamcap_tea__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "fd4e35fc869cd334ddc5a5dce3382ffd2484cd658d5f32e99ea7f507bc2c1939",
+      "file_sha256": "c6823158bbc0ca8ee5c52af7707c38c204ae9ed2dbcf3e8e615c09e02bec0d99",
+      "previews": []
+    },
+    {
+      "id": 103,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/103__dreamcap_tea__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "ada92f715c3d2613160a5fd89141e72244a005366db3e3722fa8dc8b271a5eab",
+      "file_sha256": "236ac28785b98572b15a678e9a4fcd1e123afedd8a376d3053a1dcad4e9cda31",
+      "previews": []
+    },
+    {
+      "id": 104,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/104__dreamcap_tea__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "caa716eac32279408e5b9be0633c51969bd45c33c52f1ec42d02778f51439439",
+      "file_sha256": "6bb29e3f5a7e11e6f22b9b214d843145f09b0e3e0334ba930a2bf66db6d96e2a",
+      "previews": []
+    },
+    {
+      "id": 105,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_mismatched",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "path": "combinations/105__dreamcap_tea__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "458e0ebe6a8c06efd6ea4456ef226ff72d2eee81abd9eb7949358dd29e50f2bc",
+      "file_sha256": "75f1c3925e0cbf84b4f01ce4f49bed18fc2ea21e6e1e4db627673d01ea9f2f2f",
+      "previews": []
+    },
+    {
+      "id": 106,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_lantern",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/106__dreamcap_tea__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "333419242f637089aec93e712706e8725567c5a703d0c3f5a5c2d15938d89596",
+      "file_sha256": "86a8b116ed41d754d331cb73a35501257177d070853ed96ee4f75f023337e483",
+      "previews": []
+    },
+    {
+      "id": 107,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_flowers",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/107__dreamcap_tea__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "33cf79cd042f388b38675565cbb1f82e59056716f50801ca663c1d3076fd66ed",
+      "file_sha256": "613a1ed4197778c37c05a081de45df396fc8dc10dda39a74d139d251a505e9fd",
+      "previews": []
+    },
+    {
+      "id": 108,
+      "recipe": "dreamcap_tea",
+      "cloth": "cloth_midnight_blue",
+      "tea": "tea_celestial",
+      "centre": "centre_fallen_star",
+      "treat_asset": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "path": "combinations/108__dreamcap_tea__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
+      "frame": [
+        1280,
+        800
+      ],
+      "RGBA_sha256": "49d92cd3027590b0f1fc301d73bc837a8ce2488ae0991d5e51ceaaacec95dab2",
+      "file_sha256": "a88cdd6bffcaa4c3444145eddfc23408ef996062e75b329967c3e90641846b99",
+      "previews": []
+    }
+  ],
+  "sheets": {
+    "clover_biscuit/cloth_rose_velvet": "sheet-clover_biscuit-cloth_rose_velvet.jpg",
+    "clover_biscuit/cloth_moss_linen": "sheet-clover_biscuit-cloth_moss_linen.jpg",
+    "clover_biscuit/cloth_midnight_blue": "sheet-clover_biscuit-cloth_midnight_blue.jpg",
+    "ember_truffle/cloth_rose_velvet": "sheet-ember_truffle-cloth_rose_velvet.jpg",
+    "ember_truffle/cloth_moss_linen": "sheet-ember_truffle-cloth_moss_linen.jpg",
+    "ember_truffle/cloth_midnight_blue": "sheet-ember_truffle-cloth_midnight_blue.jpg",
+    "midnight_macaron/cloth_rose_velvet": "sheet-midnight_macaron-cloth_rose_velvet.jpg",
+    "midnight_macaron/cloth_moss_linen": "sheet-midnight_macaron-cloth_moss_linen.jpg",
+    "midnight_macaron/cloth_midnight_blue": "sheet-midnight_macaron-cloth_midnight_blue.jpg",
+    "dreamcap_tea/cloth_rose_velvet": "sheet-dreamcap_tea-cloth_rose_velvet.jpg",
+    "dreamcap_tea/cloth_moss_linen": "sheet-dreamcap_tea-cloth_moss_linen.jpg",
+    "dreamcap_tea/cloth_midnight_blue": "sheet-dreamcap_tea-cloth_midnight_blue.jpg"
+  },
+  "new_asset_sha256": {
+    "button_cupboard-concept-v1.png": "f1058954ed2fdac3f543903b1b5918287854d0259a998a896175689de9057259",
+    "button_recipe_page-concept-v1.png": "bda3e16471c3e1a7844cd5138c698c779245551183041b0870626aa39f75d252",
+    "treat_clover_biscuit.png": "aa66ec9a0de347ecf8a917e129211889c34daee519b2596ab6adb0846c1b4a26",
+    "treat_dreamcap_tea.png": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da",
+    "treat_dreamcap_tea_celestial.png": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a",
+    "treat_dreamcap_tea_mismatched.png": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1",
+    "treat_ember_truffle.png": "5c2a7d6ee24be4fb85468651177e61ab404892878afde235fac4a921b97fe139",
+    "treat_midnight_macaron.png": "827c28b648837d882fbb6db536365fad13785590c0366ac2429fc3b297784c42"
+  },
+  "compression": "Full1280x800 renders stored as high-quality JPEG for review; exact pre-encoding RGBA fingerprints retained. Production layers remain lossless PNG.",
+  "scope": "Actual layered desktop compositions; nominal previews, no app/GPU/Android acceptance."
+}

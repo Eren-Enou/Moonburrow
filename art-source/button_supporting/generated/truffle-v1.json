@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET is the empty shared ivory plate; keep its exact modest worn plain champagne rim, silhouette, view, canvas, transparent background and gouache texture. Image2 is the Ember Truffle identity reference ONLY. Paint TWO small handcrafted chocolate truffles sitting naturally within the plate's well, with contact against the dish. Preserve the established domed chocolate confection in its small fluted aged-gold paper case with a restrained crescent detail. Show rich cocoa/plum brown surfaces, delicate ember-like seams and a few tiny garnet/champagne glints corresponding to the established crystal decoration. Reduce orange prominence; seams are subtle warm champagne, no flames or fiery glow, no orange atmospheric lighting. View the truffles genuinely from the same low elevated three-quarter camera as the plate, plausible newly painted perspective with a little top and the visible fluted cases, not pasted item icons. Modest portion for sharing, not a luxury display, no extra ingredients or utensils. Food stays inside the well and leaves the rim visible. Match richly textured Enchanted Gothic Storybook gouache, delicate brushwork and plum-brown outlines. Genuine transparent surround; no cloth, ground, outside shadow/halo, lettering or watermark. This is new perspective artwork, preserve item identity rather than copying the front-facing icon.",
+  "reference_images": [
+    "art-source/button_supporting/generated/dish-v2.png",
+    "assets/offerings/ember_truffle-painted-v1.png"
+  ],
+  "transparent_background": true,
+  "status": "preferred plated source candidate; review at registered size",
+  "model_and_seed": "not exposed",
+  "source_sha256": "f872030786ca6099ce8c27a67cce000bf00d770cc20c350ef0e94717affd23e7",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "native_alpha_preserved": true,
+  "transparent_pixels": 677908,
+  "origin_filename": "exec-a0b9d62f-aa35-46d2-9337-f5fa11c5c656.png"
+}

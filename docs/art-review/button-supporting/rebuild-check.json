@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "files_checked": 43,
+  "method": "Regenerate all8 candidate PNGs and editable pigment/shadow/mask sources from preserved originals; compare pre/post file SHA256. Original generation files also unchanged. All312 Phase I protected hashes checked before/after.",
+  "candidate_sha256": {
+    "assets/tales/button_table_supporting/button_cupboard-concept-v1.png": "f1058954ed2fdac3f543903b1b5918287854d0259a998a896175689de9057259",
+    "assets/tales/button_table_supporting/button_recipe_page-concept-v1.png": "bda3e16471c3e1a7844cd5138c698c779245551183041b0870626aa39f75d252",
+    "assets/tales/button_table_supporting/treat_clover_biscuit.png": "aa66ec9a0de347ecf8a917e129211889c34daee519b2596ab6adb0846c1b4a26",
+    "assets/tales/button_table_supporting/treat_dreamcap_tea.png": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da",
+    "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a",
+    "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1",
+    "assets/tales/button_table_supporting/treat_ember_truffle.png": "5c2a7d6ee24be4fb85468651177e61ab404892878afde235fac4a921b97fe139",
+    "assets/tales/button_table_supporting/treat_midnight_macaron.png": "827c28b648837d882fbb6db536365fad13785590c0366ac2429fc3b297784c42"
+  }
+}

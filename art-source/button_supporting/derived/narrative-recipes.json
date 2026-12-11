@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "id": "button_recipe_page-concept-v1",
+      "source": "art-source/button_supporting/generated/recipe-page-v1.png",
+      "source_sha256": "6ec03f62c5c6241cfcc7ba8df1b7503e5089c08f7cf5407d15fac8c338b50ba0",
+      "output": "assets/tales/button_table_supporting/button_recipe_page-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "status": "optional concept; not integrated",
+      "transform": "uniform downsample only"
+    },
+    {
+      "id": "button_cupboard-concept-v1",
+      "source": "art-source/button_supporting/generated/cupboard-v1.png",
+      "source_sha256": "722b7865a7f2660bf31765fe3c0387239badf2e1f0419dd13c7f44011221594d",
+      "output": "assets/tales/button_table_supporting/button_cupboard-concept-v1.png",
+      "frame": [
+        1200,
+        800
+      ],
+      "status": "optional concept; not integrated",
+      "transform": "uniform downsample only"
+    }
+  ],
+  "recipe_page": "no generated words/functional recipe; actual game text remains outside art",
+  "cupboard": "arrangement has no independent stage picture support; placement needs Claude decision"
+}

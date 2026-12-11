@@ -1,0 +1,73 @@
+{
+  "recipe": "dreamcap_tea",
+  "source": "art-source/button_supporting/existing-items/dreamcap_tea-painted-v1.png",
+  "source_sha256": "4912001de7819bea1eaefb94932b601192791fdc514f395007bedda687999c76",
+  "source_crop": [
+    420,
+    480,
+    770,
+    545
+  ],
+  "method": "existing painted liquid/leaf material UV registered into six measured inset mouth masks; no vessel or steam copied",
+  "order": 25,
+  "contact_shadow": "empty: existing porcelain supplies physical contact; no new object",
+  "variants": [
+    {
+      "tea": "tea_wildflower",
+      "output": "assets/tales/button_table_supporting/treat_dreamcap_tea.png",
+      "mouths_cx_cy_rx_ry": [
+        [
+          383.5,
+          356,
+          39.2,
+          7.2
+        ],
+        [
+          844.5,
+          327,
+          30,
+          5.2
+        ]
+      ],
+      "sha256": "a6ddb47c13b493d10ad318685d25e78e9d34cdab1c53fb5109bad032046ec7da"
+    },
+    {
+      "tea": "tea_mismatched",
+      "output": "assets/tales/button_table_supporting/treat_dreamcap_tea_mismatched.png",
+      "mouths_cx_cy_rx_ry": [
+        [
+          383,
+          347,
+          42,
+          7
+        ],
+        [
+          847.5,
+          330,
+          29,
+          5
+        ]
+      ],
+      "sha256": "06703278a102d13b3ab775a8afcef23d4a1e43a3a5e598b79fad7e54ffac0ff1"
+    },
+    {
+      "tea": "tea_celestial",
+      "output": "assets/tales/button_table_supporting/treat_dreamcap_tea_celestial.png",
+      "mouths_cx_cy_rx_ry": [
+        [
+          374,
+          354.3,
+          40,
+          7.5
+        ],
+        [
+          847,
+          321.5,
+          32.5,
+          5.8
+        ]
+      ],
+      "sha256": "ed1b6775706ea02bc8d139482ffd8607df5f848b2ebce54818adef11dfb2a92a"
+    }
+  ]
+}
