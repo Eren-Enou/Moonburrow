@@ -142,7 +142,7 @@ on its own.
 | The layered artwork check | Finds both known faults of the placeholder table |
 | Screens looked at | Desktop simulation at the Moto G's size, some at the S26 Ultra's |
 | On the Moto G, Playtests 42 to 44 | The new features work by touch and survive a forced close. Six small faults found and fixed. All six corrections confirmed on the phone. The Keeper editor now takes 282 to 296 MiB, and 320 with Surprise me open (the limit set is 320) |
-| Full suite on `a963ac0`, with two later editor fixes | Passed. Playtest 44 is built from it and is on the phone |
+| Full suite on `071ef2e`, with three later fixes | Passed. Playtest 45 is built from it; 44 is on the phone |
 | By a person | **Nothing** |
 
 ## 8. Still missing

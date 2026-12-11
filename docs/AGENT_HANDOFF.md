@@ -4,7 +4,7 @@
 
 **Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
 
-**Phone:** Playtests 42, 43 and 44 were installed in turn, each with the developer's own yes, and the list was worked through (ANDROID_QA.md). **44 is on the phone** (`a963ac0`) and its corrections hold. The next build needs its own yes too.
+**Phone:** Playtests 42, 43 and 44 were installed in turn, each with the developer's own yes, and the list was worked through (ANDROID_QA.md). **44 is on the phone** (`a963ac0`) and its corrections hold. **45 is built, not installed** (`26d4024`): one correction to the second screen of a new game. The next build needs its own yes too.
 
 **For whoever writes or paints next**
 - A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.
