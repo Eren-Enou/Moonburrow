@@ -147,6 +147,6 @@ on its own.
 
 ## 8. Still missing
 
-- **Phone:** the opening of a new game (AGENT_HANDOFF.md).
+- **Phone:** nothing of the list; memory again when the painted art arrives.
 - **People:** whether somebody who has finished everything wants to come back.
   No test here can say.

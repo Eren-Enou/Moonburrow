@@ -15,8 +15,8 @@
 **Careful:** stopping a background batch of tests can leave its loop running, and two copies of one test share a save and fail for no reason of the game's. Look for a leftover process before believing a failure that will not repeat.
 
 **Still to do on the phone** (playtest app only)
-1. The opening of a new game, once the developer has restarted Fresh: the wish, then the first friend.
-2. Before a person plays: the developer restarts both sanctuaries from the chooser.
+1. With 45: a tap on a portrait in a new game's "Who keeps this island?" chooses it. (Fresh is restarted and clean; looking at that screen and closing the app leaves it nearly so.)
+2. Before a person plays: the developer restarts Established from the chooser.
 3. Memory again with the painted art (44: editor 282 to 296, Surprise me 320 MiB).
 Not for the phone yet: the prototypes. They have no phone build; how they feel and run there is unknown.
 

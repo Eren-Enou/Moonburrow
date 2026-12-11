@@ -30,7 +30,8 @@ Done after Playtest 41; CREATIVE_LONGEVITY_REPORT.md has what changed, what is a
 - [x] Six prototypes in `prototypes/`, outside the game and every build. None is a story and none is approved.
 - [x] Long creative evenings played by machine; four small faults fixed.
 - [x] **Phone:** Playtests 42 to 44 walked through on the Moto G; the faults found are fixed and confirmed.
-- [ ] **Phone, rest:** the opening of a new game, once the developer has restarted Fresh (AGENT_HANDOFF.md). **People:** nobody has played it.
+- [x] **Phone, a new game** up to the first friend, on 44.
+- [ ] **People:** nobody has played it.
 - [ ] Next from outside: Codex's painted package (about Dec 14), the developer's decisions, the phone. Content freeze Dec 20.
 
 ## Parallel art workstream (Dec 8)

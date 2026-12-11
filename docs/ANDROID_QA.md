@@ -11,7 +11,12 @@
 | **Choices, ten times the pieces** | Better: 22 to 45 ms in four of six hair choices, **123 ms in the other two** (43: up to 202) |
 | **Memory (PSS, MiB, single samples)** | Home 262, 275 after two rounds of the pages; sketchbook 298; **editor 282 to 296** (43: about 305); **Surprise me 320** (43: 329), 299 after it closes. Ten times the pieces: editor 290 to 307 (43: 317 to 340), Surprise me 342 (43: 356) |
 | The first start after the install | Home 293 once; 262 after a restart |
+| **A new game, from the first scene to Button** | **Pass.** Fresh was restarted with the developer's yes. The opening, a first look, Home with the wish first and the portrait hung; two sprouts, a Moonleaf, the biscuit, the altar, "A new soul finds you". Each step's hint shows where it is needed, and the next button is the gold one |
+| Closed by force with the Moonleaf on the board, and again the moment Button arrived | **Pass.** The leaf and its hint were there; then Button was home with 25 Moon Dust and the tale ready |
+| **The portraits in "Who keeps this island?"** | **Fail, fixed after 44.** A tap on a portrait did nothing; only the name below it answered |
 | Log | No errors |
+
+Fresh was restarted once more afterwards: it opens on the first scene for whoever plays next. Established still holds test data.
 
 ## December 10, evening — Playtest 43 on Moto G: the six corrections, and the rest of the list
 
