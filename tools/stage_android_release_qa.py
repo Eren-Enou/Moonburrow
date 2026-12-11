@@ -12,6 +12,9 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+# The provisional painted Atelier (tools/build_painted_candidate.py): left out
+# of every export of the game, and let back in only here, for the playtest.
+PAINTED = ',assets/keepers/pilot-v3/*,content/keeper_portraits_painted.json'
 QA_PACKAGE = 'org.moonburrow.sanctuary.qa'
 PLAYTEST_PACKAGE = 'org.moonburrow.sanctuary.playtest'
 # Each variant is its own Android package (own app data), so neither can see
@@ -19,11 +22,12 @@ PLAYTEST_PACKAGE = 'org.moonburrow.sanctuary.playtest'
 VARIANTS = {
     'qa': {'package': QA_PACKAGE, 'preset': 'Android Physical QA', 'label': 'Moonburrow QA',
         'feature': 'moonburrow_qa', 'folder': 'qa_runtime', 'entry': 'tests/android_release_qa_entry.gd',
-        'node': 'MoonburrowReleaseQA', 'seed': None,
+        'node': 'MoonburrowReleaseQA', 'seed': None, 'painted': None,
         'scope': 'Isolated non-debuggable release engine with read-only test oracle; not the shipping package'},
     'playtest': {'package': PLAYTEST_PACKAGE, 'preset': 'Android Playtest', 'label': 'Moonburrow Playtest',
         'feature': 'moonburrow_playtest', 'folder': 'playtest_runtime', 'entry': 'tests/android_playtest_entry.gd',
         'node': 'MoonburrowPlaytest', 'seed': 'tests/fixtures/android_complete_v1.json',
+        'painted': 'tests/fixtures/keepers_before_painted.json',
         'scope': 'Isolated human playtest package: fresh-start and established sanctuaries with their own saves; not the shipping package'},
 }
 
@@ -81,6 +85,8 @@ def stage(output, version_code=None, variant='qa'):
         presets = replace_once(presets, before, after)
     if config['seed']:
         presets = replace_once(presets, 'include_filter="content/*.json,', 'include_filter="content/*.json,%s/*.json,' % config['folder'])
+    if config['painted']:
+        presets = replace_once(presets, PAINTED, '')
     presets, replacements = re.subn(r'(?m)^version/code=\d+$', 'version/code='+str(version_code), presets)
     if replacements != 1:
         raise RuntimeError('Expected one QA export version code')
@@ -90,6 +96,8 @@ def stage(output, version_code=None, variant='qa'):
     runtime.joinpath('entry.gd').write_bytes(entry.read_bytes())
     if config['seed']:
         runtime.joinpath('established.json').write_bytes((ROOT/config['seed']).read_bytes())
+    if config['painted']:
+        runtime.joinpath('earlier_keepers.json').write_bytes((ROOT/config['painted']).read_bytes())
     scene = '\n'.join(['[gd_scene load_steps=2 format=3]',
         '[ext_resource type="Script" path="res://%s/entry.gd" id="1"]' % config['folder'],
         '[node name="%s" type="Control"]' % config['node'],

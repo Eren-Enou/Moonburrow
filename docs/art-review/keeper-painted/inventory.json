@@ -1,0 +1,572 @@
+{
+ "source_commit": "47359be",
+ "heads": [
+  {
+   "id": "keeper_bust_v1",
+   "name": "Oval"
+  },
+  {
+   "id": "keeper_bust_b3_round",
+   "name": "Rounded"
+  },
+  {
+   "id": "keeper_bust_b3f_heart",
+   "name": "Heart"
+  },
+  {
+   "id": "keeper_bust_b3f_tapered",
+   "name": "Tapered"
+  }
+ ],
+ "pieces": {
+  "rear_hair": [
+   {
+    "id": "rear_waves",
+    "name": "Flowing waves",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "rear_curls",
+    "name": "Gathered coils",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "rear_crop",
+    "name": "Shaggy crop",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "rear_bob",
+    "name": "Soft bob",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_moonwater_waves",
+    "name": "Moonwater Waves",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_copper_reverie",
+    "name": "Copper Reverie",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_rose_tousle",
+    "name": "Rose Tousle",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_velvet_sweep",
+    "name": "Velvet Sweep",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_hearth_layers",
+    "name": "Hearth Layers",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_carnival_buns",
+    "name": "Carnival Buns",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_dreamtide_half_up",
+    "name": "Dreamtide Half-Up",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_wildflower_shag",
+    "name": "Wildflower Shag",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_ribbon_waves",
+    "name": "Ribbon Waves",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "hair_astral_cascade",
+    "name": "Astral Cascade",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "front_hair": [
+   {
+    "id": "front_parted",
+    "name": "Curtain locks",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "front_swept",
+    "name": "Side swept",
+    "state": "retired",
+    "owned": "free"
+   },
+   {
+    "id": "front_short",
+    "name": "Tousled fringe frame",
+    "state": "retired",
+    "owned": "free"
+   }
+  ],
+  "fringe": [
+   {
+    "id": "fringe_blunt",
+    "name": "Blunt fringe",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "fringe_wisps",
+    "name": "Face-framing wisps",
+    "state": "retired",
+    "owned": "free"
+   },
+   {
+    "id": "fringe_curl",
+    "name": "Little curl",
+    "state": "retired",
+    "owned": "free"
+   }
+  ],
+  "eyes": [
+   {
+    "id": "eyes_almond",
+    "name": "Almond, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_almond_taller_exp",
+    "name": "Almond, balanced",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_almond_larger_exp",
+    "name": "Almond, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_round",
+    "name": "Round, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_round_taller_exp",
+    "name": "Round, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_dreamy",
+    "name": "Dreamy, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_dreamy_taller_exp",
+    "name": "Dreamy, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_soft",
+    "name": "Soft gaze",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "eyes_liner_prod",
+    "name": "Winged gaze",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "nose": [
+   {
+    "id": "nose_soft",
+    "name": "Soft, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_soft_defined_exp",
+    "name": "Soft, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_broad_b3",
+    "name": "Broad, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_broad_b3_defined_exp",
+    "name": "Broad, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_straight_polished_b3h",
+    "name": "Straight",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_round_polished_b3h",
+    "name": "Rounded",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_sculpted_polished_b3h",
+    "name": "Sculpted",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "nose_angular",
+    "name": "Angular nose",
+    "state": "retired",
+    "owned": "free"
+   }
+  ],
+  "mouth": [
+   {
+    "id": "mouth_smile",
+    "name": "Smile, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_smile_fuller_exp",
+    "name": "Smile, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_calm",
+    "name": "Quiet, delicate",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_calm_fuller_exp",
+    "name": "Quiet, larger",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_beam_b3",
+    "name": "Open smile",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_smirk",
+    "name": "Wry smile",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_cupid_polished_b3h",
+    "name": "Cupid bow",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_plush_polished_b3h",
+    "name": "Full lips",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_asymmetric_polished_b3h",
+    "name": "Crooked smile",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "mouth_fangs",
+    "name": "Playful fangs (old art)",
+    "state": "old art",
+    "owned": "free"
+   }
+  ],
+  "brows": [
+   {
+    "id": "brows_soft",
+    "name": "Soft arch",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "brows_bold",
+    "name": "Straight brows",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "brows_playful",
+    "name": "Quizzical brows",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "ears": [
+   {
+    "id": "ears_human",
+    "name": "Round ears",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "ears_elf",
+    "name": "Woodland ears (old art)",
+    "state": "old art",
+    "owned": "free"
+   }
+  ],
+  "markings": [
+   {
+    "id": "freckles",
+    "name": "Scattered freckles",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "beauty_marks_b3f",
+    "name": "Beauty marks",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "star_marks",
+    "name": "Starlit cheeks",
+    "state": "retired",
+    "owned": "free"
+   }
+  ],
+  "facial_shading": [
+   {
+    "id": "skin_aware_planes_b3h",
+    "name": "Soft shading",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "clothing": [
+   {
+    "id": "hearth_sweater",
+    "name": "Hearth sweater",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "midnight_lace",
+    "name": "Midnight lace",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "patchwork_cardigan_b3",
+    "name": "Patchwork cardigan",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "celestial_drape",
+    "name": "Celestial drape (old art)",
+    "state": "old art",
+    "owned": "free"
+   },
+   {
+    "id": "mosswild_collar",
+    "name": "Mosswild collar (old art)",
+    "state": "old art",
+    "owned": "free"
+   }
+  ],
+  "glasses": [
+   {
+    "id": "round_glasses",
+    "name": "Round glasses",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "earrings": [
+   {
+    "id": "hoop_earrings",
+    "name": "Little hoops",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "necklace": [
+   {
+    "id": "smoky_pendant_v3",
+    "name": "Smoky pendant",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "keeper_keepsake",
+    "name": "Crescent keepsake",
+    "state": "painted",
+    "owned": "earned: moon_pendant"
+   }
+  ],
+  "hair_clip": [
+   {
+    "id": "evening_clip",
+    "name": "Antique moth clip",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "head_feature": [
+   {
+    "id": "little_horns",
+    "name": "Crescent horns",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "cat_ears",
+    "name": "Mooncat ears",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "choker": [
+   {
+    "id": "velvet_choker",
+    "name": "Velvet choker",
+    "state": "painted",
+    "owned": "free"
+   }
+  ],
+  "background": [
+   {
+    "id": "back_midnight",
+    "name": "Plum paper",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "back_sanctuary",
+    "name": "Candlelit sanctuary",
+    "state": "painted",
+    "owned": "free"
+   },
+   {
+    "id": "back_prism",
+    "name": "Prismatic daydream (old art)",
+    "state": "old art",
+    "owned": "free"
+   },
+   {
+    "id": "back_moss",
+    "name": "Woodland dusk (old art)",
+    "state": "old art",
+    "owned": "free"
+   }
+  ],
+  "piercing": [
+   {
+    "id": "crescent_piercing",
+    "name": "Crescent piercing",
+    "state": "retired",
+    "owned": "free"
+   }
+  ]
+ },
+ "makeup": {
+  "shadow": [
+   "Smoky",
+   "Soft wash"
+  ],
+  "liner": [
+   "Classic wing",
+   "Dramatic wing",
+   "Gothic fork"
+  ],
+  "lashes": [
+   "Wispy",
+   "Dramatic fan"
+  ],
+  "blush": [
+   "Soft blush"
+  ],
+  "lipstick": [
+   "Lip colour"
+  ]
+ },
+ "painted_pieces": 61,
+ "old_art": [
+  "celestial_drape",
+  "mosswild_collar",
+  "back_prism",
+  "back_moss",
+  "ears_elf",
+  "mouth_fangs"
+ ],
+ "retired": {
+  "front_swept": "",
+  "front_short": "",
+  "fringe_wisps": "",
+  "fringe_curl": "",
+  "star_marks": "",
+  "crescent_piercing": "",
+  "nose_angular": "nose_soft"
+ },
+ "excluded": {
+  "nose_straight_b3g": "Unpolished first version; its polished form is included",
+  "nose_round_b3g": "Unpolished first version; its polished form is included",
+  "nose_sculpted_b3g": "Unpolished first version; its polished form is included",
+  "mouth_cupid_b3g": "Unpolished first version; its polished form is included",
+  "mouth_plush_b3g": "Unpolished first version; its polished form is included",
+  "mouth_asymmetric_b3g": "Unpolished first version; its polished form is included",
+  "shading_local_b3g": "Fixed warm shading, replaced by the shading that follows the skin",
+  "localized_planes_exp": "Fixed warm shading, replaced by the shading that follows the skin",
+  "rose_blush_b3": "Painted-on blush at one strength, replaced by the makeup library",
+  "freckles_b3f": "A second copy of the freckles",
+  "makeup_shadow_25_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_shadow_55_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_shadow_100_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_liner_25_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_liner_55_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_liner_100_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_lashes_25_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_lashes_55_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_lashes_100_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_blush_25_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_blush_55_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "makeup_blush_100_b3g": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "liner_contact_b3h": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "lashes_contact_b3h": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "shadow_contact_b3h": "Fixed-strength makeup prototype, replaced by the makeup library",
+  "blush_soft_b3h": "Fixed-strength makeup prototype, replaced by the makeup library"
+ }
+}

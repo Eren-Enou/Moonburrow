@@ -92,6 +92,8 @@ func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -
 	if in_project: add_exports(remapped)
 	else: add("C10", "Exports ship exactly the art in use", "not run", ["Checked after the art is copied in (procedure step 3)."])
 
+	add_stand_ins(live, candidate)
+
 	var failing: int = report.criteria.filter(func(item: Dictionary) -> bool: return item.status == "fail").size()
 	var waiting: int = report.criteria.filter(func(item: Dictionary) -> bool: return item.status == "not run").size()
 	report.verdict = "READY for developer approval review" if failing == 0 and waiting == 0 else "NOT READY: %d failing, %d not run" % [failing, waiting]
@@ -187,6 +189,25 @@ func add_exports(data: Dictionary) -> void:
 		if used.has(path) and excluded_anywhere: problems.append(path + " is used but excluded from an export")
 		if not used.has(path) and not excluded_everywhere: problems.append(path + " is unused but would ship")
 	add("C10", "Exports ship exactly the Keeper art in use", "pass" if problems.is_empty() else "fail", problems)
+
+# A new pack may borrow the live game's drawing for a piece that is not painted
+# yet, so that it can be tried. It may not go live like that: two styles would
+# stand side by side. A catalogue that brings no new art borrows nothing.
+func add_stand_ins(live: Dictionary, candidate: Dictionary) -> void:
+	var known := {}
+	for section in ["bases", "parts"]:
+		for item in live[section]:
+			for layer in item.layers: known[art_folder(layer.art)] = true
+	var fresh := false
+	var borrowed: Array = []
+	for section in ["bases", "parts"]:
+		for item in candidate.get(section, []):
+			if item.layers.any(func(layer: Dictionary) -> bool: return not known.has(art_folder(layer.art))): fresh = true
+			elif not item.layers.is_empty(): borrowed.append(str(item.id))
+	if not fresh: borrowed.clear()
+	borrowed.sort()
+	report.facts.stand_ins = borrowed
+	add("C11", "No piece still borrows the live game's older drawing", "pass" if borrowed.is_empty() else "fail", borrowed)
 
 # The folder directly under assets/keepers, which is what exports exclude.
 static func art_folder(path: String) -> String:

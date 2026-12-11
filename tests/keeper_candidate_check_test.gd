@@ -45,7 +45,7 @@ func run() -> void:
 
 	var same := evaluate(live, "", saves)
 	check(same.ready, "The live catalogue with a real save is READY: " + str(same.verdict))
-	for id in ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]:
+	for id in ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11"]:
 		check(status(same, id) == "pass", "Live catalogue passes " + id)
 
 	var without_saves := evaluate(live)
@@ -57,6 +57,12 @@ func run() -> void:
 		part.name = str(part.name) + " (painted)"
 		part.layers.reverse()
 	check(evaluate(painted, "", saves).ready, "A repaint behind the same IDs is READY")
+
+	# New art beside an older drawing: fine to look at, never ready.
+	var mixed: Dictionary = live.duplicate(true)
+	for layer in mixed.parts[0].layers: layer.art = "res://assets/keepers/pilot-v2/" + str(layer.art).get_file()
+	var borrowed := evaluate(mixed, "", saves)
+	check(not borrowed.ready and status(borrowed, "C11") == "fail" and borrowed.facts.stand_ins.size() == live.parts.size() + live.bases.size() - 1 and str(mixed.parts[0].id) not in borrowed.facts.stand_ins, "Pieces that still borrow the older drawing are named, and it is not ready")
 
 	# A shipped piece missing: every dependent criterion fails, nothing waived.
 	var missing: Dictionary = live.duplicate(true)

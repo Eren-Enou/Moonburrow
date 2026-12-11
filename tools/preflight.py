@@ -30,6 +30,8 @@ import subprocess
 import sys
 import zipfile
 
+from build_painted_candidate import FALLBACKS
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GAME = ["assets", "content", "scenes", "scripts", "project.godot", "export_presets.cfg", "THIRD_PARTY_NOTICES.txt"]
 STAMP = ROOT / ".tools/checks-passed.json"
@@ -45,6 +47,9 @@ PICTURE_RULES = {"importer": '"texture"', "type": '"CompressedTexture2D"', "comp
                  "process/premult_alpha": "false", "process/normal_map_invert_y": "false", "process/hdr_as_srgb": "false"}
 # Except pictures drawn at several sizes, some much smaller than painted.
 SMOOTHED = ("assets/tales/hex_workbench/", "assets/tales/placeholder/hex_workbench/")
+# The provisional painted Atelier, and what is not painted yet.
+PAINTED = "content/keeper_portraits_painted.json"
+WAITING = sorted(FALLBACKS)
 REFERENCE = re.compile(r'res://[A-Za-z0-9_./\-]+\.[a-z0-9]+')
 
 
@@ -125,8 +130,7 @@ def check_references(report, root, names, excluded):
 def check_imports(report, root, names):
     known = set(names)
     masks = set()
-    catalogue = root / "content/keeper_portraits.json"
-    if catalogue.exists():
+    for catalogue in sorted((root / "content").glob("keeper_portraits*.json")):
         for part in json.loads(catalogue.read_text(encoding="utf-8"))["parts"]:
             for layer in part["layers"]:
                 masks.update(path.removeprefix("res://") for path in layer.get("dye_masks", {}).values())
@@ -258,10 +262,31 @@ def stage(arguments):
             if re.search(r"ERROR:|FAIL:|" + done, line):
                 print("  " + line[:300])
         report.check(ran.returncode == 0 and done in output and "ERROR:" not in output, fault)
+    if not any(fnmatch.fnmatch(PAINTED, rule) for rule in excluded) and (folder / PAINTED).exists():
+        check_painted(report, folder, place)
     for name in ("preflight_stage.gd", "content_ledger_test.gd", "android_complete_v1.json", ".gdignore"):
         (place / name).unlink()
     place.rmdir()
     return report.finish("stage")
+
+
+def check_painted(report, folder, place):
+    """The playtest alone carries the provisional painted Atelier. All of the
+    acceptance procedure, in the very copy that is exported: nothing may be
+    missing but the paintings the developer knows about."""
+    own = []
+    for name in ("tools/keeper_candidate.gd", "tools/keeper_candidate_check.gd", "tests/fixtures/android_complete_v1.json", "tests/fixtures/keepers_before_painted.json"):
+        own.append(place / pathlib.Path(name).name)
+        own[-1].write_bytes((ROOT / name).read_bytes())
+    ran = subprocess.run([str(GODOT), "--headless", "--path", str(folder), "--script", "res://tools/keeper_candidate_check.gd", "--", "--catalog", "res://" + PAINTED,
+                          "--save", str(own[2]), "--save", str(own[3]), "--playtest", ",".join(WAITING)],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    for line in ran.stdout.splitlines():
+        if re.match(r"(PASS|FAIL|NOT RUN|VERDICT|PLAYTEST| +- )", line):
+            print("  " + line[:200])
+    report.check(ran.returncode == 0, "The painted Atelier does not pass its acceptance check")
+    for path in own[:2] + own[3:]:
+        path.unlink()
 
 
 def apk(arguments):

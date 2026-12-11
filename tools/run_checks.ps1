@@ -61,6 +61,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/exploration_
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/collection_preview_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/keeper_integration_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/playtest_entry_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/painted_atelier_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/living_sanctuary_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/aspirations_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/sanctuary_expression_test.gd')

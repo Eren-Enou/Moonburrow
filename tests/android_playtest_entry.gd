@@ -2,7 +2,12 @@ extends Control
 ## Staged only into the isolated playtest package (org.moonburrow.sanctuary.playtest),
 ## never into the gift export. That package has its own app data, so nothing
 ## here can reach the main or QA apps' saves. On each launch the tester picks
-## one of two sanctuaries, each with its own save file:
+## a sanctuary, each with its own save file. Two try the painted Atelier, which
+## is provisional and only in this package; its saves may hold new pieces, so
+## they are never opened with the game's own catalogue, nor the other way round:
+## - Painted Atelier: a complete sanctuary whose Keepers were drawn before it.
+## - Painted Atelier, new player.
+## And two with the game's own art:
 ## - Fresh start: a brand-new player (the first-session experience).
 ## - Established: a complete original-game save (all eight friends) meeting the
 ##   Creative Sanctuary for the first time, as the gift recipient will.
@@ -12,6 +17,10 @@ const ESTABLISHED := "user://playtest-established.json"
 const SEED := "res://playtest_runtime/established.json"
 const LARGE := "user://playtest-large-catalog.json"
 const TALE := "user://playtest-tale.json"
+const PAINTED := "user://playtest-painted.json"
+const PAINTED_NEW := "user://playtest-painted-new.json"
+const PAINTED_SEED := "res://playtest_runtime/earlier_keepers.json"
+const PAINTED_CATALOG := "res://content/keeper_portraits_painted.json"
 
 var app: Control
 var chooser: VBoxContainer
@@ -22,26 +31,48 @@ func _ready() -> void:
 		push_error("The playtest entry runs only in the isolated playtest export")
 		get_tree().quit(1)
 		return
+	MoonKeeperCatalog.shared = {}
 	theme = MoonUI.theme()
 	var backdrop := ColorRect.new()
 	backdrop.color = MoonUI.INK
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
 	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right"]: margin.add_theme_constant_override("margin_" + side, 28)
-	margin.add_theme_constant_override("margin_top", 100)
-	add_child(margin)
+	margin.add_theme_constant_override("margin_top", 70)
+	margin.add_theme_constant_override("margin_bottom", 40)
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	scroll.add_child(margin)
 	chooser = VBoxContainer.new()
 	chooser.name = "PlaytestChooser"
 	chooser.add_theme_constant_override("separation", 14)
 	margin.add_child(chooser)
 	chooser.add_child(MoonUI.label("Moonburrow playtest", 34, MoonUI.GOLD))
-	chooser.add_child(MoonUI.label("Two separate sanctuaries for trying the game. Neither touches the real Moonburrow app. Close the app to come back here.", 19))
+	chooser.add_child(MoonUI.label("Separate sanctuaries for trying the game. None touches the real Moonburrow app. Close the app to come back here.", 19))
+	chooser.add_child(MoonUI.label("The painted Atelier", 24, MoonUI.GOLD))
+	chooser.add_child(MoonUI.label("Trial artwork, not final. Pieces marked “old art” are still waiting for their painting.", 17, Color("e7a3c0")))
+	choice("Painted Atelier", "PlaytestPainted", PAINTED, open_painted.bind(PAINTED, PAINTED_SEED), "A finished sanctuary, with Keepers and outfits made before the new paintings.")
+	choice("Painted Atelier, new player", "PlaytestPaintedNew", PAINTED_NEW, open_painted.bind(PAINTED_NEW, ""), "Draw your very first Keeper.")
+	chooser.add_child(MoonUI.label("The game with its present art", 24, MoonUI.GOLD))
 	choice("Fresh start", "PlaytestFresh", FRESH, open.bind(FRESH), "Play as a brand-new player, from the very first scene.")
 	choice("Established sanctuary", "PlaytestEstablished", ESTABLISHED, open_established, "A finished original game, all eight friends home, meeting everything new for the first time.")
+	var shown := chooser
+	var more := VBoxContainer.new()
+	more.name = "PlaytestMore"
+	more.add_theme_constant_override("separation", 14)
+	more.visible = false
+	var unfold := MoonUI.button("Begin again, and developer checks", func() -> void: more.visible = not more.visible)
+	unfold.name = "PlaytestUnfold"
+	unfold.custom_minimum_size.y = 56
+	shown.add_child(unfold)
+	shown.add_child(more)
+	chooser = more
 	chooser.add_child(MoonUI.label("Begin one again (only inside this playtest app):", 17, Color("bfb0cc")))
-	for entry in [["fresh", "Fresh", FRESH], ["established", "Established", ESTABLISHED]]:
+	for entry in [["fresh", "Fresh", FRESH], ["established", "Established", ESTABLISHED], ["painted", "Painted", PAINTED], ["new painted", "PaintedNew", PAINTED_NEW]]:
 		var again := MoonUI.button("Restart the %s sanctuary" % entry[0], func() -> void: pass)
 		again.name = "PlaytestRestart" + entry[1]
 		again.pressed.connect(restart.bind(entry[2], again))
@@ -62,6 +93,7 @@ func _ready() -> void:
 	tale.custom_minimum_size.y = 56
 	chooser.add_child(tale)
 	chooser.add_child(MoonUI.label("Developer checks. Large catalogue: ten times the Keeper pieces, four times the colours, in memory. Tale: Button's whole tale, treats ready, until finished. Each uses its own copy of the established sanctuary.", 17, Color("bfb0cc")))
+	chooser = shown
 
 func choice(text: String, node_name: String, path: String, action: Callable, about: String) -> void:
 	var button := MoonUI.button(text + (" · continue" if FileAccess.file_exists(path) else ""), action)
@@ -86,6 +118,34 @@ func open(path: String) -> void:
 	app = preload("res://scenes/main.tscn").instantiate()
 	app.save_path = path
 	add_child(app)
+
+# The provisional painted Atelier: the candidate catalogue, for this run only,
+# in its own save. Closing the app is the way back, as everywhere here.
+func open_painted(path: String, seed_path: String) -> void:
+	var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(PAINTED_CATALOG))
+	if not candidate is Dictionary:
+		push_error("The painted Atelier is missing from this build")
+		return
+	if not seed_path.is_empty() and not FileAccess.file_exists(path):
+		var seed := FileAccess.get_file_as_string(seed_path)
+		if seed.is_empty():
+			push_error("Playtest seed is missing")
+			return
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(seed)
+		file.close()
+	MoonKeeperCatalog.shared = candidate
+	open(path)
+	# Every screenshot says what it is.
+	var mark := CanvasLayer.new()
+	mark.name = "TrialArt"
+	mark.layer = 100
+	add_child(mark)
+	var words := MoonUI.label("trial art", 13, Color("e7a3c0aa"))
+	words.autowrap_mode = TextServer.AUTOWRAP_OFF
+	words.position = Vector2(12, 2)
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.add_child(words)
 
 # Tale check on the phone: the established sanctuary (all eight friends, so
 # every cameo shows), copied afresh into its own save, with Button's tale
@@ -326,7 +386,7 @@ func sample(grid: GridContainer, title: String, data: Dictionary, recipe: Dictio
 # Only ever this package's own playtest files. The first tap only asks; a
 # second tap on the same button erases that one sanctuary.
 func restart(path: String, button: Button) -> void:
-	assert(path == FRESH or path == ESTABLISHED)
+	assert(path in [FRESH, ESTABLISHED, PAINTED, PAINTED_NEW])
 	if not button.get_meta("armed", false):
 		button.set_meta("armed", true)
 		button.text = "Tap again to erase it"

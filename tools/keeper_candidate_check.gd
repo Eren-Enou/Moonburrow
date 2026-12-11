@@ -4,13 +4,17 @@ extends SceneTree
 #
 #   godot --headless --path . --script tools/keeper_candidate_check.gd -- \
 #       --catalog PATH [--art-root FOLDER] [--save COPY_OF_SAVE ...] [--json OUT]
+#       [--playtest ID,ID,...]
 #
 # --catalog   the candidate catalogue JSON (for example extracted with
 #             `git show origin/art/keeper-pilot-v3:<path>`; never checked out).
 # --art-root  folder holding the candidate's res:// files when the art is not
 #             in this project yet; omit after copying it in.
 # --save      copies of real saves that must stay loadable (never originals).
-# Exit code 0 only when the verdict is READY. See KEEPER_ART_INTEGRATION.md §8.
+# --playtest  for the isolated playtest only: the pieces known to borrow older
+#             drawings (C11). The verdict stays NOT READY; the exit code is 0
+#             if exactly these are missing and every other criterion passed.
+# Otherwise exit code 0 only when the verdict is READY. See KEEPER_ART_INTEGRATION.md §8.
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -18,6 +22,7 @@ func _initialize() -> void:
 	var art_root := ""
 	var out := ""
 	var saves: Array = []
+	var expected: Array = []
 	var i := 0
 	while i < args.size():
 		match args[i]:
@@ -25,6 +30,7 @@ func _initialize() -> void:
 			"--art-root": art_root = args[i + 1]
 			"--save": saves.append(args[i + 1])
 			"--json": out = args[i + 1]
+			"--playtest": expected = Array(args[i + 1].split(","))
 			_:
 				printerr("Unknown argument: " + args[i])
 				quit(2)
@@ -47,4 +53,7 @@ func _initialize() -> void:
 		var file := FileAccess.open(out, FileAccess.WRITE)
 		file.store_string(JSON.stringify(report, "  "))
 		file.close()
-	quit(0 if report.ready else 1)
+	expected.sort()
+	var trial: bool = not expected.is_empty() and report.facts.stand_ins == expected and report.criteria.all(func(item: Dictionary) -> bool: return item.id == "C11" or item.status == "pass")
+	if trial: print("PLAYTEST may carry it: only the %d known stand-ins are missing. It is not ready to go live." % expected.size())
+	quit(0 if report.ready or trial else 1)

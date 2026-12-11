@@ -27,9 +27,13 @@ func run() -> void:
 	var width: float = root.get_visible_rect().size.x
 	var wide: Array = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
 	check(wide.is_empty(), "Nothing on the chooser runs past the screen edge: " + str(wide.map(func(node: Node) -> String: return str(node.name))))
-	for name in ["PlaytestFresh", "PlaytestEstablished", "PlaytestRestartFresh", "PlaytestRestartEstablished", "PlaytestRehearsal", "PlaytestLargeCatalog", "PlaytestTale"]:
+	for name in ["PlaytestPainted", "PlaytestPaintedNew", "PlaytestFresh", "PlaytestEstablished", "PlaytestRestartFresh", "PlaytestRestartEstablished", "PlaytestRestartPainted", "PlaytestRestartPaintedNew", "PlaytestRehearsal", "PlaytestLargeCatalog", "PlaytestTale"]:
 		check(entry.find_child(name, true, false) != null, "Chooser offers " + name)
 	check(entry.find_child("PlaytestChooser", true, false).get_combined_minimum_size().y < 1100.0, "The chooser fits the phone's height")
+	entry.find_child("PlaytestUnfold", true, false).pressed.emit()
+	for frame in 3: await process_frame
+	wide = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
+	check(wide.is_empty() and entry.find_child("PlaytestMore", true, false).visible, "The rest unfolds, and fits too")
 	# The phone's scale profile uses exactly the review's synthetic catalogue.
 	var phone_fixture: Dictionary = entry.synthetic_catalog(10, 4)
 	check(JSON.stringify(phone_fixture) == JSON.stringify(MoonLargeCatalogFixture.build(10, 4)), "The phone's large catalogue equals the host review's fixture")
