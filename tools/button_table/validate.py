@@ -53,10 +53,16 @@ def main():
   ('tea_mismatched','button_cup',[(910,312),(920,322),(910,339)],[]),
   ('tea_celestial','keeper_cup',[(306,363),(315,349)],[(320,365)]),
   ('tea_celestial','keeper_napkin',[(260,440),(325,490)],[(295,405)]),
-  ('tea_wildflower','keeper_napkin',[(290,438),(330,490)],[(320,514)])]:
+  ('tea_wildflower','keeper_napkin',[(290,438),(330,490)],[(320,514)]),
+  ('tea_wildflower','button_cup',[(846,369)],[(846,375),(846,376)]),
+  ('tea_mismatched','button_cup',[(858,380)],[(858,385),(858,387)]),
+  ('tea_celestial','button_plate',[(824,380)],[(824,378)]),
+  ('tea_celestial','button_cup',[(903,320)],[(890,331)])]:
   mask=np.asarray(Image.open(EDIT/tea/(component+'-source-mask.png')))
   for x,y in required:check(mask[y,x]>0,tea+'/'+component+f' retained source feature{x}/{y}')
   for x,y in clear:check(mask[y,x]==0,tea+'/'+component+f' background cleared{x}/{y}')
+ for tea,component,x,y in [('tea_wildflower','pot',219,262),('tea_mismatched','pot',211,260),('tea_celestial','pot',219,262),('tea_wildflower','keeper_cup',330,366),('tea_mismatched','keeper_cup',333,368),('tea_wildflower','button_cup',888,322),('tea_mismatched','button_cup',908,324)]:
+  mask=np.asarray(Image.open(EDIT/tea/(component+'-source-mask.png')));check(mask[y,x]==0,tea+'/'+component+' genuine vessel handle aperture')
  names=['pot','keeper_cup','keeper_plate','keeper_napkin','button_cup','button_plate','button_napkin'];overlaps=[]
  for tea in ['tea_wildflower','tea_mismatched','tea_celestial']:
   parts={n:np.asarray(Image.open(EDIT/tea/(n+'.png')))[:,:,3]>192 for n in names}

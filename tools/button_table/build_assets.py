@@ -5,7 +5,7 @@ below refer to a single1280x800 resampling of the archived reference image.
 """
 from prepare_sources import *
 import numpy as np,cv2
-from scipy.ndimage import distance_transform_edt,binary_fill_holes
+from scipy.ndimage import distance_transform_edt,binary_fill_holes,median_filter
 from PIL import ImageCms
 SIZE=(1280,800); OUT=ROOT/'assets/tales/button_table'; EDIT=SOURCE/'derived'
 PROFILE=Image.open(SOURCE/'02-tablecloths/cloth_moss_linen.webp').info['icc_profile']
@@ -133,6 +133,7 @@ def tea(name,rel):
  for label,points,holes,src,dst,rad in definitions:
   if name=='tea_mismatched':
    src={'pot':(296,348),'keeper_cup':(398,438),'keeper_plate':(506,545),'keeper_napkin':(280,461),'button_cup':(858,385),'button_plate':(839,462),'button_napkin':(992,411)}[label]
+  if name=='tea_celestial'and label=='button_cup':src=(844,380)
   if points is None:
    cx,cy,rx,ry=(487,468,107,49)if label=='keeper_plate'else(824,410,81,34)
    if name=='tea_mismatched':
@@ -155,7 +156,12 @@ def tea(name,rel):
    if label=='keeper_cup':points=[(348,340),(360,333),(395,331),(430,333),(447,340),(441,373),(433,398),(447,395),(465,402),(475,412),(471,423),(450,432),(423,437),(387,439),(356,433),(331,424),(318,414),(318,404),(325,394),(337,389),(324,384),(316,375),(313,363),(319,353),(330,351),(342,357)]
    if label=='button_cup':points=[(846+(x-846)*1.08+11,297+(y-297)*1.12)for x,y in RCUP]
    if label=='button_napkin':points=[(922,372),(930,365),(958,359),(974,357),(995,374),(1006,396),(1029,418),(1057,441),(1062,449),(1049,459),(1022,465),(984,467),(973,456),(962,434),(944,411),(930,389)]
-  if name=='tea_celestial'and label=='keeper_cup':
+  if name=='tea_celestial'and label=='button_cup':
+   trace=[(113,50),(130,33),(176,22),(240,17),(300,21),(357,32),(401,47),(411,68),(410,93),(413,108),(422,88),(439,72),(458,66),(479,70),(495,86),(503,105),(505,126),(499,149),(487,170),(469,188),(444,204),(419,217),(420,219),(447,232),(469,248),(483,269),(481,286),(467,303),(439,321),(401,335),(356,347),(306,356),(251,358),(197,354),(146,345),(99,332),(62,316),(37,300),(27,281),(30,261),(44,244),(69,228),(105,217),(133,210),(130,194),(122,157),(116,110)]
+   points=[(780+x/4,290+y/4)for x,y in trace]
+   holetrace=[(424,106),(433,94),(448,89),(463,94),(476,108),(479,125),(475,143),(464,159),(449,170),(430,181),(411,189),(393,193),(400,169),(405,148),(408,129),(417,130)]
+   holes=[[(780+x/4,290+y/4)for x,y in holetrace]]
+  elif name=='tea_celestial'and label=='keeper_cup':
    trace=[(128,48),(144,35),(188,22),(253,13),(323,14),(386,24),(426,41),(440,67),(438,108),(432,155),(421,213),(455,221),(480,232),(507,248),(522,268),(520,284),(492,309),(443,334),(365,352),(278,364),(198,360),(136,350),(87,332),(55,314),(40,294),(44,274),(62,255),(98,244),(63,230),(42,213),(20,185),(10,153),(10,116),(21,88),(44,69),(72,66),(110,93),(126,111),(134,100),(116,66)]
    points=[(300+x*165/600,330+y*100/400)for x,y in trace]
    holetrace=[(48,108),(62,100),(78,102),(93,115),(105,133),(116,140),(130,131),(132,171),(143,205),(120,206),(95,196),(73,184),(57,167),(46,147),(41,128),(42,115)]
@@ -174,6 +180,27 @@ def tea(name,rel):
   # Shape-specific trimaps preserve dark painted motifs. Source-traced handle
   # openings are the only interior erasures; no broad hue-based removal.
   mask=segment(rgb,points,holes,band=2)
+  if label!='pot':
+   # Original object contact shadows are painted into rose fabric. Do not
+   # export their opaque under-foot rectangles alongside the neutral shadow.
+   # Follow the source's bright porcelain/linen boundary, retaining1px ink.
+   r,g,b=rgb.astype(float).transpose(2,0,1);luma=.299*r+.587*g+.114*b
+   boundary=(luma>90)&(g>r*.56)&(b<g*1.05)&(mask>0)
+   lower={};upper={}
+   for x in np.where(np.any(mask>0,axis=0))[0]:
+    ys=np.where(boundary[:,x])[0]
+    # Under-foot cleanup must never trim a dark handle or ribbon above it.
+    if label.endswith('cup'):ys=ys[ys>=src[1]-35]
+    elif label.endswith('napkin'):ys=ys[ys>=src[1]+25]
+    if not len(ys):continue
+    lower[int(x)]=int(ys[-1]);upper[int(x)]=int(ys[0])
+   if lower:
+    columns=np.arange(min(lower),max(lower)+1)
+    low=median_filter(np.interp(columns,list(lower),list(lower.values())),size=5)
+    high=median_filter(np.interp(columns,list(upper),list(upper.values())),size=5)
+    for x,bottom,top in zip(columns,low,high):
+     mask[int(round(bottom))+2:,x]=0
+     if label.endswith('plate'):mask[:max(0,int(round(top))),x]=0
   # Remove detached islands, while retaining the one entire subject.
   n,labels,stats,_=cv2.connectedComponentsWithStats((mask>0).astype('uint8'));sizes=stats[:,cv2.CC_STAT_AREA];sizes[0]=0
   mask=(labels==int(np.argmax(sizes))).astype('uint8')*255
@@ -181,7 +208,7 @@ def tea(name,rel):
   a=rgba(rgb,mask);dx,dy=dst[0]-src[0],dst[1]-src[1];a=register(a,src,dst,scale)
   pigment=blend(pigment,a);sh=shadow(dst[0],dst[1]-2,rad[0],rad[1]);contacts=blend(contacts,sh)
   save(EDIT/name/(label+'.png'),a);Image.fromarray(mask).save(EDIT/name/(label+'-source-mask.png'))
-  components.append({'name':label,'source_foot':src,'target_foot':dst,'translation':[dx,dy],'uniform_scale':scale,'mask_polygon':points,'method':'individually fitted semantic trimap; source-color edge cleanup; explicit source-traced handle cavity; largest subject component','holes':holes,'shadow_radii':rad})
+  components.append({'name':label,'source_foot':src,'target_foot':dst,'translation':[dx,dy],'uniform_scale':scale,'mask_polygon':points,'method':'individually fitted semantic trimap; source-color edge cleanup; explicit source-traced handle cavity; source bright-boundary plus1px ink excludes embedded cloth contact shadows; largest subject component','holes':holes,'shadow_radii':rad})
  RECORDS.append({'asset':name,'source':rel,'components':components,'contact_shadow':'reconstructed neutral translucent ellipses, independently editable; original rose-fabric shadows excluded'})
  return write_parts(name,pigment,contacts)
 def flowers():

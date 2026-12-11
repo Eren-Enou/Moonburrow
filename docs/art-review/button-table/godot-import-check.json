@@ -177,137 +177,137 @@
     {
       "id": 1,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 114431
+      "differing_channel_values": 116231
     },
     {
       "id": 2,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 106641
+      "differing_channel_values": 108441
     },
     {
       "id": 3,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 98975
+      "differing_channel_values": 100775
     },
     {
       "id": 4,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 112390
+      "differing_channel_values": 114642
     },
     {
       "id": 5,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 104600
+      "differing_channel_values": 106852
     },
     {
       "id": 6,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 96934
+      "differing_channel_values": 99186
     },
     {
       "id": 7,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 114668
+      "differing_channel_values": 116155
     },
     {
       "id": 8,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 106878
+      "differing_channel_values": 108365
     },
     {
       "id": 9,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 99212
+      "differing_channel_values": 100699
     },
     {
       "id": 10,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 111814
+      "differing_channel_values": 113662
     },
     {
       "id": 11,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 103459
+      "differing_channel_values": 105307
     },
     {
       "id": 12,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 95947
+      "differing_channel_values": 97795
     },
     {
       "id": 13,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 109914
+      "differing_channel_values": 112039
     },
     {
       "id": 14,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 101559
+      "differing_channel_values": 103684
     },
     {
       "id": 15,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 94047
+      "differing_channel_values": 96172
     },
     {
       "id": 16,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 111652
+      "differing_channel_values": 113170
     },
     {
       "id": 17,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 103297
+      "differing_channel_values": 104815
     },
     {
       "id": 18,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 95785
+      "differing_channel_values": 97303
     },
     {
       "id": 19,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 119883
+      "differing_channel_values": 121696
     },
     {
       "id": 20,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 111868
+      "differing_channel_values": 113681
     },
     {
       "id": 21,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 103656
+      "differing_channel_values": 105469
     },
     {
       "id": 22,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 116927
+      "differing_channel_values": 119048
     },
     {
       "id": 23,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 108912
+      "differing_channel_values": 111033
     },
     {
       "id": 24,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 100700
+      "differing_channel_values": 102821
     },
     {
       "id": 25,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 119997
+      "differing_channel_values": 121526
     },
     {
       "id": 26,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 111982
+      "differing_channel_values": 113511
     },
     {
       "id": 27,
       "maximum_channel_difference": 2,
-      "differing_channel_values": 103770
+      "differing_channel_values": 105299
     }
   ],
   "texture_pixel_checks": [
@@ -349,17 +349,17 @@
     {
       "file": "tea_celestial.png",
       "pixels_exact": true,
-      "source_sha256": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088"
+      "source_sha256": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62"
     },
     {
       "file": "tea_mismatched.png",
       "pixels_exact": true,
-      "source_sha256": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54"
+      "source_sha256": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd"
     },
     {
       "file": "tea_wildflower.png",
       "pixels_exact": true,
-      "source_sha256": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317"
+      "source_sha256": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8"
     }
   ],
   "staged_source_sha256": {
@@ -370,9 +370,9 @@
     "cloth_moss_linen.png": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
     "cloth_rose_velvet.png": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
     "table_base.png": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
-    "tea_celestial.png": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088",
-    "tea_mismatched.png": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54",
-    "tea_wildflower.png": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317"
+    "tea_celestial.png": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62",
+    "tea_mismatched.png": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd",
+    "tea_wildflower.png": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8"
   },
   "selected_four_layer_RGBA8_bytes": 16384000,
   "imports_sha256": {

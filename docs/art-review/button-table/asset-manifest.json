@@ -99,42 +99,42 @@
     },
     {
       "file": "tea_celestial.png",
-      "sha256": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088",
-      "bytes": 209507,
+      "sha256": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62",
+      "bytes": 207783,
       "bbox": [
         143,
         188,
         1050,
         554
       ],
-      "zero_alpha_pixels": 911381,
-      "translucent_pixels": 45886
+      "zero_alpha_pixels": 911595,
+      "translucent_pixels": 46851
     },
     {
       "file": "tea_mismatched.png",
-      "sha256": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54",
-      "bytes": 230134,
+      "sha256": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd",
+      "bytes": 226688,
       "bbox": [
         143,
         191,
         1050,
         554
       ],
-      "zero_alpha_pixels": 904585,
-      "translucent_pixels": 45351
+      "zero_alpha_pixels": 905003,
+      "translucent_pixels": 46655
     },
     {
       "file": "tea_wildflower.png",
-      "sha256": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317",
-      "bytes": 219664,
+      "sha256": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8",
+      "bytes": 216049,
       "bbox": [
         143,
         190,
         1050,
         554
       ],
-      "zero_alpha_pixels": 911560,
-      "translucent_pixels": 46008
+      "zero_alpha_pixels": 911992,
+      "translucent_pixels": 47206
     }
   ],
   "source_manifest": "../../../art-source/button_table/manifest.json",

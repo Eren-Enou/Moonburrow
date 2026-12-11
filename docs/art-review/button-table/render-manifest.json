@@ -8,9 +8,9 @@
     "cloth_moss_linen.png": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
     "cloth_rose_velvet.png": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
     "table_base.png": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
-    "tea_celestial.png": "164157554ad5e976dc2cb5c4e6e4dabfb2ca82b4601fbdcc59748ef088722088",
-    "tea_mismatched.png": "2f792b3137bf95ceaf5a9091e2a7dd7a6542b253f520577cbe8d4389defbdd54",
-    "tea_wildflower.png": "a97c2e818f0c88279babfda5eaf4225075ff641e9fa0ab96e156eb95da24a317"
+    "tea_celestial.png": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62",
+    "tea_mismatched.png": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd",
+    "tea_wildflower.png": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8"
   },
   "count": 27,
   "rejected_combinations": 0,
@@ -21,7 +21,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_lantern",
       "path": "composites/01__cloth_rose_velvet__tea_wildflower__centre_lantern.png",
-      "sha256": "367ee20b012d840d6c35b1f88f63a23481103d409ce70fc12e74ba093becbc0f",
+      "sha256": "1d6912df76ff65497a9a5c7cde699217fb17539122e1c5d1ddcd4842ba512489",
       "previews": [
         {
           "path": "previews/1067x667/01__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
@@ -29,7 +29,7 @@
             1067,
             667
           ],
-          "sha256": "e12e938114f5d3c76e8660e08da06f8fd37e81d86adee6ebfcaba3d1c21fb4db"
+          "sha256": "2bba6eb190b1d7440b84caa878f0ba761644b5924736d997cac381969ce5ffa5"
         },
         {
           "path": "previews/800x500/01__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
@@ -37,7 +37,7 @@
             800,
             500
           ],
-          "sha256": "b374791cf197d735b73d989276ee9f80b229d356ec82c2448c2e732dc566f824"
+          "sha256": "d3bb19bb18f61dbedd10b0695dade85b36af2e0b40ea544faae4eeefacee118a"
         },
         {
           "path": "previews/533x333/01__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
@@ -45,7 +45,7 @@
             533,
             333
           ],
-          "sha256": "fa31f13d777ee1d5b4ad9812e1c61825fcc0ad0bb4fdf0dae8bc18859012e139"
+          "sha256": "804336ed95d44486ef63709db375b8dc9ddfec37ccffd23933c8c28ff3032162"
         },
         {
           "path": "previews/363x227/01__cloth_rose_velvet__tea_wildflower__centre_lantern.jpg",
@@ -53,7 +53,7 @@
             363,
             227
           ],
-          "sha256": "bac753ef005f027c532a5ee0f84b00c099e9ef4bcf079905bee2220dee01c4bf"
+          "sha256": "556e4e3e23f776fb2aff2cf8c5851aa92e29d5d860011740508f50cf4282ba5c"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_flowers",
       "path": "composites/02__cloth_rose_velvet__tea_wildflower__centre_flowers.png",
-      "sha256": "5ede536a8090f07c6b980162f566d34f6eb34a93a7de3c86bd6d5f995974e6f9",
+      "sha256": "1bc077618a61c9e7cfeaf60fb2d6d64505310f37aabf4548ba50acd783df99c4",
       "previews": [
         {
           "path": "previews/1067x667/02__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
@@ -71,7 +71,7 @@
             1067,
             667
           ],
-          "sha256": "32e4a2d133b3965da27aa74f9e07614e6101e0f34c5bc7aac0807e94fd2725e0"
+          "sha256": "5fbc6a5cefdc6a87700efb11e097f0aacdce2197bfcdf91b98a678a162ebc182"
         },
         {
           "path": "previews/800x500/02__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
@@ -79,7 +79,7 @@
             800,
             500
           ],
-          "sha256": "4d041857934c985b35ad548d34e486f8c330f680db245402c16c70911db2a51d"
+          "sha256": "051b72eaaae76e1441cc844fadef283b30618168a3f23bdd7b18a9f154fb3afc"
         },
         {
           "path": "previews/533x333/02__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
@@ -87,7 +87,7 @@
             533,
             333
           ],
-          "sha256": "0bb1146642bb74b02ffa27b61c4b6df4e18bbe752c19b3e8bc96361987307d0c"
+          "sha256": "b9faaf4edec0e31534f5a5012f1d6d4475d769325faa830f57367e6c5544cb10"
         },
         {
           "path": "previews/363x227/02__cloth_rose_velvet__tea_wildflower__centre_flowers.jpg",
@@ -95,7 +95,7 @@
             363,
             227
           ],
-          "sha256": "6be805fb8b80938ef2c302f09088930bfa7f03dfdb27419193756b561a6e66dd"
+          "sha256": "b0871ef78d7c96690dec9d925722b751a06dcea2658bdae54e03267d27c19ac4"
         }
       ]
     },
@@ -105,7 +105,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_fallen_star",
       "path": "composites/03__cloth_rose_velvet__tea_wildflower__centre_fallen_star.png",
-      "sha256": "7530a65d8d67f80d33eea79291a696cbe747ad80c8680dd6819f75d8197ab29f",
+      "sha256": "bbc51ab34869c428d4032c94ab824962554924c231fbedbc900c66af01dafb45",
       "previews": [
         {
           "path": "previews/1067x667/03__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
@@ -113,7 +113,7 @@
             1067,
             667
           ],
-          "sha256": "4a18a8115cbdf866b3630f25abdb894dd36b73f5fb6f936602d135697f422f4d"
+          "sha256": "5c340af0da0bb5bc7b13136d0ef42d2a1a4e35e5f2144974e4cffa5d2f54c379"
         },
         {
           "path": "previews/800x500/03__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
@@ -121,7 +121,7 @@
             800,
             500
           ],
-          "sha256": "a716ce3998c07ec4636c778a22a8abc91f296f038c5e9a7854d91ba1a4fe4866"
+          "sha256": "d9ada9a61fc92f7fa2a06fa0e4a62c9b24e9efe17305ebda01cc65b5ef5a4c1d"
         },
         {
           "path": "previews/533x333/03__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
@@ -129,7 +129,7 @@
             533,
             333
           ],
-          "sha256": "85aba531b720dda4535f0bbfa5a0dd01fd4e45fe6aa9a9288b7764f6a2d548ed"
+          "sha256": "00c1463ba12b1188a30e0a884581c7ca6dbc9927a74f72b9708562b2eef0d264"
         },
         {
           "path": "previews/363x227/03__cloth_rose_velvet__tea_wildflower__centre_fallen_star.jpg",
@@ -137,7 +137,7 @@
             363,
             227
           ],
-          "sha256": "8ae49d2e887c8905fe665d0bc595f5d5eeabc8281b58ba20a890a480e68a1de6"
+          "sha256": "ab8add0074f542943069cb402f04940c9f15829b809e54668cc4a0e23381f141"
         }
       ]
     },
@@ -147,7 +147,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_lantern",
       "path": "composites/04__cloth_rose_velvet__tea_mismatched__centre_lantern.png",
-      "sha256": "175819ef9303cd865269a22366915bc4d24e8dda6ba4592b8f8e51a14a3849d7",
+      "sha256": "1d39a90206f61fe1f6b579cebf102b7e3aee2855bb44da9b1b46748ecf6a8bb5",
       "previews": [
         {
           "path": "previews/1067x667/04__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
@@ -155,7 +155,7 @@
             1067,
             667
           ],
-          "sha256": "9b25a5d5b6f5fb4b437ee466516177a7077a59873bda4e8d3b70a5e2622610f5"
+          "sha256": "111e5d1a9012fd398706a162314b2282981cea17d7d2ddb1b2054567c79f6ad3"
         },
         {
           "path": "previews/800x500/04__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
@@ -163,7 +163,7 @@
             800,
             500
           ],
-          "sha256": "985623e54e4bb44ec3bc2b56dfeaba08e57ae1e1da6fb6582af65462bc273276"
+          "sha256": "db1e0d2efeacb43f5ecdb6d924ba126828d0ea61f90462bdfe14d74c528ff76f"
         },
         {
           "path": "previews/533x333/04__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
@@ -171,7 +171,7 @@
             533,
             333
           ],
-          "sha256": "2cbe456890850f4891b910a55cf880a161602c45327ba6c5909362938012ee51"
+          "sha256": "2baaae7584dce9c71f88c494c26c86f65f1dae95f555d3ebe8f730df58d162fb"
         },
         {
           "path": "previews/363x227/04__cloth_rose_velvet__tea_mismatched__centre_lantern.jpg",
@@ -179,7 +179,7 @@
             363,
             227
           ],
-          "sha256": "99d33e75390bc0d37170e8aeff6472bd1b3139bd4b6d1e3470a4aa185525538e"
+          "sha256": "bd7cddf233a4d5306d5d8bf09c2ec07600c2cd0769eac9d254747212f702a075"
         }
       ]
     },
@@ -189,7 +189,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_flowers",
       "path": "composites/05__cloth_rose_velvet__tea_mismatched__centre_flowers.png",
-      "sha256": "723181ffbb3b5c4e4995953397a2ba67670e5dcfa1b4634f12ddebc65ec2e4ae",
+      "sha256": "d782b93bbe309f025d424090963ba41e5502a7274203670e525e4cb4a4e5ca1d",
       "previews": [
         {
           "path": "previews/1067x667/05__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
@@ -197,7 +197,7 @@
             1067,
             667
           ],
-          "sha256": "5392f44603ff931a09a49b3774caef18e64f252429ef64371610a5eb436150e1"
+          "sha256": "418ff2fcf76825b21eec9d40e8bf0726d6af44a7da818a1cc595534b591812f7"
         },
         {
           "path": "previews/800x500/05__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
@@ -205,7 +205,7 @@
             800,
             500
           ],
-          "sha256": "09db35518bd408c35aa9bc92029fda6df3f25fde691c842c19d2c883afa6d97b"
+          "sha256": "048318852073a354040d6926595d34a64bc24b4a536d23df068adba660995f5e"
         },
         {
           "path": "previews/533x333/05__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
@@ -213,7 +213,7 @@
             533,
             333
           ],
-          "sha256": "34674bac0397010e6e52b27fc5b05817fa3e05599a1808e972b10b6c0d0a7cb0"
+          "sha256": "439d81d8d31faaacc845ef69867800391b74cfe72d48fb211c951fe6ff23d42e"
         },
         {
           "path": "previews/363x227/05__cloth_rose_velvet__tea_mismatched__centre_flowers.jpg",
@@ -221,7 +221,7 @@
             363,
             227
           ],
-          "sha256": "c6d84b56a7a6d9e12cbf3fd6ad3b9dc17f44d5833cb1b4e1a69a158330ff0476"
+          "sha256": "97972e21c0aa4b439a5e422c10d7c7759a9056e4e0eaed93b61ace53b02dd765"
         }
       ]
     },
@@ -231,7 +231,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_fallen_star",
       "path": "composites/06__cloth_rose_velvet__tea_mismatched__centre_fallen_star.png",
-      "sha256": "f9ddd529b8bd8cc835bccd029ad1e80b6f0f1c1c8524f3100332f128d44b4a13",
+      "sha256": "b8449574a4a050b25e4d63553c69fd3b08c06af4415dcf15b47c26b85af43e32",
       "previews": [
         {
           "path": "previews/1067x667/06__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
@@ -239,7 +239,7 @@
             1067,
             667
           ],
-          "sha256": "5c1df4aaa88b1a00ed00df87bb5921c8008f1a5fbab95a47f863584989ad1364"
+          "sha256": "ad77a8800af5f7af25b0ddcad339fbb794790423adb045503f7bd22471132a8e"
         },
         {
           "path": "previews/800x500/06__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
@@ -247,7 +247,7 @@
             800,
             500
           ],
-          "sha256": "7efcd0782ebb213decaee8ca126e5de38c3ddcd24798eea2a8e640d7b6fc07a2"
+          "sha256": "ee5c9b1957852a62381b538c7373a2658335d350d57c3e607998c6e84d6680cc"
         },
         {
           "path": "previews/533x333/06__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
@@ -255,7 +255,7 @@
             533,
             333
           ],
-          "sha256": "1a11f9f71ed3c0be39fab75bb175f895ce5310e6a476e7b7ea840bfda0803341"
+          "sha256": "3ee5d5ee98fe43eaf1209471ac6f1519d3de8e9bc3724beee83e52d842d7cc37"
         },
         {
           "path": "previews/363x227/06__cloth_rose_velvet__tea_mismatched__centre_fallen_star.jpg",
@@ -263,7 +263,7 @@
             363,
             227
           ],
-          "sha256": "e80b810176a5ce845afc08394c6d951302ab877c61923710d3ecb96866ec2ada"
+          "sha256": "918ce056d7d3009eeffc083b8263e14be044d828522ae525b298287edc5bd797"
         }
       ]
     },
@@ -273,7 +273,7 @@
       "tea": "tea_celestial",
       "centre": "centre_lantern",
       "path": "composites/07__cloth_rose_velvet__tea_celestial__centre_lantern.png",
-      "sha256": "46bae0a462e63232e749b116cbb4dcfb31683cd97287df491e9a555521f3bf0d",
+      "sha256": "71c7116d78133ad2e8bb24a09d5a8ed5600ecbae5560eea5de236385788c2e36",
       "previews": [
         {
           "path": "previews/1067x667/07__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
@@ -281,7 +281,7 @@
             1067,
             667
           ],
-          "sha256": "d290c9f1ac013094ccd6cdd2a088cdaa03b5673e0490bef41cc5a7a6129cfeb5"
+          "sha256": "89f8d169fe9d888318255860568dd74b819d4d24d79da16e71e64ca666394e2c"
         },
         {
           "path": "previews/800x500/07__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
@@ -289,7 +289,7 @@
             800,
             500
           ],
-          "sha256": "12e95b1928d934813c5fa9b5925caaafeb56c6fbd772f6e702cde0afb5b836ca"
+          "sha256": "3d68bbbf5a0c57b135e0741f4e3a850b28cc44882cac0f904cac1453d8f84917"
         },
         {
           "path": "previews/533x333/07__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
@@ -297,7 +297,7 @@
             533,
             333
           ],
-          "sha256": "9c05b56fa69ccbd4ba2070723f25ad4668569812624fed7956df56b5bd2bfccc"
+          "sha256": "314f7f28e13aabdeda3de8ce16beaf4ea09c2c49279667d7707f77c5b3b30e26"
         },
         {
           "path": "previews/363x227/07__cloth_rose_velvet__tea_celestial__centre_lantern.jpg",
@@ -305,7 +305,7 @@
             363,
             227
           ],
-          "sha256": "9de5bc95a7fab32b159d09e2e4a64868caf3c1193cb2ae8203d94ec2bff30004"
+          "sha256": "ab15f90fba90f27c144996ab3ec3f1513f95951c99dca479a740a57b0e8e4fcb"
         }
       ]
     },
@@ -315,7 +315,7 @@
       "tea": "tea_celestial",
       "centre": "centre_flowers",
       "path": "composites/08__cloth_rose_velvet__tea_celestial__centre_flowers.png",
-      "sha256": "673eb18afbee8263f38eab8f5e22b42c906a7ff40617dda505426d61a87ee787",
+      "sha256": "a36ae7d040e3e41d7dc181264671f340fb2533879273d9949b32a0ed477dbcb8",
       "previews": [
         {
           "path": "previews/1067x667/08__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
@@ -323,7 +323,7 @@
             1067,
             667
           ],
-          "sha256": "238adfb9a7c2643f1c1c682a53a86f90905d94f3ee78cbe93e0485f9c056344b"
+          "sha256": "ab177c957a6c47231515f2ff86b6b528b3e6360366334d9687bfe9548226c9f2"
         },
         {
           "path": "previews/800x500/08__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
@@ -331,7 +331,7 @@
             800,
             500
           ],
-          "sha256": "5d4ac64190e0b362027975d7551625b8fdca6d78d392c9ce8da508f18e9ba793"
+          "sha256": "044ea81e14974d2dbe03b20ca842a97a0e7593580649a7137b41c199d3d374e5"
         },
         {
           "path": "previews/533x333/08__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
@@ -339,7 +339,7 @@
             533,
             333
           ],
-          "sha256": "3544a7cff6fb8b9a1355ccc4b54880d3b15f40008c3f8ef128ff4b3f4074c462"
+          "sha256": "91d406fd9e50130130c33d454e0bd89bd4bb38dbcab5ed81073621b1ae1c2ccd"
         },
         {
           "path": "previews/363x227/08__cloth_rose_velvet__tea_celestial__centre_flowers.jpg",
@@ -347,7 +347,7 @@
             363,
             227
           ],
-          "sha256": "66095ceca82222ad90679120ab91216574c47a69c706146f4cc51613999480d8"
+          "sha256": "4f035ac5051915160282a322137bfe360221caf1a56d962dcf8f702b23d670d1"
         }
       ]
     },
@@ -357,7 +357,7 @@
       "tea": "tea_celestial",
       "centre": "centre_fallen_star",
       "path": "composites/09__cloth_rose_velvet__tea_celestial__centre_fallen_star.png",
-      "sha256": "39fad930564e78325a1ca6039717e6dcaa0e585b86cdb771412f840268c4096a",
+      "sha256": "67c6b7d8d855b0722436027e122828a076e3560a49bb6a6566240db3dddfb1c9",
       "previews": [
         {
           "path": "previews/1067x667/09__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
@@ -365,7 +365,7 @@
             1067,
             667
           ],
-          "sha256": "b2586641d25d9b3c45a50be9760b6dd8f64c08b7b5c0b32bfb91f664e89d0468"
+          "sha256": "9972924a08429b9bfe638e601f8a1d345339a4ef35ba2ce4552b679d7a1159b4"
         },
         {
           "path": "previews/800x500/09__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
@@ -373,7 +373,7 @@
             800,
             500
           ],
-          "sha256": "f84714714be9e6a87cc8181522d9bddce1a4e0af9f2d852b587ed5c688ed5ce9"
+          "sha256": "877d2115926cab42b2c14389324ee4c5e1c2d6c2a302f3c00322e23481ea5aee"
         },
         {
           "path": "previews/533x333/09__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
@@ -381,7 +381,7 @@
             533,
             333
           ],
-          "sha256": "a5be724f5b6e831164dbd496bf198fb500711382208f6efd33503c179d74dee4"
+          "sha256": "710827626b16f8bc4d0b0fcaa0be3af323348fd67e3a7205eaa93f646a37f154"
         },
         {
           "path": "previews/363x227/09__cloth_rose_velvet__tea_celestial__centre_fallen_star.jpg",
@@ -389,7 +389,7 @@
             363,
             227
           ],
-          "sha256": "8e673962c4b3cc8e7c929fb8b8772618210a9f97bc8a69ecee04a4a61fb38bee"
+          "sha256": "6067689c868f170defdca5eaac27a6a3c756be28da4eba43fd38a509dc235c28"
         }
       ]
     },
@@ -399,7 +399,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_lantern",
       "path": "composites/10__cloth_moss_linen__tea_wildflower__centre_lantern.png",
-      "sha256": "a6cc2c0ff1361b415293e9a97a9e760b536de8b7b36bbc5caa1ac755e286e116",
+      "sha256": "8215082f4852defddac225ae04fa0ef4b51a68874999b7986e4239cf0109c472",
       "previews": [
         {
           "path": "previews/1067x667/10__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
@@ -407,7 +407,7 @@
             1067,
             667
           ],
-          "sha256": "01733d271b3ebb4270412fc1babc45b7b84d7c9ff74054bc0c09cc8f81f9290f"
+          "sha256": "7839660ea0b4ffcae8c8a48a1fc66194b0ab660b601506205a26a60ef86260d5"
         },
         {
           "path": "previews/800x500/10__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
@@ -415,7 +415,7 @@
             800,
             500
           ],
-          "sha256": "4a130bab5475807bbca433642c72cfa41fb58eab0f5bb5683c145d130f58311b"
+          "sha256": "630930319abf290f05a6ca2e093da9da80379894d0701d21b14cfc00629c9d54"
         },
         {
           "path": "previews/533x333/10__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
@@ -423,7 +423,7 @@
             533,
             333
           ],
-          "sha256": "d0a3898fcb1ed1407bf03754d9a6da58d4fa23e3c0e52317d92a0fa45efcb481"
+          "sha256": "c1df96650dff38de73455e67a02634c75c9402813a0898f8592876f2241f8b2e"
         },
         {
           "path": "previews/363x227/10__cloth_moss_linen__tea_wildflower__centre_lantern.jpg",
@@ -431,7 +431,7 @@
             363,
             227
           ],
-          "sha256": "dc1d087c0a45e750aaa8e4a9d9ad62049c7d29575c5f5886af256c287767009b"
+          "sha256": "63fa7e4ff5e526c92213eb8b6694b575f61a7d5f13498122be2beeadf98d5d9f"
         }
       ]
     },
@@ -441,7 +441,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_flowers",
       "path": "composites/11__cloth_moss_linen__tea_wildflower__centre_flowers.png",
-      "sha256": "207dea270779fc26300529d6d92e66908c5935d417e02c4b951e84a2f9951a0d",
+      "sha256": "3b1f1e04d603c4161172e595e3765bccb854ff6945e9f531f56b8f7acf4c7bdf",
       "previews": [
         {
           "path": "previews/1067x667/11__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
@@ -449,7 +449,7 @@
             1067,
             667
           ],
-          "sha256": "dc10c1b974525ed5255ddf35fb38a964fcf101d988d967299e4357ff27c19337"
+          "sha256": "ae05af144e9b3823271dc8785e9111c27e8c1557b08db5b4892c2924d62f1c2f"
         },
         {
           "path": "previews/800x500/11__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
@@ -457,7 +457,7 @@
             800,
             500
           ],
-          "sha256": "eb189617a3d0d3c69534428e2cedd0eedfd64fe35a19fe4691d579ad2ab99a36"
+          "sha256": "d77d7f02682a0936b0cfc66ef5dc34a6aee288efd6568670439480e4d6322a75"
         },
         {
           "path": "previews/533x333/11__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
@@ -465,7 +465,7 @@
             533,
             333
           ],
-          "sha256": "2ca5ca8d8bb64d241c5d97e110675c66204d3d1a534ad23a6ba6dff2627e0d54"
+          "sha256": "338d7f6b7f2bf745d97f12a7bbe009e8e159d4a9979d052942e1286a455cf89d"
         },
         {
           "path": "previews/363x227/11__cloth_moss_linen__tea_wildflower__centre_flowers.jpg",
@@ -473,7 +473,7 @@
             363,
             227
           ],
-          "sha256": "c1291bb543eaa09adccdb8fca324d42da5d8aada03668dd503711cb6734462f5"
+          "sha256": "015fd4399ed346bd800ba821a94fa3c4b4a1e61f920cec1d74a9b52eab66e234"
         }
       ]
     },
@@ -483,7 +483,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_fallen_star",
       "path": "composites/12__cloth_moss_linen__tea_wildflower__centre_fallen_star.png",
-      "sha256": "48f1c777707176d98ba33e0b94f7afe82892403e91cecc1f9f6f15b6b47c5a38",
+      "sha256": "bace55336da1a1dd8731e4400ab6539a56576cb5444bfa7be359ca2ce6f2cd7a",
       "previews": [
         {
           "path": "previews/1067x667/12__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
@@ -491,7 +491,7 @@
             1067,
             667
           ],
-          "sha256": "94bfd0195627f11b5a669593b72fb9ac6d132276cbe988baeb2a58d28a95c453"
+          "sha256": "c25f6b1641ae4150d6e3ffce979c33469b117872bb9164221d98be8b83abd08a"
         },
         {
           "path": "previews/800x500/12__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
@@ -499,7 +499,7 @@
             800,
             500
           ],
-          "sha256": "316709fe7de67ba0630a026095476f5829b407e906d8388ddff6f9df3b69fe47"
+          "sha256": "1eda523a7e9c48d74da1679ff6a5c917591f229bc63ffd77b76075a8b3a429f0"
         },
         {
           "path": "previews/533x333/12__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
@@ -507,7 +507,7 @@
             533,
             333
           ],
-          "sha256": "4df53ed3e90ff716e44b67a50d5b398e43f22b089b411d87f8eb82cce93580f0"
+          "sha256": "5796c9bfe2e712e2a99459abdb7deed6333c080e9db3ae8cf37476a3f399f3ed"
         },
         {
           "path": "previews/363x227/12__cloth_moss_linen__tea_wildflower__centre_fallen_star.jpg",
@@ -515,7 +515,7 @@
             363,
             227
           ],
-          "sha256": "30481bb352323842a082c6be75452d1b8b89b1f01a74f1ec7cd1d102c53330dd"
+          "sha256": "8f6deca8c5c5e92fbd3d0970cedeabf8fffadaf6b4ce0e5d9f2fbeba3df390a3"
         }
       ]
     },
@@ -525,7 +525,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_lantern",
       "path": "composites/13__cloth_moss_linen__tea_mismatched__centre_lantern.png",
-      "sha256": "86956e1ba99300fa9221caf1a5be4c2ad5db3145ddd6b668c215ab1c79ce6622",
+      "sha256": "84fc4acfdcc89f40f9987527d5cfaca1e56da1ee1527a140c4c59c57c2e71698",
       "previews": [
         {
           "path": "previews/1067x667/13__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
@@ -533,7 +533,7 @@
             1067,
             667
           ],
-          "sha256": "bf79eb42a1b568c509b119293eab423e48193b577fd357e71c03c321ca0f694d"
+          "sha256": "176be68f2a7bde0357592573d2f6dc1fcb53bb428649702ba1b5df0b679a6bfc"
         },
         {
           "path": "previews/800x500/13__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
@@ -541,7 +541,7 @@
             800,
             500
           ],
-          "sha256": "df08fd40ee138dbcac6fd00e71368eab57a7b9d6d58cf4a3e775f028a68d5b75"
+          "sha256": "b1a1a94bfc7f61375914e93181f02a32260417a2db1c461a7ef85da5035d69aa"
         },
         {
           "path": "previews/533x333/13__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
@@ -549,7 +549,7 @@
             533,
             333
           ],
-          "sha256": "19caa65bd778be62de966ac4e91937595635d19ef7daa0e54955c7a0530838a2"
+          "sha256": "10928021608ce3de1fce70503707946b492b5ec33884cba41d0817769b75e34a"
         },
         {
           "path": "previews/363x227/13__cloth_moss_linen__tea_mismatched__centre_lantern.jpg",
@@ -557,7 +557,7 @@
             363,
             227
           ],
-          "sha256": "19dc7f13e311cbfb8e778a05abff0c4e6aea17859d4c024516e96c12899cdb30"
+          "sha256": "cff828c91ac7b3a57a7bd6152789563dc58f84e92ab41e2dcb80dfe37b22fdc5"
         }
       ]
     },
@@ -567,7 +567,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_flowers",
       "path": "composites/14__cloth_moss_linen__tea_mismatched__centre_flowers.png",
-      "sha256": "357abadfe55346245c30c417b6866cc4efe975d5552706a663fbec471c1453a1",
+      "sha256": "1998a7bd0efec16435919b03da816850d66d685c67b6a3b91df8f428d9c7ce87",
       "previews": [
         {
           "path": "previews/1067x667/14__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
@@ -575,7 +575,7 @@
             1067,
             667
           ],
-          "sha256": "34fe360a797756b42e489ea67c898a0a3608ec5c8ae3997105a3b90fdfd9dbde"
+          "sha256": "e154bcd44d15b4196287288d1e23bd775bdb9906ca8ab0a0ebaef33017141df6"
         },
         {
           "path": "previews/800x500/14__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
@@ -583,7 +583,7 @@
             800,
             500
           ],
-          "sha256": "76a1f119127af71b9902a2a7619be9e8b52424e5bd8b9ded77d455fc07ca50c6"
+          "sha256": "60fc8d7a81c8f9070386943da6ba689d5bea7a18a2bdc983e18fb44bce4b145c"
         },
         {
           "path": "previews/533x333/14__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
@@ -591,7 +591,7 @@
             533,
             333
           ],
-          "sha256": "18eaf29af3d461755274c51a74ca924504b2eb82bb5094f0ffd0853761449808"
+          "sha256": "a987053a87dcb5c0ef602db368b1c2b1f238579cb8905e6f16bfc5f54a18bae6"
         },
         {
           "path": "previews/363x227/14__cloth_moss_linen__tea_mismatched__centre_flowers.jpg",
@@ -599,7 +599,7 @@
             363,
             227
           ],
-          "sha256": "894f82fd8ad69e0414789e4bde95020b051538f6b4ef434f426844face18d71a"
+          "sha256": "6976e78bd209f91fe8d5e6c6c8f9a2deb1f7376296fffc63806137d0e8a841e7"
         }
       ]
     },
@@ -609,7 +609,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_fallen_star",
       "path": "composites/15__cloth_moss_linen__tea_mismatched__centre_fallen_star.png",
-      "sha256": "535ee9a4d622788c3631c6a887b62bc610977f6522edf1ca007a0f57e2b61fc3",
+      "sha256": "24fc6407481ef56c58ecc4ff9b307400482ad51e5258734dc80cb41edd725ab6",
       "previews": [
         {
           "path": "previews/1067x667/15__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
@@ -617,7 +617,7 @@
             1067,
             667
           ],
-          "sha256": "80d33d1c814ce638c9f6ec2c92668f0d9e0af599eaff267719853694487c2f63"
+          "sha256": "6c3f94b06776025911b281fbf2b636ea4e169fceb83f272cb78cdf470f37453d"
         },
         {
           "path": "previews/800x500/15__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
@@ -625,7 +625,7 @@
             800,
             500
           ],
-          "sha256": "051baed4d9c2da609878d5c7bdcabc2abac632f2ba85cd28b3072cff87b5f9cc"
+          "sha256": "57fe2aac9c4f0b2bcdb6c796d2d6c36b22601618e5407356d2100c664ca1702e"
         },
         {
           "path": "previews/533x333/15__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
@@ -633,7 +633,7 @@
             533,
             333
           ],
-          "sha256": "831ec8d30859c4fcb19b79878acbb1a8312dc49a9309c235d04274cf329fbf5b"
+          "sha256": "8fb91d86c73a6fe2b1d7143f6a43894c7a7e1c9ab58796150a3ec0795265f0bf"
         },
         {
           "path": "previews/363x227/15__cloth_moss_linen__tea_mismatched__centre_fallen_star.jpg",
@@ -641,7 +641,7 @@
             363,
             227
           ],
-          "sha256": "eb11e2bb488e6e9391d491f89f8d567a7d32ed23e2b657d44a27071aadd3e1c3"
+          "sha256": "e1fa74b271906a09aeeb6c3b3a8ce5bbecd4587cdeac3a2cf2f9ffd29086b015"
         }
       ]
     },
@@ -651,7 +651,7 @@
       "tea": "tea_celestial",
       "centre": "centre_lantern",
       "path": "composites/16__cloth_moss_linen__tea_celestial__centre_lantern.png",
-      "sha256": "2811208162c455bd267c717789aa75e64c5419e00c87b968e002761347214495",
+      "sha256": "2c14832c343d42450f195ad4a051468399bbc4f73d44908ea45723e5ef9e18bf",
       "previews": [
         {
           "path": "previews/1067x667/16__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
@@ -659,7 +659,7 @@
             1067,
             667
           ],
-          "sha256": "18fadc0b9164c0267079358602560e815fa80c71fe3f1ce7368b9a8609e53f66"
+          "sha256": "0e583dae1ca3d3c44b514cbed7f58d330a48c470214785e1da47c8d244d45991"
         },
         {
           "path": "previews/800x500/16__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
@@ -667,7 +667,7 @@
             800,
             500
           ],
-          "sha256": "20771be46acde3e6126c9bad1e36b8be1bbb0f8900bc97824833fb18ce2ebe27"
+          "sha256": "06f2da4730e9d65c34b3be27cde3c52fab9f08f1f23096f7eded0cf14a156ad1"
         },
         {
           "path": "previews/533x333/16__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
@@ -675,7 +675,7 @@
             533,
             333
           ],
-          "sha256": "d04ba8e66ab5a640ec55551eab83cb567b6a93ee074733357567c9e0df605a5e"
+          "sha256": "6a4475a446e93d8009cd73ea454e246050f14c753e302c7f698c6ac15f561798"
         },
         {
           "path": "previews/363x227/16__cloth_moss_linen__tea_celestial__centre_lantern.jpg",
@@ -683,7 +683,7 @@
             363,
             227
           ],
-          "sha256": "483b5940e2eb903d04bf78f88bde9cbff73aa7814f564ece9a43c5982edbb97c"
+          "sha256": "a9055826a2a1b9cc5dadfb282e0f056618644668ae841fe91024dd82d937e023"
         }
       ]
     },
@@ -693,7 +693,7 @@
       "tea": "tea_celestial",
       "centre": "centre_flowers",
       "path": "composites/17__cloth_moss_linen__tea_celestial__centre_flowers.png",
-      "sha256": "3d51561171dd7f8caf1d98204c00c021703417dff96e9bc4b0efcefaa82f1627",
+      "sha256": "3c034453178a8ecfdb02ac13a53e854e7f77b6e6c202126d9b9a9bef29f5fe92",
       "previews": [
         {
           "path": "previews/1067x667/17__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
@@ -701,7 +701,7 @@
             1067,
             667
           ],
-          "sha256": "3881b0ac27f7030e530d6629849160e96f27eb801361d8038369942b6084a21b"
+          "sha256": "320ea413ed5524585129909734acb77374c7e0971f738199ca61a8022c8213ef"
         },
         {
           "path": "previews/800x500/17__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
@@ -709,7 +709,7 @@
             800,
             500
           ],
-          "sha256": "5fcf153423327b2258968a8f768bd4f251fbc5e881c0c93db2ed918ed3131115"
+          "sha256": "7c2aa1a2d7e08a6742172bcd9e6196c985126487fabd5a95497e317004adc048"
         },
         {
           "path": "previews/533x333/17__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
@@ -717,7 +717,7 @@
             533,
             333
           ],
-          "sha256": "cffefb2aa5da16bdfc4bbef92438b27c1196a856e123544edb1ee8853efbaca1"
+          "sha256": "69e72a923ede4ea286f51cfd358c1c203c7f92cf37b437b3e8c72920ce293760"
         },
         {
           "path": "previews/363x227/17__cloth_moss_linen__tea_celestial__centre_flowers.jpg",
@@ -725,7 +725,7 @@
             363,
             227
           ],
-          "sha256": "972dc4bf2378460f17f004119173a0c89563e9c3f32bf7f6cdaa456902331cfd"
+          "sha256": "863843f672d5814622138125e5d219b6dddf3a2710160669d124e463d7990ec2"
         }
       ]
     },
@@ -735,7 +735,7 @@
       "tea": "tea_celestial",
       "centre": "centre_fallen_star",
       "path": "composites/18__cloth_moss_linen__tea_celestial__centre_fallen_star.png",
-      "sha256": "1158e486a2f84fa09e15cadd9967e035cdcab650c26f311c75b713c1363d56d9",
+      "sha256": "61dee2c6a781c503375669433e071dabaf67dd87cb6b24b96d9f194e6bb62397",
       "previews": [
         {
           "path": "previews/1067x667/18__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
@@ -743,7 +743,7 @@
             1067,
             667
           ],
-          "sha256": "b9309ae39d3b572744bada12ffc998b3010ed002914ba906fad66158c9f44728"
+          "sha256": "88faae116af588057011a2f1ef640eb4d97a6e62ff1ba724264cd80b4331b138"
         },
         {
           "path": "previews/800x500/18__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
@@ -751,7 +751,7 @@
             800,
             500
           ],
-          "sha256": "ca75aa9f94feb4729a09266f323c910c5015f95aee439595533479809ac2dc76"
+          "sha256": "053695ab50ccabb397a7c569907061a2c266c7486e9c75cc256cb8ddb338b01c"
         },
         {
           "path": "previews/533x333/18__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
@@ -759,7 +759,7 @@
             533,
             333
           ],
-          "sha256": "7b795a20079328c6029bc097e52757c48eb379a877bf5febb34c6335353b94e6"
+          "sha256": "2c26cf6c2f0f9b85b801b9591162ee6d5986cc9ab6deadb366a498b934c56844"
         },
         {
           "path": "previews/363x227/18__cloth_moss_linen__tea_celestial__centre_fallen_star.jpg",
@@ -767,7 +767,7 @@
             363,
             227
           ],
-          "sha256": "0a7faa07a4f1fcd7a905bce9ffd8efa976f83dac6f41923866d3fbe61418aefa"
+          "sha256": "ac6b69ea860e99c2c6283b68bf49e21da596ff5ec98a90c771c740f459688a13"
         }
       ]
     },
@@ -777,7 +777,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_lantern",
       "path": "composites/19__cloth_midnight_blue__tea_wildflower__centre_lantern.png",
-      "sha256": "a28852bbc16f0e91fc2e3496368e0f2c0b60a9cc028cc15fd98a3f8a086bce94",
+      "sha256": "c5ae3d0103db3f66b0e7d8d991adef24a8a42165027548ded7afb0efd6c1b142",
       "previews": [
         {
           "path": "previews/1067x667/19__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
@@ -785,7 +785,7 @@
             1067,
             667
           ],
-          "sha256": "ec290d7523fdd4fe7b90e55823d5271331ba82745cc6f6e73cbee0544cb1165f"
+          "sha256": "917b44ce12b9f72eeff46082662d717c149d1d547c3f11352233380cc9710c27"
         },
         {
           "path": "previews/800x500/19__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
@@ -793,7 +793,7 @@
             800,
             500
           ],
-          "sha256": "824cb3f721aea9000614163b3ba6cbe4a73ffdc3cd2c22eb0f76a3be4b081984"
+          "sha256": "6f3c07c614e78746ec360b01d9e61e2899fbbc4bba98f1ee5e083470b9e98998"
         },
         {
           "path": "previews/533x333/19__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
@@ -801,7 +801,7 @@
             533,
             333
           ],
-          "sha256": "939bbdb40b67967cdf6a7cb53f0f661714273fe570fff10588982467920bbe52"
+          "sha256": "c869f745fef5186e922c77d8edc65efcfbdda31960a627d1419113e4d9b1ff00"
         },
         {
           "path": "previews/363x227/19__cloth_midnight_blue__tea_wildflower__centre_lantern.jpg",
@@ -809,7 +809,7 @@
             363,
             227
           ],
-          "sha256": "1d945a16709b168228af46588a136fd7754493dc7ddb352d727fef2c38e9881f"
+          "sha256": "6f6a79d975ec5d1e69936f16f50d56828cae660ad38f0cc228d9f7e0b4dfa1f2"
         }
       ]
     },
@@ -819,7 +819,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_flowers",
       "path": "composites/20__cloth_midnight_blue__tea_wildflower__centre_flowers.png",
-      "sha256": "65fa56c9e348f00c7b2c12a6343d5f889f6062b61c3b3ff100edf483c188f3c1",
+      "sha256": "8990f07a16b9bda816b616d8046e9af4530d051c962dcab401e1d1769bb28adc",
       "previews": [
         {
           "path": "previews/1067x667/20__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
@@ -827,7 +827,7 @@
             1067,
             667
           ],
-          "sha256": "f503bc0df3e148480b4517cfa35b0dd42474f482696c3354c4989be376c95e60"
+          "sha256": "295bab358a599bd54df2c334b3c3aa51ee312f9c26de9632fd3c9fb2ff45ab20"
         },
         {
           "path": "previews/800x500/20__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
@@ -835,7 +835,7 @@
             800,
             500
           ],
-          "sha256": "111a5714fe94e390feb872cfc30ef02d87f7358a46081ac73534a66ca7c364e0"
+          "sha256": "3a4d6c5340a101528776f72a3eedb506842c05418e416b5dc20480db0b5e300e"
         },
         {
           "path": "previews/533x333/20__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
@@ -843,7 +843,7 @@
             533,
             333
           ],
-          "sha256": "ae9253334fcefb2c971e72e73f30768106137604b8ca8191ed1362d679fb5478"
+          "sha256": "587d1c2163977676f5bdb9d861fbbc83d77a588f36d384e8ca696d52f001d5c2"
         },
         {
           "path": "previews/363x227/20__cloth_midnight_blue__tea_wildflower__centre_flowers.jpg",
@@ -851,7 +851,7 @@
             363,
             227
           ],
-          "sha256": "df218b3b81dda6d56ec772731af31015eedc8ca389c607434c1027074fc7aa12"
+          "sha256": "229975fe98ba103bfb4deba57a664ed146f4b938b83d4592bbf43cf57c97ee9a"
         }
       ]
     },
@@ -861,7 +861,7 @@
       "tea": "tea_wildflower",
       "centre": "centre_fallen_star",
       "path": "composites/21__cloth_midnight_blue__tea_wildflower__centre_fallen_star.png",
-      "sha256": "6259acc6779734784fe1e902f3c9a5c946e7c870f1b9816080b6ac407874efda",
+      "sha256": "ed2ed97d2a81563e6ce0d0c5c057494550986be6eb02a9669ad9755f0038f6f0",
       "previews": [
         {
           "path": "previews/1067x667/21__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
@@ -869,7 +869,7 @@
             1067,
             667
           ],
-          "sha256": "eb8b84baedd84a788286398f89d2d1ed862961ae16b968166ac9601717e58375"
+          "sha256": "7fe34e99077a3137bb13f5659b7f72093b1426f4e5cfb42fb7044e8ac9e08959"
         },
         {
           "path": "previews/800x500/21__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
@@ -877,7 +877,7 @@
             800,
             500
           ],
-          "sha256": "ae7de4ebabaebbc7d37d23022d8dd9541ec647a5044eb464a28b6ba02234688f"
+          "sha256": "65557ba4d207ed86a2d732afda3831cd2a1caa0b96a9da43cad059bb378a51b6"
         },
         {
           "path": "previews/533x333/21__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
@@ -885,7 +885,7 @@
             533,
             333
           ],
-          "sha256": "a5b46e701f75b29ed2feafcb7f32e24d8c2eb0fa7ec03aafc12d2156f37d2843"
+          "sha256": "17beb5b0bfe21ef8c3bb85f81be6f9b18e7d33ef18854e9b06713700e945d413"
         },
         {
           "path": "previews/363x227/21__cloth_midnight_blue__tea_wildflower__centre_fallen_star.jpg",
@@ -893,7 +893,7 @@
             363,
             227
           ],
-          "sha256": "e3d7b5d1acd6079aa83b667d6c7f315d31ad645ff11851710f1b71a04dbd69de"
+          "sha256": "4d85baaeb255070c2f0087497c4eee092c258e91b4642dc0162e7b9546dca308"
         }
       ]
     },
@@ -903,7 +903,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_lantern",
       "path": "composites/22__cloth_midnight_blue__tea_mismatched__centre_lantern.png",
-      "sha256": "bd25c957d2985b3f142de64fbd2737e1d652a26e9a98bc909ab05c55c75c5fa2",
+      "sha256": "74046c1c7698184fbd52a8f3945b5c045c9a666e639a82f1ee3422b2a65f8eae",
       "previews": [
         {
           "path": "previews/1067x667/22__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
@@ -911,7 +911,7 @@
             1067,
             667
           ],
-          "sha256": "719f38afce48d77f18027a35f8fbe30e9758a7279de904007622a24fcbc3f909"
+          "sha256": "3c7eb705f94bbd7895ba4ffe763c24b0d0c368e66ede8d377a05071860a0d13b"
         },
         {
           "path": "previews/800x500/22__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
@@ -919,7 +919,7 @@
             800,
             500
           ],
-          "sha256": "9db0953119be607ef44d4c09a1c8a68dc1480befa0edffc17cef9d0a7e642b4f"
+          "sha256": "9b016a939f63eea0afc6bacc5407cf9ef9bc24aabd736f1c7046e4c3c6ec1229"
         },
         {
           "path": "previews/533x333/22__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
@@ -927,7 +927,7 @@
             533,
             333
           ],
-          "sha256": "2b728c4b3cce2ecc454b27e9b9bccc391e356f9409e7c55be85de07b917c76c6"
+          "sha256": "f78eedbb043b70ba113a1a0a2d55d65ee11f16b38adf5f3dda83e18eb4104158"
         },
         {
           "path": "previews/363x227/22__cloth_midnight_blue__tea_mismatched__centre_lantern.jpg",
@@ -935,7 +935,7 @@
             363,
             227
           ],
-          "sha256": "a1029279e9381f189c1d109c08c6b953c156d1af378142e4a4326e8026e9733f"
+          "sha256": "3b06a908f2be8471ecb937c586eaa2a119d2f6fff9dfed6aa30925740df60647"
         }
       ]
     },
@@ -945,7 +945,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_flowers",
       "path": "composites/23__cloth_midnight_blue__tea_mismatched__centre_flowers.png",
-      "sha256": "315bd7f2398710c05c8f0630ad09b0836447ddffebd9af2d8b36063ad7a8a630",
+      "sha256": "91b8010cd88312a641b8cc115d17bfbc1b985faaadfcda96965b953cd28d5a67",
       "previews": [
         {
           "path": "previews/1067x667/23__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
@@ -953,7 +953,7 @@
             1067,
             667
           ],
-          "sha256": "07587aae73ca7568e69737ba4a5eab6d04592e3affc2950d9d7cbd4e395f9e26"
+          "sha256": "3e7ff78504e05bf53f0c072d84ea907202da5ffa83338ddb6d320f57671ff85b"
         },
         {
           "path": "previews/800x500/23__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
@@ -961,7 +961,7 @@
             800,
             500
           ],
-          "sha256": "a81303596ea9fc690ba19d041a0087e5902a3488ed425b891c80dac67a16f20f"
+          "sha256": "01cfef873d1576fb9fa28f7988b4aff1a04ddc3c561dccd618b90a03149153ac"
         },
         {
           "path": "previews/533x333/23__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
@@ -969,7 +969,7 @@
             533,
             333
           ],
-          "sha256": "714b259c85d304f8101a811fbb18a17729af94513229450aad2a68c133ebd6ec"
+          "sha256": "182acb95396a24ea491b13e2896e325bf1332464ebcf826f31776b0a2e83ece4"
         },
         {
           "path": "previews/363x227/23__cloth_midnight_blue__tea_mismatched__centre_flowers.jpg",
@@ -977,7 +977,7 @@
             363,
             227
           ],
-          "sha256": "cfeb00b5b053a21a384ff0a769cadcf4c1a9ef44d4e99f125eb6026ac6a9df2f"
+          "sha256": "7bf2b3ab6eafeb72127e55b6a35f219d4222caaa4d398b74d8b64b239c5da29b"
         }
       ]
     },
@@ -987,7 +987,7 @@
       "tea": "tea_mismatched",
       "centre": "centre_fallen_star",
       "path": "composites/24__cloth_midnight_blue__tea_mismatched__centre_fallen_star.png",
-      "sha256": "5db45a6cbfa83d94be514c2417235a96115a1495c8e9a37a99a60545007413a3",
+      "sha256": "d79f9c29d646e897c747e45ffacdc31ed9a8256c7c08013211d8e71e055f9761",
       "previews": [
         {
           "path": "previews/1067x667/24__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
@@ -995,7 +995,7 @@
             1067,
             667
           ],
-          "sha256": "7a2069347413a75e2349a7ac94840d0e805ba11684b155deab3c7d1755985a4c"
+          "sha256": "c968db3d411341e19f9f20e68538fd404a0da73b754690f63bd45b4af8f3342d"
         },
         {
           "path": "previews/800x500/24__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
@@ -1003,7 +1003,7 @@
             800,
             500
           ],
-          "sha256": "3ed76ca4a096ab6895792cd448313c837fa2441fefa41608312bff69a123c47f"
+          "sha256": "990697da2d7da1f4e960f32449514b13b1ec6b244c68e2094f5915a79a8be4d7"
         },
         {
           "path": "previews/533x333/24__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
@@ -1011,7 +1011,7 @@
             533,
             333
           ],
-          "sha256": "99f54eff280b979ee893ee70b0a30422cb9b44243f48ec0936984f362dd34bd0"
+          "sha256": "81407de21cc4d1c3fb3e4d1cd3fd4f42cc626c9a9d92d51eb93772dbcb0af7b1"
         },
         {
           "path": "previews/363x227/24__cloth_midnight_blue__tea_mismatched__centre_fallen_star.jpg",
@@ -1019,7 +1019,7 @@
             363,
             227
           ],
-          "sha256": "d151be56f7c3c21c398a1602ac7fcca2e8bd2e824a477c7eb8e2218730c0f461"
+          "sha256": "9517adb402cbfa5d19fcf69257335fc3714139b1daf17af69831002dc1b0aa22"
         }
       ]
     },
@@ -1029,7 +1029,7 @@
       "tea": "tea_celestial",
       "centre": "centre_lantern",
       "path": "composites/25__cloth_midnight_blue__tea_celestial__centre_lantern.png",
-      "sha256": "3d0eb22e6746563993111db3b2213a071a55a19cbd8783d63742ae78c7974dbf",
+      "sha256": "4c25581dd0feff49c056d972d9854b7af2017ad2a7bd88c8a7167f7586e096f2",
       "previews": [
         {
           "path": "previews/1067x667/25__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
@@ -1037,7 +1037,7 @@
             1067,
             667
           ],
-          "sha256": "1d4b634fc1265366baf4df9928c3d2dd6139f487dfc060447119676cd36a2036"
+          "sha256": "a819d87fd6a9939fcf7cca9db903ae61fd3d091084ce8e156ef714d084aa8f64"
         },
         {
           "path": "previews/800x500/25__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
@@ -1045,7 +1045,7 @@
             800,
             500
           ],
-          "sha256": "b5dfd0f4bd7c5cf3db3486768734ca2fe54372faee0d778e27a9a711b214a7d5"
+          "sha256": "31037b5a5e1cb8284ad1bc04ad41af75627e92af6b2b052fd18f45078c0ba9ff"
         },
         {
           "path": "previews/533x333/25__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
@@ -1053,7 +1053,7 @@
             533,
             333
           ],
-          "sha256": "4a47e9fb1a141a76a249a842fcff50e6acf9c3c3bdd8e1fce546caba40db614c"
+          "sha256": "6d390032aede73060971eb86ea935ee726c4fd4b27aa25ebf53bdf486bb31907"
         },
         {
           "path": "previews/363x227/25__cloth_midnight_blue__tea_celestial__centre_lantern.jpg",
@@ -1061,7 +1061,7 @@
             363,
             227
           ],
-          "sha256": "4800e6181e9b007a53f731fce71e7fa4bc4789f8a0a063ce17ea6975be2b6ce7"
+          "sha256": "3a052546b14e45a804184c8198cb63cffac2e89b5c83677acd55c93f8fd0a38a"
         }
       ]
     },
@@ -1071,7 +1071,7 @@
       "tea": "tea_celestial",
       "centre": "centre_flowers",
       "path": "composites/26__cloth_midnight_blue__tea_celestial__centre_flowers.png",
-      "sha256": "14e779dd570d4d9306a78dee39ff6e92e14f78dadccf0db803be5dc821e87b72",
+      "sha256": "3b505bbc2c7c4e3598f6cecea73028239bc20e1322bcc41057bbf143aa73d16b",
       "previews": [
         {
           "path": "previews/1067x667/26__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
@@ -1079,7 +1079,7 @@
             1067,
             667
           ],
-          "sha256": "a0f5f0e81e62a0528ee15a1b740409a6f9cea3f7d0541a451055cb49dc22303c"
+          "sha256": "894cf521ca3f91b4369dbc393627f0a7a8d5bb1d7cb1e0f1cfd6216ea2b9a29b"
         },
         {
           "path": "previews/800x500/26__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
@@ -1087,7 +1087,7 @@
             800,
             500
           ],
-          "sha256": "2a5c2e34f510a027cbc89750c0d1f48b8ed4bc739e3a7d098941956e99724fbf"
+          "sha256": "35b2618c0e421c5d1e3e5cff12c2f64dbb76f7942fe5d967bc220f03974cfa61"
         },
         {
           "path": "previews/533x333/26__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
@@ -1095,7 +1095,7 @@
             533,
             333
           ],
-          "sha256": "98a71b959f654d828f8b6ebfcf7cd02e3f9a126b59785be2cbf211c3a2ee8938"
+          "sha256": "9dc9538652d9d6f965eb3e71b1872cfa92d36b1192ed24e0367e92ac6f476eb5"
         },
         {
           "path": "previews/363x227/26__cloth_midnight_blue__tea_celestial__centre_flowers.jpg",
@@ -1103,7 +1103,7 @@
             363,
             227
           ],
-          "sha256": "323856dacccc00558a7421276fe1462df4621844871cc9e361862ffc3b681fdc"
+          "sha256": "468b054c6de8df32e46b5ea8e32265d1f4b7f48ea72f4f3c807513fbb6c701d3"
         }
       ]
     },
@@ -1113,7 +1113,7 @@
       "tea": "tea_celestial",
       "centre": "centre_fallen_star",
       "path": "composites/27__cloth_midnight_blue__tea_celestial__centre_fallen_star.png",
-      "sha256": "c0ed05cc4548f74d3cab9e88e889be35e6bb69451713ab3002550dc4d59cba5a",
+      "sha256": "c437aaf50c83d4ba76aa5268b198e2218b12373e46ba0800d76797afa1fe6ee2",
       "previews": [
         {
           "path": "previews/1067x667/27__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
@@ -1121,7 +1121,7 @@
             1067,
             667
           ],
-          "sha256": "8a485a8302c2fe8686461eda096b4943dc16963b1aa0f8124b9951c23e02ec59"
+          "sha256": "6c80e5ebd6090258e31ecd627d92db1050b3c740c637fb062b6e11bd478825f7"
         },
         {
           "path": "previews/800x500/27__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
@@ -1129,7 +1129,7 @@
             800,
             500
           ],
-          "sha256": "002b1e07930d3e486164bfedec062074f15de5ec61d63ce93ada919542a1af80"
+          "sha256": "22e1c452afa515b30f5c8dfeb74c1e75538e3d84db27ce7f58d38de0c321a9d4"
         },
         {
           "path": "previews/533x333/27__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
@@ -1137,7 +1137,7 @@
             533,
             333
           ],
-          "sha256": "a4a60948d7b101ce51a3460ade55cfc23cf074d4d8c67c1b8f595ab12e90f287"
+          "sha256": "dcbb7389e3fdf0cdde66c98be9d922bed356b81adfb973e55ac4bf88fd24dcc5"
         },
         {
           "path": "previews/363x227/27__cloth_midnight_blue__tea_celestial__centre_fallen_star.jpg",
@@ -1145,7 +1145,7 @@
             363,
             227
           ],
-          "sha256": "869fa0ea633b755bcbd38fb893f37a382330186f9493ce277f18cfd3334bceb3"
+          "sha256": "4898fbf62dbd8d6bbcb199d74e5996b9beb545a812838c02c87a58bb5e17a871"
         }
       ]
     }
