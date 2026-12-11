@@ -67,7 +67,7 @@ func start() -> void:
 func close() -> void:
 	app.audio.stop_all()
 	app.queue_free()
-	await settle(3)
+	await create_timer(0.4).timeout
 
 func worn() -> Dictionary:
 	return view.draft.value.appearance

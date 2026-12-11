@@ -106,11 +106,13 @@ Layers with equal orders are drawn in the catalogue's slot order, never in the o
 | C8 | Every look composes through `MoonKeeperPortrait` with no fallback and no missing art *(art inside the project only)* |
 | C9 | Worst single Keeper is at most 40 MiB of layers, counting each distinct file at its **imported** size (or at the 512 px cap for art outside the project) |
 | C10 | Exports ship exactly the Keeper art folders in use *(art inside the project only)* |
+| C11 | No piece still borrows the live game's older drawing. A catalogue that brings no new art borrows nothing (Dec 11) |
 
 `tests/keeper_candidate_check_test.gd` (in the suite) proves:
 - the live catalogue with a real save is READY;
 - a repaint behind the same IDs is READY;
 - a missing piece fails C2, C6 and C7 and is named;
+- new art beside pieces still drawn with the live set is never READY, and each of them is named;
 - art outside the project, or no saves given, is never READY.
 
 **Procedure** (the developer approves each numbered gate):
@@ -126,7 +128,7 @@ Layers with equal orders are drawn in the catalogue's slot order, never in the o
    godot --headless --path . --script tools/keeper_candidate_check.gd -- --catalog <scratch>/catalog.json --art-root <scratch>/root --save <copy of a save> --json <scratch>/report.json
    ```
    C1–C4, C6, C7 and C9 must pass. Fix gaps on the art branch (Codex), not by substitution here.
-3. **After developer approval of the art:** on a branch from `feat/keepers-atelier`, copy the art into `assets/keepers/<pack>/`, run `python tools/set_import_cap.py assets/keepers/<pack> 512` (add `--masks` for mask folders), and run `--headless --editor --import`. Then run the check with the in-project catalogue and no `--art-root`. **All ten criteria must pass.**
+3. **After developer approval of the art:** on a branch from `feat/keepers-atelier`, copy the art into `assets/keepers/<pack>/`, run `python tools/set_import_cap.py assets/keepers/<pack> 512` (add `--masks` for mask folders), and run `--headless --editor --import`. Then run the check with the in-project catalogue and no `--art-root`. **Every criterion must pass.**
 4. Replace `content/keeper_portraits.json`. Exclude the retired pilot folder from every export preset, which C10 then confirms. Run `run_checks.ps1`.
 5. Build a playtest APK and update the isolated playtest app.
    - On the phone: the established and fresh sanctuaries, an existing Keeper, a saved outfit, three wardrobe looks, each hair pattern, and the dye-mask samples in the rehearsal.
@@ -141,3 +143,14 @@ Layers with equal orders are drawn in the catalogue's slot order, never in the o
 - C5, C7, C8 and C10 not run.
 - **Verdict: NOT READY.**
 
+## 9. The provisional painted Atelier (Dec 11)
+
+[PAINTED_ATELIER_PLAYTEST.md](PAINTED_ATELIER_PLAYTEST.md) has the inventory, the results and what is missing. How it is put together:
+
+- `python tools/build_painted_candidate.py` rebuilds everything from the art branch at one commit, through Git alone. It refuses a file that does not match Codex's own hashes, and a B3j piece that has neither a place nor a reason to be left out. Run it, import, run it again, import.
+- It writes `assets/keepers/pilot-v3/` (the art branch's own paths), `content/keeper_portraits_painted.json` and `docs/art-review/keeper-painted/`.
+- **The game never carries it.** Every preset in `export_presets.cfg` leaves both out; only the playtest stage takes that exclusion away. `keeper_integration_test` and `test_android_release_isolation` hold this.
+- Preflight runs the whole acceptance check inside the playtest stage. `--playtest` accepts exactly the six known stand-ins and nothing else; the verdict still reads NOT READY.
+- `tests/painted_atelier_test.gd` presses every piece's button in the real editor. With `-- --write` it records what it reached in `access.json`.
+
+**When Codex's package arrives:** put its art and catalogue in place of these, delete `build_painted_candidate.py`, its fallbacks and the exclusions, and follow section 8 from step 3. The paths are the same, so most pictures will not change.

@@ -211,11 +211,13 @@ name="Must not be exported"
             (root/'tests/fixtures').mkdir(parents=True)
             (root/'tests/android_playtest_entry.gd').write_text('extends Control\n')
             (root/'tests/fixtures/android_complete_v1.json').write_text('{"version": 1.0}')
+            (root/'tests/fixtures/keepers_before_painted.json').write_text('{"version": 2.0}')
             project = 'run/main_scene="res://scenes/main.tscn"\n'
             preset = '''[preset.0]
 name="Android"
 custom_features=""
 include_filter="content/*.json,assets/x.txt"
+exclude_filter="tests/*,assets/keepers/pilot-v3/*,content/keeper_portraits_painted.json"
 [preset.0.options]
 version/code=17
 version/name="0.3.0"
@@ -239,6 +241,12 @@ name="Other"
                 self.assertIn('include_filter="content/*.json,playtest_runtime/*.json,', modified)
                 self.assertIn('res://playtest_runtime/entry.tscn', (output/'project.godot').read_text())
                 self.assertEqual((output/'playtest_runtime/established.json').read_text(), '{"version": 1.0}')
+                # The provisional painted Atelier reaches this package alone.
+                self.assertIn('exclude_filter="tests/*"', modified)
+                self.assertEqual((output/'playtest_runtime/earlier_keepers.json').read_text(), '{"version": 2.0}')
+                (root/'tests/android_release_qa_entry.gd').write_text('extends Control\n')
+                staging.stage(root/'.tools/stage-qa', 18, 'qa')
+                self.assertIn('assets/keepers/pilot-v3/*,content/keeper_portraits_painted.json', (root/'.tools/stage-qa/export_presets.cfg').read_text())
                 self.assertFalse((output/'qa_runtime').exists())
                 self.assertEqual((root/'export_presets.cfg').read_text(), preset)
 
