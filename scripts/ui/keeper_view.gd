@@ -104,6 +104,20 @@ func portrait(appearance: Dictionary, height: float, node_name: String = "") -> 
 	view.set_appearance(appearance)
 	return view
 
+# The same portrait, small: one picture, drawn once, however many layers the
+# Keeper is made of. For anywhere that shows several Keepers.
+func miniature(appearance: Dictionary, height: float, node_name: String) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.name = node_name
+	picture.texture = thumbs.picture(appearance, "portrait")
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_SCALE
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.custom_minimum_size = Vector2(height * 0.8, height)
+	picture.size = picture.custom_minimum_size
+	picture.set_meta("appearance", appearance)
+	return picture
+
 # --- Recovery -------------------------------------------------------------
 
 func offer_recovery() -> bool:
@@ -198,7 +212,7 @@ func library(parent: Node) -> void:
 		# As wide as the picture; the words have the rest of the row.
 		opener.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		shelf.add(opener, 160, portrait.bind(record.appearance, 160, "KeeperThumb_" + str(record.id)))
+		shelf.add(opener, 160, miniature.bind(record.appearance, 160, "KeeperThumb_" + str(record.id)))
 		row.add_child(opener)
 		var text := VBoxContainer.new()
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -250,7 +264,7 @@ func picture_library(parent: Node, records: Array, shelf: MoonKeeperShelf) -> vo
 		opener.flat = true
 		opener.tooltip_text = title(record)
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]: opener.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		shelf.add(opener, width * 1.25, portrait.bind(record.appearance, width * 1.25, "KeeperThumb_" + str(record.id)))
+		shelf.add(opener, width * 1.25, miniature.bind(record.appearance, width * 1.25, "KeeperThumb_" + str(record.id)))
 		tile.add_child(opener)
 		tile.add_child(caption(title(record), width, 16, MoonUI.GOLD))
 
@@ -623,7 +637,7 @@ func looks(appearance: Dictionary) -> void:
 		dressed.colors = worn.colors
 		var holder := Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		shelf.add(holder, 96, portrait.bind(dressed, 96, "OutfitPicture_" + outfit.id))
+		shelf.add(holder, 96, miniature.bind(dressed, 96, "OutfitPicture_" + outfit.id))
 		row.add_child(holder)
 		var wear := small_button("Wear · " + str(outfit.name), "WearOutfit_" + outfit.id, wear_outfit.bind(outfit.id))
 		wear.size_flags_horizontal = Control.SIZE_EXPAND_FILL

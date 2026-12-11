@@ -54,7 +54,7 @@ func faces(parent: Control, shelf: MoonKeeperShelf, ids: Array, across: int, nod
 		framed(tile, opener, frame)
 		# A little less than the tile, so the page's edge does not cut the frame.
 		var height := width * 1.25 - 14.0
-		shelf.add(opener, height, keeper_view().portrait.bind(record.appearance, height, "PageFace_" + str(id)))
+		shelf.add(opener, height, keeper_view().miniature.bind(record.appearance, height, "PageFace_" + str(id)))
 		tile.add_child(keeper_view().caption(("✓ " if chosen else "") + keeper_view().title(record), width, 15, MoonUI.GOLD if chosen else MoonUI.IVORY))
 	return grid
 
@@ -222,7 +222,7 @@ func looks_row(box: Control, record: Dictionary, back: Callable) -> void:
 			var opener := MoonUI.button("", show_look.bind(id, index, back))
 			opener.name = "KeeperLook_%d" % index
 			framed(tile, opener, MoonUI.tile_style(Color.TRANSPARENT, MoonUI.GOLD if index == worn else Color.TRANSPARENT))
-			shelf.add(opener, 150, keeper_view().portrait.bind(kept[index].appearance, 150, "KeeperLookPicture_%d" % index))
+			shelf.add(opener, 150, keeper_view().miniature.bind(kept[index].appearance, 150, "KeeperLookPicture_%d" % index))
 			tile.add_child(keeper_view().caption(("✓ " if index == worn else "") + str(kept[index].name), 124, 15, MoonUI.GOLD if index == worn else MoonUI.IVORY))
 	if worn == -1:
 		box.add_child(small("Keep this look for them", "KeeperKeepLook", func() -> void:

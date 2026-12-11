@@ -249,7 +249,8 @@ func editor_checks() -> void:
 	await settle()
 	var kept: Array = app.state.value.atelier.keeper_designs
 	check(kept.size() == 1 and kept[0].appearance == look, "A Keeper with the new choices saves exactly")
-	check(view.thumbs.waiting.is_empty() and view.thumbs.kept.is_empty(), "Leaving the editor lets its pictures go")
+	check(view.thumbs.waiting.keys().all(MoonKeeperThumbs.is_portrait) and view.thumbs.kept.keys().all(MoonKeeperThumbs.is_portrait), "Leaving the editor lets its pictures go")
+	small_portraits(view, look)
 	var store := MoonSaveStore.new(MoonCatalog.new(), SAVE)
 	check(store.valid_source(store.read_file(SAVE)), "The save loads again")
 	await close_editor(app)
@@ -275,3 +276,22 @@ func live_checks() -> void:
 				if app.content.find_child("KeeperPart_" + item.id, true, false) != null: listed[item.id] = true
 	check(listed.size() == live.parts.size(), "Every live piece can still be reached (%d of %d)" % [listed.size(), live.parts.size()])
 	await close_editor(app)
+
+# The sketchbook shows small pictures, each drawn once, not whole portraits.
+func small_portraits(view: MoonKeeperView, look: Dictionary) -> void:
+	var small: Array = view.app.content.find_children("KeeperThumb_*", "TextureRect", true, false)
+	check(small.size() == 1 and small[0].texture != null and view.app.content.find_children("*", "MoonKeeperPortrait", true, false).is_empty(), "The sketchbook holds no Keeper's layers")
+	var thumbs := view.thumbs
+	var other: Dictionary = look.duplicate(true)
+	other.parts.background = "back_prism" if look.parts.background != "back_prism" else "back_moss"
+	for kind in ["look", "portrait"]:
+		check(thumbs.key_of(look, kind, Vector2i.ONE) != thumbs.key_of(other, kind, Vector2i.ONE), "Two looks in the same colours have a picture each (%s)" % kind)
+	check(thumbs.holds("portrait", "clothing") and thumbs.holds("portrait", "makeup") and not thumbs.holds("eyes", "clothing"), "A whole portrait is drawn whole")
+	var made: Dictionary = look.duplicate(true)
+	made["cosmetics"] = {"blush": {}}
+	check(thumbs.key_of(look, "portrait", Vector2i.ONE) != thumbs.key_of(made, "portrait", Vector2i.ONE), "Makeup changes it")
+	var held := thumbs.picture(other, "portrait")
+	var key: String = thumbs.waiting.keys().back()
+	check(not MoonKeeperThumbs.unwanted(thumbs.waiting[key].texture), "A picture on the page waits its turn")
+	held = null
+	check(MoonKeeperThumbs.unwanted(thumbs.waiting[key].texture), "One scrolled past is not drawn at all")

@@ -5,10 +5,14 @@ extends Node
 # wearing one option. Drawn by the game's own renderer, one at a time, so any
 # art pack works without prepared thumbnails and only one option's full layers
 # are in memory at once. Each picture starts blank and fills in when ready.
+# The sketchbook's small portraits are drawn here too: a page of painted
+# Keepers, each with all their layers, is more than a phone should hold.
 
 const FRAME := Vector2(512, 640)
 # Logical size of one picture, at most; narrow screens show it smaller.
 const PICTURE := Vector2(200, 160)
+# And of a whole portrait, as the sketchbook shows it.
+const PORTRAIT := Vector2(240, 300)
 const BACKDROP := Color("2c2438")
 const MAX_KEPT := 48
 
@@ -33,6 +37,7 @@ static var VIEWS := {
 	"background": [Rect2(0, 0, 512, 407), ["background"]],
 	# Everything they wear, head and shoulders ([] is every piece).
 	"look": [Rect2(-44, 60, 600, 480), []],
+	"portrait": [Rect2(Vector2.ZERO, FRAME), []],
 	"shadow": [EYES, FACE + ["makeup"]], "liner": [EYES, FACE + ["makeup"]], "lashes": [EYES, FACE + ["makeup"]],
 	"blush": [Rect2(131, 230, 250, 199), FACE + ["makeup"]], "lipstick": [MOUTH, FACE + ["makeup"]]}
 
@@ -53,15 +58,23 @@ func begin() -> void:
 	for key in waiting.keys():
 		if key != current: waiting.erase(key)
 
+# The sketchbook's own portraits stay, so that coming back shows everyone.
 func forget() -> void:
 	waiting.clear()
-	kept.clear()
+	for key in kept.keys():
+		if not is_portrait(key): kept.erase(key)
 	finish()
+
+static func is_portrait(key: String) -> bool:
+	return key.begins_with("[\"portrait\"")
+
+func holds(view: String, slot: String) -> bool:
+	return VIEWS[view][1].is_empty() or slot in VIEWS[view][1]
 
 # A picture of `appearance` as `view` shows it, now or as soon as it is drawn.
 # The recipe is kept until then, so pass a copy nobody will change.
 func picture(appearance: Dictionary, view: String) -> Texture2D:
-	var size := Vector2i((PICTURE * density()).round())
+	var size := Vector2i(((PORTRAIT if view == "portrait" else PICTURE) * density()).round())
 	var key := key_of(appearance, view, size)
 	if kept.has(key):
 		var found: Texture2D = kept[key]
@@ -88,7 +101,7 @@ func density() -> float:
 # the noses. Worked out for every choice on every page, so it stays cheap.
 func key_of(appearance: Dictionary, view: String, size: Vector2i) -> String:
 	var seen: Array = [view, size.x, appearance.base, appearance.hair_pattern, appearance.colors]
-	for slot in VIEWS[view][1]:
+	for slot in VIEWS[view][1] if not VIEWS[view][1].is_empty() else registry.data.slots.keys() + ["makeup"]:
 		if slot == "makeup": seen.append(appearance.get("cosmetics", {}))
 		else: seen.append(appearance.parts.get(slot, ""))
 	return JSON.stringify(seen)
@@ -101,7 +114,11 @@ func _process(_delta: float) -> void:
 	if waiting.is_empty() or not can_draw():
 		set_process(false)
 		return
-	if current.is_empty(): start(waiting.keys()[0])
+	if current.is_empty():
+		# Scrolled past before its turn came: nobody shows it any more.
+		var next: String = waiting.keys()[0]
+		if unwanted(waiting[next].texture): waiting.erase(next)
+		else: start(next)
 	elif stage.get_child_count() == 0:
 		for path in files:
 			if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: return
@@ -120,6 +137,11 @@ func _process(_delta: float) -> void:
 		waiting.erase(current)
 		finish()
 
+# Held by nothing but the queue and the two halves of this call. The test
+# would notice if an engine update counted differently.
+static func unwanted(texture: Texture2D) -> bool:
+	return texture.get_reference_count() <= 3
+
 func start(key: String) -> void:
 	if stage == null:
 		stage = SubViewport.new()
@@ -129,7 +151,7 @@ func start(key: String) -> void:
 	current = key
 	var entry: Dictionary = waiting[key]
 	for layer in registry.layers(entry.appearance):
-		if layer.slot not in VIEWS[entry.view][1]: continue
+		if not holds(entry.view, layer.slot): continue
 		for path in [layer.art, MoonKeeperCatalog.dye_mask_path(layer, entry.appearance.hair_pattern)]:
 			if path in files or not ResourceLoader.exists(path): continue
 			if ResourceLoader.load_threaded_request(path) == OK: files.append(path)

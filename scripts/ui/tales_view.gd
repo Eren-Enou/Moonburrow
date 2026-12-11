@@ -655,7 +655,7 @@ func cast(id: String) -> void:
 		var place := Control.new()
 		place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(place)
-		shelf.add(place, 132, app.atelier_view.keeper_view.portrait.bind(keeper.appearance, 132, "TaleCastPortrait_" + str(keeper.id)))
+		shelf.add(place, 132, app.atelier_view.keeper_view.miniature.bind(keeper.appearance, 132, "TaleCastPortrait_" + str(keeper.id)))
 		var side := VBoxContainer.new()
 		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		side.alignment = BoxContainer.ALIGNMENT_CENTER

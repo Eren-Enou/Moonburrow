@@ -191,11 +191,11 @@ func full_sketchbook() -> void:
 		var started := Time.get_ticks_usec()
 		places[place].call()
 		var spent := (Time.get_ticks_usec() - started) / 1000.0
-		var drawn: int = app.overlay.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node is MoonKeeperPortrait).size()
+		var drawn: int = app.overlay.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node is MoonKeeperPortrait or (node is TextureRect and node.has_meta("appearance"))).size()
 		print("  %s: %.0f ms, %d portraits drawn at once" % [place, spent, drawn])
 		check(drawn <= 24, "%s does not draw all sixty-four at once (%d)" % [place, drawn])
 		await settle(6)
-		drawn = app.overlay.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node is MoonKeeperPortrait).size()
+		drawn = app.overlay.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node is MoonKeeperPortrait or (node is TextureRect and node.has_meta("appearance"))).size()
 		check(drawn >= 1 and drawn <= 24, "%s shows the ones on the screen (%d)" % [place, drawn])
 	app.close_overlay()
 	# All of them on one page, and back.
