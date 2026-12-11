@@ -1,8 +1,27 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 11 — Playtests 46 and 47 on Moto G: the painted Atelier
+
+**Builds:** 46 (source `57e860b`, SHA-256 `0ec96b37…965afe`) over 45, then 47 (source `cbf2ac1`, SHA-256 `3e902717…5efa97d`) over 46, same-key updates. **47 is installed now.** Main save byte-equal and QA app unchanged both times. Captures: `.tools/android-playtest/p46` and `p47` (ignored). Automated taps and screenshots by Claude, not human acceptance.
+
+PAINTED_ATELIER_PLAYTEST.md, section 3, has the results and the comparison; section 4, what the artwork still needs.
+
+| Memory (PSS, MiB, single samples) | 46 | 47 |
+|---|---|---|
+| Painted Atelier, Home | 291 to 302 | 275 |
+| Sketchbook | 336 with four Keepers, **435 with 13 (fail)** | **303 with 14**, 307 scrolled |
+| Editor, after rounds of ten pages | 324 to 329 over five rounds | 351, 351 |
+| Surprise me | 371 | 417; 292 back in the sketchbook |
+
+The 435 was every layer of every Keeper near the screen. Corrected in 47. Surprise me and Compare still hold whole portraits.
+
+Frames: `tapprobe` on six editor taps in 47, worst 11 to 56 ms (the 56 is choosing Split dye), 95% within 11.3 ms. No errors in either log.
+
+Afterwards the two painted sanctuaries were restarted. Fresh and Established were not opened. All four are unused and the app is stopped. **Not done:** Hex's adventure on the phone, "Save as a picture" with the paintings, the S26 Ultra.
+
 ## December 10, night — Playtest 45 on Moto G: the first portraits answer a tap
 
-**Build:** 45 (source `26d4024`, SHA-256 `cd57ae5e…17598d`), same-key update over 44, **installed now**; main save byte-equal, QA app unchanged. In a new game a tap on the Celestial portrait chose it, and it hangs at home: **Pass.** Established opens as it was left, 262 MiB. No errors in the log. Fresh was restarted afterwards and opens on the first scene.
+**Build:** 45 (source `26d4024`, SHA-256 `cd57ae5e…17598d`), same-key update over 44; main save byte-equal, QA app unchanged. In a new game a tap on the Celestial portrait chose it, and it hangs at home: **Pass.** Established opens as it was left, 262 MiB. No errors in the log. Fresh was restarted afterwards and opens on the first scene.
 
 Established was then restarted too, with the developer's yes, and opened once: eight friends, 16 Moon Dust, no Keepers, three tales and the ideas below the room. It was restarted again, so **both sanctuaries are clean for a person.** One engine line in the log (`can_process`, not inside the tree) comes from the chooser's own Restart button, not the game; mended for the next build. Automated taps by Claude, not human acceptance.
 

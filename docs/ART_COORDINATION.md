@@ -107,6 +107,12 @@ ATELIER_INTEGRATION_AUDIT.md is the full comparison. In short: the app's rendere
 
 B3j's makeup orders (69.2, 69.4, 69.6) replace the 71.5 to 73 orders mentioned below, and must be used with B3j's masks.
 
+## Tried on the phone (December 11)
+
+`47359be` is still the newest art commit, and the consolidated package has not arrived. The app rebuilt the brief's selection from B3j and put it in the playtest app: PAINTED_ATELIER_PLAYTEST.md. Nothing on the art branch was changed.
+
+**For Codex,** section 4 of that document: the six paintings in order, and eight corrections seen on the phone. The first is the most visible: small holes in the paint of most eyes and four mouths, with a count for each piece. The package still comes as the brief describes and will replace the rebuilt one; same IDs, same paths.
+
 ## Open: needs the developer or a joint decision
 
 1. **The 12 missing IDs.** The front and fringe IDs matter most: every saved Keeper made from the default wears `fringe_wisps` (and the default `front_parted`, which B3f now has). Options:

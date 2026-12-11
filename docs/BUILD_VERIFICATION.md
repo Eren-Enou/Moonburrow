@@ -39,8 +39,14 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-43.apk | 80,872,106 | 487bc625b11094e7fe0db3a1d0e318883a5ae85971b74bd88ff34f376ff51e05 |
 | build/release-qa/moonburrow-0.3.0-playtest-44.apk | 80,872,106 | 879c55deeef1ae77f46da97c7a7c5b40eb8857d2da7159f3a18da08c65820963 |
 | build/release-qa/moonburrow-0.3.0-playtest-45.apk | 80,872,106 | cd57ae5e6a105f4c2833cb13de919607cf41404ebca7d8c4bbf0875c1c17598d |
+| build/release-qa/moonburrow-0.3.0-playtest-46.apk | 86,249,567 | 0ec96b375d9cd2b43d2507842424074a7feaa3b599a72e9fc21c4ecf0f965afe |
+| build/release-qa/moonburrow-0.3.0-playtest-47.apk | 86,249,567 | 3e902717c0825e00faf2ef769bcd94e64a46a23d20d89a6a26d81a8a05efa97d |
 
-**Playtest 45** is from source `26d4024` (game files as in `071ef2e`): 44, and the portraits in a new game answer a tap. Full suite, preflight and certificate as for 43. **Installed** on the Moto G (ANDROID_QA.md).
+**Playtest 47** is from source `cbf2ac1`: 46, and the sketchbook holds one small picture of each Keeper. Full suite, preflight and certificate as for 43. **Installed** on the Moto G (ANDROID_QA.md). **It carries trial artwork** and is never a release candidate.
+
+**Playtest 46** is from source `57e860b`: the first with the painted Atelier (PAINTED_ATELIER_PLAYTEST.md), and the first with Hex's adventure. Full suite, preflight and certificate as for 43. It was on the Moto G before 47.
+
+**Playtest 45** is from source `26d4024` (game files as in `071ef2e`): 44, and the portraits in a new game answer a tap. Full suite, preflight and certificate as for 43. It was on the Moto G before 46.
 
 **Playtest 44** is from source `a963ac0`: 43 with the editor's tabs standing still and a lighter wait for its pictures. Full suite, preflight and certificate as for 43. It was on the Moto G before 45.
 

@@ -1,21 +1,35 @@
 # Agent handoff — Moonburrow
 
-## Hex's adventure is in the game, with temporary art — December 11, 2026 (latest)
+## The painted Atelier can be tried on the phone — December 11, 2026 (latest)
 
-**Done:** *A Most Remarkable Accident*, all five acts, from the document the developer approved. Read docs/tales/HEX_IMPLEMENTATION_NOTES.md first. The full suite passed on these files. Nothing was built or installed: **45 is still on the phone** and tells the older story.
+**Done:** every approved piece from B3j, in the isolated playtest app only. Read PAINTED_ATELIER_PLAYTEST.md first. `content/keeper_portraits.json` is unchanged and no game build carries the paintings.
+
+**On the Moto G:** Playtest 47 (`cbf2ac1`), app stopped, all four sanctuaries unused. 46 was the first painted build; 47 corrects the sketchbook's memory. The developer's goal of December 11 covered installing this candidate. **The next build needs its own yes.** The full suite passed on exactly 47's files.
+
+**Good to know**
+- `tools/build_painted_candidate.py` rebuilds the set from the art branch through Git, and refuses anything that does not match Codex's hashes (KEEPER_ART_INTEGRATION.md, section 9).
+- Anywhere that shows several Keepers should use `MoonKeeperView.miniature`, not `portrait`: one small picture each, instead of every layer. Surprise me and Compare still show whole portraits.
+- A screenshot label for `tools/android_playtest.py` takes letters, digits and hyphens only.
+- Delete the old log before a full run, and confirm with `python tools/preflight.py stamped`. A stale log was once mistaken for a pass.
+
+**Next:** the developer's look at it. From Codex: six paintings, the corrections in section 4 of the report, and the consolidated package, which then replaces the rebuilt one. The live switch needs separate approval.
+
+## Hex's adventure is in the game, with temporary art — December 11, 2026
+
+**Done:** *A Most Remarkable Accident*, all five acts, from the document the developer approved. Read docs/tales/HEX_IMPLEMENTATION_NOTES.md first. The full suite passed on these files. It is in Playtests 46 and 47; nobody has opened it on the phone yet.
 
 **Good to know**
 - The old story is an *edition* of the same tale, for saves that hold it (TALE_AUTHORING.md, "editions"). Do not delete it or its art.
 - Spoken lines are compared with the approved document by a test. After a wording decision, change both.
 - Painted files can be tried without touching the game: `python tools/tale_preview.py frames --art FOLDER`.
 
-**Next:** the developer's look at it; the art (HEX_ART_SPEC.md, checklist at its end); Playtest 46 **only with the developer's yes**, then HEX_IMPLEMENTATION_NOTES.md, "For the developer".
+**Next:** the developer's look at it; the art (HEX_ART_SPEC.md, checklist at its end); then HEX_IMPLEMENTATION_NOTES.md, "For the developer".
 
 ## Creative play beyond completion — December 10, 2026, midday
 
 **Done:** every milestone of the second December 10 goal. Read CREATIVE_LONGEVITY_REPORT.md first; its section 6 lists the decisions for the developer in order. Branch `feat/keepers-atelier`, pushed.
 
-**Phone:** Playtests 42 to 45 were installed in turn, each with the developer's own yes, and the list was worked through (ANDROID_QA.md). **45 is on the phone** (`26d4024`) and every correction holds. The next build needs its own yes too.
+**Phone:** Playtests 42 to 45 were installed in turn, each with the developer's own yes, and the list was worked through (ANDROID_QA.md). 45 (`26d4024`) held every correction; 47 has replaced it since.
 
 **For whoever writes or paints next**
 - A tale: `python tools/tale_preview.py report`, then TALE_AUTHORING.md. `open` shows a window, so it is for a person at the desk.

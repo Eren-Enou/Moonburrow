@@ -6,16 +6,18 @@ Automated runs show that everything is reachable. They cannot show whether it is
 
 - **Moonburrow Playtest** (`org.moonburrow.sanctuary.playtest`) is a third app on the phone, next to Moonburrow and Moonburrow QA. It has its own app data, so it cannot read or change the real game's save or the QA app's save. `tools/android_playtest.py` refuses any other package. It also checks that the main save bytes and the QA app's installed version are unchanged around every action.
 - It is the same release engine and content as the QA build, signed with the permanent identity, non-debuggable and offline.
-- It opens on a chooser with two separate sanctuaries, each with its own save file:
+- It opens on a chooser of separate sanctuaries, each with its own save file:
+  - **Painted Atelier** (from 46): trial artwork, marked as such. A finished sanctuary with Keepers and outfits made before the paintings.
+  - **Painted Atelier, new player** (from 46): the same art, from the first scene.
   - **Fresh start**: a brand-new player, from the opening scene.
   - **Established sanctuary**: a finished original game (all eight friends home, every original decoration). On first open it migrates, exactly as the gift recipient's real save will, then meets the Creative Sanctuary features for the first time.
-- Close the app (swipe it away) to return to the chooser. "Restart the … sanctuary" asks first: the first tap only arms it ("Tap again to erase it"), and the second deletes only that playtest save, inside this app.
+- Close the app (swipe it away) to return to the chooser. "Restart the … sanctuary" (from 46 behind "Begin again, and developer checks") asks first: the first tap only arms it ("Tap again to erase it"), and the second deletes only that playtest save, inside this app.
 - **Art swap rehearsal** (from playtest 21) is a developer check, not part of the game. It draws every wardrobe look through a stand-in repaint and shows how drawing errors look. It saves nothing. From playtest 23 it also shows three dye-mask samples (mask, no mask, solid); from playtest 24, four makeup samples drawn with stand-ins (no real makeup is in the game yet).
 - **Large catalogue rehearsal (×10)** (from playtest 23) is a developer measurement, not part of the game. It opens a fresh copy of the established sanctuary with ten times the Keeper pieces, made up in memory. Use the normal sanctuaries for a human session.
 
 ## Building and installing (agent or developer)
 
-Playtest code 45 is installed on the Moto G now (Dec 10), and is the one for the next human session. Both sanctuaries are clean. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
+Playtest code 47 is installed on the Moto G now (Dec 11), and is the one for the next human session. All four sanctuaries are unused. To rebuild, use the next code (the example below shows 20). Run under the lease, with the signing directory as in AGENT_HANDOFF.md:
 
 ```powershell
 python tools/agent_session.py run --agent claude -- powershell -NoProfile -File tools/release_signing.ps1 -Action BuildPlaytest -SigningDirectory $sd -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-17.0.4.8-hotspot' -QaVersionCode 20
@@ -42,6 +44,12 @@ Write down what happens, not what you think it means. These questions are prompt
 - Do they pick a first Keeper look, or "Decide later"? Do they look confused by either?
 - After the opening, do they know what to do at Home? Do they notice the ideas card, and use it?
 
+**The painted Atelier** (PAINTED_ATELIER_PLAYTEST.md; the art is on trial, so opinions about it are what we need)
+- Make three Keepers who are nothing alike. Was anything you wanted missing, or hard to find?
+- Do the four face shapes look different enough to matter? Is Larger the right place to start?
+- Is light makeup too light? Does each dye look as you expected?
+- What looks wrong beside the paintings? (Pieces named "old art" are known.)
+
 **The middle**
 - Do they find the merge board on their own? Do they understand merging? Do they enjoy it, or rush it?
 - When a friend arrives, do they smile, read, or tap straight past it?
@@ -55,7 +63,7 @@ Write down what happens, not what you think it means. These questions are prompt
 - Do "Not now" and returning later feel natural, or like a nag?
 - **Button's invitation and the treat**: do they pause over the choices as a matter of taste, or tap the first one? If they choose a treat they have not made, is it clear where to make it, and that any of the four will do?
 - **The quiet moment after the table** (Act IV): does it land, or do they tap through it?
-- **Hex's stone** (the next build after 45; until then Hex tells the older story): is it clear that two things go beside it? Do they try more than one pair, and does anyone feel they got it wrong or look for the best one? Do whisper, hum and call look different to them? Do they write a name of their own, and does it matter to them afterwards? More: docs/tales/HEX_IMPLEMENTATION_NOTES.md.
+- **Hex's stone** (from 46): is it clear that two things go beside it? Do they try more than one pair, and does anyone feel they got it wrong or look for the best one? Do whisper, hum and call look different to them? Do they write a name of their own, and does it matter to them afterwards? More: docs/tales/HEX_IMPLEMENTATION_NOTES.md.
 - **Visiting the workbench** (on the finished tale): do they find it? Do they stay?
 - **Velvet's guest**: do they enjoy choosing which Keeper to bring, and notice that Keeper in the ending?
 - **Setting the table**: do they try several options and colours, or accept the defaults? Do they read Button's reactions? Do they look pleased with the picture? How long do they spend there?
@@ -107,12 +115,12 @@ For a quick look at the table without playing up to it, the chooser's **Tale reh
 
 ## Known limitations of this build
 
-- Keeper portraits use the Pilot v1 placeholder components. The painted Pilot v3 art is still in review on the art branch, and wardrobe "looks" are combinations of existing components, not new painted clothing.
+- In Fresh start and Established, Keeper portraits use the Pilot v1 placeholder components; only the two Painted entries show the trial paintings. The wardrobe "looks" are combinations of existing components, not new painted clothing.
 - Mosswild, Moonwater and Starfall have their own paintings, and eight finds have their own icons (playtest 31); all are provisional. Two secret finds still use decoration icons (ART_REQUESTS.md).
 - The personal tribute and the cockatiel are absent pending approval.
 - The established sanctuary is a synthetic complete original-game save, not the recipient's actual save, and it has no Keepers yet. A real recipient's sanctuary may differ in decorations and settings.
 - The Playtest app shows "Moonburrow Playtest" as its name and has the same icon as the other two.
-- **Playtest 45 is the build for the next human session:** its phone checks passed (ANDROID_QA.md, December 10). Earlier, 39: It adds pictures for every Keeper choice. Restart Fresh and Established from the chooser first. Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
+- **Playtest 47 is the build for the next human session** (ANDROID_QA.md, December 11). Earlier, 45, and 39: It adds pictures for every Keeper choice. Restart Fresh and Established from the chooser first. Playtest 32: It adds the Keeper gallery and details, the new Wanderings paintings and the keyboard fix to playtest 27. Do not install playtest 30 (an invalid build).
 - Earlier: **Playtest 27 was the build for a human session.** Playtest 25–27 were walked on the phone for Button's rebuilt tale (ANDROID_QA.md, Dec 9). Its words and the table art are placeholders to be replaced, so judge the *shape* (choosing, arranging, the ending reflecting it), not the writing or the drawing.
 - Earlier: **Playtest 23 was the build for a human session.** Phone validation (playtest 20–23) covered the welcome, longer dreams, rewards, decor tools, lights, ideas, a find, a treat story, follow and unfollow, a look preview, the fresh opening and the rehearsal screen (ANDROID_QA.md). It did not cover a full human session; that is what this build is for. Worth watching: whether the welcome and ambient lines feel warm or intrusive, whether secrets' clues are findable, and whether the longer dreams feel like aims or chores.
 

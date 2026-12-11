@@ -11,6 +11,7 @@ A fixed sequence for comparing builds on the same phone. It uses only the isolat
   ```
 - Install the build as an update with `$P install <apk>`. Never uninstall.
 - Screen coordinates assume 720×1600. Chooser:
+  - **From Playtest 46:** Painted Atelier (360,552), Painted new player (360,766), Fresh (360,1005), Established (360,1177), "Begin again, and developer checks" (360,1383). The rehearsals are behind that last one; capture before tapping. The four below are for 45 and earlier.
   - Fresh (360,425)
   - Established (360,597)
   - Art swap rehearsal (360,1051)

@@ -195,6 +195,8 @@ Milestones 1 and 2 can run together. To meet the December 20 freeze, milestone 1
 ![The prepared editor with the trial package](art-review/atelier-audit/editor-prepared.png)
 ![The prepared editor with today's art](art-review/atelier-audit/editor-prepared-today.png)
 
+**Progress, December 11:** milestone 3 is done with a package rebuilt from B3j, and Claude's half of milestone 4 on the Moto G (PAINTED_ATELIER_PLAYTEST.md). Open: milestone 1 (Codex), the developer's look, milestone 5.
+
 ## 6. Decisions for the developer
 
 | | Decision | Recommendation |
