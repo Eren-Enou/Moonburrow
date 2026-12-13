@@ -1,0 +1,17 @@
+{
+  "edge_sheets": [
+    "edge-review-01.jpg",
+    "edge-review-02.jpg",
+    "edge-review-03.jpg",
+    "edge-review-04.jpg",
+    "edge-review-05.jpg",
+    "edge-review-06.jpg"
+  ],
+  "hex_sheets": [
+    "hex-all-normal.jpg",
+    "hex-all-reversed.jpg"
+  ],
+  "audit_sheets": 42,
+  "mobile_previews": 60,
+  "scope": "All displayed outcomes preserved; no beauty filtering or phone acceptance."
+}

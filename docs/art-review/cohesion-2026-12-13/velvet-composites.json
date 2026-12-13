@@ -1,0 +1,951 @@
+{
+  "rendered": 72,
+  "records": [
+    {
+      "id": "VELVET-06A__mulberry__none",
+      "mask": "VELVET-06A",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__mulberry__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "94d8c90186b4991f5c357210cefc3e10b51a5940bb49acbb5ed04d7fa1e90365",
+      "file_sha256": "b12ba73de5a69496c737313728b383e19fcb960766bb6f6704836d67c5a96399"
+    },
+    {
+      "id": "VELVET-06A__mulberry__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "mulberry",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__mulberry__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "3bcf13770461226b455b57f2b150e6895241dc48341b49cb414114a1da832e2b",
+      "file_sha256": "276ed5955bbac837069cb59e3b2e2112c9efe64c36aa8f0b9911d2899c49ff62"
+    },
+    {
+      "id": "VELVET-06A__mulberry__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "mulberry",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__mulberry__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "aeafe9c013a833082a2d89246b2a92cad51898d58a218dd3300e936aaa5a4344",
+      "file_sha256": "9e83d22dd7cba773c4a0af3058822541489dc2aa3f67a820ebcac416765fb06e"
+    },
+    {
+      "id": "VELVET-06A__mulberry__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "mulberry",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__mulberry__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "b7e540190baeeb51faf3d7d775926008fb344261ac174eeaa640ab985c2da82a",
+      "file_sha256": "6a73ec6b4d76c152f901fbf90d668cfbc437cfcfafefefbb2e93fbc5d459663a"
+    },
+    {
+      "id": "VELVET-06A__dusty_rose__none",
+      "mask": "VELVET-06A",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__dusty_rose__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "43b04cdeb4f3bb21cd4b1878f5bb58060aa6ed586ebe62b940bebc60d18eeb0d",
+      "file_sha256": "67046e667cc7e8d47752f184776ae5f0677db46a714e4d55806adcaa64f23233"
+    },
+    {
+      "id": "VELVET-06A__dusty_rose__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__dusty_rose__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "b951d1f5d919bb9d0d0e3b034378e8d711415918f5c0c055bf9e00b8f34b352b",
+      "file_sha256": "2ebd3e86086ace7416ac1977c7703884976f0f077ffb4f7493d4219536926cc3"
+    },
+    {
+      "id": "VELVET-06A__dusty_rose__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__dusty_rose__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "789438fb144bbdfa8cb701c7df1a4b847015651d263ce58eb1f7046df245d18a",
+      "file_sha256": "71a141092581fb37e4d34a5395bd7441b52d255d4d16be6ddec88700867e562c"
+    },
+    {
+      "id": "VELVET-06A__dusty_rose__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__dusty_rose__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "b81d18667466888f3a69fe1f6bb17b200bc0bd76b01919dbdc35b00da6dbfc68",
+      "file_sha256": "13cc3087c6c1367410a81b29c0aa44392f9a5c616efdbc646262d33d9e288059"
+    },
+    {
+      "id": "VELVET-06A__midnight_blue__none",
+      "mask": "VELVET-06A",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__midnight_blue__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "475d0d16a093f7ab75171bdac665790e2bf355777dccda1968394044ff86181a",
+      "file_sha256": "7de946e630e5967d3330e06710f33bedc6218564cc7441e041bbc0bc18fee92b"
+    },
+    {
+      "id": "VELVET-06A__midnight_blue__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__midnight_blue__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "0efac311ebf3427ab248bc7d45ad864305eafdd905f560a88046248f6607a91e",
+      "file_sha256": "a8cd0587b480caf26a97bc4a76ac645aee319312627bbff6eb420aca21f7b07b"
+    },
+    {
+      "id": "VELVET-06A__midnight_blue__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__midnight_blue__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "ab62038011a9225086d9d90ac4cb9b25e3e42748b19cd7bcc5bc3e0a2f92e2db",
+      "file_sha256": "9d8e2ea8c7cff6458d14a382a763c6eab285fc87984423b712c34985ed94ada7"
+    },
+    {
+      "id": "VELVET-06A__midnight_blue__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__midnight_blue__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "67c031bc6b35744015b8139bfbd532ff21a60e9bb58f7590e1e729a4e615471b",
+      "file_sha256": "976c14332fd9b118b7a3f2720bb4eabdc39eb78bd883da105571fb2eb3ffd6b8"
+    },
+    {
+      "id": "VELVET-06A__sage__none",
+      "mask": "VELVET-06A",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__sage__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "036bc88ffecf7381e6c8d8f02ed5f25c817bdf873fe42b1348215862f2777c94",
+      "file_sha256": "2e371ce71343a11b624767246d6c47afbc68ff42a21348c2ca378562697f4aa3"
+    },
+    {
+      "id": "VELVET-06A__sage__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "sage",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__sage__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "904ea2bcff45cf26b0ce672af78ff08711bb2a3a7d8a61e0a604ba12ce6499db",
+      "file_sha256": "6fb5321f50d951909440d50904cbfc0324a25646150f21df92d93d4c63476b12"
+    },
+    {
+      "id": "VELVET-06A__sage__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "sage",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__sage__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "76c5d4d0713896fb1d3f1c6d9e72e679eba9995027e1c2634eea8a5a1444b45c",
+      "file_sha256": "5bf681f1995c0f61ee1b8ac81edf3460c82e73e20b8ff12c4c5eeb2932454200"
+    },
+    {
+      "id": "VELVET-06A__sage__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "sage",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__sage__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "544c32b1348e1728b50e5813f54520700c84f584cb4b5914d0b57f5e2af88cdc",
+      "file_sha256": "d86b359dcacc9e224383be03932e2303d556687d04c95ec62e48cd28f1586e2c"
+    },
+    {
+      "id": "VELVET-06A__ivory__none",
+      "mask": "VELVET-06A",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__ivory__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "71e552a3501dc363e6e12a8afbf0c23a733db08d702bd674bd5b089e4f237bd7",
+      "file_sha256": "ca45bd9883279b59c2f78b87c1ead4e8f88461fc0e2ebc423be4ef5d2fd3e219"
+    },
+    {
+      "id": "VELVET-06A__ivory__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "ivory",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__ivory__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "80eb403239a4d79ca5cced80945a83b883f193443fa9c7d1974cefd86ab68727",
+      "file_sha256": "8e7961a2d4d5ef0450ae009977f521ed621f33fdbd78afb1bef9f80cae9c9dac"
+    },
+    {
+      "id": "VELVET-06A__ivory__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "ivory",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__ivory__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "5815ed6d94eed3be7f989920e459383b0e4322567b202e86edc9bda39f4737b8",
+      "file_sha256": "9c450b84cebcdd51d170d98db82e97778584ad33b1e7efa118e5235d8758c92a"
+    },
+    {
+      "id": "VELVET-06A__ivory__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "ivory",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__ivory__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f751162a9135c913b66e81198b8d01abc325a8ea10232cae7ac53c22ef122368",
+      "file_sha256": "22a53c84c0a8b2611cc483a6c56d5f331ae6db19f037a51e9beddb9a5757a1c3"
+    },
+    {
+      "id": "VELVET-06A__charcoal__none",
+      "mask": "VELVET-06A",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06A__charcoal__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "2e5e91eba80f4deb27787cf0c5f681cfeadc6a2f9d64360852d79a2b302ff82d",
+      "file_sha256": "ab6f71000242ba98ac7d9f7b43d26493f71b82532c21f3fcae1beaa96798227b"
+    },
+    {
+      "id": "VELVET-06A__charcoal__VELVET-07A",
+      "mask": "VELVET-06A",
+      "color": "charcoal",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06A__charcoal__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "0e9172d7c1b72ae146e19c0216aa7f1139c911e33df4746bb5cf787cd9952f8f",
+      "file_sha256": "47db1ddec4b06d0228014be393d5740b93f02a828fe632d8ae0848ed16c1c220"
+    },
+    {
+      "id": "VELVET-06A__charcoal__VELVET-07B",
+      "mask": "VELVET-06A",
+      "color": "charcoal",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06A__charcoal__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "94ea0e079b14ba10f70c6d62ff7322b846471d91fa68f315429e9cb29a9b7229",
+      "file_sha256": "07cb62741c7224242ad0a27f6b91748abc86e5be56677e194dd0ad1940d7c939"
+    },
+    {
+      "id": "VELVET-06A__charcoal__VELVET-07C",
+      "mask": "VELVET-06A",
+      "color": "charcoal",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06A__charcoal__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "c25d45b7fd7e190d0dca7f7f91cba35069c369da33e906b4ff1142584556a8da",
+      "file_sha256": "3b350e6051303aec240d8401cc0d26d532dc2fcd5088c746ef4f30ef31073520"
+    },
+    {
+      "id": "VELVET-06B__mulberry__none",
+      "mask": "VELVET-06B",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__mulberry__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "e1cf5eda6bf5601422dd10e748d585da196419eebc8b0c339dcb6c21d1d79362",
+      "file_sha256": "a2cba2006ab48ae16ba0a5fdbf800e702f42e4a9ef72592fe5ed7560fae02fd4"
+    },
+    {
+      "id": "VELVET-06B__mulberry__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "mulberry",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__mulberry__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "2ee31e31a6f32c0d2d4b7ddc43f7a227574072f0599d1f756836877374586f5a",
+      "file_sha256": "f72a031f1dc736f2edffb5c8742e5644d1d410908aca574db3e33dd02531fbd0"
+    },
+    {
+      "id": "VELVET-06B__mulberry__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "mulberry",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__mulberry__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "e3af85382b50131f22ca1760200573d73a4822778b47328526dfb9d53c64a753",
+      "file_sha256": "5fa73ab44bfa5f3836bb403382f16caa6a27e29710ed53a5d62e468fd7f6fbc9"
+    },
+    {
+      "id": "VELVET-06B__mulberry__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "mulberry",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__mulberry__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "dfac504a7b3810004db085de105d9150bad0980b649584e43e5855bfc1980819",
+      "file_sha256": "9a75f71d1ab174ec10a3d5815d5b8b148222ab3aaccbc0724f58c8865d3fb4cd"
+    },
+    {
+      "id": "VELVET-06B__dusty_rose__none",
+      "mask": "VELVET-06B",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__dusty_rose__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "d90770f96a3cc63f28bce3f43a8ccc50a8643432092839e1525564f88fbe7e02",
+      "file_sha256": "99fac3412ce3fd5558668715f855ef6158f4697c5a709e4b5ce680af1d1f35a3"
+    },
+    {
+      "id": "VELVET-06B__dusty_rose__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__dusty_rose__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "5535cc5fcdf00789a0c93db5cfed68bd10e2b4f7cfe4d448e47405fcced0ea78",
+      "file_sha256": "ca596b6e44f2aee8ea61df4bae9048568f16de3f339f60d856e6d7208b0c8ebe"
+    },
+    {
+      "id": "VELVET-06B__dusty_rose__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__dusty_rose__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "0abbb93fcd5284c4632c037e612482e96cb8c7404af9e252fc5d6e0c8a95cbf9",
+      "file_sha256": "bcafe3cf6f1948b3bc70d64d7435cb59ea22782b5293745b3d7e1af646091492"
+    },
+    {
+      "id": "VELVET-06B__dusty_rose__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__dusty_rose__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "e3bcdfa9b3c5b63098165d5ff7ecdcb52db9fca449b810ab5e49128c28b1c85b",
+      "file_sha256": "ba1686b92ce57c2b039f5eb3092f833e9ee07016f154d9909eaab45bc85ec7e2"
+    },
+    {
+      "id": "VELVET-06B__midnight_blue__none",
+      "mask": "VELVET-06B",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__midnight_blue__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "e61f1555361620bd77aea9d25ebde2da91382f3a4cce0d7cd09e91214b13acf6",
+      "file_sha256": "0eb3255400e6d5779d0aa8ab51e2348bf3b7217c4d1ce1d0dc4e124fb2bfdcab"
+    },
+    {
+      "id": "VELVET-06B__midnight_blue__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__midnight_blue__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f601963ca3bb63e86b68d3e27583600a76617b097a1639746bb40072de0eebb5",
+      "file_sha256": "208309ec5d9b66b82f80ab2f2869d908d2384f1a1bc1a223ad697479f891475c"
+    },
+    {
+      "id": "VELVET-06B__midnight_blue__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__midnight_blue__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "a2e63abb6b53c9b81953327e16017058c1ee17232c30c07dc8d7e8aba9596a06",
+      "file_sha256": "b22dc0f8de4a9b56f427fd725c11a4601d778340bc99b7428da1c5f47798ec93"
+    },
+    {
+      "id": "VELVET-06B__midnight_blue__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__midnight_blue__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f593b841d3254eaf593a56a7cb8d8d07705d8ef2001379c083aefef2f23fd78d",
+      "file_sha256": "9817a004720a665f8fc0e2989d245a51ba586d19fb57eb451f63e422ac11346d"
+    },
+    {
+      "id": "VELVET-06B__sage__none",
+      "mask": "VELVET-06B",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__sage__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "da9bf8b7b51c7714ed1324923f19302bf909d47da3f8225e2ee580152ebb9cd7",
+      "file_sha256": "94dcc593cb58fce37b2b93d3c189a4528899becdd2bee8ffbe37de6338e0bc4f"
+    },
+    {
+      "id": "VELVET-06B__sage__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "sage",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__sage__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "fde18239e95a34f4f4494459e308b3e2afc0abe09ad675a77ec7ee737cb5e39a",
+      "file_sha256": "979b09e79d1022e47f76adea1440eb6f9e39271d459f24090cb17b55e4577694"
+    },
+    {
+      "id": "VELVET-06B__sage__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "sage",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__sage__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f79847f1e6c0cc6997cb79cc29a66139227c8b7222b05511f5c1c04f5667a21f",
+      "file_sha256": "763833d87b418e6f1f7f792afcfd673f635959b78ea3ff00998e39b4ef534120"
+    },
+    {
+      "id": "VELVET-06B__sage__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "sage",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__sage__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "ce276de8319cd26e2c176de907e9f161e03da58cdd92d16f1a3f8283cf460b9b",
+      "file_sha256": "da306dbace121895d381587e34d790819f5e71d5a2571d68ba1d47a6df1b5875"
+    },
+    {
+      "id": "VELVET-06B__ivory__none",
+      "mask": "VELVET-06B",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__ivory__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f9da8f5157412ffd2ce9b268d94f3b19798293c885cdb02cc2cf878a871cf3ba",
+      "file_sha256": "8b04f9b4b2fb69b858e0c02c3f8db5fa249bfb5fb51b871176702d44b1651e87"
+    },
+    {
+      "id": "VELVET-06B__ivory__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "ivory",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__ivory__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "0354749762dd7e7cb936847fed9b56d38ccd8b7ea4ce6e5bc5350ac29b6eddd1",
+      "file_sha256": "fc0225ff48c61e949e90d2a4529e4754cd840288f3639cf9d105b54284861220"
+    },
+    {
+      "id": "VELVET-06B__ivory__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "ivory",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__ivory__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "b3211457a6d3a2ea1d11e9be5052d353d5528bf28f495b3adda060408cb988fb",
+      "file_sha256": "a2afc5bdc29f91b910e520b386689ab4f53f55c000fb6f77f60e4ba41c590ece"
+    },
+    {
+      "id": "VELVET-06B__ivory__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "ivory",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__ivory__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "900fdd707f9e30c75201c109190fbf269da3fb2fd6ee72876e5364ff0c571115",
+      "file_sha256": "36aebaeb704d21f5535991d9add9e1e486447d11c0d0dc9dc66f13c5b634ecbf"
+    },
+    {
+      "id": "VELVET-06B__charcoal__none",
+      "mask": "VELVET-06B",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06B__charcoal__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "9863f919b5e025d5129ecc070a2877e39d788b73a1e7f11d16ec6e7e13850225",
+      "file_sha256": "271175fc4202dfff937085684e1d316f153d3bf6d33c17df2055b3052d84059f"
+    },
+    {
+      "id": "VELVET-06B__charcoal__VELVET-07A",
+      "mask": "VELVET-06B",
+      "color": "charcoal",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06B__charcoal__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "e9237129ef5e89bb1c9898f63883eda11a3532e92b89059c42899bd0b0a7e5fc",
+      "file_sha256": "c8b0104d004a3e70f1823981ed29b641b0a979001a249ae6be318211521e981f"
+    },
+    {
+      "id": "VELVET-06B__charcoal__VELVET-07B",
+      "mask": "VELVET-06B",
+      "color": "charcoal",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06B__charcoal__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "395aa7b05f3e5071a9c8e0876b2dcdb616a600aa3117c27331230feca38c17b8",
+      "file_sha256": "ee0475d41cba050754ed3ddce24ccac3ed7fc0a212431103f954c3867b1b2559"
+    },
+    {
+      "id": "VELVET-06B__charcoal__VELVET-07C",
+      "mask": "VELVET-06B",
+      "color": "charcoal",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06B__charcoal__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "afab6d72ecd6a53aa08f9f7e2b7d585080b5e31b7e573c107cf04af1ee87ca4e",
+      "file_sha256": "a01280f177d40486f5032c0726da5c3a34dfa882ec89e78dc26683ac738d7478"
+    },
+    {
+      "id": "VELVET-06C__mulberry__none",
+      "mask": "VELVET-06C",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__mulberry__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "f67187cabd16fb9f1b55c921aa9740d0f0004f575e11128070f69029c0066777",
+      "file_sha256": "0ca53761914adbe506c281f9f227364783b08d6a361d6dde66a2b676d55ddcd7"
+    },
+    {
+      "id": "VELVET-06C__mulberry__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "mulberry",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__mulberry__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "0015d1d9f91852f985e03740f3e82a7338a183892fa9681486c5ebf69543c09d",
+      "file_sha256": "c429434c92cba676272c6e4c1114abfc7c1d6c50a81eb9de3e187464e19d644b"
+    },
+    {
+      "id": "VELVET-06C__mulberry__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "mulberry",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__mulberry__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "6779c616b2a9189bd10e3410318433304c1c990abaf2eeca66e55bd3bd19f5e3",
+      "file_sha256": "0fed77b469b43e9609e67004529aa7496f07091a2bd273dafe3bf86a6bf6a268"
+    },
+    {
+      "id": "VELVET-06C__mulberry__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "mulberry",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__mulberry__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "5830403b603fe699ada364078fbf0ff939b90f9b9c108e3e5716a555d62990bf",
+      "file_sha256": "0378c4053bfcb2fbf2e4dff2965a654eb0e1942b7345ceea4b5162c0a98afc47"
+    },
+    {
+      "id": "VELVET-06C__dusty_rose__none",
+      "mask": "VELVET-06C",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__dusty_rose__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "afccb1a594772eb2da15ee65371393caf510ff0dec329c73e2d2a251c95ca437",
+      "file_sha256": "416ed309ebd80122edc537194f79b2a4e628538ac637f8a57efacd9959a1d3a5"
+    },
+    {
+      "id": "VELVET-06C__dusty_rose__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__dusty_rose__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "1622ace04cc5f8930879dfb3cd5af4fcf86d211fdad5148ccccc0b640d7695e4",
+      "file_sha256": "16c8f95e4f5b3393115db16a7ecb17c3506e310b64d32eab5b5378965b6fa47e"
+    },
+    {
+      "id": "VELVET-06C__dusty_rose__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__dusty_rose__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "679c0dbedd02707a0c4bef89c09060ebdc68f40635bc534821851bc4980cab87",
+      "file_sha256": "e15016413376d0c32b668a7c080eb035294312f62d5dd6b357eaed7494385689"
+    },
+    {
+      "id": "VELVET-06C__dusty_rose__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "dusty_rose",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__dusty_rose__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "074edf565cc8d9284a3778d22100350447004f748a499489e917431e914767f0",
+      "file_sha256": "394763dacfcc8a2c5bc9ecfae0e72462aa3d3cf3cbd67cde709a0a742be2c972"
+    },
+    {
+      "id": "VELVET-06C__midnight_blue__none",
+      "mask": "VELVET-06C",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__midnight_blue__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "931d90e04160c2a38efe021de75be2d1742e23c330f22fa9cc6b8fc2d1906b8a",
+      "file_sha256": "ce973ba39dc530518e99973e4c677f5cb8f2eb8773eff07dfef156bf4ac03b8e"
+    },
+    {
+      "id": "VELVET-06C__midnight_blue__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__midnight_blue__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "15bfc4f1f28f09f9e9fafe0207b1062d13bc5e584521c89c2eccb881867a4898",
+      "file_sha256": "601802492c5f9968cbf664c62db9b63ac6522bc5d92f765081638ce4e3ae3e87"
+    },
+    {
+      "id": "VELVET-06C__midnight_blue__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__midnight_blue__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "bf7924f87fddad9248eeb53a187e0427761b6e389bad45526c9eac2ae7b89594",
+      "file_sha256": "05544047b8ef43b6055a102dff37145d24012a225f9e6d89c5d8059b0757c494"
+    },
+    {
+      "id": "VELVET-06C__midnight_blue__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "midnight_blue",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__midnight_blue__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "26ba3c90bd42983fe3cb0b8d16e1764b92e651af98ece5649f1280830963904e",
+      "file_sha256": "2b2077307dbc4c9b1da4876b0ef7626ab23cb1f63abebedea69566b9a1558029"
+    },
+    {
+      "id": "VELVET-06C__sage__none",
+      "mask": "VELVET-06C",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__sage__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "1105a321c64d551cc04233842835f155bc6811f294129367eb8fa3fea3ad59f9",
+      "file_sha256": "2b0a48278745c90e259cc8493b3433b1b283daa55f3237e8dc67e3c9b7c6924e"
+    },
+    {
+      "id": "VELVET-06C__sage__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "sage",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__sage__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "d9dc1c5194478cb61b899a467b2b51751a6d376601f90070f6a3f1c5d537676e",
+      "file_sha256": "39530480e913ff41e0e2e60e1f9364283d83d892a95c82103fa3caf7c4199856"
+    },
+    {
+      "id": "VELVET-06C__sage__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "sage",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__sage__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "231d82961deb0e2cd9fd68c3bded1ea850d5e752520baaae916596255c07d196",
+      "file_sha256": "5b6bfb5c1f8d61fcec9a143460e313704e26281b473492bf1b533b520fcfd31f"
+    },
+    {
+      "id": "VELVET-06C__sage__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "sage",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__sage__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "91cef2d8fa35a32f7f97863909cde50e81ca59ae40e8e1865de5c1bed78ef910",
+      "file_sha256": "562acafdeec8418d018979f661cdcc7ebe9d69c6d9327c4b0bc6689db2cfdd7b"
+    },
+    {
+      "id": "VELVET-06C__ivory__none",
+      "mask": "VELVET-06C",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__ivory__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "d92161405b0ad0d5aaa56fa9110c44f616cee36bae131dd82313db8d44465e37",
+      "file_sha256": "10ae375e5aaaa975cf1b9dd4281738d82298c52ca715fc15bb0985adab6ec21d"
+    },
+    {
+      "id": "VELVET-06C__ivory__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "ivory",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__ivory__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "c4a64f4799735f1e4bc76e465e4f6d92b9091aaf156e281717f7639db40ef709",
+      "file_sha256": "265cfbb7edec78fe4ad8330bc1e9f4114ef6c1d68db592816888c1522b62a978"
+    },
+    {
+      "id": "VELVET-06C__ivory__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "ivory",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__ivory__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "a4314ae243b9608a6601a3a4a1b0f72b82ffa121f4a30562de9a6054396bc355",
+      "file_sha256": "8cead963d9b8aa45924efd2ffed2db5581a93cecce7193a29715cfdc43a8207b"
+    },
+    {
+      "id": "VELVET-06C__ivory__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "ivory",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__ivory__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "c2fef70ed1aec33426dc33f3938132d556f2adb777b84dd703dff6798227d969",
+      "file_sha256": "0817b6b4c27b73feefff215f54653276bfc821b82ea0f5308309c9603633001a"
+    },
+    {
+      "id": "VELVET-06C__charcoal__none",
+      "mask": "VELVET-06C",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet-composites/VELVET-06C__charcoal__none.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "324b98235264ea74c36b8fb209bbc6b86db3330e74ac497dcc1d5c08a52009be",
+      "file_sha256": "a0dea8dba654810795519dee0b62cf6f865e7cc49758583414ed1c103ef7b1f8"
+    },
+    {
+      "id": "VELVET-06C__charcoal__VELVET-07A",
+      "mask": "VELVET-06C",
+      "color": "charcoal",
+      "ornament": "VELVET-07A",
+      "path": "velvet-composites/VELVET-06C__charcoal__VELVET-07A.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "fd8707a5577e464e27c1cfc9394a159279a277f232dfc31a3894e9d97b507e0a",
+      "file_sha256": "ea8cfbdfe1634ee444a4b4d67d3b071bd4ef5bf95fdfaa4f44e7f68cf456278e"
+    },
+    {
+      "id": "VELVET-06C__charcoal__VELVET-07B",
+      "mask": "VELVET-06C",
+      "color": "charcoal",
+      "ornament": "VELVET-07B",
+      "path": "velvet-composites/VELVET-06C__charcoal__VELVET-07B.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "9fbeed8123874cd13839281289290487544191bd314d3c4302630af88abb1e03",
+      "file_sha256": "b435317ccc4f24ad417595bfecd06d7697cff965ca41aa04f563a9c3ecb770f5"
+    },
+    {
+      "id": "VELVET-06C__charcoal__VELVET-07C",
+      "mask": "VELVET-06C",
+      "color": "charcoal",
+      "ornament": "VELVET-07C",
+      "path": "velvet-composites/VELVET-06C__charcoal__VELVET-07C.jpg",
+      "frame": [
+        1280,
+        720
+      ],
+      "raw_RGBA_sha256": "951f699e5f43d62bf56061f7ecfadd9c2fc6bc4da3069ccc2e93834f95aa1044",
+      "file_sha256": "67c26a47a8ac532c4c1921d6a137558189b56a20d81855bf8661f7083ae1f8e2"
+    }
+  ],
+  "colors": {
+    "mulberry": "#764353",
+    "dusty_rose": "#b58b98",
+    "midnight_blue": "#39415f",
+    "sage": "#829381",
+    "ivory": "#d9cdb6",
+    "charcoal": "#48434f"
+  },
+  "layer_order": "worktable0/contact10/recolored mask20/ornament contact29/ornament30",
+  "scope": "Actual source-derived perspective/recolor CPU composites, all72 unfiltered; not a finished maskmaking UI or app/GPU/device test."
+}

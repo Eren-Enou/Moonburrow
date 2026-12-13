@@ -1,0 +1,578 @@
+{
+  "rendered": 36,
+  "records": [
+    {
+      "id": "HEX-11-whisper",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "flame",
+        "moonwater"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-11-whisper.jpg",
+      "file_sha256": "4918e591c9142ddeb441e29bb970b9cfa9abca943b60eee615cd332917b0b4d9",
+      "raw_RGBA_sha256": "c8c05d9afa09bcc7d7a85780804929b46714f326deaece4cf71bcc5f202b6d13"
+    },
+    {
+      "id": "HEX-11-hum",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "flame",
+        "moonwater"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-11-hum.jpg",
+      "file_sha256": "4973c414ba91180a214e1462080c7a8eb7adb7222aa0454bdf2b6593f28428e0",
+      "raw_RGBA_sha256": "4224c1eceaf9fc7e0703e546adac2137ee98f3d6736bdb154e10234d3a81c22f"
+    },
+    {
+      "id": "HEX-11-call",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "flame",
+        "moonwater"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-11-call.jpg",
+      "file_sha256": "db7e00cbf04864dadbea69ed4dc8d0cb73f61c0b8cf71265ae29ccad5118c52b",
+      "raw_RGBA_sha256": "523da8c447c4332f6be56128062c231f1a73c56669f79ab38b6b502a075a879c"
+    },
+    {
+      "id": "HEX-11-whisper-reverse",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "moonwater",
+        "flame"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-11-whisper-reverse.jpg",
+      "file_sha256": "8fb5014fb8d9d66a304e091c38a5b080bdd8b73dfeffa5a741370c9671e5a76d",
+      "raw_RGBA_sha256": "8f6a28999398928772eacd369bb9f9b902a54a3f41256184b968cf77706fd66f"
+    },
+    {
+      "id": "HEX-11-hum-reverse",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "moonwater",
+        "flame"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-11-hum-reverse.jpg",
+      "file_sha256": "b82ec75cfefc8fc509a050e2fb8b89d1979c13ba8fdf3a3e44ebb0566872241f",
+      "raw_RGBA_sha256": "3f30d23019d39bae7001d4cb620679e22a8e5c00c3ebb78e1b800a1eb2a53ed6"
+    },
+    {
+      "id": "HEX-11-call-reverse",
+      "pair": [
+        "flame",
+        "moonwater"
+      ],
+      "side_order": [
+        "moonwater",
+        "flame"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-11-call-reverse.jpg",
+      "file_sha256": "cbeb0eb86bf99ae331c582bf7cefed691dc3d5c38c0d16c0fe03a88726b313a6",
+      "raw_RGBA_sha256": "b506ba5cb313ccf199c73aea4e854955dd99737acd67713ff549b374d9ab8497"
+    },
+    {
+      "id": "HEX-12-whisper",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "flame",
+        "crystal"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-12-whisper.jpg",
+      "file_sha256": "d6bf65f7f3b632869507d7056119882f4be0112fc31d0d77f11020a55e1b8d70",
+      "raw_RGBA_sha256": "11dbcf7c19d1eafe735d215905a336c306b1d819c5cce6ce98f44dfccd750c21"
+    },
+    {
+      "id": "HEX-12-hum",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "flame",
+        "crystal"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-12-hum.jpg",
+      "file_sha256": "4ab61c3ee1651703ad7fc6a8e1c315e343a1777f861b51b2017ec6580303fabb",
+      "raw_RGBA_sha256": "10288e0e3661307461ca1aa3f08ac063d451a808c5227a9e6d037d93f587a8ce"
+    },
+    {
+      "id": "HEX-12-call",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "flame",
+        "crystal"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-12-call.jpg",
+      "file_sha256": "eaab9e6ffc7a875cabf8230391aedfc78bb8a416db11a96d1dea128c9e6f9eff",
+      "raw_RGBA_sha256": "d1dff2816f99fc178117d6a5aa64646ddc80afbea7127c4cf7f0c575b7ab0a00"
+    },
+    {
+      "id": "HEX-12-whisper-reverse",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "flame"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-12-whisper-reverse.jpg",
+      "file_sha256": "443affddf6de45aaf0141f8923922a16c14b033c5f5def8e5f5b0ace8eb59051",
+      "raw_RGBA_sha256": "40c93111999e36fd2c315ae4b0015c36fe289a766da41f9d4bcaaedb5bfd700d"
+    },
+    {
+      "id": "HEX-12-hum-reverse",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "flame"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-12-hum-reverse.jpg",
+      "file_sha256": "d1df7a8fb49c6f788edbba7bec2fcfd21edeb8b0d70f9bbdd3f0a068e30d7253",
+      "raw_RGBA_sha256": "47b97cdf7a035f007d780fce5b3c28cb00e6d6e69f68e7ea4fd9c802fd58352e"
+    },
+    {
+      "id": "HEX-12-call-reverse",
+      "pair": [
+        "flame",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "flame"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-12-call-reverse.jpg",
+      "file_sha256": "bf6dacc99f7ee415de56c957a06b75cc0ab582d3e28c4f961290916962ba2897",
+      "raw_RGBA_sha256": "74e75cab870030dc37f0717cc5754413912cd472cbe2ca6791e04276798dfeb9"
+    },
+    {
+      "id": "HEX-13-whisper",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "flame",
+        "moss"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-13-whisper.jpg",
+      "file_sha256": "3c9c405356b853815ebe1476eae03e265d23abfa28ce1037fca20335e7ff5013",
+      "raw_RGBA_sha256": "091c6c06591b692d83a03e9691a10c8d3b2dd2d0e4ebf0fc6e61ee5a3b7dca47"
+    },
+    {
+      "id": "HEX-13-hum",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "flame",
+        "moss"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-13-hum.jpg",
+      "file_sha256": "3c9c405356b853815ebe1476eae03e265d23abfa28ce1037fca20335e7ff5013",
+      "raw_RGBA_sha256": "091c6c06591b692d83a03e9691a10c8d3b2dd2d0e4ebf0fc6e61ee5a3b7dca47"
+    },
+    {
+      "id": "HEX-13-call",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "flame",
+        "moss"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-13-call.jpg",
+      "file_sha256": "3c9c405356b853815ebe1476eae03e265d23abfa28ce1037fca20335e7ff5013",
+      "raw_RGBA_sha256": "091c6c06591b692d83a03e9691a10c8d3b2dd2d0e4ebf0fc6e61ee5a3b7dca47"
+    },
+    {
+      "id": "HEX-13-whisper-reverse",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "flame"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-13-whisper-reverse.jpg",
+      "file_sha256": "77a6ec8bb2d2c17ba268dc16db5d54d78f5454a83dc5b9af0a6ecfb5e1551102",
+      "raw_RGBA_sha256": "e55a025c576b3b4fbecf6806bec396d621e9d01131312e07a793b6ef659b89c6"
+    },
+    {
+      "id": "HEX-13-hum-reverse",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "flame"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-13-hum-reverse.jpg",
+      "file_sha256": "77a6ec8bb2d2c17ba268dc16db5d54d78f5454a83dc5b9af0a6ecfb5e1551102",
+      "raw_RGBA_sha256": "e55a025c576b3b4fbecf6806bec396d621e9d01131312e07a793b6ef659b89c6"
+    },
+    {
+      "id": "HEX-13-call-reverse",
+      "pair": [
+        "flame",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "flame"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-13-call-reverse.jpg",
+      "file_sha256": "77a6ec8bb2d2c17ba268dc16db5d54d78f5454a83dc5b9af0a6ecfb5e1551102",
+      "raw_RGBA_sha256": "e55a025c576b3b4fbecf6806bec396d621e9d01131312e07a793b6ef659b89c6"
+    },
+    {
+      "id": "HEX-14-whisper",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "moonwater",
+        "crystal"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-14-whisper.jpg",
+      "file_sha256": "bf52e46e761f4916e88954d248de03abc096125737f54b19cf74555dd34edea5",
+      "raw_RGBA_sha256": "54df28c1c8ec645070a79fa3713d879293103a0c90e04fd1d9c9dd109c8326cd"
+    },
+    {
+      "id": "HEX-14-hum",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "moonwater",
+        "crystal"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-14-hum.jpg",
+      "file_sha256": "bf52e46e761f4916e88954d248de03abc096125737f54b19cf74555dd34edea5",
+      "raw_RGBA_sha256": "54df28c1c8ec645070a79fa3713d879293103a0c90e04fd1d9c9dd109c8326cd"
+    },
+    {
+      "id": "HEX-14-call",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "moonwater",
+        "crystal"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-14-call.jpg",
+      "file_sha256": "bf52e46e761f4916e88954d248de03abc096125737f54b19cf74555dd34edea5",
+      "raw_RGBA_sha256": "54df28c1c8ec645070a79fa3713d879293103a0c90e04fd1d9c9dd109c8326cd"
+    },
+    {
+      "id": "HEX-14-whisper-reverse",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "moonwater"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-14-whisper-reverse.jpg",
+      "file_sha256": "2bde5e4194a2c3fd037b531c912651e7f16bad7c685ab19c5949a443a747d312",
+      "raw_RGBA_sha256": "d8156bb328aaa738442906ca5dce82788ee456a80e89efd67d3f9c5a8160af14"
+    },
+    {
+      "id": "HEX-14-hum-reverse",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "moonwater"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-14-hum-reverse.jpg",
+      "file_sha256": "2bde5e4194a2c3fd037b531c912651e7f16bad7c685ab19c5949a443a747d312",
+      "raw_RGBA_sha256": "d8156bb328aaa738442906ca5dce82788ee456a80e89efd67d3f9c5a8160af14"
+    },
+    {
+      "id": "HEX-14-call-reverse",
+      "pair": [
+        "moonwater",
+        "crystal"
+      ],
+      "side_order": [
+        "crystal",
+        "moonwater"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-14-call-reverse.jpg",
+      "file_sha256": "2bde5e4194a2c3fd037b531c912651e7f16bad7c685ab19c5949a443a747d312",
+      "raw_RGBA_sha256": "d8156bb328aaa738442906ca5dce82788ee456a80e89efd67d3f9c5a8160af14"
+    },
+    {
+      "id": "HEX-15-whisper",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moonwater",
+        "moss"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-15-whisper.jpg",
+      "file_sha256": "7988cc0d13e6a78b6f4fe320969bcb15c8f8e008313a4ff157e64b61ccc7362b",
+      "raw_RGBA_sha256": "b89e327e45d0d560f90a5c35da207115ceabe84f862820680e20e42efafd6f53"
+    },
+    {
+      "id": "HEX-15-hum",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moonwater",
+        "moss"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-15-hum.jpg",
+      "file_sha256": "55273e85df101973022dc20f568dc8346d198a041575b0f1f931077cb1034a4c",
+      "raw_RGBA_sha256": "680e547c63f641999553fc88354139dc4b7730a238ec8805671033d07fcc1e66"
+    },
+    {
+      "id": "HEX-15-call",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moonwater",
+        "moss"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-15-call.jpg",
+      "file_sha256": "023b5fc18e4339e78c6a8ade93b88932111a33c5bfb578a6b72b36cf97af815f",
+      "raw_RGBA_sha256": "9aa8c6d412dfd655c91ec53f85ee38da1a336c4f7a6d88a6b28a6384d172d716"
+    },
+    {
+      "id": "HEX-15-whisper-reverse",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "moonwater"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-15-whisper-reverse.jpg",
+      "file_sha256": "ac326f73d2a27c804273cb30d618ba56c13a3b2299b7d874646cad6e8d3fd3a7",
+      "raw_RGBA_sha256": "e713fa32b03c73f4c679fb06d37c28d53821b5f6ce18faf9b20cf6a3f086b028"
+    },
+    {
+      "id": "HEX-15-hum-reverse",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "moonwater"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-15-hum-reverse.jpg",
+      "file_sha256": "06c7a3c11ca73bd165f266d1ad4e41ea369ad70528ad6352ae75fa4ed7178458",
+      "raw_RGBA_sha256": "50125ce1c68e8e3e3e13fac0489ee971c738d6a27ac02a1bddb001be37b14975"
+    },
+    {
+      "id": "HEX-15-call-reverse",
+      "pair": [
+        "moonwater",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "moonwater"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-15-call-reverse.jpg",
+      "file_sha256": "a61ceee1ef7f926b626f70306806c408589c895e4f0272813a55c02ffe99b2e0",
+      "raw_RGBA_sha256": "7ab0842257ff599e7af3a0b352f9c7a7162e67a952d7f31e90eaa2d7a03fdfe9"
+    },
+    {
+      "id": "HEX-16-whisper",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "crystal",
+        "moss"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-16-whisper.jpg",
+      "file_sha256": "cbb65a293ef29448d64f18eb03ba9874aebbc0b366d1d0a777c52f744feb975e",
+      "raw_RGBA_sha256": "83959468f450077b4721b95861bd8549424267dfef19b7d5c24c8cb536b72c30"
+    },
+    {
+      "id": "HEX-16-hum",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "crystal",
+        "moss"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-16-hum.jpg",
+      "file_sha256": "cbb65a293ef29448d64f18eb03ba9874aebbc0b366d1d0a777c52f744feb975e",
+      "raw_RGBA_sha256": "83959468f450077b4721b95861bd8549424267dfef19b7d5c24c8cb536b72c30"
+    },
+    {
+      "id": "HEX-16-call",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "crystal",
+        "moss"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-16-call.jpg",
+      "file_sha256": "cbb65a293ef29448d64f18eb03ba9874aebbc0b366d1d0a777c52f744feb975e",
+      "raw_RGBA_sha256": "83959468f450077b4721b95861bd8549424267dfef19b7d5c24c8cb536b72c30"
+    },
+    {
+      "id": "HEX-16-whisper-reverse",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "crystal"
+      ],
+      "method": "whisper",
+      "path": "hex-composites/HEX-16-whisper-reverse.jpg",
+      "file_sha256": "50fa1b8deea9ec0c281eeaae9ca05cce578fa67365cca8542da3c9d17de0ab68",
+      "raw_RGBA_sha256": "b20818e410056ab8f30181c996ba929f7ccdfca32962a479c403d465dbf1fb51"
+    },
+    {
+      "id": "HEX-16-hum-reverse",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "crystal"
+      ],
+      "method": "hum",
+      "path": "hex-composites/HEX-16-hum-reverse.jpg",
+      "file_sha256": "50fa1b8deea9ec0c281eeaae9ca05cce578fa67365cca8542da3c9d17de0ab68",
+      "raw_RGBA_sha256": "b20818e410056ab8f30181c996ba929f7ccdfca32962a479c403d465dbf1fb51"
+    },
+    {
+      "id": "HEX-16-call-reverse",
+      "pair": [
+        "crystal",
+        "moss"
+      ],
+      "side_order": [
+        "moss",
+        "crystal"
+      ],
+      "method": "call",
+      "path": "hex-composites/HEX-16-call-reverse.jpg",
+      "file_sha256": "50fa1b8deea9ec0c281eeaae9ca05cce578fa67365cca8542da3c9d17de0ab68",
+      "raw_RGBA_sha256": "b20818e410056ab8f30181c996ba929f7ccdfca32962a479c403d465dbf1fb51"
+    }
+  ],
+  "registration": {
+    "canvas": [
+      1280,
+      960
+    ],
+    "stone_at": [
+      675,
+      650
+    ],
+    "stone_size": [
+      320,
+      240
+    ],
+    "places": [
+      [
+        405,
+        582
+      ],
+      [
+        930,
+        546
+      ]
+    ],
+    "specimen_size": [
+      288,
+      336
+    ],
+    "vial_emission_local": [
+      144,
+      30
+    ]
+  },
+  "scope": "Prepared-pixel static art registration across six pairs, three method recipes and reversed sides. Not the application animation or narrative; old fixed effect positions need Claude alignment review."
+}

@@ -7,7 +7,7 @@ def main():
  app=git('rev-parse','origin/feat/keepers-atelier').decode().strip();art=git('rev-parse','origin/art/keeper-pilot-v3').decode().strip();baseline=git('rev-parse','HEAD').decode().strip()
  snapshot_record=REVIEW/'snapshots.json'
  if snapshot_record.exists():
-  old=json.loads(snapshot_record.read_text());assert old['application']==app,'Remote advanced; use existing frozen snapshot or explicitly version a new audit'
+  old=json.loads(snapshot_record.read_text(encoding="utf-8"));assert old['application']==app,'Remote advanced; use existing frozen snapshot or explicitly version a new audit'
  else:dump(snapshot_record,{'application':app,'keeper_art':art,'artwork_start':baseline,'source_inbox':'Moonburrow-Art-Inbox/Moonburrow_Hex_Velvet_Art_Inbox','date':'2026-12-13','scope':'Git objects read only; no sibling checkout/device access'})
  if not(SNAPSHOT/'content/catalog.json').exists():
   data=git('archive','--format=zip',app,'content','docs','scripts','assets','tools','tests','project.godot','export_presets.cfg')

@@ -1,0 +1,100 @@
+{
+  "criteria": [
+    {
+      "details": [],
+      "id": "C1",
+      "status": "pass",
+      "title": "Uses only fields the app reads"
+    },
+    {
+      "details": [],
+      "id": "C2",
+      "status": "pass",
+      "title": "Replacement check against the live catalogue: 0 gaps (IDs, slots, ownership, bases, palettes, patterns, channels, hair-pattern layers, exclusions)"
+    },
+    {
+      "details": [],
+      "id": "C3",
+      "status": "pass",
+      "title": "The catalogue validates (structure, layers, dye-mask references)"
+    },
+    {
+      "details": [],
+      "id": "C4",
+      "status": "pass",
+      "title": "Every layer and mask file: present, decodable, registered, grayscale where tinted, masks exact and opaque"
+    },
+    {
+      "details": [],
+      "id": "C5",
+      "status": "pass",
+      "title": "Import settings: 512 px cap; masks lossless, no mipmaps, never VRAM"
+    },
+    {
+      "details": [],
+      "id": "C6",
+      "status": "pass",
+      "title": "The default, every wardrobe look and every review look stay valid (30)"
+    },
+    {
+      "details": [
+        "No save files given. Pass copies of real saves (never the phone's originals)."
+      ],
+      "id": "C7",
+      "status": "not run",
+      "title": "Given player saves stay loadable"
+    },
+    {
+      "details": [],
+      "id": "C8",
+      "status": "pass",
+      "title": "Every look composes through MoonKeeperPortrait without fallback or missing art"
+    },
+    {
+      "details": [],
+      "id": "C9",
+      "status": "pass",
+      "title": "Worst single Keeper ≤ 40 MiB of layers at their imported size (32.0 MiB, 40 files, review Midnight ink)"
+    },
+    {
+      "details": [
+        "res://assets/keepers/pilot-v3 is used but excluded from an export"
+      ],
+      "id": "C10",
+      "status": "fail",
+      "title": "Exports ship exactly the Keeper art in use"
+    },
+    {
+      "details": [
+        "back_moss",
+        "back_prism",
+        "celestial_drape",
+        "ears_elf",
+        "mosswild_collar",
+        "mouth_fangs"
+      ],
+      "id": "C11",
+      "status": "fail",
+      "title": "No piece still borrows the live game's older drawing"
+    }
+  ],
+  "facts": {
+    "art_root": "res:// (this project)",
+    "bases": 4,
+    "distinct_files": 299,
+    "parts": 79,
+    "stand_ins": [
+      "back_moss",
+      "back_prism",
+      "celestial_drape",
+      "ears_elf",
+      "mosswild_collar",
+      "mouth_fangs"
+    ],
+    "whole_catalogue_mib_estimate": 238.8,
+    "worst_keeper": "review Midnight ink",
+    "worst_keeper_layers": 40
+  },
+  "ready": false,
+  "verdict": "NOT READY: 2 failing, 1 not run"
+}

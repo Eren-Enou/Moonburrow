@@ -1,0 +1,462 @@
+{
+  "passed": true,
+  "textures": [
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06A-shadow.png",
+      "sha256": "282475212f2cec6a94828f639a5803bcc050e1c06df850cc8a52d70094841a6f",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "beb18fa16353e732c0d1214cadd7327aa268cb2082052d4de16507cafe3c9ac6"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06B-shadow.png",
+      "sha256": "0501bd2538db86c683d7a41eedfe5b6d1f2e0f89bc6451350cb7fa451c7e70cb",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "5dc54281ad0a70ac7d8dd457d851538924eba812eb3fb775bd47f2f5bd1df37b"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06C-shadow.png",
+      "sha256": "8fee7e596738884772b0dd804ca64ce6c584b6791b72c07102e869f4bb1a698e",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "521dd6851a3d6f899cabdf6bf66a9918540e09780f5d23ad6bd053d44ea1cc61"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07A-shadow.png",
+      "sha256": "fbd2cdf182d8553a66c1f0c69d6b82ad4b9632f33f19e7a6cce00e9a704281db",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "57117fd2cf57190474302443b16837a32d77ab37e4181339a1e28896c10e150b"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07B-shadow.png",
+      "sha256": "1a7af0b50f5a5d33fc8c681fe3d56b52f71ca11f297ba244e3272002dd85c3af",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "936bc8ff17b952747b8149b87159b358007998a984999ef4d2374ea2cf5dcc3b"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07C-shadow.png",
+      "sha256": "c9c7f29ca6133b777120670c32b5f317af0ea4f6b604e7954ee2fd9354dcd38b",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "93ca73ddc6f5d06b4148a3dd41a6dd74a13a6efcc7bbb161e00305c030d74c11"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-01.png",
+      "sha256": "ee7f468ae288dc2412886e50a40414b2a8a5c004d7a0fb6c0e65aef211b4d9ce",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "e9ac636eae7e59b3980072e8e15a412c133692b1e933430234d09bce8b1cdc75"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png",
+      "sha256": "6ea1b469c087bd2134d440182d2a0ef5f30e4228ce39bada3f3953d9a6c6e5b8",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "ccaa6607912bda4f7a7f7b8c6c3836932b488f378efd6b1d1ffcc3a8d176805a"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-03.png",
+      "sha256": "9b604c7513957dcce4b052532d5d90c0954ff5adcfdc28dcbe64de9b1099c9ac",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "9f885b197e2abcae01ce29c6ff3a4b6bf7a98d7fed51a1b2f8f81ba346eeb259"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-05.png",
+      "sha256": "a4a2c8e254458d4ba05fdc5358e48175634193b3075bb914cd9e50d6b03423de",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "82a3e197f6607528d827874b9498418154168631e9a567558bde8561c7eec3bd"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-06.png",
+      "sha256": "03528fbcfe8ac0a861fa28fbbb66e46e33a486bdc709d43b50c31b3b1817e4f1",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "b46edeadf07d447483c3374fffb8019da45ec48d865af315ac05a4227a50cd22"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-07.png",
+      "sha256": "a208a97c45a5b0837746fa2ddd2e32eaf1e153ed591793ec15915fc707800f3c",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "8398e8d1822969aa707f840e147e216723cfc5614d904c310fa07adae63ed5aa"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-08.png",
+      "sha256": "64aa7deb6b35a871a1b8046e5db692929f7c63cc58b0ef1795b2a1e44ea821da",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "134b898b6fc4d0cb287ce54e135c721631ded65a96636d853dedeb4ea51193c2"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-09.png",
+      "sha256": "4866fbcd13e0974920d863661c41f29f96c77533e7f3b1fc0f815e0457c3890b",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "eedbc5a9dbac13764129873b67d94cdfee5f3ef9261f771a49defe7735503932"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-10.png",
+      "sha256": "deca20b9b0bd456c686a011aa9d17e625fbe7d00985268d5fef414d97e5bed4c",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "a5ef41c9432fb2a7c273e90b5359da32eaa1fa5ee99560b522107f1ee6342a97"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-11A.png",
+      "sha256": "078273a7dc31f6be04265128897767f5d4eb8c71e15e08446976384e48bffc39",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "b0842cd480b7bc649caba000ec765b7a0192b9e40e5f1d2e133473801c435431"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-11B.png",
+      "sha256": "dd5a877d4a82ecbd7d1f819d6b3432ab9d979281ebcfcf517ebe4ccb46bd139c",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "eb4aa47c424799dde21b513920a990a693762ddd04712e06e934e9fc90a99def"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-11C.png",
+      "sha256": "e19eb6bfa3bf1039c7fab616302f35e9ab7a31b2560e403361eabcdb1268be1a",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "262c8cd544630d4dfef9664b1ec5848fdfddd68dc01ff194008837a3b7682802"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-12A.png",
+      "sha256": "ebcab70ffa9ff2614f4280d04dbc68e9aef5283fc2b7f506ffb3f0578d063429",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "bc3362ca6446a8150909543a67abf09dcca2091b7ebcc10bc987bd7a5e71747a"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-12B.png",
+      "sha256": "55fc7bf605f4910d26dacb283f8859b9bf933606a96fcbb0a8866b1e63092c33",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "ebc8c1213da0a46272350281e1bee4cfa51ceb8feb3e4ff1d1b12f08089fd3af"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-12C.png",
+      "sha256": "868579659536fc8564c0b4d1c6c5c816ea38cdd9729a0e1f6992911d13e0c90e",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "1c35d59fb025f4b6bb4a91c561c9aa4c76646b5d01e94a50ebb7ad52697444b0"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-13A.png",
+      "sha256": "daf1c06a96c76a862f36f5189744f085f7a48869d936bafe57d48e23b300034a",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "ca48e6d98815f583b3163773b1cd60d4f5d82f4adec8a9a9c922531d4d205ea2"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-13B.png",
+      "sha256": "ef2974b79ced4b55934a6cf6aaea882b69f5d2a521b138f9753486ef253f5016",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "227950bb36aaf8dec3633c908d69ab695e57db435cfbab4de37baaa28c577355"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-13C.png",
+      "sha256": "d952fa51758fed4cef1bb7293419f4967b2958f2287223a5431bbe2f982a1c86",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "feb4614619498739461b9166372b8124ab7f0a4ad574c4dec2db747a30a834bf"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-14A.png",
+      "sha256": "07964af99270de102fca4f76ebe1bc0e9e3ddfb899bb3d9d3381bc7c83905ae9",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "b7a2a7194ad733e5c5daae43f70036ac2ac1d1a7c151329bb8f233c25bbdb154"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-14B.png",
+      "sha256": "c31493a6d414296f3ae183102d26091218783ab930a544804072d3b12739834c",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "4f10785147886678b53f2f566a722fe40112a545baddf3818195fece967e3792"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-14C.png",
+      "sha256": "55b9c3c4ec1cd962b6ad505f9df683f68a06f7debd6f22e04b4b2efcc1891adb",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "ce45a902da9483e734a51dc2fbe88649ab6146bed87fa5fd680650e03524985d"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-14D.png",
+      "sha256": "a0ba3af82f261e28123a82e7f1812765c2e02cac805e8d3a9c74547da1b1a3e1",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "763a48c0b6eba935c973c874c9868da5b7a346ad43ad9a406fc4d730d2cf8ace"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-15A.png",
+      "sha256": "58f7a3d4be8fca41a81909122c21a742fa5a30a78d28fd7198bd0eaaa74c0dce",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "391ac6d89df12a16221faf0287c7eba32e9608b6443a5a2bd6c83a6e7929a735"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-15B.png",
+      "sha256": "9e8af102bfdaa97c75e76ed08063e5050941a75f732c5c29ba790e1b24b67a2e",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "2ab6a6bf96e29a3c5b58453f09546f02d3f689eb16f36770d66571921b36e06f"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-15C.png",
+      "sha256": "d9a1345840433f607e0eaad4165ea93db42ded091acf5dec4b637018d8492cbd",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "c46e49ba4f054025071627fc3e7894847b245ff56977634585f67e56ffc60953"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-15D.png",
+      "sha256": "776e5bdf32b2d92585c0e606f419908f6d05f7de4d79ccdcdd02a9d4771e64de",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "0c3b3c255a013d7cac75e7d5bbb6b681825192ba4e2f3c9d8bf9d31b1acede29"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-16A.png",
+      "sha256": "80b60978d47ad73869ab90d390e80f9f3f036417653a3ff44baea83cda72f84f",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "f5ac17515f548745bc38fb5d4abe0b725fd5efb01a63e07756399152f770c56d"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-16B.png",
+      "sha256": "098e68ec38b4067377e9c2822f6b183319af96dfd30c2b652df73578f2d4e784",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "7d5a01897bd172af09841748eac5adc40aa7c1243acb6b02a761dc17d2e94b51"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-16C.png",
+      "sha256": "bd03b7426622cfe7f67aae0fcacf050a6c2769247574bb3c2458395939a8e605",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "981953235f96ccf9d7efaabfa2ce233c8e2f186255839361177c5e4181076937"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/HEX-17-V2.png",
+      "sha256": "5dbaa493da25ace12cc50d2cabafdf22b4a4fe9cab62f4c858f1aecc9925a357",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "1c59f7d6a49d974ba74b22cf871b390852b04a411dffaf85fcd5baf0d6940b31"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-01.png",
+      "sha256": "cff5c5a2a1ea3695bfbccf4195e4dd1f6bbf3fcce9dad6a5337b85db308795e2",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "30ff1335a31c026af3da2de8e633bc03db2fe27a8017f44107342f2817032d0b"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-02.png",
+      "sha256": "4505616a87a481ca63a6c192105926ce5e202d69bcf16db4d732379557719c4e",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "298e3ce17d0df9ace7a3efe7abfc61aee3f38165e955317a4d4dea918154ac18"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-03.png",
+      "sha256": "da284df1176a075beb7c3d9a96255ee1ea4048485873b700b5c21585b4cba2b3",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "c31ea8d084a726884adc340ebe60bd410d9d929e50a3beb8b8d303885f144532"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png",
+      "sha256": "ac87ee924859f2c777ae1fc0bf5612b93aae9cdc2d92ce5c19003879a347f1ea",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "bae82dddec275b54756eebb48159b909b2393868da7d7a3617ca6438e2f68e39"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-05.png",
+      "sha256": "5dd40760da116cb776c19734dee1943eeb16c10e8d988514200d50354b4031ab",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "49fe351791fa12459f71732e00ebda6a5673f4c8e5c0d196cc4f968afc81f5f4"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-06A.png",
+      "sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "27830b032e603c77aeee565e11d1240d3a1cf97c493fbf7d23607647689be9d5"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-06B.png",
+      "sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "c377a2c860e52dce36436685b85ccda7b672ac0f99d4a09d97f67c346197d0c9"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-06C.png",
+      "sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "231228f37eea7debc2970637506046d00aded270839f789dbe8160f5de2d093a"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-07A.png",
+      "sha256": "3b80505da3acd9f36113a677462c68886fb4770d8a6baf2c23fe8ac6fca3f531",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "55b15f3b6e95c76de2985a1f737cd43a95f0917ababe5c85aa3e4c500c4f0cfe"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-07B.png",
+      "sha256": "7296861dc4c573aca6e7d91816c390020a393039ae025d2e3baa272684f8eea8",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "08590325dd7640ef130c92014dee073e8020855cb7c425569176a8363e67c40e"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/VELVET-07C.png",
+      "sha256": "6a1bce46b303381a445af8bab1c63e12452d2c82920e6f5db179c2750956c0e8",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "79bfa5123bf0677b7ba34994227f0d27f88ac12f6571fd4997b42c52ae3955b8"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png",
+      "sha256": "8dc080c8bbb3664d03d0cfc5aedea2b35a511d56ea23d018525d3fdfe3c23fb3",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "194a3f5bc645b0ec0eb8b6813cd9359708809e50f3655b6804ca66bea5ce7f6e"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png",
+      "sha256": "957c71b6157daf221e18eeac76ffab64e3d492897bfb2f32800b2657102c2db8",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "8b1cdad5c838cdaf86d1ebdde6eb2a407c85ca8954e69d850c329771e79f738f"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png",
+      "sha256": "7f6bd594c18fb5b994daa050457255cd683c5ccf9878517c0e80d9cb80938dbd",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "210ce621d91fa0fbbf1157f28b78e391cd0e8dd58ee7f38c3cd63be792e9f79e"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png",
+      "sha256": "8d623d6624da2928917e915ec618b9719099775a7a6cfe697f9cfef1c051d45e",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "8b0839370a634a19f840559052ae693a2defaedd439fec40aa8962277b2bbea9"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png",
+      "sha256": "19d974731d921cdc1ab5d111316df3abe77049e102697fc091f8475fd199d9be",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "5c5587450defc16c4b330beb0689ea7068c7f61c6fd56d3b8e69742984bd0d5d"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png",
+      "sha256": "cc5d6cf056e8eb634d0adadafa5c70e156fe662581d39f3a270693fea6ef2520",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "2ae74f4ab5d08a90d2eeeb0398ea9548f5ca42ad70b334ec3d75391dc965d26e"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png",
+      "sha256": "371126d164f7bcd9c706dd8d2e0ab3b492139c3e6987f1c7a4ef6fe5bb753425",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "141cf1268e14feb019996001fd5af47e3c04031604541be452b1eb79f2331b27"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png",
+      "sha256": "855cd67a14259bcece740fd713b42d48c950d2c677d5ebdc1a64d4e50cc7bfe2",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "0dc55c913e639831c54ecf0530f3ba04d2e13f8c5e1ca3cbbbcf4fa3fa1719f2"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png",
+      "sha256": "b7e115196022e5ed3a8c40c75ed53dd47eb7ec25d3ecaad00f6d39ed4fb96124",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "096f47fe4e784c91e13a890740a599e1b4d9ce01e344df4f5d565df5afa3858d"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png",
+      "sha256": "45a56a6ede956124ca173ddac95cb56a121c6a63354bc901ee5674c5f1bd4a6b",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "2e1f4518bbb267951d77086b02c01953cf1961c97c5c3c2f97588c65b7e18770"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png",
+      "sha256": "15d2da98e57f66564dd1945612bd99ea963ac1a9491f533846520372a2bfa4f3",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "cd0daebcf3f3b6d6817a5164b04c006c69f189ce1782419660f1ff07b3037d18"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png",
+      "sha256": "a7e018a143e20c21a4b2482d04bdc361fc2384674c2144e0c3942ad9782f3931",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "f9676885639b7df568bebc210ae4c4260f6c4608aa23e3758b39ca0985583100"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png",
+      "sha256": "a11f8b4b51fca5e731e1aba6c5445b519f03eeacdaab4949d863280b4b885873",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "a15bef001fe6c57859e3405570179df6b8d2a81a6a67bb4e936096e9c00c013c"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png",
+      "sha256": "538fa5c2e1aef4ecef32c128dfdcae5d6fc40bafd4c6206ca01d3bb44e5284da",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "e62b139a48f43476a6ddf0f0b7526113633ddaddd5c235063ba8d716f723b0cf"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png",
+      "sha256": "35031b60b20972a9fa6be816d2bea6e431bfa89a544f536a11f596c257f239c6",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "a6c753cfb1b03c1582cf2efe7460555f8c1c70ac13b027050390612e793f62f4"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png",
+      "sha256": "7671c77fe26f8c6c74e32be0a7a622b9ece2cfe4f5c0ecde20213301e667fe08",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "4b195982f21ee93c3572505227824b3358bcf4e5e6eeaf4df365214b28bad3bc"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png",
+      "sha256": "dc7370dde1498964e3f8b7fc62febfff8fceb8586226ca5cd1e385cd5baed3f3",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "a9313fed69eace92ba8014bccf75fe8b7fbfdb627534481d3abd9fef44c92d2e"
+    },
+    {
+      "file": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png",
+      "sha256": "cb0a551c2ff8193b5bd961eb1b1bc306e031484036e31cb5ebeec3a3935cad8f",
+      "alpha_exact": true,
+      "visible_RGB_exact": true,
+      "import_sha256": "be60b2554809efd30e9a4c1fbcba7d5b7052907aa595d0b022ac7d0703c0d170"
+    }
+  ],
+  "engine": "Godot4.5.2 standard headless",
+  "scope": "Isolated imported Texture2D CPU readback. Alpha and all nonzero-alpha RGB exact. Alpha-border processing disabled: the first pass altered low-alpha painted edges. This differs from the older Hex spec and is an explicit coordination request, not a live application change. Hex mipmaps retained. Not GPU/Android acceptance."
+}

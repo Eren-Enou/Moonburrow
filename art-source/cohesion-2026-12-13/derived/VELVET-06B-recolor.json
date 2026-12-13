@@ -1,0 +1,42 @@
+{
+  "asset_id": "VELVET-06B",
+  "numeric_mask": "art-source/cohesion-2026-12-13/derived/VELVET-06B-fabric-mask.png",
+  "variants": {
+    "mulberry": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png",
+    "dusty_rose": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png",
+    "midnight_blue": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png",
+    "sage": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png",
+    "ivory": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png",
+    "charcoal": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png"
+  },
+  "formula": "Soft mask mixes original RGB with value-preserving target fabric ramp; alpha unchanged before projection. Gold and pale embroidery stay outside mask. No additional player colour IDs introduced.",
+  "table_projection_baked_into_variants": [
+    [
+      0.9125,
+      -0.08750000000000002,
+      28.0
+    ],
+    [
+      0.0,
+      0.7203125,
+      25.0
+    ],
+    [
+      0.0,
+      -0.0002734375,
+      1.0
+    ]
+  ],
+  "local_frame": [
+    640,
+    320
+  ],
+  "table_position": [
+    320,
+    240
+  ],
+  "bridge_anchor": [
+    640,
+    456
+  ]
+}

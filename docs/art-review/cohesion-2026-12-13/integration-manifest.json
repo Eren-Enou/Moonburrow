@@ -1,0 +1,872 @@
+{
+  "status": "review selection, not a release manifest",
+  "files": [
+    {
+      "asset_id": "HEX-01",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-01.png",
+      "sha256": "ee7f468ae288dc2412886e50a40414b2a8a5c004d7a0fb6c0e65aef211b4d9ce",
+      "role": "source-derived candidate",
+      "frame": [
+        512,
+        640
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-01.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-02-V2",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png",
+      "sha256": "6ea1b469c087bd2134d440182d2a0ef5f30e4228ce39bada3f3953d9a6c6e5b8",
+      "role": "source-derived candidate",
+      "frame": [
+        512,
+        640
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-11A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-11A.png",
+      "sha256": "078273a7dc31f6be04265128897767f5d4eb8c71e15e08446976384e48bffc39",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-11A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-11B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-11B.png",
+      "sha256": "dd5a877d4a82ecbd7d1f819d6b3432ab9d979281ebcfcf517ebe4ccb46bd139c",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-11B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-11C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-11C.png",
+      "sha256": "e19eb6bfa3bf1039c7fab616302f35e9ab7a31b2560e403361eabcdb1268be1a",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-11C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-12A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-12A.png",
+      "sha256": "ebcab70ffa9ff2614f4280d04dbc68e9aef5283fc2b7f506ffb3f0578d063429",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-12A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-12B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-12B.png",
+      "sha256": "55fc7bf605f4910d26dacb283f8859b9bf933606a96fcbb0a8866b1e63092c33",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-12B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-12C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-12C.png",
+      "sha256": "868579659536fc8564c0b4d1c6c5c816ea38cdd9729a0e1f6992911d13e0c90e",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-12C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-13A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-13A.png",
+      "sha256": "daf1c06a96c76a862f36f5189744f085f7a48869d936bafe57d48e23b300034a",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-13A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-13B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-13B.png",
+      "sha256": "ef2974b79ced4b55934a6cf6aaea882b69f5d2a521b138f9753486ef253f5016",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-13B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-13C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-13C.png",
+      "sha256": "d952fa51758fed4cef1bb7293419f4967b2958f2287223a5431bbe2f982a1c86",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-13C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-14A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-14A.png",
+      "sha256": "07964af99270de102fca4f76ebe1bc0e9e3ddfb899bb3d9d3381bc7c83905ae9",
+      "role": "source-derived candidate",
+      "frame": [
+        1024,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-14A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-14B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-14B.png",
+      "sha256": "c31493a6d414296f3ae183102d26091218783ab930a544804072d3b12739834c",
+      "role": "source-derived candidate",
+      "frame": [
+        1024,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-14B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-14C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-14C.png",
+      "sha256": "55b9c3c4ec1cd962b6ad505f9df683f68a06f7debd6f22e04b4b2efcc1891adb",
+      "role": "source-derived candidate",
+      "frame": [
+        1024,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-14C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-14D",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-14D.png",
+      "sha256": "a0ba3af82f261e28123a82e7f1812765c2e02cac805e8d3a9c74547da1b1a3e1",
+      "role": "source-derived candidate",
+      "frame": [
+        1024,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-14D.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-15A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-15A.png",
+      "sha256": "58f7a3d4be8fca41a81909122c21a742fa5a30a78d28fd7198bd0eaaa74c0dce",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-15A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-15B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-15B.png",
+      "sha256": "9e8af102bfdaa97c75e76ed08063e5050941a75f732c5c29ba790e1b24b67a2e",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-15B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-15C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-15C.png",
+      "sha256": "d9a1345840433f607e0eaad4165ea93db42ded091acf5dec4b637018d8492cbd",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-15C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-15D",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-15D.png",
+      "sha256": "776e5bdf32b2d92585c0e606f419908f6d05f7de4d79ccdcdd02a9d4771e64de",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-15D.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-16A",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-16A.png",
+      "sha256": "80b60978d47ad73869ab90d390e80f9f3f036417653a3ff44baea83cda72f84f",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-16A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-16B",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-16B.png",
+      "sha256": "098e68ec38b4067377e9c2822f6b183319af96dfd30c2b652df73578f2d4e784",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-16B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-16C",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-16C.png",
+      "sha256": "bd03b7426622cfe7f67aae0fcacf050a6c2769247574bb3c2458395939a8e605",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        384
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-16C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-05",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-05.png",
+      "sha256": "a4a2c8e254458d4ba05fdc5358e48175634193b3075bb914cd9e50d6b03423de",
+      "role": "source-derived candidate",
+      "frame": [
+        1280,
+        960
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-05.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-06",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-06.png",
+      "sha256": "03528fbcfe8ac0a861fa28fbbb66e46e33a486bdc709d43b50c31b3b1817e4f1",
+      "role": "source-derived candidate",
+      "frame": [
+        320,
+        240
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-06.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-07",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-07.png",
+      "sha256": "a208a97c45a5b0837746fa2ddd2e32eaf1e153ed591793ec15915fc707800f3c",
+      "role": "source-derived candidate",
+      "frame": [
+        288,
+        336
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-07.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-08",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-08.png",
+      "sha256": "64aa7deb6b35a871a1b8046e5db692929f7c63cc58b0ef1795b2a1e44ea821da",
+      "role": "source-derived candidate",
+      "frame": [
+        288,
+        336
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-08.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-09",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-09.png",
+      "sha256": "4866fbcd13e0974920d863661c41f29f96c77533e7f3b1fc0f815e0457c3890b",
+      "role": "source-derived candidate",
+      "frame": [
+        288,
+        336
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-09.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "HEX-10",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-10.png",
+      "sha256": "deca20b9b0bd456c686a011aa9d17e625fbe7d00985268d5fef414d97e5bed4c",
+      "role": "source-derived candidate",
+      "frame": [
+        288,
+        336
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/HEX-10.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-01",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-01.png",
+      "sha256": "cff5c5a2a1ea3695bfbccf4195e4dd1f6bbf3fcce9dad6a5337b85db308795e2",
+      "role": "source-derived candidate",
+      "frame": [
+        512,
+        640
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-01.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-02",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-02.png",
+      "sha256": "4505616a87a481ca63a6c192105926ce5e202d69bcf16db4d732379557719c4e",
+      "role": "source-derived candidate",
+      "frame": [
+        512,
+        640
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-02.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-03",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-03.png",
+      "sha256": "da284df1176a075beb7c3d9a96255ee1ea4048485873b700b5c21585b4cba2b3",
+      "role": "source-derived candidate",
+      "frame": [
+        512,
+        640
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-03.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-07A",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-07A.png",
+      "sha256": "3b80505da3acd9f36113a677462c68886fb4770d8a6baf2c23fe8ac6fca3f531",
+      "role": "source-derived candidate",
+      "frame": [
+        160,
+        160
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-07A.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-07B",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-07B.png",
+      "sha256": "7296861dc4c573aca6e7d91816c390020a393039ae025d2e3baa272684f8eea8",
+      "role": "source-derived candidate",
+      "frame": [
+        160,
+        160
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-07B.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-07C",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-07C.png",
+      "sha256": "6a1bce46b303381a445af8bab1c63e12452d2c82920e6f5db179c2750956c0e8",
+      "role": "source-derived candidate",
+      "frame": [
+        160,
+        160
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-07C.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-05",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-05.png",
+      "sha256": "5dd40760da116cb776c19734dee1943eeb16c10e8d988514200d50354b4031ab",
+      "role": "source-derived candidate",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-05.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-04-V2",
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png",
+      "sha256": "ac87ee924859f2c777ae1fc0bf5612b93aae9cdc2d92ce5c19003879a347f1ea",
+      "role": "source-derived candidate",
+      "frame": [
+        1280,
+        960
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png.import",
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "integration": "review only; not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-charcoal",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png",
+      "sha256": "8dc080c8bbb3664d03d0cfc5aedea2b35a511d56ea23d018525d3fdfe3c23fb3",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-dusty_rose",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png",
+      "sha256": "957c71b6157daf221e18eeac76ffab64e3d492897bfb2f32800b2657102c2db8",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-ivory",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png",
+      "sha256": "7f6bd594c18fb5b994daa050457255cd683c5ccf9878517c0e80d9cb80938dbd",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-midnight_blue",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png",
+      "sha256": "8d623d6624da2928917e915ec618b9719099775a7a6cfe697f9cfef1c051d45e",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-mulberry",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png",
+      "sha256": "19d974731d921cdc1ab5d111316df3abe77049e102697fc091f8475fd199d9be",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-sage",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png",
+      "sha256": "cc5d6cf056e8eb634d0adadafa5c70e156fe662581d39f3a270693fea6ef2520",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-charcoal",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png",
+      "sha256": "371126d164f7bcd9c706dd8d2e0ab3b492139c3e6987f1c7a4ef6fe5bb753425",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-dusty_rose",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png",
+      "sha256": "855cd67a14259bcece740fd713b42d48c950d2c677d5ebdc1a64d4e50cc7bfe2",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-ivory",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png",
+      "sha256": "b7e115196022e5ed3a8c40c75ed53dd47eb7ec25d3ecaad00f6d39ed4fb96124",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-midnight_blue",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png",
+      "sha256": "45a56a6ede956124ca173ddac95cb56a121c6a63354bc901ee5674c5f1bd4a6b",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-mulberry",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png",
+      "sha256": "15d2da98e57f66564dd1945612bd99ea963ac1a9491f533846520372a2bfa4f3",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-sage",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png",
+      "sha256": "a7e018a143e20c21a4b2482d04bdc361fc2384674c2144e0c3942ad9782f3931",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-charcoal",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png",
+      "sha256": "a11f8b4b51fca5e731e1aba6c5445b519f03eeacdaab4949d863280b4b885873",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-dusty_rose",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png",
+      "sha256": "538fa5c2e1aef4ecef32c128dfdcae5d6fc40bafd4c6206ca01d3bb44e5284da",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-ivory",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png",
+      "sha256": "35031b60b20972a9fa6be816d2bea6e431bfa89a544f536a11f596c257f239c6",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-midnight_blue",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png",
+      "sha256": "7671c77fe26f8c6c74e32be0a7a622b9ece2cfe4f5c0ecde20213301e667fe08",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-mulberry",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png",
+      "sha256": "dc7370dde1498964e3f8b7fc62febfff8fceb8586226ca5cd1e385cd5baed3f3",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-sage",
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png",
+      "sha256": "cb0a551c2ff8193b5bd961eb1b1bc306e031484036e31cb5ebeec3a3935cad8f",
+      "role": "prebaked fabric colour candidate; optional runtime choice avoids a new shader",
+      "frame": [
+        640,
+        320
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06A-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06A-shadow.png",
+      "sha256": "282475212f2cec6a94828f639a5803bcc050e1c06df850cc8a52d70094841a6f",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06A-shadow.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06B-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06B-shadow.png",
+      "sha256": "0501bd2538db86c683d7a41eedfe5b6d1f2e0f89bc6451350cb7fa451c7e70cb",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06B-shadow.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-06C-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06C-shadow.png",
+      "sha256": "8fee7e596738884772b0dd804ca64ce6c584b6791b72c07102e869f4bb1a698e",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06C-shadow.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-07A-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07A-shadow.png",
+      "sha256": "fbd2cdf182d8553a66c1f0c69d6b82ad4b9632f33f19e7a6cce00e9a704281db",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07A-shadow.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-07B-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07B-shadow.png",
+      "sha256": "1a7af0b50f5a5d33fc8c681fe3d56b52f71ca11f297ba244e3272002dd85c3af",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07B-shadow.png.import",
+      "integration": "not activated"
+    },
+    {
+      "asset_id": "VELVET-07C-shadow",
+      "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07C-shadow.png",
+      "sha256": "c9c7f29ca6133b777120670c32b5f317af0ea4f6b604e7954ee2fd9354dcd38b",
+      "role": "independent registered contact shadow",
+      "frame": [
+        1280,
+        720
+      ],
+      "import_path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07C-shadow.png.import",
+      "integration": "not activated"
+    }
+  ],
+  "technical_only": [
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06A-fabric-mask.png",
+      "sha256": "d9159d15e8d9dee7fd4b093f81b23bd2e69993a7257d9cc38d7d4ab3ea8e1b8a",
+      "role": "editable numerical fabric mask; not required for prebaked runtime variants"
+    },
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06B-fabric-mask.png",
+      "sha256": "165a029880c5d7d601a672848a07a288849e26a8e802b00b96133b5331fe0248",
+      "role": "editable numerical fabric mask; not required for prebaked runtime variants"
+    },
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06C-fabric-mask.png",
+      "sha256": "0ef5295bbb32beeac4a80a47a2cab2c8d892204432a0d0794d5195c72189c4bc",
+      "role": "editable numerical fabric mask; not required for prebaked runtime variants"
+    }
+  ],
+  "runtime_metadata": {
+    "hex_registration_proposal": {
+      "canvas": [
+        1280,
+        960
+      ],
+      "stone_at": [
+        675,
+        650
+      ],
+      "stone_size": [
+        320,
+        240
+      ],
+      "places": [
+        [
+          405,
+          582
+        ],
+        [
+          930,
+          546
+        ]
+      ],
+      "specimen_size": [
+        288,
+        336
+      ],
+      "vial_emission_local": [
+        144,
+        30
+      ]
+    },
+    "velvet": {
+      "canvas": [
+        1280,
+        720
+      ],
+      "background": "VELVET-05",
+      "mask_local_frame": [
+        640,
+        320
+      ],
+      "mask_position": [
+        320,
+        240
+      ],
+      "projection": "already baked in all18 colored exports; do not project twice",
+      "ornament_frame": [
+        160,
+        160
+      ],
+      "ornament_position": [
+        560,
+        376
+      ],
+      "bridge_anchor": [
+        640,
+        456
+      ],
+      "layer_order": {
+        "background": 0,
+        "mask_shadow": 10,
+        "mask": 20,
+        "ornament_shadow": 29,
+        "ornament": 30
+      },
+      "contacts": "full-frame; origin0,0; use matching silhouette/ornament shadows",
+      "colors": "six supplied review choices, not new approved gameplay IDs"
+    }
+  },
+  "excluded": [
+    {
+      "asset_id": "HEX-03",
+      "reason": "blocked-artistic-correction",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-03.png"
+    },
+    {
+      "asset_id": "HEX-17-V2",
+      "reason": "blocked-text-layout",
+      "path": "assets/art-prepared/hex-velvet-v1/HEX-17-V2.png"
+    }
+  ],
+  "source_categories_excluded": [
+    "master references",
+    "concept references",
+    "placement references",
+    "superseded archives",
+    "source/native atlases",
+    "diagnostics",
+    "contact sheets",
+    "unprojected local mask technical sources"
+  ],
+  "policy": "Copy only named reviewed files and needed metadata; never merge whole art history. Preserve approved asset IDs. No application/gameplay/save changes here."
+}

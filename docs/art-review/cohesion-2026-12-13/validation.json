@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 1135,
+  "warnings": [
+    {
+      "asset_id": "HEX-14A",
+      "issue": "Supplied source touches a canvas edge at meaningful opacity. Derivative has padding, but missing source detail cannot be recovered by padding; inspect ear/fur/effect tips."
+    }
+  ],
+  "counts": {
+    "approved_inbox_sources": 44,
+    "preserved_sources": 56,
+    "prepared_primary_candidates": 41,
+    "colored_mask_variants": 18,
+    "velvet_composites": 72,
+    "hex_static_pair_method_side_composites": 36,
+    "hair_dye_masks_checked": 48
+  },
+  "scope": "Source/material/registration/CPU composition/import evidence only. Blocked assets remain blocked. No physical Android, app save/memory behavior, final artistic or release approval."
+}

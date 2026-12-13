@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "selected_candidate_pngs": 60,
+  "prepared_archive_entries": 122,
+  "archive_sha256": "2a2f127760b5a527b055382d688689ddbd3df6957cf3b0f0f210cda6fbce9001",
+  "archive_bytes": 14874974,
+  "available_atelier_resources": 286,
+  "six_existing_ids_still_missing": [
+    "back_moss",
+    "back_prism",
+    "celestial_drape",
+    "ears_elf",
+    "mosswild_collar",
+    "mouth_fangs"
+  ],
+  "scope": "Clean local candidate archive and partial available-art folder; neither approved for activation. No source references/archive/history/diagnostic images in proposed runtime archive. Local artifacts under ignored.tools; committed generators/manifests reproduce them."
+}

@@ -1,0 +1,1832 @@
+{
+  "records": [
+    {
+      "asset_id": "HEX-01",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-01__Everyday.webp",
+      "source_sha256": "0345c561f7bda48275fb071d77d5475aa2110585dfa11cac83073e0572b84ff2",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-01.png",
+      "sha256": "ee7f468ae288dc2412886e50a40414b2a8a5c004d7a0fb6c0e65aef211b4d9ce",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 5257,
+        "low_alpha_outlier_RGB_repaired": 8571,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          125,
+          2,
+          950,
+          1389
+        ],
+        "uniform_size": [
+          351,
+          590
+        ],
+        "position": [
+          80,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-02-V2",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-02-V2__Excited_Discovery.webp",
+      "source_sha256": "b4ec4893c7ba3be492b3592f1c24c98c9dabf1a43afc4c8b6037afb0b0333b94",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png",
+      "sha256": "6ea1b469c087bd2134d440182d2a0ef5f30e4228ce39bada3f3953d9a6c6e5b8",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 2789,
+        "low_alpha_outlier_RGB_repaired": 8210,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          82,
+          0,
+          975,
+          1393
+        ],
+        "uniform_size": [
+          378,
+          590
+        ],
+        "position": [
+          67,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-03",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-03__Quiet_Study.webp",
+      "source_sha256": "1370a59578f748b0d767e3545f6e611320a2110434ece0302aac1730841501d4",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-03.png",
+      "sha256": "9b604c7513957dcce4b052532d5d90c0954ff5adcfdc28dcbe64de9b1099c9ac",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "blocked-artistic-correction",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 3185,
+        "low_alpha_outlier_RGB_repaired": 8272,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          5,
+          4,
+          1213,
+          1265
+        ],
+        "uniform_size": [
+          422,
+          440
+        ],
+        "position": [
+          45,
+          170
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Approved pose exposes hind-paw pads; specific correction already flagged in inbox. Preserved derivative is review-only, not in intended runtime package.",
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-17-V2",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/journal/HEX-17-V2__Experimental_Notebook.webp",
+      "source_sha256": "f345228ae27f24acb36929205df0facd32108166691f4aabbf962f0c39c9a1e2",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-17-V2.png",
+      "sha256": "5dbaa493da25ace12cc50d2cabafdf22b4a4fe9cab62f4c858f1aecc9925a357",
+      "frame": [
+        1280,
+        1600
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "blocked-text-layout",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1095,
+        "low_alpha_outlier_RGB_repaired": 2430,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          0,
+          0,
+          710,
+          925
+        ],
+        "uniform_size": [
+          710,
+          925
+        ],
+        "position": [
+          285,
+          337
+        ],
+        "frame": [
+          1280,
+          1600
+        ],
+        "foot": null,
+        "source_leaf_crop": [
+          760,
+          20,
+          1470,
+          945
+        ]
+      },
+      "limitations": [
+        "Single-page crop retains border ornaments but discards illustrated left leaf only in derivative. Existing notebook SAFE text rectangle crosses painted ornaments/rules; do not activate until text-safe layout is reviewed."
+      ],
+      "intended_scene_or_interaction": "Hex notebook memory page; text-safe layout blocked",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-11A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11A__Rain_of_Little_Lanterns_Small.webp",
+      "source_sha256": "34f27d61980dd24a41210ad420b711ed4336246eee3f38730daeb4c4d0cc3fe5",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-11A.png",
+      "sha256": "078273a7dc31f6be04265128897767f5d4eb8c71e15e08446976384e48bffc39",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 21169,
+        "low_alpha_outlier_RGB_repaired": 5535,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          443,
+          124,
+          837,
+          932
+        ],
+        "uniform_size": [
+          176,
+          360
+        ],
+        "position": [
+          72,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-11B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11B__Rain_of_Little_Lanterns_Medium.webp",
+      "source_sha256": "c0fa5c4db6d2fea7ef7569917a6ebb8db700a83ba3fc261471a7b5b81f26aa9f",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-11B.png",
+      "sha256": "dd5a877d4a82ecbd7d1f819d6b3432ab9d979281ebcfcf517ebe4ccb46bd139c",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 2788,
+        "low_alpha_outlier_RGB_repaired": 5969,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          372,
+          88,
+          917,
+          981
+        ],
+        "uniform_size": [
+          220,
+          360
+        ],
+        "position": [
+          50,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-11C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11C__Rain_of_Little_Lanterns_Large.webp",
+      "source_sha256": "2df632f1322a57f8f85f21cf9f1787803f966124954d6e947be7a4c80416b572",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-11C.png",
+      "sha256": "e19eb6bfa3bf1039c7fab616302f35e9ab7a31b2560e403361eabcdb1268be1a",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 273,
+        "low_alpha_outlier_RGB_repaired": 2279,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          237,
+          65,
+          920,
+          1168
+        ],
+        "uniform_size": [
+          223,
+          360
+        ],
+        "position": [
+          48,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-12A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12A__Wandering_Sparks_Small.webp",
+      "source_sha256": "4e8917827dbee3987f6816b9f9e1f4693d1d1c70f1e7ada74f7196acf3b24af9",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-12A.png",
+      "sha256": "ebcab70ffa9ff2614f4280d04dbc68e9aef5283fc2b7f506ffb3f0578d063429",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 500,
+        "low_alpha_outlier_RGB_repaired": 5759,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          223,
+          178,
+          1091,
+          1001
+        ],
+        "uniform_size": [
+          296,
+          281
+        ],
+        "position": [
+          12,
+          51
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-12B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12B__Wandering_Sparks_Medium.webp",
+      "source_sha256": "2eda113c04c5a4c43eaf6ade82388808d6338ce6523e7e04d82e567c1f20ddb6",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-12B.png",
+      "sha256": "55fc7bf605f4910d26dacb283f8859b9bf933606a96fcbb0a8866b1e63092c33",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 33185,
+        "low_alpha_outlier_RGB_repaired": 2481,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          187,
+          138,
+          1119,
+          1000
+        ],
+        "uniform_size": [
+          296,
+          274
+        ],
+        "position": [
+          12,
+          55
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-12C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12C__Wandering_Sparks_Large.webp",
+      "source_sha256": "7166f3926294b22436f1a1ad6a4643c9c88fce572e00a4352d66ede7410c731c",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-12C.png",
+      "sha256": "868579659536fc8564c0b4d1c6c5c816ea38cdd9729a0e1f6992911d13e0c90e",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 314,
+        "low_alpha_outlier_RGB_repaired": 5184,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          130,
+          37,
+          1183,
+          1027
+        ],
+        "uniform_size": [
+          296,
+          278
+        ],
+        "position": [
+          12,
+          53
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-13A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13A__Hearthbloom_Bud.webp",
+      "source_sha256": "55361f8d3b5b1268f6e238183aaf5a072eeaa9c8e87b1537c036dd82f452be6d",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-13A.png",
+      "sha256": "daf1c06a96c76a862f36f5189744f085f7a48869d936bafe57d48e23b300034a",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1093,
+        "low_alpha_outlier_RGB_repaired": 8629,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          128,
+          178,
+          923,
+          1328
+        ],
+        "uniform_size": [
+          200,
+          289
+        ],
+        "position": [
+          60,
+          83
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372,
+        "stem_anchor": [
+          160,
+          372
+        ],
+        "stem_x_shift": 7
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-13B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13B__Hearthbloom_Partially_Open.webp",
+      "source_sha256": "695cb11d580842da30676de866e7a35b17d8f770f93b29778af0bd9e66ca82f8",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-13B.png",
+      "sha256": "ef2974b79ced4b55934a6cf6aaea882b69f5d2a521b138f9753486ef253f5016",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1086,
+        "low_alpha_outlier_RGB_repaired": 7843,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          154,
+          93,
+          1031,
+          1207
+        ],
+        "uniform_size": [
+          200,
+          254
+        ],
+        "position": [
+          60,
+          118
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372,
+        "stem_anchor": [
+          160,
+          372
+        ],
+        "stem_x_shift": 18
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-13C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13C__Hearthbloom_Mature.webp",
+      "source_sha256": "112c7d4e6e7e7c5d88159de159670fcb6a11bd503a48aa9d2838e3d7e6159728",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-13C.png",
+      "sha256": "d952fa51758fed4cef1bb7293419f4967b2958f2287223a5431bbe2f982a1c86",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 2545,
+        "low_alpha_outlier_RGB_repaired": 9918,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          98,
+          126,
+          1047,
+          1263
+        ],
+        "uniform_size": [
+          200,
+          240
+        ],
+        "position": [
+          60,
+          132
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372,
+        "stem_anchor": [
+          160,
+          372
+        ],
+        "stem_x_shift": 0
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-14A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14A__Moons_Echo_Slender_Ribbon.webp",
+      "source_sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-14A.png",
+      "sha256": "07964af99270de102fca4f76ebe1bc0e9e3ddfb899bb3d9d3381bc7c83905ae9",
+      "frame": [
+        1024,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 85,
+        "low_alpha_outlier_RGB_repaired": 0,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          0,
+          0,
+          2048,
+          621
+        ],
+        "uniform_size": [
+          1000,
+          303
+        ],
+        "position": [
+          12,
+          40
+        ],
+        "frame": [
+          1024,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-14B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14B__Moons_Echo_Broad_Ribbon.webp",
+      "source_sha256": "f10cadb34c579a811bd55fb5e45231a828d2a8f51d275b49fdd1da130ff21fef",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-14B.png",
+      "sha256": "c31493a6d414296f3ae183102d26091218783ab930a544804072d3b12739834c",
+      "frame": [
+        1024,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 275,
+        "low_alpha_outlier_RGB_repaired": 4682,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          25,
+          5,
+          2032,
+          661
+        ],
+        "uniform_size": [
+          1000,
+          327
+        ],
+        "position": [
+          12,
+          28
+        ],
+        "frame": [
+          1024,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-14C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14C__Moons_Echo_Secondary_Echo.webp",
+      "source_sha256": "f165b386b187d77681297948210d44c4e6bb045bedb310820f5d6430f639a255",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-14C.png",
+      "sha256": "55b9c3c4ec1cd962b6ad505f9df683f68a06f7debd6f22e04b4b2efcc1891adb",
+      "frame": [
+        1024,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 113,
+        "low_alpha_outlier_RGB_repaired": 4866,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          41,
+          106,
+          2023,
+          567
+        ],
+        "uniform_size": [
+          1000,
+          233
+        ],
+        "position": [
+          12,
+          75
+        ],
+        "frame": [
+          1024,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-14D",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14D__Moons_Echo_Tabletop_Reflection.webp",
+      "source_sha256": "c11cf4c249dac693fe8621aa13fc041ad60a6d8584a986af628a07fa633ec038",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-14D.png",
+      "sha256": "a0ba3af82f261e28123a82e7f1812765c2e02cac805e8d3a9c74547da1b1a3e1",
+      "frame": [
+        1024,
+        384
+      ],
+      "layer_order": 15,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 11874,
+        "low_alpha_outlier_RGB_repaired": 0,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          173,
+          147,
+          1610,
+          774
+        ],
+        "uniform_size": [
+          825,
+          360
+        ],
+        "position": [
+          99,
+          12
+        ],
+        "frame": [
+          1024,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment",
+      "recommended_opacity": 0.24
+    },
+    {
+      "asset_id": "HEX-15A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15A__Floating_Garden_Small_Island.webp",
+      "source_sha256": "cf40c6d813c2351fbc713e1f4b4f46d6b45777c3f31b4b0764e7fce136fb7d7e",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-15A.png",
+      "sha256": "58f7a3d4be8fca41a81909122c21a742fa5a30a78d28fd7198bd0eaaa74c0dce",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 10533,
+        "low_alpha_outlier_RGB_repaired": 11812,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          167,
+          112,
+          1003,
+          1008
+        ],
+        "uniform_size": [
+          296,
+          317
+        ],
+        "position": [
+          12,
+          33
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [
+        "Attached painted root droplets preserved; separate droplet is optional, not used to erase roots."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-15B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15B__Floating_Garden_Medium_Island.webp",
+      "source_sha256": "08239d8c188898aea6527e0f304b6d97e98773bd827d514960d386c84856d4af",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-15B.png",
+      "sha256": "9e8af102bfdaa97c75e76ed08063e5050941a75f732c5c29ba790e1b24b67a2e",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 90214,
+        "low_alpha_outlier_RGB_repaired": 11923,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          109,
+          51,
+          1219,
+          1073
+        ],
+        "uniform_size": [
+          296,
+          273
+        ],
+        "position": [
+          12,
+          55
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [
+        "Attached painted root droplets preserved; separate droplet is optional, not used to erase roots."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-15C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15C__Floating_Garden_Large_Island.webp",
+      "source_sha256": "a51bb669483a5312fc246e22574afdba742a2b27231d5fa36a125d7d88b35dce",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-15C.png",
+      "sha256": "d9a1345840433f607e0eaad4165ea93db42ded091acf5dec4b637018d8492cbd",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 21060,
+        "low_alpha_outlier_RGB_repaired": 23943,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          148,
+          27,
+          1247,
+          1057
+        ],
+        "uniform_size": [
+          296,
+          277
+        ],
+        "position": [
+          12,
+          53
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [
+        "Attached painted root droplets preserved; separate droplet is optional, not used to erase roots."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-15D",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15D__Floating_Garden_Water_Droplet.webp",
+      "source_sha256": "fa298585fb31da383a7471f3364b64ab5165718d4ec7c6d3b227f06fabeafc85",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-15D.png",
+      "sha256": "776e5bdf32b2d92585c0e606f419908f6d05f7de4d79ccdcdd02a9d4771e64de",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 2,
+        "low_alpha_outlier_RGB_repaired": 2168,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          393,
+          111,
+          888,
+          1013
+        ],
+        "uniform_size": [
+          198,
+          360
+        ],
+        "position": [
+          61,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": null
+      },
+      "limitations": [
+        "Attached painted root droplets preserved; separate droplet is optional, not used to erase roots."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-16A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16A__Singing_Meadow_Bellflower.webp",
+      "source_sha256": "1439c510e277432764f1f420f80c1221564e0630063f901f86dc1a09c9069173",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-16A.png",
+      "sha256": "80b60978d47ad73869ab90d390e80f9f3f036417653a3ff44baea83cda72f84f",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1339,
+        "low_alpha_outlier_RGB_repaired": 12249,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          55,
+          27,
+          1165,
+          1272
+        ],
+        "uniform_size": [
+          296,
+          332
+        ],
+        "position": [
+          12,
+          40
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-16B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16B__Singing_Meadow_Open_Blossom.webp",
+      "source_sha256": "cfc3dcd631c4587ced20528eb86d49b8fbb489b2e688679056a8e8ad6708a922",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-16B.png",
+      "sha256": "098e68ec38b4067377e9c2822f6b183319af96dfd30c2b652df73578f2d4e784",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 933,
+        "low_alpha_outlier_RGB_repaired": 11681,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          122,
+          58,
+          963,
+          1374
+        ],
+        "uniform_size": [
+          230,
+          360
+        ],
+        "position": [
+          45,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-16C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16C__Singing_Meadow_Branching_Cluster.webp",
+      "source_sha256": "8fb3b9950294ea35b4cf54d5cc87d1b8b8856497e8e03327bce5ab53fa1f3fc1",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-16C.png",
+      "sha256": "bd03b7426622cfe7f67aae0fcacf050a6c2769247574bb3c2458395939a8e605",
+      "frame": [
+        320,
+        384
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 6444,
+        "low_alpha_outlier_RGB_repaired": 21849,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          192,
+          162,
+          1020,
+          1185
+        ],
+        "uniform_size": [
+          291,
+          360
+        ],
+        "position": [
+          14,
+          12
+        ],
+        "frame": [
+          320,
+          384
+        ],
+        "foot": 372
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-05",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/scene/HEX-05__Clean_Runtime_Workbench.webp",
+      "source_sha256": "9b455148d00082f51b828f2916d371500c1afec32a38ba5fed7e519ce52711e7",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-05.png",
+      "sha256": "a4a2c8e254458d4ba05fdc5358e48175634193b3075bb914cd9e50d6b03423de",
+      "frame": [
+        1280,
+        960
+      ],
+      "layer_order": 0,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "rule": "Opaque scene preserved; uniform downsample only."
+      },
+      "registration": {
+        "frame": [
+          1280,
+          960
+        ],
+        "uniform_scale": 0.8839779005524862
+      },
+      "limitations": [
+        "Preserve4:3 scene, propose bench.canvas1280x960. Older spec1280x1024 superseded only after Claude accepts data-only art registration; no app change here."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-06",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-06__Chiming_Stone_and_Cushion.webp",
+      "source_sha256": "3b6c2bd0fba2df45856b12db0ac8d122cea22da2bc21d33483d7026f7dcf4d15",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-06.png",
+      "sha256": "03528fbcfe8ac0a861fa28fbbb66e46e33a486bdc709d43b50c31b3b1817e4f1",
+      "frame": [
+        320,
+        240
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1518,
+        "low_alpha_outlier_RGB_repaired": 3530,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          143,
+          101,
+          1465,
+          944
+        ],
+        "uniform_size": [
+          298,
+          190
+        ],
+        "position": [
+          11,
+          24
+        ],
+        "frame": [
+          320,
+          240
+        ],
+        "foot": 214
+      },
+      "limitations": [
+        "Stone and cushion are one approved pigment source. Old contract placed cloth in bench; keep cushion here, do not duplicate."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-07",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-07__Little_Flame.webp",
+      "source_sha256": "ed87fd7cf7cff50ffa8bedf375cd5bc5c45365897da34f147cac4921640404ed",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-07.png",
+      "sha256": "a208a97c45a5b0837746fa2ddd2e32eaf1e153ed591793ec15915fc707800f3c",
+      "frame": [
+        288,
+        336
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 5943,
+        "low_alpha_outlier_RGB_repaired": 5155,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          339,
+          21,
+          957,
+          951
+        ],
+        "uniform_size": [
+          190,
+          286
+        ],
+        "position": [
+          49,
+          30
+        ],
+        "frame": [
+          288,
+          336
+        ],
+        "foot": 316
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-08",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-08__Moonwater.webp",
+      "source_sha256": "ed16106c6feecc4ab44e3130bb12e8c6b14f87b47f59eef5f56de919bc846866",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-08.png",
+      "sha256": "64aa7deb6b35a871a1b8046e5db692929f7c63cc58b0ef1795b2a1e44ea821da",
+      "frame": [
+        288,
+        336
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1882,
+        "low_alpha_outlier_RGB_repaired": 4246,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          404,
+          89,
+          886,
+          969
+        ],
+        "uniform_size": [
+          157,
+          286
+        ],
+        "position": [
+          65,
+          30
+        ],
+        "frame": [
+          288,
+          336
+        ],
+        "foot": 316
+      },
+      "limitations": [
+        "Approved vial is corked; old effect originates at an open neck. Proposed effect anchor is just above cork, not a falsely opened vessel."
+      ],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-09",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-09__Curious_Crystal.webp",
+      "source_sha256": "f15b191f54871c145e37666b5414629d582638a5e5787eaec3b6d401c1b69da7",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-09.png",
+      "sha256": "4866fbcd13e0974920d863661c41f29f96c77533e7f3b1fc0f815e0457c3890b",
+      "frame": [
+        288,
+        336
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "rule": "Border-connected near-white field removed; only1.5px exterior band un-matted from white. Interior disconnected white facets preserved. Review bright crystal tips before integration."
+      },
+      "registration": {
+        "crop": [
+          253,
+          139,
+          954,
+          1071
+        ],
+        "uniform_size": [
+          215,
+          286
+        ],
+        "position": [
+          36,
+          30
+        ],
+        "frame": [
+          288,
+          336
+        ],
+        "foot": 316
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "HEX-10",
+      "source": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-10__Moss_Cushion.webp",
+      "source_sha256": "590b5522cad18c40f5bf27634229d1c1604b843be3fab3c37d761571ef6b2ac0",
+      "output": "assets/art-prepared/hex-velvet-v1/HEX-10.png",
+      "sha256": "deca20b9b0bd456c686a011aa9d17e625fbe7d00985268d5fef414d97e5bed4c",
+      "frame": [
+        288,
+        336
+      ],
+      "layer_order": 30,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 10717,
+        "low_alpha_outlier_RGB_repaired": 6379,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          224,
+          105,
+          1317,
+          836
+        ],
+        "uniform_size": [
+          254,
+          170
+        ],
+        "position": [
+          17,
+          146
+        ],
+        "frame": [
+          288,
+          336
+        ],
+        "foot": 316
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Hex singing_stone workbench/specimen/effect contribution",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-01",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-01__Everyday_Companion.webp",
+      "source_sha256": "f1e5fc8e575552f1385070dd7dec5d01382f5fade6d4fa26d98ff7750c159b02",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-01.png",
+      "sha256": "cff5c5a2a1ea3695bfbccf4195e4dd1f6bbf3fcce9dad6a5337b85db308795e2",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1951,
+        "low_alpha_outlier_RGB_repaired": 7563,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          272,
+          3,
+          853,
+          1383
+        ],
+        "uniform_size": [
+          248,
+          590
+        ],
+        "position": [
+          132,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-02",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-02__Creative_Enthusiasm.webp",
+      "source_sha256": "9c01a61f81636231d77ff704553fe9e1c0be3f3a003c85b29a9533d3fafd385a",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-02.png",
+      "sha256": "4505616a87a481ca63a6c192105926ce5e202d69bcf16db4d732379557719c4e",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 5491,
+        "low_alpha_outlier_RGB_repaired": 12172,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          118,
+          0,
+          976,
+          1489
+        ],
+        "uniform_size": [
+          340,
+          590
+        ],
+        "position": [
+          86,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-03",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-03__Admiring_the_Creation.webp",
+      "source_sha256": "f50b7a1cbcf431f3ddc4135bdaf31f1b42d045c374a34dc4f7a21c6c754caee8",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-03.png",
+      "sha256": "da284df1176a075beb7c3d9a96255ee1ea4048485873b700b5c21585b4cba2b3",
+      "frame": [
+        512,
+        640
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 6149,
+        "low_alpha_outlier_RGB_repaired": 9370,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          86,
+          0,
+          988,
+          1363
+        ],
+        "uniform_size": [
+          291,
+          440
+        ],
+        "position": [
+          110,
+          170
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      },
+      "limitations": [
+        "Pose scale uses standing/seated stature and common ground; anatomy/eye-line comparison needs review. No new character anatomy painted."
+      ],
+      "intended_scene_or_interaction": "character pose beside dialogue/Home; specific pose use requires application mapping",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-06A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp",
+      "source_sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-06A.png",
+      "sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4",
+      "frame": [
+        640,
+        320
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 8184,
+        "low_alpha_outlier_RGB_repaired": 7567,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          2,
+          9,
+          1772,
+          835
+        ],
+        "uniform_size": [
+          600,
+          280
+        ],
+        "position": [
+          20,
+          20
+        ],
+        "frame": [
+          640,
+          320
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-06B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp",
+      "source_sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-06B.png",
+      "sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8",
+      "frame": [
+        640,
+        320
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1730,
+        "low_alpha_outlier_RGB_repaired": 5307,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          8,
+          27,
+          1760,
+          860
+        ],
+        "uniform_size": [
+          589,
+          280
+        ],
+        "position": [
+          25,
+          20
+        ],
+        "frame": [
+          640,
+          320
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-06C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp",
+      "source_sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-06C.png",
+      "sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652",
+      "frame": [
+        640,
+        320
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 4236,
+        "low_alpha_outlier_RGB_repaired": 6615,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          8,
+          14,
+          1764,
+          808
+        ],
+        "uniform_size": [
+          600,
+          271
+        ],
+        "position": [
+          20,
+          24
+        ],
+        "frame": [
+          640,
+          320
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-07A",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07A__Pearl_Ornament.webp",
+      "source_sha256": "4901186925da82610498a8600c38682b0acdad1fdba1890c9ce878910b2e82da",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-07A.png",
+      "sha256": "3b80505da3acd9f36113a677462c68886fb4770d8a6baf2c23fe8ac6fca3f531",
+      "frame": [
+        160,
+        160
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1511,
+        "low_alpha_outlier_RGB_repaired": 2769,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          127,
+          84,
+          1150,
+          1095
+        ],
+        "uniform_size": [
+          113,
+          112
+        ],
+        "position": [
+          23,
+          24
+        ],
+        "frame": [
+          160,
+          160
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-07B",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07B__Amethyst_Ornament.webp",
+      "source_sha256": "d22d50ecdbaa5bde489b7831f8c3304ef71bc2b57516f1abec9e4953344aac16",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-07B.png",
+      "sha256": "7296861dc4c573aca6e7d91816c390020a393039ae025d2e3baa272684f8eea8",
+      "frame": [
+        160,
+        160
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 4015,
+        "low_alpha_outlier_RGB_repaired": 3718,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          304,
+          62,
+          950,
+          1156
+        ],
+        "uniform_size": [
+          80,
+          135
+        ],
+        "position": [
+          40,
+          12
+        ],
+        "frame": [
+          160,
+          160
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-07C",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07C__Silk_Rose_Ornament.webp",
+      "source_sha256": "7799ac7a7a4041584aee4710def82c805ba527b8ef5543382cc357f519eb66f4",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-07C.png",
+      "sha256": "6a1bce46b303381a445af8bab1c63e12452d2c82920e6f5db179c2750956c0e8",
+      "frame": [
+        160,
+        160
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "negligible_detached_alpha_removed": 1557,
+        "low_alpha_outlier_RGB_repaired": 4203,
+        "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+      },
+      "registration": {
+        "crop": [
+          29,
+          32,
+          1265,
+          1163
+        ],
+        "uniform_size": [
+          122,
+          112
+        ],
+        "position": [
+          19,
+          24
+        ],
+        "frame": [
+          160,
+          160
+        ],
+        "foot": null
+      },
+      "limitations": [],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-05",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/scene/VELVET-05__Maskmaking_Worktable.webp",
+      "source_sha256": "18513c615853fc12c867f57efb6d3d3459776cf7ea3eef9d42324ac4fcadadd8",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-05.png",
+      "sha256": "5dd40760da116cb776c19734dee1943eeb16c10e8d988514200d50354b4031ab",
+      "frame": [
+        1280,
+        720
+      ],
+      "layer_order": 0,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "rule": "Opaque scene preserved; uniform downsample only."
+      },
+      "registration": {
+        "frame": [
+          1280,
+          720
+        ],
+        "scale": [
+          0.7655502392344498,
+          0.7651434643995749
+        ]
+      },
+      "limitations": [
+        "Native aspect differs from16:9 by less than0.02%; rounding only. Peripheral props remain baked."
+      ],
+      "intended_scene_or_interaction": "Velvet maskmaking table art proposal; no new gameplay implemented",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    },
+    {
+      "asset_id": "VELVET-04-V2",
+      "source": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/story/VELVET-04-V2__Forgotten_Invitation.webp",
+      "source_sha256": "f8817cb994cf974f4e0974e48a616f1d529d98bdf29ef057c7c59f2f1a6ee99d",
+      "output": "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png",
+      "sha256": "ac87ee924859f2c777ae1fc0bf5612b93aae9cdc2d92ce5c19003879a347f1ea",
+      "frame": [
+        1280,
+        960
+      ],
+      "layer_order": 20,
+      "artistic_status": "approved supplied source; derivative appearance not final release approval",
+      "technical_status": "prepared-review-candidate",
+      "application_integration": "not integrated",
+      "method": {
+        "rule": "Seeded GrabCut paper/ribbon foreground, explicit border background; enclosed interior holes filled so dark runic ink remains opaque;1px distance AA. Difficult ribbon/background boundary is a documented review candidate, not final extraction acceptance."
+      },
+      "registration": {
+        "crop": [
+          7,
+          14,
+          1526,
+          988
+        ],
+        "uniform_size": [
+          1220,
+          782
+        ],
+        "position": [
+          30,
+          89
+        ],
+        "frame": [
+          1280,
+          960
+        ],
+        "foot": null
+      },
+      "limitations": [
+        "Flowing marks are the approved runic reference, not invented readable recipe text. Fine ribbon edge needs human review."
+      ],
+      "intended_scene_or_interaction": "Velvet invitation narrative illustration",
+      "rendering_convention": "sRGB source values; RGBA8 straight alpha; dimensions/registration explicit; ordinary source-over unless runtime later agrees an independent light treatment"
+    }
+  ],
+  "source_preservation": "56 supplied originals verified; reference/archive/master files excluded from runtime derivatives",
+  "runtime_root": "assets/art-prepared/hex-velvet-v1"
+}
