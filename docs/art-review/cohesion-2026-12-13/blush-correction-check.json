@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "source_sha256": "3751e816779f0ff2653c34ad98bb11786287ccc7f3c5b2780098d822d322f58f",
+  "candidate_sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+  "checks": [
+    {
+      "skin": 0,
+      "amount": 0,
+      "changed_pixels": 0,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 1,
+      "amount": 0,
+      "changed_pixels": 0,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 2,
+      "amount": 0,
+      "changed_pixels": 0,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 3,
+      "amount": 0,
+      "changed_pixels": 0,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 0,
+      "amount": 1,
+      "changed_pixels": 36,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 1,
+      "amount": 1,
+      "changed_pixels": 36,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 2,
+      "amount": 1,
+      "changed_pixels": 36,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    },
+    {
+      "skin": 3,
+      "amount": 1,
+      "changed_pixels": 36,
+      "off_exact_or_changes_confined_to_documented_patch": true
+    }
+  ],
+  "import_sha256": "6a833902933f278b2942b1d0f892b6f05294303ebec636fdf45b7c0b7953fe09",
+  "scope": "Actual current Godot CPU portrait compositor with isolated candidate catalogues. No app catalogue change, save use or physical/GPU acceptance. Both cheek patches and all pixels outside the source rectangle remain exact; zero-amount portraits byte-identical."
+}

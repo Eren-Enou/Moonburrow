@@ -1,0 +1,21 @@
+{
+  "source": "assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png",
+  "source_snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
+  "source_sha256": "3751e816779f0ff2653c34ad98bb11786287ccc7f3c5b2780098d822d322f58f",
+  "output": "assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png",
+  "output_sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+  "frame": [
+    1024,
+    1280
+  ],
+  "cleared_rectangle": [
+    398,
+    617,
+    430,
+    667
+  ],
+  "removed_documented_component_pixels_above_alpha4": 419,
+  "outside_region_exact": true,
+  "two_cheek_patches_exact": true,
+  "method": "Clear the identified stray cosmetic-only patch and its local faint tail; no new paint, smoothing, eye/head or complexion changes. Original source preserved. Keep style ID blush_soft_b3h, order63, intensity and tint semantics."
+}

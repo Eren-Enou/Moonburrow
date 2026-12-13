@@ -5,7 +5,7 @@ from visual_audit import engine
 import shutil,re
 
 def run(root,args,allowed=(0,)):
- r=subprocess.run([str(engine()),'--headless','--audio-driver','Dummy','--path',str(root)]+list(map(str,args)),capture_output=True,text=True,timeout=400)
+ r=subprocess.run([str(engine()),'--headless','--audio-driver','Dummy','--path',str(root)]+list(map(str,args)),capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=400)
  assert r.returncode in allowed and 'SCRIPT ERROR'not in r.stdout+r.stderr,(r.stdout+r.stderr)[-3000:]
  return r.stdout+r.stderr
 

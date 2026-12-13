@@ -8,6 +8,9 @@ def engine():
 
 def main():
  records=json.loads((REVIEW/'game-art-inventory.json').read_text(encoding="utf-8"))['records'];fixture=STAGE/'svg-fixture';fixture.mkdir(parents=True,exist_ok=True)
+ if (REVIEW/'assessments.json').exists():
+  decisions={r['path']:r['assessment']for r in json.loads((REVIEW/'assessments.json').read_text(encoding='utf-8'))['records']}
+  for r in records:r['assessment']=decisions[r['path']]
  (fixture/'project.godot').write_text('[application]\nconfig/name="Art audit SVG fixture"\n',encoding='utf-8');shutil.copyfile(Path(__file__).with_name('raster_assets.gd'),fixture/'raster.gd')
  jobs=[];svg={};raster=STAGE/'raster';raster.mkdir(exist_ok=True)
  for r in records:

@@ -1,5 +1,7 @@
 # Moonburrow art direction and rendering conventions
 
+**December13 technical-art conventions:** [item standards](art-review/cohesion-2026-12-13/ITEM_STANDARDS.md) and [Hex/Velvet handoff](art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) preserve the approved painted sources, masks, poses and source-contract exceptions. Recolor fabric independently of gold/embroidery; never promote reference/archive art to runtime. The prepared import's alpha-border correction is an explicit coordination request, not a silent app-renderer change. No broader creative direction or new painted catalogue was introduced.
+
 The coordinated v1 portrait pilot now has actual Moto G previews/color comparison as well as desktop contact sheet/layer/thumbnail/framing studies (KEEPER_PORTRAIT_PILOT.md). Codex checked visibility/alignment on the captured app images; human aesthetic/method suitability is still pending. Preserve this review revision/source hashes; no mass wardrobe/face/hair batches before actual feedback.
 
 Coordinated source pilot v1 now exists: KEEPER_PORTRAIT_PILOT.md and docs/art-review/ show actual assembled looks, alignment, thumbnails and illustrative framing. Original AI-assisted SVG line/gradient art is explicitly disclosed. Human approval and artistic suitability remain pending; do not scale production from the passing renderer tests. Actual human frame references are documented from these drawings; the animal frame remains independent.

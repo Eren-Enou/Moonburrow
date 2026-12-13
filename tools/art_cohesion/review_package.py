@@ -36,6 +36,9 @@ def main():
  for p in edge_sheets:h.append(fig(p,p))
  h.append('<h2>Atelier: actual frozen catalogue composites</h2><p>Current live vector fallback versus the reconstructed B3j playtest. All10 personal hairstyles remain available. Six old-art pieces still block final integration; current fits and brows already exist. The available-art fragment is not a complete replacement catalogue.</p>')
  for p in ['atelier-live.png','atelier-painted-playtest.png']:h.append(fig(p,p))
+ if (REVIEW/'blush-correction-check.json').exists():
+  h.append('<h3>Confirmed blush patch correction</h3><p>Only the documented third patch is cleared. Both cheek patches and zero-amount portraits stay exact. Separate correction candidate, not activated in the app.</p>')
+  for p in ['blush-mask-before-after.png','blush-compositor-before.png','blush-compositor-after.png']:h.append(fig(p,p))
  h.append('<h2>Game-wide referenced-art sheets</h2><p>568 distinct image paths, grouped by live/shared, isolated playtest and history. Category source-size sheets may fit large boxes; separate literal sheets retain actual nominal icon sizes. Static references do not prove that every condition was reached at runtime.</p>')
  sheets=json.loads((REVIEW/'audit-sheets.json').read_text(encoding='utf-8'))['sheets']
  for r in sheets:h.append('<details><summary>'+escape(r['group']+' / '+r.get('stage','literal size'))+'</summary>'+fig(r['path'],r['path'])+'</details>')

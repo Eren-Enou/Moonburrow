@@ -2,6 +2,12 @@
   "status": "available-art consolidation fragment; NOT a replacement catalogue and NOT READY to ship",
   "files": [
     {
+      "path": "assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png",
+      "sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+      "origin_snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
+      "local_artwork_identical": true
+    },
+    {
       "path": "assets/keepers/pilot-v3/b3f/background/back_midnight_painting.png",
       "sha256": "7d0921d76ec7fd605ec53f9b29be316d7a71aebea56ec49747ed54dfec3dca7d",
       "origin_snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
@@ -742,12 +748,6 @@
     {
       "path": "assets/keepers/pilot-v3/b3j-contact/shadow/shadow_soft_b3h__eyes_soft.png",
       "sha256": "f1e986740639e9404aa5dac67ab58ed4b44c509c4d4aa63dd7b5f693c39f7e7c",
-      "origin_snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
-      "local_artwork_identical": true
-    },
-    {
-      "path": "assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png",
-      "sha256": "3751e816779f0ff2653c34ad98bb11786287ccc7f3c5b2780098d822d322f58f",
       "origin_snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
       "local_artwork_identical": true
     },

@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+**Latest dedicated art limitations, December13:** see [cohesion report](art-review/cohesion-2026-12-13/REPORT.md). Hex's quiet-study pads and notebook text-safe layout are blocked; art-aligned4:3 bench/effect registration needs agreement; HEX-14A source touches an edge. Velvet dusty-rose/silk-rose contrast and derivative edges require review. Six Atelier old-art pieces still block the live switch; current export exclusion and unrun save-copy check remain explicit. The separate blush patch correction has8 passing compositor cases but is not activated. Narrow-jaw visual follow-up and all actual app/GPU/Android/human acceptance remain open. The older application/portrait notes below are historical, not a reason to restart completed work.
+
 Keeper art direction is open: v1 is live but unapproved, v2 was rejected as the direction and is kept as a fallback, and Pilot v3 needs raster illustration that Claude cannot produce (Codex image generation or an illustrator; see KEEPER_ART_PRODUCTION.md). Ramp tint is implemented and validated but has no real painted components yet. Raster portrait layers will cost more texture memory than SVG; measure on the Moto G before scaling.
 
 Painted pilot v2 awaits review and is not in the live game; 14 v1 parts still need v2 redraws before a swap. v2 hair is procedural and can still look regular in long straight styles; Carnival ruff and horns are simple. Review room images approximate the Home layout rather than device captures.

@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Dedicated art update, December13:** [ART_COHESION_STATUS.md](ART_COHESION_STATUS.md) is the current art roadmap. Completed audit/source preparation and review evidence; next priorities are Hex's documented contract/page/pose gates, Velvet derivative review and six incoming Atelier paintings, then selected-file Claude integration. Optional icon/catalogue growth is deferred to protect December20. Application milestones below are historical in this artwork branch, not new device claims.
+
 Saved Keeper slice (schema v3, editor/Sketchbook, Surprise me, earned keepsake, framed display) is implemented at 0.3.0 and passes on the Moto G: actual v2→v3 device migration (QA21) and the complete 27-check real-tap Sketchbook run on QA22. Next: a playable review build for the developer's creative session. Art expansion still waits for coordinated review answers.
 
 Primary portrait source/Android study is ready for coordinated art review: six assembled looks, actual phone color isolation, bounded repeated-view/lifecycle and exact-hash QA updates now pass (KEEPER_PORTRAIT_PILOT.md/ANDROID_QA.md). Do not infer the saved Keeper workflow or human approval. Next independent engineering: shared record/draft adapter, explicit source-v1/v2 migration and primary editor/Sketchbook; asset expansion waits for actual art feedback. Byte-proven synthetic v1/v2 fixtures and41host/portrait192/fixture19 checks are available.

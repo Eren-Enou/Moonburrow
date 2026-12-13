@@ -1,5 +1,7 @@
 # Moonburrow
 
+**Latest dedicated art checkpoint — December13:** resume `art/cohesion-preparation` in Moonburrow-Art. [Art cohesion status](docs/ART_COHESION_STATUS.md), [review gallery](docs/art-review/cohesion-2026-12-13/index.html) and [Claude handoff](docs/art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) cover the current568-path audit, approved Hex/Velvet preparation and bounded blush correction. This branch has no live art switch; inherited application summaries below are historical. Current gameplay source was audited read-only at369a4d4.
+
 **Artwork-branch checkpoint (December 11, 2026):** this checkout is `art/button-table-technical`, with Button supporting art validated at `a6d1074`. Start at [Button supporting art status](docs/BUTTON_SUPPORTING_ART_STATUS.md) and its [review gallery](docs/art-review/button-supporting/index.html). The application summaries below are inherited historical context; current gameplay development continues independently on `origin/feat/keepers-atelier`. No new art is integrated or release-approved by this branch.
 
 An offline, gothic-cute magical sanctuary and personal Christmas gift for December 25, 2026, connecting original characters, expressive fashion, animal companionship, decorating, crafting and discovery.

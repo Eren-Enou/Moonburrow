@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "reproduced_pngs": 117,
+  "runtime_candidate_pngs": 65,
+  "blush_correction_pngs": 1,
+  "source_originals_unchanged": 56,
+  "method": "Rerun complete preparation including seeded invitation extraction, all recolors/projection/shadows, and bounded blush correction; compare every recorded PNG byte hash before/after. Original sources unchanged. No new generation."
+}

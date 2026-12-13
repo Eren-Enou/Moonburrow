@@ -51,6 +51,9 @@ def main():
  # missing paintings arrive. Consolidate what is present without old stand-ins.
  painted=json.loads((SNAPSHOT/'content/keeper_portraits_painted.json').read_text(encoding="utf-8"));missing={'celestial_drape','mosswild_collar','back_prism','back_moss','ears_elf','mouth_fangs'}
  fragment=json.loads(json.dumps(painted));fragment['parts']=[p for p in fragment['parts']if p['id']not in missing]
+ correction=REVIEW/'blush-correction.json'
+ if correction.exists():
+  fix=json.loads(correction.read_text(encoding='utf-8'));fragment['cosmetics']['blush']['styles'][0]['art']='res://'+fix['output']
  partfile=REVIEW/'atelier-available/catalog.fragment.json';dump(partfile,fragment)
  def find_paths(v):
   if isinstance(v,dict):
@@ -61,7 +64,7 @@ def main():
  files=[]
  for path in sorted(set(find_paths(fragment))):
   if path.startswith('assets/'):
-   p=SNAPSHOT/path;assert p.exists(),path;files.append({'path':path,'sha256':sha(p),'origin_snapshot':inventory['snapshot'],'local_artwork_identical':(ROOT/path).exists()and sha(ROOT/path)==sha(p)})
+   p=SNAPSHOT/path if (SNAPSHOT/path).exists() else ROOT/path;assert p.exists(),path;files.append({'path':path,'sha256':sha(p),'origin_snapshot':inventory['snapshot']if p.is_relative_to(SNAPSHOT)else'artwork-derivative','local_artwork_identical':(ROOT/path).exists()and sha(ROOT/path)==sha(p)})
  dump(REVIEW/'atelier-available/manifest.json',{'status':'available-art consolidation fragment; NOT a replacement catalogue and NOT READY to ship','files':files,'missing_existing_ids':sorted(missing),'instruction':'Resolve six missing paintings under exact IDs, preserving current fit/brow corrections, retirements, ownership, palettes and B3j cosmetics; then assemble the whole catalogue and run Claude acceptance. Never activate this fragment alone or delete saved IDs. No old-art/source/debug/history files are selected.'})
  print('Recorded',len(rows),'asset decisions;',len(eligible),'prepared candidates eligible for review;',len(files),'available Atelier resources, six gaps explicit')
 

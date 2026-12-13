@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "offline_gallery_links": 235,
+  "runtime_selection_pngs": 60,
+  "runtime_archive_entries": 122,
+  "atelier_available_resources": 286,
+  "primary_source_originals_unchanged": 56,
+  "prepared_imports_frozen": 65,
+  "bounded_blush_compositor_cases": 8,
+  "all_outcome_counts": {
+    "velvet": 72,
+    "hex_static": 36
+  },
+  "status": "Review/handoff milestone complete with explicit art and application blockers; not game-wide release acceptance."
+}

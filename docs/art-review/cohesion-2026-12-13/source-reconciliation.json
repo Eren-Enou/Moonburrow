@@ -398,529 +398,969 @@
       "source": "button/button-character/approved/BUTTON-01.png",
       "sha256": "fdbda9e845834f391ea8ff3d455e32fdd74907db6466e0a88a1b7f2dc6dc7ae0",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/wisp-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/approved/BUTTON-02-V2.png",
       "sha256": "54379c991b1a69e67f342a72ed096c77697887723199b44dc2786c61463611eb",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/water_otherside-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/approved/BUTTON-03.png",
       "sha256": "69b86d753860abf8164b720cb4e08e4293aaf050a91a95ac724063d112729973",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/water_otherside-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/archive/BUTTON-00-early-alternate.png",
       "sha256": "5414a6d8268991b7b72cc9a52b61f36e1bb0f99a2ed3847eaa1b5e6912304406",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/cinder-painted-v1.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/archive/BUTTON-00-V1.png",
       "sha256": "3045a3f81d864ebb555ae53258ace478df0c28910d52acf3fbd1294f6e54dade",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/cinder-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/archive/BUTTON-00-V2.png",
       "sha256": "0924c9e8daa6ed59e62770dee76f0dd2ca53ff374835f7aa54b4d4e4a0da3ea7",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/wisp-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/archive/BUTTON-02-V1.png",
       "sha256": "6d389db77daa105938f3c4c199c377df26297306296e611df36c95d79172fe7f",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_story-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/reference/BUTTON-00-V3.png",
       "sha256": "4100f96e3e0a1423936d0a53ff7c5b5a539f045a52d3d1df85942808145e1fc4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_arrow-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-character/review/contact-sheet.jpg",
       "sha256": "d87e40caf902c3fe1fb760bb09ae9b7a344381001b03ec98a1525c7a4221242d",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/environments/altar-painted-v1.png",
+        "hash_distance_64": 24,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/01-foundation/reference_default-v4.png",
       "sha256": "68cef0dddd589a3381375ecfcf6282d4583f9a6432397d7145e36ad289030903",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/01-foundation/table_base-revised.png",
       "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/cozy_lantern-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/02-tablecloths/cloth_midnight_blue.webp",
       "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/lunar_incense-painted-v1.png",
+        "hash_distance_64": 24,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/02-tablecloths/cloth_moss_linen.webp",
       "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/02-tablecloths/cloth_rose_velvet.png",
       "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/03-porcelain/tea_celestial.webp",
       "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/03-porcelain/tea_mismatched.webp",
       "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/03-porcelain/tea_wildflower.webp",
       "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/04-centerpieces/centre_fallen_star-v3.webp",
       "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/04-centerpieces/centre_flowers-v1.webp",
       "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/04-centerpieces/centre_lantern-v2.webp",
       "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/05-alternate-references/centre_fallen_star-v1.webp",
       "sha256": "96563d60930e76dcafb17d4fa05971c427ae4a44258b0d302ad527e8fd834b91",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/05-alternate-references/centre_fallen_star-v2.webp",
       "sha256": "998d90e639917b6e771bbcfbca81408292e22bcfdf24c4db5f33cbb33000684a",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button/button-table/05-alternate-references/centre_lantern-v1.webp",
       "sha256": "6bddb3e83cf9ae18d99beb992caae222f1ba7cc70a4f88d27cd31f5b6ba9ef05",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/01-foundation/reference_default-v4.png",
       "sha256": "68cef0dddd589a3381375ecfcf6282d4583f9a6432397d7145e36ad289030903",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/01-foundation/table_base-revised.png",
       "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/cozy_lantern-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/02-tablecloths/cloth_midnight_blue.webp",
       "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/lunar_incense-painted-v1.png",
+        "hash_distance_64": 24,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/02-tablecloths/cloth_moss_linen.webp",
       "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/02-tablecloths/cloth_rose_velvet.png",
       "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/03-porcelain/tea_celestial.webp",
       "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/03-porcelain/tea_mismatched.webp",
       "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/03-porcelain/tea_wildflower.webp",
       "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v2.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/04-centerpieces/centre_fallen_star-v3.webp",
       "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/04-centerpieces/centre_flowers-v1.webp",
       "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/04-centerpieces/centre_lantern-v2.webp",
       "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/05-alternate-references/centre_fallen_star-v1.webp",
       "sha256": "96563d60930e76dcafb17d4fa05971c427ae4a44258b0d302ad527e8fd834b91",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/05-alternate-references/centre_fallen_star-v2.webp",
       "sha256": "998d90e639917b6e771bbcfbca81408292e22bcfdf24c4db5f33cbb33000684a",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "button-table/05-alternate-references/centre_lantern-v1.webp",
       "sha256": "6bddb3e83cf9ae18d99beb992caae222f1ba7cc70a4f88d27cd31f5b6ba9ef05",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-04_workbench-master.png",
       "sha256": "2083e6e8945313431e1329bc7e67e96963a38971f72e04b7eca158ca0cff84aa",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/potion_shelf-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-11_rain-of-little-lanterns.png",
       "sha256": "536b4542fedb7c18b1ac8dec6e1341eb1cb40f0630ae6211f5868c57fd165617",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/ember_truffle-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-12_wandering-sparks.png",
       "sha256": "48ca87a1227d14646f616fd3be291bb2b3c0b004fa4c7154ed7f2227811b8bee",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/environments/burrow-painted-v2.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-14_moons-echo.png",
       "sha256": "8287143a5a47a51a66345f0e8722559e64ec23a7f305dfc13bd597b91f2f93b2",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/patchwork_rug-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-15_floating-garden.png",
       "sha256": "bcfdc07a31980622264571e38b386fede6970013f90e9f72ef74e8b87bce6e4c",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/wisp-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-16_singing-meadow.png",
       "sha256": "eee40679718eb313018b598ecd09a08771208b13f4fb869e6bb851db33913455",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/hex-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-ENV_initial-workbench.webp",
       "sha256": "5c676876eecc9619c95450557789ec69fee310c0fc827525d558d8bdf17ffb24",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/01-references/HEX-MASTER_character.webp",
       "sha256": "966cf317d8f2ce8a17bb10bdf8f59a159e8ef29b27c144798e2ee9f84333acfe",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_arrow-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-01_everyday-sanctuary.png",
       "sha256": "9a0676f2b2e7c738802e9059de7ae3ed52667f9efff4a269c770e06bd60310ec",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/hex-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-02_excited-discovery.png",
       "sha256": "70281e3f61d3bae1d217a2dc785d913397f1d1c4d16397a24a7e798feac417d4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_arrow-painted-v1.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-03_quiet-investigation.png",
       "sha256": "cdc4de88d019c60453a5b6a9ff60f6ebea846d888a4e106437c7da886e552b07",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/spellbook_stack-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-05_clean-workbench.png",
       "sha256": "4051304a35a3b1b7478d761d970ff2720c3dde630be1ee426017f4a2c031799a",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/potion_shelf-painted-v1.png",
+        "hash_distance_64": 23,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-06_chiming-stone.png",
       "sha256": "b6d491d62ab30bb383be6ede0dc5e778c54ca3d0d06acca42b8d868b23698316",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-07_little-flame.png",
       "sha256": "61277bc04f50dd745db47d8ef067401707e33c871d429df260f341f87101b308",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/ember_truffle-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-08_moonwater.png",
       "sha256": "367a1f4f0bae3bb9275eb32820797559b46261a4940019dbd73861ce4fb7ba7e",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/ghostlight_elixir-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-09_curious-crystal.png",
       "sha256": "77f2ff633ddf9fa1235871334b0c0c752c982b3f14dd0564f60c47b858a037f3",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/crystal_ball-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-10_moss-cushion.png",
       "sha256": "f03c5326e9d8b158c62492e2bbe4f5752801a3085415974a2f872b9b28ba251d",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/star_story-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-11A_slender-droplet.png",
       "sha256": "cdc616043015c3aa2ef86922d295b419625bde23356ce82c25100f3cb7e15242",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/cozy_lantern-painted-v1.png",
+        "hash_distance_64": 15,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-11B_medium-droplet.png",
       "sha256": "c70015f6eff750804a187f5d3032c545ebb47abe43210a4fefa3b01b3194e053",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/cozy_lantern-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-12A_small-star.png",
       "sha256": "136ad8cfb7657dcdfe47b0bbe676bc7e2ef03411edd79366dc544f4927b65b13",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 18,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-12B_asymmetric-star.png",
       "sha256": "acdfe1483c0c7a719e1e2e6ef531280f4e9599e7f07d6de7f029e3bc9189e8f5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_4-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-12C_richly-faceted-star.png",
       "sha256": "7a85fa51ec89eb431bb472719b7b78d7c872161b4a05458960af67831154b611",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/velvet-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-13A_bud.png",
       "sha256": "19d2e5ca78e9c8cbd09eabee299ce01fcfeffb866850e1a542e6d47387f54a73",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 16,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-13B_opening-blossom.png",
       "sha256": "bfbd0f6b4e07c4c66507a692ac3671853ddb40ebd5cc5f9470590afd8afce2cc",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/black_lace_curtain-painted-v1.png",
+        "hash_distance_64": 22,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-13C_mature-flower.png",
       "sha256": "74d4b7c1c068b61212fb2a52ffd2aa5a069747fbea7aa81b0d423fe76055f783",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_1-painted-v1.png",
+        "hash_distance_64": 15,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-14A_slender-ribbon.png",
       "sha256": "f2738b788d7b1872b13a95ad514c91de9dfdd6ed0795b63c1a9d1403792f5bc4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ui/splash-painted-v1.png",
+        "hash_distance_64": 16,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-14B_broad-ribbon.png",
       "sha256": "490b9ac8f90e86f88111bec32073fa517660c54ac457cd770e95b2a135f159fc",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/hanging_ivy-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-14C_secondary-echo.png",
       "sha256": "3057f2cc382fb0636aa5848ea76fb625e1bb63484910b26d8ff8599a12e09d44",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/familiars/selene-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-14D_tabletop-reflections.png",
       "sha256": "8b37f00ad658a540572b9491410925a6de7bcd5cb774e33ee848ba75b6d4fe72",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/cloud_pillow-painted-v1.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-15A_sprout-garden.png",
       "sha256": "32ee87af15f915a7f67391f8e795b906676b462ae52a2a80822d44b0b8a2d483",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/crystal_ball-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-15B_wandering-moss-garden.png",
       "sha256": "3fb5eb4d0d668113396e4041fa46ec789efb8dd0c1cd513cf85c47e368026f98",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/fungal_3-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-15C_fern-garden.png",
       "sha256": "722a4045e9c230fe0d81e0c9664af1f9b65426364a6560c7f68fabf166542308",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_2-painted-v1.png",
+        "hash_distance_64": 14,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-15D_moonwater-droplet.png",
       "sha256": "2b616040b568d0ca3ac6e6decde6b1f0fa818fe38de61833f67d2ddf62dfdb9d",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/offerings/ghostlight_elixir-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-16A_bellflower.png",
       "sha256": "1c16b6de465ae932e095ae0856d60f5f2be6f18c69d1af382d08bd69df341ea8",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/mineral_4-painted-v1.png",
+        "hash_distance_64": 15,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-16B_open-blossom.png",
       "sha256": "ec0e68a966778a46984c9ceeaebc26de2fceb8c50b52b3a2dfa4771f4e5df27e",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_3-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-16C_flower-cluster.png",
       "sha256": "973d92193016f1e16f79f0cea31fa8d665875c1b568cc54aa5fff327b25a0609",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/ingredients/botanical_1-painted-v1.png",
+        "hash_distance_64": 14,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/02-modular-source/HEX-17-v2_experimental-notebook.png",
       "sha256": "0113cc3a0691c42fe9ce3e282fb15e65939a3f67cc1b8fa4ed21be42bbdef7c6",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/moss_choir-painted-v1.png",
+        "hash_distance_64": 17,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/03-archive/HEX-02-alt_alternate-excitement.png",
       "sha256": "eb9df7fbedeb3c2ae38a86a1ac2ace9b7a3f03ba978e04301cac1fd6b512e920",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/dreamcatcher-painted-v1.png",
+        "hash_distance_64": 20,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/03-archive/HEX-17-v1_superseded-notebook.png",
       "sha256": "2646bab7c7e8a79e347820dc9716f56f57ce40b5de7efa957048799cd62c46aa",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/moss_choir-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/04-composite-review/HEX-review-A_flame-moonwater.png",
       "sha256": "fc78fb44e58d594c9df86987ec6fe1b7a269fbb8643477a732867c81be82e170",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/potion_shelf-painted-v1.png",
+        "hash_distance_64": 19,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "hex-story/hex-art/04-composite-review/HEX-review-B_crystal-moss.png",
       "sha256": "8810e30e32ff40e3b776ceef5dc702aed18ceafa7d2bef68efbc3f71405d13c9",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/decorations/potion_shelf-painted-v1.png",
+        "hash_distance_64": 21,
+        "status": "no close automated match"
+      }
     },
     {
       "source": "icons-scenes/icons/Cozy Moonlit Hobbit Burrow.png",
       "sha256": "b73ccc057924761387efd6c9679af7ed39fe2fe7754e5223661f2c1dd50d6ec4",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_arrow-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Enchanted Ivy Doorway by Water.png",
       "sha256": "1467931f0a72b7ffab1982a2a8d22a5d093be5bb56d8165d2d31e2cbc6b0b4e6",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/water_otherside-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Moonlit Frog Chorus in the Enchanted Forest.png",
       "sha256": "8c089d6f40707ab338ddbfe64cba3bb1b4cf8a5c5f7d08364c960492590f5f78",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/moss_choir-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Moonlit Mossy Stone with Wildflowers.png",
       "sha256": "66e9ed886a98102e3ebba4bb2d42d0a3b27f693bdfcd193497cd8889f5533bee",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/star_second_stone-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Moonlit Pond of Lasting Memories.png",
       "sha256": "45c13ffedf0be1662c3dbe936d2547992f5d8527c70319fd25d8cdfc725de6a5",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/water_story-painted-v1.png",
+        "hash_distance_64": 0,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Mossy Antique Lantern in Twisted Roots.png",
       "sha256": "7ce9520f2523982b5ca235639e216aab3e47cfe6381f9b47b1171fd2a3263cdf",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/meadow_story-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Mossy Moonlit Candle Shrine.png",
       "sha256": "e50f8f0d141e69cb929281a961f9c142945176634651e57d6fb1781fa88f0759",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/ruins_candles_lit-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Mossy Rune Page with Glowing Star.png",
       "sha256": "bc1b07d888fdac960a945656a0364b5a8e8d4b04db772b906919365e6496aa51",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/star_story-painted-v1.png",
+        "hash_distance_64": 0,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Mossy Runic Tablet with Pawprint Rows.png",
       "sha256": "d829b2af8f88ece0879bd0ae40a2b5b3773854f748e709c76cf96acba5273c73",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/ruins_story-painted-v1.png",
+        "hash_distance_64": 2,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/icons/Mossy Spiral Path in Enchanted Forest.png",
       "sha256": "db157e4a2ca93042a4f915af5d08e7246adc7a5cc5fff147de42f5838125302e",
       "exact_application_matches": [],
-      "status": "not-byte-identical; inspect source/encoding before duplication"
+      "status": "not-byte-identical; inspect source/encoding before duplication",
+      "closest_perceptual_candidate": {
+        "path": "assets/discoveries/moss_story-painted-v1.png",
+        "hash_distance_64": 0,
+        "status": "likely same illustration; compare visually before duplicate import"
+      }
     },
     {
       "source": "icons-scenes/scenes/Moonburrow’s Cometlit Ocean Lookout.png",

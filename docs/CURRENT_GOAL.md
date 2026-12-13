@@ -3,9 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
+artwork_branch: art/cohesion-preparation
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Latest artwork milestone, December13:** game-wide cohesion audit and approved Hex/Velvet technical preparation are delivered for review on `art/cohesion-preparation` (source checkpoints dcc8715/e2b25de plus final correction/docs). Resume dedicated art work from [ART_COHESION_STATUS.md](ART_COHESION_STATUS.md). Sixty selected candidate textures and a separate partial Atelier consolidation are ready to inspect; Hex pose/page/registration and six new Atelier paintings remain explicit gates. No application integration or gift-release completion. Application plans below are inherited history in this worktree; actual source was checked read-only at369a4d4.
 
 **Art-worktree checkpoint, December 11:** the current bounded Codex task here is Button supporting artwork on `art/button-table-technical`, validated source/evidence checkpoint `a6d1074`. All four recipes,108 compositions and two optional concepts are ready for artistic review; no live integration. Resume art from [BUTTON_SUPPORTING_ART_STATUS.md](BUTTON_SUPPORTING_ART_STATUS.md), not the outdated Keeper art branch mentioned below. Claude's application goal remains separate; the inherited application plan below is historical context in this checkout.
 
