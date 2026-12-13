@@ -1,0 +1,951 @@
+{
+  "hex_velvet": [
+    {
+      "asset_id": "HEX-00",
+      "sha256": "966cf317d8f2ce8a17bb10bdf8f59a159e8ef29b27c144798e2ee9f84333acfe",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-01",
+      "sha256": "0345c561f7bda48275fb071d77d5475aa2110585dfa11cac83073e0572b84ff2",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-02-V2",
+      "sha256": "b4ec4893c7ba3be492b3592f1c24c98c9dabf1a43afc4c8b6037afb0b0333b94",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-03",
+      "sha256": "1370a59578f748b0d767e3545f6e611320a2110434ece0302aac1730841501d4",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-17-V2",
+      "sha256": "f345228ae27f24acb36929205df0facd32108166691f4aabbf962f0c39c9a1e2",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-11A",
+      "sha256": "34f27d61980dd24a41210ad420b711ed4336246eee3f38730daeb4c4d0cc3fe5",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-11B",
+      "sha256": "c0fa5c4db6d2fea7ef7569917a6ebb8db700a83ba3fc261471a7b5b81f26aa9f",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-11C",
+      "sha256": "2df632f1322a57f8f85f21cf9f1787803f966124954d6e947be7a4c80416b572",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-12A",
+      "sha256": "4e8917827dbee3987f6816b9f9e1f4693d1d1c70f1e7ada74f7196acf3b24af9",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-12B",
+      "sha256": "2eda113c04c5a4c43eaf6ade82388808d6338ce6523e7e04d82e567c1f20ddb6",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-12C",
+      "sha256": "7166f3926294b22436f1a1ad6a4643c9c88fce572e00a4352d66ede7410c731c",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-13A",
+      "sha256": "55361f8d3b5b1268f6e238183aaf5a072eeaa9c8e87b1537c036dd82f452be6d",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-13B",
+      "sha256": "695cb11d580842da30676de866e7a35b17d8f770f93b29778af0bd9e66ca82f8",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-13C",
+      "sha256": "112c7d4e6e7e7c5d88159de159670fcb6a11bd503a48aa9d2838e3d7e6159728",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-14A",
+      "sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-14B",
+      "sha256": "f10cadb34c579a811bd55fb5e45231a828d2a8f51d275b49fdd1da130ff21fef",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-14C",
+      "sha256": "f165b386b187d77681297948210d44c4e6bb045bedb310820f5d6430f639a255",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-14D",
+      "sha256": "c11cf4c249dac693fe8621aa13fc041ad60a6d8584a986af628a07fa633ec038",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-15A",
+      "sha256": "cf40c6d813c2351fbc713e1f4b4f46d6b45777c3f31b4b0764e7fce136fb7d7e",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-15B",
+      "sha256": "08239d8c188898aea6527e0f304b6d97e98773bd827d514960d386c84856d4af",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-15C",
+      "sha256": "a51bb669483a5312fc246e22574afdba742a2b27231d5fa36a125d7d88b35dce",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-15D",
+      "sha256": "fa298585fb31da383a7471f3364b64ab5165718d4ec7c6d3b227f06fabeafc85",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-16A",
+      "sha256": "1439c510e277432764f1f420f80c1221564e0630063f901f86dc1a09c9069173",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-16B",
+      "sha256": "cfc3dcd631c4587ced20528eb86d49b8fbb489b2e688679056a8e8ad6708a922",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-16C",
+      "sha256": "8fb3b9950294ea35b4cf54d5cc87d1b8b8856497e8e03327bce5ab53fa1f3fc1",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-04",
+      "sha256": "e75ef6c86d39b783729560091b10cb67aa2f77a88793e8370384e11c6ac02302",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-05",
+      "sha256": "9b455148d00082f51b828f2916d371500c1afec32a38ba5fed7e519ce52711e7",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-06",
+      "sha256": "3b6c2bd0fba2df45856b12db0ac8d122cea22da2bc21d33483d7026f7dcf4d15",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-07",
+      "sha256": "ed87fd7cf7cff50ffa8bedf375cd5bc5c45365897da34f147cac4921640404ed",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-08",
+      "sha256": "ed16106c6feecc4ab44e3130bb12e8c6b14f87b47f59eef5f56de919bc846866",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-09",
+      "sha256": "f15b191f54871c145e37666b5414629d582638a5e5787eaec3b6d401c1b69da7",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-10",
+      "sha256": "590b5522cad18c40f5bf27634229d1c1604b843be3fab3c37d761571ef6b2ac0",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "HEX-02-V1",
+      "sha256": "f99548abeb1211ed5f71039d7cf9557cbdacbc2cdab5a78d51f3133a1a060d73",
+      "byte_identical_application_assets": [],
+      "artistic_status": "superseded",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-04-EARLY",
+      "sha256": "5c676876eecc9619c95450557789ec69fee310c0fc827525d558d8bdf17ffb24",
+      "byte_identical_application_assets": [],
+      "artistic_status": "superseded",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-17-V1",
+      "sha256": "42d627d24ff045877477daf5d005a63ffe620c8ff5831dbbcd9914805585baf5",
+      "byte_identical_application_assets": [],
+      "artistic_status": "superseded",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-11-CONCEPT",
+      "sha256": "5c4528f7f0fb848be188a163529e99e4a8953595db3e67477b94be7f67238b1f",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-12-CONCEPT",
+      "sha256": "1bb9e390b58dc5ac2dfee0a4e459172c8066150df8814e6504ff21eecb6c5812",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-13-CONCEPT",
+      "sha256": "9edae41b78a135dd1a9d799a80f573550d98875d599dc5a1f127e38dabc8b5ef",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-14-CONCEPT",
+      "sha256": "60f1a188abbc3c180e94c079796f7aa65e315b4f9425a6add957d56ad3816201",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-15-CONCEPT",
+      "sha256": "666061a49a6ebd4228954383a7f4be55b8241280a49afc906de962f60e838222",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-16-CONCEPT",
+      "sha256": "08472d07e949a1f516f0c753419ef4f6f138f91ebdaba4631f7500606febd291",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_concept_reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-REF-01",
+      "sha256": "5800a79138f998dd5d2afb69365a2eeea0e357b339dc4d381b92615613a31cd6",
+      "byte_identical_application_assets": [],
+      "artistic_status": "reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "HEX-REF-02",
+      "sha256": "04cd5b3da8682f760fc44c624f5997eb3301051c3eb807fb5306e3dacabb2eae",
+      "byte_identical_application_assets": [],
+      "artistic_status": "reference_only",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "VELVET-00",
+      "sha256": "cf6a25a262e321ac3d30c26dc74c5de0894c3feb412850958e6b06b532bdd37e",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": false
+    },
+    {
+      "asset_id": "VELVET-01",
+      "sha256": "f1e5fc8e575552f1385070dd7dec5d01382f5fade6d4fa26d98ff7750c159b02",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-02",
+      "sha256": "9c01a61f81636231d77ff704553fe9e1c0be3f3a003c85b29a9533d3fafd385a",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-03",
+      "sha256": "f50b7a1cbcf431f3ddc4135bdaf31f1b42d045c374a34dc4f7a21c6c754caee8",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-06A",
+      "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-06B",
+      "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-06C",
+      "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-07A",
+      "sha256": "4901186925da82610498a8600c38682b0acdad1fdba1890c9ce878910b2e82da",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-07B",
+      "sha256": "d22d50ecdbaa5bde489b7831f8c3304ef71bc2b57516f1abec9e4953344aac16",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-07C",
+      "sha256": "7799ac7a7a4041584aee4710def82c805ba527b8ef5543382cc357f519eb66f4",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-05",
+      "sha256": "18513c615853fc12c867f57efb6d3d3459776cf7ea3eef9d42324ac4fcadadd8",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-04-V2",
+      "sha256": "f8817cb994cf974f4e0974e48a616f1d529d98bdf29ef057c7c59f2f1a6ee99d",
+      "byte_identical_application_assets": [],
+      "artistic_status": "approved_source",
+      "runtime_eligible": true
+    },
+    {
+      "asset_id": "VELVET-04-V1",
+      "sha256": "c5b773eccb73d9a9b85bc84a2c272f9652ad439a06770f1cfe8de61792226176",
+      "byte_identical_application_assets": [],
+      "artistic_status": "superseded",
+      "runtime_eligible": false
+    }
+  ],
+  "other_inbox": [
+    {
+      "source": "button/button-character/approved/BUTTON-01.png",
+      "sha256": "fdbda9e845834f391ea8ff3d455e32fdd74907db6466e0a88a1b7f2dc6dc7ae0",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/approved/BUTTON-02-V2.png",
+      "sha256": "54379c991b1a69e67f342a72ed096c77697887723199b44dc2786c61463611eb",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/approved/BUTTON-03.png",
+      "sha256": "69b86d753860abf8164b720cb4e08e4293aaf050a91a95ac724063d112729973",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/archive/BUTTON-00-early-alternate.png",
+      "sha256": "5414a6d8268991b7b72cc9a52b61f36e1bb0f99a2ed3847eaa1b5e6912304406",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/archive/BUTTON-00-V1.png",
+      "sha256": "3045a3f81d864ebb555ae53258ace478df0c28910d52acf3fbd1294f6e54dade",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/archive/BUTTON-00-V2.png",
+      "sha256": "0924c9e8daa6ed59e62770dee76f0dd2ca53ff374835f7aa54b4d4e4a0da3ea7",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/archive/BUTTON-02-V1.png",
+      "sha256": "6d389db77daa105938f3c4c199c377df26297306296e611df36c95d79172fe7f",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/reference/BUTTON-00-V3.png",
+      "sha256": "4100f96e3e0a1423936d0a53ff7c5b5a539f045a52d3d1df85942808145e1fc4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-character/review/contact-sheet.jpg",
+      "sha256": "d87e40caf902c3fe1fb760bb09ae9b7a344381001b03ec98a1525c7a4221242d",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/01-foundation/reference_default-v4.png",
+      "sha256": "68cef0dddd589a3381375ecfcf6282d4583f9a6432397d7145e36ad289030903",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/01-foundation/table_base-revised.png",
+      "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/02-tablecloths/cloth_midnight_blue.webp",
+      "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/02-tablecloths/cloth_moss_linen.webp",
+      "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/02-tablecloths/cloth_rose_velvet.png",
+      "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/03-porcelain/tea_celestial.webp",
+      "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/03-porcelain/tea_mismatched.webp",
+      "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/03-porcelain/tea_wildflower.webp",
+      "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/04-centerpieces/centre_fallen_star-v3.webp",
+      "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/04-centerpieces/centre_flowers-v1.webp",
+      "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/04-centerpieces/centre_lantern-v2.webp",
+      "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/05-alternate-references/centre_fallen_star-v1.webp",
+      "sha256": "96563d60930e76dcafb17d4fa05971c427ae4a44258b0d302ad527e8fd834b91",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/05-alternate-references/centre_fallen_star-v2.webp",
+      "sha256": "998d90e639917b6e771bbcfbca81408292e22bcfdf24c4db5f33cbb33000684a",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button/button-table/05-alternate-references/centre_lantern-v1.webp",
+      "sha256": "6bddb3e83cf9ae18d99beb992caae222f1ba7cc70a4f88d27cd31f5b6ba9ef05",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/01-foundation/reference_default-v4.png",
+      "sha256": "68cef0dddd589a3381375ecfcf6282d4583f9a6432397d7145e36ad289030903",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/01-foundation/table_base-revised.png",
+      "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/02-tablecloths/cloth_midnight_blue.webp",
+      "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/02-tablecloths/cloth_moss_linen.webp",
+      "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/02-tablecloths/cloth_rose_velvet.png",
+      "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/03-porcelain/tea_celestial.webp",
+      "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/03-porcelain/tea_mismatched.webp",
+      "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/03-porcelain/tea_wildflower.webp",
+      "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/04-centerpieces/centre_fallen_star-v3.webp",
+      "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/04-centerpieces/centre_flowers-v1.webp",
+      "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/04-centerpieces/centre_lantern-v2.webp",
+      "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/05-alternate-references/centre_fallen_star-v1.webp",
+      "sha256": "96563d60930e76dcafb17d4fa05971c427ae4a44258b0d302ad527e8fd834b91",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/05-alternate-references/centre_fallen_star-v2.webp",
+      "sha256": "998d90e639917b6e771bbcfbca81408292e22bcfdf24c4db5f33cbb33000684a",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "button-table/05-alternate-references/centre_lantern-v1.webp",
+      "sha256": "6bddb3e83cf9ae18d99beb992caae222f1ba7cc70a4f88d27cd31f5b6ba9ef05",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-04_workbench-master.png",
+      "sha256": "2083e6e8945313431e1329bc7e67e96963a38971f72e04b7eca158ca0cff84aa",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-11_rain-of-little-lanterns.png",
+      "sha256": "536b4542fedb7c18b1ac8dec6e1341eb1cb40f0630ae6211f5868c57fd165617",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-12_wandering-sparks.png",
+      "sha256": "48ca87a1227d14646f616fd3be291bb2b3c0b004fa4c7154ed7f2227811b8bee",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-14_moons-echo.png",
+      "sha256": "8287143a5a47a51a66345f0e8722559e64ec23a7f305dfc13bd597b91f2f93b2",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-15_floating-garden.png",
+      "sha256": "bcfdc07a31980622264571e38b386fede6970013f90e9f72ef74e8b87bce6e4c",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-16_singing-meadow.png",
+      "sha256": "eee40679718eb313018b598ecd09a08771208b13f4fb869e6bb851db33913455",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-ENV_initial-workbench.webp",
+      "sha256": "5c676876eecc9619c95450557789ec69fee310c0fc827525d558d8bdf17ffb24",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/01-references/HEX-MASTER_character.webp",
+      "sha256": "966cf317d8f2ce8a17bb10bdf8f59a159e8ef29b27c144798e2ee9f84333acfe",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-01_everyday-sanctuary.png",
+      "sha256": "9a0676f2b2e7c738802e9059de7ae3ed52667f9efff4a269c770e06bd60310ec",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-02_excited-discovery.png",
+      "sha256": "70281e3f61d3bae1d217a2dc785d913397f1d1c4d16397a24a7e798feac417d4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-03_quiet-investigation.png",
+      "sha256": "cdc4de88d019c60453a5b6a9ff60f6ebea846d888a4e106437c7da886e552b07",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-05_clean-workbench.png",
+      "sha256": "4051304a35a3b1b7478d761d970ff2720c3dde630be1ee426017f4a2c031799a",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-06_chiming-stone.png",
+      "sha256": "b6d491d62ab30bb383be6ede0dc5e778c54ca3d0d06acca42b8d868b23698316",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-07_little-flame.png",
+      "sha256": "61277bc04f50dd745db47d8ef067401707e33c871d429df260f341f87101b308",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-08_moonwater.png",
+      "sha256": "367a1f4f0bae3bb9275eb32820797559b46261a4940019dbd73861ce4fb7ba7e",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-09_curious-crystal.png",
+      "sha256": "77f2ff633ddf9fa1235871334b0c0c752c982b3f14dd0564f60c47b858a037f3",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-10_moss-cushion.png",
+      "sha256": "f03c5326e9d8b158c62492e2bbe4f5752801a3085415974a2f872b9b28ba251d",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-11A_slender-droplet.png",
+      "sha256": "cdc616043015c3aa2ef86922d295b419625bde23356ce82c25100f3cb7e15242",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-11B_medium-droplet.png",
+      "sha256": "c70015f6eff750804a187f5d3032c545ebb47abe43210a4fefa3b01b3194e053",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-12A_small-star.png",
+      "sha256": "136ad8cfb7657dcdfe47b0bbe676bc7e2ef03411edd79366dc544f4927b65b13",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-12B_asymmetric-star.png",
+      "sha256": "acdfe1483c0c7a719e1e2e6ef531280f4e9599e7f07d6de7f029e3bc9189e8f5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-12C_richly-faceted-star.png",
+      "sha256": "7a85fa51ec89eb431bb472719b7b78d7c872161b4a05458960af67831154b611",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-13A_bud.png",
+      "sha256": "19d2e5ca78e9c8cbd09eabee299ce01fcfeffb866850e1a542e6d47387f54a73",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-13B_opening-blossom.png",
+      "sha256": "bfbd0f6b4e07c4c66507a692ac3671853ddb40ebd5cc5f9470590afd8afce2cc",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-13C_mature-flower.png",
+      "sha256": "74d4b7c1c068b61212fb2a52ffd2aa5a069747fbea7aa81b0d423fe76055f783",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-14A_slender-ribbon.png",
+      "sha256": "f2738b788d7b1872b13a95ad514c91de9dfdd6ed0795b63c1a9d1403792f5bc4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-14B_broad-ribbon.png",
+      "sha256": "490b9ac8f90e86f88111bec32073fa517660c54ac457cd770e95b2a135f159fc",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-14C_secondary-echo.png",
+      "sha256": "3057f2cc382fb0636aa5848ea76fb625e1bb63484910b26d8ff8599a12e09d44",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-14D_tabletop-reflections.png",
+      "sha256": "8b37f00ad658a540572b9491410925a6de7bcd5cb774e33ee848ba75b6d4fe72",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-15A_sprout-garden.png",
+      "sha256": "32ee87af15f915a7f67391f8e795b906676b462ae52a2a80822d44b0b8a2d483",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-15B_wandering-moss-garden.png",
+      "sha256": "3fb5eb4d0d668113396e4041fa46ec789efb8dd0c1cd513cf85c47e368026f98",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-15C_fern-garden.png",
+      "sha256": "722a4045e9c230fe0d81e0c9664af1f9b65426364a6560c7f68fabf166542308",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-15D_moonwater-droplet.png",
+      "sha256": "2b616040b568d0ca3ac6e6decde6b1f0fa818fe38de61833f67d2ddf62dfdb9d",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-16A_bellflower.png",
+      "sha256": "1c16b6de465ae932e095ae0856d60f5f2be6f18c69d1af382d08bd69df341ea8",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-16B_open-blossom.png",
+      "sha256": "ec0e68a966778a46984c9ceeaebc26de2fceb8c50b52b3a2dfa4771f4e5df27e",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-16C_flower-cluster.png",
+      "sha256": "973d92193016f1e16f79f0cea31fa8d665875c1b568cc54aa5fff327b25a0609",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/02-modular-source/HEX-17-v2_experimental-notebook.png",
+      "sha256": "0113cc3a0691c42fe9ce3e282fb15e65939a3f67cc1b8fa4ed21be42bbdef7c6",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/03-archive/HEX-02-alt_alternate-excitement.png",
+      "sha256": "eb9df7fbedeb3c2ae38a86a1ac2ace9b7a3f03ba978e04301cac1fd6b512e920",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/03-archive/HEX-17-v1_superseded-notebook.png",
+      "sha256": "2646bab7c7e8a79e347820dc9716f56f57ce40b5de7efa957048799cd62c46aa",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/04-composite-review/HEX-review-A_flame-moonwater.png",
+      "sha256": "fc78fb44e58d594c9df86987ec6fe1b7a269fbb8643477a732867c81be82e170",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "hex-story/hex-art/04-composite-review/HEX-review-B_crystal-moss.png",
+      "sha256": "8810e30e32ff40e3b776ceef5dc702aed18ceafa7d2bef68efbc3f71405d13c9",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Cozy Moonlit Hobbit Burrow.png",
+      "sha256": "b73ccc057924761387efd6c9679af7ed39fe2fe7754e5223661f2c1dd50d6ec4",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Enchanted Ivy Doorway by Water.png",
+      "sha256": "1467931f0a72b7ffab1982a2a8d22a5d093be5bb56d8165d2d31e2cbc6b0b4e6",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Moonlit Frog Chorus in the Enchanted Forest.png",
+      "sha256": "8c089d6f40707ab338ddbfe64cba3bb1b4cf8a5c5f7d08364c960492590f5f78",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Moonlit Mossy Stone with Wildflowers.png",
+      "sha256": "66e9ed886a98102e3ebba4bb2d42d0a3b27f693bdfcd193497cd8889f5533bee",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Moonlit Pond of Lasting Memories.png",
+      "sha256": "45c13ffedf0be1662c3dbe936d2547992f5d8527c70319fd25d8cdfc725de6a5",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Mossy Antique Lantern in Twisted Roots.png",
+      "sha256": "7ce9520f2523982b5ca235639e216aab3e47cfe6381f9b47b1171fd2a3263cdf",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Mossy Moonlit Candle Shrine.png",
+      "sha256": "e50f8f0d141e69cb929281a961f9c142945176634651e57d6fb1781fa88f0759",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Mossy Rune Page with Glowing Star.png",
+      "sha256": "bc1b07d888fdac960a945656a0364b5a8e8d4b04db772b906919365e6496aa51",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Mossy Runic Tablet with Pawprint Rows.png",
+      "sha256": "d829b2af8f88ece0879bd0ae40a2b5b3773854f748e709c76cf96acba5273c73",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/icons/Mossy Spiral Path in Enchanted Forest.png",
+      "sha256": "db157e4a2ca93042a4f915af5d08e7246adc7a5cc5fff147de42f5838125302e",
+      "exact_application_matches": [],
+      "status": "not-byte-identical; inspect source/encoding before duplication"
+    },
+    {
+      "source": "icons-scenes/scenes/Moonburrow’s Cometlit Ocean Lookout.png",
+      "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+      "exact_application_matches": [
+        "assets/environments/starfall-painted-v1.png"
+      ],
+      "status": "already-in-application"
+    },
+    {
+      "source": "icons-scenes/scenes/Moonlit Marsh Doorway.png",
+      "sha256": "d5326c3cfa67ad91fbabd1a60ce23196869cc8c2c92797700ce4e1cdce519640",
+      "exact_application_matches": [
+        "assets/environments/moonwater-painted-v1.png"
+      ],
+      "status": "already-in-application"
+    },
+    {
+      "source": "icons-scenes/scenes/Moonlit Root Tunnel and Moss Loom.png",
+      "sha256": "a19f7e209416fd1b8e948462732606f8a1bfad76299d8edafeb1b8c1f944f704",
+      "exact_application_matches": [
+        "assets/environments/mosswild-painted-v1.png"
+      ],
+      "status": "already-in-application"
+    }
+  ],
+  "rule": "No duplicate production art created merely because filenames/encoding differ; reference/archive folders never runtime."
+}

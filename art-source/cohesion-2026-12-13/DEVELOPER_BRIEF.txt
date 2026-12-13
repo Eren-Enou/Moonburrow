@@ -1,0 +1,346 @@
+# /goal — Moonburrow: Game-wide Art Cohesion, Asset Preparation and Integration Readiness
+
+## Primary objective
+
+Prepare Moonburrow's artwork for a cohesive, polished Christmas release.
+
+Moonburrow has substantial gameplay functionality, an established painted art direction, extensive Atelier development and eight familiar adventures in various stages of artistic production.
+
+The next objective is to consolidate this work into a consistent, technically reliable visual experience.
+
+Prioritize artistic quality, consistency and integration readiness over asset quantity.
+
+## 1. Establish the current artwork inventory
+
+Fetch the latest gameplay and artwork branches.
+
+Review:
+
+- KEEPER_V3_ART_STATUS.md
+- ART_REQUESTS.md
+- ART_INVENTORY.md
+- ART_CONTRIBUTOR_GUIDE.md
+- KEEPER_ART_INTEGRATION.md
+- CODEX_ATELIER_PACKAGE_BRIEF.md
+- CURRENT_GOAL.md
+- AGENT_HANDOFF.md
+- Familiar adventure artwork specifications and implementation notes.
+- Existing content catalogues and asset manifests.
+
+Identify artwork currently referenced by the game, including:
+
+- Gathering ingredients.
+- Crafted offerings.
+- Familiar portraits.
+- Familiar expressions and adventure illustrations.
+- Sanctuary decorations.
+- Sanctuary environments.
+- Wanderings environments.
+- Discovery illustrations.
+- Secret illustrations.
+- Journal project icons.
+- Grimoire artwork.
+- Keeper Atelier components.
+- Familiar Atelier components.
+- Interface ornamentation.
+- Tutorial and introduction illustrations.
+
+Distinguish live assets from approved replacements, candidates, placeholders, rejected artwork and historical experiments.
+
+Do not rely exclusively on potentially outdated documentation. Cross-reference actual content references.
+
+## 2. Conduct a visual consistency audit
+
+Produce categorized contact sheets using actual existing artwork.
+
+Inspect each collection for:
+
+- Painterly rendering consistency.
+- Color harmony.
+- Lighting direction.
+- Perspective.
+- Object scale.
+- Silhouette readability.
+- Material rendering.
+- Background and transparency treatment.
+- Excessive detail at mobile sizes.
+- Inconsistent outlines.
+- Artificial-looking glow.
+- Edge contamination.
+- Unnecessary empty canvas.
+
+Evaluate artwork at its actual intended game display size, not exclusively at full source resolution.
+
+Classify each asset:
+
+- KEEP — suitable without changes.
+- PREPARE — artistically suitable but technically unfinished.
+- REFINE — requires a bounded artistic correction.
+- REPLACE — substantially inconsistent or unsuitable.
+- MISSING — required artwork does not exist.
+- DEFER — optional improvement that is not necessary for Christmas.
+
+Provide a specific reason for every proposed replacement.
+
+Do not regenerate artwork simply because it originated during an earlier development phase.
+
+## 3. Preserve Moonburrow's established artistic identity
+
+All new artwork and technical refinements must respect the existing direction:
+
+- Textured storybook gouache.
+- Visible, intentional brushwork.
+- Enchanted gothic-cute fantasy.
+- Soft directional lighting.
+- Restrained magical luminosity.
+- Muted, rich and slightly aged colors.
+- Plum, amethyst, midnight blue, moss green, dusty rose, ivory and champagne gold.
+- Believable glass, wood, parchment, leather, fabric, brass and crystal.
+- Cozy and whimsical without becoming excessively cartoonish.
+
+Avoid photorealism, flat generic vector art, harsh outlines, excessive orange dominance and oversaturated magical effects.
+
+Preserve approved familiar anatomy, clothing, markings, accessories and proportions.
+
+Approved original illustrations are authoritative references, not invitations to redesign characters.
+
+## 4. Establish item artwork standards
+
+Review the gathering ingredients, offerings, potions, magical specimens, treasures and decoration icons as related visual collections.
+
+These items should appear to belong to the same illustrated world.
+
+Establish consistent guidance for:
+
+- Camera angle.
+- Object framing.
+- Relative scale within each category.
+- Transparent margins.
+- Painted highlights and shadows.
+- Grounding where applicable.
+- Silhouette readability.
+- Small-size presentation.
+
+Use the developer's supplied painted potion bottle as a material-rendering reference when available.
+
+Its desirable characteristics include textured cork, believable violet glass, champagne-gold highlights, natural twine, delicate magical ornaments and restrained internal luminosity.
+
+Its contaminated outer edges are not an acceptable technical standard.
+
+Do not assign the bottle to an existing gameplay item without confirming its intended identity.
+
+## 5. Technical preparation of supplied artwork
+
+Prepare approved artwork supplied by the developer and ChatGPT for eventual game integration.
+
+Where necessary:
+
+- Remove unwanted backgrounds.
+- Establish genuine alpha transparency.
+- Clean colored edge contamination.
+- Remove white or black extraction halos.
+- Preserve delicate silhouettes.
+- Correct excessive transparent padding.
+- Normalize framing within the intended asset category.
+- Produce correctly sized runtime exports.
+- Preserve original source artwork.
+- Record reproducible preparation procedures.
+
+Do not destructively overwrite original paintings.
+
+Be particularly careful with:
+
+- Transparent glass.
+- Fine jewelry.
+- Fur edges.
+- Hair strands.
+- Flower stems.
+- Lace.
+- Magical glow.
+- Translucent materials.
+- Small suspended ornaments.
+
+Do not apply indiscriminate erosion, thresholding or hard masks that destroy painted details.
+
+Preview prepared assets against dark, light and representative in-game backgrounds.
+
+Where practical, preserve magical lighting as an independent contribution rather than permanently flattening it into an unsuitable background.
+
+## 6. Continue familiar adventure artwork preparation
+
+Review the latest approved artwork for all eight familiars:
+
+- Button.
+- Hex.
+- Velvet.
+- Morel.
+- Wisp.
+- Selene.
+- Cinder.
+- Nyx.
+
+Read the individual adventure specifications before preparing their artwork.
+
+Maintain a separate production inventory for each familiar.
+
+For every adventure asset, record:
+
+- Asset identifier.
+- Intended scene or interaction.
+- Authoritative source.
+- Artistic approval status.
+- Technical preparation status.
+- Required canvas dimensions.
+- Layer order.
+- Registration requirements.
+- Compositing validation.
+- Integration status.
+- Remaining limitations.
+
+Preserve approved compositions and prepare modular components against their authoritative references.
+
+For scenes with interchangeable objects, ensure consistent perspective, grounding, scale, lighting and layer registration.
+
+Do not regenerate approved character portraits or master scenes without a specific reason.
+
+Do not invent missing narrative content or assume a proposed interaction has been approved.
+
+If an adventure is blocked by missing artwork or creative approval, document the blocker and continue independent authorized tasks.
+
+## 7. Complete outstanding Atelier preparation
+
+Inspect the newest Atelier production package and Claude's integration progress.
+
+Do not repeat completed work or rebuild previously approved components unnecessarily.
+
+Verify the available production assets for:
+
+- Facial bases.
+- Facial proportions.
+- Eyes.
+- Eyebrows.
+- Noses.
+- Mouths.
+- Makeup.
+- Hairstyles.
+- Hair dye masks.
+- Clothing.
+- Accessories.
+- Fantasy features.
+- Backgrounds.
+
+Ensure the ten personalized hairstyles remain included alongside the general hairstyle catalogue.
+
+Preserve all required identifiers, recoloring layers, dye masks, ownership semantics, wardrobe references and approved retirements.
+
+Check whether any of the six previously identified replacement pieces remain outstanding.
+
+Where Claude has already integrated artwork, coordinate corrections through the existing handoff process rather than independently changing the application.
+
+Prioritize actual integration defects over additional speculative customization options.
+
+## 8. Produce targeted replacement artwork
+
+After the audit, address the highest-value missing or unsuitable assets first.
+
+Prioritize:
+
+1. Artwork blocking an approved familiar adventure.
+2. Artwork blocking Atelier completion.
+3. Highly visible artwork used repeatedly during ordinary gameplay.
+4. Obvious placeholders and stylistic inconsistencies.
+5. Smaller decorative refinements.
+
+Generate replacements incrementally.
+
+For each replacement, preserve the gameplay identity and intended presentation of the original asset.
+
+Do not expand the game catalogue merely because additional artwork is easy to generate.
+
+Present meaningful artistic alternatives for developer review where necessary.
+
+Minor technical cleanup of already approved artwork does not require another creative exploration cycle.
+
+## 9. Validate prepared artwork
+
+Run the relevant existing artwork validation tools.
+
+Verify:
+
+- Correct dimensions.
+- Genuine transparency.
+- Clean edges.
+- Registration.
+- Layer ordering.
+- Required color channels.
+- Grayscale recoloring inputs.
+- Hair-pattern masks.
+- Stable component identifiers.
+- Manifest completeness.
+- Asset provenance.
+- Import settings.
+- Compatibility with existing catalogue contracts.
+
+Produce actual compositor previews for modular artwork.
+
+Produce representative mobile-size previews.
+
+Clearly distinguish desktop validation from physical Android acceptance.
+
+Do not claim that an asset is production-final merely because automated checks pass.
+
+## 10. Prepare a clean handoff for Claude
+
+Create a concise integration package containing only the intended artwork and necessary runtime metadata.
+
+Exclude rejected generations, historical experiments, source atlases, diagnostic images and unrelated development files from the proposed shipping package.
+
+For every delivered asset, document:
+
+- Intended destination.
+- Existing gameplay identifier.
+- Replacement or additive status.
+- Required application changes.
+- Any unresolved compatibility concerns.
+- Artistic approval status.
+- Validation evidence.
+
+Claude remains responsible for application integration, gameplay behavior, saves, Android testing and release builds.
+
+Do not merge the entire artwork history into the gameplay branch.
+
+## Working boundaries
+
+- Respect the existing artwork worktree and writer lease.
+- Inspect the latest repository state before modifying files.
+- Preserve all approved artwork and historical checkpoints.
+- Do not overwrite Claude's application work.
+- Do not modify production saves.
+- Do not access or change signing credentials.
+- Do not take control of the Android device.
+- Do not merge into main.
+- Do not activate unapproved artwork in the live catalogue.
+- Do not introduce new gameplay systems.
+
+Work incrementally and commit meaningful validated checkpoints.
+
+Respect the planned December 20 content freeze. If necessary, defer low-impact visual improvements rather than destabilizing the Christmas release.
+
+## Final deliverables
+
+1. Complete artwork inventory.
+2. Categorized visual audit contact sheets.
+3. Prioritized KEEP/PREPARE/REFINE/REPLACE/MISSING/DEFER assessment.
+4. Item artwork consistency standards.
+5. Technically prepared approved artwork.
+6. Familiar adventure artwork production inventory.
+7. Updated Atelier readiness assessment.
+8. Targeted replacement candidates.
+9. Validation evidence.
+10. Clean application integration handoff.
+11. Remaining artistic and technical blockers.
+12. Updated artwork status documentation and pushed Git checkpoints.
+
+The objective is not to generate the largest possible quantity of artwork.
+
+The objective is to make Moonburrow look like one deliberately illustrated magical world, with beautiful, consistent artwork that functions reliably throughout the actual game.

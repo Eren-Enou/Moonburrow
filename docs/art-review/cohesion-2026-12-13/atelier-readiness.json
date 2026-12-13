@@ -1,0 +1,293 @@
+{
+  "snapshot": "369a4d4a16191542543de24f5faf27816e3da071",
+  "live_parts": 42,
+  "playtest_parts": 79,
+  "personalized_hairstyles": [
+    "hair_moonwater_waves",
+    "hair_copper_reverie",
+    "hair_rose_tousle",
+    "hair_velvet_sweep",
+    "hair_hearth_layers",
+    "hair_carnival_buns",
+    "hair_dreamtide_half_up",
+    "hair_wildflower_shag",
+    "hair_ribbon_waves",
+    "hair_astral_cascade"
+  ],
+  "six_replacements": [
+    {
+      "id": "celestial_drape",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/celestial_drape_color.svg",
+        "res://assets/keepers/pilot-v1/celestial_drape_ink.svg",
+        "res://assets/keepers/pilot-v1/celestial_drape_details.svg"
+      ],
+      "still_old_art": true
+    },
+    {
+      "id": "mosswild_collar",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/mosswild_collar_color.svg",
+        "res://assets/keepers/pilot-v1/mosswild_collar_ink.svg",
+        "res://assets/keepers/pilot-v1/mosswild_collar_details.svg"
+      ],
+      "still_old_art": true
+    },
+    {
+      "id": "back_prism",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/back_prism.svg"
+      ],
+      "still_old_art": true
+    },
+    {
+      "id": "back_moss",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/back_moss.svg"
+      ],
+      "still_old_art": true
+    },
+    {
+      "id": "ears_elf",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/ears_elf_color.svg",
+        "res://assets/keepers/pilot-v1/ears_elf_ink.svg"
+      ],
+      "still_old_art": true
+    },
+    {
+      "id": "mouth_fangs",
+      "present": true,
+      "layer_paths": [
+        "res://assets/keepers/pilot-v1/mouth_fangs_color.svg",
+        "res://assets/keepers/pilot-v1/mouth_fangs.svg",
+        "res://assets/keepers/pilot-v1/mouth_fangs_detail.svg"
+      ],
+      "still_old_art": true
+    }
+  ],
+  "retired": [
+    {
+      "id": "front_swept",
+      "retired_to": ""
+    },
+    {
+      "id": "front_short",
+      "retired_to": ""
+    },
+    {
+      "id": "fringe_wisps",
+      "retired_to": ""
+    },
+    {
+      "id": "fringe_curl",
+      "retired_to": ""
+    },
+    {
+      "id": "star_marks",
+      "retired_to": ""
+    },
+    {
+      "id": "crescent_piercing",
+      "retired_to": ""
+    },
+    {
+      "id": "nose_angular",
+      "retired_to": "nose_soft"
+    }
+  ],
+  "palettes": 20,
+  "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+  ],
+  "proportions": {
+    "sizes": [
+      {
+        "id": "current",
+        "name": "Delicate"
+      },
+      {
+        "id": "balanced",
+        "name": "Balanced"
+      },
+      {
+        "id": "larger",
+        "name": "Larger"
+      }
+    ],
+    "families": [
+      {
+        "current": "eyes_almond",
+        "balanced": "eyes_almond_taller_exp",
+        "larger": "eyes_almond_larger_exp"
+      },
+      {
+        "current": "eyes_round",
+        "balanced": "eyes_round_taller_exp"
+      },
+      {
+        "current": "eyes_dreamy",
+        "balanced": "eyes_dreamy_taller_exp"
+      },
+      {
+        "current": "nose_soft",
+        "balanced": "nose_soft_defined_exp"
+      },
+      {
+        "current": "nose_broad_b3",
+        "balanced": "nose_broad_b3_defined_exp"
+      },
+      {
+        "current": "mouth_smile",
+        "balanced": "mouth_smile_fuller_exp"
+      },
+      {
+        "current": "mouth_calm",
+        "balanced": "mouth_calm_fuller_exp"
+      }
+    ]
+  },
+  "cosmetic_kinds": [
+    "shadow",
+    "liner",
+    "lashes",
+    "blush",
+    "lipstick"
+  ],
+  "fit_overrides": [
+    {
+      "id": "rear_curls",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/hair/rear_curls_piece0.png",
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/hair/rear_curls_piece1.png",
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/rear_curls_contact.png",
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front_parted",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_paint.png",
+          "fit": [
+            -30.72,
+            -85.0,
+            573.44,
+            800.0
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_contact.png",
+          "fit": [
+            -30.72,
+            -85.0,
+            573.44,
+            800.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_soft_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+          "fit": [
+            0,
+            91.34,
+            512,
+            396.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_soft_high",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+          "fit": [
+            0,
+            -65.75,
+            512,
+            800.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_bold_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+          "fit": [
+            0,
+            109.35,
+            512,
+            352.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_bold_full",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+          "fit": [
+            -10.24,
+            -72.9,
+            532.48,
+            832.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_playful_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_playful_color.png",
+          "fit": [
+            0,
+            85.05,
+            512,
+            416.0
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "Playtest uses reconstructed B3j. Live catalogue remains v1. Six old-art pieces block final switch; source requests may be in progress with developer. No replacement painting duplicated in this audit."
+}
