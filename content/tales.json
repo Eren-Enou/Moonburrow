@@ -842,10 +842,9 @@
     {
       "id": "velvet_masquerade",
       "familiar": "velvet",
-      "name": "The Forgotten Masquerade",
-      "status": "provisional: the guest stage, its line and the remembered portrait are a technical reference (Dec 9); Velvet's narrative is not final",
-      "ending_keeper": "guest",
-      "offer": "Velvet has found a lace ribbon and is holding it up to the light, dramatically.",
+      "name": "An Occasion of Our Own",
+      "status": "narrative production candidate from the developer (docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md, Dec 13 2026), not final; placeholder art; part titles, hints, memory and remember lines are Claude's and need review",
+      "offer": "Velvet has discovered an invitation with several rather important details missing.",
       "requires": [
         {
           "kind": "familiar",
@@ -853,158 +852,376 @@
         }
       ],
       "opening": [
-        "Velvet found a lace ribbon tied to a pillar at the ruins, and on it a dance card. Every line is filled in with paw prints.",
-        "The island used to hold a masquerade, darling: one night under the moon, when everyone came dressed as someone a little more themselves.",
-        "Nobody remembers when the last one was. Velvet suspects it was simply forgotten, the way the best parties are. This is easily fixed."
+        "Velvet has discovered an invitation with several rather important details missing."
       ],
-      "accept": "Help Velvet revive it",
+      "accept": "See what Velvet found.",
+      "decline": "Perhaps later.",
       "stages": [
         {
-          "id": "inspiration",
-          "type": "gather",
-          "title": "Find inspiration",
-          "hint": "Wander the Moon Altar Ruins. Velvet favours lace, candlelight and anything with an entrance.",
-          "go": "Wander",
-          "need": 2,
-          "conditions": [
+          "id": "the_invitation",
+          "type": "conversation",
+          "title": "See what Velvet found",
+          "hint": "Tap Velvet at Home, or carry on here.",
+          "beats": [
             {
-              "kind": "found",
-              "ids": [
-                "ruins_lace"
-              ],
-              "text": "Lace on a pillar"
+              "picture": "res://assets/tales/placeholder/velvet_mask/invitation.svg",
+              "lines": [
+                "Velvet examines an old invitation decorated with faded ribbons, botanical ornamentation and painted masquerade masks.",
+                "“Oh, good. Someone with whom to discuss an important discovery.”",
+                "“An invitation.”",
+                "“To a masquerade, apparently. Although whoever sent it neglected to preserve the date.”"
+              ]
             },
             {
-              "kind": "found",
-              "ids": [
-                "ruins_candles"
+              "id": "meant_for",
+              "picture": "res://assets/tales/placeholder/velvet_mask/invitation.svg",
+              "lines": [
+                "Velvet turns the invitation over.",
+                "“Or the location.”",
+                "“Or, for that matter, the name of the person invited.”"
               ],
-              "text": "Candle stubs in the arches"
+              "ask": "“Really, the possibilities are extraordinary.”",
+              "options": [
+                {
+                  "id": "meant_for_us",
+                  "text": "Perhaps it was meant for us.",
+                  "reply": "“Precisely my interpretation. How fortunate that we happened to be here.”",
+                  "remember": "You wondered whether the invitation was meant for the two of you."
+                },
+                {
+                  "id": "what_one_does",
+                  "text": "What does one do at a masquerade?",
+                  "reply": "“One dresses wonderfully, invents an excellent excuse for doing so, and enjoys oneself. The rest is largely decorative.”",
+                  "remember": "You asked Velvet what one does at a masquerade."
+                },
+                {
+                  "id": "no_invitation",
+                  "text": "Do we really need an invitation?",
+                  "reply": "“Darling, I was hoping you would say that.”",
+                  "remember": "You asked whether you really needed an invitation."
+                }
+              ]
             },
             {
-              "kind": "found",
-              "ids": [
-                "ruins_window"
+              "lines": [
+                "Velvet carefully places the invitation on the table.",
+                "“I think we shall have one.”",
+                "“Nothing enormous. Something of our own.”",
+                "“But first, we need a mask.”",
+                "“I happen to have a few things we could use.”"
               ],
-              "text": "The rose window"
-            },
-            {
-              "kind": "found",
-              "ids": [
-                "star_moth"
-              ],
-              "text": "A moth in its finery"
+              "next": "Let's make something."
             }
-          ],
-          "lines": [
-            "Lace, candlelight, a little drama. Velvet has chosen a theme. The theme is “more”."
           ]
         },
         {
-          "id": "the_room",
-          "type": "gather",
-          "title": "Dress the burrow for the evening",
-          "hint": "Treasures and lights are both in Decor.",
-          "go": "Decor",
-          "need": 2,
-          "conditions": [
+          "id": "possibilities",
+          "type": "arrange",
+          "title": "Make a mask with Velvet",
+          "scene": "velvet_mask",
+          "prompt": [
+            "Velvet presents a small worktable with carefully arranged fabrics, decorative materials and maskmaking supplies.",
+            "“I've gathered a few things. Then a few more things.”",
+            "“And then, rather predictably, some additional things.”",
+            "“Don't concern yourself with what a mask ought to look like.”",
+            "“What would you enjoy seeing?”"
+          ],
+          "done": "I think it's finished."
+        },
+        {
+          "id": "the_mirror",
+          "type": "conversation",
+          "title": "Look at the mask together",
+          "hint": "Tap Velvet at Home, or carry on here.",
+          "beats": [
             {
-              "kind": "placed",
-              "collection": "Gothic",
-              "text": "Something Gothic on display"
+              "scene": "velvet_mask",
+              "lines": [
+                "Velvet admires the finished creation from several angles.",
+                "“There.”",
+                "“Something that didn't exist until you decided it should.”",
+                "“I do like that about making things.”",
+                "“They begin with a little thought, and then suddenly they're part of the world.”"
+              ]
             },
             {
-              "kind": "placed",
-              "category": "lighting",
-              "text": "Candles or lamps lit"
-            },
-            {
-              "kind": "light",
-              "lights": [
-                "candlelit",
-                "violet_hour",
-                "lantern_festival"
+              "id": "mirror",
+              "lines": [
+                "Velvet tilts her head thoughtfully."
               ],
-              "text": "An evening light: candlelit, violet hour or lantern festival"
+              "ask": "“Well? What do you think?”",
+              "options": [
+                {
+                  "id": "something_different",
+                  "text": "I feel like trying something different.",
+                  "reply": [
+                    "“Then let's enjoy being a little different for a while.”",
+                    "“There's no need to decide how long.”"
+                  ],
+                  "remember": "You felt like trying something different."
+                },
+                {
+                  "id": "would_wear",
+                  "text": "It feels like something I would wear.",
+                  "reply": "“How lovely to find something that feels familiar, even though you've only just made it.”",
+                  "remember": "It felt like something you would wear."
+                },
+                {
+                  "id": "enjoyed_making",
+                  "text": "I just enjoyed making it.",
+                  "reply": [
+                    "“A perfectly wonderful reason.”",
+                    "“Not everything we make needs to tell us something about ourselves.”"
+                  ],
+                  "remember": "You simply enjoyed making it."
+                }
+              ]
             },
             {
-              "kind": "placed",
-              "collection": "Dream",
-              "text": "Something from the Dream collection, for whimsy"
+              "lines": [
+                "“Well, I think that deserves an occasion.”",
+                "“And as it happens, we have an invitation.”"
+              ],
+              "next": "Our little masquerade."
             }
-          ],
-          "lines": [
-            "Velvet moves one curtain by a whisker and declares the room “nearly adequate”, which from Velvet is a standing ovation."
           ]
         },
         {
-          "id": "costume",
-          "type": "gather",
-          "title": "Come as someone",
-          "hint": "In the Atelier, make a new Keeper or change anything at all about one you have. Velvet will not judge. Velvet will absolutely judge, but kindly.",
-          "go": "Atelier",
-          "need": 1,
-          "conditions": [
+          "id": "our_occasion",
+          "type": "conversation",
+          "title": "Our little masquerade",
+          "hint": "Tap Velvet at Home, or carry on here.",
+          "beats": [
             {
-              "kind": "keeper_changed",
-              "text": "A new Keeper, or a change to one you have"
-            }
-          ],
-          "lines": [
-            "Velvet circles your Keeper twice, very slowly. “Darling. Yes.”"
-          ]
-        },
-        {
-          "id": "guest",
-          "type": "keeper",
-          "title": "Choose who comes",
-          "prompt": "Velvet holds the door open with one paw, as if there were a crowd. Who is coming to the masquerade tonight?",
-          "lines": [
-            "Velvet announces {keeper:guest} to the empty ballroom, very grandly. The candles seem to approve."
-          ]
-        },
-        {
-          "id": "mask",
-          "type": "choose",
-          "title": "Choose a mask for the evening",
-          "prompt": "Every guest wears a mask, even if the mask is only an idea. What is yours?",
-          "options": [
-            {
-              "id": "moth",
-              "text": "Moth wings",
-              "reply": "Soft, dusty and a little mysterious. Velvet approves, and asks for the name of your tailor.",
-              "advance": true
+              "scene": "velvet_mask",
+              "lines": [
+                "Velvet adopts an elegantly theatrical posture.",
+                "“Welcome to our masquerade.”",
+                "“Attendance: two.”",
+                "“Preparations: wildly disproportionate.”",
+                "“Occasion: entirely satisfactory.”"
+              ]
             },
             {
-              "id": "rose",
-              "text": "A single rose",
-              "reply": "Classic. Romantic. Velvet pretends not to be moved, and is moved.",
-              "advance": true
+              "id": "another_time",
+              "lines": [
+                "Velvet admires the mask once more.",
+                "“You know, people often speak of masks as things we wear to hide.”",
+                "“I suppose they can be.”",
+                "“But sometimes they're simply an excuse to try something we haven't tried before.”",
+                "“And sometimes they're just rather lovely masks.”"
+              ],
+              "ask": "“I think either is enough.”",
+              "options": [
+                {
+                  "id": "do_this_again",
+                  "text": "We should do this again sometime.",
+                  "reply": "“Absolutely. Although next time I shall exercise considerably less restraint with the ribbons.”",
+                  "remember": "You said you should do it again sometime."
+                },
+                {
+                  "id": "made_together",
+                  "text": "I'm glad we made this together.",
+                  "reply": "“As am I, darling. Things are rather more interesting when someone else brings their imagination along.”",
+                  "remember": "You were glad you made it together."
+                },
+                {
+                  "id": "lovely_occasion",
+                  "text": "That was a lovely occasion.",
+                  "reply": "“And to think we nearly waited for an actual invitation.”",
+                  "remember": "You called it a lovely occasion."
+                }
+              ]
             },
             {
-              "id": "stars",
-              "text": "A scatter of stars",
-              "reply": "Velvet says you will be very easy to find in the dark, which is the point of stars.",
-              "advance": true
-            },
-            {
-              "id": "none",
-              "text": "No mask, just your face",
-              "reply": "Bold. Nobody has ever come as themselves before. Velvet is thrilled to be scandalised.",
-              "advance": true
+              "scene": "velvet_mask",
+              "lines": [
+                "Velvet places the old invitation beside the completed mask.",
+                "“Shall we keep it?”",
+                "“Not because we need to remember what we were supposed to be.”",
+                "“Just because we had a lovely evening.”"
+              ],
+              "next": "Keep our memory."
             }
           ]
         }
       ],
       "ending": [
-        "The masquerade lasts one evening. {friends} come in their finest, and Velvet announces each of them at the door.",
-        "Velvet declares it the best masquerade the island has ever held. It is also the only one anybody remembers, which Velvet feels is beside the point."
+        "An invitation without a date became an occasion without a reason. Together, Velvet and the Keeper created something entirely their own.",
+        "For an evening that needed no occasion."
+      ],
+      "ending_scene": "velvet_mask",
+      "memory": [
+        "A {scene:velvet_mask.silhouette} mask in {scene:velvet_mask.silhouette.color}, {scene:velvet_mask.ornament}."
+      ],
+      "afterwards": [
+        "“Our little masquerade. We really did make quite an occasion of it.”",
+        "“I still think we made excellent use of that invitation.”",
+        "“One of my favorite evenings. And we didn't even need a guest list.”"
       ],
       "reward": {
         "palette": "masquerade",
         "look": "masquerade",
         "note": "velvet_masquerade"
-      }
+      },
+      "editions": [
+        {
+          "edition": "the_forgotten_masquerade",
+          "unless": "scenes",
+          "status": "the earlier telling (Dec 9 2026, provisional, never approved); kept whole for saves part-way through it or finished with it; never offered to anyone new",
+          "name": "The Forgotten Masquerade",
+          "offer": "Velvet has found a lace ribbon and is holding it up to the light, dramatically.",
+          "opening": [
+            "Velvet found a lace ribbon tied to a pillar at the ruins, and on it a dance card. Every line is filled in with paw prints.",
+            "The island used to hold a masquerade, darling: one night under the moon, when everyone came dressed as someone a little more themselves.",
+            "Nobody remembers when the last one was. Velvet suspects it was simply forgotten, the way the best parties are. This is easily fixed."
+          ],
+          "accept": "Help Velvet revive it",
+          "stages": [
+            {
+              "id": "inspiration",
+              "type": "gather",
+              "title": "Find inspiration",
+              "hint": "Wander the Moon Altar Ruins. Velvet favours lace, candlelight and anything with an entrance.",
+              "go": "Wander",
+              "need": 2,
+              "conditions": [
+                {
+                  "kind": "found",
+                  "ids": [
+                    "ruins_lace"
+                  ],
+                  "text": "Lace on a pillar"
+                },
+                {
+                  "kind": "found",
+                  "ids": [
+                    "ruins_candles"
+                  ],
+                  "text": "Candle stubs in the arches"
+                },
+                {
+                  "kind": "found",
+                  "ids": [
+                    "ruins_window"
+                  ],
+                  "text": "The rose window"
+                },
+                {
+                  "kind": "found",
+                  "ids": [
+                    "star_moth"
+                  ],
+                  "text": "A moth in its finery"
+                }
+              ],
+              "lines": [
+                "Lace, candlelight, a little drama. Velvet has chosen a theme. The theme is “more”."
+              ]
+            },
+            {
+              "id": "the_room",
+              "type": "gather",
+              "title": "Dress the burrow for the evening",
+              "hint": "Treasures and lights are both in Decor.",
+              "go": "Decor",
+              "need": 2,
+              "conditions": [
+                {
+                  "kind": "placed",
+                  "collection": "Gothic",
+                  "text": "Something Gothic on display"
+                },
+                {
+                  "kind": "placed",
+                  "category": "lighting",
+                  "text": "Candles or lamps lit"
+                },
+                {
+                  "kind": "light",
+                  "lights": [
+                    "candlelit",
+                    "violet_hour",
+                    "lantern_festival"
+                  ],
+                  "text": "An evening light: candlelit, violet hour or lantern festival"
+                },
+                {
+                  "kind": "placed",
+                  "collection": "Dream",
+                  "text": "Something from the Dream collection, for whimsy"
+                }
+              ],
+              "lines": [
+                "Velvet moves one curtain by a whisker and declares the room “nearly adequate”, which from Velvet is a standing ovation."
+              ]
+            },
+            {
+              "id": "costume",
+              "type": "gather",
+              "title": "Come as someone",
+              "hint": "In the Atelier, make a new Keeper or change anything at all about one you have. Velvet will not judge. Velvet will absolutely judge, but kindly.",
+              "go": "Atelier",
+              "need": 1,
+              "conditions": [
+                {
+                  "kind": "keeper_changed",
+                  "text": "A new Keeper, or a change to one you have"
+                }
+              ],
+              "lines": [
+                "Velvet circles your Keeper twice, very slowly. “Darling. Yes.”"
+              ]
+            },
+            {
+              "id": "guest",
+              "type": "keeper",
+              "title": "Choose who comes",
+              "prompt": "Velvet holds the door open with one paw, as if there were a crowd. Who is coming to the masquerade tonight?",
+              "lines": [
+                "Velvet announces {keeper:guest} to the empty ballroom, very grandly. The candles seem to approve."
+              ]
+            },
+            {
+              "id": "mask",
+              "type": "choose",
+              "title": "Choose a mask for the evening",
+              "prompt": "Every guest wears a mask, even if the mask is only an idea. What is yours?",
+              "options": [
+                {
+                  "id": "moth",
+                  "text": "Moth wings",
+                  "reply": "Soft, dusty and a little mysterious. Velvet approves, and asks for the name of your tailor.",
+                  "advance": true
+                },
+                {
+                  "id": "rose",
+                  "text": "A single rose",
+                  "reply": "Classic. Romantic. Velvet pretends not to be moved, and is moved.",
+                  "advance": true
+                },
+                {
+                  "id": "stars",
+                  "text": "A scatter of stars",
+                  "reply": "Velvet says you will be very easy to find in the dark, which is the point of stars.",
+                  "advance": true
+                },
+                {
+                  "id": "none",
+                  "text": "No mask, just your face",
+                  "reply": "Bold. Nobody has ever come as themselves before. Velvet is thrilled to be scandalised.",
+                  "advance": true
+                }
+              ]
+            }
+          ],
+          "ending": [
+            "The masquerade lasts one evening. {friends} come in their finest, and Velvet announces each of them at the door.",
+            "Velvet declares it the best masquerade the island has ever held. It is also the only one anybody remembers, which Velvet feels is beside the point."
+          ],
+          "ending_keeper": "guest"
+        }
+      ]
     }
   ],
   "scenes": [
@@ -1515,6 +1732,203 @@
             "stir": "still"
           },
           "reaction": "The dust settles into the shape of a moth, thinks it over, and flies off as dust again."
+        }
+      ]
+    },
+    {
+      "id": "velvet_mask",
+      "name": "Velvet's worktable",
+      "status": "placeholder art: assets/tales/placeholder/velvet_mask/README.md; words from docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md",
+      "base": [
+        {
+          "art": "res://assets/tales/placeholder/velvet_mask/worktable.svg",
+          "order": 0
+        }
+      ],
+      "occasional": {
+        "changed_mind": "“Oh, you've changed your mind. Good. That's what all these things are here for.”",
+        "later": [
+          {
+            "after": 4,
+            "line": "“I do enjoy watching something take shape that didn't exist a moment ago.”"
+          },
+          {
+            "after": 9,
+            "line": "“The first thing I made today looked entirely different. I couldn't tell you where that idea went.”"
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "silhouette",
+          "name": "Mask",
+          "colors_name": "Fabric colour",
+          "color_reaction": "“Quite a different feeling now, isn't it?”",
+          "options": [
+            {
+              "id": "moth",
+              "name": "Moth",
+              "word": "moth",
+              "reaction": "“Those lovely sweeping edges. There's something rather delightful about their movement.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_moth_fabric.svg",
+                  "order": 20,
+                  "tint": true
+                },
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_moth_trim.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "rose",
+              "name": "Rose",
+              "word": "rose",
+              "reaction": "“Wonderful. We could make that beautifully understated or entirely excessive. Both excellent prospects.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_rose_fabric.svg",
+                  "order": 20,
+                  "tint": true
+                },
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_rose_trim.svg",
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "crescent",
+              "name": "Crescent",
+              "word": "crescent",
+              "reaction": "“A little moonlight. We are certainly not lacking inspiration for that.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_crescent_fabric.svg",
+                  "order": 20,
+                  "tint": true
+                },
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/mask_crescent_trim.svg",
+                  "order": 30
+                }
+              ]
+            }
+          ],
+          "colors": [
+            {
+              "id": "mulberry",
+              "name": "Mulberry",
+              "rgba": [
+                0.5,
+                0.2,
+                0.38,
+                1
+              ]
+            },
+            {
+              "id": "dusty_rose",
+              "name": "Dusty rose",
+              "rgba": [
+                0.83,
+                0.6,
+                0.63,
+                1
+              ]
+            },
+            {
+              "id": "midnight_blue",
+              "name": "Midnight blue",
+              "rgba": [
+                0.2,
+                0.24,
+                0.45,
+                1
+              ]
+            },
+            {
+              "id": "sage",
+              "name": "Sage",
+              "rgba": [
+                0.6,
+                0.68,
+                0.55,
+                1
+              ]
+            },
+            {
+              "id": "ivory",
+              "name": "Ivory",
+              "rgba": [
+                0.96,
+                0.93,
+                0.85,
+                1
+              ]
+            },
+            {
+              "id": "charcoal",
+              "name": "Charcoal",
+              "rgba": [
+                0.27,
+                0.27,
+                0.3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ornament",
+          "name": "Finishing ornament",
+          "default": "none",
+          "options": [
+            {
+              "id": "pearl",
+              "name": "Pearl",
+              "word": "finished with a pearl",
+              "reaction": "“Such a little detail. And yet it changes the whole thing.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_pearl.svg",
+                  "order": 40
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst crystal",
+              "word": "finished with an amethyst crystal",
+              "reaction": "“Such a little detail. And yet it changes the whole thing.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_amethyst.svg",
+                  "order": 40
+                }
+              ]
+            },
+            {
+              "id": "rose",
+              "name": "Decorative rose",
+              "word": "finished with a decorative rose",
+              "layers": [
+                {
+                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_rose.svg",
+                  "order": 40
+                }
+              ]
+            },
+            {
+              "id": "none",
+              "name": "No ornament",
+              "word": "with no ornament",
+              "reaction": "“Sometimes the shape says quite enough.”",
+              "layers": [],
+              "bare": true
+            }
+          ]
         }
       ]
     }

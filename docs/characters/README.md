@@ -6,7 +6,7 @@ For anyone writing, painting or building something with a familiar in it. One fi
 |---|---|---|
 | [Button](BUTTON.md) | **Approved** (December 9, 2026) | Setting a table: approved, in the game, art pending |
 | [Hex](HEX.md) | **Approved** (December 11, 2026) | The stone and the workbench: approved, in the game, art pending |
-| [Velvet](VELVET.md) | In the game, not final | Coming as someone: in the game, technical reference |
+| [Velvet](VELVET.md) | Production candidate (Dec 13), not final | A mask made together: production candidate, placeholder art |
 | [Morel](MOREL.md) | None (brief only) | A small garden: prototype |
 | [Wisp](WISP.md) | None (brief only) | Reflections: prototype |
 | [Selene](SELENE.md) | None (brief only) | A moon picture: prototype |

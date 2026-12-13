@@ -389,6 +389,20 @@ scene hex_practice_cauldron word can be backwards
 scene hex_practice_cauldron word can be sung
 scene hex_practice_cauldron word can be whisper
 scene hex_practice_cauldron word without a colour
+scene velvet_mask ornament can be amethyst
+scene velvet_mask ornament can be none
+scene velvet_mask ornament can be pearl
+scene velvet_mask ornament can be rose
+scene velvet_mask ornament without a colour
+scene velvet_mask silhouette can be crescent
+scene velvet_mask silhouette can be moth
+scene velvet_mask silhouette can be rose
+scene velvet_mask silhouette in charcoal
+scene velvet_mask silhouette in dusty_rose
+scene velvet_mask silhouette in ivory
+scene velvet_mask silhouette in midnight_blue
+scene velvet_mask silhouette in mulberry
+scene velvet_mask silhouette in sage
 story button_biscuit of button
 story button_cushions of button
 story button_supper of button
@@ -482,15 +496,29 @@ tale velvet_masquerade can be at costume
 tale velvet_masquerade can be at guest
 tale velvet_masquerade can be at inspiration
 tale velvet_masquerade can be at mask
+tale velvet_masquerade can be at our_occasion
+tale velvet_masquerade can be at possibilities
+tale velvet_masquerade can be at the_invitation
+tale velvet_masquerade can be at the_mirror
 tale velvet_masquerade can be at the_room
 tale velvet_masquerade gives look masquerade
 tale velvet_masquerade gives note velvet_masquerade
 tale velvet_masquerade gives palette masquerade
+tale velvet_masquerade keeps the scene velvet_mask
 tale velvet_masquerade remembers a Keeper at guest
+tale velvet_masquerade remembers another_time: do_this_again
+tale velvet_masquerade remembers another_time: lovely_occasion
+tale velvet_masquerade remembers another_time: made_together
 tale velvet_masquerade remembers mask: moth
 tale velvet_masquerade remembers mask: none
 tale velvet_masquerade remembers mask: rose
 tale velvet_masquerade remembers mask: stars
+tale velvet_masquerade remembers meant_for: meant_for_us
+tale velvet_masquerade remembers meant_for: no_invitation
+tale velvet_masquerade remembers meant_for: what_one_does
+tale velvet_masquerade remembers mirror: enjoyed_making
+tale velvet_masquerade remembers mirror: something_different
+tale velvet_masquerade remembers mirror: would_wear
 tale velvet_masquerade with velvet
 treasure black_lace_curtain
 treasure black_lace_curtain fits curtain_hook

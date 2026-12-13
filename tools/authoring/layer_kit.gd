@@ -145,6 +145,8 @@ func match_scene() -> void:
 		return
 	for category in scene.categories:
 		for option in category.options:
+			# A choice to add nothing ("No ornament") has nothing to paint.
+			if option.get("bare", false): continue
 			if category.id not in groups() or option.id not in options(category.id): errors.append("The game offers %s / %s, and the kit has nothing for it." % [category.id, option.id])
 	for group in groups():
 		for option in options(group):

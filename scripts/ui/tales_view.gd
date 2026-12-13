@@ -294,7 +294,7 @@ func lines(box: VBoxContainer, text: Array) -> void:
 		box.add_child(label)
 
 func offer(item: Dictionary) -> void:
-	var box := scene(item, "Not now", decline.bind(item.familiar))
+	var box := scene(item, str(item.get("decline", "Not now")), decline.bind(item.familiar))
 	lines(box, domain.say(item.id, item.opening))
 	add_button(box, str(item.accept), begin.bind(item.id), "TaleAccept_" + item.id)
 
@@ -365,12 +365,14 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
-	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") else 206))
+	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") else 206))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
 	if beat.has("cue"): app.audio.play_cue(str(beat.cue))
 	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
+	# What was made together, as it stands.
+	if beat.has("scene"): box.add_child(picture(id, str(beat.scene), 220))
 	for line in reply:
 		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 		answer.name = "TaleReply"
@@ -387,7 +389,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 			var action := write_name.bind(id, index, str(option.id)) if option.get("write", false) else answer_beat.bind(id, index, str(option.id))
 			add_button(box, domain.format_line(id, str(option.text)) if beat.has("names") else str(option.text), action, "TaleAnswer_%s_%s_%s" % [id, beat.id, option.id])
 	else:
-		add_button(box, "Carry on", converse.bind(id, index + 1, []), "TaleBeatNext_" + id)
+		add_button(box, str(beat.get("next", "Carry on")), converse.bind(id, index + 1, []), "TaleBeatNext_" + id)
 
 func answer_beat(id: String, index: int, option_id: String, written: String = "") -> void:
 	var beat: Dictionary = domain.stage(id).beats[index]
@@ -437,7 +439,7 @@ func write_name(id: String, index: int, option_id: String) -> void:
 # Arranging a scene with the familiar: every category at once, the picture
 # redrawn after each choice, and the familiar's reaction. Each choice is
 # saved as it is made. There is no score and no wrong arrangement.
-func arrange(id: String, reaction: String = "") -> void:
+func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	var item := domain.tale(id)
 	var practising := not domain.active(id)
 	var scene_data := MoonTales.scene_def(domain.arranging(id))
@@ -449,7 +451,8 @@ func arrange(id: String, reaction: String = "") -> void:
 	app.overlay.set_meta("arranging", id)
 	if practising: box.get_parent().name = "TalePracticeView"
 	var prompt := str(item.practice.prompt) if practising else str(domain.stage(id).prompt)
-	if reaction.is_empty(): lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
+	# The prompt once, on arriving; after a choice, only what is said of it.
+	if reaction.is_empty() and not chose: lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
 	box.add_child(picture(id, scene_data.id, 250))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
@@ -480,8 +483,11 @@ func arrange(id: String, reaction: String = "") -> void:
 			choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(choice)
 		if category.has("colors"):
+			if category.has("colors_name"): box.add_child(MoonUI.label(str(category.colors_name), 20, MoonUI.GOLD))
 			var colours := GridContainer.new()
-			colours.columns = 4
+			# Six colours sit in two even rows; four in one.
+			colours.columns = 3 if category.colors.size() % 3 == 0 and category.colors.size() % 4 != 0 else 4
+			colours.name = "TaleSceneColours_" + category.id
 			box.add_child(colours)
 			for entry in category.colors:
 				var swatch := MoonUI.button(("✓ " if chosen[category.id].color == entry.id else "") + str(entry.name), choose_part.bind(id, str(category.id), str(chosen[category.id].option), str(entry.id)), app.store.writable or practising)
@@ -500,7 +506,7 @@ func arrange(id: String, reaction: String = "") -> void:
 				swatch.add_child(chip)
 				colours.add_child(swatch)
 	if not practising:
-		add_button(box, "That's it", advance.bind(id, ""), "TaleArrangeDone_" + id)
+		add_button(box, str(domain.stage(id).get("done", "That's it")), advance.bind(id, ""), "TaleArrangeDone_" + id)
 		return
 	var seen: Array = domain.seen_effects.get(id, [])
 	if not seen.is_empty():
@@ -543,7 +549,7 @@ func choose_part(id: String, category_id: String, option_id: String, color_id: S
 		return
 	if domain.active(id): keep()
 	app.audio.play_cue("select")
-	arrange(id, str(result.reaction))
+	arrange(id, str(result.reaction), true)
 
 # A finished tale, remembered: the scene as it was arranged, what the player
 # chose, and how it ended. Nothing is given again and nothing changes.

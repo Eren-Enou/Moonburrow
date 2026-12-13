@@ -33,6 +33,20 @@ PAINTED_ATELIER_PLAYTEST.md has the inventory, the results, what is missing and 
 - [ ] **Codex:** the corrections listed there, and the consolidated package.
 - [ ] **The developer:** look at it on the phone; approve the art or say what must change.
 
+## Velvet: An Occasion of Our Own (Dec 13)
+
+The developer sent Velvet's tale as a **narrative production candidate** on December 13. The source is docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md, word for word; what was built and why, VELVET_IMPLEMENTATION_NOTES.md beside it.
+
+- [x] All four acts, as written: the invitation, the maskmaking (3 shapes × 6 fabric colours × 4 ornaments, a live preview, Velvet remarking now and then), the mirror, the masquerade, and the mask kept in Memories. Placeholder art.
+- [x] Velvet's later lines: memories of the evening, greetings, quieter observations, and noticing a Keeper's new look. "She" everywhere.
+- [x] *The Forgotten Masquerade* kept as an earlier edition for saves that hold it.
+- [x] Every mask, answer, interruption and older save checked by machine (`tests/velvet_occasion_test.gd`).
+- [x] Specification for the art: docs/tales/VELVET_ART_SPEC.md.
+- [ ] **Phone:** in no build yet. The next playtest build needs the developer's yes.
+- [ ] **The developer:** the words that are Claude's, and the decisions in the implementation notes ("For the developer"); final approval.
+- [ ] **Art:** VELVET-00 to 07C, each approved by itself.
+- [ ] **People:** nobody has played it.
+
 ## Hex: A Most Remarkable Accident (Dec 11)
 
 The developer approved Hex's character, story and central interaction for production on December 11. The authority is docs/tales/HEX_A_MOST_REMARKABLE_ACCIDENT.md; what was built and why, HEX_IMPLEMENTATION_NOTES.md beside it.

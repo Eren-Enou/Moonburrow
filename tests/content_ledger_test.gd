@@ -99,7 +99,11 @@ func facts() -> Dictionary:
 		for line in reward: say.call("tale %s gives %s" % [item.id, line])
 		# An older telling a save may still hold is as much a promise.
 		for telling in MoonTales.tellings(item).slice(1):
-			for entry in telling.stages: say.call("tale %s can be at %s" % [item.id, entry.id])
+			for entry in telling.stages:
+				say.call("tale %s can be at %s" % [item.id, entry.id])
+				if entry.get("type") == "keeper": say.call("tale %s remembers a Keeper at %s" % [item.id, entry.id])
+				if entry.get("type") == "arrange": say.call("tale %s keeps the scene %s" % [item.id, entry.scene])
+				if not MoonTales.name_entry(telling, entry.id).is_empty(): say.call("tale %s remembers a name at %s" % [item.id, entry.id])
 			for choice in MoonTales.choice_ids(telling):
 				for option in MoonTales.choice_entry(telling, choice).options:
 					if option.get("advance", true): say.call("tale %s remembers %s: %s" % [item.id, choice, option.id])

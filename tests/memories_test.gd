@@ -79,7 +79,7 @@ func run() -> void:
 	app.atelier.save_keeper("", "Wren", "", app.atelier.keepers.data.review_looks[0].appearance)
 	var wren: String = str(app.state.value.atelier.keeper_designs[0].id)
 	app.atelier.set_companion(wren, "button")
-	var masquerade: Dictionary = app.tales.tale("velvet_masquerade")
+	var masquerade: Dictionary = MoonTales.tellings(MoonTales.find("velvet_masquerade"))[1]
 	app.tales.record().done = {
 		"hex_spell": {"picks": {}},
 		"velvet_masquerade": {"picks": {}, "keepers": {str(masquerade.ending_keeper): {"id": wren, "name": "Wren", "appearance": app.atelier.keeper(wren).appearance}}},

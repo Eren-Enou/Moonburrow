@@ -35,7 +35,79 @@
     "velvet": [
       "Velvet enters the room. She was already in the room. It is the principle of the thing.",
       "“One accessory too many,” Velvet murmurs, adding another, “is exactly enough.”",
-      "Velvet has tied a ribbon around the doorknob. “Now it opens with feeling,” she says."
+      "Velvet has tied a ribbon around the doorknob. “Now it opens with feeling,” she says.",
+      {
+        "text": "“Darling! I was just considering whether this ribbon requires a new coat, or whether the coat requires a new ribbon.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“I spent an entire week disliking green. Then I found the most extraordinary piece of green silk. Terribly inconvenient.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“I've decided that Tuesday is an excellent occasion. Is it Tuesday? Never mind.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“You needn't dress for an occasion, darling. Sometimes wanting to is occasion enough.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“How wonderfully impractical. We must find a use for it immediately.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“There are things I've worn only once that I remember more fondly than things I've worn a hundred times.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“I have opinions. An abundance of them, admittedly. But the mirror belongs to you.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      },
+      {
+        "text": "“Some things deserve to be enjoyed exactly as they are.”",
+        "if": [
+          {
+            "kind": "tale",
+            "id": "velvet_masquerade"
+          }
+        ]
+      }
     ],
     "nyx": [
       "“You're up,” Nyx says. So, it turns out, is Nyx.",
@@ -1021,6 +1093,21 @@
       "breath": 2.4,
       "rise": 0.015,
       "fade": 0.86
+    }
+  },
+  "looks": {
+    "velvet": {
+      "if": [
+        {
+          "kind": "tale",
+          "id": "velvet_masquerade"
+        }
+      ],
+      "changed": [
+        "“Oh, something's different. Turn a little. Let me appreciate the development.”",
+        "“An entirely different direction today. How interesting.”"
+      ],
+      "again": "“Ah, an old favorite. I understand completely.”"
     }
   }
 }

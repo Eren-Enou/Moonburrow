@@ -111,7 +111,10 @@ func run() -> void:
 		var expected: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAVE)).tales.done[id]
 		check(JSON.stringify(expected) == JSON.stringify(JSON.parse_string(JSON.stringify(app.tales.record().done[id]))), id + ": and saved")
 		app.close_overlay()
-	check(app.tales.record().done.velvet_masquerade.keepers.guest.id == keeper or app.atelier.keeper(app.tales.record().done.velvet_masquerade.keepers.guest.id).size() > 0, "The guest is someone known")
+	# Velvet's first masquerade had a guest; a telling of the new story kept
+	# in its place has a mask instead, and no guest to know.
+	var masquerade: Dictionary = app.tales.record().done.velvet_masquerade
+	check(masquerade.has("scenes") and not masquerade.has("keepers") and app.tales.tale("velvet_masquerade").name == "An Occasion of Our Own", "Velvet's new story is remembered in place of the first")
 	check(app.tales.record().active.is_empty(), "No tale was reopened")
 	app.audio.stop_all()
 	app.queue_free()

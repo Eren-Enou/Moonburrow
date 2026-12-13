@@ -46,8 +46,10 @@ func content_checks() -> void:
 	check(tales.data.tales.size() >= 3, "At least three tales ship")
 	var kinds: Array = []
 	for item in tales.data.tales:
-		for entry in item.stages:
-			if entry.type not in kinds: kinds.append(entry.type)
+		# Older tellings still run for the saves that hold them.
+		for telling in MoonTales.tellings(item):
+			for entry in telling.stages:
+				if entry.type not in kinds: kinds.append(entry.type)
 		check(item.stages.size() >= 3, "%s has several stages" % item.name)
 	check(kinds.has("gather") and kinds.has("give") and kinds.has("choose"), "The tales use gathering, giving and choosing: " + str(kinds))
 	check(tales.shown().is_empty() and tales.waiting_count() == tales.data.tales.size(), "No tale is offered before its familiar arrives")
@@ -116,7 +118,7 @@ func authoring_checks() -> void:
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].stages[0].hint = {"text": "x"}), "a hint must be text"), "A hint that is not text is caught")
 	check(mentions(broken(func(d: Dictionary) -> void: d.tales[1].editions[0].practice.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "A wrong placeholder in a practice prompt is caught")
 	check(mentions(broken(func(d: Dictionary) -> void:
-		for entry in d.tales[2].stages:
+		for entry in d.tales[2].editions[0].stages:
 			if entry.type == "keeper": entry.prompt = "Like {choice:nothing}"), "{choice:nothing} names no choice"), "…and in a keeper prompt")
 	check(mentions(broken(func(d: Dictionary) -> void:
 		for entry in d.tales[0].stages:
@@ -200,7 +202,10 @@ func velvet_checks() -> void:
 	var tales: MoonTales = world.tales
 	var keeper := {"id": "0123456789abcdef0123456789abcdef", "name": "Wren", "notes": "", "revision": 3, "appearance": MoonKeeperCatalog.new().default_appearance()}
 	state.value.atelier.keeper_designs = [keeper]
-	check(tales.start("velvet_masquerade").ok, "Velvet's tale begins")
+	# The masquerade as it was first told, for a save part-way through it
+	# (velvet_occasion_test tells the story anyone new hears).
+	tales.record().active["velvet_masquerade"] = {"stage": "inspiration", "picks": {}}
+	check(tales.tale("velvet_masquerade").name == "The Forgotten Masquerade" and tales.stage("velvet_masquerade").id == "inspiration", "Velvet's earlier tale goes on")
 	state.value.wander.found = ["ruins_lace", "ruins_window"]
 	check(tales.advance("velvet_masquerade").ok, "Two ruins finds inspire Velvet")
 	state.value["atmosphere"] = "candlelit"
@@ -219,7 +224,7 @@ func velvet_checks() -> void:
 	check(tales.advance("velvet_masquerade", "none").finished, "Coming as yourself is a perfectly good answer")
 	var wardrobe := MoonWardrobe.new(state, world.catalog)
 	check(wardrobe.available(wardrobe.look("masquerade")) and "masquerade" in state.value.wander.palettes, "The masquerade look and its colour are yours")
-	check(wardrobe.source_text(wardrobe.look("masquerade")).contains("The Forgotten Masquerade"), "The wardrobe names the tale as the look's source")
+	check(wardrobe.source_text(wardrobe.look("masquerade")).contains("An Occasion of Our Own"), "The wardrobe names the tale, as anyone new would hear it, as the look's source")
 
 func save_checks() -> void:
 	var catalog := MoonCatalog.new()

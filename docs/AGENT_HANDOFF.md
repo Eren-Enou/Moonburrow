@@ -1,6 +1,19 @@
 # Agent handoff — Moonburrow
 
-## The painted Atelier can be tried on the phone — December 11, 2026 (latest)
+## Velvet's adventure is in the game, with placeholder art — December 13, 2026 (latest)
+
+**Done:** *An Occasion of Our Own*, all four acts, from the developer's production-candidate document. Read docs/tales/VELVET_IMPLEMENTATION_NOTES.md first. Not in any build; the phone still has Playtest 48, untouched since (see below).
+
+**Good to know**
+- The maskmaking is an ordinary arrangement scene (`velvet_mask`): the fabric colour tints one layer of each mask, and every ornament shares one point. No new renderer.
+- Velvet remarks only now and then: a scene's `occasional` (TALE_AUTHORING.md). Button's table still answers every choice.
+- The old story is an *edition* told apart by `scenes`, as Hex's is by `discoveries`. Do not delete it.
+- Spoken lines are compared with the document by `tests/velvet_occasion_test.gd`. After a wording decision, change both.
+- Placeholders come from `tools/create_velvet_placeholders.py`. The document forbids generating or commissioning art from this work: replace them only with approved paintings.
+
+**Next:** the developer's look and a yes for a playtest build; the decisions in the notes; the art (VELVET_ART_SPEC.md).
+
+## The painted Atelier can be tried on the phone — December 11, 2026
 
 **Done:** every approved piece from B3j, in the isolated playtest app only. Read PAINTED_ATELIER_PLAYTEST.md first. `content/keeper_portraits.json` is unchanged and no game build carries the paintings.
 

@@ -55,6 +55,8 @@ func fixture() -> Dictionary:
 		if item.id != ID: continue
 		item.stages = STAGES.duplicate(true)
 		item.ending = ENDING.duplicate(true)
+		# Only the fixture's own telling: none of Velvet's own.
+		for key in ["editions", "ending_scene", "afterwards", "decline"]: item.erase(key)
 		item["ending_keeper"] = "guest"
 		item["memory"] = ["An island, once."]
 	return copy
@@ -69,7 +71,7 @@ func run() -> void:
 	practice()
 	await on_screen()
 	MoonTales.shared = live
-	check(MoonTales.find(ID).stages.size() == 5, "Velvet's own tale is as it was")
+	check(MoonTales.find(ID).name == "An Occasion of Our Own" and MoonTales.find(ID).stages.size() == 4, "Velvet's own tale is as it was")
 	clean()
 	print("TALE FRAMEWORK: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)

@@ -22,6 +22,11 @@ var rng := RandomNumberGenerator.new()
 var played: Array = []
 var last_moment: Dictionary = {}
 var treasure_turns := {}
+# Every Keeper's appearance when this visit began, and, for each friend who
+# remarks on a new look, every appearance they have seen each Keeper in since.
+var looks_then := {}
+var looks_seen := {}
+var look_turns := {}
 
 static func shared_data() -> Dictionary:
 	if shared.is_empty(): shared = JSON.parse_string(FileAccess.get_file_as_string("res://content/household.json"))
@@ -36,6 +41,8 @@ func _init(s: MoonState, c: MoonCatalog, bonds: MoonCompanions, stories: MoonTal
 	# Called through, not held: the two never keep each other alive.
 	companions.more_context = notices
 	companions.more_everyday = everyday
+	companions.more_now = noticed_look
+	looks_then = keeper_looks()
 
 # Whether something is true of the sanctuary now. Anything a journal idea or
 # a tale can ask about may be asked here too.
@@ -48,8 +55,48 @@ func met(condition: Dictionary) -> bool:
 func holds(entry: Dictionary) -> bool:
 	return entry.get("if", []).all(met)
 
+# What a friend says on any day: lines as text, or {"text", "if"} for lines
+# that belong to a later time (after a tale, say).
 func everyday(id: String) -> Array:
-	return data.everyday.get(id, [])
+	return data.everyday.get(id, []).filter(func(line: Variant) -> bool: return line is String or holds(line)).map(func(line: Variant) -> String: return str(line.text) if line is Dictionary else str(line))
+
+# --- A new look ------------------------------------------------------------
+# A friend with `looks` lines notices when a Keeper has been changed since
+# they last saw them: a new look, or one they have seen before this visit
+# ("an old favourite"). Once for each change; a Keeper who is new, or
+# unchanged, is not remarked on. Nothing is judged, saved or counted.
+
+func keeper_looks() -> Dictionary:
+	var result := {}
+	for keeper in state.value.atelier.get("keeper_designs", []):
+		result[str(keeper.id)] = JSON.stringify(keeper.appearance, "", true)
+	return result
+
+func noticed_look(id: String) -> String:
+	var entry: Dictionary = data.get("looks", {}).get(id, {})
+	if entry.is_empty() or not holds(entry): return ""
+	if not looks_seen.has(id):
+		looks_seen[id] = {}
+		for keeper_id in looks_then: looks_seen[id][keeper_id] = [looks_then[keeper_id]]
+	var seen: Dictionary = looks_seen[id]
+	var line := ""
+	var now := keeper_looks()
+	for keeper_id in now:
+		if not seen.has(keeper_id):
+			seen[keeper_id] = [now[keeper_id]]
+			continue
+		var before: Array = seen[keeper_id]
+		if now[keeper_id] == before.back(): continue
+		var again: bool = now[keeper_id] in before
+		before.erase(now[keeper_id])
+		before.append(now[keeper_id])
+		if not line.is_empty(): continue
+		if again: line = str(entry.again)
+		else:
+			var turn := int(look_turns.get(id, 0))
+			look_turns[id] = turn + 1
+			line = str(entry.changed[turn % entry.changed.size()])
+	return line
 
 func notices(id: String) -> Array:
 	return data.notices.filter(func(entry: Dictionary) -> bool: return entry.familiar == id and holds(entry)).map(func(entry: Dictionary) -> String: return str(entry.text))
@@ -161,6 +208,17 @@ func validate(wandering: MoonWandering) -> PackedStringArray:
 	for familiar in catalog.section("familiars"): ids.append(familiar.id)
 	for id in data.everyday:
 		if id not in ids: errors.append("Everyday lines for an unknown familiar: " + id)
+		for line in data.everyday[id]:
+			if line is String and not line.strip_edges().is_empty(): continue
+			if not line is Dictionary or str(line.get("text", "")).strip_edges().is_empty() or not line.get("if") is Array or line.if.is_empty() or line.keys().any(func(key: String) -> bool: return key not in ["text", "if"]):
+				errors.append("An everyday line is text, or {\"text\", \"if\"} with conditions: " + id)
+			else: errors.append_array(check_conditions(line, wandering))
+	for id in data.get("looks", {}):
+		var entry: Variant = data.looks[id]
+		if id not in ids: errors.append("Lines about a new look for an unknown familiar: " + id)
+		if not entry is Dictionary or not entry.get("changed") is Array or entry.changed.is_empty() or not entry.changed.all(func(line: Variant) -> bool: return line is String and not line.strip_edges().is_empty()) or not entry.get("again") is String or entry.again.strip_edges().is_empty():
+			errors.append("Lines about a new look need changed (a list) and again: " + id)
+		elif entry.has("if"): errors.append_array(check_conditions(entry, wandering))
 	for entry in data.notices:
 		var about := str(entry.get("text", "")).left(40)
 		if entry.get("familiar", "") not in ids or about.is_empty(): errors.append("A notice needs a familiar and a text: " + about)

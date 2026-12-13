@@ -251,10 +251,10 @@
       "note": "velvet_gothic",
       "idle": [
         "Velvet strikes a pose. Then another. You are expected to applaud both.",
-        "Velvet adjusts their collar, which was already perfect, so that it is now perfecter.",
+        "Velvet adjusts her collar, which was already perfect, so that it is now perfecter.",
         "“Darling,” Velvet says, to no one in particular, and the room feels more glamorous."
       ],
-      "loves": "Velvet reclines among the gothic finery, finally in surroundings worthy of them.",
+      "loves": "Velvet reclines among the gothic finery, finally in surroundings worthy of her.",
       "hint": "Velvet eyes the walls and sighs. A little lace, darling. A candle. Some drama.",
       "companion": "Velvet stands beside {keeper}'s portrait, comparing outfits. It is a close contest. Velvet wins.",
       "lights": {

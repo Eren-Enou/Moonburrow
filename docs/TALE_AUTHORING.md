@@ -4,7 +4,7 @@ A **Familiar Tale** is a short story shared with one familiar: a few parts in or
 
 **No code is needed to write a tale.** Everything is in `content/tales.json`: the tale, its conversations, its arrangement scenes, its memory and its afterwords. A reward also needs its own entry in the file that owns it (see Rewards). This guide describes what the game supports **today** (December 10, 2026). Anything beyond it is listed under "Current limitations".
 
-**Status of the content:** the framework is implemented and tested. Button's "A Place at the Table" is the reference tale. **Its words and its table art are provisional**: the developer's final narrative and approved artwork will replace them. Hex's and Velvet's tales are unchanged since December 9 (proposals: TALE_REVIEW_HEX_VELVET.md).
+**Status of the content:** the framework is implemented and tested. Button's "A Place at the Table" is the reference tale; its narrative is approved and its table art is a placeholder. Hex's story is approved (December 11). Velvet's "An Occasion of Our Own" is the developer's production candidate (December 13), built as written with placeholder art (docs/tales/VELVET_IMPLEMENTATION_NOTES.md).
 
 ## Design rules (from the developer, December 9)
 
@@ -56,6 +56,7 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 | `requires` | yes | Conditions that must all hold to offer it. Must include `{"kind": "familiar", "id": <its familiar>}`. Prefer nothing else |
 | `opening` | yes | Lines shown when the player hears the familiar out |
 | `accept` | yes | The button that begins the tale ("Help Button") |
+| `decline` | no | The offer's other button, which sets it aside and changes nothing ("Perhaps later."); otherwise "Not now" |
 | `stages` | yes | The parts, in order (Stage types) |
 | `ending` | yes | Lines shown when it finishes. At least one line must have no condition |
 | `ending_scene` | no | A scene id: the arrangement is shown with the ending and in the memory |
@@ -78,7 +79,7 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 - tale `"retired": {"stages": {"<old stage>": "<current stage to resume at>"}, "questions": [{"id", "options": [{"id", "text", "word", "remember"}]}]}`. A record saved at a retired stage resumes at the mapped stage (the record is rewritten only when it moves on); a retired answer stays valid, and its `remember` line still appears in the memory, but nothing new is recorded against it and no current line may depend on it;
 - scene category `"retired_options"` (full options, with layers, so an old arrangement still draws) and `"retired_colors"`. They are never offered; choosing anew drops a retired colour;
 - `"retired": {"names": [{"id", "unsaid", "remember"}]}` for a `name` stage that is gone.
-- For a tale that became **another story**, keep the old one whole instead: `"editions": [{"edition": "<id>", "unless": "discoveries", "name", "opening", "stages", "ending", …}]`, everything but `id`, `familiar`, `requires` and `reward`. A record part-way through one of its stages, or finished without what `unless` names, is still that story: it can be finished, remembered and practised. Nobody new is offered it, and "Hear the new story" tells the newest. Its stage ids must not be used by the newest telling. Hex is the example (docs/tales/HEX_IMPLEMENTATION_NOTES.md).
+- For a tale that became **another story**, keep the old one whole instead: `"editions": [{"edition": "<id>", "unless": "discoveries", "name", "opening", "stages", "ending", …}]`, everything but `id`, `familiar`, `requires` and `reward`. A record part-way through one of its stages, or finished without what `unless` names, is still that story: it can be finished, remembered and practised. Nobody new is offered it, and "Hear the new story" tells the newest. Its stage ids must not be used by the newest telling. `unless` is what every finished newest telling keeps and the older one never did: `discoveries` (an experiment; Hex, docs/tales/HEX_IMPLEMENTATION_NOTES.md) or `scenes` (the newest has an `ending_scene` and the older arranged nothing; Velvet, docs/tales/VELVET_IMPLEMENTATION_NOTES.md).
 - Do not reuse an id with a different meaning. Button's mapping: `docs/tales/BUTTON_IMPLEMENTATION_NOTES.md`.
 
 ## Lines
@@ -115,6 +116,7 @@ Add `"tale": "<other tale id>"` to a `choice`, `scene`, `named` or `brought` tes
 | `{others}` | Everyone but this tale's familiar |
 | `{choice:seats}` | The chosen option's `word` (or its button text): "by the lantern". If a save from before the question existed has no answer, the question's optional `unsaid` is used ("Make the **treat** in Craft"); without it there would be a gap |
 | `{scene:button_table_setting.cloth}` | The chosen scene option's `word` (or its name, lower case): "lace-edged" |
+| `{scene:velvet_mask.silhouette.color}` | The colour chosen for that part: its `word`, or its name in lower case ("dusty rose") |
 | `{keeper:guest}` | The name of the Keeper chosen at that `keeper` stage, as it was then ("your Keeper" if unnamed) |
 | `{name:island}` | What the player named at that `name` stage, or the stage's `unsaid` |
 
@@ -130,9 +132,9 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 
 | Type | Fields | How it continues |
 |---|---|---|
-| `conversation` | `beats` | Beats are shown one at a time. A beat is `{"lines": [...]}` (with "Carry on"), or a **question**: `{"id", "ask", "options"}`. Each option has `id`, `text` (the button), `reply` (a line or a list), optional `word` (for `{choice:}`) and `remember` (shown in the memory). **Every answer moves on.** Answers are saved as they are given; leaving mid-way resumes after the last answer. A beat may have `picture` |
+| `conversation` | `beats` | Beats are shown one at a time. A beat is `{"lines": [...]}` (with "Carry on", or its own `next` words: "Let's make something."), or a **question**: `{"id", "ask", "options"}`, which may have `lines` before it. Each option has `id`, `text` (the button), `reply` (a line or a list), optional `word` (for `{choice:}`) and `remember` (shown in the memory). **Every answer moves on.** Answers are saved as they are given; leaving mid-way resumes after the last answer. A beat may have `picture`, or `scene` (an arrangement this tale makes, as it stands: the mask in the mirror) |
 | `experiment` | `experiment`, `prompt` | The workbench (below). Goes on when something has been chosen to remember |
-| `arrange` | `scene`, `prompt` | The player arranges a scene with the familiar (below). "That's it" moves on; untouched categories keep their defaults. `lines` may test the arrangement |
+| `arrange` | `scene`, `prompt` | The player arranges a scene with the familiar (below). "That's it" (or the stage's `done` words) moves on; untouched categories keep their defaults. The prompt is said on arriving, not again after each choice. `lines` may test the arrangement |
 | `choose` | `prompt`, `options` | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
 | `give` | `offerings` (recipe ids) | A button per listed treat the player has brewed. Giving spends one; treats can always be brewed again |
@@ -163,10 +165,12 @@ A scene lives in the top-level `scenes` list:
 | `base` | Layers always drawn (the table itself) |
 | `categories` | 1 to 4 categories, in display order |
 | category `id`, `name` | e.g. `cloth`, "Tablecloth" |
-| category `options` | At least two. Each: `id`, `name` (button text), optional `word` (for `{scene:}`), `reaction` (the familiar's line when chosen), `layers` |
+| category `options` | At least two. Each: `id`, `name` (button text), optional `word` (for `{scene:}`), `reaction` (the familiar's line when chosen), `layers`. An option that is a choice to add nothing ("No ornament") has `"layers": []` and `"bare": true`; at least one option in a category draws something |
 | category `default` | Optional starting option (otherwise the first) |
 | category `colors` | Optional list of `{"id", "name", "rgba": [r, g, b, 1]}`. The first is the default. Layers with `"tint": true` are multiplied by the chosen colour |
 | category `color_reaction` | Optional line when only the colour changes |
+| category `colors_name` | Optional heading over the colours ("Fabric colour"), when they are a choice of their own |
+| `occasional` | Optional: the familiar remarks **now and then** instead of after every choice. Never on two choices running; each remark at most once a visit; the choice's own reaction first, then `changed_mind` (a line for going back to something tried earlier this visit), then each of `later` (`[{"after": <choices>, "line"}]`) once that many choices have been made. Nothing of it is saved. Velvet's worktable is the example |
 | layer | `{"art": "res://…", "order": 0..1024, "tint": false}`. Lower orders are drawn first |
 | `effects` | Optional combination effects: `{"id", "when": {"<category>": "<option>" or ["<option>", …]}, "layers", "reaction"}`. When every listed category holds, the effect's layers are drawn too, and the moment it comes together the familiar says its `reaction` instead of the option's own line. Needs layers or a reaction (or both). Works in tale arrangements and in practice |
 
@@ -312,7 +316,7 @@ New art must be imported once (`Godot … --headless --editor --quit --path .`).
 - **One question per beat.** Branches are `if` on stages; there is no jumping back, and every way reaches the same ending and reward.
 - **Scenes** have fixed categories and full-frame layers only: no dragging, positions, scaling or free placement (deliberately not a decoration editor). Up to 4 scenes per tale.
 - **Colours** are per category, from the scene's own list, not the Keeper colours.
-- **Keepers in tales**: one Keeper per `keeper` stage, shown as their own framed portrait. Drawing a Keeper *inside* a scene (wearing the chosen mask, say) needs layers made for the portrait frame; not built.
+- **Keepers in tales**: one Keeper per `keeper` stage, shown as their own framed portrait. Drawing a Keeper *inside* a scene (wearing the chosen mask, say) needs layers made for the portrait frame; not built, and outside the scope of Velvet's tale.
 - **Afterwords** are said every third tap at Home; there is no per-line frequency.
 - **Pictures** are static images. There is no animation or sound per beat (the tale uses the existing "discovery" cue).
 - **Rewards** are colours, looks, lights and stories. Painted pieces as rewards need art approval first.
@@ -336,6 +340,6 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 |---|---|---|---|---|
 | A Place at the Table (Button) | Button | 5 | A conversation with one question; choose a treat (4); share one made in Craft (any of the 4); set the table (3 × 3 × 3); one moment together (3) | **Narrative approved** (Dec 9). Placeholder art; UI labels and memory lines need review |
 | A Most Remarkable Accident (Hex) | Hex | 5 | Three conversations with a question each; an experiment (6 pairs × 3 ways, as often as liked); a name for what was found | **Narrative approved** (Dec 11). Placeholder art; labels need review. *An Unfinished Spell* is kept as its earlier edition |
-| The Forgotten Masquerade (Velvet) | Velvet | 4 | Any 2 of 4 ruins finds; any 2 of 4 room ideas; change any Keeper; 1 choice of 4 | Unchanged; see TALE_REVIEW_HEX_VELVET.md |
+| An Occasion of Our Own (Velvet) | Velvet | 4 | A conversation with one question; make a mask (3 shapes × 6 fabrics × 4 ornaments, Velvet remarking now and then); the mirror (3); the masquerade (3) | **Narrative production candidate** (Dec 13), built as written. Placeholder art; labels and memory lines need review. *The Forgotten Masquerade* is kept as its earlier edition |
 
 Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story. **Human playtime is not measured.**

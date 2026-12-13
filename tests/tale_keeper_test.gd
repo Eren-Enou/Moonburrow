@@ -51,10 +51,11 @@ func validator_checks() -> void:
 	var catalog := MoonCatalog.new()
 	var tales := MoonTales.new(MoonState.new(), catalog)
 	check(tales.validate(catalog, MoonWandering.new()).is_empty(), "Tales with a keeper stage validate: " + str(tales.validate(catalog, MoonWandering.new())))
-	var velvet: Dictionary = MoonTales.find(ID)
+	# The masquerade as first told, kept for the saves that hold it.
+	var velvet: Dictionary = MoonTales.tellings(MoonTales.find(ID))[1]
 	check(velvet.ending_keeper == "guest" and velvet.stages.any(func(entry: Dictionary) -> bool: return entry.type == "keeper"), "Velvet's masquerade has a guest stage shown in its ending")
 	var broken := tales.data.duplicate(true)
-	var item: Dictionary = broken.tales.filter(func(entry: Dictionary) -> bool: return entry.id == ID)[0]
+	var item: Dictionary = broken.tales.filter(func(entry: Dictionary) -> bool: return entry.id == ID)[0].editions[0]
 	item.ending_keeper = "mask"
 	item.ending.append("Velvet remembers {keeper:nobody}.")
 	for entry in item.stages:

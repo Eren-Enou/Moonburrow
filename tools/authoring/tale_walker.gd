@@ -199,7 +199,7 @@ func matters(item: Dictionary, progress: Dictionary) -> String:
 	if text.contains("\"discovered\"") or text.contains("{discovery:"): kept["found"] = progress.get("discoveries", {})
 	for scene_id in progress.get("scenes", {}):
 		for category in progress.scenes[scene_id]:
-			if text.contains("\"category\":\"%s\"" % category) or text.contains("{scene:%s.%s}" % [scene_id, category]): kept.scenes[scene_id + "." + category] = progress.scenes[scene_id][category]
+			if text.contains("\"category\":\"%s\"" % category) or text.contains("{scene:%s.%s}" % [scene_id, category]) or text.contains("{scene:%s.%s.color}" % [scene_id, category]): kept.scenes[scene_id + "." + category] = progress.scenes[scene_id][category]
 	return JSON.stringify(kept, "", true)
 
 static func refers(text: String, question_id: String) -> bool:

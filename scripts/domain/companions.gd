@@ -21,6 +21,8 @@ var welcomed := false
 # (said once a session) and what they say on any day (taken in turn).
 var more_context: Callable
 var more_everyday: Callable
+# Something to say before anything else, now (a Keeper's new look), or "".
+var more_now: Callable
 
 static func shared_data() -> Dictionary:
 	if shared.is_empty():
@@ -64,6 +66,8 @@ func speak(id: String) -> Dictionary:
 	if entry.is_empty(): return {"text": "", "note": ""}
 	if content(id) and not note_known(id):
 		return {"text": entry.loves, "note": entry.note}
+	var now: String = more_now.call(id) if more_now.is_valid() else ""
+	if not now.is_empty(): return {"text": now, "note": ""}
 	for line in context_lines(id):
 		var key: String = id + ":" + str(line)
 		if not said.has(key):
