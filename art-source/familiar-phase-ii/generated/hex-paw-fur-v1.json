@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-15",
+  "prompt": "Use case: precise-object-edit. EDIT TARGET: the attached cropped lower portion of the approved Hex storybook rabbit painting. Change ONLY the two exposed pink-brown toe/sole pad areas on the two forward-facing hind feet into continuous cream-beige rabbit fur, following the existing foot volumes and the fine gouache brush texture. Rabbit hind feet must be fully fur-covered, with no exposed paw pads, no human fingers and no thumbs. Preserve exactly the foot poses, outer silhouettes, toe shapes, nearby speckled leg fur, book, sleeve, brass details, lighting and colours. Do not redraw or add anything else. Keep the transparent surround genuine; no background, cast-shadow replacement, new ornaments, words or framing. This is a narrowly bounded anatomical correction candidate, not a character redesign.",
+  "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+  "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+  "source_path": "approved/Hex/HEX-03__Quiet_Study.webp",
+  "source_crop": [
+    380,
+    800,
+    1000,
+    1280
+  ],
+  "status": "bounded paw-fur correction candidate; not approved",
+  "model_and_seed": "not exposed",
+  "origin_filename": "exec-6812169f-dceb-4721-83c1-1499eddde903.png",
+  "generated_sha256": "681339376b5520692b3ecb4f764471cb669f52ffd88cfbca1d8fb4b483e928a6",
+  "generated_frame": [
+    1426,
+    1103
+  ]
+}

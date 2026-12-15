@@ -1,0 +1,841 @@
+{
+  "records": [
+    {
+      "asset_id": "BUTTON-01",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/Button/BUTTON-01.png",
+      "source_sha256": "fdbda9e845834f391ea8ff3d455e32fdd74907db6466e0a88a1b7f2dc6dc7ae0",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-01.png",
+      "sha256": "35e417d18607cb074d3e225eeb7ea3367775e80016c4a7bc33b25d0e778abdd5",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          100,
+          2,
+          964,
+          1442
+        ],
+        "uniform_size": [
+          354,
+          590
+        ],
+        "position": [
+          79,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 2445,
+          "low_alpha_outlier_RGB_repaired": 9783,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/BUTTON-01.png"
+    },
+    {
+      "asset_id": "BUTTON-02-V2",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/Button/BUTTON-02-V2.png",
+      "source_sha256": "54379c991b1a69e67f342a72ed096c77697887723199b44dc2786c61463611eb",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-02-V2.png",
+      "sha256": "b803fb772ac6ee579b9c5600a104621bd3a2daf2fdeefd47dcc2ccc3cee145b8",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          31,
+          1,
+          1053,
+          1441
+        ],
+        "uniform_size": [
+          419,
+          590
+        ],
+        "position": [
+          46,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 7967,
+          "low_alpha_outlier_RGB_repaired": 9574,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/BUTTON-02-V2.png"
+    },
+    {
+      "asset_id": "BUTTON-03",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/Button/BUTTON-03.png",
+      "source_sha256": "69b86d753860abf8164b720cb4e08e4293aaf050a91a95ac724063d112729973",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-03.png",
+      "sha256": "9578513a271f5046c345fa88be7ad7205cc59209e27441c5c2fe63494f24a092",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          36,
+          5,
+          1114,
+          1353
+        ],
+        "uniform_size": [
+          352,
+          440
+        ],
+        "position": [
+          80,
+          170
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 7463,
+          "low_alpha_outlier_RGB_repaired": 10624,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/BUTTON-03.png"
+    },
+    {
+      "asset_id": "MOREL-01-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/morel/MOREL-01_v1.png",
+      "source_sha256": "c5e1f4366c1e8a71f5acb98a6356813910c5f3035a9061124691229edefa3ad3",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/MOREL-01-v1.png",
+      "sha256": "0b6971b8b4000ee697fd0d511e8ff7084577c32396d586aaf420eb372b44548c",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          124,
+          0,
+          944,
+          1446
+        ],
+        "uniform_size": [
+          335,
+          590
+        ],
+        "position": [
+          88,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 1445,
+          "low_alpha_outlier_RGB_repaired": 12130,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/MOREL-01-v1.png"
+    },
+    {
+      "asset_id": "MOREL-02-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/morel/MOREL-02_v1.png",
+      "source_sha256": "732f9b10a47c9b1e0f2963f448861543f82caf9baeb3165c7a18cc96e5e64a1b",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/MOREL-02-v1.png",
+      "sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          120,
+          10,
+          937,
+          1418
+        ],
+        "uniform_size": [
+          342,
+          590
+        ],
+        "position": [
+          85,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 1179,
+          "low_alpha_outlier_RGB_repaired": 9775,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/MOREL-02-v1.png"
+    },
+    {
+      "asset_id": "WISP-00-H5",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/masters/WISP-00_h5.png",
+      "source_sha256": "0d65f26ca883fb79cec9de365b00a8c7df935a8364bb8d4bc78550f8fa2522a4",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/WISP-00-H5.png",
+      "sha256": "3c6facde6d35588bdc2ee845455e75320f3a060e7a9a4d0de9c404e2d0204420",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          22,
+          2,
+          1076,
+          1427
+        ],
+        "uniform_size": [
+          436,
+          590
+        ],
+        "position": [
+          38,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 19742,
+          "low_alpha_outlier_RGB_repaired": 14134,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/WISP-00-H5.png"
+    },
+    {
+      "asset_id": "WISP-01-FP2",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/wisp/WISP-01_fp2.png",
+      "source_sha256": "e77980e28133839aafb8f572c86258cab3bdaf4bfcaf5b00b277f73895562907",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/WISP-01-FP2.png",
+      "sha256": "7369902a3bdd40c370f2dcb62e4541e510c2e7f385b47092be1778a800e79ed0",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          3,
+          0,
+          1084,
+          1445
+        ],
+        "uniform_size": [
+          441,
+          590
+        ],
+        "position": [
+          35,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 4222,
+          "low_alpha_outlier_RGB_repaired": 12200,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed.",
+        "Approved FP2 story pose remains distinct from newly approved H5 master. Forehead motif consistency is an owner decision; FP3 has not been promoted."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/WISP-01-FP2.png"
+    },
+    {
+      "asset_id": "SELENE-00-H4",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/masters/SELENE-00_h4.png",
+      "source_sha256": "91e3b9df2032b51aedc3359546d80e8f096f4983f7c66bdc0e107091cebcf10b",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/SELENE-00-H4.png",
+      "sha256": "ab2a2624e2074d289af206e75cd377cbfc404e3c3870d0490dbe485cb52c2b5f",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          105,
+          5,
+          955,
+          1435
+        ],
+        "uniform_size": [
+          351,
+          590
+        ],
+        "position": [
+          80,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 2454,
+          "low_alpha_outlier_RGB_repaired": 13505,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/SELENE-00-H4.png"
+    },
+    {
+      "asset_id": "SELENE-03-FP2",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/selene/SELENE-03_fp2.png",
+      "source_sha256": "c8d4a59f4498512c39d7e7b07ba3abb7f4bd4c523097f0caa61db970e1be27da",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/SELENE-03-FP2.png",
+      "sha256": "72f1474b7cd6021a7b7bdb1773dbc25709b2bb84d34ffe3a5a22ce2ea36cf82d",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          62,
+          4,
+          1039,
+          1443
+        ],
+        "uniform_size": [
+          401,
+          590
+        ],
+        "position": [
+          55,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 3134,
+          "low_alpha_outlier_RGB_repaired": 14562,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/SELENE-03-FP2.png"
+    },
+    {
+      "asset_id": "CINDER-00-H3",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/masters/CINDER-00_h3.png",
+      "source_sha256": "aa4e604c0015bab91c6c46fac0c881d678efa9806a2dbef0419d53e5cc6d4b30",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png",
+      "sha256": "fc6845b798ed60d27d492c154c724dc21c80b993020893925974f7eb0500ed92",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          50,
+          33,
+          983,
+          1411
+        ],
+        "uniform_size": [
+          399,
+          590
+        ],
+        "position": [
+          56,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 2315,
+          "low_alpha_outlier_RGB_repaired": 9793,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png"
+    },
+    {
+      "asset_id": "CINDER-01-FP1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/cinder/CINDER-01_fp1.png",
+      "source_sha256": "f42c29b6220af19a843758dd625e32fe598ee54e1d12dc651f0e0c1899fb1259",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png",
+      "sha256": "4ff5669dd3d826c52880560e0c4f389f6efe19e59ed2889250adbb503b8af6fc",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          57,
+          88,
+          1470,
+          942
+        ],
+        "uniform_size": [
+          460,
+          278
+        ],
+        "position": [
+          26,
+          332
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 1159,
+          "low_alpha_outlier_RGB_repaired": 0,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png"
+    },
+    {
+      "asset_id": "NYX-00-H5",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/masters/NYX-00_h5.png",
+      "source_sha256": "8dfb4ce913f59edd2ba5051b0fd97257cad4a1f4f67fdb4b2ec5c894c0168749",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/NYX-00-H5.png",
+      "sha256": "6c235283255c30764aad3f0fa164873a12af7d6abdccd4c40f9eeba152a47b7d",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          135,
+          0,
+          926,
+          1448
+        ],
+        "uniform_size": [
+          322,
+          590
+        ],
+        "position": [
+          95,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 4473,
+          "low_alpha_outlier_RGB_repaired": 8539,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/NYX-00-H5.png"
+    },
+    {
+      "asset_id": "NYX-01-FP2",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/nyx/NYX-01_fp2.png",
+      "source_sha256": "d4ab7f01dfd08241a6fa5eceee252b95965847be4903dba1d7b1508e5a16c1ef",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/NYX-01-FP2.png",
+      "sha256": "a1417bdd4d76124027df84059de770e7fb7b0a53fe521c39e6611feb01752bd1",
+      "frame": [
+        512,
+        640
+      ],
+      "registration": {
+        "crop": [
+          138,
+          5,
+          914,
+          1447
+        ],
+        "uniform_size": [
+          318,
+          590
+        ],
+        "position": [
+          97,
+          20
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 1603,
+          "low_alpha_outlier_RGB_repaired": 8428,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [
+        "Proposed ground(256,610); current Home centres a118px aspect-fit box, so final app grounding/optical scale must be reviewed.",
+        "Approved FP2 story pose remains distinct from newly approved H5 master. Forehead motif consistency is an owner decision; FP3 has not been promoted."
+      ],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/NYX-01-FP2.png"
+    },
+    {
+      "asset_id": "WISP-02-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/wisp/WISP-02_v1.png",
+      "source_sha256": "2b9fb3d9f81ccdb3c99ef3faca51a26bc1f470a97f8eb43baa6e550aa85c2386",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/WISP-02-v1.png",
+      "sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d",
+      "frame": [
+        1280,
+        801
+      ],
+      "registration": {
+        "frame": [
+          1280,
+          801
+        ],
+        "uniform_scale": 0.807061790668348,
+        "canvas_note": "Native aspect retained within integer pixel rounding; do not stretch source to a generic tale frame."
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/WISP-02-v1.png"
+    },
+    {
+      "asset_id": "SELENE-04-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/selene/SELENE-04_v1.png",
+      "source_sha256": "69dac90c9b243360ee9baa7daeabb0d18b6996c580e1a3ab0d121a9661cd881a",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/SELENE-04-v1.png",
+      "sha256": "26092676253b9bf9504c4bca77edb1011757607e2738c9d8bbbc73c5fa5ae689",
+      "frame": [
+        1280,
+        801
+      ],
+      "registration": {
+        "frame": [
+          1280,
+          801
+        ],
+        "uniform_scale": 0.807061790668348,
+        "canvas_note": "Native aspect retained within integer pixel rounding; do not stretch source to a generic tale frame."
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/SELENE-04-v1.png"
+    },
+    {
+      "asset_id": "CINDER-02-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/cinder/CINDER-02_v1.png",
+      "source_sha256": "fd2093ca8e0529b8fd4e4c9b8fb666c5cc8a2cdb8995881505af051ccd383899",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+      "sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+      "frame": [
+        1280,
+        801
+      ],
+      "registration": {
+        "frame": [
+          1280,
+          801
+        ],
+        "uniform_scale": 0.807061790668348,
+        "canvas_note": "Native aspect retained within integer pixel rounding; do not stretch source to a generic tale frame."
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png"
+    },
+    {
+      "asset_id": "NYX-02-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/nyx/NYX-02_v1.png",
+      "source_sha256": "8c8d40eadb9830efafff251e745497c12a73dc403e1553ec24834d61e09c732d",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/NYX-02-v1.png",
+      "sha256": "41ceffe61e0c556065cce37c9ba8f4e95615986bc13044e727fe45524516e7c4",
+      "frame": [
+        1280,
+        801
+      ],
+      "registration": {
+        "frame": [
+          1280,
+          801
+        ],
+        "uniform_scale": 0.807061790668348,
+        "canvas_note": "Native aspect retained within integer pixel rounding; do not stretch source to a generic tale frame."
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/NYX-02-v1.png"
+    },
+    {
+      "asset_id": "WISP-03-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/wisp/WISP-03_v1.png",
+      "source_sha256": "2b2cc81564daf57d15cc9d3faaddd34fca56e2c5103e068c9330ff2dac154770",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/WISP-03-v1.png",
+      "sha256": "61d5d0024607471a8a1397ebee701d636f23a33afb1219cf2107565e1fd12964",
+      "frame": [
+        256,
+        384
+      ],
+      "registration": {
+        "crop": [
+          201,
+          22,
+          872,
+          1408
+        ],
+        "uniform_size": [
+          165,
+          340
+        ],
+        "position": [
+          45,
+          22
+        ],
+        "frame": [
+          256,
+          384
+        ],
+        "foot": null,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 8840,
+          "low_alpha_outlier_RGB_repaired": 3334,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/WISP-03-v1.png"
+    },
+    {
+      "asset_id": "SELENE-05-v2",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/selene/SELENE-05_v2.png",
+      "source_sha256": "4933ae2d36b9bab2623226239db225b61129f49b3c7076f3d9c38fca35eb5027",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/SELENE-05-v2.png",
+      "sha256": "cfce6ac3e863e7a5ddef9490e4727b8986e222d514d230e6d4b0245f4f7114fb",
+      "frame": [
+        320,
+        240
+      ],
+      "registration": {
+        "crop": [
+          539,
+          63,
+          1227,
+          624
+        ],
+        "uniform_size": [
+          245,
+          200
+        ],
+        "position": [
+          37,
+          20
+        ],
+        "frame": [
+          320,
+          240
+        ],
+        "foot": null,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 585,
+          "low_alpha_outlier_RGB_repaired": 2980,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/SELENE-05-v2.png"
+    },
+    {
+      "asset_id": "CINDER-03-v1",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/cinder/CINDER-03_v1.png",
+      "source_sha256": "ada9040a5a09ef5e9bb4ad2f693c24e8488cc24efd347cb83e3669829cd1733b",
+      "source_approval": "approved-source",
+      "technical_status": "prepared-review-candidate",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/CINDER-03-v1.png",
+      "sha256": "fcbbe776221b8e0ab2145cf9cf5a9187b71399d7ff58a1c772e9414debff7e12",
+      "frame": [
+        512,
+        384
+      ],
+      "registration": {
+        "crop": [
+          43,
+          56,
+          1492,
+          967
+        ],
+        "uniform_size": [
+          450,
+          283
+        ],
+        "position": [
+          31,
+          50
+        ],
+        "frame": [
+          512,
+          384
+        ],
+        "foot": null,
+        "cleanup": {
+          "negligible_detached_alpha_removed": 922,
+          "low_alpha_outlier_RGB_repaired": 0,
+          "rule": "Only alpha<=4 farther than8px from alpha>=32 removed; glow removal additionally requires extreme red/yellow chroma. Alpha1..23 RGB outliers within8px repaired from nearest reliable pigment. No erosion, no global hard-alpha threshold."
+        }
+      },
+      "limitations": [],
+      "application_integration": "not integrated",
+      "application_destination": "proposed res://assets/art-prepared/familiar-phase-ii-v1/CINDER-03-v1.png"
+    }
+  ],
+  "source_policy": "Pinned approved sources only. No FP3, garden mature outcomes, archive/reference or previous prepared Hex/Velvet bytes re-exported. Stable supplied version identifiers retained in source_path; filenames are technical destinations, not new saved gameplay IDs."
+}

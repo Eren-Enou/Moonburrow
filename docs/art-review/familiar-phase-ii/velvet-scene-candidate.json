@@ -1,0 +1,229 @@
+{
+  "id": "velvet_mask",
+  "name": "Velvet's worktable",
+  "status": "placeholder art: assets/tales/placeholder/velvet_mask/README.md; words from docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md",
+  "base": [
+    {
+      "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-05-framed-v2.png",
+      "order": 0
+    },
+    {
+      "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-04-table-shadow-v2.png",
+      "order": 3
+    },
+    {
+      "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-04-table-layer-v2.png",
+      "order": 5
+    }
+  ],
+  "occasional": {
+    "changed_mind": "“Oh, you've changed your mind. Good. That's what all these things are here for.”",
+    "later": [
+      {
+        "after": 4,
+        "line": "“I do enjoy watching something take shape that didn't exist a moment ago.”"
+      },
+      {
+        "after": 9,
+        "line": "“The first thing I made today looked entirely different. I couldn't tell you where that idea went.”"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "silhouette",
+      "name": "Mask",
+      "colors_name": "Fabric colour",
+      "color_reaction": "“Quite a different feeling now, isn't it?”",
+      "options": [
+        {
+          "id": "moth",
+          "name": "Moth",
+          "word": "moth",
+          "reaction": "“Those lovely sweeping edges. There's something rather delightful about their movement.”",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-shadow-v2.png",
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-fabric-v2.png",
+              "order": 20,
+              "tint": true
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-trim-v2.png",
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "rose",
+          "name": "Rose",
+          "word": "rose",
+          "reaction": "“Wonderful. We could make that beautifully understated or entirely excessive. Both excellent prospects.”",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-shadow-v2.png",
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-fabric-v2.png",
+              "order": 20,
+              "tint": true
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-trim-v2.png",
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "crescent",
+          "name": "Crescent",
+          "word": "crescent",
+          "reaction": "“A little moonlight. We are certainly not lacking inspiration for that.”",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-shadow-v2.png",
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-fabric-v2.png",
+              "order": 20,
+              "tint": true
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-trim-v2.png",
+              "order": 30
+            }
+          ]
+        }
+      ],
+      "colors": [
+        {
+          "id": "mulberry",
+          "name": "Mulberry",
+          "rgba": [
+            0.5,
+            0.2,
+            0.38,
+            1
+          ]
+        },
+        {
+          "id": "dusty_rose",
+          "name": "Dusty rose",
+          "rgba": [
+            0.83,
+            0.6,
+            0.63,
+            1
+          ]
+        },
+        {
+          "id": "midnight_blue",
+          "name": "Midnight blue",
+          "rgba": [
+            0.2,
+            0.24,
+            0.45,
+            1
+          ]
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rgba": [
+            0.6,
+            0.68,
+            0.55,
+            1
+          ]
+        },
+        {
+          "id": "ivory",
+          "name": "Ivory",
+          "rgba": [
+            0.96,
+            0.93,
+            0.85,
+            1
+          ]
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "rgba": [
+            0.27,
+            0.27,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ornament",
+      "name": "Finishing ornament",
+      "default": "none",
+      "options": [
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "word": "finished with a pearl",
+          "reaction": "“Such a little detail. And yet it changes the whole thing.”",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07A-shadow-v2.png",
+              "order": 39
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07A-registered-v2.png",
+              "order": 40
+            }
+          ]
+        },
+        {
+          "id": "amethyst",
+          "name": "Amethyst crystal",
+          "word": "finished with an amethyst crystal",
+          "reaction": "“Such a little detail. And yet it changes the whole thing.”",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07B-shadow-v2.png",
+              "order": 39
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07B-registered-v2.png",
+              "order": 40
+            }
+          ]
+        },
+        {
+          "id": "rose",
+          "name": "Decorative rose",
+          "word": "finished with a decorative rose",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07C-shadow-v2.png",
+              "order": 39
+            },
+            {
+              "art": "res://assets/art-prepared/familiar-phase-ii-v1/VELVET-07C-registered-v2.png",
+              "order": 40
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "name": "No ornament",
+          "word": "with no ornament",
+          "reaction": "“Sometimes the shape says quite enough.”",
+          "layers": [],
+          "bare": true
+        }
+      ]
+    }
+  ]
+}

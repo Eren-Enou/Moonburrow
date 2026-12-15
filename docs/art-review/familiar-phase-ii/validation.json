@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": 3469,
+  "historical_images_preserved": 2991,
+  "new_prepared_textures": 42,
+  "velvet_current_contract_cases": 72,
+  "other_technical_proofs": 13,
+  "notebook_safe_contrast_first_percentile": 8.767272301796112,
+  "notebook_safe_contrast_minimum": 7.397108296793099,
+  "scope": "Source/alpha/layout/mask/registration/import/current-domain CPU evidence. Candidate artistic decisions, actual UI wrapping, GPU/Android acceptance and gameplay implementation remain separate."
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-15",
+  "artwork_baseline": "b55636efcace349ba7e462592da216f72e209742",
+  "application": "b6e9f0ca8b7d36a8e4ed44e717273eb26df2c180",
+  "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+  "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+  "source_branch": "technical/codex-phase-ii",
+  "game_artwork_branch": "art/technical-preparation-phase-ii",
+  "source_policy": "Source originals remain in central repository; preserve pinned paths/hashes, reuse existing local preserved bytes; do not recopy history."
+}

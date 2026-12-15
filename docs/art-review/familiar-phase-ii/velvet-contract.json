@@ -1,0 +1,745 @@
+{
+  "scene_id": "velvet_mask",
+  "frame": [
+    1280,
+    800
+  ],
+  "native_source_frame": [
+    1672,
+    941
+  ],
+  "base_fit": "Unchanged1280x720 prepared painting, offset0,40 on opaque plum matte. No crop or stretch. Forty-pixel framing bands require review.",
+  "mask_position": [
+    320,
+    280
+  ],
+  "ornament_position": [
+    576,
+    368
+  ],
+  "ornament_local_frame": [
+    128,
+    128
+  ],
+  "ornament_anchor": [
+    640,
+    432
+  ],
+  "bridge_source_mask_point": [
+    320,
+    160
+  ],
+  "placeholder_anchor": [
+    640,
+    320
+  ],
+  "anchor_note": "Measured shared bridge, not the earlier too-low496px point. Art-aligned alternative to placeholder position, baked full-frame into all layers; owner review required, not a silent contract rewrite.",
+  "layers": {
+    "background": 0,
+    "invitation_shadow": 3,
+    "invitation": 5,
+    "mask_shadow": 10,
+    "fabric_tinted": 20,
+    "trim_untinted": 30,
+    "ornament_shadow": 39,
+    "ornament": 40
+  },
+  "colors": {
+    "mulberry": [
+      0.5,
+      0.2,
+      0.38,
+      1
+    ],
+    "dusty_rose": [
+      0.83,
+      0.6,
+      0.63,
+      1
+    ],
+    "midnight_blue": [
+      0.2,
+      0.24,
+      0.45,
+      1
+    ],
+    "sage": [
+      0.6,
+      0.68,
+      0.55,
+      1
+    ],
+    "ivory": [
+      0.96,
+      0.93,
+      0.85,
+      1
+    ],
+    "charcoal": [
+      0.27,
+      0.27,
+      0.3,
+      1
+    ]
+  },
+  "tint": "Existing app RGB multiply on exactly grayscale fabric, trim untouched. No shader/new IDs/extra options.",
+  "source_reuse": "All pixels derived from the completed Phase I prepared package; all original/prepared historical files unchanged.",
+  "refinements": [
+    "Runtime-contract fabric/trim separation is justified by the newly implemented scene.",
+    "Independent small neutral ornament shadow improves dusty-rose/silk-rose edge definition without recoloring embroidery or adding an outline.",
+    "All three ornaments are uniformly reduced to80percent of prior normalized size; amethyst remains taller. Shared point measured in opaque material across all three masks.",
+    "Invitation sits beside the finished mask as the current story requires; this is an additive composition candidate, not a changed source painting."
+  ],
+  "review_status": "technical candidate; framing and additive invitation composition require review",
+  "rendered": 72,
+  "records": [
+    {
+      "id": "moth__mulberry__none",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet72/moth__mulberry__none.jpg",
+      "raw_RGBA_sha256": "a1a8b6d8227e75665ca77f1060131334bf38ea8f4469c850c714ef18e485e358",
+      "sha256": "ddf12121cbd006f0bcca2a1a0c4e8bb374c70990a1ccef9139e7f9243516c1e2"
+    },
+    {
+      "id": "moth__mulberry__pearl",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "path": "velvet72/moth__mulberry__pearl.jpg",
+      "raw_RGBA_sha256": "fbddcec01beb14de0fcfd964e1ef304a73f94f8e40e8ad3fbadf2b9eb89e5d0c",
+      "sha256": "f5552ee1dd771b27f7641dca6a59cca8b11778f97eba1868308bb79b85ce3546"
+    },
+    {
+      "id": "moth__mulberry__amethyst",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__mulberry__amethyst.jpg",
+      "raw_RGBA_sha256": "ab3d8367663f96382bfd6ff63e6ca9dbde5fee4cc935f62ab35b2a9d0280af55",
+      "sha256": "afd374745fa3eb373de125ebe1fe49415543c738e1b8c17948b52c8677da19c4"
+    },
+    {
+      "id": "moth__mulberry__rose",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "rose",
+      "path": "velvet72/moth__mulberry__rose.jpg",
+      "raw_RGBA_sha256": "8115dd184892d6979545b4b84eed038f752738656fc768888ddc7886cbee043e",
+      "sha256": "ebf96d953793a4d7cfd2739eaef72faf374b308f4678d7548d1fddf4985eaa61"
+    },
+    {
+      "id": "moth__dusty_rose__none",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet72/moth__dusty_rose__none.jpg",
+      "raw_RGBA_sha256": "8aaa6e6c63d45cfd0a66fb400b768df965173dc74480cbccdee459abb3951ba2",
+      "sha256": "d4d79063a2c924938c3cdc417086b0818c5bdcc81be727346fd98f678c27fda8"
+    },
+    {
+      "id": "moth__dusty_rose__pearl",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "path": "velvet72/moth__dusty_rose__pearl.jpg",
+      "raw_RGBA_sha256": "94e9c1af02259518983f52aa8dcf8daf928c70d18d1149ff4fd2e811bf178bae",
+      "sha256": "b8c880108c1649071901494f17b316b5b33a10f235ac25dd3379f46fed5a763a"
+    },
+    {
+      "id": "moth__dusty_rose__amethyst",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__dusty_rose__amethyst.jpg",
+      "raw_RGBA_sha256": "06422cf4353ca2b2aa0c36ba9dce1d12cbc0f81edf2513d55b1f8196514fce8f",
+      "sha256": "0c3d9442926361f5777ed7c1a7321863d67717f44e5200b62458eb0092e805d8"
+    },
+    {
+      "id": "moth__dusty_rose__rose",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "path": "velvet72/moth__dusty_rose__rose.jpg",
+      "raw_RGBA_sha256": "734148df152111cd2eee8e78b507e72be8bf085c29253ad9f861f975cd10818f",
+      "sha256": "053314fbd8121cb4314c6c79152ccae6f59f47f2ee276acb86410666e7ee80d5"
+    },
+    {
+      "id": "moth__midnight_blue__none",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet72/moth__midnight_blue__none.jpg",
+      "raw_RGBA_sha256": "61290e6e3c0d4e019d846b2e870966961ae3d776f6d103057e74a403c6f20a24",
+      "sha256": "c9bcd3ec3a76d9c0d28032f4a3f2e410c19e828e43126480748c7aa416e14786"
+    },
+    {
+      "id": "moth__midnight_blue__pearl",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "path": "velvet72/moth__midnight_blue__pearl.jpg",
+      "raw_RGBA_sha256": "20ead2acc1cb986ec963cf11a865c4c6446fedc72e1afa70a0e209a3f22f43de",
+      "sha256": "99786b112b47774aa3bc01f0ba2acba1ea4043c07edac24eb924da74be76a8d6"
+    },
+    {
+      "id": "moth__midnight_blue__amethyst",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__midnight_blue__amethyst.jpg",
+      "raw_RGBA_sha256": "1243c68da0505a6116fcf293131d19c354841bfd12ddfbaba8851e209372c81b",
+      "sha256": "9ce8e175258ded680eb803c673724999612453bd4c8ed1a6974991fde267bc2b"
+    },
+    {
+      "id": "moth__midnight_blue__rose",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "path": "velvet72/moth__midnight_blue__rose.jpg",
+      "raw_RGBA_sha256": "31de3cc11d031ec146deefb7f1f851147c82d58b56719cd534107dc56bf3ba50",
+      "sha256": "92e7f38d13c992d88394760becce63d5c9e9b21a3bbb3697fa3f8c44909a478b"
+    },
+    {
+      "id": "moth__sage__none",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet72/moth__sage__none.jpg",
+      "raw_RGBA_sha256": "00e83e21d33be2c243af6b75e47c15ff5a87ac0aa60837732ba08feea7340df1",
+      "sha256": "d1436386a2198a7f2521620e0474984c50898dce74ee9d3ed34f1c1bd0f3b19b"
+    },
+    {
+      "id": "moth__sage__pearl",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "pearl",
+      "path": "velvet72/moth__sage__pearl.jpg",
+      "raw_RGBA_sha256": "620d23a69ca919d77de074d72c2b01aa9a91cd6abab6428aa4c37f5c1ca88a09",
+      "sha256": "aea1ec7a8cd612784376aecbbc9928b0f9ed7d8ddf34338bccc0a648b54fa047"
+    },
+    {
+      "id": "moth__sage__amethyst",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__sage__amethyst.jpg",
+      "raw_RGBA_sha256": "2a4fac5c8ebd4e11f872cb761f71183c8933287f59da13aeb9af7dbeb0ec8b32",
+      "sha256": "16e2ae13144016ad480c181d5115a86f2918ea04c9df903a1881d508a7a68623"
+    },
+    {
+      "id": "moth__sage__rose",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "rose",
+      "path": "velvet72/moth__sage__rose.jpg",
+      "raw_RGBA_sha256": "323e22dd08f3b86d98fcfd3d2f440846b94d970aae4dc408cb622cc084ecb23c",
+      "sha256": "08ecdda42243c86814a8ef511fdd609505e0fe05e9de530954d20c4126be5692"
+    },
+    {
+      "id": "moth__ivory__none",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet72/moth__ivory__none.jpg",
+      "raw_RGBA_sha256": "7fcf18dce1c8a4493cf16a3dc7dde2b2893c7a7652b06e08cc00802d8267c576",
+      "sha256": "a344a3a590e5558715fe4facbba4022b4f2bfa6627947ff924cbc27ea9dc652e"
+    },
+    {
+      "id": "moth__ivory__pearl",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "pearl",
+      "path": "velvet72/moth__ivory__pearl.jpg",
+      "raw_RGBA_sha256": "2bbd67ffc6c5f6566ab4afe55bdec86c4a5ba452a867edeb93ae5bcd805a76cd",
+      "sha256": "e8a0b7494313d15bf37df353b07ce0fcee7b8514a2f36c0bd42fa8a741f28dad"
+    },
+    {
+      "id": "moth__ivory__amethyst",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__ivory__amethyst.jpg",
+      "raw_RGBA_sha256": "4344cf2981654431440686f47e66331fc4db798804e33f36d3081540a04de479",
+      "sha256": "84f33efc6dc4e2ada0606db4dbc1d8095fe5ef3096ddcb6eb8a4731b809a918a"
+    },
+    {
+      "id": "moth__ivory__rose",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "rose",
+      "path": "velvet72/moth__ivory__rose.jpg",
+      "raw_RGBA_sha256": "4248a959cbed43d258f2b46a4da07f30cb4a44ee5255666c010633334c8f6979",
+      "sha256": "7b084c09cc9dbea116fe2de063b7f2e9f8f28fe9b93efcc476b967bae1c6ea60"
+    },
+    {
+      "id": "moth__charcoal__none",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet72/moth__charcoal__none.jpg",
+      "raw_RGBA_sha256": "89436f85a5fe0d7621f89d9430b3dd7f6f1c78ba16cf18f5f4833be9619f41fa",
+      "sha256": "33d85ce2843b1da8c58852355c16fd40919c297ca85f80608934ca2ddaaa632d"
+    },
+    {
+      "id": "moth__charcoal__pearl",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "path": "velvet72/moth__charcoal__pearl.jpg",
+      "raw_RGBA_sha256": "a093b031d4f003bd8d95a0bb0843c975b91f01014bea2f5d7a91e670ee7e328c",
+      "sha256": "41e164c6cb260539e870423f6be1393b382d1b4c8a6e4e5bee0c63517bf8cea3"
+    },
+    {
+      "id": "moth__charcoal__amethyst",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "path": "velvet72/moth__charcoal__amethyst.jpg",
+      "raw_RGBA_sha256": "ba56935d6dad0cf9d669d8b3422ef4d233e38bb0eafc9845f2687ad6689c99d6",
+      "sha256": "fb73ceaf3a1b7503935b5a24b60d8fa4fbfce0fe3f130cd5161f9df90cb0579c"
+    },
+    {
+      "id": "moth__charcoal__rose",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "rose",
+      "path": "velvet72/moth__charcoal__rose.jpg",
+      "raw_RGBA_sha256": "5fcc3acf6bc8146f6acd9da087d5a7f7728f1773e0500776522e78bf34a5cf17",
+      "sha256": "80e670bbc5f7b7498683066b1185b5ec9c189140d7bd396c2d0b2b7707d2a736"
+    },
+    {
+      "id": "rose__mulberry__none",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet72/rose__mulberry__none.jpg",
+      "raw_RGBA_sha256": "81adcfc74a33d963d8ea009254405647222de3b542722d7f0bf0d48e021d8a36",
+      "sha256": "ebcacd701010a5d830b93af22b5d4061fd25e81f4def808b2c91035d7afbeae6"
+    },
+    {
+      "id": "rose__mulberry__pearl",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "path": "velvet72/rose__mulberry__pearl.jpg",
+      "raw_RGBA_sha256": "4eda4d7deba74f95dde6bdb9eb52f93a37561329b702bc437495e47fbbbea228",
+      "sha256": "ce7b09a37f1f97050428c669ccac87e9e795645c4f75f80264c4de9d23759126"
+    },
+    {
+      "id": "rose__mulberry__amethyst",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__mulberry__amethyst.jpg",
+      "raw_RGBA_sha256": "b4fd836e7b951572239a5c05028b86514a236e70ab479e748d58ddc6d504e259",
+      "sha256": "d70cf7070c9745f7d0880ae0289459dc2696de6417fcb1763c7f94d765cdfd17"
+    },
+    {
+      "id": "rose__mulberry__rose",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "rose",
+      "path": "velvet72/rose__mulberry__rose.jpg",
+      "raw_RGBA_sha256": "734c4430133d743264808e64fbae3eaf76cfd2388a2ecc1db3643882f54064ff",
+      "sha256": "c582ebcec1a69e3cda27594118b78134aae02267748f6e473051672749572637"
+    },
+    {
+      "id": "rose__dusty_rose__none",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet72/rose__dusty_rose__none.jpg",
+      "raw_RGBA_sha256": "fa7e6e982b053b31b6461fd876a83a8fc6e718b4de2826b032bd614bd630b24c",
+      "sha256": "fa3b1ef52e4107924ff5e7e38ab3648be2e4fd60d5fd16cb28c39b65b4f80d71"
+    },
+    {
+      "id": "rose__dusty_rose__pearl",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "path": "velvet72/rose__dusty_rose__pearl.jpg",
+      "raw_RGBA_sha256": "a7afd7f49fe44f36bd0ba3bdee8928d9d509edb7e49955392f1fba2ca46cf441",
+      "sha256": "98390a25e42e15cc1f1402c8efde0800b487405a20af117d544356ebc0ce3d69"
+    },
+    {
+      "id": "rose__dusty_rose__amethyst",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__dusty_rose__amethyst.jpg",
+      "raw_RGBA_sha256": "79836f1c3be3c1dce82531e47fc5f1658062c33109c5ad1a8c4f4eaa9948f83e",
+      "sha256": "c66661d603be554250fba1ffdd0847b93ab118abaeb2a644e4c624787edfa1c6"
+    },
+    {
+      "id": "rose__dusty_rose__rose",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "path": "velvet72/rose__dusty_rose__rose.jpg",
+      "raw_RGBA_sha256": "1b0d0b93897eaec3b21361351e0cf728e423c06f852cdc9a23fb0e5ffa3807d1",
+      "sha256": "923d781244369672341f5c44e5c4ddae27467120d4e64e4f95bea3656f6d6101"
+    },
+    {
+      "id": "rose__midnight_blue__none",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet72/rose__midnight_blue__none.jpg",
+      "raw_RGBA_sha256": "dd5a9d2571030ad758e23f8df4412b5aaca60f5622e319944a3a015b971790a0",
+      "sha256": "c5f0e14fcada9b62d5ec2ca9facf028e3f4d41397f8e302fb220b12fd1194def"
+    },
+    {
+      "id": "rose__midnight_blue__pearl",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "path": "velvet72/rose__midnight_blue__pearl.jpg",
+      "raw_RGBA_sha256": "798094b6251ad2a9ba02be224179bfe40254894bfad843363c73e8aa64147852",
+      "sha256": "9acdf3fd8387092ef982159e6befd14a8e2570fa7d20ddd2ef6ec5d4a49934a1"
+    },
+    {
+      "id": "rose__midnight_blue__amethyst",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__midnight_blue__amethyst.jpg",
+      "raw_RGBA_sha256": "4f3e5b6f322abffd140219b78849bc4eae0e65e14df06556f5608d39877723ec",
+      "sha256": "b5f5089e4b266ea01cccc16fbf706244a390b8af4655a354a827b507ceb38956"
+    },
+    {
+      "id": "rose__midnight_blue__rose",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "path": "velvet72/rose__midnight_blue__rose.jpg",
+      "raw_RGBA_sha256": "ca6d860a3eaecce19addfc8a32a807c0879c708ae091c6bbf05a443cb1835c1b",
+      "sha256": "7b66d1822428b5d7b3329c1df42eb4ead719163527ecef3364e17280e1c7d7d6"
+    },
+    {
+      "id": "rose__sage__none",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet72/rose__sage__none.jpg",
+      "raw_RGBA_sha256": "338897cfd32780d1d57abb17c7b381994d209696814e0794820c14a1980fe453",
+      "sha256": "e18598f7eca33ac6415263388d530a9b447d1cfb0a1ac5709adfca44c6e51a06"
+    },
+    {
+      "id": "rose__sage__pearl",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "pearl",
+      "path": "velvet72/rose__sage__pearl.jpg",
+      "raw_RGBA_sha256": "58d61b1cb4253f14564a082cce7034d3a05dafe12c27191edcd94f75efbca494",
+      "sha256": "22f6cf7e7b21fd9ea32ea54e99a9adca85a02027315342dd2bb19c0aea2d0305"
+    },
+    {
+      "id": "rose__sage__amethyst",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__sage__amethyst.jpg",
+      "raw_RGBA_sha256": "0ba40a6be0d4b229153981241d2483daab1e5cd6ce2eb9ccde446b2f275737a0",
+      "sha256": "914b8eec9f85951321ad736d3710e48c1dd247c578215313e6a249b5b44a2200"
+    },
+    {
+      "id": "rose__sage__rose",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "rose",
+      "path": "velvet72/rose__sage__rose.jpg",
+      "raw_RGBA_sha256": "4ca714ff854fc6bbb20991fee051e1e3a3bef1a40164a0117a88804e104803df",
+      "sha256": "830af0917e05922c042fde339dfd4f21782e3405ee05091dd0403a211cb7291d"
+    },
+    {
+      "id": "rose__ivory__none",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet72/rose__ivory__none.jpg",
+      "raw_RGBA_sha256": "fa92795e0e92a203543cc126a90aa6b820bc31cc3375b53564b01995bbf05696",
+      "sha256": "587899291aea9e12b5c2d5baa88ba8e0a28eae8f86be5a6d0452d0c037d8470f"
+    },
+    {
+      "id": "rose__ivory__pearl",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "pearl",
+      "path": "velvet72/rose__ivory__pearl.jpg",
+      "raw_RGBA_sha256": "78b45378e27440656a3f92c79f197f873ad7cd4fcd826da3bfe652fdf7b98f97",
+      "sha256": "bd29402ca98e60736ac525875a2bcea4a74dad59a55722480bbec9922a110907"
+    },
+    {
+      "id": "rose__ivory__amethyst",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__ivory__amethyst.jpg",
+      "raw_RGBA_sha256": "d8ceb91f797258825b98a20a130da5fad1276f1853300f22865987c4b7a23231",
+      "sha256": "7a791dfeda06bb6211d7a1a7c4f3d4e18c257e0bf4067fddb8dbe1d236ecd68e"
+    },
+    {
+      "id": "rose__ivory__rose",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "rose",
+      "path": "velvet72/rose__ivory__rose.jpg",
+      "raw_RGBA_sha256": "56204998fd5029000a0c806087f32a15806eef99ae707296c3d5a0c26906c996",
+      "sha256": "366e872644c8242e378e8c82fb48dbccb10a0540480b2005d25850d9079a7319"
+    },
+    {
+      "id": "rose__charcoal__none",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet72/rose__charcoal__none.jpg",
+      "raw_RGBA_sha256": "95417e1c0f431e9f3a908ce9918e406bc2172b90cc3d6c46f08862ecc2f03145",
+      "sha256": "b6dc5913ee2403f7c151828420aaa43ad96e92ecc8ce41c7fd945351a29f077c"
+    },
+    {
+      "id": "rose__charcoal__pearl",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "path": "velvet72/rose__charcoal__pearl.jpg",
+      "raw_RGBA_sha256": "20209ec3090746f4344e77c056ad5ebddde4f28735d9489edc82dc9ec2122a88",
+      "sha256": "7322ec8bb4589bfe873491965add5970e478477ad64cc6972d76e46f3fefbb96"
+    },
+    {
+      "id": "rose__charcoal__amethyst",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "path": "velvet72/rose__charcoal__amethyst.jpg",
+      "raw_RGBA_sha256": "a54b13b78c6c781577191f15d2e6ce8b37b302c7dc76ed728f7879e3500f08e5",
+      "sha256": "8922b12c255033b2fdc54590c0017d24e485d701f4ea9b8f2fb5b32c92ebb110"
+    },
+    {
+      "id": "rose__charcoal__rose",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "rose",
+      "path": "velvet72/rose__charcoal__rose.jpg",
+      "raw_RGBA_sha256": "a462b563801a241de1b82fd2a2799878c0a4fee1ca72ccc9ba262b2070de86ec",
+      "sha256": "07d86170d6333491695e06c7de9819b917a20ccd7ae0b4302fae93ca37265779"
+    },
+    {
+      "id": "crescent__mulberry__none",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "none",
+      "path": "velvet72/crescent__mulberry__none.jpg",
+      "raw_RGBA_sha256": "a245f0ed501681cc553abab3dfe8d82b38570fa2924e0061196fee7e8087ae94",
+      "sha256": "ba95942fea58a8f350a7a984a39b88a868074d6a92ba785ccf9615c6d88b626e"
+    },
+    {
+      "id": "crescent__mulberry__pearl",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__mulberry__pearl.jpg",
+      "raw_RGBA_sha256": "04243b36a226d1e8a46ce0dcc47b486d925e2d3d6f9a4025527b63c1550bd067",
+      "sha256": "08590c2f3389d55997f0a094eebf2badbf06462598828d71430ce679f9bc72c1"
+    },
+    {
+      "id": "crescent__mulberry__amethyst",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__mulberry__amethyst.jpg",
+      "raw_RGBA_sha256": "561dc701b773dbbc6538e94da68677c8c0ed1350343f0f8faa1592c7ecae8091",
+      "sha256": "1c0a17ee90ba423de0a5f50e2ad4fbe4bc18027608118e52534a78c38155bf8b"
+    },
+    {
+      "id": "crescent__mulberry__rose",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "rose",
+      "path": "velvet72/crescent__mulberry__rose.jpg",
+      "raw_RGBA_sha256": "5e43e46b41d45980ff306d719d4170b20f1b1772b5b2dc5f12f14a4e0c2f7f4d",
+      "sha256": "c0490a2d336aa6b976306b0c2d68dd3d395e9fb2fb1c50918db764e38730751b"
+    },
+    {
+      "id": "crescent__dusty_rose__none",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "path": "velvet72/crescent__dusty_rose__none.jpg",
+      "raw_RGBA_sha256": "c5455e2fd52e19ae1ccc4544dcec359c1027a9285c407aa5d317170a25b63e1c",
+      "sha256": "a4a5935fbface0939e0c54ac46aeb435970e93c787c04b75f12705cb01a70b7b"
+    },
+    {
+      "id": "crescent__dusty_rose__pearl",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__dusty_rose__pearl.jpg",
+      "raw_RGBA_sha256": "7c0a281543a858471139c793981fdcd6aeb0de4d40c3aecd32e1d5c27e0c03c5",
+      "sha256": "a4179451ae0c1f80e14918d7bc907296848e17b301c400c1001227d3efd600db"
+    },
+    {
+      "id": "crescent__dusty_rose__amethyst",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__dusty_rose__amethyst.jpg",
+      "raw_RGBA_sha256": "f5b7e4c33682b89dc79b5f00f1f09699f19a04d83cfb13498f2e4a6363e356ea",
+      "sha256": "e93a281dded5ca21bfea1a6e60cadd6e3563cae37720c523766001f0ee70460b"
+    },
+    {
+      "id": "crescent__dusty_rose__rose",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "path": "velvet72/crescent__dusty_rose__rose.jpg",
+      "raw_RGBA_sha256": "1a94af98f9ccc0f1861c4164a9b50e8092c150c232bd2d99d712c719e9c7b95a",
+      "sha256": "5107d98dd9274833d7f97655019a5b12062a321b43ef552aa2ef9d8e80165e3b"
+    },
+    {
+      "id": "crescent__midnight_blue__none",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "path": "velvet72/crescent__midnight_blue__none.jpg",
+      "raw_RGBA_sha256": "4f396a24b6e3295bfbd9b149c67885cf9fc5f40fb712322b396e220ab0d42d18",
+      "sha256": "1dcce67eae3522dadf4a7abb116059677f9d1c9a770e23be9518577f08a90498"
+    },
+    {
+      "id": "crescent__midnight_blue__pearl",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__midnight_blue__pearl.jpg",
+      "raw_RGBA_sha256": "23ee30732800942fb13af294e7714b700a0b9bfc18b647072de3a963a8b17c9b",
+      "sha256": "2e0ecef75a00913eb6f5b770bcc9d37b3bdcc82d5206fa7b3845eccdb053cc2a"
+    },
+    {
+      "id": "crescent__midnight_blue__amethyst",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__midnight_blue__amethyst.jpg",
+      "raw_RGBA_sha256": "2e4e1b509e409a6aefa780a9377f0de3996e8bedf73443fe64740443dbbad8ad",
+      "sha256": "9f7b7f1814d978b81c9d42f3911f682cbd818d58c8b9725ce2a8c88c8f364449"
+    },
+    {
+      "id": "crescent__midnight_blue__rose",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "path": "velvet72/crescent__midnight_blue__rose.jpg",
+      "raw_RGBA_sha256": "da196a727ecc11593c0d61f2810b145236043a64fc5003d9bc151d5855c45504",
+      "sha256": "56c15402d084d27cb390c6a2bfd9d0f49f1c926e35ac1b5f0da95939b817693a"
+    },
+    {
+      "id": "crescent__sage__none",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "none",
+      "path": "velvet72/crescent__sage__none.jpg",
+      "raw_RGBA_sha256": "c5ce9fcb0648d0464fe6ce8ce8761efe5443000880ac7697781cd7a0e25daa42",
+      "sha256": "5c41387ecf08b8a8cf0938c87a60f215e3170832279f1f163afa2049dc50cda2"
+    },
+    {
+      "id": "crescent__sage__pearl",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__sage__pearl.jpg",
+      "raw_RGBA_sha256": "de87d21d7396e712bafe653e26a73a60dd5b565ad67c4fa8667e68fcece0905f",
+      "sha256": "7bac8e4c150981e02009a9e0604180c66695261df4affaba66e2f29d7d90fa38"
+    },
+    {
+      "id": "crescent__sage__amethyst",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__sage__amethyst.jpg",
+      "raw_RGBA_sha256": "da1ce9eb8a2eb7db264435d8755f7973e6651933312fc15615baa102b56076c3",
+      "sha256": "b2e78107738ff87b4a5b57bfcfbaec5b3dfefbec4c6fd0e425270a0bc63d856d"
+    },
+    {
+      "id": "crescent__sage__rose",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "rose",
+      "path": "velvet72/crescent__sage__rose.jpg",
+      "raw_RGBA_sha256": "6f1149f19811781420e0ea340e17754954f1a9ec3d3a0cdd853b1ed53f222fab",
+      "sha256": "a8a7349a9c4a0145e4ea00e0fe68f91f6cf089b918bb1f5bd662155cf0928b0f"
+    },
+    {
+      "id": "crescent__ivory__none",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "none",
+      "path": "velvet72/crescent__ivory__none.jpg",
+      "raw_RGBA_sha256": "4cb088249b1aa88251404901b6ca4f0a40975830e3cd84c9df02fe4e5fa0fddb",
+      "sha256": "ca5a614a5c39058af397eddb27406461cc03ab4b8823af206d7893a3d3436757"
+    },
+    {
+      "id": "crescent__ivory__pearl",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__ivory__pearl.jpg",
+      "raw_RGBA_sha256": "a604d3bc6359940fde5c1a4084d858faddcef9e026c74145433b8b3d56380578",
+      "sha256": "4ab14a5e268a6b6ca15337422b5bbb7aaa1245c69e3d06b4cf0a9a7c47784059"
+    },
+    {
+      "id": "crescent__ivory__amethyst",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__ivory__amethyst.jpg",
+      "raw_RGBA_sha256": "614a501a146dea818059aca63a34b676433ca60b790b8800ad3d8213b0acdaab",
+      "sha256": "4ef5e302a7a301f8b25c1017218e52eb9c6ebcc7dcb29e40ac52b70f75929add"
+    },
+    {
+      "id": "crescent__ivory__rose",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "rose",
+      "path": "velvet72/crescent__ivory__rose.jpg",
+      "raw_RGBA_sha256": "77426f56fe303d3694c8be7fa61366605b630ed068a0ac47734487bc47ebd8b4",
+      "sha256": "5a5c83350f1c6239575ca5401de32cb7dbb9fb918820ae06ebd523025e74632b"
+    },
+    {
+      "id": "crescent__charcoal__none",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "none",
+      "path": "velvet72/crescent__charcoal__none.jpg",
+      "raw_RGBA_sha256": "a841ea8512ca566e8ade97535dfa71ead726591bf5b376949765a590dc2a0832",
+      "sha256": "8e6ffbaf4dd280a4da77e5aae8e0982d5fb2818380ba0d483ce5618adc0a3656"
+    },
+    {
+      "id": "crescent__charcoal__pearl",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "path": "velvet72/crescent__charcoal__pearl.jpg",
+      "raw_RGBA_sha256": "30d83528959da474114bb73c18866ac8638017385609c5b97a96f5339b244a36",
+      "sha256": "9eb1d9d13488a71a93be1eab2a39313f1682dfbb7c1feedee3163e24973ccb73"
+    },
+    {
+      "id": "crescent__charcoal__amethyst",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "path": "velvet72/crescent__charcoal__amethyst.jpg",
+      "raw_RGBA_sha256": "f6056167da8bb53a52ba495346c4d4d3f9f511b23a4ae4fdab9bb9f13905c4a7",
+      "sha256": "265476503fe41c5ddbce4e6363d46a84ba8d1974c25419bd243f6241f3659749"
+    },
+    {
+      "id": "crescent__charcoal__rose",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "rose",
+      "path": "velvet72/crescent__charcoal__rose.jpg",
+      "raw_RGBA_sha256": "35744008db8a0f412d6bb7e2c922fa911c09d542c43bc1950893eb6ea5b3ef7f",
+      "sha256": "cafbbdecea4b1115579e71b0bdc74c252f262665bd9b2aed7db6389994f56194"
+    }
+  ]
+}

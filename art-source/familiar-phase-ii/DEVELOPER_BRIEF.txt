@@ -1,0 +1,184 @@
+# Moonburrow — Technical Artwork Preparation Phase II
+
+Continue from your completed technical-art checkpoint:
+
+- Branch: `art/cohesion-preparation`
+- Commit: `b55636e`
+
+Your previous technical preparation and validation work is acknowledged. Preserve all completed work and approved source originals.
+
+A centralized artwork repository is now available:
+
+https://github.com/Eren-Enou/moonburrow-art
+
+## Primary objective
+
+Reconcile your existing technical preparation with the newly available centralized artwork collection, resolve outstanding technical blockers, and prepare the remaining familiar artwork for eventual application integration.
+
+Do not restart completed work.
+
+## 1. Repository reconciliation
+
+Inspect the latest artwork repository and compare its contents against your existing source inventory.
+
+Identify:
+
+- Newly available approved artwork.
+- Newly available review candidates.
+- Superseded sources.
+- Duplicate assets.
+- Existing prepared derivatives.
+- Missing technical preparation.
+- Inconsistent approval records.
+
+Respect the distinction between approved artwork and candidates.
+
+Wisp and Nyx have new H5 masters and FP3 supporting illustration candidates. Verify their current approval status before preparing authoritative runtime exports.
+
+Morel's Living Dream Garden is undergoing another artistic refinement pass. Do not finalize its mature growth outcome exports yet.
+
+## 2. Resolve Hex's remaining blockers
+
+Investigate and prepare bounded solutions for:
+
+- HEX-03 exposed hind-paw pads.
+- HEX-17-V2 notebook text-safe layout.
+- Workbench and effect registration.
+- Moon's Echo ribbon edge limitation.
+
+Preserve approved source originals.
+
+Where an artistic decision is required, produce a clearly labeled candidate or request rather than silently changing the source.
+
+Prepare a concrete registration specification for Claude, including the clean workbench's native aspect ratio, placement anchors, frame dimensions and effect origins.
+
+Do not reopen completed Hex preparation unnecessarily.
+
+## 3. Velvet final technical review
+
+Review the existing 72 combinations.
+
+Concentrate on:
+
+- Dusty-rose fabric with silk rose.
+- Ornament scale consistency.
+- Contact shadows.
+- Fabric recoloring.
+- Embroidery preservation.
+- Invitation extraction edges.
+
+Apply only justified technical refinements.
+
+Do not create additional mask designs, ornament designs or color options.
+
+## 4. Prepare newly available familiar artwork
+
+Inspect and prepare the approved sources for:
+
+- Button's supporting character illustrations.
+- Morel's existing character illustrations.
+- Wisp.
+- Selene.
+- Cinder.
+- Nyx.
+
+Reuse existing completed preparation whenever possible.
+
+Develop technical proofs for:
+
+- Wisp's three lantern reflection positions.
+- Selene's gallery portrait placement.
+- Cinder's two quilt placements.
+- Nyx's constellation overlays.
+
+These are technical demonstrations, not authorization to implement new gameplay.
+
+Where revised gameplay specifications are pending, document dependencies and avoid premature production commitments.
+
+## 5. Atelier consolidation
+
+Check the current status of the six remaining replacement paintings:
+
+- celestial_drape
+- mosswild_collar
+- back_prism
+- back_moss
+- ears_elf
+- mouth_fangs
+
+Coordinate against existing development work to avoid duplication.
+
+Preserve:
+
+- All ten personalized hairstyles.
+- Existing dye masks.
+- Established fit corrections.
+- Corrected blush mask.
+- Approved proportions.
+- Existing part identifiers and save compatibility.
+
+Once the six replacements are available and approved, prepare a complete integration candidate rather than another incomplete catalogue fragment.
+
+## 6. Centralized artwork repository workflow
+
+Use `moonburrow-art` as the persistent source-art reference.
+
+Develop an explicit mapping between:
+
+- Approved source artwork.
+- Technical derivatives.
+- Compositing proofs.
+- Candidate runtime exports.
+- Actual application destination paths.
+
+Preserve checksums and provenance.
+
+Do not overwrite approved artwork or promote candidates without owner approval.
+
+Do not copy entire historical collections unnecessarily.
+
+Use a dedicated branch for technical preparation changes. Coordinate with existing writers before modifying shared branches.
+
+## 7. Validation
+
+Continue your established reproducible validation approach.
+
+Validate:
+
+- Genuine alpha transparency.
+- Registration.
+- Canvas consistency.
+- Contact shadows.
+- Material recoloring.
+- Compositing.
+- Godot imports.
+- Source preservation.
+- Deterministic regeneration.
+
+Include mobile-scale previews, but distinguish them from actual Android validation.
+
+## 8. Completion deliverables
+
+Return:
+
+- Updated technical preparation report.
+- Newly prepared artwork.
+- Outstanding artistic decisions.
+- Resolved technical blockers.
+- Remaining implementation dependencies.
+- Updated integration manifest.
+- Claude handoff.
+- Repository branches and commit identifiers.
+- Verification results.
+
+Do not merge the entire preparation branch into the application.
+
+Do not modify live application assets, Android installations, saves or signing material without explicit authorization.
+
+## Priority
+
+Prioritize work that directly contributes to the December 20 feature freeze.
+
+Avoid speculative artwork replacement and unnecessary regeneration.
+
+The objective is to convert our existing artwork collection into a coherent, technically reliable, reviewable integration package while preserving the established artistic direction.

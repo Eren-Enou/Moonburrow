@@ -1,0 +1,347 @@
+{
+  "application_revision": "b6e9f0ca8b7d36a8e4ed44e717273eb26df2c180",
+  "replacement_status": [
+    {
+      "id": "celestial_drape",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    },
+    {
+      "id": "mosswild_collar",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    },
+    {
+      "id": "back_prism",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    },
+    {
+      "id": "back_moss",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    },
+    {
+      "id": "ears_elf",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    },
+    {
+      "id": "mouth_fangs",
+      "still_old_art": true,
+      "matching_central_paths": [],
+      "status": "approved replacement not available; do not duplicate or retire ID"
+    }
+  ],
+  "personal_hairstyles": [
+    "hair_moonwater_waves",
+    "hair_copper_reverie",
+    "hair_rose_tousle",
+    "hair_velvet_sweep",
+    "hair_hearth_layers",
+    "hair_carnival_buns",
+    "hair_dreamtide_half_up",
+    "hair_wildflower_shag",
+    "hair_ribbon_waves",
+    "hair_astral_cascade"
+  ],
+  "dye_mask_paths": [
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_streaks.png"
+  ],
+  "fits": [
+    {
+      "id": "rear_curls",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/hair/rear_curls_piece0.png",
+          "order": 10,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp",
+          "dye_masks": {
+            "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
+            "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
+            "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png"
+          },
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/hair/rear_curls_piece1.png",
+          "order": 100,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp",
+          "dye_masks": {
+            "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
+            "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
+            "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png"
+          },
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/rear_curls_contact.png",
+          "order": 98,
+          "channel": "",
+          "hair_pattern": false,
+          "fit": [
+            -54.34,
+            -16.4,
+            624.64,
+            691.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front_parted",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_paint.png",
+          "order": 99.5,
+          "channel": "hair_primary",
+          "hair_pattern": true,
+          "tint": "ramp",
+          "dye_masks": {
+            "split": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_split.png",
+            "streaks": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_streaks.png",
+            "gradient": "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_gradient.png"
+          },
+          "fit": [
+            -30.72,
+            -85.0,
+            573.44,
+            800.0
+          ]
+        },
+        {
+          "art": "res://assets/keepers/pilot-v3/production-v1/hair/front_parted_contact.png",
+          "order": 98.1,
+          "channel": "",
+          "hair_pattern": false,
+          "fit": [
+            -30.72,
+            -85.0,
+            573.44,
+            800.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_soft_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp",
+          "fit": [
+            0,
+            91.34,
+            512,
+            396.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_soft_high",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_soft_color.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp",
+          "fit": [
+            0,
+            -65.75,
+            512,
+            800.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_bold_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp",
+          "fit": [
+            0,
+            109.35,
+            512,
+            352.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_bold_full",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_bold_color.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp",
+          "fit": [
+            -10.24,
+            -72.9,
+            532.48,
+            832.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows_playful_fine",
+      "layers": [
+        {
+          "art": "res://assets/keepers/pilot-v3/b3f/brows/brows_playful_color.png",
+          "order": 75,
+          "channel": "hair_primary",
+          "hair_pattern": false,
+          "tint": "ramp",
+          "fit": [
+            0,
+            85.05,
+            512,
+            416.0
+          ]
+        }
+      ]
+    }
+  ],
+  "proportions": {
+    "sizes": [
+      {
+        "id": "current",
+        "name": "Delicate"
+      },
+      {
+        "id": "balanced",
+        "name": "Balanced"
+      },
+      {
+        "id": "larger",
+        "name": "Larger"
+      }
+    ],
+    "families": [
+      {
+        "current": "eyes_almond",
+        "balanced": "eyes_almond_taller_exp",
+        "larger": "eyes_almond_larger_exp"
+      },
+      {
+        "current": "eyes_round",
+        "balanced": "eyes_round_taller_exp"
+      },
+      {
+        "current": "eyes_dreamy",
+        "balanced": "eyes_dreamy_taller_exp"
+      },
+      {
+        "current": "nose_soft",
+        "balanced": "nose_soft_defined_exp"
+      },
+      {
+        "current": "nose_broad_b3",
+        "balanced": "nose_broad_b3_defined_exp"
+      },
+      {
+        "current": "mouth_smile",
+        "balanced": "mouth_smile_fuller_exp"
+      },
+      {
+        "current": "mouth_calm",
+        "balanced": "mouth_calm_fuller_exp"
+      }
+    ]
+  },
+  "retired": [
+    "front_swept",
+    "front_short",
+    "fringe_wisps",
+    "fringe_curl",
+    "star_marks",
+    "crescent_piercing",
+    "nose_angular"
+  ],
+  "corrected_blush": {
+    "path": "assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png",
+    "sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+    "preserved": true,
+    "application_activated": false
+  },
+  "catalogue_unchanged_since_phase_i": true,
+  "decision": "No new incomplete fragment. Assemble a full candidate only after all six source paintings are available and approved. Preserve current IDs, ten personal styles, masks, fits, blush, proportions and retirements."
+}

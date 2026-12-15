@@ -1,0 +1,335 @@
+{
+  "records": [
+    {
+      "id": "WISP-reflection-left",
+      "path": "proofs/WISP-reflection-left.png",
+      "kind": "reflection registration",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "4285c8d6f4a21e86711c9de6e98cbffe4e9d9e360176b944fc9a4358072f7b84",
+      "details": {
+        "lantern_foot": [
+          330,
+          460
+        ],
+        "reflection_origin": [
+          275,
+          460
+        ],
+        "opacity": 0.3,
+        "source": "approved/wisp/WISP-03_v1.png",
+        "note": "One source-derived reflection reused at three proposed water positions; no new gameplay position IDs."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "WISP-reflection-centre",
+      "path": "proofs/WISP-reflection-centre.png",
+      "kind": "reflection registration",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "f84de21c23581e90d3692d7cac463263a6cc36bf1c3511ddfec071431b63b227",
+      "details": {
+        "lantern_foot": [
+          640,
+          460
+        ],
+        "reflection_origin": [
+          585,
+          460
+        ],
+        "opacity": 0.3,
+        "source": "approved/wisp/WISP-03_v1.png",
+        "note": "One source-derived reflection reused at three proposed water positions; no new gameplay position IDs."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "WISP-reflection-right",
+      "path": "proofs/WISP-reflection-right.png",
+      "kind": "reflection registration",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "f0a9e04d5a4519bacc11595d92fd920c95d72986ff4ae29bdcbe4b4824bf527e",
+      "details": {
+        "lantern_foot": [
+          950,
+          460
+        ],
+        "reflection_origin": [
+          895,
+          460
+        ],
+        "opacity": 0.3,
+        "source": "approved/wisp/WISP-03_v1.png",
+        "note": "One source-derived reflection reused at three proposed water positions; no new gameplay position IDs."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "SELENE-gallery-left_only",
+      "path": "proofs/SELENE-gallery-left_only.png",
+      "kind": "portrait clipping",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "6b2eb2441fc6c8c3761710436089a7a6a483ecda03ee4926c1cb6cb0d613e83a",
+      "details": {
+        "window_centres": [
+          445,
+          914
+        ],
+        "window_interior": "half-ellipse top centered(c,250),rx187,ry142; bottom597",
+        "gold_frame_outside_masks_exact": true,
+        "portrait_source_sha256": "e49a3844692b865685ef1430b132f15aff43f7cc2768a671fa61aa8dc12341f4",
+        "note": "Synthetic rendered Keeper samples; existing gold frame is not overwritten. Not a new saved gallery system."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "SELENE-gallery-two_portraits",
+      "path": "proofs/SELENE-gallery-two_portraits.png",
+      "kind": "portrait clipping",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "088e8e62e544ec8729d93ab9b3a398794c871311469909e36ac7df6a81e605c5",
+      "details": {
+        "window_centres": [
+          445,
+          914
+        ],
+        "window_interior": "half-ellipse top centered(c,250),rx187,ry142; bottom597",
+        "gold_frame_outside_masks_exact": true,
+        "portrait_source_sha256": "e49a3844692b865685ef1430b132f15aff43f7cc2768a671fa61aa8dc12341f4",
+        "note": "Synthetic rendered Keeper samples; existing gold frame is not overwritten. Not a new saved gallery system."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "SELENE-gallery-swapped",
+      "path": "proofs/SELENE-gallery-swapped.png",
+      "kind": "portrait clipping",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "96739bd54c8c2f166bc8addd419dc54f3ee73a793be51e082f88706824f16d78",
+      "details": {
+        "window_centres": [
+          445,
+          914
+        ],
+        "window_interior": "half-ellipse top centered(c,250),rx187,ry142; bottom597",
+        "gold_frame_outside_masks_exact": true,
+        "portrait_source_sha256": "e49a3844692b865685ef1430b132f15aff43f7cc2768a671fa61aa8dc12341f4",
+        "note": "Synthetic rendered Keeper samples; existing gold frame is not overwritten. Not a new saved gallery system."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "CINDER-quilt-left",
+      "path": "proofs/CINDER-quilt-left.png",
+      "kind": "quilt registration",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "b39037b19a79909d31a4a6fe3b1baa521181d16776b74abcd87ed0c0075f7b44",
+      "details": {
+        "quilt_foot": [
+          435,
+          545
+        ],
+        "top_left": [
+          289,
+          325
+        ],
+        "shadow": "independent neutral20percent,5px down",
+        "note": "Two proposed bench placements only. Narrative placement choice remains pending; no new furniture IDs."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "CINDER-quilt-right",
+      "path": "proofs/CINDER-quilt-right.png",
+      "kind": "quilt registration",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "7e81551374eda99b4c0d07ba46722f217ffd0d22a25ad7334551909c542b4300",
+      "details": {
+        "quilt_foot": [
+          930,
+          545
+        ],
+        "top_left": [
+          784,
+          325
+        ],
+        "shadow": "independent neutral20percent,5px down",
+        "note": "Two proposed bench placements only. Narrative placement choice remains pending; no new furniture IDs."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "NYX-constellation-layout-a",
+      "path": "proofs/NYX-constellation-layout-a.png",
+      "kind": "diagnostic overlay, not artwork",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "5e92852441bc27e0f493611ed812413bc3007e432d317f7bd9d79ba87a8decb5",
+      "details": {
+        "points": [
+          [
+            190,
+            175
+          ],
+          [
+            345,
+            126
+          ],
+          [
+            470,
+            222
+          ],
+          [
+            660,
+            146
+          ],
+          [
+            820,
+            233
+          ]
+        ],
+        "alpha_independent": true,
+        "runtime_eligible": false,
+        "note": "No approved constellation painting was found. Code-native diagnostic marks are layout diagrams only; do not ship or treat as approved narrative constellations. NYX-03 remains reference-only."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "NYX-constellation-layout-b",
+      "path": "proofs/NYX-constellation-layout-b.png",
+      "kind": "diagnostic overlay, not artwork",
+      "frame": [
+        1280,
+        801
+      ],
+      "sha256": "fe2740855cf7d4a0e02d6db30f1273bdcc6943c78889074f212771728562e577",
+      "details": {
+        "points": [
+          [
+            220,
+            290
+          ],
+          [
+            365,
+            192
+          ],
+          [
+            520,
+            120
+          ],
+          [
+            610,
+            264
+          ],
+          [
+            770,
+            178
+          ],
+          [
+            925,
+            285
+          ]
+        ],
+        "alpha_independent": true,
+        "runtime_eligible": false,
+        "note": "No approved constellation painting was found. Code-native diagnostic marks are layout diagrams only; do not ship or treat as approved narrative constellations. NYX-03 remains reference-only."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "HEX-notebook-text-proof-1",
+      "path": "proofs/HEX-notebook-text-proof-1.png",
+      "kind": "measured layout diagnostic",
+      "frame": [
+        1280,
+        1600
+      ],
+      "sha256": "42416d7a33b7ac1df3ccb078a57a4555100ca14489ddf8115c21d3652859af17",
+      "details": {
+        "safe_rect": [
+          165,
+          104,
+          1173,
+          1450
+        ],
+        "name_length": 17,
+        "name_lines": 1,
+        "last_text_y": 1004,
+        "note": "Source-derived reflow candidate; exact UI font sizing/wrapping and device layout remain application validation."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "HEX-notebook-text-proof-2",
+      "path": "proofs/HEX-notebook-text-proof-2.png",
+      "kind": "measured layout diagnostic",
+      "frame": [
+        1280,
+        1600
+      ],
+      "sha256": "62458269db794fdaf1297dc9999d59dece3543a6a1ca3995fcf18c02bb7c25fd",
+      "details": {
+        "safe_rect": [
+          165,
+          104,
+          1173,
+          1450
+        ],
+        "name_length": 40,
+        "name_lines": 2,
+        "last_text_y": 1062,
+        "note": "Source-derived reflow candidate; exact UI font sizing/wrapping and device layout remain application validation."
+      },
+      "status": "technical demonstration; not application integration"
+    },
+    {
+      "id": "HEX-notebook-text-proof-3",
+      "path": "proofs/HEX-notebook-text-proof-3.png",
+      "kind": "measured layout diagnostic",
+      "frame": [
+        1280,
+        1600
+      ],
+      "sha256": "be1e02e059680386bf037e8037694b7d968ccd730a7034fb66fb4f34ae61bfaa",
+      "details": {
+        "safe_rect": [
+          165,
+          104,
+          1173,
+          1450
+        ],
+        "name_length": 19,
+        "name_lines": 1,
+        "last_text_y": 1004,
+        "note": "Source-derived reflow candidate; exact UI font sizing/wrapping and device layout remain application validation."
+      },
+      "status": "technical demonstration; not application integration"
+    }
+  ],
+  "runtime_policy": "Proof textures under art-source are excluded from runtime exports; proposed coordinates require story/layout agreement. No mature garden result, FP3 promotion, new gameplay or personal player data."
+}

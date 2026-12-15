@@ -1,0 +1,549 @@
+{
+  "passed": true,
+  "engine": "Godot4.5.2 standard headless",
+  "textures": [
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-01.png",
+      "sha256": "35e417d18607cb074d3e225eeb7ea3367775e80016c4a7bc33b25d0e778abdd5",
+      "import_sha256": "98e1c06c459ec2a4e613d1e2d66f0c884c5fb886576f74a3265d3a92c8591403",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-02-V2.png",
+      "sha256": "b803fb772ac6ee579b9c5600a104621bd3a2daf2fdeefd47dcc2ccc3cee145b8",
+      "import_sha256": "37224ada5c8991608258af518e2657d4e39fcc43eb731268cfa9f0a83bd17541",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-03.png",
+      "sha256": "9578513a271f5046c345fa88be7ad7205cc59209e27441c5c2fe63494f24a092",
+      "import_sha256": "cb510c6c5a17cd36601d4697ff22968d568fb4aef2b88246f7bf7a9b7d72a758",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png",
+      "sha256": "fc6845b798ed60d27d492c154c724dc21c80b993020893925974f7eb0500ed92",
+      "import_sha256": "2680096dfaab90a08580e7a87e4a33301d369dc7bd940d0a2646468889b2a7b7",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png",
+      "sha256": "4ff5669dd3d826c52880560e0c4f389f6efe19e59ed2889250adbb503b8af6fc",
+      "import_sha256": "121bc1feeeef0f600f2a03211a24ad791609d2c412dbe5e2661fde4b5d4a636c",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+      "sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+      "import_sha256": "3c1a6a8a8f5d8a53dfe52eb62cda60c54f2cb9adaab8a2bac0c542b250c82aa4",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/CINDER-03-v1.png",
+      "sha256": "fcbbe776221b8e0ab2145cf9cf5a9187b71399d7ff58a1c772e9414debff7e12",
+      "import_sha256": "2508c79f0d48dce78460f4e22de34f71e87650a26a00f8b82d121fecb5be342a",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/HEX-03-paw-fur-candidate-v2.png",
+      "sha256": "ec596d548426f95dbb7c2844b9afd7cecd0301be44475ea4174a827aa46cdcf4",
+      "import_sha256": "bea036eeef6bdcf7d2ee2a09abba7d79f1e976511395f63e10a0295c0e816db6",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/HEX-14A-edge-falloff-candidate-v2.png",
+      "sha256": "8c950121e8fbb7a3b84c51b5ac338edc364b06229014997bb5cfa08c5ff40bca",
+      "import_sha256": "1da7589b99e4403f8a77afa52437a34be45498f3eef7be37c25165f5b480f345",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/HEX-17-text-safe-candidate-v2.png",
+      "sha256": "604f69ab329b832bf2ca596285dc5045b0daaedea47dfa5b8b943c44c7d202d9",
+      "import_sha256": "fab3c765dac96b10dc2848004588460fe203ac8d86adefe9755dfd64e16cb2fd",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/MOREL-01-v1.png",
+      "sha256": "0b6971b8b4000ee697fd0d511e8ff7084577c32396d586aaf420eb372b44548c",
+      "import_sha256": "d8f4a86716ebbfe8f72e7796a9ac1922f399b4bd283c73022cbbf098a5425749",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/MOREL-02-v1.png",
+      "sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c",
+      "import_sha256": "71cead538bc75b13897bb211aaeabf4a6a3eb971b85eee952fdb465d0050578e",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/NYX-00-H5.png",
+      "sha256": "6c235283255c30764aad3f0fa164873a12af7d6abdccd4c40f9eeba152a47b7d",
+      "import_sha256": "6d89a9464c7234a7dfec455500a1bce8c0c36ef82d84ef963c5b87baab4a4aea",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/NYX-01-FP2.png",
+      "sha256": "a1417bdd4d76124027df84059de770e7fb7b0a53fe521c39e6611feb01752bd1",
+      "import_sha256": "b23b577f706c9721397fbc19be55e0c938e43d7171a9ad7ec1bae38a7292fc2c",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/NYX-02-v1.png",
+      "sha256": "41ceffe61e0c556065cce37c9ba8f4e95615986bc13044e727fe45524516e7c4",
+      "import_sha256": "ddb1e73f41a07ceaccbe15b949e3c51818bb7c19b762e8c6196ec76f19e88fac",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/SELENE-00-H4.png",
+      "sha256": "ab2a2624e2074d289af206e75cd377cbfc404e3c3870d0490dbe485cb52c2b5f",
+      "import_sha256": "f5dcad0a811bd238f39af3fd7d8cacc614aa9d313db819027cb0e1950848ff4b",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/SELENE-03-FP2.png",
+      "sha256": "72f1474b7cd6021a7b7bdb1773dbc25709b2bb84d34ffe3a5a22ce2ea36cf82d",
+      "import_sha256": "cc3014676962aa30946e2589e06d6b0d03b6c5ed66cbaf4d4ab003e49c193888",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/SELENE-04-v1.png",
+      "sha256": "26092676253b9bf9504c4bca77edb1011757607e2738c9d8bbbc73c5fa5ae689",
+      "import_sha256": "62e4448a90538a08acb3958dc9e3d80835a0d6f2d106c9e51ee587f349ecd8b4",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/SELENE-05-v2.png",
+      "sha256": "cfce6ac3e863e7a5ddef9490e4727b8986e222d514d230e6d4b0245f4f7114fb",
+      "import_sha256": "edf340c623bc9a80fc22ce20300a2b89a8be61ca4951d37ca5aad607c1bd23eb",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-04-picture-v2.png",
+      "sha256": "f43634ee1d9f60ee8ee615f0a7ea3d3d38e7a13789f4d829296d12af753de66b",
+      "import_sha256": "16fb612797b06524e65ff10a01f53283b364b73bf5122d9b14b17dd39c91ffba",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-04-table-layer-v2.png",
+      "sha256": "92f6f93a0bc8bb5681ef66b2230ef93846d2634f7924f556afac865164591e38",
+      "import_sha256": "3b2ff89bc0cece9c95124a690a8f7c474cc82d99108e668b6ed66bf7db436d32",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-04-table-shadow-v2.png",
+      "sha256": "99d65d675de6fd7a8903220789aaf2db35712282c0283df07490ccebee452341",
+      "import_sha256": "e60d12bc47fb0d68cbebf9cd8e21da2e86217aee82a0810023d5729045712b26",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-05-framed-v2.png",
+      "sha256": "e6e090a06a49aa22b9d9755831ef5ea2ce688dd2877dd75cecfffd5aca415f5a",
+      "import_sha256": "2da1c4996734e4aa02dca83ccd2a95b3f5b53a26e25fc8248ad8077cde9ed838",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-fabric-v2.png",
+      "sha256": "eb6f0757382246d11c4ff7769ea962c914e387b9d83f3aac696f7cc565d00bdc",
+      "import_sha256": "ced9104d3000f9b449c0e9eafcb6a551476d9691e76f109e32eeb227d759c13a",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-shadow-v2.png",
+      "sha256": "7425d8a9d4075a268b1080505398199cde14712859cd7cac98dde2986d609f7e",
+      "import_sha256": "50a899b7dac78c3cb77b4f88c7ca0bdca5ff16e7ff24eca8bbd850fcc5e10821",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06A-trim-v2.png",
+      "sha256": "ee373bd9286c15a37f253e49594773906361e465a15b9643c560c62118af6097",
+      "import_sha256": "cd21ea250d6a478802140cff5126ce5ddcc4ac2b89aebc8fe76b60d11569ed41",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-fabric-v2.png",
+      "sha256": "2b4a17c38a41ce7a58818eaa63273fbb3ffe584279b5fb232e227ff82ab5f09f",
+      "import_sha256": "cc9f12b156f0f3e193fe59c61d649e89d9c0ba69754e26c90038b21fb900f7fd",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-shadow-v2.png",
+      "sha256": "36fb80a9b4e149e817fe8c62974c4abd083be62c325aecb47e00ab466a786689",
+      "import_sha256": "ea66c380d0b1ed64cff46ff9daa98ec8d5da2a712ce4b0dec47a9dce438ad022",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06B-trim-v2.png",
+      "sha256": "ce645594ba933b958b9b06e0adfaf38696a8575279019ee231984a06063a81de",
+      "import_sha256": "600541fd087407af96da810d335753207c7835c7babdd50e277e503a161456e4",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-fabric-v2.png",
+      "sha256": "526b756913b3167b4b09491dfbb7e45fa368fd6933950fe7e8a524f4706800f2",
+      "import_sha256": "be49a4c65ac4892a466334dd6a5b87e58affb1a23a9c31c84a400574a5d28862",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-shadow-v2.png",
+      "sha256": "de34ccab94d392a692111fe06e673e30c02b1f714a6a8f6af0c08f3f767ff94a",
+      "import_sha256": "0e1dc5719ebc5d621be5c445d37462e8387885b412977bcae2fff5843aac3ddc",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-06C-trim-v2.png",
+      "sha256": "cb553a14b8749c870295601d2f8f70feefdd3d4a92c4d64900cd84a0357127bf",
+      "import_sha256": "4033467dbe8b00df311970463f496396f0553fd3242eb7fb98db670e2a6fb000",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07A-registered-v2.png",
+      "sha256": "1a5e3020445992e02964dd939636311123070d79d7ffc56e62824de142f4aab4",
+      "import_sha256": "f45cd6c5f15340ae533a518e960e670fc82ab1db6bd7e9a0233a057fb9ff77aa",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07A-shadow-v2.png",
+      "sha256": "c452d9a2e9a943d20d6c1f4bb67cdd692ddd9fa1ef611fec341fead3c9106d5d",
+      "import_sha256": "873bde4acc18c12041f680745287d99af94622532a268b447a8f31b64c126605",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07B-registered-v2.png",
+      "sha256": "a20737640491c15fda4be78032bc8e3962bdd981bbf538192968aae7988eb58b",
+      "import_sha256": "7e7837edb564afccee87374755711e8bfd4de949a7460a222cc64808f615640d",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07B-shadow-v2.png",
+      "sha256": "fb0c92b9afa5a99d287e06ee606725a47643008c4aa7eb4a1ff9f359e1fbf1aa",
+      "import_sha256": "9bb44e77ac12556b1060c27a072e2b29a687c8992afcb1bbcc5fc2e4ebb39d44",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07C-registered-v2.png",
+      "sha256": "63c58725bf50ffbd315df737f7609cf57ccc22010e503a6a738775e44717294d",
+      "import_sha256": "3d0321627c1afa619c09ba53050796de2b7d0f4f0f2e0f009325fdec9cb46f50",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/VELVET-07C-shadow-v2.png",
+      "sha256": "38104789aa6ddf38178c9e3ae94f3a09b127f25cfeb34ff2a15bb4270c8373dc",
+      "import_sha256": "72d07c1138d0b9002022f75e5fa635ed76966c54a7a4ac2d73511bed303fef94",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/WISP-00-H5.png",
+      "sha256": "3c6facde6d35588bdc2ee845455e75320f3a060e7a9a4d0de9c404e2d0204420",
+      "import_sha256": "404210e1ccce70cf53c2c1a7ce574101a4bdad284cef255c715406285131c589",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/WISP-01-FP2.png",
+      "sha256": "7369902a3bdd40c370f2dcb62e4541e510c2e7f385b47092be1778a800e79ed0",
+      "import_sha256": "67ba4f2b3adbd62c7519b695f5c7a9af41f848cfcaeef5e20adff138c1755368",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/WISP-02-v1.png",
+      "sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d",
+      "import_sha256": "e8310858d9e7ef601a06f0527dfb9cfb8ae004deb5b5e6841b1240141961236f",
+      "RGBA_exact": true
+    },
+    {
+      "file": "assets/art-prepared/familiar-phase-ii-v1/WISP-03-v1.png",
+      "sha256": "61d5d0024607471a8a1397ebee701d636f23a33afb1219cf2107565e1fd12964",
+      "import_sha256": "8344d6575c81dd0f18535036904acf568a5df21b9a1d263f09c7ea3db9795a9b",
+      "RGBA_exact": true
+    }
+  ],
+  "scene_comparisons": [
+    {
+      "id": "moth__mulberry__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__mulberry__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__mulberry__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__mulberry__rose",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__dusty_rose__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__dusty_rose__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__dusty_rose__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__dusty_rose__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__midnight_blue__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__midnight_blue__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__midnight_blue__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__midnight_blue__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__sage__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__sage__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__sage__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__sage__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__ivory__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__ivory__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__ivory__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__ivory__rose",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__charcoal__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__charcoal__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__charcoal__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "moth__charcoal__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__mulberry__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__mulberry__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__mulberry__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__mulberry__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__dusty_rose__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__dusty_rose__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__dusty_rose__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__dusty_rose__rose",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__midnight_blue__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__midnight_blue__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__midnight_blue__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__midnight_blue__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__sage__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__sage__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__sage__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__sage__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__ivory__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__ivory__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__ivory__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__ivory__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__charcoal__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__charcoal__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__charcoal__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "rose__charcoal__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__mulberry__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__mulberry__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__mulberry__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__mulberry__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__dusty_rose__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__dusty_rose__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__dusty_rose__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__dusty_rose__rose",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__midnight_blue__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__midnight_blue__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__midnight_blue__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__midnight_blue__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__sage__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__sage__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__sage__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__sage__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__ivory__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__ivory__pearl",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__ivory__amethyst",
+      "max_channel_difference": 5
+    },
+    {
+      "id": "crescent__ivory__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__charcoal__none",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__charcoal__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__charcoal__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__charcoal__rose",
+      "max_channel_difference": 5
+    }
+  ],
+  "scope": "All prepared RGBA readbacks exact; current MoonTales validates candidate scene and selects layers/colours for72 in-memory synthetic cases. CPU source-over agrees within6/255. No application catalogue edits, file saves, GPU, Android or release acceptance. Import caps are full-resolution art-review settings; final category caps/memory remain integration validation."
+}

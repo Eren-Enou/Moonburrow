@@ -1,0 +1,192 @@
+{
+  "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+  "candidates": [
+    {
+      "asset_id": "HEX-03",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/HEX-03-paw-fur-candidate-v2.png",
+      "source_path": "approved/Hex/HEX-03__Quiet_Study.webp",
+      "source_sha256": "1370a59578f748b0d767e3545f6e611320a2110434ece0302aac1730841501d4",
+      "native_outside_mask_exact": true,
+      "native_alpha_exact": true,
+      "edit": "Generated fur only within two documented sole-pad masks; book, face, clothing, silhouette and alpha untouched outside masks. Further inherited cleanup/fitting documented separately.",
+      "approval": "owner review required; original unchanged",
+      "registration": {
+        "crop": [
+          5,
+          4,
+          1213,
+          1265
+        ],
+        "uniform_size": [
+          422,
+          440
+        ],
+        "position": [
+          45,
+          170
+        ],
+        "frame": [
+          512,
+          640
+        ],
+        "foot": 610
+      }
+    },
+    {
+      "asset_id": "HEX-17-V2",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/HEX-17-text-safe-candidate-v2.png",
+      "source_path": "approved/Hex/HEX-17-V2__Experimental_Notebook.webp",
+      "source_sha256": "f345228ae27f24acb36929205df0facd32108166691f4aabbf962f0c39c9a1e2",
+      "frame": [
+        1280,
+        1600
+      ],
+      "source_leaf_crop": [
+        760,
+        20,
+        1470,
+        945
+      ],
+      "source_grid": [
+        [
+          0,
+          100,
+          610,
+          710
+        ],
+        [
+          0,
+          210,
+          560,
+          925
+        ]
+      ],
+      "destination_grid": [
+        [
+          0,
+          150,
+          1180,
+          1280
+        ],
+        [
+          0,
+          90,
+          1475,
+          1600
+        ]
+      ],
+      "safe_rect": [
+        165,
+        104,
+        1008,
+        1346
+      ],
+      "edit": "Nine-slice reflow keeps decorative bands outside the existing text-safe rectangle and expands only original blank parchment. This changes decorative layout/scale, not the original source.",
+      "approval": "owner review required for reflow; app text layout still needs actual checking"
+    },
+    {
+      "asset_id": "HEX-14A",
+      "output": "assets/art-prepared/familiar-phase-ii-v1/HEX-14A-edge-falloff-candidate-v2.png",
+      "source_path": "approved/Hex/HEX-14A__Moons_Echo_Slender_Ribbon.webp",
+      "source_sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
+      "edge_falloff_source_pixels": 28,
+      "interior_alpha_exact_outside_falloff": true,
+      "edit": "Smooth alpha taper at original source boundary; no invented extension or repaired-detail claim. Fitted to the same1024x384 component frame; exact crop/scale/position are recorded for review.",
+      "approval": "owner review required for restrained falloff",
+      "registration": {
+        "crop": [
+          2,
+          4,
+          2047,
+          621
+        ],
+        "uniform_size": [
+          1000,
+          302
+        ],
+        "position": [
+          12,
+          41
+        ],
+        "frame": [
+          1024,
+          384
+        ],
+        "foot": null
+      }
+    }
+  ],
+  "registration": {
+    "native_clean_bench": [
+      1448,
+      1086
+    ],
+    "export_canvas": [
+      1280,
+      960
+    ],
+    "stone_at": [
+      675,
+      650
+    ],
+    "stone_size": [
+      320,
+      240
+    ],
+    "places": [
+      [
+        405,
+        582
+      ],
+      [
+        930,
+        546
+      ]
+    ],
+    "specimen_size": [
+      288,
+      336
+    ],
+    "specimen_foot_local": [
+      144,
+      316
+    ],
+    "world_specimen_feet": [
+      [
+        405,
+        730
+      ],
+      [
+        930,
+        694
+      ]
+    ],
+    "stone_foot_local": [
+      160,
+      214
+    ],
+    "world_stone_foot": [
+      675,
+      744
+    ],
+    "flame_origin_local": [
+      144,
+      90
+    ],
+    "moonwater_origin_local": [
+      144,
+      30
+    ],
+    "growth_origin_local": [
+      144,
+      150
+    ],
+    "effect_space": [
+      60,
+      50,
+      1160,
+      750
+    ],
+    "note": "Proposed art-aligned data; current hard-coded effect coordinates must be reconciled by Claude, not silently changed here."
+  }
+}
