@@ -28,9 +28,13 @@ var missing: Array = []
 # --- Kits ------------------------------------------------------------------
 
 # A kit that describes a scene the game already has, as it is.
+#
+# Only scenes whose every layer fills the frame are kits. A scene with a
+# `canvas` places its pieces (Velvet's masks), which is not what a kit
+# describes: its own tests check those (tests/painted_scenes_test.gd).
 static func of_scene(scene_id: String) -> Dictionary:
 	var scene := MoonTales.scene_def(scene_id)
-	if scene.is_empty(): return {}
+	if scene.is_empty() or scene.has("canvas"): return {}
 	var result := {"kit": scene_id, "scene": scene_id, "canvas": [1280, 800], "defaults": {}, "layers": []}
 	var lowest := 1 << 30
 	for layer in scene.base: lowest = mini(lowest, int(layer.order))

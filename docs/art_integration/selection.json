@@ -1,0 +1,109 @@
+{
+  "about": "The prepared art copied into the game, file by file. tools/integrate_prepared_art.py copies each from the pinned commit, checks it against the art branch's own manifest and the central artwork repository's inventory, and writes provenance.json beside this file. Only files named here are copied; nothing is merged. Every approval here is provisional for development and integration (docs/art_approvals.json policy), not final release approval.",
+  "art_branch": "art/cohesion-preparation",
+  "art_commit": "b55636e",
+  "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+  "central_commit": "b4ef710",
+  "manifests": {
+    "hex_velvet": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+    "hex_velvet_records": "docs/art-review/cohesion-2026-12-13/prepared-assets.json",
+    "button_table": "docs/art-review/button-table/asset-manifest.json",
+    "button_sources": "art-source/button_table/manifest.json"
+  },
+  "excluded": {
+    "HEX-03": "Blocked: exposed hind-paw pads (art correction needed).",
+    "HEX-17-V2": "Blocked: the single-page notebook study does not yet fit the notebook's text-safe layout. The placeholder page stays.",
+    "VELVET-06A/B/C (unprojected)": "Technical sources only; the projected colour variants are used instead.",
+    "blush_soft_b3h": "Atelier correction: carried with the Atelier, not activated until the full painted catalogue is assembled."
+  },
+  "groups": [
+    {
+      "group": "button_table",
+      "manifest": "button_table",
+      "files": [
+        ["table_base", "assets/tales/button_table/table_base.png", "assets/tales/button_table/table_base.png"],
+        ["cloth_rose_velvet", "assets/tales/button_table/cloth_rose_velvet.png", "assets/tales/button_table/cloth_rose_velvet.png"],
+        ["cloth_moss_linen", "assets/tales/button_table/cloth_moss_linen.png", "assets/tales/button_table/cloth_moss_linen.png"],
+        ["cloth_midnight_blue", "assets/tales/button_table/cloth_midnight_blue.png", "assets/tales/button_table/cloth_midnight_blue.png"],
+        ["tea_wildflower", "assets/tales/button_table/tea_wildflower.png", "assets/tales/button_table/tea_wildflower.png"],
+        ["tea_mismatched", "assets/tales/button_table/tea_mismatched.png", "assets/tales/button_table/tea_mismatched.png"],
+        ["tea_celestial", "assets/tales/button_table/tea_celestial.png", "assets/tales/button_table/tea_celestial.png"],
+        ["centre_lantern", "assets/tales/button_table/centre_lantern.png", "assets/tales/button_table/centre_lantern.png"],
+        ["centre_flowers", "assets/tales/button_table/centre_flowers.png", "assets/tales/button_table/centre_flowers.png"],
+        ["centre_fallen_star", "assets/tales/button_table/centre_fallen_star.png", "assets/tales/button_table/centre_fallen_star.png"]
+      ]
+    },
+    {
+      "group": "velvet_mask",
+      "manifest": "hex_velvet",
+      "files": [
+        ["VELVET-05", "assets/art-prepared/hex-velvet-v1/VELVET-05.png", "assets/tales/velvet_mask/worktable.png"],
+        ["VELVET-04-V2", "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png", "assets/tales/velvet_mask/invitation.png"],
+        ["VELVET-06A mulberry", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png", "assets/tales/velvet_mask/mask_moth_mulberry.png"],
+        ["VELVET-06A dusty_rose", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png", "assets/tales/velvet_mask/mask_moth_dusty_rose.png"],
+        ["VELVET-06A midnight_blue", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png", "assets/tales/velvet_mask/mask_moth_midnight_blue.png"],
+        ["VELVET-06A sage", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png", "assets/tales/velvet_mask/mask_moth_sage.png"],
+        ["VELVET-06A ivory", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png", "assets/tales/velvet_mask/mask_moth_ivory.png"],
+        ["VELVET-06A charcoal", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png", "assets/tales/velvet_mask/mask_moth_charcoal.png"],
+        ["VELVET-06B mulberry", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png", "assets/tales/velvet_mask/mask_rose_mulberry.png"],
+        ["VELVET-06B dusty_rose", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png", "assets/tales/velvet_mask/mask_rose_dusty_rose.png"],
+        ["VELVET-06B midnight_blue", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png", "assets/tales/velvet_mask/mask_rose_midnight_blue.png"],
+        ["VELVET-06B sage", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png", "assets/tales/velvet_mask/mask_rose_sage.png"],
+        ["VELVET-06B ivory", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png", "assets/tales/velvet_mask/mask_rose_ivory.png"],
+        ["VELVET-06B charcoal", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png", "assets/tales/velvet_mask/mask_rose_charcoal.png"],
+        ["VELVET-06C mulberry", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png", "assets/tales/velvet_mask/mask_crescent_mulberry.png"],
+        ["VELVET-06C dusty_rose", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png", "assets/tales/velvet_mask/mask_crescent_dusty_rose.png"],
+        ["VELVET-06C midnight_blue", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png", "assets/tales/velvet_mask/mask_crescent_midnight_blue.png"],
+        ["VELVET-06C sage", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png", "assets/tales/velvet_mask/mask_crescent_sage.png"],
+        ["VELVET-06C ivory", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png", "assets/tales/velvet_mask/mask_crescent_ivory.png"],
+        ["VELVET-06C charcoal", "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png", "assets/tales/velvet_mask/mask_crescent_charcoal.png"],
+        ["VELVET-06A shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06A-shadow.png", "assets/tales/velvet_mask/shadow_moth.png"],
+        ["VELVET-06B shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06B-shadow.png", "assets/tales/velvet_mask/shadow_rose.png"],
+        ["VELVET-06C shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06C-shadow.png", "assets/tales/velvet_mask/shadow_crescent.png"],
+        ["VELVET-07A", "assets/art-prepared/hex-velvet-v1/VELVET-07A.png", "assets/tales/velvet_mask/ornament_pearl.png"],
+        ["VELVET-07B", "assets/art-prepared/hex-velvet-v1/VELVET-07B.png", "assets/tales/velvet_mask/ornament_amethyst.png"],
+        ["VELVET-07C", "assets/art-prepared/hex-velvet-v1/VELVET-07C.png", "assets/tales/velvet_mask/ornament_rose.png"],
+        ["VELVET-07A shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07A-shadow.png", "assets/tales/velvet_mask/shadow_pearl.png"],
+        ["VELVET-07B shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07B-shadow.png", "assets/tales/velvet_mask/shadow_amethyst.png"],
+        ["VELVET-07C shadow", "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07C-shadow.png", "assets/tales/velvet_mask/shadow_rose_ornament.png"],
+        ["VELVET-01", "assets/art-prepared/hex-velvet-v1/VELVET-01.png", "assets/familiars/poses/velvet_everyday.png"],
+        ["VELVET-02", "assets/art-prepared/hex-velvet-v1/VELVET-02.png", "assets/familiars/poses/velvet_creative.png"],
+        ["VELVET-03", "assets/art-prepared/hex-velvet-v1/VELVET-03.png", "assets/familiars/poses/velvet_admiring.png"]
+      ]
+    },
+    {
+      "group": "hex_workbench",
+      "manifest": "hex_velvet",
+      "files": [
+        ["HEX-05", "assets/art-prepared/hex-velvet-v1/HEX-05.png", "assets/tales/hex_workbench/workbench.png"],
+        ["HEX-06", "assets/art-prepared/hex-velvet-v1/HEX-06.png", "assets/tales/hex_workbench/stone.png"],
+        ["HEX-07", "assets/art-prepared/hex-velvet-v1/HEX-07.png", "assets/tales/hex_workbench/flame.png"],
+        ["HEX-08", "assets/art-prepared/hex-velvet-v1/HEX-08.png", "assets/tales/hex_workbench/moonwater.png"],
+        ["HEX-09", "assets/art-prepared/hex-velvet-v1/HEX-09.png", "assets/tales/hex_workbench/crystal.png"],
+        ["HEX-10", "assets/art-prepared/hex-velvet-v1/HEX-10.png", "assets/tales/hex_workbench/moss.png"],
+        ["HEX-11A", "assets/art-prepared/hex-velvet-v1/HEX-11A.png", "assets/tales/hex_workbench/lantern_small.png"],
+        ["HEX-11B", "assets/art-prepared/hex-velvet-v1/HEX-11B.png", "assets/tales/hex_workbench/lantern_medium.png"],
+        ["HEX-11C", "assets/art-prepared/hex-velvet-v1/HEX-11C.png", "assets/tales/hex_workbench/lantern_large.png"],
+        ["HEX-12A", "assets/art-prepared/hex-velvet-v1/HEX-12A.png", "assets/tales/hex_workbench/spark_small.png"],
+        ["HEX-12B", "assets/art-prepared/hex-velvet-v1/HEX-12B.png", "assets/tales/hex_workbench/spark_medium.png"],
+        ["HEX-12C", "assets/art-prepared/hex-velvet-v1/HEX-12C.png", "assets/tales/hex_workbench/spark_large.png"],
+        ["HEX-13A", "assets/art-prepared/hex-velvet-v1/HEX-13A.png", "assets/tales/hex_workbench/bloom_bud.png"],
+        ["HEX-13B", "assets/art-prepared/hex-velvet-v1/HEX-13B.png", "assets/tales/hex_workbench/bloom_opening.png"],
+        ["HEX-13C", "assets/art-prepared/hex-velvet-v1/HEX-13C.png", "assets/tales/hex_workbench/bloom_mature.png"],
+        ["HEX-14A", "assets/art-prepared/hex-velvet-v1/HEX-14A.png", "assets/tales/hex_workbench/echo_slender.png"],
+        ["HEX-14B", "assets/art-prepared/hex-velvet-v1/HEX-14B.png", "assets/tales/hex_workbench/echo_broad.png"],
+        ["HEX-14C", "assets/art-prepared/hex-velvet-v1/HEX-14C.png", "assets/tales/hex_workbench/echo_secondary.png"],
+        ["HEX-14D", "assets/art-prepared/hex-velvet-v1/HEX-14D.png", "assets/tales/hex_workbench/echo_reflection.png"],
+        ["HEX-15A", "assets/art-prepared/hex-velvet-v1/HEX-15A.png", "assets/tales/hex_workbench/island_small.png"],
+        ["HEX-15B", "assets/art-prepared/hex-velvet-v1/HEX-15B.png", "assets/tales/hex_workbench/island_medium.png"],
+        ["HEX-15C", "assets/art-prepared/hex-velvet-v1/HEX-15C.png", "assets/tales/hex_workbench/island_large.png"],
+        ["HEX-15D", "assets/art-prepared/hex-velvet-v1/HEX-15D.png", "assets/tales/hex_workbench/island_drop.png"],
+        ["HEX-16A", "assets/art-prepared/hex-velvet-v1/HEX-16A.png", "assets/tales/hex_workbench/meadow_bellflower.png"],
+        ["HEX-16B", "assets/art-prepared/hex-velvet-v1/HEX-16B.png", "assets/tales/hex_workbench/meadow_blossom.png"],
+        ["HEX-16C", "assets/art-prepared/hex-velvet-v1/HEX-16C.png", "assets/tales/hex_workbench/meadow_cluster.png"],
+        ["HEX-01", "assets/art-prepared/hex-velvet-v1/HEX-01.png", "assets/familiars/poses/hex_everyday.png"],
+        ["HEX-02-V2", "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png", "assets/familiars/poses/hex_excited.png"]
+      ]
+    }
+  ]
+}

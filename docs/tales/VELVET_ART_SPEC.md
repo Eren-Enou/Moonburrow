@@ -1,6 +1,8 @@
 # Velvet's tale: what is to be painted
 
-For "An Occasion of Our Own" ([the document](VELVET_AN_OCCASION_OF_OUR_OWN.md), section 5; [how it is built](VELVET_IMPLEMENTATION_NOTES.md)). The document lists the assets and says not to generate or commission art from the gameplay work. This page only says what the game needs from each file. Every picture in the game now is a **placeholder** (`assets/tales/placeholder/velvet_mask/`, simple shapes from `tools/create_velvet_placeholders.py`), not artwork.
+For "An Occasion of Our Own" ([the document](VELVET_AN_OCCASION_OF_OUR_OWN.md), section 5; [how it is built](VELVET_IMPLEMENTATION_NOTES.md)). The document lists the assets and says not to generate or commission art from the gameplay work. This page only says what the game needs from each file.
+
+> **December 15, 2026: the prepared art is in the game** (`assets/tales/velvet_mask/`, `assets/familiars/poses/velvet_*.png`; where each came from: [docs/art_integration](../art_integration/README.md)). Codex prepared the masks as **one picture per mask and colour** (18), each 640 × 320, placed at (320, 240) on a 1280 × 720 worktable, with gold embroidery painted in; ornaments are 160 × 160 at (560, 376); every piece has its own contact shadow, full-frame. That is the fallback this page allowed ("fixed variants"), and the game now draws it (`by_color`, `at`, `canvas`: docs/tales/TALE_AUTHORING.md). The placeholders and their generator were removed. What follows is the original request, kept for the record; the sizes below are no longer the game's.
 
 Each asset is approved by itself before it replaces its placeholder. Velvet's own portrait (`assets/familiars/velvet-painted-v1.png`, approved December 7 for development) stays until a replacement is approved.
 

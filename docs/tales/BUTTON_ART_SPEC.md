@@ -1,5 +1,7 @@
 # Button — A Place at the Table: tabletop art specification
 
+> **December 15, 2026:** the painted table is in the game ([docs/art_integration](../art_integration/README.md)). The treats and Button's poses are not: the treats are unapproved candidates, and the poses are not yet prepared.
+
 Answers to the art workspace's pre-production questions (December 9, 2026), from the code as it is on `feat/keepers-atelier`. **Established** means the game does this today. **Optional** means it would need approval (and sometimes a small code change). Narrative: BUTTON_A_PLACE_AT_THE_TABLE.md; mapping: BUTTON_IMPLEMENTATION_NOTES.md.
 
 > **Updated December 9, evening.** The fuller [questionnaire answers](BUTTON_ART_ANSWERS.md) win wherever the two differ. Production size is now **1280 × 800**, not 960 × 600, because the primary phone draws the picture 1067 pixels wide.

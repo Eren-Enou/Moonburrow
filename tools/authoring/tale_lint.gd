@@ -204,14 +204,20 @@ static func pictures(item: Dictionary) -> Array:
 		scenes.append(stage.get("scene", ""))
 		for beat in stage.get("beats", []): take.call(str(beat.get("picture", "")))
 		if stage.type == "experiment": for path in MoonExperiments.pictures(MoonExperiments.def(str(stage.experiment))): take.call(path)
+	for stage in item.stages: take.call(str(stage.get("pose", "")))
+	# A layer is one file, or one for each colour (`by_color`).
+	var layer_files := func(layer: Dictionary) -> void:
+		if layer.has("by_color"):
+			for color in layer.by_color: take.call(str(layer.by_color[color]))
+		else: take.call(str(layer.get("art", "")))
 	for scene_id in scenes:
 		var scene := MoonTales.scene_def(str(scene_id))
-		for layer in scene.get("base", []): take.call(str(layer.art))
+		for layer in scene.get("base", []) + scene.get("legacy_base", []): layer_files.call(layer)
 		for category in scene.get("categories", []):
 			for option in category.options + category.get("retired_options", []):
-				for layer in option.get("layers", []): take.call(str(layer.art))
+				for layer in option.get("layers", []) + option.get("legacy_layers", []): layer_files.call(layer)
 		for effect in scene.get("effects", []):
-			for layer in effect.get("layers", []): take.call(str(layer.art))
+			for layer in effect.get("layers", []): layer_files.call(layer)
 	return result
 
 # Finishes the tale for real, twice over, and counts what was given.

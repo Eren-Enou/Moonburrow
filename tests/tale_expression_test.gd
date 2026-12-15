@@ -172,7 +172,7 @@ func flow_checks() -> void:
 	check(not tales.arrange(ID, "cloth", "lace").ok and not tales.arrange(ID, "spoons", "silver").ok and not tales.arrange(ID, "tea", "mismatched", "rose").ok, "Retired options, unknown categories and colours are not offered")
 	tales.arrange(ID, "centre", "fallen_star")
 	var arts: Array = tales.scene_layers(ID, SCENE).map(func(layer: Dictionary) -> String: return str(layer.art).get_file())
-	check(arts == ["table.svg", "cloth_midnight_blue.svg", "tea_wildflower.svg", "centre_fallen_star.svg"], "The picture draws table, cloth, tea set and centrepiece, in order: " + str(arts))
+	check(arts == ["table_base.png", "cloth_midnight_blue.png", "tea_wildflower.png", "centre_fallen_star.png"], "The picture draws the painted table, cloth, tea set and centrepiece, in order: " + str(arts))
 	var set := tales.advance(ID)
 	check(set.ok and joined(set.lines).contains("I'm glad I asked you") and tales.stage(ID).id == "moment", "On confirmation, Button steps back; then Act IV")
 	check(tales.record().active[ID].scenes[SCENE].centre.option == "fallen_star" and not tales.arrange(ID, "cloth", "moss_linen").ok, "The table is kept as set")
@@ -364,7 +364,9 @@ func compatibility_checks() -> void:
 func fixture_checks() -> void:
 	var copy: Dictionary = MoonTales.shared_data().duplicate(true)
 	var scene: Dictionary = copy.scenes.filter(func(entry: Dictionary) -> bool: return entry.id == SCENE)[0]
+	# Offered again, so no longer retired: a colour is one or the other.
 	scene.categories[0]["colors"] = scene.categories[0].retired_colors
+	scene.categories[0].erase("retired_colors")
 	scene.categories[0]["color_reaction"] = "Button holds the colour up to the lantern."
 	scene.categories[0].options[0].layers[0]["tint"] = true
 	var item: Dictionary = copy.tales.filter(func(entry: Dictionary) -> bool: return entry.id == ID)[0]

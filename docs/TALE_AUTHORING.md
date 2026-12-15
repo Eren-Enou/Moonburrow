@@ -171,7 +171,9 @@ A scene lives in the top-level `scenes` list:
 | category `color_reaction` | Optional line when only the colour changes |
 | category `colors_name` | Optional heading over the colours ("Fabric colour"), when they are a choice of their own |
 | `occasional` | Optional: the familiar remarks **now and then** instead of after every choice. Never on two choices running; each remark at most once a visit; the choice's own reaction first, then `changed_mind` (a line for going back to something tried earlier this visit), then each of `later` (`[{"after": <choices>, "line"}]`) once that many choices have been made. Nothing of it is saved. Velvet's worktable is the example |
-| layer | `{"art": "res://…", "order": 0..1024, "tint": false}`. Lower orders are drawn first |
+| layer | `{"art": "res://…", "order": 0..1024, "tint": false}`. Lower orders are drawn first. Instead of `art`, `"by_color": {"<colour id>": "res://…"}` names one painting for each of the category's colours (exactly one each, no `tint`): Velvet's masks, painted once per fabric. `"at": [x, y]` places a smaller picture at that point of the scene's `canvas` instead of filling the frame |
+| `canvas` | Optional `[width, height]` of the painting the scene is laid out on. Needed for any layer with `at`; the picture then keeps those proportions, and every placed piece scales with it (Velvet: 1280 × 720) |
+| `legacy_base`, option `legacy_layers` | Only in a scene with retired choices: the pictures an arrangement made **before** the scene was repainted is drawn with. An arrangement holding a retired option or colour is drawn whole in these (and the retired option's own layers), so it never mixes two styles; anything else is drawn with the new ones. Button's table keeps its first sketches this way |
 | `effects` | Optional combination effects: `{"id", "when": {"<category>": "<option>" or ["<option>", …]}, "layers", "reaction"}`. When every listed category holds, the effect's layers are drawn too, and the moment it comes together the familiar says its `reaction` instead of the option's own line. Needs layers or a reaction (or both). Works in tale arrangements and in practice |
 
 ### Experiments: two things, and a way to ask
@@ -190,17 +192,33 @@ Nothing is spent, missed, counted in sight or better than anything else, and whi
 
 In conversations: a beat may have `"specimens": "<id>"` (shows them with what is known of each), `"page": "<id>"` (the notebook), `"fading": "<id>"` (the phenomenon goes quiet) and `"cue"` (a sound). A question with `"names": "<id>"` names the discovery: each option has `called` (the name, placeholders allowed) or `"write": true` and a `prompt` for a name of the player's own, 1 to 40 letters.
 
-`python tools/tale_preview.py frames` draws how everything moves. Tests: `tests/hex_stone_test.gd`.
+`bench` may also have `canvas` ([w, h] of the bench painting; earlier fixed points are scaled to it), `mouths` (`{"<specimen>": [x, y]}`, where in its own frame a specimen's light leaves it: the moonwater rises from above its cork) and `painted` (for each shape, three pictures in the order the shape grows or multiplies, plus `echo_reflection` and `island_drop`). With `painted`, a phenomenon moves its paintings instead of drawing shapes; if any one of a shape's pictures is missing, that shape is drawn as before. Reduced motion shows one still moment either way.
+
+`python tools/tale_preview.py frames` draws how everything moves. Tests: `tests/hex_stone_test.gd`, `tests/painted_scenes_test.gd`.
 
 ### Practice scenes: experimenting with no stakes
 
 A finished tale can offer a **practice** scene (the cauldron of Hex's earlier story is the reference: what goes in, how it is stirred, the last word; 27 combinations, eight named moments). `practice` may also have `cast_button` ("Cast it") and `cast` (ordinary lines for when nothing special happens). Casting answers with the moment a combination makes, or an ordinary line; casting again says something else if there is more to say. An effect with a `name` is listed as seen for as long as the game is open. An option's `manner` (`soft`, `lilting`, `turning`) sets how the picture moves when it is cast; reduced motion turns that off. The card gets a button; the scene opens at its defaults every time; any choice is one tap; **Done** closes it. Nothing is saved, spent, scored, timed or given, so there is nothing to get wrong and nothing to grind. Every combination draws all its choices; `effects` add surprises, not rewards. Review sheet: `tools/tale_scene_review_raster.gd -- <tale> OUT.png` (docs/art-review/hex-practice-cauldron-v1.png). Tests: `tests/hex_practice_test.gd`.
 
+### Redesign: changing what was made, for ever after
+
+A tale with `"redesign": {"scene": "<one of its own arrange scenes>"}` lets the player change that arrangement after the tale is finished, as often as they like.
+
+- The memory keeps the arrangement as it was made.
+- What stands now is kept apart, in `done[id].current`.
+- A redesign changes only a draft. It is kept only when confirmed, and cancelling (or closing the game) leaves everything as it was.
+- Nothing is given or spent.
+- A scene is practised or redesigned, not both.
+
+API, plan and what is still to come: [docs/tales/MOREL_ARCHITECTURE.md](tales/MOREL_ARCHITECTURE.md). No tale uses it yet. Tests: `tests/redesign_test.gd`.
+
 ### Image layer requirements
 
-- **One frame for the whole scene.** Every layer (base and options) is a full-frame image at the same size, transparent except for its object, so layers line up with no offsets. Button's placeholder frame is 640×400; any frame works if every layer in the scene shares it.
+- **One frame for the whole scene.** Every layer (base and options) is a full-frame image at the same size, transparent except for its object, so layers line up with no offsets. Button's painted frame is 1280×800; any frame works if every layer in the scene shares it. Or give the scene a `canvas` and place smaller pieces with `at` (Velvet's masks and ornaments), with their contact shadows as full-frame layers just beneath.
 - **PNG, WebP or SVG** under `res://assets/tales/<tale or scene>/`. Import settings as for other illustrations (lossless, no mipmaps). Keep each file under about 1 MB.
 - **Tinted layers** are painted in light greys and white: they are *multiplied* by the chosen colour (white becomes exactly the colour, darker greys give shading). Leave untinted details (lace holes, glaze, flames) on separate, untinted layers.
+- **Poses:** a stage's `"pose": "res://assets/familiars/poses/…png"` shows that painting of the familiar beside its lines instead of the portrait (the file must exist).
+- **A picture that cannot be found** at run time is left out (with a warning) and the rest is drawn; the validator refuses it before that.
 - **Pictures** (`picture`, `ending_picture`) are single images, shown at the full width of the dialog, about 220–250 px tall on the phone. A landscape image around 4:3 to 16:10 reads best.
 - Replacing art is a file swap: keep the path, or point the layer at the new path. The validator refuses a missing file.
 

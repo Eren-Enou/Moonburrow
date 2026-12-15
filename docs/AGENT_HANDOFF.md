@@ -1,6 +1,37 @@
 # Agent handoff — Moonburrow
 
-## Velvet's adventure is in the game, with placeholder art — December 13, 2026 (latest)
+## Prepared art in the game, and Morel's groundwork — December 15, 2026 (latest)
+
+The developer's **Application Integration and Familiar Experience Milestone** (delivery December 25, feature freeze December 20) is being worked through in order: A reconcile, B Button/Hex/Velvet/Atelier, C Morel, D playtest and polish, E the other familiars.
+
+**Done (A–C, and the notes for E):**
+- **Art.** 70 prepared files are in the game from `art/cohesion-preparation@b55636e`: Button's painted table, Velvet's worktable, masks and poses, and Hex's bench, specimens, phenomena and poses.
+  - Each file is copied by name with `tools/integrate_prepared_art.py`, checked against Codex's manifests and traced to the central art repository: docs/art_integration/ (README, selection.json, provenance.json).
+  - Nothing was merged. All of it is provisional, not production-final.
+- **Renderer.** Scene layers can be placed (`canvas`, `at`) and painted per colour (`by_color`). Button's older tables draw whole in the older sketches (`legacy_base`/`legacy_layers`). Stages can show a familiar's `pose`. Hex's phenomena move the paintings, with the drawn shapes as fallback.
+- **Held back:**
+  - HEX-03 (paw pads) and HEX-17 (the notebook page; the placeholder page stays);
+  - Button's treats (not approved), the BUTTON poses (not prepared) and the blush correction (it goes with the Atelier).
+- **Atelier: blocked, unchanged.** The six paintings do not exist on any branch, only the pilot-v1 SVGs. The live catalogue is untouched; nothing removed or switched.
+- **Morel.** `redesign` is built: the current arrangement is kept apart from the memory, with draft, confirm and cancel (`tests/redesign_test.gd`). Plan: docs/tales/MOREL_ARCHITECTURE.md. No Morel narrative or art yet.
+- **E.** Feasibility notes for Wisp, Selene, Cinder and Nyx: docs/tales/FAMILIAR_FEASIBILITY.md.
+- **Removed.** Unreferenced placeholders: Velvet's, and Hex's bench, stone and specimens.
+
+**For Codex** (docs/art_integration/README.md, "For Codex"):
+- Velvet's ivory reads grey-green, with pink at the bridge;
+- dusty rose with the silk rose is the weakest pair;
+- the HEX-14 ribbon edge;
+- still waiting: HEX-03, HEX-17 and the six Atelier paintings.
+
+**Phone:** still Playtest 48, untouched. **Playtest 49 needs the developer's yes.** None of this has been seen on Android, and nobody has played it.
+
+**Next:**
+1. With a yes, Playtest 49 on the Moto G. Walk through Button, Hex (do the phenomena feel alive?), Velvet, the Atelier, the Journal, return/reopen, rapid input, cancel, audio and memory.
+2. Polish from what that shows.
+3. Morel's tale once its narrative is approved.
+4. Bring in Codex's corrections when they come.
+
+## Velvet's adventure is in the game, with placeholder art — December 13, 2026
 
 **Done:** *An Occasion of Our Own*, all four acts, from the developer's production-candidate document. Read docs/tales/VELVET_IMPLEMENTATION_NOTES.md first. Not in any build; the phone still has Playtest 48, untouched since (see below).
 
@@ -9,7 +40,7 @@
 - Velvet remarks only now and then: a scene's `occasional` (TALE_AUTHORING.md). Button's table still answers every choice.
 - The old story is an *edition* told apart by `scenes`, as Hex's is by `discoveries`. Do not delete it.
 - Spoken lines are compared with the document by `tests/velvet_occasion_test.gd`. After a wording decision, change both.
-- Placeholders come from `tools/create_velvet_placeholders.py`. The document forbids generating or commissioning art from this work: replace them only with approved paintings.
+- Velvet's placeholders were replaced on December 15 by prepared art (docs/art_integration); their generator was removed.
 
 **Next:** the developer's look and a yes for a playtest build; the decisions in the notes; the art (VELVET_ART_SPEC.md).
 

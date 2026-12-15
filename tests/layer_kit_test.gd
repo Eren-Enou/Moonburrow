@@ -133,14 +133,20 @@ func _initialize() -> void:
 	twice.layers.append(twice.layers[0])
 	check(says(look(twice).errors, "listed twice"), "A file listed twice")
 	for scene in MoonTales.shared_data().scenes:
+		if scene.has("canvas"):
+			check(LayerKit.of_scene(scene.id).is_empty(), "%s places its pieces, so it is not a kit (painted_scenes_test checks it)" % scene.id)
+			continue
 		var live := LayerKit.new()
 		check(live.run(LayerKit.of_scene(scene.id), ""), "The game's own %s is sound: %s" % [scene.id, str(live.errors)])
 		check(LayerKit.to_paint(scene.id).layers.size() == live.layers.size(), "And can be listed for an artist")
 	var button := LayerKit.new()
 	button.run(LayerKit.of_scene("button_table_setting"), "")
 	check(button.combinations().size() == 27, "Button's table: 27")
-	check(says(button.warnings, "tea_celestial.svg is close in colour"), "The known fault of the placeholder is found: celestial on midnight blue")
-	check(says(button.notes, "in front of part of tea_wildflower.svg"), "And the crowded teapot")
+	# The painted table: no faults; the two dark cloths are flagged for a look
+	# at phone size (looked at on December 15: they read clearly, the tea sets
+	# sit on them with their own shadows).
+	check(button.errors.is_empty() and button.notes.is_empty(), "The painted table has no faults: " + str(button.errors))
+	check(button.warnings.all(func(warning: String) -> bool: return warning.contains("is close in colour") and (warning.begins_with("cloth_rose_velvet.png") or warning.begins_with("cloth_midnight_blue.png"))), "Only the dark cloths are flagged, for a look: " + str(button.warnings))
 
 	# The kit for the painted table is the specification's.
 	var painted: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/tales/kits/button_table.json"))

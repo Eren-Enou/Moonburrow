@@ -1,5 +1,7 @@
 # Button — A Place at the Table: implementation notes
 
+> **December 15, 2026:** the painted table (10 files, 1280×800) replaced the placeholders for every current choice. A table set with a retired cloth is still drawn whole in the older sketches (`legacy_base`/`legacy_layers`). The narrative and the activity are unchanged. See [docs/art_integration](../art_integration/README.md). Provisional, not final.
+
 The approved narrative is [BUTTON_A_PLACE_AT_THE_TABLE.md](BUTTON_A_PLACE_AT_THE_TABLE.md) (authoritative, preserved byte for byte). This file records how it was mapped onto the Familiar Tale framework on December 9, 2026 (branch `feat/keepers-atelier`). Data: `button_table` and `button_table_setting` in `content/tales.json`. Art: [BUTTON_ART_SPEC.md](BUTTON_ART_SPEC.md).
 
 ## Structure

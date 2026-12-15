@@ -415,7 +415,7 @@
               ]
             },
             {
-              "picture": "res://assets/tales/placeholder/hex_workbench/stone.svg",
+              "picture": "res://assets/tales/hex_workbench/stone.png",
               "lines": [
                 "The stone is unremarkable in appearance. Smooth, dark, and crossed by a thin mineral vein that catches the moonlight.",
                 "“I found it among the ruins. I thought it was rather pretty, so I brought it home.”"
@@ -453,7 +453,8 @@
                 "“I'd quite like to find out what else it can do. Would you help me?”"
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/hex_everyday.png"
         },
         {
           "id": "curious_things",
@@ -505,7 +506,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/hex_everyday.png"
         },
         {
           "id": "the_experiment",
@@ -589,7 +591,8 @@
                 "“In case we discover something else about it someday.”"
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/hex_excited.png"
         },
         {
           "id": "another_question",
@@ -632,7 +635,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/hex_everyday.png"
         }
       ],
       "ending": [
@@ -864,7 +868,7 @@
           "hint": "Tap Velvet at Home, or carry on here.",
           "beats": [
             {
-              "picture": "res://assets/tales/placeholder/velvet_mask/invitation.svg",
+              "picture": "res://assets/tales/velvet_mask/invitation.png",
               "lines": [
                 "Velvet examines an old invitation decorated with faded ribbons, botanical ornamentation and painted masquerade masks.",
                 "“Oh, good. Someone with whom to discuss an important discovery.”",
@@ -874,7 +878,7 @@
             },
             {
               "id": "meant_for",
-              "picture": "res://assets/tales/placeholder/velvet_mask/invitation.svg",
+              "picture": "res://assets/tales/velvet_mask/invitation.png",
               "lines": [
                 "Velvet turns the invitation over.",
                 "“Or the location.”",
@@ -912,7 +916,8 @@
               ],
               "next": "Let's make something."
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/velvet_everyday.png"
         },
         {
           "id": "possibilities",
@@ -926,7 +931,8 @@
             "“Don't concern yourself with what a mask ought to look like.”",
             "“What would you enjoy seeing?”"
           ],
-          "done": "I think it's finished."
+          "done": "I think it's finished.",
+          "pose": "res://assets/familiars/poses/velvet_creative.png"
         },
         {
           "id": "the_mirror",
@@ -984,7 +990,8 @@
               ],
               "next": "Our little masquerade."
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/velvet_admiring.png"
         },
         {
           "id": "our_occasion",
@@ -1043,7 +1050,8 @@
               ],
               "next": "Keep our memory."
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/velvet_everyday.png"
         }
       ],
       "ending": [
@@ -1228,10 +1236,10 @@
     {
       "id": "button_table_setting",
       "name": "Button's table",
-      "status": "placeholder art: assets/tales/placeholder/button_table/README.md",
+      "status": "painted table (Codex's technical package, art/cohesion-preparation b55636e; provisional, docs/art_integration/provenance.json). Arrangements holding a retired choice keep the placeholder pictures (legacy_base).",
       "base": [
         {
-          "art": "res://assets/tales/placeholder/button_table/table.svg",
+          "art": "res://assets/tales/button_table/table_base.png",
           "order": 0
         }
       ],
@@ -1247,6 +1255,12 @@
               "reaction": "“Oh, that one feels rather grand. I shall try to behave accordingly.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/cloth_rose_velvet.png",
+                  "order": 10
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/cloth_rose_velvet.svg",
                   "order": 10
                 }
@@ -1259,6 +1273,12 @@
               "reaction": "“A sensible choice. Very forgiving of crumbs, too.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/cloth_moss_linen.png",
+                  "order": 10
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/cloth_moss_linen.svg",
                   "order": 10
                 }
@@ -1270,6 +1290,12 @@
               "word": "midnight blue",
               "reaction": "“It looks as though we've spread a little piece of the sky across the table.”",
               "layers": [
+                {
+                  "art": "res://assets/tales/button_table/cloth_midnight_blue.png",
+                  "order": 10
+                }
+              ],
+              "legacy_layers": [
                 {
                   "art": "res://assets/tales/placeholder/button_table/cloth_midnight_blue.svg",
                   "order": 10
@@ -1372,6 +1398,12 @@
               "reaction": "“These flowers never wilt. I've always appreciated that about porcelain.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/tea_wildflower.png",
+                  "order": 20
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/tea_wildflower.svg",
                   "order": 20
                 }
@@ -1384,6 +1416,12 @@
               "reaction": "“I like these together. They look as though they've had very different adventures.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/tea_mismatched.png",
+                  "order": 20
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/tea_mismatched.svg",
                   "order": 20
                 }
@@ -1395,6 +1433,12 @@
               "word": "celestial porcelain",
               "reaction": "“The moon on this cup is slightly crooked. I've grown rather fond of it.”",
               "layers": [
+                {
+                  "art": "res://assets/tales/button_table/tea_celestial.png",
+                  "order": 20
+                }
+              ],
+              "legacy_layers": [
                 {
                   "art": "res://assets/tales/placeholder/button_table/tea_celestial.svg",
                   "order": 20
@@ -1440,6 +1484,12 @@
               "reaction": "“There. A little light makes everything feel more intentional.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/centre_lantern.png",
+                  "order": 30
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/centre_lantern.svg",
                   "order": 30
                 }
@@ -1452,6 +1502,12 @@
               "reaction": "“How lovely. I'll turn them a little so you can see the prettiest ones.”",
               "layers": [
                 {
+                  "art": "res://assets/tales/button_table/centre_flowers.png",
+                  "order": 30
+                }
+              ],
+              "legacy_layers": [
+                {
                   "art": "res://assets/tales/placeholder/button_table/centre_flowers.svg",
                   "order": 30
                 }
@@ -1463,6 +1519,12 @@
               "word": "a fallen star",
               "reaction": "“Imagine that. Having a star over for tea.”",
               "layers": [
+                {
+                  "art": "res://assets/tales/button_table/centre_fallen_star.png",
+                  "order": 30
+                }
+              ],
+              "legacy_layers": [
                 {
                   "art": "res://assets/tales/placeholder/button_table/centre_fallen_star.svg",
                   "order": 30
@@ -1496,6 +1558,12 @@
               ]
             }
           ]
+        }
+      ],
+      "legacy_base": [
+        {
+          "art": "res://assets/tales/placeholder/button_table/table.svg",
+          "order": 0
         }
       ]
     },
@@ -1738,10 +1806,10 @@
     {
       "id": "velvet_mask",
       "name": "Velvet's worktable",
-      "status": "placeholder art: assets/tales/placeholder/velvet_mask/README.md; words from docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md",
+      "status": "prepared art (art/cohesion-preparation b55636e; provisional, docs/art_integration/provenance.json): table 1280x720, masks at (320,240), ornaments at (560,376), full-frame contact shadows.",
       "base": [
         {
-          "art": "res://assets/tales/placeholder/velvet_mask/worktable.svg",
+          "art": "res://assets/tales/velvet_mask/worktable.png",
           "order": 0
         }
       ],
@@ -1772,13 +1840,23 @@
               "reaction": "“Those lovely sweeping edges. There's something rather delightful about their movement.”",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_moth_fabric.svg",
-                  "order": 20,
-                  "tint": true
+                  "art": "res://assets/tales/velvet_mask/shadow_moth.png",
+                  "order": 10
                 },
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_moth_trim.svg",
-                  "order": 30
+                  "by_color": {
+                    "mulberry": "res://assets/tales/velvet_mask/mask_moth_mulberry.png",
+                    "dusty_rose": "res://assets/tales/velvet_mask/mask_moth_dusty_rose.png",
+                    "midnight_blue": "res://assets/tales/velvet_mask/mask_moth_midnight_blue.png",
+                    "sage": "res://assets/tales/velvet_mask/mask_moth_sage.png",
+                    "ivory": "res://assets/tales/velvet_mask/mask_moth_ivory.png",
+                    "charcoal": "res://assets/tales/velvet_mask/mask_moth_charcoal.png"
+                  },
+                  "at": [
+                    320,
+                    240
+                  ],
+                  "order": 20
                 }
               ]
             },
@@ -1789,13 +1867,23 @@
               "reaction": "“Wonderful. We could make that beautifully understated or entirely excessive. Both excellent prospects.”",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_rose_fabric.svg",
-                  "order": 20,
-                  "tint": true
+                  "art": "res://assets/tales/velvet_mask/shadow_rose.png",
+                  "order": 10
                 },
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_rose_trim.svg",
-                  "order": 30
+                  "by_color": {
+                    "mulberry": "res://assets/tales/velvet_mask/mask_rose_mulberry.png",
+                    "dusty_rose": "res://assets/tales/velvet_mask/mask_rose_dusty_rose.png",
+                    "midnight_blue": "res://assets/tales/velvet_mask/mask_rose_midnight_blue.png",
+                    "sage": "res://assets/tales/velvet_mask/mask_rose_sage.png",
+                    "ivory": "res://assets/tales/velvet_mask/mask_rose_ivory.png",
+                    "charcoal": "res://assets/tales/velvet_mask/mask_rose_charcoal.png"
+                  },
+                  "at": [
+                    320,
+                    240
+                  ],
+                  "order": 20
                 }
               ]
             },
@@ -1806,13 +1894,23 @@
               "reaction": "“A little moonlight. We are certainly not lacking inspiration for that.”",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_crescent_fabric.svg",
-                  "order": 20,
-                  "tint": true
+                  "art": "res://assets/tales/velvet_mask/shadow_crescent.png",
+                  "order": 10
                 },
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/mask_crescent_trim.svg",
-                  "order": 30
+                  "by_color": {
+                    "mulberry": "res://assets/tales/velvet_mask/mask_crescent_mulberry.png",
+                    "dusty_rose": "res://assets/tales/velvet_mask/mask_crescent_dusty_rose.png",
+                    "midnight_blue": "res://assets/tales/velvet_mask/mask_crescent_midnight_blue.png",
+                    "sage": "res://assets/tales/velvet_mask/mask_crescent_sage.png",
+                    "ivory": "res://assets/tales/velvet_mask/mask_crescent_ivory.png",
+                    "charcoal": "res://assets/tales/velvet_mask/mask_crescent_charcoal.png"
+                  },
+                  "at": [
+                    320,
+                    240
+                  ],
+                  "order": 20
                 }
               ]
             }
@@ -1892,8 +1990,16 @@
               "reaction": "“Such a little detail. And yet it changes the whole thing.”",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_pearl.svg",
-                  "order": 40
+                  "art": "res://assets/tales/velvet_mask/shadow_pearl.png",
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/tales/velvet_mask/ornament_pearl.png",
+                  "at": [
+                    560,
+                    376
+                  ],
+                  "order": 30
                 }
               ]
             },
@@ -1904,8 +2010,16 @@
               "reaction": "“Such a little detail. And yet it changes the whole thing.”",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_amethyst.svg",
-                  "order": 40
+                  "art": "res://assets/tales/velvet_mask/shadow_amethyst.png",
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/tales/velvet_mask/ornament_amethyst.png",
+                  "at": [
+                    560,
+                    376
+                  ],
+                  "order": 30
                 }
               ]
             },
@@ -1915,8 +2029,16 @@
               "word": "finished with a decorative rose",
               "layers": [
                 {
-                  "art": "res://assets/tales/placeholder/velvet_mask/ornament_rose.svg",
-                  "order": 40
+                  "art": "res://assets/tales/velvet_mask/shadow_rose_ornament.png",
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/tales/velvet_mask/ornament_rose.png",
+                  "at": [
+                    560,
+                    376
+                  ],
+                  "order": 30
                 }
               ]
             },
@@ -1930,6 +2052,10 @@
             }
           ]
         }
+      ],
+      "canvas": [
+        1280,
+        720
       ]
     }
   ],
@@ -1937,7 +2063,7 @@
     {
       "id": "singing_stone",
       "name": "The stone that sang",
-      "status": "approved phenomena, reactions and methods (Dec 11 2026); placeholder art: assets/tales/placeholder/hex_workbench/README.md",
+      "status": "approved phenomena, reactions and methods (Dec 11 2026); prepared art (art/cohesion-preparation b55636e, provisional): bench, stone, specimens and the six phenomena. The notebook page is still the placeholder (HEX-17 blocked).",
       "specimens": [
         {
           "id": "flame",
@@ -1945,7 +2071,7 @@
           "short": "Flame",
           "word": "a little flame",
           "about": "“Fire is particularly responsive to its surroundings. I suspect it's quite curious itself.”",
-          "art": "res://assets/tales/placeholder/hex_workbench/flame.svg"
+          "art": "res://assets/tales/hex_workbench/flame.png"
         },
         {
           "id": "moonwater",
@@ -1953,7 +2079,7 @@
           "short": "Moonwater",
           "word": "a vial of moonwater",
           "about": "“It reflects things even when there isn't quite enough light. I haven't worked out how.”",
-          "art": "res://assets/tales/placeholder/hex_workbench/moonwater.svg"
+          "art": "res://assets/tales/hex_workbench/moonwater.png"
         },
         {
           "id": "crystal",
@@ -1961,7 +2087,7 @@
           "short": "Crystal",
           "word": "a curious crystal",
           "about": "“This one hums when certain other crystals are nearby. They seem to get along.”",
-          "art": "res://assets/tales/placeholder/hex_workbench/crystal.svg"
+          "art": "res://assets/tales/hex_workbench/crystal.png"
         },
         {
           "id": "moss",
@@ -1969,7 +2095,7 @@
           "short": "Moss",
           "word": "a little cushion of moss",
           "about": "“It grows toward things I wouldn't expect it to. I wonder what it notices that we don't.”",
-          "art": "res://assets/tales/placeholder/hex_workbench/moss.svg"
+          "art": "res://assets/tales/hex_workbench/moss.png"
         }
       ],
       "methods": [
@@ -2077,13 +2203,13 @@
       "bench": {
         "canvas": [
           1280,
-          1024
+          960
         ],
-        "art": "res://assets/tales/placeholder/hex_workbench/workbench.svg",
-        "stone": "res://assets/tales/placeholder/hex_workbench/stone.svg",
+        "art": "res://assets/tales/hex_workbench/workbench.png",
+        "stone": "res://assets/tales/hex_workbench/stone.png",
         "stone_at": [
-          640,
-          742
+          675,
+          650
         ],
         "stone_size": [
           320,
@@ -2091,19 +2217,59 @@
         ],
         "places": [
           [
-            290,
-            722
+            405,
+            582
           ],
           [
-            990,
-            722
+            930,
+            546
           ]
         ],
         "specimen_size": [
           288,
           336
         ],
-        "page": "res://assets/tales/placeholder/hex_workbench/notebook_page.svg"
+        "page": "res://assets/tales/placeholder/hex_workbench/notebook_page.svg",
+        "mouths": {
+          "moonwater": [
+            144,
+            30
+          ]
+        },
+        "painted": {
+          "lanterns": [
+            "res://assets/tales/hex_workbench/lantern_small.png",
+            "res://assets/tales/hex_workbench/lantern_medium.png",
+            "res://assets/tales/hex_workbench/lantern_large.png"
+          ],
+          "sparks": [
+            "res://assets/tales/hex_workbench/spark_small.png",
+            "res://assets/tales/hex_workbench/spark_medium.png",
+            "res://assets/tales/hex_workbench/spark_large.png"
+          ],
+          "bloom": [
+            "res://assets/tales/hex_workbench/bloom_bud.png",
+            "res://assets/tales/hex_workbench/bloom_opening.png",
+            "res://assets/tales/hex_workbench/bloom_mature.png"
+          ],
+          "echo": [
+            "res://assets/tales/hex_workbench/echo_slender.png",
+            "res://assets/tales/hex_workbench/echo_broad.png",
+            "res://assets/tales/hex_workbench/echo_secondary.png"
+          ],
+          "islands": [
+            "res://assets/tales/hex_workbench/island_small.png",
+            "res://assets/tales/hex_workbench/island_medium.png",
+            "res://assets/tales/hex_workbench/island_large.png"
+          ],
+          "meadow": [
+            "res://assets/tales/hex_workbench/meadow_bellflower.png",
+            "res://assets/tales/hex_workbench/meadow_blossom.png",
+            "res://assets/tales/hex_workbench/meadow_cluster.png"
+          ],
+          "echo_reflection": "res://assets/tales/hex_workbench/echo_reflection.png",
+          "island_drop": "res://assets/tales/hex_workbench/island_drop.png"
+        }
       }
     }
   ]

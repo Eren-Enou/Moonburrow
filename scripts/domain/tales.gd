@@ -26,6 +26,10 @@ var visiting := {}
 # arranged, by tale id, for this session only: so a remark comes now and
 # then, never after every choice, and each at most once.
 var chatter := {}
+# A redesign under way (a finished tale's `redesign` scene), by tale id:
+# {"scene", "chosen"}. Never saved: only confirming keeps it, and cancelling
+# leaves everything as it was.
+var drafts := {}
 
 const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
 # Stages that happen in conversation with the familiar, rather than in the world.
@@ -587,8 +591,13 @@ static func default_selection(category: Dictionary) -> Dictionary:
 func selection(id: String, scene_id: String) -> Dictionary:
 	var saved: Dictionary = {}
 	if active(id): saved = record().active[id].get("scenes", {}).get(scene_id, {})
+	elif drafts.has(id) and scene_id == drafts[id].scene: saved = drafts[id].chosen
 	elif scene_id == practice_scene(id): saved = practice.get(id, {})
 	elif done(id): saved = record().done[id].get("scenes", {}).get(scene_id, {})
+	return completed(scene_id, saved)
+
+# Every category of the scene, as saved or else at its default.
+static func completed(scene_id: String, saved: Dictionary) -> Dictionary:
 	var result := {}
 	for category in scene_def(scene_id).get("categories", []):
 		result[category.id] = saved.get(category.id, default_selection(category)).duplicate()
@@ -615,6 +624,7 @@ func arrange(id: String, category_id: String, option_id: String, color_id: Strin
 		var progress: Dictionary = record().active[id]
 		if not progress.has("scenes"): progress["scenes"] = {}
 		progress.scenes[scene.id] = chosen
+	elif drafts.has(id): drafts[id].chosen = chosen
 	else: practice[id] = chosen
 	var reaction := ""
 	if before.option != option_id: reaction = str(option.get("reaction", ""))
@@ -657,12 +667,19 @@ func now_and_then(id: String, scene: Dictionary, category_id: String, before: Di
 
 # The layers to draw for this tale's arrangement, in order: the scene's own
 # base, then each chosen option's layers, tinted by its category's colour
-# where a layer asks for it.
-func scene_layers(id: String, scene_id: String) -> Array:
+# where a layer asks for it, or the file painted in that colour (`by_color`).
+# A layer may sit at a place in the scene's `canvas` (`at`, its top-left);
+# otherwise it fills the frame.
+#
+# An arrangement that holds a retired choice was made for the older pictures:
+# it is drawn whole in them (`legacy_base`, each option's `legacy_layers`),
+# never as old pieces on new art.
+func scene_layers(id: String, scene_id: String, arrangement: Dictionary = {}) -> Array:
 	var scene := scene_def(scene_id)
-	var chosen := selection(id, scene_id)
+	var chosen := completed(scene_id, arrangement) if not arrangement.is_empty() else selection(id, scene_id)
+	var older := scene.has("legacy_base") and arranged_before(scene, chosen)
 	var result: Array = []
-	for layer in scene.get("base", []): result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": Color.WHITE})
+	for layer in scene.get("legacy_base" if older else "base", []): result.append(drawn(layer, "", Color.WHITE))
 	for category in scene.get("categories", []):
 		var pick: Dictionary = chosen[category.id]
 		var tint := Color.WHITE
@@ -670,12 +687,32 @@ func scene_layers(id: String, scene_id: String) -> Array:
 			if entry.id == pick.color: tint = Color(entry.rgba[0], entry.rgba[1], entry.rgba[2], 1.0)
 		for entry in category.get("retired_colors", []):
 			if entry.id == pick.color: tint = Color(entry.rgba[0], entry.rgba[1], entry.rgba[2], 1.0)
-		for layer in scene_option(scene, category.id, pick.option).get("layers", []):
-			result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": tint if layer.get("tint", false) else Color.WHITE})
+		var option := scene_option(scene, category.id, pick.option)
+		for layer in option.get("legacy_layers" if older and option.has("legacy_layers") else "layers", []):
+			result.append(drawn(layer, str(pick.color), tint if layer.get("tint", false) else Color.WHITE))
 	for effect in effects(scene, chosen):
-		for layer in effect.get("layers", []): result.append({"art": layer.art, "order": float(layer.get("order", 0)), "tint": Color.WHITE})
+		for layer in effect.get("layers", []): result.append(drawn(layer, "", Color.WHITE))
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
 	return result
+
+static func drawn(layer: Dictionary, color_id: String, tint: Color) -> Dictionary:
+	var art := str(layer.by_color.get(color_id, "")) if layer.has("by_color") else str(layer.art)
+	var result := {"art": art, "order": float(layer.get("order", 0)), "tint": tint}
+	if layer.has("at"): result.at = Vector2(layer.at[0], layer.at[1])
+	return result
+
+# Whether an arrangement holds something only the older pictures have.
+static func arranged_before(scene: Dictionary, chosen: Dictionary) -> bool:
+	for category in scene.get("categories", []):
+		var pick: Dictionary = chosen.get(category.id, {})
+		if category.get("retired_options", []).any(func(option: Dictionary) -> bool: return option.id == pick.get("option")): return true
+		if category.get("retired_colors", []).any(func(entry: Dictionary) -> bool: return entry.id == pick.get("color")): return true
+	return false
+
+# The size a scene's pieces are placed in, or none when every layer fills it.
+static func scene_canvas(scene_id: String) -> Vector2:
+	var scene := scene_def(scene_id)
+	return Vector2(scene.canvas[0], scene.canvas[1]) if scene.has("canvas") else Vector2.ZERO
 
 # The scene being arranged now: an arrange stage's, or a finished tale's
 # practice scene. "" when there is none.
@@ -683,7 +720,62 @@ func arranging(id: String) -> String:
 	if active(id):
 		var current := stage(id)
 		return str(current.scene) if str(current.get("type", "")) == "arrange" else ""
+	if drafts.has(id): return str(drafts[id].scene)
 	return practice_scene(id)
+
+# --- Redesigning what a finished tale made ------------------------------------
+#
+# A tale with `"redesign": {"scene": "<id>"}` (one of its own arrange scenes)
+# keeps two things once finished: the arrangement as it was made, which its
+# memory shows for ever (`done[id].scenes`), and the arrangement as it stands
+# now (`done[id].current`), which can be changed as often as the player likes.
+# A redesign starts from what stands now, changes only a draft, and is kept
+# only when confirmed; cancelling leaves everything as it was. Nothing is
+# given, spent or counted, so a redesign can never give a reward twice.
+# Morel's garden is the reason for it (docs/tales/MOREL_ARCHITECTURE.md).
+
+func redesign_scene(id: String) -> String:
+	return str(tale(id).get("redesign", {}).get("scene", "")) if done(id) else ""
+
+# As it was made: what the memory shows, never changed by a redesign.
+func remembered_arrangement(id: String) -> Dictionary:
+	var scene_id := redesign_scene(id)
+	if scene_id.is_empty(): return {}
+	return completed(scene_id, record().done[id].get("scenes", {}).get(scene_id, {}))
+
+# As it stands now: the last redesign confirmed, or else as it was made.
+func current_arrangement(id: String) -> Dictionary:
+	var scene_id := redesign_scene(id)
+	if scene_id.is_empty(): return {}
+	var entry: Dictionary = record().done[id]
+	return completed(scene_id, entry.get("current", {}).get(scene_id, entry.get("scenes", {}).get(scene_id, {})))
+
+func redesigning(id: String) -> bool:
+	return drafts.has(id)
+
+# Starts a redesign from what stands now. While it lasts, `arrange` changes
+# the draft and `selection` shows it.
+func begin_redesign(id: String) -> bool:
+	var scene_id := redesign_scene(id)
+	if scene_id.is_empty(): return false
+	drafts[id] = {"scene": scene_id, "chosen": current_arrangement(id)}
+	chatter.erase(id)
+	return true
+
+# Keeps the draft as what stands now. The caller saves.
+func confirm_redesign(id: String) -> Dictionary:
+	if not drafts.has(id) or redesign_scene(id).is_empty():
+		drafts.erase(id)
+		return {"ok": false, "message": "There is nothing being redesigned."}
+	var draft: Dictionary = drafts[id]
+	drafts.erase(id)
+	var changed := JSON.stringify(draft.chosen) != JSON.stringify(current_arrangement(id))
+	if changed: record().done[id]["current"] = {draft.scene: draft.chosen.duplicate(true)}
+	return {"ok": true, "changed": changed}
+
+# Leaves everything as it was.
+func cancel_redesign(id: String) -> void:
+	drafts.erase(id)
 
 func practice_scene(id: String) -> String:
 	return str(tale(id).get("practice", {}).get("scene", "")) if done(id) else ""
@@ -986,6 +1078,12 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				if practice_def.has("cast"): errors.append_array(check_lines(item, practice_def.cast, "Tale %s practice cast" % id, cat))
 				errors.append_array(check_lines(item, [practice_def.prompt], "Tale %s practice prompt" % id, cat))
 				errors.append_array(check_reactions(item, str(practice_def.scene), cat))
+		if item.has("redesign"):
+			var redesign_def: Variant = item.redesign
+			if not redesign_def is Dictionary or redesign_def.keys() != ["scene"] or not item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(redesign_def.get("scene", ""))):
+				errors.append("Tale %s: redesign is {\"scene\": one of the scenes the tale arranges}" % id)
+			elif str(item.get("practice", {}).get("scene", "")) == str(redesign_def.scene):
+				errors.append("Tale %s: a scene is practised or redesigned, not both" % id)
 		if item.has("ending_discovery") and not str(item.ending_discovery) in experiments_of(item): errors.append("Tale %s: ending_discovery must name an experiment one of its parts holds" % id)
 		if item.has("ending_cue") and not MoonAudio.known(str(item.ending_cue)): errors.append("Tale %s: unknown ending_cue" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
@@ -1015,6 +1113,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				if entry.hint is String: errors.append_array(check_lines(item, [entry.hint], where + " hint", cat))
 				else: errors.append(where + ": a hint must be text")
 			errors.append_array(check_plain(entry, where, ["title", "pass", "done"]))
+			if entry.has("pose") and (not entry.pose is String or not ResourceLoader.exists(entry.pose)): errors.append(where + ": pose is a picture of the familiar that exists")
 			if entry.has("done") and (str(entry.get("type", "")) != "arrange" or not entry.done is String or entry.done.strip_edges().is_empty()): errors.append(where + ": done is the words for finishing an arrangement")
 			if entry.has("if"):
 				errors.append_array(check_test(item, entry["if"], where, cat))
@@ -1194,7 +1293,16 @@ func validate_scenes() -> PackedStringArray:
 		if id.is_empty() or not id.is_valid_identifier() or id in ids: errors.append(where + ": scene ids must be unique letters, digits and underscores")
 		ids.append(id)
 		if str(scene.get("name", "")).is_empty(): errors.append(where + ": no name")
-		for layer in scene.get("base", []): errors.append_array(check_layer(layer, where))
+		for layer in scene.get("base", []): errors.append_array(check_layer(layer, where, scene))
+		if scene.has("canvas"):
+			var canvas: Variant = scene.canvas
+			if not canvas is Array or canvas.size() != 2 or not canvas.all(func(value: Variant) -> bool: return (value is int or value is float) and value > 0): errors.append(where + ": canvas is [width, height]")
+		# The older pictures, for arrangements that hold a retired choice.
+		if scene.has("legacy_base"):
+			if not scene.legacy_base is Array or scene.legacy_base.is_empty(): errors.append(where + ": legacy_base is the older pictures' base layers")
+			else:
+				for layer in scene.legacy_base: errors.append_array(check_layer(layer, where, scene))
+			if not scene.get("categories", []).any(func(category: Variant) -> bool: return category is Dictionary and not (category.get("retired_options", []) + category.get("retired_colors", [])).is_empty()): errors.append(where + ": legacy_base is only for scenes with retired choices")
 		var categories: Array = scene.get("categories", [])
 		if categories.is_empty(): errors.append(where + ": needs at least one category")
 		var category_ids: Array = []
@@ -1215,8 +1323,12 @@ func validate_scenes() -> PackedStringArray:
 				if option.has("bare") and (not option.bare is bool or not option.bare or not option.get("layers", []).is_empty()): errors.append(where + ": option %s is bare (true) only when it has no layers" % option_id)
 				elif not option.get("layers") is Array or (option.layers.is_empty() and not option.get("bare", false)): errors.append(where + ": option %s draws nothing" % option_id)
 				for layer in option.get("layers", []):
-					errors.append_array(check_layer(layer, where))
+					errors.append_array(check_layer(layer, where, scene, category))
 					if layer.get("tint", false) and category.get("colors", []).is_empty(): errors.append(where + ": %s has a tinted layer but %s has no colours" % [option_id, category_id])
+				if option.has("legacy_layers"):
+					if not scene.has("legacy_base") or not option.legacy_layers is Array or option.legacy_layers.is_empty(): errors.append(where + ": option %s's legacy_layers need the scene's legacy_base" % option_id)
+					else:
+						for layer in option.legacy_layers: errors.append_array(check_layer(layer, where, scene, category))
 			if category.has("default") and str(category.default) not in option_ids: errors.append(where + ": unknown default in " + category_id)
 			if options.all(func(option: Variant) -> bool: return option is Dictionary and option.get("bare", false)): errors.append(where + ": %s needs at least one option that draws something" % category_id)
 			if category.has("colors_name"):
@@ -1234,9 +1346,11 @@ func validate_scenes() -> PackedStringArray:
 				if option_id.is_empty() or option_id in known: errors.append(where + ": retired option ids in %s must be present and unused" % str(category.get("id", "")))
 				known.append(option_id)
 				if not option.get("layers") is Array or option.layers.is_empty(): errors.append(where + ": retired option %s draws nothing" % option_id)
-				for layer in option.get("layers", []): errors.append_array(check_layer(layer, where))
+				for layer in option.get("layers", []): errors.append_array(check_layer(layer, where, scene, category))
+			var offered: Array = category.get("colors", []).map(func(entry: Dictionary) -> String: return str(entry.get("id", "")))
 			for entry in category.get("retired_colors", []):
 				if str(entry.get("id", "")).is_empty() or not MoonKeeperCatalog.new().valid_color(entry.get("rgba")): errors.append(where + ": a retired colour needs an id and an opaque rgba")
+				if str(entry.get("id", "")) in offered: errors.append(where + ": colour %s is both offered and retired" % str(entry.get("id", "")))
 		if scene.has("occasional"):
 			var remarks: Variant = scene.occasional
 			if not remarks is Dictionary or remarks.is_empty(): errors.append(where + ": occasional needs changed_mind or later remarks")
@@ -1260,17 +1374,35 @@ func validate_scenes() -> PackedStringArray:
 					for option_id in (wanted if wanted is Array else [wanted]):
 						if scene_option(scene, str(category_id), str(option_id)).is_empty(): errors.append(where + ": effect %s names an unknown %s option %s" % [effect_id, category_id, option_id])
 			if effect.get("layers", []).is_empty() and str(effect.get("reaction", "")).is_empty(): errors.append(where + ": effect %s does nothing" % effect_id)
-			for layer in effect.get("layers", []): errors.append_array(check_layer(layer, where))
+			for layer in effect.get("layers", []): errors.append_array(check_layer(layer, where, scene))
 	return errors
 
-static func check_layer(layer: Variant, where: String) -> PackedStringArray:
+static func check_layer(layer: Variant, where: String, scene: Dictionary = {}, category: Dictionary = {}) -> PackedStringArray:
+	if layer is Dictionary and layer.has("by_color"):
+		# One painting per colour, instead of tinting one.
+		var errors := PackedStringArray()
+		var colors: Array = category.get("colors", []).map(func(entry: Dictionary) -> String: return str(entry.get("id", "")))
+		if colors.is_empty() or layer.has("art") or layer.has("tint") or not layer.by_color is Dictionary: errors.append(where + ": by_color is a picture for each of its category's colours, instead of art or tint")
+		elif layer.by_color.size() != colors.size() or not colors.all(func(color: String) -> bool: return layer.by_color.has(color)): errors.append(where + ": by_color needs exactly one picture for each colour")
+		else:
+			for color in layer.by_color:
+				if not layer.by_color[color] is String or not ResourceLoader.exists(layer.by_color[color]): errors.append(where + ": missing layer art " + str(layer.by_color[color]))
+		errors.append_array(check_place(layer, where, scene))
+		return errors
 	if not layer is Dictionary or not layer.get("art") is String: return PackedStringArray([where + ": a layer needs art"])
-	var errors := PackedStringArray()
+	var errors := check_place(layer, where, scene)
 	if not ResourceLoader.exists(layer.art): errors.append(where + ": missing layer art " + str(layer.art))
 	var order: Variant = layer.get("order", 0)
 	if not (order is int or order is float) or order < 0 or order > 1024: errors.append(where + ": layer order must be 0..1024")
 	if layer.has("tint") and not layer.tint is bool: errors.append(where + ": tint must be true or false")
 	return errors
+
+# A layer placed in the scene's canvas, rather than filling it.
+static func check_place(layer: Dictionary, where: String, scene: Dictionary) -> PackedStringArray:
+	if not layer.has("at"): return PackedStringArray()
+	var at: Variant = layer.at
+	if not scene.has("canvas") or not at is Array or at.size() != 2 or not at.all(func(value: Variant) -> bool: return (value is int or value is float) and value >= 0): return PackedStringArray([where + ": at is a place [x, y] in the scene's canvas"])
+	return PackedStringArray()
 
 # Titles, button labels and ideas are shown exactly as written, so a
 # placeholder there would reach the player as {braces}.
@@ -1494,10 +1626,14 @@ func valid_record(value: Variant, appearance_ok: Callable = Callable()) -> bool:
 		item = edition_for(item, entry)
 		if not entry is Dictionary or not entry.has("picks") or not valid_picks(item, entry.picks): return false
 		for key in entry:
-			if key not in ["picks", "scenes", "keepers", "names", "discoveries"]: return false
+			if key not in ["picks", "scenes", "keepers", "names", "discoveries", "current"]: return false
 		if entry.has("discoveries") and not valid_discoveries(item, entry.discoveries, true): return false
 		if entry.has("names") and not valid_names(item, entry.names): return false
 		if entry.has("scenes") and not valid_scenes(item, entry.scenes): return false
+		if entry.has("current"):
+			# Only the tale's redesign scene, and only beside the arrangement it was made as.
+			var redesigned := str(item.get("redesign", {}).get("scene", ""))
+			if redesigned.is_empty() or not entry.current is Dictionary or entry.current.keys() != [redesigned] or not entry.get("scenes", {}).has(redesigned) or not valid_scenes(item, entry.current): return false
 		if entry.has("keepers") and not valid_guests(item, entry.keepers, appearance_ok): return false
 	for id in value.active:
 		var item := find(str(id))

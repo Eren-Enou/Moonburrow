@@ -1,0 +1,1826 @@
+{
+  "about": "Written by tools/integrate_prepared_art.py from selection.json. One record per runtime file.",
+  "art_commit": "b55636efcace349ba7e462592da216f72e209742",
+  "files": [
+    {
+      "runtime": "res://assets/tales/button_table/table_base.png",
+      "asset_id": "table_base",
+      "sha256": "e55cb79596a752d577dc2f8812c7db12df2097ccc8e3312fb0fb85621e5f63dd",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/table_base.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/table_base-revised.png",
+        "sha256": "16b7c4fd15b07ce491455d5d4ebcbe944b068ed3977168bff6c460f59dac4acf",
+        "art_branch_path": "art-source/button_table/01-foundation/table_base-revised.png"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/cloth_rose_velvet.png",
+      "asset_id": "cloth_rose_velvet",
+      "sha256": "fd7542652c062c2cc3439b2a7a3adde073fd167160efbc0edc14272af4c4788f",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/cloth_rose_velvet.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/cloth_rose_velvet.png",
+        "sha256": "4a4dbfe327be6ac11109e16af4bcb9438e715fb5dd30f1d1e700582a8d4eca6a",
+        "art_branch_path": "art-source/button_table/02-tablecloths/cloth_rose_velvet.png"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/cloth_moss_linen.png",
+      "asset_id": "cloth_moss_linen",
+      "sha256": "b4875c660f1664c6a7882073c12215c08d8767bd4b44d66c6a1acf7c3c944b12",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/cloth_moss_linen.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/cloth_moss_linen.webp",
+        "sha256": "274d3310dd28e2b91569373e19bacce8faceda2dd10af0a703cb2ad9ebbafa66",
+        "art_branch_path": "art-source/button_table/02-tablecloths/cloth_moss_linen.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/cloth_midnight_blue.png",
+      "asset_id": "cloth_midnight_blue",
+      "sha256": "be847be32e38fb16e75df9a92f5f01348bd450c0cd6f7fd6851150b53ff2c02c",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/cloth_midnight_blue.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/cloth_midnight_blue.webp",
+        "sha256": "a0e892595b9ac320e437f21f0c5169c585331db138b48aab8384c54cc68844f9",
+        "art_branch_path": "art-source/button_table/02-tablecloths/cloth_midnight_blue.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/tea_wildflower.png",
+      "asset_id": "tea_wildflower",
+      "sha256": "872b32cb8ca33569147f5ac93be40c498d0080bd9b7af24b548e0145525470d8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/tea_wildflower.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/tea_wildflower.webp",
+        "sha256": "2e9d7e5c86f864d327f05904ff54857dd7ec93a9ae3e1cd669cd5251c641d8a5",
+        "art_branch_path": "art-source/button_table/03-porcelain/tea_wildflower.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/tea_mismatched.png",
+      "asset_id": "tea_mismatched",
+      "sha256": "12e4f1de316a7440185308bc31bbdec464b96bd9321c8ac9672f2bf4689a8dbd",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/tea_mismatched.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/tea_mismatched.webp",
+        "sha256": "546557373c8cc307bb0293a55440faeb8a06f390c6adc62b5bb58f6647da7cc5",
+        "art_branch_path": "art-source/button_table/03-porcelain/tea_mismatched.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/tea_celestial.png",
+      "asset_id": "tea_celestial",
+      "sha256": "1c1e874f4b969577721e66933cdb650f4d434e03470b7a90fbee848933c54e62",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/tea_celestial.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/tea_celestial.webp",
+        "sha256": "c527ac86394640411231b0b8f298a4d99ce511370359e4a1372355f29cb9bb57",
+        "art_branch_path": "art-source/button_table/03-porcelain/tea_celestial.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/centre_lantern.png",
+      "asset_id": "centre_lantern",
+      "sha256": "bcfe93e28e17f76e09703843fcd8a8920836589de64f78c63176bf44ae9262db",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/centre_lantern.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/centre_lantern-v2.webp",
+        "sha256": "25d98bfe55cd46c77491e7affbafb9c9f9015d4da1985a0ed19c060289c5c125",
+        "art_branch_path": "art-source/button_table/04-centerpieces/centre_lantern-v2.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/centre_flowers.png",
+      "asset_id": "centre_flowers",
+      "sha256": "32be2acde13b9520fb5d870d65758c4423b90a3f903406191f1140a20b10a0c8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/centre_flowers.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/centre_flowers-v1.webp",
+        "sha256": "eda5c1e13e6a80b6701232079fe68956c6b1569ec7ce2a8cda56fb8da0af4ab4",
+        "art_branch_path": "art-source/button_table/04-centerpieces/centre_flowers-v1.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/button_table/centre_fallen_star.png",
+      "asset_id": "centre_fallen_star",
+      "sha256": "82304ab36990915bce5cb2200d7eb38da88998866a9cb0d723d8a017794cbc88",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/tales/button_table/centre_fallen_star.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "reference/Button/earlier-native/button-table/04-centerpieces/centre_fallen_star-v3.webp",
+        "sha256": "06698c4c31bcf4b0076260cda9be2833d1f8030203fa9333cfb0b11f4d804469",
+        "art_branch_path": "art-source/button_table/04-centerpieces/centre_fallen_star-v3.webp"
+      },
+      "manifest": "docs/art-review/button-table/asset-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/worktable.png",
+      "asset_id": "VELVET-05",
+      "sha256": "5dd40760da116cb776c19734dee1943eeb16c10e8d988514200d50354b4031ab",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-05.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-05__Maskmaking_Worktable.webp",
+        "sha256": "18513c615853fc12c867f57efb6d3d3459776cf7ea3eef9d42324ac4fcadadd8",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/scene/VELVET-05__Maskmaking_Worktable.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/invitation.png",
+      "asset_id": "VELVET-04-V2",
+      "sha256": "ac87ee924859f2c777ae1fc0bf5612b93aae9cdc2d92ce5c19003879a347f1ea",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-04-V2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-04-V2__Forgotten_Invitation.webp",
+        "sha256": "f8817cb994cf974f4e0974e48a616f1d529d98bdf29ef057c7c59f2f1a6ee99d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/story/VELVET-04-V2__Forgotten_Invitation.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_mulberry.png",
+      "asset_id": "VELVET-06A mulberry",
+      "sha256": "19d974731d921cdc1ab5d111316df3abe77049e102697fc091f8475fd199d9be",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_dusty_rose.png",
+      "asset_id": "VELVET-06A dusty_rose",
+      "sha256": "957c71b6157daf221e18eeac76ffab64e3d492897bfb2f32800b2657102c2db8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_midnight_blue.png",
+      "asset_id": "VELVET-06A midnight_blue",
+      "sha256": "8d623d6624da2928917e915ec618b9719099775a7a6cfe697f9cfef1c051d45e",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_sage.png",
+      "asset_id": "VELVET-06A sage",
+      "sha256": "cc5d6cf056e8eb634d0adadafa5c70e156fe662581d39f3a270693fea6ef2520",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_ivory.png",
+      "asset_id": "VELVET-06A ivory",
+      "sha256": "7f6bd594c18fb5b994daa050457255cd683c5ccf9878517c0e80d9cb80938dbd",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_moth_charcoal.png",
+      "asset_id": "VELVET-06A charcoal",
+      "sha256": "8dc080c8bbb3664d03d0cfc5aedea2b35a511d56ea23d018525d3fdfe3c23fb3",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_mulberry.png",
+      "asset_id": "VELVET-06B mulberry",
+      "sha256": "15d2da98e57f66564dd1945612bd99ea963ac1a9491f533846520372a2bfa4f3",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_dusty_rose.png",
+      "asset_id": "VELVET-06B dusty_rose",
+      "sha256": "855cd67a14259bcece740fd713b42d48c950d2c677d5ebdc1a64d4e50cc7bfe2",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_midnight_blue.png",
+      "asset_id": "VELVET-06B midnight_blue",
+      "sha256": "45a56a6ede956124ca173ddac95cb56a121c6a63354bc901ee5674c5f1bd4a6b",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_sage.png",
+      "asset_id": "VELVET-06B sage",
+      "sha256": "a7e018a143e20c21a4b2482d04bdc361fc2384674c2144e0c3942ad9782f3931",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_ivory.png",
+      "asset_id": "VELVET-06B ivory",
+      "sha256": "b7e115196022e5ed3a8c40c75ed53dd47eb7ec25d3ecaad00f6d39ed4fb96124",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_rose_charcoal.png",
+      "asset_id": "VELVET-06B charcoal",
+      "sha256": "371126d164f7bcd9c706dd8d2e0ab3b492139c3e6987f1c7a4ef6fe5bb753425",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_mulberry.png",
+      "asset_id": "VELVET-06C mulberry",
+      "sha256": "dc7370dde1498964e3f8b7fc62febfff8fceb8586226ca5cd1e385cd5baed3f3",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_dusty_rose.png",
+      "asset_id": "VELVET-06C dusty_rose",
+      "sha256": "538fa5c2e1aef4ecef32c128dfdcae5d6fc40bafd4c6206ca01d3bb44e5284da",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_midnight_blue.png",
+      "asset_id": "VELVET-06C midnight_blue",
+      "sha256": "7671c77fe26f8c6c74e32be0a7a622b9ece2cfe4f5c0ecde20213301e667fe08",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_sage.png",
+      "asset_id": "VELVET-06C sage",
+      "sha256": "cb0a551c2ff8193b5bd961eb1b1bc306e031484036e31cb5ebeec3a3935cad8f",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_ivory.png",
+      "asset_id": "VELVET-06C ivory",
+      "sha256": "35031b60b20972a9fa6be816d2bea6e431bfa89a544f536a11f596c257f239c6",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/mask_crescent_charcoal.png",
+      "asset_id": "VELVET-06C charcoal",
+      "sha256": "a11f8b4b51fca5e731e1aba6c5445b519f03eeacdaab4949d863280b4b885873",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_moth.png",
+      "asset_id": "VELVET-06A shadow",
+      "sha256": "282475212f2cec6a94828f639a5803bcc050e1c06df850cc8a52d70094841a6f",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06A-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06A__Moth_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_rose.png",
+      "asset_id": "VELVET-06B shadow",
+      "sha256": "0501bd2538db86c683d7a41eedfe5b6d1f2e0f89bc6451350cb7fa451c7e70cb",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06B-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06B__Rose_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_crescent.png",
+      "asset_id": "VELVET-06C shadow",
+      "sha256": "8fee7e596738884772b0dd804ca64ce6c584b6791b72c07102e869f4bb1a698e",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-06C-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/masks/VELVET-06C__Crescent_Mask.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/ornament_pearl.png",
+      "asset_id": "VELVET-07A",
+      "sha256": "3b80505da3acd9f36113a677462c68886fb4770d8a6baf2c23fe8ac6fca3f531",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-07A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07A__Pearl_Ornament.webp",
+        "sha256": "4901186925da82610498a8600c38682b0acdad1fdba1890c9ce878910b2e82da",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07A__Pearl_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/ornament_amethyst.png",
+      "asset_id": "VELVET-07B",
+      "sha256": "7296861dc4c573aca6e7d91816c390020a393039ae025d2e3baa272684f8eea8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-07B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07B__Amethyst_Ornament.webp",
+        "sha256": "d22d50ecdbaa5bde489b7831f8c3304ef71bc2b57516f1abec9e4953344aac16",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07B__Amethyst_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/ornament_rose.png",
+      "asset_id": "VELVET-07C",
+      "sha256": "6a1bce46b303381a445af8bab1c63e12452d2c82920e6f5db179c2750956c0e8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-07C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07C__Silk_Rose_Ornament.webp",
+        "sha256": "7799ac7a7a4041584aee4710def82c805ba527b8ef5543382cc357f519eb66f4",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07C__Silk_Rose_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_pearl.png",
+      "asset_id": "VELVET-07A shadow",
+      "sha256": "fbd2cdf182d8553a66c1f0c69d6b82ad4b9632f33f19e7a6cce00e9a704281db",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07A-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07A__Pearl_Ornament.webp",
+        "sha256": "4901186925da82610498a8600c38682b0acdad1fdba1890c9ce878910b2e82da",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07A__Pearl_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_amethyst.png",
+      "asset_id": "VELVET-07B shadow",
+      "sha256": "1a7af0b50f5a5d33fc8c681fe3d56b52f71ca11f297ba244e3272002dd85c3af",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07B-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07B__Amethyst_Ornament.webp",
+        "sha256": "d22d50ecdbaa5bde489b7831f8c3304ef71bc2b57516f1abec9e4953344aac16",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07B__Amethyst_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/velvet_mask/shadow_rose_ornament.png",
+      "asset_id": "VELVET-07C shadow",
+      "sha256": "c9c7f29ca6133b777120670c32b5f317af0ea4f6b604e7954ee2fd9354dcd38b",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/contacts/VELVET-07C-shadow.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-07C__Silk_Rose_Ornament.webp",
+        "sha256": "7799ac7a7a4041584aee4710def82c805ba527b8ef5543382cc357f519eb66f4",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/ornaments/VELVET-07C__Silk_Rose_Ornament.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/velvet_everyday.png",
+      "asset_id": "VELVET-01",
+      "sha256": "cff5c5a2a1ea3695bfbccf4195e4dd1f6bbf3fcce9dad6a5337b85db308795e2",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-01.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-01__Everyday_Companion.webp",
+        "sha256": "f1e5fc8e575552f1385070dd7dec5d01382f5fade6d4fa26d98ff7750c159b02",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-01__Everyday_Companion.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/velvet_creative.png",
+      "asset_id": "VELVET-02",
+      "sha256": "4505616a87a481ca63a6c192105926ce5e202d69bcf16db4d732379557719c4e",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-02.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-02__Creative_Enthusiasm.webp",
+        "sha256": "9c01a61f81636231d77ff704553fe9e1c0be3f3a003c85b29a9533d3fafd385a",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-02__Creative_Enthusiasm.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/velvet_admiring.png",
+      "asset_id": "VELVET-03",
+      "sha256": "da284df1176a075beb7c3d9a96255ee1ea4048485873b700b5c21585b4cba2b3",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/VELVET-03.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Velvet/VELVET-03__Admiring_the_Creation.webp",
+        "sha256": "f50b7a1cbcf431f3ddc4135bdaf31f1b42d045c374a34dc4f7a21c6c754caee8",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Velvet/approved/character/VELVET-03__Admiring_the_Creation.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/workbench.png",
+      "asset_id": "HEX-05",
+      "sha256": "a4a2c8e254458d4ba05fdc5358e48175634193b3075bb914cd9e50d6b03423de",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-05.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-05__Clean_Runtime_Workbench.webp",
+        "sha256": "9b455148d00082f51b828f2916d371500c1afec32a38ba5fed7e519ce52711e7",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/scene/HEX-05__Clean_Runtime_Workbench.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/stone.png",
+      "asset_id": "HEX-06",
+      "sha256": "03528fbcfe8ac0a861fa28fbbb66e46e33a486bdc709d43b50c31b3b1817e4f1",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-06.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-06__Chiming_Stone_and_Cushion.webp",
+        "sha256": "3b6c2bd0fba2df45856b12db0ac8d122cea22da2bc21d33483d7026f7dcf4d15",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-06__Chiming_Stone_and_Cushion.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/flame.png",
+      "asset_id": "HEX-07",
+      "sha256": "a208a97c45a5b0837746fa2ddd2e32eaf1e153ed591793ec15915fc707800f3c",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-07.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-07__Little_Flame.webp",
+        "sha256": "ed87fd7cf7cff50ffa8bedf375cd5bc5c45365897da34f147cac4921640404ed",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-07__Little_Flame.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/moonwater.png",
+      "asset_id": "HEX-08",
+      "sha256": "64aa7deb6b35a871a1b8046e5db692929f7c63cc58b0ef1795b2a1e44ea821da",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-08.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-08__Moonwater.webp",
+        "sha256": "ed16106c6feecc4ab44e3130bb12e8c6b14f87b47f59eef5f56de919bc846866",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-08__Moonwater.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/crystal.png",
+      "asset_id": "HEX-09",
+      "sha256": "4866fbcd13e0974920d863661c41f29f96c77533e7f3b1fc0f815e0457c3890b",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-09.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-09__Curious_Crystal.webp",
+        "sha256": "f15b191f54871c145e37666b5414629d582638a5e5787eaec3b6d401c1b69da7",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-09__Curious_Crystal.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/moss.png",
+      "asset_id": "HEX-10",
+      "sha256": "deca20b9b0bd456c686a011aa9d17e625fbe7d00985268d5fef414d97e5bed4c",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-10.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-10__Moss_Cushion.webp",
+        "sha256": "590b5522cad18c40f5bf27634229d1c1604b843be3fab3c37d761571ef6b2ac0",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/specimens/HEX-10__Moss_Cushion.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/lantern_small.png",
+      "asset_id": "HEX-11A",
+      "sha256": "078273a7dc31f6be04265128897767f5d4eb8c71e15e08446976384e48bffc39",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-11A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-11A__Rain_of_Little_Lanterns_Small.webp",
+        "sha256": "34f27d61980dd24a41210ad420b711ed4336246eee3f38730daeb4c4d0cc3fe5",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11A__Rain_of_Little_Lanterns_Small.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/lantern_medium.png",
+      "asset_id": "HEX-11B",
+      "sha256": "dd5a877d4a82ecbd7d1f819d6b3432ab9d979281ebcfcf517ebe4ccb46bd139c",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-11B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-11B__Rain_of_Little_Lanterns_Medium.webp",
+        "sha256": "c0fa5c4db6d2fea7ef7569917a6ebb8db700a83ba3fc261471a7b5b81f26aa9f",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11B__Rain_of_Little_Lanterns_Medium.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/lantern_large.png",
+      "asset_id": "HEX-11C",
+      "sha256": "e19eb6bfa3bf1039c7fab616302f35e9ab7a31b2560e403361eabcdb1268be1a",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-11C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-11C__Rain_of_Little_Lanterns_Large.webp",
+        "sha256": "2df632f1322a57f8f85f21cf9f1787803f966124954d6e947be7a4c80416b572",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-11/HEX-11C__Rain_of_Little_Lanterns_Large.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/spark_small.png",
+      "asset_id": "HEX-12A",
+      "sha256": "ebcab70ffa9ff2614f4280d04dbc68e9aef5283fc2b7f506ffb3f0578d063429",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-12A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-12A__Wandering_Sparks_Small.webp",
+        "sha256": "4e8917827dbee3987f6816b9f9e1f4693d1d1c70f1e7ada74f7196acf3b24af9",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12A__Wandering_Sparks_Small.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/spark_medium.png",
+      "asset_id": "HEX-12B",
+      "sha256": "55fc7bf605f4910d26dacb283f8859b9bf933606a96fcbb0a8866b1e63092c33",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-12B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-12B__Wandering_Sparks_Medium.webp",
+        "sha256": "2eda113c04c5a4c43eaf6ade82388808d6338ce6523e7e04d82e567c1f20ddb6",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12B__Wandering_Sparks_Medium.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/spark_large.png",
+      "asset_id": "HEX-12C",
+      "sha256": "868579659536fc8564c0b4d1c6c5c816ea38cdd9729a0e1f6992911d13e0c90e",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-12C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-12C__Wandering_Sparks_Large.webp",
+        "sha256": "7166f3926294b22436f1a1ad6a4643c9c88fce572e00a4352d66ede7410c731c",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-12/HEX-12C__Wandering_Sparks_Large.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/bloom_bud.png",
+      "asset_id": "HEX-13A",
+      "sha256": "daf1c06a96c76a862f36f5189744f085f7a48869d936bafe57d48e23b300034a",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-13A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-13A__Hearthbloom_Bud.webp",
+        "sha256": "55361f8d3b5b1268f6e238183aaf5a072eeaa9c8e87b1537c036dd82f452be6d",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13A__Hearthbloom_Bud.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/bloom_opening.png",
+      "asset_id": "HEX-13B",
+      "sha256": "ef2974b79ced4b55934a6cf6aaea882b69f5d2a521b138f9753486ef253f5016",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-13B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-13B__Hearthbloom_Partially_Open.webp",
+        "sha256": "695cb11d580842da30676de866e7a35b17d8f770f93b29778af0bd9e66ca82f8",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13B__Hearthbloom_Partially_Open.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/bloom_mature.png",
+      "asset_id": "HEX-13C",
+      "sha256": "d952fa51758fed4cef1bb7293419f4967b2958f2287223a5431bbe2f982a1c86",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-13C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-13C__Hearthbloom_Mature.webp",
+        "sha256": "112c7d4e6e7e7c5d88159de159670fcb6a11bd503a48aa9d2838e3d7e6159728",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-13/HEX-13C__Hearthbloom_Mature.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/echo_slender.png",
+      "asset_id": "HEX-14A",
+      "sha256": "07964af99270de102fca4f76ebe1bc0e9e3ddfb899bb3d9d3381bc7c83905ae9",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-14A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-14A__Moons_Echo_Slender_Ribbon.webp",
+        "sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14A__Moons_Echo_Slender_Ribbon.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/echo_broad.png",
+      "asset_id": "HEX-14B",
+      "sha256": "c31493a6d414296f3ae183102d26091218783ab930a544804072d3b12739834c",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-14B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-14B__Moons_Echo_Broad_Ribbon.webp",
+        "sha256": "f10cadb34c579a811bd55fb5e45231a828d2a8f51d275b49fdd1da130ff21fef",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14B__Moons_Echo_Broad_Ribbon.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/echo_secondary.png",
+      "asset_id": "HEX-14C",
+      "sha256": "55b9c3c4ec1cd962b6ad505f9df683f68a06f7debd6f22e04b4b2efcc1891adb",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-14C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-14C__Moons_Echo_Secondary_Echo.webp",
+        "sha256": "f165b386b187d77681297948210d44c4e6bb045bedb310820f5d6430f639a255",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14C__Moons_Echo_Secondary_Echo.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/echo_reflection.png",
+      "asset_id": "HEX-14D",
+      "sha256": "a0ba3af82f261e28123a82e7f1812765c2e02cac805e8d3a9c74547da1b1a3e1",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-14D.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-14D__Moons_Echo_Tabletop_Reflection.webp",
+        "sha256": "c11cf4c249dac693fe8621aa13fc041ad60a6d8584a986af628a07fa633ec038",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14D__Moons_Echo_Tabletop_Reflection.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/island_small.png",
+      "asset_id": "HEX-15A",
+      "sha256": "58f7a3d4be8fca41a81909122c21a742fa5a30a78d28fd7198bd0eaaa74c0dce",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-15A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-15A__Floating_Garden_Small_Island.webp",
+        "sha256": "cf40c6d813c2351fbc713e1f4b4f46d6b45777c3f31b4b0764e7fce136fb7d7e",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15A__Floating_Garden_Small_Island.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/island_medium.png",
+      "asset_id": "HEX-15B",
+      "sha256": "9e8af102bfdaa97c75e76ed08063e5050941a75f732c5c29ba790e1b24b67a2e",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-15B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-15B__Floating_Garden_Medium_Island.webp",
+        "sha256": "08239d8c188898aea6527e0f304b6d97e98773bd827d514960d386c84856d4af",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15B__Floating_Garden_Medium_Island.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/island_large.png",
+      "asset_id": "HEX-15C",
+      "sha256": "d9a1345840433f607e0eaad4165ea93db42ded091acf5dec4b637018d8492cbd",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-15C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-15C__Floating_Garden_Large_Island.webp",
+        "sha256": "a51bb669483a5312fc246e22574afdba742a2b27231d5fa36a125d7d88b35dce",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15C__Floating_Garden_Large_Island.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/island_drop.png",
+      "asset_id": "HEX-15D",
+      "sha256": "776e5bdf32b2d92585c0e606f419908f6d05f7de4d79ccdcdd02a9d4771e64de",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-15D.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-15D__Floating_Garden_Water_Droplet.webp",
+        "sha256": "fa298585fb31da383a7471f3364b64ab5165718d4ec7c6d3b227f06fabeafc85",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-15/HEX-15D__Floating_Garden_Water_Droplet.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/meadow_bellflower.png",
+      "asset_id": "HEX-16A",
+      "sha256": "80b60978d47ad73869ab90d390e80f9f3f036417653a3ff44baea83cda72f84f",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-16A.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-16A__Singing_Meadow_Bellflower.webp",
+        "sha256": "1439c510e277432764f1f420f80c1221564e0630063f901f86dc1a09c9069173",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16A__Singing_Meadow_Bellflower.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/meadow_blossom.png",
+      "asset_id": "HEX-16B",
+      "sha256": "098e68ec38b4067377e9c2822f6b183319af96dfd30c2b652df73578f2d4e784",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-16B.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-16B__Singing_Meadow_Open_Blossom.webp",
+        "sha256": "cfc3dcd631c4587ced20528eb86d49b8fbb489b2e688679056a8e8ad6708a922",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16B__Singing_Meadow_Open_Blossom.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/meadow_cluster.png",
+      "asset_id": "HEX-16C",
+      "sha256": "bd03b7426622cfe7f67aae0fcacf050a6c2769247574bb3c2458395939a8e605",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-16C.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-16C__Singing_Meadow_Branching_Cluster.webp",
+        "sha256": "8fb3b9950294ea35b4cf54d5cc87d1b8b8856497e8e03327bce5ab53fa1f3fc1",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-16/HEX-16C__Singing_Meadow_Branching_Cluster.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/hex_everyday.png",
+      "asset_id": "HEX-01",
+      "sha256": "ee7f468ae288dc2412886e50a40414b2a8a5c004d7a0fb6c0e65aef211b4d9ce",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-01.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-01__Everyday.webp",
+        "sha256": "0345c561f7bda48275fb071d77d5475aa2110585dfa11cac83073e0572b84ff2",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-01__Everyday.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/hex_excited.png",
+      "asset_id": "HEX-02-V2",
+      "sha256": "6ea1b469c087bd2134d440182d2a0ef5f30e4228ce39bada3f3953d9a6c6e5b8",
+      "derivative": {
+        "branch": "art/cohesion-preparation",
+        "commit": "b55636efcace349ba7e462592da216f72e209742",
+        "path": "assets/art-prepared/hex-velvet-v1/HEX-02-V2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-02-V2__Excited_Discovery.webp",
+        "sha256": "b4ec4893c7ba3be492b3592f1c24c98c9dabf1a43afc4c8b6037afb0b0333b94",
+        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-02-V2__Excited_Discovery.webp"
+      },
+      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    }
+  ]
+}

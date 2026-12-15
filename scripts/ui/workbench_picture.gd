@@ -5,10 +5,11 @@ extends Control
 # been set beside it, and what they are doing together. The pictures come from
 # an experiment's `bench` (content/tales.json) and everything is measured in
 # the painting's own pixels, so painted art can take the place of the
-# temporary art without a word here changing. The six phenomena and the light
-# are drawn, not painted: lines, small shapes and one soft glow, with no
-# shader and no second viewport. How the stone was asked changes how a
-# phenomenon arrives and moves, never what it is.
+# temporary art without a word here changing. A phenomenon with paintings
+# (`bench.painted`) moves its painted pieces along the paths below; one
+# without is drawn with lines, small shapes and one soft glow. Either way
+# there is no shader and no second viewport. How the stone was asked changes
+# how a phenomenon arrives and moves, never what it is.
 
 const SHAPES := ["lanterns", "sparks", "bloom", "echo", "islands", "meadow"]
 # The moment shown when motion is reduced: everything there, nothing moving.
@@ -46,6 +47,9 @@ var fixed_height := 0.0
 var clock := 0.0
 var begun := 0.0
 var art := {}
+# The painted pieces of the phenomenon on the bench now, and nothing else:
+# let go of when another takes its place.
+var pieces := {}
 var behind: Layer
 var things: Layer
 var front: Layer
@@ -111,6 +115,7 @@ func answer(method_id: String) -> void:
 	shape = str(MoonExperiments.together(experiment, beside).get("shape", ""))
 	manner = str(MoonExperiments.method(experiment, method_id).get("manner", ""))
 	begun = clock
+	pieces = painted_pieces(shape)
 	for layer in [behind, front]: layer.modulate.a = 1.0
 	redraw()
 
@@ -136,6 +141,41 @@ static func point(pair: Array) -> Vector2:
 
 func stone_at() -> Vector2:
 	return point(bench.stone_at)
+
+# A place given for the first bench (1280 by 1024), on this one.
+func on_bench(x: float, y: float) -> Vector2:
+	return Vector2(x * bench.canvas[0] / 1280.0, y * bench.canvas[1] / 1024.0)
+
+# Where a specimen's own light leaves it: its painted mouth, if it has one.
+func spout(specimen_id: String, otherwise: Vector2) -> Vector2:
+	var local: Variant = bench.get("mouths", {}).get(specimen_id)
+	if local == null: return where(specimen_id) + otherwise
+	return where(specimen_id) - point(bench.specimen_size) * 0.5 + point(local)
+
+# The paintings for a phenomenon, loaded now (not kept for the whole game):
+# {"at": [three], "reflection", "drop"}. Empty if it has none, or one is
+# missing, and then it is drawn instead.
+func painted_pieces(of_shape: String) -> Dictionary:
+	var paths: Variant = bench.get("painted", {}).get(of_shape)
+	if not paths is Array or paths.size() != 3 or not paths.all(func(path: Variant) -> bool: return ResourceLoader.exists(str(path))): return {}
+	var result := {"at": paths.map(func(path: Variant) -> Texture2D: return load(str(path)) as Texture2D)}
+	for extra in [["echo", "echo_reflection", "reflection"], ["islands", "island_drop", "drop"]]:
+		var path := str(bench.painted.get(extra[1], ""))
+		if of_shape == extra[0] and ResourceLoader.exists(path): result[extra[2]] = load(path) as Texture2D
+	return result
+
+# One painted piece: its `anchor` (in its own pixels) at `at`, scaled and
+# turned about that point.
+func sprite(c: Layer, texture: Texture2D, at: Vector2, anchor: Vector2, scale: float, alpha: float, turn: float = 0.0) -> void:
+	if texture == null or alpha <= 0.003 or scale <= 0.001: return
+	c.draw_set_transform_matrix(fit() * Transform2D(turn, Vector2(scale, scale), 0.0, at))
+	c.draw_texture(texture, -anchor, Color(1, 1, 1, minf(alpha, 1.0)))
+	c.draw_set_transform_matrix(fit())
+
+# Where the piece of a growing thing meets the ground, and the middle of a
+# floating one, in the 320 by 384 frames the paintings share.
+const GROUND := Vector2(160, 372)
+const MIDDLE := Vector2(160, 192)
 
 # Where this specimen stands, on whichever side it was put.
 func where(specimen_id: String) -> Vector2:
@@ -203,9 +243,12 @@ func paint_behind(c: Layer) -> void:
 			"crystal": glow(c, where(id), 170, Color("c9a2ee", 0.15 + 0.05 * breath))
 	if shape == "": return
 	var tint: Color = {"lanterns": Color("f2cf8a"), "sparks": Color("d8c2ff"), "bloom": Color("f3a95c"), "echo": Color("b9d6ff"), "islands": Color("b7dcc0"), "meadow": Color("e3d0ff")}[shape]
-	var here := {"lanterns": Vector2(640, 420), "echo": stone_at() + Vector2(0, -60), "islands": Vector2(640, 380)}.get(shape, Vector2.ZERO) as Vector2
+	var here := {"lanterns": on_bench(640, 420), "echo": stone_at() + Vector2(0, -60), "islands": on_bench(640, 380)}.get(shape, Vector2.ZERO) as Vector2
 	if here == Vector2.ZERO: here = where({"sparks": "flame", "bloom": "moss", "meadow": "moss"}[shape]) + Vector2(0, -80)
 	glow(c, here, 430 * way().reach, Color(tint, 0.16 * way().light * minf(arrived(s), 1.0) * (0.65 + 0.35 * beat(s))))
+	# Moon's Echo also lies on the table, faintly, under everything on it.
+	if shape == "echo" and pieces.has("reflection"):
+		sprite(c, pieces.reflection, stone_at() + Vector2(0, 30), Vector2(512, 192), 0.95 * way().reach, 0.24 * minf(arrived(s), 1.0))
 
 func paint_front(c: Layer) -> void:
 	if shape == "": return
@@ -213,6 +256,15 @@ func paint_front(c: Layer) -> void:
 	asked(c, s)
 	var chance := RandomNumberGenerator.new()
 	chance.seed = 11
+	if not pieces.is_empty():
+		match shape:
+			"lanterns": painted_lanterns(c, s, chance)
+			"sparks": painted_sparks(c, s, chance)
+			"bloom": painted_bloom(c, s, chance)
+			"echo": painted_echo(c, s)
+			"islands": painted_islands(c, s, chance)
+			"meadow": painted_meadow(c, s, chance)
+		return
 	match shape:
 		"lanterns": lanterns(c, s, chance)
 		"sparks": sparks(c, s, chance)
@@ -241,7 +293,7 @@ func asked(c: Layer, s: float) -> void:
 
 # Drops of moonwater climb out of the vial, each with a small gold light.
 func lanterns(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
-	var mouth := where("moonwater") + Vector2(0, -90)
+	var mouth := spout("moonwater", Vector2(0, -90))
 	var t := moving(s)
 	for index in int(17 * way().count):
 		var across: float = chance.randf_range(-430, 430)
@@ -254,7 +306,7 @@ func lanterns(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
 		var age := t * (1.3 if manner == "whisper" else 1.0) - index * 0.42
 		if age <= 0.0: continue
 		var life := fposmod(age * 0.14, 1.0)
-		var x := lerpf(mouth.x, clampf(640 + across * way().reach, 90, 1190), eased(life * 1.5)) + 26 * sway(s + index) * life
+		var x := lerpf(mouth.x, clampf(bench.canvas[0] * 0.5 + across * way().reach, 90, bench.canvas[0] - 90), eased(life * 1.5)) + 26 * sway(s + index) * life
 		var at := Vector2(x, maxf(mouth.y - climb * way().reach * life, 70))
 		var seen: float = minf(sin(minf(life, 0.999) * PI) * 2.6, 1.0)
 		var lit: float = seen * way().light * (0.7 + 0.3 * beat(s + index))
@@ -347,14 +399,14 @@ func echo(c: Layer, s: float) -> void:
 func islands(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
 	var bed := where("moss") + Vector2(0, -20)
 	var t := moving(s)
-	var homes := [Vector2(430, 330), Vector2(760, 250), Vector2(950, 400), Vector2(250, 440), Vector2(620, 470), Vector2(1110, 270), Vector2(150, 250)]
+	var homes := [on_bench(430, 330), on_bench(760, 250), on_bench(950, 400), on_bench(250, 440), on_bench(620, 470), on_bench(1110, 270), on_bench(150, 250)]
 	var count := clampi(roundi(5 * way().count), 3, homes.size())
 	for index in count:
 		var big: float = chance.randf_range(52, 78)
 		var up := eased((s * way().pace * (2.6 if manner == "call" else 1.0) - index * 0.45) / 2.6)
 		if up <= 0.01: continue
 		var home: Vector2 = homes[index]
-		home.y = lerpf(620, home.y, way().reach * 0.95)
+		home.y = lerpf(on_bench(0, 620).y, home.y, way().reach * 0.95)
 		var at := bed.lerp(home, up) + Vector2(16 * sway(s + index * 0.5), 13 * sin(t * 1.2 + index * 1.8) * up)
 		big *= 0.5 + 0.5 * up
 		# Roots, and what they carry.
@@ -400,6 +452,129 @@ func meadow(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
 			var tip: Vector2 = head + Vector2.from_angle(lean + shard[0] - PI * 0.5) * shard[1] * grown
 			facet(c, head + Vector2(0, 6), tip, 15.0 * grown, shard[2])
 		c.draw_arc(head + Vector2(0, -20), 34 + ring * 64, 0, TAU, 34, Color("f3eaff", rung * 0.75 * way().light), 3.5, true)
+
+# --- Painted ---------------------------------------------------------------------
+# The same journeys as the drawn phenomena, carrying the paintings: fewer of
+# them, as each is a whole small picture.
+
+# Moonwater lanterns rise from the vial's mouth, glowing as they go.
+func painted_lanterns(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
+	var from := spout("moonwater", Vector2(0, -90))
+	var t := moving(s)
+	for index in int(7 * way().count):
+		var aside: float = chance.randf_range(-430, 430)
+		var climb: float = chance.randf_range(260, 430)
+		if index == 0:
+			aside = -70.0
+			climb = 500.0
+		var age := t * (1.3 if manner == "whisper" else 1.0) - index * 0.7
+		if age <= 0.0: continue
+		var life := fposmod(age * 0.12, 1.0)
+		var x := lerpf(from.x, clampf(bench.canvas[0] * 0.5 + aside * way().reach, 110, bench.canvas[0] - 110), eased(life * 1.5)) + 26 * sway(s + index) * life
+		var at := Vector2(x, maxf(from.y - climb * way().reach * life, 110))
+		var seen: float = minf(sin(minf(life, 0.999) * PI) * 2.6, 1.0)
+		var lit: float = seen * way().light * (0.7 + 0.3 * beat(s + index))
+		var big := (0.26 + 0.05 * (index % 3)) * (1.0 + 0.04 * beat(s + index))
+		glow(c, at, 150 * big * 3.0, Color("f8c66a", 0.36 * lit))
+		sprite(c, pieces.at[index % 3], at, MIDDLE, big * minf(life * 6.0, 1.0), seen, 0.08 * sin(t + index))
+
+# Crystal sparks leave the stone and circle the flame; where two meet, they ring.
+func painted_sparks(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
+	var fire := where("flame") + Vector2(0, -70)
+	var t := moving(s)
+	var places: Array = []
+	for index in int(7 * way().count):
+		var wide: float = chance.randf_range(125, 250) * way().reach
+		var turn: float = chance.randf() * TAU + t * (0.55 + 0.05 * index) * (1 if index % 3 != 0 else -1)
+		var out := eased((s * way().pace * (3.0 if manner == "call" else 1.0) - index * 0.32) / 1.7)
+		if out <= 0.0: continue
+		var home := fire + Vector2(cos(turn) * minf(wide, 225), sin(turn) * wide * 0.72)
+		var at := (stone_at() + Vector2(0, -50)).lerp(home, out) + Vector2(0, -120 * sin(out * PI))
+		places.append(at)
+		glow(c, at, 60 + 10 * beat(s), Color("cdb4ff", 0.30 * way().light))
+		sprite(c, pieces.at[index % 3], at, MIDDLE, (0.2 + 0.04 * (index % 3)) * (0.6 + 0.4 * out) * (1.0 + 0.08 * beat(s)), minf(out * 2.0, 1.0), turn * 0.3)
+	for first in places.size():
+		for second in range(first + 1, places.size()):
+			var apart: float = places[first].distance_to(places[second])
+			if apart < 70.0: c.draw_arc((places[first] + places[second]) * 0.5, 34 + (70.0 - apart), 0, TAU, 30, Color("fff4d6", 0.75 * (1.0 - apart / 70.0)), 3.0, true)
+
+# Hearthblooms open on the moss one after another, bud to flower.
+func painted_bloom(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
+	# The top of the painted mound, which sits low in its frame.
+	var bed := where("moss") + Vector2(0, 40)
+	var spots := [Vector2(-8, -14), Vector2(-86, 0), Vector2(82, -4), Vector2(-40, 18), Vector2(44, 20), Vector2(-110, 24)]
+	for index in mini(int(4 * way().count) + 1, spots.size()):
+		var open := eased((s * way().pace * (3.2 if manner == "call" else 1.0) - index * 0.30) / 1.6)
+		if open <= 0.0: continue
+		var foot: Vector2 = bed + spots[index]
+		var big: float = chance.randf_range(0.55, 0.7) * way().reach
+		var lean: float = 0.14 * spots[index].x / 110.0 + 0.05 * sway(s + index * 0.4)
+		var flicker := 0.82 + 0.18 * sin(clock * (5.0 + index % 3) + index * 2.0)
+		glow(c, foot + Vector2(0, -190 * big), 110 * open, Color("f5a04a", 0.42 * way().light * flicker * (0.6 + 0.4 * beat(s))))
+		# Bud, opening, open: each fades into the next.
+		var stage := minf(open * 2.0, 2.0)
+		var low := mini(int(stage), 1)
+		var over := clampf(stage - low, 0.0, 1.0)
+		sprite(c, pieces.at[low], foot, GROUND, big * (0.6 + 0.4 * open), (1.0 - over) * minf(open * 3.0, 1.0), lean)
+		sprite(c, pieces.at[low + 1], foot, GROUND, big * (0.6 + 0.4 * open), over, lean)
+	if manner == "call":
+		for petal in 7:
+			var life := fposmod(s * 0.16 + petal * 0.143, 1.0)
+			var at := bed + Vector2(sin(petal * 2.3 + s * 0.7) * 130, -140 - life * 330)
+			leaf(c, at, at + Vector2.from_angle(s + petal) * 22, 6, Color("ffc56f", sin(life * PI) * 0.9))
+
+# Ribbons of moonlight turn slowly about the stone; a bright point leads.
+func painted_echo(c: Layer, s: float) -> void:
+	var middle := stone_at() + Vector2(0, -90)
+	var t := moving(s)
+	var there := minf(arrived(s), 1.0)
+	for index in (4 if manner == "call" else 3):
+		var tilt := -0.3 + 0.3 * index + 0.12 * sin(t * 0.5 + index) + 0.1 * sway(s)
+		var big: float = (0.62 + 0.07 * index) * way().reach * (0.75 + 0.25 * arrived(s)) * (1.0 + 0.03 * beat(s))
+		var drift := Vector2(30 * sin(t * 0.45 + index * 2.1), 14 * sin(t * 0.6 + index))
+		sprite(c, pieces.at[index % 3], middle + drift, Vector2(512, 192), big, there * way().light * (0.75 + 0.25 * sin(t * 0.8 + index * 1.7)), tilt)
+	var lead: Vector2 = middle + Vector2(cos(t * 0.7) * 260, sin(t * 0.7) * 80) * way().reach
+	glow(c, lead, 34, Color("f2f8ff", 0.7 * there))
+	star(c, lead, 11, Color("ffffff", there), t, 4)
+
+# Little islands come away from the moss and float, holding their water.
+func painted_islands(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
+	var bed := where("moss") + Vector2(0, -20)
+	var t := moving(s)
+	var homes := [on_bench(470, 400), on_bench(780, 330), on_bench(1000, 440), on_bench(300, 470), on_bench(640, 300), on_bench(1100, 330)]
+	for index in clampi(roundi(4 * way().count), 3, homes.size()):
+		var up := eased((s * way().pace * (2.6 if manner == "call" else 1.0) - index * 0.45) / 2.6)
+		if up <= 0.01: continue
+		var home: Vector2 = homes[index]
+		home.y = lerpf(on_bench(0, 620).y, home.y, way().reach * 0.95)
+		var at := bed.lerp(home, up) + Vector2(16 * sway(s + index * 0.5), 13 * sin(t * 1.2 + index * 1.8) * up)
+		var big: float = chance.randf_range(0.5, 0.62) * (0.5 + 0.5 * up)
+		glow(c, at + Vector2(0, 40), 90 * up, Color("a9dcf5", 0.24 * way().light))
+		sprite(c, pieces.at[index % 3], at, MIDDLE, big, minf(up * 3.0, 1.0), 0.05 * sin(t + index))
+		# Called to, a drop lets go of the largest and falls back to the moss.
+		if index == 0 and manner == "call" and pieces.has("drop"):
+			var fall := fposmod(s * 0.35, 1.0)
+			sprite(c, pieces.drop, at.lerp(bed, fall) + Vector2(0, 50), MIDDLE, 0.16, sin(fall * PI) * up)
+
+# Crystal flowers grow out of the moss, and now one rings, now another.
+func painted_meadow(c: Layer, s: float, chance: RandomNumberGenerator) -> void:
+	var bed := where("moss") + Vector2(0, 46)
+	var t := moving(s)
+	var stems := clampi(roundi(4 * way().count), 3, 6)
+	var turns := [0.0, 0.37, 0.11, 0.62, 0.48, 0.85, 0.23]
+	for index in stems:
+		var side := (index - (stems - 1) * 0.5) / ((stems - 1) * 0.5)
+		var grown := eased((s * way().pace * (3.0 if manner == "call" else 1.0) - absf(side) * 1.1) / 1.9)
+		if grown <= 0.0: continue
+		var foot := bed + Vector2(side * 100, -10 + absf(side) * 20)
+		var big: float = (0.78 - absf(side) * 0.2 + chance.randf_range(-0.06, 0.03)) * way().reach
+		var lean := side * 0.28 + 0.05 * sway(s + index * 0.35)
+		var head := foot + Vector2(0, -280 * big * grown).rotated(lean)
+		var ring := fposmod(t * 0.42 + turns[index], 1.0)
+		var rung := (1.0 - ring) * grown
+		glow(c, head, 64, Color("d9c2ff", (0.2 + 0.3 * rung) * way().light))
+		sprite(c, pieces.at[index % 3], foot, GROUND, big * grown, minf(grown * 3.0, 1.0), lean)
+		c.draw_arc(head, 22 + ring * 46, 0, TAU, 34, Color("f3eaff", rung * 0.45 * way().light), 2.5, true)
 
 # --- Small shapes ---------------------------------------------------------------
 

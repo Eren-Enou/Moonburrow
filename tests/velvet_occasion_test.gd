@@ -137,7 +137,12 @@ func the_documents_words() -> void:
 	check(tale.ending.back() == "For an evening that needed no occasion.", "The closing caption is the last line, on the card too")
 	check(not tale.stages.any(func(stage: Dictionary) -> bool: return stage.type in ["gather", "give", "keeper", "name"]), "Nothing is fetched, brewed, given or required")
 	check(scene.categories.size() == 2 and scene.categories[0].options.size() == 3 and scene.categories[0].colors.size() == 6 and scene.categories[1].options.size() == 4, "Three shapes, six fabrics, four ornaments")
-	check(scene.categories[0].options.all(func(option: Dictionary) -> bool: return option.layers.filter(func(layer: Dictionary) -> bool: return layer.get("tint", false)).size() == 1), "Each shape has one fabric layer the colour tints, and trim it does not")
+	# The prepared art: each shape painted in every fabric (gold embroidery kept
+	# as painted, so nothing is tinted), placed on the table over its own shadow.
+	var fabrics: Array = scene.categories[0].colors.map(func(entry: Dictionary) -> String: return entry.id)
+	check(scene.canvas == [1280.0, 720.0] and scene.base == [{"art": "res://assets/tales/velvet_mask/worktable.png", "order": 0.0}], "The painted worktable, 1280 by 720")
+	check(scene.categories[0].options.all(func(option: Dictionary) -> bool: return option.layers.size() == 2 and option.layers[0] == {"art": "res://assets/tales/velvet_mask/shadow_%s.png" % option.id, "order": 10.0} and option.layers[1].at == [320.0, 240.0] and option.layers[1].order == 20 and option.layers[1].by_color.keys() == fabrics and not option.layers.any(func(layer: Dictionary) -> bool: return layer.has("tint"))), "Each shape: its contact shadow, then the mask painted in each of the six fabrics, at one place")
+	check(scene.categories[1].options.filter(func(option: Dictionary) -> bool: return not option.get("bare", false)).all(func(option: Dictionary) -> bool: return option.layers.size() == 2 and option.layers[0].order == 29 and option.layers[1].at == [560.0, 376.0] and option.layers[1].order == 30), "Each ornament: its own shadow, then the ornament on the one point every mask shares")
 	check(scene.categories[1].options.filter(func(option: Dictionary) -> bool: return option.get("bare", false)).map(func(option: Dictionary) -> String: return option.id) == ["none"], "No ornament draws nothing, on purpose")
 
 # What the new fields refuse, so a slip in writing them is caught before play.
@@ -216,13 +221,12 @@ func every_answer() -> void:
 # --- The preview -------------------------------------------------------------------
 
 func drawn(tales: MoonTales) -> Array:
-	return tales.scene_layers(ID, SCENE).map(func(layer: Dictionary) -> String: return "%s|%s" % [str(layer.art).get_file(), layer.tint.to_html(false)])
+	return tales.scene_layers(ID, SCENE).map(func(layer: Dictionary) -> String: return "%s|%s%s" % [str(layer.art).get_file(), layer.tint.to_html(false), ("@%d,%d" % [layer.at.x, layer.at.y]) if layer.has("at") else ""])
 
-func expected(shape: String, fabric: String, ornament: String) -> Array:
-	var colour: Dictionary = MoonTales.scene_color(MoonTales.scene_category(MoonTales.scene_def(SCENE), "silhouette"), fabric)
-	var tint := Color(colour.rgba[0], colour.rgba[1], colour.rgba[2]).to_html(false)
-	var result := ["worktable.svg|ffffff", "mask_%s_fabric.svg|%s" % [shape, tint], "mask_%s_trim.svg|ffffff" % shape]
-	if ornament != "none": result.append("ornament_%s.svg|ffffff" % ornament)
+# What should be drawn, in order. `placed` adds where each placed piece sits.
+func expected(shape: String, fabric: String, ornament: String, placed: bool = true) -> Array:
+	var result := ["worktable.png|ffffff", "shadow_%s.png|ffffff" % shape, "mask_%s_%s.png|ffffff%s" % [shape, fabric, "@320,240" if placed else ""]]
+	if ornament != "none": result.append_array(["shadow_%s.png|ffffff" % {"pearl": "pearl", "amethyst": "amethyst", "rose": "rose_ornament"}[ornament], "ornament_%s.png|ffffff%s" % [ornament, "@560,376" if placed else ""]])
 	return result
 
 func at_the_table() -> MoonTales:
@@ -251,7 +255,7 @@ func independent_and_accurate() -> void:
 		for ornament in ["pearl", "amethyst", "rose"]:
 			tales.arrange(ID, "silhouette", shape)
 			tales.arrange(ID, "ornament", ornament)
-			check(drawn(tales).back() == "ornament_%s.svg|ffffff" % ornament, "%s on the %s mask" % [ornament, shape])
+			check(drawn(tales).back() == "ornament_%s.png|ffffff@560,376" % ornament and drawn(tales)[2] == "mask_%s_sage.png|ffffff@320,240" % shape, "%s on the %s mask" % [ornament, shape])
 
 # --- Velvet now and then --------------------------------------------------------------
 
@@ -492,7 +496,8 @@ func words() -> String:
 	return "\n".join(app.overlay.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.is_visible_in_tree()).map(func(label: Label) -> String: return label.text))
 
 func shown_layers(node: Node) -> Array:
-	return node.get_children().map(func(image: Node) -> String: return "%s|%s" % [str(image.get_meta("art")).get_file(), (image as Control).modulate.to_html(false)])
+	if node == null: return []
+	return node.find_children("*", "TextureRect", true, false).filter(func(image: Node) -> bool: return image.has_meta("art")).map(func(image: Node) -> String: return "%s|%s" % [str(image.get_meta("art")).get_file(), (image as Control).modulate.to_html(false)])
 
 func on_the_phone() -> void:
 	root.size = Vector2i(720, 1600)
@@ -521,7 +526,8 @@ func on_the_phone() -> void:
 	check(not words().contains("What would you enjoy seeing?"), "After a choice, the prompt is not said again")
 	await press("TaleSceneColour_silhouette_midnight_blue")
 	await press("TaleSceneOption_ornament_pearl")
-	check(shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl"), "The preview is what was chosen: " + str(shown_layers(here("TaleScene_" + SCENE))))
+	check(str(here("TalePortrait").get_meta("art")).ends_with("velvet_creative.png"), "At the worktable, Velvet in creative enthusiasm")
+	check(shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "The preview is what was chosen: " + str(shown_layers(here("TaleScene_" + SCENE))))
 	check(JSON.parse_string(FileAccess.get_file_as_string(SAVE)).tales.active[ID].scenes[SCENE].ornament.option == "pearl", "Saved as it is chosen")
 	var dialog := here("TaleDialog") as Control
 	for button in dialog.find_children("TaleScene*_*", "Button", true, false):
@@ -531,6 +537,7 @@ func on_the_phone() -> void:
 	await press("TaleArrangeDone_" + ID)
 	await press("TaleOnward_" + ID)
 	check(here("TaleScene_" + SCENE) != null and words().contains("Something that didn't exist until you decided it should."), "The mirror shows the mask")
+	check(str(here("TalePortrait").get_meta("art")).ends_with("velvet_admiring.png"), "At the mirror, admiring it")
 	await press("TaleBeatNext_" + ID)
 	await press("TaleAnswer_%s_mirror_enjoyed_making" % ID)
 	check(text_of("TaleBeatNext_" + ID) == "Our little masquerade.", "On to the masquerade")
@@ -541,12 +548,12 @@ func on_the_phone() -> void:
 	await press("TaleAnswer_%s_another_time_made_together" % ID)
 	check(text_of("TaleBeatNext_" + ID) == "Keep our memory." and words().contains("Shall we keep it?"), "The invitation is kept beside the mask")
 	await press("TaleBeatNext_" + ID)
-	check(app.tales.done(ID) and words().contains("For an evening that needed no occasion.") and shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl"), "Finished, with the mask")
+	check(app.tales.done(ID) and words().contains("For an evening that needed no occasion.") and shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "Finished, with the mask")
 	# Closed and opened again: the Journal shows the same mask.
 	await open()
 	app.tales_view.remember(ID)
 	await settle()
-	check(shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl"), "Remembered after reopening, exactly as made")
+	check(shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "Remembered after reopening, exactly as made")
 	check(words().contains("A crescent mask in midnight blue, finished with a pearl.") and words().contains("An invitation without a date became an occasion without a reason."), "With its description: " + words().left(200))
 	check(app.store.valid(JSON.parse_string(FileAccess.get_file_as_string(SAVE))), "All of it sound")
 	root.size = Vector2i(540, 960)

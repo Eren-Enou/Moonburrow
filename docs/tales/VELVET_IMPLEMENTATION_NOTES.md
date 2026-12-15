@@ -27,13 +27,13 @@ python tools/agent_session.py run --agent claude -- python tools/tale_preview.py
 | Referencing the shared memory | the tale's `afterwards` |
 | When the Keeper changes appearance | `looks.velvet` in `content/household.json` |
 | Everyday greetings, quieter observations | `everyday.velvet` in `content/household.json`, each with `"if": [{"kind": "tale", "id": "velvet_masquerade"}]` |
-| The pictures | `assets/tales/placeholder/velvet_mask/`, placeholders made by `tools/create_velvet_placeholders.py` |
+| The pictures | `assets/tales/velvet_mask/` and `assets/familiars/poses/velvet_*.png`, prepared art taken in December 15 (docs/art_integration); provisional, not final. The placeholders are gone |
 
 `tests/velvet_occasion_test.gd` compares every spoken line, button and choice with the document, so a line changed in one place only is noticed. To change a line after playtesting: change both.
 
 ## Decisions made while building
 
-- **Fabric colour is the mask category's colour.** Each mask has a light-grey fabric layer that the chosen colour multiplies, and an untinted layer of trim and embroidery. The existing arrangement scenes already did this for Button's first table, so no new renderer was needed, and the spec's fallback (fixed variants) was not. A colour stays when the shape changes, and the shape when the colour changes; the ornament is its own category.
+- **Fabric colour is the mask category's colour.** At first each mask had a light-grey fabric layer that the chosen colour multiplied, and an untinted layer of trim. The prepared art is instead one painting per mask and colour, so a mask layer now names a picture for each colour (`by_color`); the swatches keep their values. (December 15.) A colour stays when the shape changes, and the shape when the colour changes; the ornament is its own category.
 - **One point for every ornament.** Each ornament is one layer, drawn on the same spot between the eyes, which every mask covers with fabric. A painter keeps that point (VELVET_ART_SPEC.md).
 - **The mask starts as a moth in mulberry, with no ornament.** A preview needs something to show; "No ornament" first makes adding one a choice, and taking one off is "Sometimes the shape says quite enough."
 - **Velvet remarks now and then.** Never on two choices running, each remark at most once a visit to the table. Her lines, by priority:

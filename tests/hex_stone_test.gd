@@ -430,7 +430,9 @@ func at_the_bench() -> void:
 	await press("Specimen_crystal")
 	check(on_show("OpenNotebook") and words().contains("For the notebook: The Hearthbloom."), "The choice stays in sight while something else is tried")
 	check(saved().tales.active[ID].discoveries[X].phenomenon == "hearthbloom", "And stays chosen")
-	check(absf(picture.size.x / picture.size.y - 1.25) < 0.02, "Five by four: " + str(picture.size))
+	# As the painted bench is: four by three, never stretched to another shape.
+	var bench: Dictionary = MoonExperiments.def(X).bench
+	check(bench.canvas == [1280.0, 960.0] and absf(picture.size.x / picture.size.y - bench.canvas[0] / bench.canvas[1]) < 0.02, "Four by three, as painted: " + str(picture.size))
 	for node in [here("Specimen_flame"), here("Method_whisper"), here("TryAgain"), here("ObserveStone"), here("OpenNotebook")]:
 		check((node as Control).get_combined_minimum_size().y >= 56, "%s is big enough for a thumb" % node.name)
 	await press("OpenNotebook")

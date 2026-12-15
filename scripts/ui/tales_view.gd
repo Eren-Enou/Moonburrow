@@ -200,11 +200,19 @@ func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(
 	if portrait_height <= 0.0: return box
 	var holder := CenterContainer.new()
 	box.add_child(holder)
-	holder.add_child(MoonUI.image(familiar(item).portrait, Vector2(portrait_height * 0.92, portrait_height)))
+	# A part of the tale may show the familiar in a pose of its own.
+	var pose := str(domain.stage(str(item.get("id", ""))).get("pose", ""))
+	var portrait := MoonUI.image(pose if ResourceLoader.exists(pose) else familiar(item).portrait, Vector2(portrait_height * 0.92, portrait_height))
+	portrait.name = "TalePortrait"
+	portrait.set_meta("art", pose if ResourceLoader.exists(pose) else familiar(item).portrait)
+	holder.add_child(portrait)
 	return box
 
 # An illustration: a picture file, or a tale's arranged scene, drawn layer
-# by layer (every layer shares one frame, so they line up by themselves).
+# by layer. Layers that fill the frame line up by themselves; a scene with a
+# canvas keeps its proportions, and places each piece that has an `at`.
+# A missing file is left out (and reported), never drawn as a stand-in over
+# the rest of the scene.
 func picture(id: String, scene_id: String, height: float, path: String = "") -> Control:
 	var frame := Control.new()
 	frame.name = "TaleScene_" + (scene_id if path.is_empty() else "picture")
@@ -212,12 +220,40 @@ func picture(id: String, scene_id: String, height: float, path: String = "") -> 
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var layers: Array = [{"art": path, "tint": Color.WHITE}] if not path.is_empty() else domain.scene_layers(id, scene_id)
+	var canvas := Vector2.ZERO if not path.is_empty() else MoonTales.scene_canvas(scene_id)
+	var holder: Control = frame
+	if canvas != Vector2.ZERO:
+		var fit := AspectRatioContainer.new()
+		fit.name = "SceneCanvas"
+		fit.ratio = canvas.x / canvas.y
+		fit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_child(fit)
+		holder = Control.new()
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fit.add_child(holder)
 	for layer in layers:
+		if not ResourceLoader.exists(str(layer.art)):
+			push_warning("Missing scene art, left out: " + str(layer.art))
+			continue
 		var image := MoonUI.image(str(layer.art), Vector2.ZERO)
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if canvas != Vector2.ZERO and layer.has("at") and image.texture != null:
+			# Its own size, at its own place, scaled with the whole.
+			var corner: Vector2 = layer.at / canvas
+			var far: Vector2 = (layer.at + image.texture.get_size()) / canvas
+			image.anchor_left = corner.x
+			image.anchor_top = corner.y
+			image.anchor_right = far.x
+			image.anchor_bottom = far.y
+			image.offset_left = 0
+			image.offset_top = 0
+			image.offset_right = 0
+			image.offset_bottom = 0
+			image.stretch_mode = TextureRect.STRETCH_SCALE
 		image.modulate = layer.tint
 		image.set_meta("art", layer.art)
-		frame.add_child(image)
+		holder.add_child(image)
 	return frame
 
 # What a finished tale looks like: its last scene as it was arranged, its

@@ -21,6 +21,19 @@ Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline t
 
 Animal native acquisition/reuse, delete/cancel/Undo breadth, resident quality and matched performance remain partial, as recorded in ANDROID_QA.md. Preserve functioning code and those limitations; do not spend the next cycle expanding the animal catalogue ahead of the portrait pilot.
 
+## Application Integration and Familiar Experience (Dec 15; delivery Dec 25, freeze Dec 20)
+
+The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest section) and docs/art_integration/README.md.
+
+- [x] **A.** Reconciled `feat/keepers-atelier`, `art/cohesion-preparation@b55636e`, `art/button-table-technical`, `art/keeper-pilot-v3@47359be` and the central art repository (`b4ef710`).
+- [x] **B.** Button, Hex and Velvet prepared art integrated (70 files, each traced; provisional). All 27 tables, all 72 masks and all 6 phenomena are drawn painted, with fallbacks. Hex's registration is as Codex proposed (1280×960, not stretched).
+- [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged. HEX-03 and HEX-17 are blocked, with documented fallbacks.
+- [x] **C.** Morel's groundwork: `redesign` (current arrangement apart from the memory; preview, confirm, cancel), tested. Plan: docs/tales/MOREL_ARCHITECTURE.md.
+- [ ] **C.** Morel's tale itself: waits for the approved narrative.
+- [ ] **D.** Playtest 49 on the Moto G: **needs the developer's yes**, then polish.
+- [x] **E.** Feasibility notes: docs/tales/FAMILIAR_FEASIBILITY.md. Nothing implemented.
+- [ ] **People:** nobody has played any of this. Nothing here is final or human-accepted.
+
 ## The painted Atelier, for trying (Dec 11)
 
 PAINTED_ATELIER_PLAYTEST.md has the inventory, the results, what is missing and what must happen before the live switch. **The live game still uses Pilot v1.**
@@ -44,7 +57,7 @@ The developer sent Velvet's tale as a **narrative production candidate** on Dece
 - [x] Specification for the art: docs/tales/VELVET_ART_SPEC.md.
 - [ ] **Phone:** in no build yet. The next playtest build needs the developer's yes.
 - [ ] **The developer:** the words that are Claude's, and the decisions in the implementation notes ("For the developer"); final approval.
-- [ ] **Art:** VELVET-00 to 07C, each approved by itself.
+- [x] **Art (Dec 15):** prepared VELVET-01 to 07C integrated, provisional (docs/art_integration). Ivory needs a correction from Codex.
 - [ ] **People:** nobody has played it.
 
 ## Hex: A Most Remarkable Accident (Dec 11)
@@ -54,7 +67,7 @@ The developer approved Hex's character, story and central interaction for produc
 - [x] All five acts, the stone-centred workbench, six phenomena asked three ways, naming, the notebook, the afterwords and free visits afterwards. Temporary art.
 - [x] Every combination, interruption, name and older save checked by machine (`tests/hex_stone_test.gd`).
 - [x] The artist's specification and integration checklist: docs/tales/HEX_ART_SPEC.md.
-- [ ] **Art:** eight files, painted separately, each approved by itself. Hex's own portrait is not part of it.
+- [x] **Art (Dec 15):** prepared bench, stone, specimens, phenomena and two poses integrated, provisional. HEX-03 and HEX-17 (the notebook page) are still blocked.
 - [ ] **Phone:** in Playtests 46 and 47, but not opened there yet. Look at how the moving pictures perform and how the sounds carry.
 - [ ] **People:** nobody has played it.
 
