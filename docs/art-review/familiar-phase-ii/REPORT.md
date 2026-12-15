@@ -8,6 +8,8 @@ Artwork branch `art/technical-preparation-phase-ii` starts at `b55636efcace349ba
 
 Persistent original artwork is [moonburrow-art](https://github.com/Eren-Enou/moonburrow-art), pinned to `b4ef7109b47a780e8b32f5ea19939dc84cc1e268`. [Reconciliation](central-reconciliation.json) covers372 inventory rows:347 published paths plus25 identical-source aliases. All56 earlier source checksums occur in this inventory; existing derivatives are reused. Local materialized sources have verified SHA256; reference/archive files not materialized are explicitly marked `bytes_verified_here: false`, rather than claiming all347 files were read. No history collection was copied into the game repository.
 
+Full review/package checkpoint **92383f42d58e0a714be6616aea7fd156bdaef628** is pushed to the game-art branch. A proposed supplemental index publication in the central repository was rejected by automatic approval review without a specific reason. Its local technical/codex-phase-ii branch remains unchanged/unpublished; no central files or shared branches changed. The complete checksum mapping is already committed/pushed here in integration-manifest.json, linking persistent central sources to prepared exports and proof recipes. No successful central push is claimed.
+
 The central README resolves the celestial ambiguity: Wisp/Nyx **H5 masters are approved**, old H4s archived; **FP2 supporting poses remain approved, FP3 remains review-only**. FP2's earlier forehead motifs may differ from H5. No silent motif harmonization or FP3 promotion occurred. Morel mature-garden review sources remain excluded. Source approval means artistic selection, not technical or application acceptance.
 
 ## Per-familiar result
