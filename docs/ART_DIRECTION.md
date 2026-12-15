@@ -1,5 +1,7 @@
 # Moonburrow art direction and rendering conventions
 
+**Technical-art boundary, December15:** Phase II preserves approved paintings; no mass redesign. One bounded image-generated Hex paw-fur alternative retains native alpha/outside-mask pixels and exact provenance. Notebook border reflow,ribbon taper,Velvet framing/bridge/invitation remain explicit review decisions. H5 master approval does not approve FP3 or silently harmonize older FP2 motifs. See [report](art-review/familiar-phase-ii/REPORT.md). All general approvals remain provisional integration approvals.
+
 **December13 technical-art conventions:** [item standards](art-review/cohesion-2026-12-13/ITEM_STANDARDS.md) and [Hex/Velvet handoff](art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) preserve the approved painted sources, masks, poses and source-contract exceptions. Recolor fabric independently of gold/embroidery; never promote reference/archive art to runtime. The prepared import's alpha-border correction is an explicit coordination request, not a silent app-renderer change. No broader creative direction or new painted catalogue was introduced.
 
 The coordinated v1 portrait pilot now has actual Moto G previews/color comparison as well as desktop contact sheet/layer/thumbnail/framing studies (KEEPER_PORTRAIT_PILOT.md). Codex checked visibility/alignment on the captured app images; human aesthetic/method suitability is still pending. Preserve this review revision/source hashes; no mass wardrobe/face/hair batches before actual feedback.

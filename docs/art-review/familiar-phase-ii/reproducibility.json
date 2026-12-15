@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "byte_identical_images": 202,
+  "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+  "method": "Re-execute five deterministic recipes against pinned original bytes and retained image-generation output; compare every candidate, native intermediate, proof and mobile image SHA256. No remote refresh or new image generation."
+}

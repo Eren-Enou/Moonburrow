@@ -1,5 +1,9 @@
 # Agent handoff — Moonburrow
 
+## Latest art handoff — December15,2026
+
+Dedicated `art/technical-preparation-phase-ii` from b55636e; principal checkpoint6e02270. [Phase II status](ART_PHASE_II_STATUS.md) and [scoped handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) are authoritative for this artwork worktree.42 candidates,72 current-contract Velvet cases,13 proofs,50 mobile previews;3,469 checks,42 exact Godot imports,202 byte-identical rebuilds and2,991 historical images unchanged. H5 approved,FP3 held,Morel mature held,six Atelier replacements missing. No app/device/save/signing changes. Check writer ownership; Codex releases after final push. Claude retains app/device ownership. Older app/art notes below are history. No whole-branch merge.
+
 ## Dedicated art cohesion handoff — December13,2026 (latest artwork checkpoint)
 
 Resume **`art/cohesion-preparation`** in Moonburrow-Art, not the former Button/keeper art branch or outdated main. [Current art status](ART_COHESION_STATUS.md), [report/gallery](art-review/cohesion-2026-12-13/REPORT.md) and [integration handoff](art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) cover56 preserved originals,568 referenced images,41 primary derivatives,18 colours,six shadows,72 Velvet/36 Hex static outcomes,1,135 checks,65 exact imports and117 byte-identical regenerated PNGs. The documented stray blush component is corrected separately with8 actual-compositor comparisons. No app/save/signing/phone work. Sixty textures are selected for review; the286-resource Atelier fragment still lacks six paintings and must not be activated alone. Source milestones dcc8715/e2b25de are pushed; later tip carries correction/final docs. Codex releases its local writer lease after the final push; verify held=false. Claude retains independent app/device ownership. All application context below remains historical in this checkout.

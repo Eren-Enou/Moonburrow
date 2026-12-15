@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Latest dedicated artwork checkpoint — December15,2026:** resume `art/technical-preparation-phase-ii` in Moonburrow-Art. Read [Phase II status](docs/ART_PHASE_II_STATUS.md) for source reconciliation,42 candidate textures,72 Velvet cases,13 proofs and explicit unresolved art/integration gates. No application or device changes. Older checkpoints below remain historical.
+
 **Latest art handoff, December13:** `art/cohesion-preparation` supersedes the older Button-only resume pointer for this worktree. [ART_COHESION_STATUS.md](docs/ART_COHESION_STATUS.md) and [the scoped handoff](docs/art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) identify the clean60-texture candidate archive,286-resource partial Atelier consolidation, bounded blush correction, evidence and explicit blockers. Do not merge this branch wholesale or treat its inherited app documentation as the latest gameplay state. Application/device ownership remains separate.
 
 **Dedicated art-worktree update, December 11:** Button Phase II artwork checkpoint `a6d1074` is on `art/button-table-technical`, not the former Keeper art branch. Read [Button supporting status](docs/BUTTON_SUPPORTING_ART_STATUS.md) and [its integration handoff](docs/art-review/button-supporting/CLAUDE_HANDOFF.md) for the current art deliverable. The application context below is historical in this checkout; fetch the active application branch separately. Do not merge or control Claude's phone from this worktree.

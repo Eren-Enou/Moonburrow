@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Dedicated art roadmap, December15:** [Phase II status](ART_PHASE_II_STATUS.md) supersedes older art-resume pointers. Reconciliation and bounded technical preparation complete for review;42 exact-import candidates/72 current-contract Velvet cases. Next: select Hex alternatives and Velvet framing/bridge policy; decide H5/FP2 motif consistency; Claude integrates selected files and validates UI/GPU/phone. Hold FP3,Morel mature outcomes,unapproved Nyx overlays and incomplete Atelier consolidation. Obtain six approved replacements before a full Atelier candidate. December20 scope protection; no new gameplay here.
+
 **Dedicated art update, December13:** [ART_COHESION_STATUS.md](ART_COHESION_STATUS.md) is the current art roadmap. Completed audit/source preparation and review evidence; next priorities are Hex's documented contract/page/pose gates, Velvet derivative review and six incoming Atelier paintings, then selected-file Claude integration. Optional icon/catalogue growth is deferred to protect December20. Application milestones below are historical in this artwork branch, not new device claims.
 
 Saved Keeper slice (schema v3, editor/Sketchbook, Surprise me, earned keepsake, framed display) is implemented at 0.3.0 and passes on the Moto G: actual v2→v3 device migration (QA21) and the complete 27-check real-tap Sketchbook run on QA22. Next: a playable review build for the developer's creative session. Art expansion still waits for coordinated review answers.

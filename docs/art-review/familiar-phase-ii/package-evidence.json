@@ -1,0 +1,7 @@
+{
+  "archive": "ignored .tools/familiar-phase-ii/phase-ii-candidates.zip",
+  "sha256": "005ea1af5a521ef2efdd5b45cf127064a971606af6b8f09aea82a42e5d133a30",
+  "candidate_textures": 42,
+  "archive_members": 87,
+  "policy": "Review bundle only; not a deployment script. No source archives, reference/proof PNGs, history, code, saves or signing material."
+}

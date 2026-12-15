@@ -1,5 +1,7 @@
 # Architecture
 
+**Artwork-only Phase II, December15:** no gameplay,state,saves,renderer or catalogue architecture changed. Data-driven candidate manifest records central source revision/SHA,derivative frames/registration/imports/proofs and proposed destinations. Current scene selector tested in an isolated Git snapshot; proposed Hex anchors and Velvet layer fragment are documented integration inputs,not activated changes. [Handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) lists renderer dependencies and texture-residency concerns.
+
 Keeper pilot implementation: MoonKeeperCatalog provides distinct appearance/part/frame/ownership validation and sorted data-defined layer contributions, including optional per-base order overrides. MoonKeeperPortrait preserves independent RGBA/material state and shares immutable textures; portrait_tint.gdshader supports solid/split/streak/gradient hair while fixed ink/details and separate irises stay intact. It does not alter MoonState VERSION2, MoonAtelier's animal library or room map. The isolated QA entry has a clearly labeled art-only viewer and color comparison; the normal main scene has no saved Keeper editor yet. This is a focused addition, not a rewrite of the game.
 
 ## Governing humanoid extension

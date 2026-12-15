@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "candidate_files": 42,
+  "archive_members": 87,
+  "local_gallery_links_checked": 319,
+  "mobile_previews": 50,
+  "scope": "Hashes, archive allowlist and local HTML file links; not browser rendering or application integration."
+}

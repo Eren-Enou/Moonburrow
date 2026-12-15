@@ -1,5 +1,7 @@
 # Art cohesion and familiar preparation — December13,2026
 
+**Historical December13 checkpoint.** Superseded for art resumption by [Phase II status](ART_PHASE_II_STATUS.md) on art/technical-preparation-phase-ii. Evidence below remains unchanged history.
+
 Dedicated art worktree **Moonburrow-Art**, active branch **`art/cohesion-preparation`**, from protected Button review `cf9b89f`. Sources/checkpoints: `dcc8715` preserves the inbox; `e2b25de` contains the principal technical preparation. Later tip contains the bounded blush correction, selection evidence and final handoff. This is the art resume branch; Claude's current gameplay branch remains separate. No merge into it or main is authorized.
 
 Start with [report](art-review/cohesion-2026-12-13/REPORT.md), [offline gallery](art-review/cohesion-2026-12-13/index.html) and [Claude handoff](art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md). The [per-path assessment](art-review/cohesion-2026-12-13/assessments.csv) covers568 referenced image paths; [eight familiar inventories](art-review/cohesion-2026-12-13/familiar-production-inventory.json) distinguish actual art from missing/optional work. Static audit/app source is frozen at369a4d4; Keeper source47359be. Fetch/reconcile later parallel changes rather than presenting this snapshot as a future live state.

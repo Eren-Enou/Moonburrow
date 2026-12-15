@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## December15,2026 — Phase II source and integration boundaries
+
+Use moonburrow-art b4ef710 as pinned original authority; reuse prior56 source matches instead of duplicating history. H5 approved,FP2 approved older story art,FP3 held; no silent harmonization. Current Velvet full-frame/grayscale fabric contract justifies19 technical adaptations, no new choices; framing and bridge proposals remain explicit. Hex source limitations get reversible bounded candidates, not source overwrites. Nyx constellation proof is diagnostic-only. No incomplete Atelier fragment while six paintings are absent. See [report](art-review/familiar-phase-ii/REPORT.md); actual app validation remains Claude work.
+
 ## 2026-12-13 — Preserve approved sources and prepare bounded integration candidates (art workstream)
 
 New user goal authorizes cohesion audit and technical preparation, not a live switch. Preserve all56 Hex/Velvet exports and their approval categories; no mass regeneration. Reuse existing scenes/finds and B3j playtest integration. Preserve the approved4:3 Hex scene, cushion and corked vial rather than silently altering art to fit older placeholders; propose explicit data/renderer coordination. Disable automatic alpha-border processing only in candidate imports after exact readback exposed altered weak paint, retaining the failed evidence. Keep Hex pads/page blocked, all72 Velvet outcomes visible, and six Atelier gaps explicit. Correct only the confirmed stray blush patch in a separate versioned mask, with cheek/off output preserved. Ship no whole history or source-reference folder; select reviewed files through the clean manifest. These are art preparation decisions, not developer approval of derivative pixels, new gameplay or final release.
