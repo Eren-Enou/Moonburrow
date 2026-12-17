@@ -9,3 +9,9 @@ Delivered:5 shared runtime PNGs/imports, all 3 positions onoriginal Moonwater, 6
 No live app, phone, saves, signing, narrative orshipping-ID changes. Firstisolated import stopped during unusedfontprocessing;finalfont-excluded image/domainfixture passed. ExistingoriginalMoonwater preserved, not replaced bynewexplorationMoonwaterV2. Latestcentralmain575af5c source/archive reconciliation observed, not copied asruntime replacements. Appa7a5672 inspectedthroughGitonly.
 
 Next:Claude selectivelyintegrates approved artusingthe handoff and actualtale IDs, thenchecks UI/GPU, motion/reducedmotion, Android touch/lifecycle/save behavior andmeasuredperformance. No additional art-review request isneeded forreuse ofthe approvedeffect;unwritten narrative/gameplay rules areseparate. Do notmerge wholeartbranch/history orwarp thewholeopaque scene. Only Codexlocalwriterlease used/released;Claude retainsapp/device.
+
+## Confirmed publication — December 17, 2026
+
+Central artwork commit: f8ead81c53847a69257751dbca07115148b15f51 on technical/wisp-three-position-v1 (remote hash confirmed). Frozen game-art package: 9dd4cbc255b06105f96aed813865cde06265c019 on art/wisp-three-position-v1. Both branches pushed; no merge performed.
+
+[Central package](https://github.com/Eren-Enou/moonburrow-art/tree/technical/wisp-three-position-v1/technical/wisp-three-position-v1) and [Claude handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/wisp-three-position-v1/technical/wisp-three-position-v1/preview/CLAUDE_HANDOFF.md). All 57 exported files were checked against staged Git blob hashes before publication. Existing approved/archive/reference sources and inventory were not modified. Actual app, GPU motion and Android acceptance remain outstanding.
