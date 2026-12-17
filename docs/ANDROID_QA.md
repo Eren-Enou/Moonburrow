@@ -23,14 +23,29 @@ The app is stopped.
 | A glimmer (sporecaps) | **Pass.** Discovery card, Duskmushroom to the pantry |
 | Tapping Hex in the meadow | **Pass.** Hex's line appears below the scene |
 | Keeper creator: hair choice, Undo, Redo | **Pass** |
-| Rapid input: 12 taps on Surprise me in 8 s | **Pass.** It opened its chooser of four and stayed responsive |
+| One tap on Surprise me, then 12 quick captures (`burst` taps once; first recorded here wrongly as 12 taps) | **Pass.** It opened its chooser of four and stayed responsive |
 | Cancel with edits | **Pass.** "Keep this Keeper?" offers save, discard or keep editing; discard returned to the Atelier with nothing saved |
 | Animal creator (familiar designs): opens, Coat tab, Cancel | **Pass.** Still the original drawn style, kept as the separate companion system; beside the painted familiars it now looks plainer |
 | Log | No errors |
 | Memory | 254 MiB PSS |
-| Audio, Morel's and Cinder's Wander spots, company scenes and treat stories | **Not checked** |
+| Audio, Morel's and Cinder's Wander spots, company scenes and treat stories | Not checked in that pass; audio and company scenes walked next (below) |
 
 The Keeper creator is the live (drawn) catalogue; the painted Atelier stays off, as instructed. The app is stopped.
+
+**Then company scenes and audio on 52** (real taps, same rehearsal copy):
+
+| Check | Result |
+|---|---|
+| Sit with Morel (Mosswild Grove), touch, "Somewhere else" (Moonwater Shallows), Back, Carry on | **Pass.** Newer painting in both places; a line each touch; Back returns to the page, Carry on to the Grimoire |
+| Rapid input, really: 10 taps on Morel in under a second (`adb shell input tap` in a loop) | **Pass.** One new line, steady, no error |
+| Sit with Cinder, touch | **Pass.** "Adequate," says Cinder |
+| Sit with Velvet (Moon Altar Ruins) | **Pass.** Reads well on the stage, unlike at Home |
+| Audio, as the phone reports it (`dumpsys audio`, `media.audio_flinger`, read only) | The game holds one started media track on the speaker, 0 underruns, ~81 ms latency; media volume 11 of 15, not muted; in game music 20%, ambience 35%, effects 55% |
+| Audio, as heard | **Not checked:** nobody listened. Whether the music, ambience and chimes sound right needs a person |
+| Log; memory | No errors; 252 MiB PSS |
+| Treat stories ("Share a Dreamcap Tea") | **Not checked** |
+
+The app is stopped.
 
 ## December 17, evening — Playtest 51 on Moto G: the newer paintings everywhere
 
