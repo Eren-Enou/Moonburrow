@@ -1789,7 +1789,7 @@
       "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
       "import": {
         "compress/mode": "0",
-        "mipmaps/generate": "true",
+        "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
         "process/size_limit": "0"
@@ -1815,7 +1815,7 @@
       "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
       "import": {
         "compress/mode": "0",
-        "mipmaps/generate": "true",
+        "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
         "process/size_limit": "0"

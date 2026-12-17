@@ -38,7 +38,8 @@ Under the Application Integration milestone, Claude took the prepared art for Bu
 2. **Velvet dusty rose with the silk rose**, the weakest pair the milestone named. The fabric reads mauve and the rose stays visible on it. Acceptable, but worth a look.
 3. **HEX-14 echo ribbons:** a faint rectangular edge shows when the ribbon is large, the known source-edge warning. In motion it is softened by the alpha fade, but not gone.
 4. **Button's cloths:** the layer-kit check flags rose velvet and midnight blue as close in colour to the table. At Moto G size both read clearly. Recorded, not a fault.
-5. **Still waiting:** HEX-03 correction, HEX-17 page layout, the six Atelier paintings, the BUTTON poses (if wanted), and a decision on Button's treats.
+5. **Hex's poses (HEX-01, HEX-02-V2) were prepared with mipmaps on.** The game imports every picture without mipmaps, except the bench pieces that are drawn at many sizes. The poses are 512×640 and drawn by the same portrait code as Velvet's, which were prepared without them, so on December 17 they were imported like Velvet's (`mipmaps/generate=false`, recorded in provenance.json). The picture files are unchanged. The release preflight found the difference before Playtest 49.
+6. **Still waiting:** HEX-03 correction, HEX-17 page layout, the six Atelier paintings, the BUTTON poses (if wanted), and a decision on Button's treats.
 
 ## How the phenomena move (Hex)
 
