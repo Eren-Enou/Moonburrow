@@ -1,5 +1,7 @@
 # Wisp reflection checkpoint — December17,2026
 
+Published:game-art **96b7ade0fa4c84c7c17451bfc7a9074073ce1486**;central review **9c1310f4b85df058e7dd8541c7eb2d11bcde137b** on [art/wisp-reflection-v2](https://github.com/Eren-Enou/moonburrow-art/tree/art/wisp-reflection-v2/review/wisp-lanterns/reflection-v2).24publication files checked against the Git index;source originals preserved. FP3's development approval is recorded in the central entry point andexact receipt. The new reflection/glow remains awaiting review;there is no three-position integration release. Later game-art tip contains final publication notes only.
+
 Resume **art/wisp-reflection-v2** in Moonburrow-Art. Central review branch has the same name,frommain4f10a59. Morel remains approved for integration attechnical/morel-modular-v2@0bae08e;do not reopen that approval ormodify Claude's checkout/device.
 
 The developer approved **Wisp FP3 for development**,requested FP2/original Moonwater preservation,andasked for a reflection/glow review before all3 positions are prepared. Exact source SHA/approval text are retained in art-source/wisp-reflection-v2/approval.json. Original source paths stay intact;the historical review folder does not erase the new FP3 approval. Final release approval remains separate.

@@ -2,6 +2,8 @@
 
 ## Wisp reflection review — latest dedicated art checkpoint
 
+Published game-art96b7ade andcentral review9c1310f. [Central handoff](https://github.com/Eren-Enou/moonburrow-art/blob/9c1310f4b85df058e7dd8541c7eb2d11bcde137b/review/wisp-lanterns/reflection-v2/preview/CLAUDE_HANDOFF.md).24publication index files checked;source originals/FP2 preserved. FP3 approved fordevelopment;new centre effect still awaitsreview. No allthree-position preparation orruntime exports. Preserve this distinction at handoff.
+
 Resume **art/wisp-reflection-v2** in Moonburrow-Art;central review branch same name,frommain4f10a59. Developer explicitly approved FP3 for development,preserved FP2/original Moonwater,andrequested review of one reflection/glow before all3-position integration preparation. [Status](WISP_REFLECTION_STATUS.md),[report](art-review/wisp-reflection-v2/REPORT.md),[gallery](art-review/wisp-reflection-v2/index.html),[handoff](art-review/wisp-reflection-v2/CLAUDE_HANDOFF.md). One imagegen transparent effect,one centre composite,mobile/detail previews;source/prompts/approval andrecipe retained.4source hashes,2prepared inputs,exact background outside overlays and6byte-identical rerender images pass;8local links valid. No runtime assets,other positions,Godot/GPU/Android,app,saves orsigning work. Claude app13a845c read via Git only. Next:developer effect review;do not reopen FP3 approval orprepareall3positions before that checkpoint. Morel integration approval remains0bae08e. Release Codex localwriter lease at handoff;Claude retains app/device.
 
 ## Morel modular preparation — latest dedicated art checkpoint
