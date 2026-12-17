@@ -1,0 +1,21 @@
+{
+  "tool": "built-in image_gen",
+  "original_filename": "exec-56420a87-48da-48e8-921a-e882c69fefbb.png",
+  "sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+  "prompt_file": "prompt.json",
+  "transparent_background": true,
+  "references": [
+    {
+      "role": "lantern identity reference",
+      "game_path": "assets/art-prepared/familiar-phase-ii-v1/WISP-03-v1.png",
+      "sha256": "61d5d0024607471a8a1397ebee701d636f23a33afb1219cf2107565e1fd12964"
+    },
+    {
+      "role": "original tale Moonwater palette reference only",
+      "game_path": "assets/art-prepared/familiar-phase-ii-v1/WISP-02-v1.png",
+      "sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d"
+    }
+  ],
+  "model_and_seed": "not exposed",
+  "status": "unapproved water-effect study;FP3 approval is independent"
+}

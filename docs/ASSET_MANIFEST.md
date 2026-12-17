@@ -1,5 +1,7 @@
 # Asset manifest
 
+**Wisp review-v2:**one native imagegen transparent effect plusone centre composite,before/mobile/detail previews underart-source/wisp-reflection-v2 anddocs/art-review/wisp-reflection-v2. FP3 approved fordevelopment withrawsource SHA retained;FP2/original taleMoonwater unchanged. Effect isunapproved review material;runtime exports0,noall3positionset. [Report](art-review/wisp-reflection-v2/REPORT.md).
+
 **Morel integration approval:** [Current manifest](art-review/morel-modular-v2/integration-manifest.json) references the exact subsequent registered-art/all27-combination approval receipt. Central handoff/metadata updated at0bae08e;runtime image/import hashes andplacements unchanged from396b805. Final release approval remains separate;historical source roles/earlier receipts are retained.
 
 **Morel modular-v2:**[Exact allowlist](art-review/morel-modular-v2/integration-manifest.json) lists27 PNGs/imports withsource SHA/approval role,crops,placements,shadows/light andproposed destinations.3 refined outcomes approved for development;canonical tray unchanged;habitat/early components retain historical proof/candidate role. Masks/native cutouts and81 full/162 mobile previews are nonruntime evidence. Central publication uses technical/morel-modular-v2. No live integration.

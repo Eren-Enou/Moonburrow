@@ -1,0 +1,51 @@
+{
+  "position": "centre only",
+  "canvas": [
+    1280,
+    801
+  ],
+  "foot": [
+    640,
+    460
+  ],
+  "lamp_at": [
+    586,
+    304
+  ],
+  "lamp_frame": [
+    110,
+    165
+  ],
+  "lamp_visible_bbox": [
+    19,
+    10,
+    90,
+    156
+  ],
+  "contact_note": "Visible painted lantern bottom now touches y460;old proof placed the padded canvas bottom there,leaving the metal base above the nominal contact.",
+  "effect_crop": [
+    0,
+    150,
+    1086,
+    1448
+  ],
+  "effect_size": [
+    134,
+    160
+  ],
+  "effect_scale": 0.12326656394453005,
+  "effect_at": [
+    573,
+    437
+  ],
+  "source_contact": [
+    543.0,
+    340.28
+  ],
+  "effect_opacity": 0.8,
+  "generated_native_sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+  "output_sha256": "0c68fbac48ebf205d7c9878553f3480a8e9123dc697a1a9e4fb0ae8d3a8958a9",
+  "before_sha256": "f84de21c23581e90d3692d7cac463263a6cc36bf1c3511ddfec071431b63b227",
+  "background_sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d",
+  "no_other_positions_or_runtime_exports": true
+}

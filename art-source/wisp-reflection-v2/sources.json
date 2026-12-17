@@ -1,0 +1,31 @@
+{
+  "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+  "records": [
+    {
+      "id": "fp3",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "review/celestial/WISP-01_fp3.png",
+      "sha256": "cde54b409578166c76250c7ac844ca40e3165bdc812e7ee3ae9632f0d59e5448"
+    },
+    {
+      "id": "fp2",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-01_fp2.png",
+      "sha256": "e77980e28133839aafb8f572c86258cab3bdaf4bfcaf5b00b277f73895562907"
+    },
+    {
+      "id": "moonwater",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-02_v1.png",
+      "sha256": "2b9fb3d9f81ccdb3c99ef3faca51a26bc1f470a97f8eb43baa6e550aa85c2386"
+    },
+    {
+      "id": "lantern",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-03_v1.png",
+      "sha256": "2b2cc81564daf57d15cc9d3faaddd34fca56e2c5103e068c9330ff2dac154770"
+    }
+  ],
+  "new_central_main_note": "4f10a59 adds intro/exploration artwork,including a distinct MoonwaterV2 environment. Preserve WISP-02_v1 as the specified original tale painting;do not silently substitute the new exploration environment.",
+  "application_snapshot": "13a845c8b434cc003e723cec392e39783a5f3dca"
+}

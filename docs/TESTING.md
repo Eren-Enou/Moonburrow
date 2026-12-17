@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+**Wisp single-position review evidence:**4original source hashes,2existingpreparedinputs,genuine generatedRGBA/partialalpha,water effect bounds,exact originalpixels outside overlay andunchangedsky/moon/architecture.6PNGimages rerender byte-identically;8local gallerylinks valid. Full-size/363px visual inspection only;noGodot/GPU/Android,save,performance orall3position verification. [Validation](art-review/wisp-reflection-v2/validation.json).
+
 **Morel modular-v2 actual evidence:**4198 checks;3204 historical images unchanged;27 exact Godot RGBA readbacks;162 current-domain CPU composites acrossall27 habitats×6 states;287 byte-identical regenerated images. Protected front rim/outer frame exact tocanonical tray. All6 sheets/light-dark cutouts visually inspected. [Validation](art-review/morel-modular-v2/validation.json),[Godot](art-review/morel-modular-v2/godot-check.json),[rebuild](art-review/morel-modular-v2/reproducibility.json). Initial editor shutdown/empty-option fixture failures corrected/recorded;finalchain passes. No live UI,GPU,Android,save ormeasured memory acceptance claimed.
 
 **Morel review-v2,December17:**3 originals match pinned central inventory SHA256;3 revised PNG copies match exact built-in generation bytes anddecode at1586x992. All3 visually inspected. No scripted image edits,resampling,exports,Godot/GPU/Android/gameplay orsave tests;no runtime code changed. [Evidence](art-review/morel-dream-garden/refinement-v2/validation.json) distinguishes file checks from pending artistic approval.

@@ -1,5 +1,9 @@
 # Development log
 
+## December17 — Wisp FP3 approval andsingle-position reflection review
+
+Developer approved FP3 for development andrequested a new reflection/local-glow study while preserving FP2/original Moonwater,before all3positions are prepared. New branchart/wisp-reflection-v2. Accounted forcentralmain4f10a59 intro/exploration additions without substituting its distinct MoonwaterV2 forWISP-02. Generated one transparent painted effect,rendered one centre study over unchanged existing paintings,andcorrected padded-canvas vsvisible-base contact. Retained exact source,prompt,approval,parameters,before/mobile/detail previews.4source hashes/2preparedinputs andbackground preservation pass;6images rerender byte-identically;8local links valid. No runtime exports orapp/device changes. [Report](art-review/wisp-reflection-v2/REPORT.md). Next:developer reviews effect,then full3position prep if approved.
+
 ## December17 — registered Morel artwork approved for development integration
 
 Developer approved the registered outcomes andall27 habitat combinations after inspecting the prepared composites/sheets. Retained exact wording,reviewed image hashes and27-resource package pin in art-source/morel-modular-v2/integration-approval.json;original approval/source records retained. Updated current manifest,Claude handoff andcentral entry points;central commit0bae08e pushed/remote-confirmed.343 indexed payload hashes verified andallruntime PNG/import resources/immutable evidence unchanged from396b805. No new art orruntime tests required for this metadata-only update. Gallery generation now retains the subsequent approval receipt instead of dropping it. Claude can proceed with selective integration;app/Android/save/final release checks remain open.

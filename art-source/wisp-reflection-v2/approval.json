@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-17",
+  "developer_text": "I approve FP3 for development. Preserve FP2 and the original Moonwater painting, refine the lantern reflection and local glow, and show me the result before preparing all three positions for integration.",
+  "decision": "Wisp FP3 approved for development",
+  "approved_source": {
+    "id": "fp3",
+    "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+    "source_path": "review/celestial/WISP-01_fp3.png",
+    "sha256": "cde54b409578166c76250c7ac844ca40e3165bdc812e7ee3ae9632f0d59e5448"
+  },
+  "preserved_sources": [
+    {
+      "id": "fp2",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-01_fp2.png",
+      "sha256": "e77980e28133839aafb8f572c86258cab3bdaf4bfcaf5b00b277f73895562907"
+    },
+    {
+      "id": "moonwater",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-02_v1.png",
+      "sha256": "2b9fb3d9f81ccdb3c99ef3faca51a26bc1f470a97f8eb43baa6e550aa85c2386"
+    },
+    {
+      "id": "lantern",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-03_v1.png",
+      "sha256": "2b2cc81564daf57d15cc9d3faaddd34fca56e2c5103e068c9330ff2dac154770"
+    }
+  ],
+  "reflection_glow_status": "one-position review candidate pending artistic review",
+  "all_three_position_integration_preparation_authorized": false,
+  "final_release_approval": false
+}

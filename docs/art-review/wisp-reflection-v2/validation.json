@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "source_hashes_verified": 4,
+  "existing_prepared_inputs_unchanged": 2,
+  "fp2_and_original_moonwater_preserved": true,
+  "generated_RGBA_transparency": true,
+  "exact_background_outside_overlay": true,
+  "sky_moon_architecture_preserved": true,
+  "canvas": [
+    1280,
+    801
+  ],
+  "reviewed_position": "centre only",
+  "runtime_exports": 0,
+  "android_tests": false,
+  "output_sha256": "0c68fbac48ebf205d7c9878553f3480a8e9123dc697a1a9e4fb0ae8d3a8958a9",
+  "native_generated_output_preserved": true
+}

@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/morel-modular-v2
+artwork_branch: art/wisp-reflection-v2
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Current art checkpoint:**Wisp FP3 approved fordevelopment;one centre reflection/glow study awaitingreview before all3 positions are prepared. Resume `art/wisp-reflection-v2`;[status](WISP_REFLECTION_STATUS.md). FP2/original Moonwater preserved;no runtime exports. Morel remains approved fordevelopment integration atcentral0bae08e.
 
 **Morel integration approval recorded:** the developer approved the presented registered outcomes andall27 habitat combinations for development integration. Central technical/morel-modular-v2@0bae08e includes the exact approval andupdated Claude handoff. Reviewed artwork may now be integrated selectively;no further art-review gate for this package. Actual game/Android/save acceptance andfinal release remain separate. See [status](MOREL_MODULAR_STATUS.md).
 
