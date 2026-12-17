@@ -1,0 +1,32 @@
+{
+  "originals": [
+    {
+      "id": "fp3",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "review/celestial/WISP-01_fp3.png",
+      "sha256": "cde54b409578166c76250c7ac844ca40e3165bdc812e7ee3ae9632f0d59e5448"
+    },
+    {
+      "id": "fp2",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-01_fp2.png",
+      "sha256": "e77980e28133839aafb8f572c86258cab3bdaf4bfcaf5b00b277f73895562907"
+    },
+    {
+      "id": "moonwater",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-02_v1.png",
+      "sha256": "2b9fb3d9f81ccdb3c99ef3faca51a26bc1f470a97f8eb43baa6e550aa85c2386"
+    },
+    {
+      "id": "lantern",
+      "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+      "source_path": "approved/wisp/WISP-03_v1.png",
+      "sha256": "2b2cc81564daf57d15cc9d3faaddd34fca56e2c5103e068c9330ff2dac154770"
+    }
+  ],
+  "review_recipe_sha256": "e0697608b842a46e7a5751678a97baef30463320519c61bbc7854da3c1a7c80c",
+  "generated_source_sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+  "existing_lantern_prepared_sha256": "61d5d0024607471a8a1397ebee701d636f23a33afb1219cf2107565e1fd12964",
+  "existing_moonwater_prepared_sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d"
+}

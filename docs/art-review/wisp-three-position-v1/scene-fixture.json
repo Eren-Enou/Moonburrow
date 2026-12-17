@@ -1,0 +1,120 @@
+{
+  "id": "wisp_art_positions",
+  "name": "Wisp art validation",
+  "canvas": [
+    1280,
+    801
+  ],
+  "status": "nonshipping art-only fixture;no narrative orsaved-ID approval",
+  "base": [
+    {
+      "art": "res://assets/art-prepared/wisp-three-position-v1/moonwater.png",
+      "at": [
+        0,
+        0
+      ],
+      "order": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "placement",
+      "name": "Placement",
+      "options": [
+        {
+          "id": "left",
+          "name": "Left",
+          "word": "left",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+              "at": [
+                263,
+                455
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+              "at": [
+                263,
+                437
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+              "at": [
+                291,
+                309
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "centre",
+          "name": "Centre",
+          "word": "centre",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+              "at": [
+                573,
+                455
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+              "at": [
+                573,
+                437
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+              "at": [
+                601,
+                309
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "name": "Right",
+          "word": "right",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+              "at": [
+                883,
+                455
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+              "at": [
+                883,
+                437
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+              "at": [
+                911,
+                309
+              ],
+              "order": 30
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

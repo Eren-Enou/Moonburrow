@@ -1,0 +1,229 @@
+{
+  "canvas": [
+    1280,
+    801
+  ],
+  "positions": {
+    "left": [
+      330,
+      460
+    ],
+    "centre": [
+      640,
+      460
+    ],
+    "right": [
+      950,
+      460
+    ]
+  },
+  "coordinate_convention": "origin top-left,x right,y down;at is top-left ofcropped texture;position anchor is visible lantern base.",
+  "records": [
+    {
+      "id": "moonwater",
+      "file": "assets/art-prepared/wisp-three-position-v1/moonwater.png",
+      "sha256": "f6407a7040db32972971758276d2e36d32064fe4b19ec44288db638685e7109d",
+      "frame": [
+        1280,
+        801
+      ],
+      "centre_at": [
+        0,
+        0
+      ],
+      "order": 0,
+      "source": {
+        "id": "moonwater",
+        "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+        "source_path": "approved/wisp/WISP-02_v1.png",
+        "sha256": "2b9fb3d9f81ccdb3c99ef3faca51a26bc1f470a97f8eb43baa6e550aa85c2386"
+      },
+      "registration": {
+        "canonical": true,
+        "frame": [
+          1280,
+          801
+        ],
+        "original_painting_preserved": true
+      },
+      "application_destination": "res://assets/tales/wisp_lanterns/moonwater.png",
+      "application_integration": "not performed by this art workstream"
+    },
+    {
+      "id": "lantern",
+      "file": "assets/art-prepared/wisp-three-position-v1/lantern.png",
+      "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+      "frame": [
+        79,
+        155
+      ],
+      "centre_at": [
+        601,
+        309
+      ],
+      "order": 30,
+      "source": {
+        "id": "lantern",
+        "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+        "source_path": "approved/wisp/WISP-03_v1.png",
+        "sha256": "2b2cc81564daf57d15cc9d3faaddd34fca56e2c5103e068c9330ff2dac154770"
+      },
+      "registration": {
+        "review_frame": [
+          110,
+          165
+        ],
+        "crop": [
+          15,
+          5,
+          94,
+          160
+        ],
+        "painted_contact": [
+          640,
+          460
+        ],
+        "old_visible_bbox": [
+          19,
+          10,
+          90,
+          156
+        ],
+        "note": "Contact follows visible painted base,not transparent frame edge."
+      },
+      "application_destination": "res://assets/tales/wisp_lanterns/lantern.png",
+      "application_integration": "not performed by this art workstream"
+    },
+    {
+      "id": "reflection",
+      "file": "assets/art-prepared/wisp-three-position-v1/reflection.png",
+      "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+      "frame": [
+        134,
+        142
+      ],
+      "centre_at": [
+        573,
+        455
+      ],
+      "order": 10,
+      "source": {
+        "central_revision": "9c1310f4b85df058e7dd8541c7eb2d11bcde137b",
+        "central_path": "review/wisp-lanterns/reflection-v2/source/generated/reflection-glow-v2.png",
+        "sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+        "approval": "developer approved refined reflection/glow for development in this session"
+      },
+      "registration": {
+        "crop_within_approved_effect": [
+          0,
+          18,
+          134,
+          160
+        ],
+        "shared_contact": [
+          640,
+          460
+        ],
+        "alpha_factor": "G=A*w;R=(A-G)/(1-G);same RGB,static source-over retained within rounding",
+        "weight_smoothstep_rows": [
+          18,
+          50
+        ],
+        "note": "Technical factorization,not independently repainted photometric lighting. Initially move both layers together."
+      },
+      "application_destination": "res://assets/tales/wisp_lanterns/reflection.png",
+      "application_integration": "not performed by this art workstream"
+    },
+    {
+      "id": "glow",
+      "file": "assets/art-prepared/wisp-three-position-v1/glow.png",
+      "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+      "frame": [
+        134,
+        52
+      ],
+      "centre_at": [
+        573,
+        437
+      ],
+      "order": 20,
+      "source": {
+        "central_revision": "9c1310f4b85df058e7dd8541c7eb2d11bcde137b",
+        "central_path": "review/wisp-lanterns/reflection-v2/source/generated/reflection-glow-v2.png",
+        "sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+        "approval": "developer approved refined reflection/glow for development in this session"
+      },
+      "registration": {
+        "crop_within_approved_effect": [
+          0,
+          0,
+          134,
+          52
+        ],
+        "shared_contact": [
+          640,
+          460
+        ],
+        "alpha_factor": "G=A*w;R=(A-G)/(1-G);same RGB,static source-over retained within rounding",
+        "weight_smoothstep_rows": [
+          18,
+          50
+        ],
+        "note": "Technical factorization,not independently repainted photometric lighting. Initially move both layers together."
+      },
+      "application_destination": "res://assets/tales/wisp_lanterns/glow.png",
+      "application_integration": "not performed by this art workstream"
+    },
+    {
+      "id": "wisp_fp3",
+      "file": "assets/art-prepared/wisp-three-position-v1/wisp_fp3.png",
+      "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3",
+      "frame": [
+        410,
+        512
+      ],
+      "centre_at": null,
+      "order": null,
+      "source": {
+        "id": "fp3",
+        "source_revision": "4f10a59c064fbae63924e3f8a9d4e6269767c4d1",
+        "source_path": "review/celestial/WISP-01_fp3.png",
+        "sha256": "cde54b409578166c76250c7ac844ca40e3165bdc812e7ee3ae9632f0d59e5448"
+      },
+      "registration": {
+        "native": [
+          1086,
+          1448
+        ],
+        "crop": [
+          3,
+          0,
+          1084,
+          1445
+        ],
+        "uniform_size": [
+          353,
+          472
+        ],
+        "at": [
+          28,
+          16
+        ],
+        "frame": [
+          410,
+          512
+        ],
+        "ground": [
+          205,
+          488
+        ],
+        "alpha_cleanup": "Only negligible disconnected alpha<=4 andlow-alpha RGB outliers;native reliable pixels preserved.",
+        "budget": "512px maximum dimension,mipmaps off. H5 already integrated;retain existing catalogue reference."
+      },
+      "application_destination": "res://assets/familiars/poses/wisp_lantern.png",
+      "application_integration": "not performed by this art workstream"
+    }
+  ],
+  "water_policy": "Original WISP-02 intact. No new water shader orwhole-scene distortion.",
+  "master_policy": "H5 already integrated by Claude atlatest app snapshot;FP2 retained unchanged;FP3 is approved story pose."
+}

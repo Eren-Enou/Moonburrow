@@ -1,5 +1,9 @@
 # Agent handoff — Moonburrow
 
+## Wisp three-position package — latest dedicated art checkpoint
+
+Resume **art/wisp-three-position-v1**,central **technical/wisp-three-position-v1**. Developer approved refinedeffect/glow andauthorizedall3positions;FP3 alreadyapproved. [Status](WISP_THREE_POSITION_STATUS.md),[report](art-review/wisp-three-position-v1/REPORT.md),[gallery](art-review/wisp-three-position-v1/index.html),[Claude handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).5PNG/imports,3registeredcomposites,6mobileviews;3586checks/3497oldimages unchanged;5exactGodotimports/3current-domaincomposites;22deterministicimages. OriginalMoonwater/FP2 preserved;H5 alreadyintegrated inClaude appa7a5672,not duplicated. Effectsplit preservesapprovedappearance within1/255. No liveapp/phone/save/signing/motion work. Coldfontimport failure corrected byexcludingunusedfonts fromnon-UI fixture;finalchainpasses. Next:selectiveClaudeintegration,actualtale IDs/narrative,UI/GPU/motion/Android/save QA. No newartgate forapprovedeffectreuse. Release onlyCodexlocalwriterlease;Claude retains app/device.
+
 ## Wisp reflection review — latest dedicated art checkpoint
 
 Published game-art96b7ade andcentral review9c1310f. [Central handoff](https://github.com/Eren-Enou/moonburrow-art/blob/9c1310f4b85df058e7dd8541c7eb2d11bcde137b/review/wisp-lanterns/reflection-v2/preview/CLAUDE_HANDOFF.md).24publication index files checked;source originals/FP2 preserved. FP3 approved fordevelopment;new centre effect still awaitsreview. No allthree-position preparation orruntime exports. Preserve this distinction at handoff.

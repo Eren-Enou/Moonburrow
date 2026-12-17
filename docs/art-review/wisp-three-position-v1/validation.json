@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": 3586,
+  "historical_images_unchanged": 3497,
+  "runtime_textures": 5,
+  "positions": 3,
+  "mobile_previews": 6,
+  "approved_effect_recomposition": [
+    {
+      "id": "left",
+      "maximum_channel_difference": 1
+    },
+    {
+      "id": "centre",
+      "maximum_channel_difference": 1
+    },
+    {
+      "id": "right",
+      "maximum_channel_difference": 1
+    }
+  ],
+  "all_base_RGBA_MiB": 4.857791900634766,
+  "scene_base_RGBA_MiB": 4.057010650634766,
+  "memory_scope": "Calculated decoded base pixels,not measured GPU/runtime residency. Optional FP3 adds toscene total when shown.",
+  "source_background_preserved": true,
+  "fp2_preserved": true,
+  "H5_policy": "Already integrated by Claude;not replaced here.",
+  "no_new_generation": true,
+  "scope": "Static artifact/source/alpha/placement andheadless current-domain CPU evidence. No live UI,GPU/motion,Android,touch,save orfinal release verification."
+}

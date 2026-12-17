@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+**Wisp integration follow-up:**static3positionpackage passes;actualtale/interaction/savedID selection,UI/GPU/reducedmotion/Android/save/performance remainClaude work. Leftsharesbrightmoonlitwater;rightnaturallyoccludesbank/door bits withlantern. No wholesourcepainting distortion:animateonlysmalllayers initially;boundedwatershader wouldneednewmask/phoneproof. Alpha-factoredlight/reflection sharepigment:keepcommontransform initially. No furtherartistichold forapprovedeffect. [Handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).
+
 **Wisp next gate:**FP3 isapproved fordevelopment;new centre reflection/glow still awaitingartisticreview. Lower reflectedhandle/frame isvisible andmayneed further breakup/fading accordingtofeedback. No3position set,water-layer split,motion,UI/GPU/Android orapprovednarrative/activity yet. OriginalWISP-02 taleMoonwater isdistinct fromnewexplorationMoonwaterV2;do not silentlysubstitute. [Status](WISP_REFLECTION_STATUS.md).
 
 **Morel modular follow-up:**requested technical preparation passes. Actual tale narrative/outcome mapping,scene/save-ID adoption,redesign vsoriginal memory,UI/GPU/Android andresidency/performance remain Claude integration work. Dormant bud/flowers small at363px:use large labelled controls. Base/soil distinction subtle;no source recolouring invented. Historical habitat/proof lineage remains disclosed. Initial isolated Godot shutdown crash recorded;final clean chain passed. [Handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).

@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Latest art checkpoint — December17:**resume `art/wisp-three-position-v1` in Moonburrow-Art. Refinedreflection/glow andFP3 approved fordevelopment;all3positions prepared/validated. [Wisp three-position status](docs/WISP_THREE_POSITION_STATUS.md) records5textures,exactsource preservation andClaude handoff. Earlier pending-effect-review statements below arehistorical. No liveapp/device changes.
+
 **Latest art checkpoint — December17:**resume `art/wisp-reflection-v2` in Moonburrow-Art. [Wisp reflection status](docs/WISP_REFLECTION_STATUS.md):FP3 approved for development;one centre reflection/glow study awaiting review before all3 positions are prepared. FP2/original Moonwater preserved;no runtime exports/app/device changes. Morel remains approved for integration. Older branch pointers below are history.
 
 **Latest art checkpoint — December17:**resume `art/morel-modular-v2` in Moonburrow-Art. The developer approved all3 Morel revisions for development;modular preparation/all27 habitat checks are complete. [Morel modular status](docs/MOREL_MODULAR_STATUS.md) records27 textures,162 compositions,actual evidence andClaude handoff. Older art-review holds/resume branches below are historical. No live app/device changes.

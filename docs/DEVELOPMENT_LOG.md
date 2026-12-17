@@ -1,5 +1,9 @@
 # Development log
 
+## December17 — Wisp approved reflection prepared forall3positions
+
+Developer approved refinedreflection/glow andauthorizedleft/centre/right prep,originalMoonwater preservation,compositevalidation andcentralhandoff. Newart/wisp-three-position-v1.5sharedPNG/imports:Moonwater,lantern,reflection,glow,FP3 storypose;H5alreadyintegrated byClaude. Complementaryalpha split retainsapprovedeffectwithin1/255;visiblecontacts330/640/950 aty460.3full/6mobile/3detail previews,position sheet/posematteinspection.3586checks,3497historicalimages unchanged,5exactGodotimports/3current-domaincomposites,22byte-identicalimages. Initialfontimporttermination isolated byexcludingunusedfonts;finalchainpasses. No regeneration,liveapp,device,saves orsigning changes. [Report](art-review/wisp-three-position-v1/REPORT.md). Next:Claude selectiveintegration andruntime/phone/narrative checks.
+
 ## December17 — Wisp FP3 approval andsingle-position reflection review
 
 Published game-art96b7ade andcentral art/wisp-reflection-v2@9c1310f.24indexed files match checked bytes;FP3approval andsingle-effect review status clear. Original FP2/WISP-02 files preserved;onlyone new painted candidate source appended to central inventory. No integration orthree-position set prepared.

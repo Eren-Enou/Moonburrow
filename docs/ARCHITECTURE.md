@@ -1,5 +1,7 @@
 # Architecture
 
+**Wisp art-only contract:**noapp/state/savecodechanges. Existingplacedlayers support1280x801 with3visiblecontactanchors330/640/950 aty460.5sharedtextures;alpha-factoredreflection/glow andtrimmedlantern;FP3within512pxbudget. One3optionfixture validatescurrentselector,notshippingnarrative/IDs. [Handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).
+
 **Morel art contract:**no app architecture/state/save code changed. Existing arbitrary scene canvas/top-left placed layers support27 cropped resources at1280×801,ground640,505. Transparent1px resource represents empty choices under current validator without a code change. Six art-only fixtures validate current scene selector/CPU composition;theirIDs must not ship. [Handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).
 
 **Artwork-only Phase II, December15:** no gameplay,state,saves,renderer or catalogue architecture changed. Data-driven candidate manifest records central source revision/SHA,derivative frames/registration/imports/proofs and proposed destinations. Current scene selector tested in an isolated Git snapshot; proposed Hex anchors and Velvet layer fragment are documented integration inputs,not activated changes. [Handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) lists renderer dependencies and texture-residency concerns.

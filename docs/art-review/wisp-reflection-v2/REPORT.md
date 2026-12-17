@@ -1,5 +1,7 @@
 # Wisp — centre reflection and local-glow study v2
 
+**Supersedingcheckpoint:**the developerapproved therefinedeffect/glow andauthorizedall3positions. [Three-position status](../../WISP_THREE_POSITION_STATUS.md) recordscompletedtechnicalpreparation. Earlierpendingreview/stoppingpoint statements belowarehistorical;finalrelease/runtime acceptance separate.
+
 December17,2026. **FP3 is approved for development. This new reflection/glow is a review candidate,not an approved three-position integration set.** The developer asked to preserve FP2 andthe original Moonwater painting,andreview this result before preparing all3 positions. That is the stopping point.
 
 Open [before/after andmobile previews](index.html). [Full revised study](WISP-centre-reflection-review-v2.png) is1280×801. [Enlarged detail](WISP-centre-detail-v2.png) is a3× inspection crop,not newly generated native detail. [Validation](validation.json) records exact preservation checks.

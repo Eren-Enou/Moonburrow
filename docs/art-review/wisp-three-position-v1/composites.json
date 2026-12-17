@@ -1,0 +1,193 @@
+{
+  "records": [
+    {
+      "id": "left",
+      "foot": [
+        330,
+        460
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "at": [
+            263,
+            455
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+          "at": [
+            263,
+            437
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "at": [
+            291,
+            309
+          ],
+          "order": 30
+        }
+      ],
+      "file": "WISP-left.png",
+      "sha256": "183430bb9f1021036f30a3dc142fcd215342518159ea450086036ed7d2c3d63a",
+      "raw_RGBA_sha256": "66d70b8cb00bd01d5adcc4b9dff284065821a7db3e09feb686990fca5e2537f4",
+      "mobile": [
+        {
+          "path": "mobile/WISP-left-533.png",
+          "sha256": "6aa1762ce10210d043754ab915612abf6f04c354faf4fb935b5d03bf7fb03dd0",
+          "width": 533
+        },
+        {
+          "path": "mobile/WISP-left-363.png",
+          "sha256": "a7a1fd945056719623e94968cb5d3a7dc2dfbc84dc9468af27255245a5ee5db5",
+          "width": 363
+        }
+      ],
+      "detail": "detail-left.png",
+      "detail_sha256": "b52a3fde0a4dd504984616649630b855b277cf2ef54674f6e51ce44404b5195f",
+      "background_outside_overlay_exact": true,
+      "sky_moon_exact": true,
+      "approved_reference": null
+    },
+    {
+      "id": "centre",
+      "foot": [
+        640,
+        460
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "at": [
+            573,
+            455
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+          "at": [
+            573,
+            437
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "at": [
+            601,
+            309
+          ],
+          "order": 30
+        }
+      ],
+      "file": "WISP-centre.png",
+      "sha256": "9c527275640ce2b8599a2f53dbce997d48cecd31134a4c68db24fc9436da8f01",
+      "raw_RGBA_sha256": "bcb1287e66df31f82d389041216bc91f49a006e6c710eafc75995a303ec8f9ec",
+      "mobile": [
+        {
+          "path": "mobile/WISP-centre-533.png",
+          "sha256": "ed595897eff5368bb64524279f86f636d1136067bbc3ee9f326adfc27bf924b4",
+          "width": 533
+        },
+        {
+          "path": "mobile/WISP-centre-363.png",
+          "sha256": "6af1da4fb467c55fbd11271b1c925b0ec3f569bee386f31e32044a13e1015eb9",
+          "width": 363
+        }
+      ],
+      "detail": "detail-centre.png",
+      "detail_sha256": "d85b48deaadb3f87c616a616e83aaefb38e4ef9785084f6e703e36e7dec996e8",
+      "background_outside_overlay_exact": true,
+      "sky_moon_exact": true,
+      "approved_reference": {
+        "maximum_channel_difference": 1,
+        "changed_pixels": 933,
+        "scope": "Only8bit alpha-factor rounding;no artwork redesign"
+      }
+    },
+    {
+      "id": "right",
+      "foot": [
+        950,
+        460
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "at": [
+            883,
+            455
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/glow.png",
+          "at": [
+            883,
+            437
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "at": [
+            911,
+            309
+          ],
+          "order": 30
+        }
+      ],
+      "file": "WISP-right.png",
+      "sha256": "131fff69b8e5629bd679ec6d8eb43ccadc68e313612a9cbad73b137934799a50",
+      "raw_RGBA_sha256": "b034ac820aa50d5ec833328c34e2ce255332eeb832c9aedc01221cc014ba194b",
+      "mobile": [
+        {
+          "path": "mobile/WISP-right-533.png",
+          "sha256": "52e907b3b0ab649f5424a7540e4980980536b12de4efc9670d629e18b7502e34",
+          "width": 533
+        },
+        {
+          "path": "mobile/WISP-right-363.png",
+          "sha256": "3eff73d7b348ac326109ff7fe040ab8c583f43351361ad6ab6cf9cd04bd84695",
+          "width": 363
+        }
+      ],
+      "detail": "detail-right.png",
+      "detail_sha256": "46bf5e23e8052ce1314e4066d8fbfc8ae96eae9e60793c3d0d1d1204af3fdc8d",
+      "background_outside_overlay_exact": true,
+      "sky_moon_exact": true,
+      "approved_reference": null
+    }
+  ],
+  "positions": 3,
+  "no_motion_or_runtime_gameplay_claim": true
+}

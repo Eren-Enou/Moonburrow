@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "byte_identical_images": 22,
+  "scope": "Approved-source reuse,static alpha factorization,cropped textures,FP3 normalization andthree-position/full/mobile/detail previews. No image generation;frozen source snapshot retained."
+}

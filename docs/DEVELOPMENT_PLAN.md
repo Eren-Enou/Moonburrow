@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Current art milestone:**Wisp effectapproval received;3positionpackage complete onart/wisp-three-position-v1. [Status](WISP_THREE_POSITION_STATUS.md).5registeredresources,3validatedcomposites,sourcepainting/FP2 preserved. Next:Claude selectiveintegration/actualtale data andUI/GPU/motion/reducedmotion/Android/save/performance acceptance. No further reviewhold forreusing approvedeffect. Morel integrationapproval remainsvalid.
+
 **Current art checkpoint:**Wisp FP3 development approval recorded. One centre reflection/local-glow study ready forreview;FP2 andoriginal Moonwater preserved. [Status](WISP_REFLECTION_STATUS.md). Next:review effect before all3-position layer/registration work;actual motion/GPU/phone acceptance later withClaude. Morel reviewed-art integration remains authorized,separate from this newreview gate.
 
 **Morel handoff released for integration:** registered outcomes andall27 combinations now approved for development integration,recorded at central0bae08e. Claude may integrate reviewed resources without another art-review question. Narrative/outcome-rule reconciliation andactual UI/GPU/Android/redesign/save/performance work remain implementation/QA responsibilities. [Status](MOREL_MODULAR_STATUS.md).

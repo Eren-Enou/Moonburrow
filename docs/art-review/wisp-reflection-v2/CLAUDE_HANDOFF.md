@@ -1,5 +1,7 @@
 # Claude handoff — Wisp reflection artistic checkpoint
 
+**Supersedingcheckpoint:**the developerapproved therefinedeffect/glow andauthorizedall3positions. [Three-position status](../../WISP_THREE_POSITION_STATUS.md) recordscompletedtechnicalpreparation. Earlierpendingreview/stoppingpoint statements belowarehistorical;finalrelease/runtime acceptance separate.
+
 **FP3 is approved for development;the new water effect is awaiting developer review.** FP2 andthe original Moonwater painting are preserved. This is one **centre-position** composition study,not permission to integrate a new three-position scene. The developer explicitly asked to see the result first.
 
 Read [REPORT.md](REPORT.md),[before/after gallery](index.html),[validation](validation.json) andthe source approval/prompt/recipe files in art-source/wisp-reflection-v2(orcentral source/). Review branch **art/wisp-reflection-v2** in both repositories. Current source main4f10a59 is accounted for;new explorationMoonwaterV2 is distinct from the WISP-02 tale painting retained here.

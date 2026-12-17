@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "developer_text": "I approve the refined reflection and glow for development. Prepare all three lantern positions, preserve the original Moonwater painting, validate the composites, and push the artwork and Claude handoff to moonburrow-art.",
+  "decision": "refined reflection/glow approved for development;three-position preparation authorized",
+  "reviewed_centre_sha256": "0c68fbac48ebf205d7c9878553f3480a8e9123dc697a1a9e4fb0ae8d3a8958a9",
+  "approved_generated_sha256": "637bbf25186c7948032ec3e77de89a2f925b23bb0e3b702bf75169faaba07adf",
+  "prior_FP3_approval": {
+    "file": "art-source/wisp-reflection-v2/approval.json",
+    "sha256": "f5b8dd007da4f6e6034f91b2bc981e4c1ff624adbe56092fc505dd5da10775f0"
+  },
+  "positions": [
+    "left",
+    "centre",
+    "right"
+  ],
+  "final_release_approval": false
+}

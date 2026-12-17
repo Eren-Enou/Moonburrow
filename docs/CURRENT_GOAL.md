@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/wisp-reflection-v2
+artwork_branch: art/wisp-three-position-v1
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Current art checkpoint:**refinedWisp effect approved;all3positionsprepared/validated on`art/wisp-three-position-v1`. [Status](WISP_THREE_POSITION_STATUS.md) and[handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).5resources,3staticlayouts;originalpainting/FP2preserved. Actualapp/motion/Android/narrative acceptance separate;no olderpending-effectreviewhold.
 
 **Current art checkpoint:**Wisp FP3 approved fordevelopment;one centre reflection/glow study awaitingreview before all3 positions are prepared. Resume `art/wisp-reflection-v2`;[status](WISP_REFLECTION_STATUS.md). FP2/original Moonwater preserved;no runtime exports. Morel remains approved fordevelopment integration atcentral0bae08e.
 
