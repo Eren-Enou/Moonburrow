@@ -1,5 +1,7 @@
 # Asset manifest
 
+**Morel integration approval:** [Current manifest](art-review/morel-modular-v2/integration-manifest.json) references the exact subsequent registered-art/all27-combination approval receipt. Central handoff/metadata updated at0bae08e;runtime image/import hashes andplacements unchanged from396b805. Final release approval remains separate;historical source roles/earlier receipts are retained.
+
 **Morel modular-v2:**[Exact allowlist](art-review/morel-modular-v2/integration-manifest.json) lists27 PNGs/imports withsource SHA/approval role,crops,placements,shadows/light andproposed destinations.3 refined outcomes approved for development;canonical tray unchanged;habitat/early components retain historical proof/candidate role. Masks/native cutouts and81 full/162 mobile previews are nonruntime evidence. Central publication uses technical/morel-modular-v2. No live integration.
 
 **Morel review-v2,December17:**3 complete PNG composition candidates plus3 byte-preserved original studies,prompts andsource/output checksum manifest under art-source/morel-refinement-v2. [Manifest](art-review/morel-dream-garden/refinement-v2/manifest.json) labels all3 unapproved artistic review images;none is a registered runtime export orsaved content ID. Existing tray/outcomes remain intact.

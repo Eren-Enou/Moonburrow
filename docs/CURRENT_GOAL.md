@@ -8,6 +8,8 @@ artwork_branch: art/morel-modular-v2
 
 # Current goal — primary humanoid Keeper Creation
 
+**Morel integration approval recorded:** the developer approved the presented registered outcomes andall27 habitat combinations for development integration. Central technical/morel-modular-v2@0bae08e includes the exact approval andupdated Claude handoff. Reviewed artwork may now be integrated selectively;no further art-review gate for this package. Actual game/Android/save acceptance andfinal release remain separate. See [status](MOREL_MODULAR_STATUS.md).
+
 **Latest art checkpoint:**user approved all3 Morel outcomes for development;requested modular preparation/all27 habitat checks complete on `art/morel-modular-v2`. [Status](MOREL_MODULAR_STATUS.md) and[handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).27 textures/162 composed states;actual app/GPU/Android integration remains separate. Older pending-review statements below are historical.
 
 **Latest art checkpoint:**3 revised Morel outcome paintings are ready for individual artistic review on `art/morel-outcome-refinement-v2`. [Status](MOREL_ART_REFINEMENT_STATUS.md) and[review](art-review/morel-dream-garden/refinement-v2/README.md). Originals/tray preserved;no integration preparation. The former Phase II branch is history for this workstream.

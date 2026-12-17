@@ -1930,5 +1930,13 @@
     "review/mobile JPEGs",
     "nonshipping scene fixture IDs"
   ],
-  "policy": "Copy only selectedruntime PNGs/import settings. Preserve current outcome/frame/progression IDs andoriginal memory through Claude integration. No whole-branch merge. Final release approval,live UI/GPU/Android/performance/save acceptance remain separate."
+  "policy": "Copy only selectedruntime PNGs/import settings. Preserve current outcome/frame/progression IDs andoriginal memory through Claude integration. No whole-branch merge. Final release approval,live UI/GPU/Android/performance/save acceptance remain separate.",
+  "integration_approval": {
+    "event_id": "morel_registered_art_integration_2026_12_17",
+    "receipt": "art-source/morel-modular-v2/integration-approval.json",
+    "sha256": "b90cbb063f4bee784091633ef52c5b78140cfdbbf05f69310879285695843b12",
+    "decision": "registered outcomes andall27 combinations approved for development integration",
+    "integration_authorized": true,
+    "final_release_approval": false
+  }
 }

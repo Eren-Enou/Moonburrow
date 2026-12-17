@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Morel handoff released for integration:** registered outcomes andall27 combinations now approved for development integration,recorded at central0bae08e. Claude may integrate reviewed resources without another art-review question. Narrative/outcome-rule reconciliation andactual UI/GPU/Android/redesign/save/performance work remain implementation/QA responsibilities. [Status](MOREL_MODULAR_STATUS.md).
+
 **Latest dedicated art milestone:**Morel development approval received;modular prep complete on art/morel-modular-v2. [Status](MOREL_MODULAR_STATUS.md).27 habitat combinations validated across6 growth states;27 candidate runtime textures,canonical tray andexplicit offsets/shadows. Next:selective Claude integration using approved narrative/outcome rules,then UI/GPU/Android,save/redesign andperformance checks. No further art review bottleneck for the already approved3 outcomes;final release approval separate.
 
 **Latest art milestone,December17:**3 revised Morel outcome composition candidates ready for artistic review on art/morel-outcome-refinement-v2. [Status](MOREL_ART_REFINEMENT_STATUS.md). Next:review/select before any integration-layer preparation;then canonical tray registration andfull habitat/growth-state validation. Narrative/outcome mapping andClaude app/phone acceptance remain separate. No mass production.

@@ -1,5 +1,9 @@
 # Development log
 
+## December17 — registered Morel artwork approved for development integration
+
+Developer approved the registered outcomes andall27 habitat combinations after inspecting the prepared composites/sheets. Retained exact wording,reviewed image hashes and27-resource package pin in art-source/morel-modular-v2/integration-approval.json;original approval/source records retained. Updated current manifest,Claude handoff andcentral entry points;central commit0bae08e pushed/remote-confirmed.343 indexed payload hashes verified andallruntime PNG/import resources/immutable evidence unchanged from396b805. No new art orruntime tests required for this metadata-only update. Gallery generation now retains the subsequent approval receipt instead of dropping it. Claude can proceed with selective integration;app/Android/save/final release checks remain open.
+
 ## December17 — approved Morel outcomes made modular
 
 Published game-art ada7ce4 andcentral technical/morel-modular-v2@396b805.346 indexed files verified;remote SHA confirmed;original central source trees/inventory/main unchanged. Central package includes the actual27 PNG/import pairs,source masks/recipes,allpreview/evidence files andClaude handoff. Requested technical-art milestone complete;live integration/phone/release gates remain open.

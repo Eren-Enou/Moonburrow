@@ -1,0 +1,189 @@
+{
+  "event_id": "morel_registered_art_integration_2026_12_17",
+  "date": "2026-12-17",
+  "developer_text": "I approve the registered outcomes and all 27 combinations for development integration. Record the approval and update Claude’s handoff in moonburrow-art so Claude can proceed.",
+  "decision": "approved for development integration",
+  "registered_outcomes": [
+    "moonbloom",
+    "wildsong",
+    "crystalroot"
+  ],
+  "habitat_combinations": 27,
+  "reviewed_central_commit": "396b805e24f958a452464734d1283f812f697410",
+  "reviewed_game_art_commit": "ada7ce4a746b5462cee3f3a3c26f38825b3f3f3a",
+  "canvas": [
+    1280,
+    801
+  ],
+  "ground": [
+    640,
+    505
+  ],
+  "reviewed_images": [
+    {
+      "file": "hero-moonbloom.jpg",
+      "sha256": "b64944302557ac6b1f03b4b899eec4594b9404586cee5c4cefb75c7fa43e95f8"
+    },
+    {
+      "file": "hero-wildsong.jpg",
+      "sha256": "5b56eff51df2e3207378c73177c2a416e2b7d85101cad3a245534430ca75f516"
+    },
+    {
+      "file": "hero-crystalroot.jpg",
+      "sha256": "a4cfcc91a74d0d3608a8852e27e4535bb93a2d583f06d8db827d8a9d585f91c7"
+    },
+    {
+      "file": "all27-moonbloom.jpg",
+      "sha256": "9a80955281c11af3301b54be26324a16f1fcd62b4069ea9cc9faf5fea8a52f83"
+    },
+    {
+      "file": "all27-wildsong.jpg",
+      "sha256": "1157c991e1db00502b7aa930c2ae96939cda313322e11df01fb350429663e557"
+    },
+    {
+      "file": "all27-crystalroot.jpg",
+      "sha256": "b868a0200075fddb392d54c086228db8e237bbbeabbfdca4fc07f75f1c99f595"
+    }
+  ],
+  "runtime_package_inventory": [
+    {
+      "id": "tray",
+      "central_path": "technical/morel-modular-v2/prepared/tray.png",
+      "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03"
+    },
+    {
+      "id": "empty",
+      "central_path": "technical/morel-modular-v2/prepared/empty.png",
+      "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317"
+    },
+    {
+      "id": "soil",
+      "central_path": "technical/morel-modular-v2/prepared/soil.png",
+      "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54"
+    },
+    {
+      "id": "lichen",
+      "central_path": "technical/morel-modular-v2/prepared/lichen.png",
+      "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a"
+    },
+    {
+      "id": "leaf",
+      "central_path": "technical/morel-modular-v2/prepared/leaf.png",
+      "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44"
+    },
+    {
+      "id": "leaf-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/leaf-shadow.png",
+      "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0"
+    },
+    {
+      "id": "bark",
+      "central_path": "technical/morel-modular-v2/prepared/bark.png",
+      "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3"
+    },
+    {
+      "id": "bark-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/bark-shadow.png",
+      "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52"
+    },
+    {
+      "id": "stones",
+      "central_path": "technical/morel-modular-v2/prepared/stones.png",
+      "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d"
+    },
+    {
+      "id": "stones-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/stones-shadow.png",
+      "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34"
+    },
+    {
+      "id": "flowers",
+      "central_path": "technical/morel-modular-v2/prepared/flowers.png",
+      "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998"
+    },
+    {
+      "id": "flowers-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/flowers-shadow.png",
+      "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850"
+    },
+    {
+      "id": "amethyst",
+      "central_path": "technical/morel-modular-v2/prepared/amethyst.png",
+      "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c"
+    },
+    {
+      "id": "amethyst-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/amethyst-shadow.png",
+      "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907"
+    },
+    {
+      "id": "dormant",
+      "central_path": "technical/morel-modular-v2/prepared/dormant.png",
+      "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7"
+    },
+    {
+      "id": "dormant-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/dormant-shadow.png",
+      "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37"
+    },
+    {
+      "id": "emerge",
+      "central_path": "technical/morel-modular-v2/prepared/emerge.png",
+      "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd"
+    },
+    {
+      "id": "emerge-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/emerge-shadow.png",
+      "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e"
+    },
+    {
+      "id": "develop",
+      "central_path": "technical/morel-modular-v2/prepared/develop.png",
+      "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476"
+    },
+    {
+      "id": "develop-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/develop-shadow.png",
+      "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d"
+    },
+    {
+      "id": "moonbloom",
+      "central_path": "technical/morel-modular-v2/prepared/moonbloom.png",
+      "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c"
+    },
+    {
+      "id": "moonbloom-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/moonbloom-shadow.png",
+      "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e"
+    },
+    {
+      "id": "wildsong",
+      "central_path": "technical/morel-modular-v2/prepared/wildsong.png",
+      "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6"
+    },
+    {
+      "id": "wildsong-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/wildsong-shadow.png",
+      "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0"
+    },
+    {
+      "id": "crystalroot",
+      "central_path": "technical/morel-modular-v2/prepared/crystalroot.png",
+      "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417"
+    },
+    {
+      "id": "crystalroot-shadow",
+      "central_path": "technical/morel-modular-v2/prepared/crystalroot-shadow.png",
+      "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc"
+    },
+    {
+      "id": "moonbloom-ground-light",
+      "central_path": "technical/morel-modular-v2/prepared/moonbloom-ground-light.png",
+      "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646"
+    }
+  ],
+  "art_review_hold_satisfied": true,
+  "integration_authorized": true,
+  "final_release_approval": false,
+  "scope_note": "Approval applies to the presented registered outcomes and all27 habitat combinations for development integration. It does not invent narrative/outcome-rule approval or Android/runtime verification. Historical source roles and earlier approval records are retained."
+}

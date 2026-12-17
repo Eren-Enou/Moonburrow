@@ -1,5 +1,7 @@
 # Claude handoff — Morel modular artwork v2
 
+**Approved for development integration — December17,2026.** The developer approved the registered Moonbloom,Wildsong andCrystalroot outcomes andall27 habitat combinations as presented. **Claude can proceed with selective integration of this prepared artwork now;no further art-review approval is required for this reviewed package.** [Exact approval andreviewed hashes](../../../art-source/morel-modular-v2/integration-approval.json). Asset bytes,registration andvalidated evidence remain unchanged. Continue app/GPU/Android,save/redesign andfinal release acceptance as implementation checks;this is not final gift-release approval.
+
 The developer approved all3 revised mature outcomes **for development** andauthorized this preparation. Read [REPORT.md](REPORT.md),[gallery](index.html),[integration-manifest.json](integration-manifest.json) and[assets.json](assets.json). Current art branch **art/morel-modular-v2**,from49f950a;central publication branch **technical/morel-modular-v2**. Final commit/central links are recorded in [Morel modular status](../../MOREL_MODULAR_STATUS.md).
 
 ## Selective integration contract
@@ -12,7 +14,7 @@ Each habitat has3 categories ×3 options. “Moss/base” and“open shelter” 
 
 The6 `morel_art_*` scenes in scene-fixtures.json are **nonshipping technical fixtures**,not narrative data orapproved saved IDs. They contain correct resource/placement/order syntax andprove compatibility with the current selector. Adopt selected layer data in the approved tale's own scene/IDs. Do not copy the synthetic tale name or invent historical selections. No saved ID was renamed here.
 
-Mature body+contact shadow are independent. Moonbloom also has a small independently replaceable ground-light layer. Do not apply a second character shadow over these by default. Fine painted root/moss contact remains baked in subject pigment. Habitat sources retain their original candidate/proof lineage;the explicit new artistic approval covers the3 mature revisions,not an invented blanket final approval of historical sources.
+Mature body+contact shadow are independent. Moonbloom also has a small independently replaceable ground-light layer. Do not apply a second character shadow over these by default. Fine painted root/moss contact remains baked in subject pigment. Historical habitat source roles remain in the provenance record;the subsequent developer review now approves the presented registered outcomes andall27 combinations for development integration. This does not retroactively approve unrelated archive/reference art orconstitute final release approval.
 
 ## Application work still required
 
