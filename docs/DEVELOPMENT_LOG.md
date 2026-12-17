@@ -2,6 +2,8 @@
 
 ## December17 — three Morel outcome revisions for artistic review
 
+Review asset checkpointc9281be pushed to game branchart/morel-outcome-refinement-v2;central reviewe993d2c pushed to the same-named art-repository branch. Central inventory appends exactly3 unapproved review entries;10 indexed publication files match checked bytes andremote SHA. Source originals/previous CSV rows retained. Developer selection pending;no integration preparation.
+
 Developer authorized refining Moonbloom,Wildsong andCrystalroot while preserving the current versions,tray andpainterly style,andrequired individual review before integration preparation. Generated exactly3 complete composition edits using built-in imagegen. Preserved3 original1280x800 studies and3 exact1586x992 PNG outputs,full prompts/source hashes andcomparison page. Moonbloom luminous folded rim;Wildsong irregular5-cap colony/readable flowers;Crystalroot stem/root/crystal continuity. PNG metadata/decode andsource/output hashes checked;visual inspection complete,artistic approval pending. No pixel-identical environment guarantee,layer extraction,imports,game logic orphone tests. [Review](art-review/morel-dream-garden/refinement-v2/README.md) records limitations andnext gate.
 
 ## December17,2026 — actual art fixes published to central repository

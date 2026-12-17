@@ -1,5 +1,7 @@
 # Morel artistic refinement checkpoint — December17,2026
 
+Published review checkpoints: game-art **c9281becf457d5a4c201a47f882e65fb2ef72bca**; central artwork **e993d2cd8b9a07d9c153dd80dc8debc93f40ad22** on [art/morel-outcome-refinement-v2](https://github.com/Eren-Enou/moonburrow-art/tree/art/morel-outcome-refinement-v2/review/living-dream-garden/refinement-v2). Central10-file publication index andremote SHA verified;only3 review inventory rows appended,with all previous rows andsource originals retained. Later game-art tip includes publication tooling/this handoff. Developer selection remains pending.
+
 Resume **art/morel-outcome-refinement-v2** in the dedicated Moonburrow-Art worktree. This branch starts at4d28e3a,after Phase II publication. Do not resume an older art branch for this checkpoint or change Claude's checkout/device.
 
 Exactly three complete imagegen-edited composition candidates are ready for individual artistic review:Moonbloom,Wildsong andCrystalroot. Current versions are retained byte-for-byte;canonical approved tray remains unchanged. [Review and limitations](art-review/morel-dream-garden/refinement-v2/README.md),[comparison page](art-review/morel-dream-garden/refinement-v2/index.html),[source/prompt manifest](art-review/morel-dream-garden/refinement-v2/manifest.json) and[validation](art-review/morel-dream-garden/refinement-v2/validation.json) are authoritative. All prompts/generated source bytes are preserved underart-source/morel-refinement-v2.

@@ -2,6 +2,8 @@
 
 ## Morel outcome refinement — latest art checkpoint,December17
 
+Published assets/evidence:game-artc9281be andcentral [e993d2c](https://github.com/Eren-Enou/moonburrow-art/tree/art/morel-outcome-refinement-v2/review/living-dream-garden/refinement-v2). Both branch names areart/morel-outcome-refinement-v2.3 exact revised PNGs,3 preserved original studies and12 valid local comparison links;central10-file index/remote SHA checked. `tools/publish_morel_review.py --index` checks publication;it cannot commit/push andits stage mode refuses different existing candidate bytes. No runtime assets prepared. Individual review is the next action.
+
 Resume `art/morel-outcome-refinement-v2` from4d28e3a in Moonburrow-Art. [Status](MOREL_ART_REFINEMENT_STATUS.md) and[review](art-review/morel-dream-garden/refinement-v2/README.md) contain3 complete imagegen-edited candidates,originals,prompts/checksums andcomparison page. Source studies preserved exactly;new PNGs copied exactly from generation. Visual tray continuity inspected,not pixel-certified;no runtime layer preparation/imports. Developer artistic review is the next gate. Central review branch has the same name;technical fixes remain791d27a. Claude latestappad00d75 read via Git only;no device/save/signing work. Release only local writer lease at handoff;verify held=false. Do not resume older art branches for this checkpoint.
 
 ## Latest dedicated art checkpoint — December17,2026
