@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-17",
+  "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+  "records": [
+    {
+      "name": "moonbloom",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/study_moonbloom.webp",
+      "source_sha256": "d816d8b14373190382747186cf0bf6ca57ccd1a7c527acca1e87dd58071ed24f",
+      "preserved_original": "art-source/morel-refinement-v2/originals/study_moonbloom.webp",
+      "original_frame": [
+        1280,
+        800
+      ],
+      "revision": "art-source/morel-refinement-v2/revisions/MOREL-DG-moonbloom-review-v2.png",
+      "revision_sha256": "487cd930d7478c2040f36e8048461d45a981d2a047967cb7f57df2dc3dd2b796",
+      "revision_frame": [
+        1586,
+        992
+      ],
+      "mode": "RGB",
+      "origin_filename": "exec-36636d83-3b65-47b0-9b2c-625fa6d03398.png",
+      "tool": "built-in image_gen",
+      "model_and_seed": "not exposed",
+      "prompt": "Use case: precise-object-edit. Asset: Moonburrow Living Dream Garden artistic review candidate, not a runtime export. The supplied image is the EDIT TARGET. Preserve its painted storybook gouache/soft colored-pencil brushwork, muted rose-mauve mushroom pigment, warm ivory organic gills, moss and dark plum woodland atmosphere. LOCK the existing wooden oval tray, its rim/grain, soil bed, surrounding moss ring, supporting table, pointed window, moon, tree architecture, camera angle and full landscape composition. Do not crop, zoom, reframe, add objects outside the central mushroom group, or redesign the environment. Change only the central mature garden organism and a small immediately adjoining patch of moss/contact shadow. Keep it growing at the same ground location, with a clear gap to the tray rim. Improve focal emphasis through the organism's shape/readability and subtle local light, NOT by repainting/dimming the window or changing the tray. Use the source 1280x800 landscape framing. No labels, text, watermark, border, UI, characters, faces, anthropomorphic eyes, new props or photorealism. Return one complete individual composition, not a contact sheet.\nMOONBLOOM refinement: Preserve the one graceful large draped mushroom cap and curved creamy stem. Enlarge the mushroom approximately 12-15 percent about its ground contact, keeping ample empty soil around it. Refine the cap's asymmetric hanging folds and delicately visible gill anatomy. Make the existing ivory cap-edge beads feel like tiny soft moon pearls organically formed along the scalloped rim rather than separately glued yellow bulbs; a restrained silvery-lilac light from the underside and a very small pool of reflected moonlight on nearby moss. Keep the old delicate cap spots and woolly gouache texture. The light should be intimate and painterly, not a neon aura, glitter spray, fairy-light wire or electric lamp. A clearer silhouette and luminous rim should make this the tranquil moonlit outcome.",
+      "approval": "unapproved artistic review candidate",
+      "technical_status": "full-scene review image; no extracted/recolored/registered integration asset",
+      "tray_status": "Original tray/source files retained unchanged; visual continuity inspected. Generated scene is not certified pixel-identical to the original environment."
+    },
+    {
+      "name": "wildsong",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/study_wildsong.webp",
+      "source_sha256": "d0423945cc6b3d1646482f12dab2e18a12a8a36d993cdd908bc826f436321112",
+      "preserved_original": "art-source/morel-refinement-v2/originals/study_wildsong.webp",
+      "original_frame": [
+        1280,
+        800
+      ],
+      "revision": "art-source/morel-refinement-v2/revisions/MOREL-DG-wildsong-review-v2.png",
+      "revision_sha256": "f6f9ad5d2738a46361a2de4c38dcd538fd575c51619e83337a49fc3c231b8bc1",
+      "revision_frame": [
+        1586,
+        992
+      ],
+      "mode": "RGB",
+      "origin_filename": "exec-d6698781-97be-4cb6-833e-bf88db41db67.png",
+      "tool": "built-in image_gen",
+      "model_and_seed": "not exposed",
+      "prompt": "Use case: precise-object-edit. Asset: Moonburrow Living Dream Garden artistic review candidate, not a runtime export. The supplied image is the EDIT TARGET. Preserve its painted storybook gouache/soft colored-pencil brushwork, muted rose-mauve mushroom pigment, warm ivory organic gills, moss and dark plum woodland atmosphere. LOCK the existing wooden oval tray, its rim/grain, soil bed, surrounding moss ring, supporting table, pointed window, moon, tree architecture, camera angle and full landscape composition. Do not crop, zoom, reframe, add objects outside the central mushroom group, or redesign the environment. Change only the central mature garden organism and a small immediately adjoining patch of moss/contact shadow. Keep it growing at the same ground location, with a clear gap to the tray rim. Improve focal emphasis through the organism's shape/readability and subtle local light, NOT by repainting/dimming the window or changing the tray. Use the source 1280x800 landscape framing. No labels, text, watermark, border, UI, characters, faces, anthropomorphic eyes, new props or photorealism. Return one complete individual composition, not a contact sheet.\nWILDSONG refinement: Keep a small family of rose-mauve mushrooms with cream stems and a few existing ivory flowers at their mossy feet. Replace the perfectly ascending staircase with a naturally irregular asymmetric little colony, approximately five clearly readable mushroom caps. One confident taller mushroom, two medium and two smaller companions, varied cap tilt, height and spacing, some gentle overlap but distinct silhouettes. Let the group spread organically around the established ground anchor and be about 12-15 percent more visually substantial than the old group. Avoid a row, equal intervals, a repeated copy, a pyramid, or a giant overcrowded bouquet. Consolidate the tiny flower dots into a few readable modest ivory blossoms with warm centres, preserving their original botanical character rather than adding decoration. Keep enough negative space between stems so the colony reads on a phone. No new shelter or habitat pieces. Gentle localized warm highlights, not glowing outlines.",
+      "approval": "unapproved artistic review candidate",
+      "technical_status": "full-scene review image; no extracted/recolored/registered integration asset",
+      "tray_status": "Original tray/source files retained unchanged; visual continuity inspected. Generated scene is not certified pixel-identical to the original environment."
+    },
+    {
+      "name": "crystalroot",
+      "source_repository": "https://github.com/Eren-Enou/moonburrow-art",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/study_crystalroot.webp",
+      "source_sha256": "385cf150d6d1924e670ffbefbcd12eedaaa7260d87fb771234579f1e41d470c4",
+      "preserved_original": "art-source/morel-refinement-v2/originals/study_crystalroot.webp",
+      "original_frame": [
+        1280,
+        800
+      ],
+      "revision": "art-source/morel-refinement-v2/revisions/MOREL-DG-crystalroot-review-v2.png",
+      "revision_sha256": "8724a9a2da89cba32b564a01b525be395c0834085920287d0b63d383634d6d9b",
+      "revision_frame": [
+        1586,
+        992
+      ],
+      "mode": "RGB",
+      "origin_filename": "exec-cb752008-6d0c-4d6b-9ae6-1dc4a911b108.png",
+      "tool": "built-in image_gen",
+      "model_and_seed": "not exposed",
+      "prompt": "Use case: precise-object-edit. Asset: Moonburrow Living Dream Garden artistic review candidate, not a runtime export. The supplied image is the EDIT TARGET. Preserve its painted storybook gouache/soft colored-pencil brushwork, muted rose-mauve mushroom pigment, warm ivory organic gills, moss and dark plum woodland atmosphere. LOCK the existing wooden oval tray, its rim/grain, soil bed, surrounding moss ring, supporting table, pointed window, moon, tree architecture, camera angle and full landscape composition. Do not crop, zoom, reframe, add objects outside the central mushroom group, or redesign the environment. Change only the central mature garden organism and a small immediately adjoining patch of moss/contact shadow. Keep it growing at the same ground location, with a clear gap to the tray rim. Improve focal emphasis through the organism's shape/readability and subtle local light, NOT by repainting/dimming the window or changing the tray. Use the source 1280x800 landscape framing. No labels, text, watermark, border, UI, characters, faces, anthropomorphic eyes, new props or photorealism. Return one complete individual composition, not a contact sheet.\nCRYSTALROOT refinement: Preserve a single broad rose-mauve mushroom cap and cream stem together with a modest amethyst crystal growth at its base. Make them feel like one living organism rather than a mushroom next to separate gems: a few creamy root-like mycelial ridges flow out from the stem into and around the bottom crystal facets, with subtle mauve mineral seams near the root/stem junction. One or two small facets appear to emerge from the root itself, while the larger amethyst facets still rise naturally from the soil at the side. Keep most stem tissue organic ivory and gills readable; do not turn the whole mushroom into a rock or cover the cap in crystals. Reduce the competing height/mass of the side crystal cluster enough that the cap remains dominant. Increase total focal scale only slightly, around 10-12 percent anchored to the same contact. Use restrained translucent lavender reflections at the junction, not bright neon veins, blue lasers, gem jewelry or a magical explosion.",
+      "approval": "unapproved artistic review candidate",
+      "technical_status": "full-scene review image; no extracted/recolored/registered integration asset",
+      "tray_status": "Original tray/source files retained unchanged; visual continuity inspected. Generated scene is not certified pixel-identical to the original environment."
+    }
+  ],
+  "policy": "Current versions preserved. Exactly three revised complete composition candidates. No runtime manifests, saved IDs, gameplay, device or signing changes; no integration preparation before artistic review."
+}

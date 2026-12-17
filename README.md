@@ -1,5 +1,7 @@
 # Moonburrow
 
+**Latest artwork checkpoint — December17,2026:** resume `art/morel-outcome-refinement-v2` in Moonburrow-Art. [Morel refinement status](docs/MOREL_ART_REFINEMENT_STATUS.md) covers three revised complete outcome paintings for artistic review. Originals/tray preserved;no integration assets prepared. Older resume pointers below are historical.
+
 **December17 central publication:** actual prepared art is pushed to `Eren-Enou/moonburrow-art`, branch `technical/codex-phase-ii`, commit791d27a. See [status](docs/ART_PHASE_II_STATUS.md). Morel is the selected next adventure; no mature exports or app/device changes. Older publication restrictions below are historical.
 
 **Latest dedicated artwork checkpoint — December15,2026:** resume `art/technical-preparation-phase-ii` in Moonburrow-Art. Read [Phase II status](docs/ART_PHASE_II_STATUS.md) for source reconciliation,42 candidate textures,72 Velvet cases,13 proofs and explicit unresolved art/integration gates. No application or device changes. Older checkpoints below remain historical.

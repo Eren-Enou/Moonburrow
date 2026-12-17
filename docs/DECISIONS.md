@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## December17 — refine outcomes before integration preparation
+
+Follow developer request with3 bounded complete imagegen edits,not additional catalogue coverage orruntime assets. Preserve exact earlier studies andcanonical tray authority;save exact generatedbytes/prompts rather thanclaim seed reproducibility. Presenteach outcome independently andhold extraction/registration/import preparation until artistic review. [Status](MOREL_ART_REFINEMENT_STATUS.md).
+
 ## December15,2026 — Phase II source and integration boundaries
 
 Use moonburrow-art b4ef710 as pinned original authority; reuse prior56 source matches instead of duplicating history. H5 approved,FP2 approved older story art,FP3 held; no silent harmonization. Current Velvet full-frame/grayscale fabric contract justifies19 technical adaptations, no new choices; framing and bridge proposals remain explicit. Hex source limitations get reversible bounded candidates, not source overwrites. Nyx constellation proof is diagnostic-only. No incomplete Atelier fragment while six paintings are absent. See [report](art-review/familiar-phase-ii/REPORT.md); actual app validation remains Claude work.

@@ -1,5 +1,7 @@
 # Morel — Living Dream Garden: next adventure checkpoint
 
+**Later December17 checkpoint:**the developer authorized refining all3 outcomes. [Revised candidates](refinement-v2/README.md) are now prepared for artistic review only;the earlier no-regeneration statement below describes this prior readiness checkpoint. No integration assets prepared.
+
 December17,2026. The developer selected Morel as the next adventure and supplied the central artwork repository. This is preparation,not an approved narrative,artwork revision or application implementation. Codex remains in the dedicated art worktree; Claude retains application/device ownership.
 
 ## Current evidence

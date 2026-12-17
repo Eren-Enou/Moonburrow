@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Latest artwork checkpoint — December17,2026:** resume `art/morel-outcome-refinement-v2` in Moonburrow-Art. [Morel refinement status](docs/MOREL_ART_REFINEMENT_STATUS.md) covers three revised complete outcome paintings for artistic review. Originals/tray preserved;no integration assets prepared. Older resume pointers below are historical.
+
 **Latest dedicated artwork checkpoint — December17,2026:** resume `art/technical-preparation-phase-ii` in Moonburrow-Art. Actual42-texture package is now published to moonburrow-art/technical/codex-phase-ii at791d27a. Read [Phase II status](docs/ART_PHASE_II_STATUS.md) and [Morel next-adventure readiness](docs/art-review/morel-dream-garden/READINESS.md). No application or device changes. Older checkpoints below remain historical.
 
 **Latest art handoff, December13:** `art/cohesion-preparation` supersedes the older Button-only resume pointer for this worktree. [ART_COHESION_STATUS.md](docs/ART_COHESION_STATUS.md) and [the scoped handoff](docs/art-review/cohesion-2026-12-13/CLAUDE_HANDOFF.md) identify the clean60-texture candidate archive,286-resource partial Atelier consolidation, bounded blush correction, evidence and explicit blockers. Do not merge this branch wholesale or treat its inherited app documentation as the latest gameplay state. Application/device ownership remains separate.

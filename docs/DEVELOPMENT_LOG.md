@@ -1,5 +1,9 @@
 # Development log
 
+## December17 — three Morel outcome revisions for artistic review
+
+Developer authorized refining Moonbloom,Wildsong andCrystalroot while preserving the current versions,tray andpainterly style,andrequired individual review before integration preparation. Generated exactly3 complete composition edits using built-in imagegen. Preserved3 original1280x800 studies and3 exact1586x992 PNG outputs,full prompts/source hashes andcomparison page. Moonbloom luminous folded rim;Wildsong irregular5-cap colony/readable flowers;Crystalroot stem/root/crystal continuity. PNG metadata/decode andsource/output hashes checked;visual inspection complete,artistic approval pending. No pixel-identical environment guarantee,layer extraction,imports,game logic orphone tests. [Review](art-review/morel-dream-garden/refinement-v2/README.md) records limitations andnext gate.
+
 ## December17,2026 — actual art fixes published to central repository
 
 Developer selected Morel next,then explicitly requested pushing the art fixes to moonburrow-art. Published central branch `technical/codex-phase-ii` at **791d27ac7ab18b345d513e40ec7f534dadd68bda**:42 prepared PNGs/imports,Hex edit source/masks,provenance and72-case review sheets.108 indexed files match checked bytes;remote SHA confirmed;original approved/review/proof/reference/archive trees unchanged. No central main merge. Publication resolves the historical December15 restriction without changing approval states. [Publication/status](ART_PHASE_II_STATUS.md) and [Morel readiness](art-review/morel-dream-garden/READINESS.md) are updated. App3fe9e58 inspected read-only;Morel sources/6 proof files verified,not exported or regenerated. No device/save/signing activity. Next: revised Morel narrative and mature-art selection,canonical tray registration,all27-case technical preparation;Claude continues app integration/phone validation independently.

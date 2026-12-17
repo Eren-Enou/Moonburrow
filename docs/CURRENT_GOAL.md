@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/technical-preparation-phase-ii
+artwork_branch: art/morel-outcome-refinement-v2
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Latest art checkpoint:**3 revised Morel outcome paintings are ready for individual artistic review on `art/morel-outcome-refinement-v2`. [Status](MOREL_ART_REFINEMENT_STATUS.md) and[review](art-review/morel-dream-garden/refinement-v2/README.md). Originals/tray preserved;no integration preparation. The former Phase II branch is history for this workstream.
 
 **December17 artwork checkpoint:** actual Phase II files pushed to moonburrow-art/technical/codex-phase-ii at791d27a;historical publication blocker resolved. Resume this worktree on `art/technical-preparation-phase-ii`,not the unused local next-adventure branch. The developer selected **Morel — Living Dream Garden** next; [readiness](art-review/morel-dream-garden/READINESS.md) records source roles,narrative conflict,registration/compositing steps and remaining approval gates. No new art generated or mature garden exports;no app/device changes. [Status](ART_PHASE_II_STATUS.md) links the central42-texture package.
 

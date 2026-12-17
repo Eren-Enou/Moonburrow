@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+**Morel review-v2,December17:**3 originals match pinned central inventory SHA256;3 revised PNG copies match exact built-in generation bytes anddecode at1586x992. All3 visually inspected. No scripted image edits,resampling,exports,Godot/GPU/Android/gameplay orsave tests;no runtime code changed. [Evidence](art-review/morel-dream-garden/refinement-v2/validation.json) distinguishes file checks from pending artistic approval.
+
 **December17 publication check:**108 files in the isolated central technical branch match the checked bytes via Git blob hashes;all42 PNG/import pairs retain their game-art SHA256 values;remote branch SHA791d27a confirmed;approved/review/proof/reference/archive trees unchanged. No new Godot/GPU/Android tests this session;earlier Phase II evidence remains the recorded package evidence. Morel review intake checked6 source files against central inventory SHA256;no new exports.
 
 **Phase II host artwork evidence, December15:** [Validation](art-review/familiar-phase-ii/validation.json):3,469 checks/2,991 historical images unchanged. [Godot](art-review/familiar-phase-ii/godot-check.json):42 exact RGBA imports/72 current-domain CPU cases within6/255. [Reproduction](art-review/familiar-phase-ii/reproducibility.json):202 byte-identical images.13 technical proofs/50 nominal mobile previews are desktop evidence only. No UI wrapping,GPU,APK,Android,save,signing or human acceptance tests this phase. [Handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) contains commands and actual dependencies.

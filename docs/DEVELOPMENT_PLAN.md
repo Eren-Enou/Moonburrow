@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Latest art milestone,December17:**3 revised Morel outcome composition candidates ready for artistic review on art/morel-outcome-refinement-v2. [Status](MOREL_ART_REFINEMENT_STATUS.md). Next:review/select before any integration-layer preparation;then canonical tray registration andfull habitat/growth-state validation. Narrative/outcome mapping andClaude app/phone acceptance remain separate. No mass production.
+
 **December17 next-adventure checkpoint:**central art publication completed at moonburrow-art/technical/codex-phase-ii@791d27a. Developer selected Morel. [Readiness](art-review/morel-dream-garden/READINESS.md) prioritizes revised narrative/mature source selection,canonical tray registration,all27 habitat composites andfull phase/outcome stress validation before Claude integration. No speculative generation or mature exports while refinement is pending.
 
 **Dedicated art roadmap, December15:** [Phase II status](ART_PHASE_II_STATUS.md) supersedes older art-resume pointers. Reconciliation and bounded technical preparation complete for review;42 exact-import candidates/72 current-contract Velvet cases. Next: select Hex alternatives and Velvet framing/bridge policy; decide H5/FP2 motif consistency; Claude integrates selected files and validates UI/GPU/phone. Hold FP3,Morel mature outcomes,unapproved Nyx overlays and incomplete Atelier consolidation. Obtain six approved replacements before a full Atelier candidate. December20 scope protection; no new gameplay here.

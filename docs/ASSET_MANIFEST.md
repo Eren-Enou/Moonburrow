@@ -1,5 +1,7 @@
 # Asset manifest
 
+**Morel review-v2,December17:**3 complete PNG composition candidates plus3 byte-preserved original studies,prompts andsource/output checksum manifest under art-source/morel-refinement-v2. [Manifest](art-review/morel-dream-garden/refinement-v2/manifest.json) labels all3 unapproved artistic review images;none is a registered runtime export orsaved content ID. Existing tray/outcomes remain intact.
+
 **December17 central publication:**42 actual candidate PNGs/imports,edit source/masks,manifests andreview sheets now exist in moonburrow-art/technical/codex-phase-ii at791d27a.108 indexed files verified;source originals unchanged. [Status](ART_PHASE_II_STATUS.md) links exact central path/hash mapping. This is publication,not new artistic approval or live integration.
 
 **Phase II artwork additions, December15:** [Exact manifest](art-review/familiar-phase-ii/integration-manifest.json) lists42 independent candidate PNGs/import settings and central source checksums:20 approved-source derivatives,19 current-contract Velvet adaptations,3 separately gated Hex edits. [Status](ART_PHASE_II_STATUS.md) distinguishes source approval,technical evidence and application integration. Reference/archive,FP3,Morel mature outputs and Nyx diagnostic diagrams excluded from runtime. All historical artwork retained; no live replacement.
