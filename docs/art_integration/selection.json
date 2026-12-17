@@ -428,13 +428,14 @@
   ],
   "imports": {
     "assets/familiars/poses/": {
-      "mipmaps/generate": "false"
+      "mipmaps/generate": "false",
+      "process/size_limit": "512"
     },
     "assets/tales/hex_workbench/": {
       "mipmaps/generate": "true"
     }
   },
-  "imports_why": "The game's import rule (tools/preflight.py): pictures are imported without mipmaps, except the Hex bench pieces, which are drawn at many sizes. Codex prepared Hex's poses with mipmaps and the Phase II ribbon without; both are imported by the game's rule.",
+  "imports_why": "The game's import rule (tools/preflight.py): pictures are imported without mipmaps, except the Hex bench pieces, which are drawn at many sizes. Codex prepared Hex's poses with mipmaps and the Phase II ribbon without; both are imported by the game's rule. On December 17 the everyday poses became the familiars' catalogue pictures, so every pose is imported at most 512 pixels, the familiar budget the older portraits kept (tests/asset_audit.gd).",
   "derived": {
     "assets/tales/velvet_mask/shadow_pearl.png": {
       "shift": [

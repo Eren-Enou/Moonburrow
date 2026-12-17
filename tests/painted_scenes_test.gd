@@ -81,7 +81,8 @@ func button_table() -> void:
 	var poses := {"invitation": "button_welcoming.png", "treat": "button_everyday.png", "on_the_table": "button_everyday.png", "the_table": "button_everyday.png", "moment": "button_everyday.png"}
 	var tale: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "button_table")[0]
 	for stage in tale.stages:
-		check(str(stage.get("pose", "")).get_file() == poses.get(stage.id, "") and size_of(stage.pose) == Vector2i(512, 640), "Button's %s shows %s, 512 by 640" % [stage.id, poses.get(stage.id, "")])
+		# 512 by 640 painted, imported at most 512 tall like every familiar picture.
+		check(str(stage.get("pose", "")).get_file() == poses.get(stage.id, "") and size_of(stage.pose).y == 512 and absi(size_of(stage.pose).x - 410) <= 1, "Button's %s shows %s, 4 by 5 and 512 tall" % [stage.id, poses.get(stage.id, "")])
 	# Button stands until "Oh. Yes. Sitting down.", then is seated with tea, to the end.
 	var moment: Array = tale.stages.filter(func(stage: Dictionary) -> bool: return stage.id == "moment")[0].beats
 	check(MoonTalesView.pose_at(moment, 0) == "" and str(MoonTalesView.pose_at(moment, 1)).ends_with("button_tea.png") and str(MoonTalesView.pose_at(moment, moment.size() - 1)).ends_with("button_tea.png") and str(moment[1].lines[0]).begins_with("“Oh. Yes. Sitting down."), "Button sits down when the words say so")
@@ -91,6 +92,13 @@ func button_table() -> void:
 	# companion portrait, so Hex changed design for one screen mid-tale.
 	for stage in hex.stages:
 		check(str(stage.get("pose", "")).begins_with("res://assets/familiars/poses/hex_"), "Hex has a painted pose in every stage: " + str(stage.id))
+	# December 17: the developer chose the newer paintings everywhere, so the
+	# catalogue's picture is the everyday pose (Home, journal, Grimoire, profiles).
+	var catalog := MoonCatalog.new()
+	for id in ["button", "hex", "velvet"]:
+		var entry: Dictionary = catalog.find_entry("familiars", id)
+		var everyday := "res://assets/familiars/poses/%s_everyday.png" % id
+		check(entry.art == everyday and entry.portrait == everyday and ResourceLoader.exists(everyday), "%s is the newer painting everywhere" % id)
 	var velvet: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "velvet_masquerade")[0]
 	for stage in velvet.stages:
 		check(str(stage.get("pose", "")).begins_with("res://assets/familiars/poses/velvet_"), "Velvet has a painted pose in every stage: " + str(stage.id))

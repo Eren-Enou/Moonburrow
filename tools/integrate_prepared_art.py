@@ -113,8 +113,12 @@ def main() -> int:
                 # Unchanged settings keep the file Godot completed (its uid).
                 kept = ROOT / (destination + ".import")
                 params = lambda text: text.replace("\r\n", "\n").partition("[params]")[2].strip()
-                if not kept.exists() or params(kept.read_text(encoding="utf-8")) != params(settings):
+                if not kept.exists():
                     kept.write_text(settings, encoding="utf-8", newline="\n")
+                elif params(kept.read_text(encoding="utf-8")) != params(settings):
+                    # Changed settings keep Godot's header too (uid, imported path).
+                    header = kept.read_text(encoding="utf-8").replace("\r\n", "\n").partition("[params]")[0]
+                    kept.write_text(header + "[params]\n\n" + params(settings) + "\n", encoding="utf-8", newline="\n")
                 if change:
                     subprocess.run([str(GODOT), "--headless", "--path", str(ROOT), "--script", "tools/authoring/shift_picture.gd", "--", "res://" + destination, *map(str, change["shift"])], check=True, capture_output=True)
             final = sha(target.read_bytes()) if target.exists() else ""

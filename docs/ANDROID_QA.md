@@ -23,7 +23,7 @@
 
 ![Button, Hex and Velvet on the Moto G](art_integration/phone-50.jpg)
 
-**For the developer: two designs of each familiar.** The tale poses are the newer approved paintings (for Button, the central `approved/masters/BUTTON-00_v3.png`: a tan lop in a green cardigan). The offer screen, the closing scene, the journal card and Home still use the older companion portraits (a cream rabbit with a pink bow for Button, a lilac witch for Hex, a pink lop for Velvet). On the phone each tale opens and closes on the old design and shows the new one in between. This predates Phase II for Hex and Velvet. Which design is Button's, Hex's and Velvet's everywhere is the developer's decision.
+**For the developer: two designs of each familiar.** The tale poses are the newer approved paintings (for Button, the central `approved/masters/BUTTON-00_v3.png`: a tan lop in a green cardigan). The offer screen, the closing scene, the journal card and Home still use the older companion portraits (a cream rabbit with a pink bow for Button, a lilac witch for Hex, a pink lop for Velvet). On the phone each tale opens and closes on the old design and shows the new one in between. This predates Phase II for Hex and Velvet. **Decided the same day: the newer paintings everywhere** (art_integration/README.md). Not yet seen on the phone.
 
 **Left as found:** the rehearsal copy holds a finished Button tale and Velvet at part 3; it begins again from the chooser. The app is stopped.
 

@@ -20,10 +20,10 @@
 - Pass: Button's three poses where the words say; Hex's paw-fur pose; the softened ribbon; the notebook page with a 40-letter name; Velvet's pearl on the bridge; reopening mid-tale; the name field above the keyboard. Memory 285–300 MiB, 84–87 fps.
 - Fixed after the run: Hex's "Try something with the stone" had no pose, so one screen showed the old companion portrait. It now uses the study pose, and painted_scenes_test checks every Hex and Velvet stage has one. Seen on the phone only after Playtest 51.
 - Art, for Codex: Velvet's ivory paints as a pale sage.
-- **Waiting on the developer:** each familiar has two designs on screen. The tale poses are the newer approved paintings; the offer screen, closing scene, journal card and Home use the older companion portraits. Which design is canonical is theirs to decide.
+- **Decided by the developer: the newer paintings everywhere.** Button, Hex and Velvet's catalogue picture is now their everyday pose, so Home, Wander, the journal, the Grimoire, profiles and the tales' openings and endings match the tales. Descriptions follow the new designs (docs/characters). Poses are imported at most 512 px tall (the familiar budget). The old `*-painted-v1.png` files are kept, unused. Morel, Wisp, Selene, Cinder and Nyx keep their older portraits. `tools/integrate_prepared_art.py` now keeps Godot's header when it changes a file's settings.
 - Not checked: rapid input, cancel, audio, the Atelier, the log.
 
-**Next:** the developer's answer on the companion portraits; Playtest 51 (needs a yes) for the experiment-screen fix and whatever that answer brings; then the unchecked items above.
+**Next:** Playtest 51 (needs a yes): the experiment-screen fix and the newer portraits everywhere; check Home, Wander and company scenes with them on the phone, then the unchecked items above.
 
 ## Prepared art in the game, and Morel's groundwork — December 15, 2026
 

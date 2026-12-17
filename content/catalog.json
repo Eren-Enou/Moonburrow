@@ -243,12 +243,12 @@
       "unlock": 0,
       "reward": 15,
       "personality": "Friendly, affectionate, particular about furniture.",
-      "description": "A cream rabbit with a stitched bow and button treasures.",
+      "description": "A tan lop in a cable-knit cardigan, with a flower behind one ear and button treasures.",
       "dialogue": [
         "The cushion is almost perfect. A little to the left?"
       ],
-      "art": "res://assets/familiars/button-painted-v1.png",
-      "portrait": "res://assets/familiars/button-painted-v1.png",
+      "art": "res://assets/familiars/poses/button_everyday.png",
+      "portrait": "res://assets/familiars/poses/button_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -299,12 +299,12 @@
       "unlock": 2,
       "reward": 50,
       "personality": "Chaotic apprentice magician.",
-      "description": "A lavender rabbit whose little hat hides very large ideas.",
+      "description": "A speckled rabbit in round spectacles and a plum cloak, whose notebook hides very large ideas.",
       "dialogue": [
         "That was entirely intentional. Especially the sparks."
       ],
-      "art": "res://assets/familiars/hex-painted-v1.png",
-      "portrait": "res://assets/familiars/hex-painted-v1.png",
+      "art": "res://assets/familiars/poses/hex_everyday.png",
+      "portrait": "res://assets/familiars/poses/hex_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -411,12 +411,12 @@
       "unlock": 2,
       "reward": 25,
       "personality": "Fashionable, theatrical, demanding of admiration.",
-      "description": "A pink lop with dark ribbons and an impeccable sense of occasion.",
+      "description": "A grey rabbit in a ruffled burgundy coat, with an impeccable sense of occasion.",
       "dialogue": [
         "Yes, this is my casual ribbon."
       ],
-      "art": "res://assets/familiars/velvet-painted-v1.png",
-      "portrait": "res://assets/familiars/velvet-painted-v1.png",
+      "art": "res://assets/familiars/poses/velvet_everyday.png",
+      "portrait": "res://assets/familiars/poses/velvet_everyday.png",
       "animation": {
         "bounce": 8
       },

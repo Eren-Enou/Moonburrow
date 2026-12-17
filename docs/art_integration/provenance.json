@@ -1066,7 +1066,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1092,7 +1092,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1118,7 +1118,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1794,7 +1794,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1820,7 +1820,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1846,7 +1846,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1924,7 +1924,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1950,7 +1950,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     },
@@ -1976,7 +1976,7 @@
         "mipmaps/generate": "false",
         "process/fix_alpha_border": "false",
         "process/premult_alpha": "false",
-        "process/size_limit": "0"
+        "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
     }

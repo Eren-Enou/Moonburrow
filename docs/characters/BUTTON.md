@@ -56,6 +56,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval is still pending. Cream rabbit, upright ears, one brow lifted; rose stitched bow with a brass button; two buttons sewn to one ear; a rose patch with a button on the flank.
+- **[approved]** **December 17, 2026: the developer chose the newer approved painting everywhere.** The design is now the central master `approved/masters/BUTTON-00_v3.png`: a tan lop in a green cable-knit cardigan with embroidered pockets and button fastenings, a flower and berries behind one ear, a lace collar and a rose bow. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles, tale openings and endings) is now `assets/familiars/poses/button_everyday.png`, the same painting as the tale's everyday pose, and the catalogue description says so. The older `button-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/button-painted-v1.png`. The art for Button's table is being made in the art workspace; the table in the game is a placeholder.
 
 ## Approved shared memories
