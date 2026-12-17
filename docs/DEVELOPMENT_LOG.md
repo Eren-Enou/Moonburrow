@@ -4,6 +4,8 @@
 
 Published game-art ada7ce4 andcentral technical/morel-modular-v2@396b805.346 indexed files verified;remote SHA confirmed;original central source trees/inventory/main unchanged. Central package includes the actual27 PNG/import pairs,source masks/recipes,allpreview/evidence files andClaude handoff. Requested technical-art milestone complete;live integration/phone/release gates remain open.
 
+Final tooling correction:publication verification now reads recipe/document snapshots from the explicitly selected game commit,so later handoff addenda do not falsely invalidate the frozen central package. Rechecked all346 indexed files successfully;artwork andcentral commit remain unchanged.
+
 User approved all3 revised outcomes for development andauthorized modular preparation,27-case checks andcentral publication. On art/morel-modular-v2:deterministic native masks/cutouts,canonical tray registration,27 cropped textures/imports including11 independent shadows,ground reflection andtransparent empty-state sentinel. Exhaustivelyrendered27 habitats×6 states=162;81 full mature previews,162 mobile previews,6 unfiltered sheets.4198 checks/3204 historical images unchanged;27 exact Godot imports/162 current-domain CPU composites;287 deterministic rebuild images. One initial editor shutdown crash andempty-option fixture failure documented;finalchain passes. [Report](art-review/morel-modular-v2/REPORT.md). No image regeneration,live app/device/save/signing changes. Next:Claude narrative/scene selection,redesign/memory preservation andactual app/phone acceptance.
 
 ## December17 — three Morel outcome revisions for artistic review

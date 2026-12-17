@@ -8,7 +8,9 @@ def main():
  revision=git('rev-parse',args.game_commit).decode().strip();assert len(revision)==40
  manifest=json.loads((REVIEW/'integration-manifest.json').read_text(encoding='utf-8'));payload={};exports=[]
  def add(relative,path):
-  data=path.read_bytes();target=CENTRAL/PREFIX/relative;assert target.resolve().is_relative_to((CENTRAL/PREFIX).resolve())
+  # Publication is frozen to the selected commit,including docs/recipe snapshots.
+  # Later handoff notes in this checkout must not invalidate the published index.
+  data=git('show',revision+':'+path.relative_to(ROOT).as_posix());target=CENTRAL/PREFIX/relative;assert target.resolve().is_relative_to((CENTRAL/PREFIX).resolve())
   if target.exists():assert target.read_bytes()==data,'Refusing different existing central file '+relative
   payload[relative]=data
  for r in manifest['files']:
@@ -21,7 +23,7 @@ def main():
  for path in REVIEW.rglob('*'):
   if path.is_file():
    relative='preview/'+path.relative_to(REVIEW).as_posix()
-   if path.name=='CLAUDE_HANDOFF.md':payload[relative]=path.read_text(encoding='utf-8').replace('../../MOREL_MODULAR_STATUS.md','../PUBLICATION.md').encode()
+   if path.name=='CLAUDE_HANDOFF.md':payload[relative]=git('show',revision+':'+path.relative_to(ROOT).as_posix()).decode('utf-8').replace('../../MOREL_MODULAR_STATUS.md','../PUBLICATION.md').encode()
    else:add(relative,path)
  # Assert the validated source/allowlist is actually present in the pinned game commit.
  for relative in['docs/art-review/morel-modular-v2/validation.json','docs/art-review/morel-modular-v2/integration-manifest.json','art-source/morel-modular-v2/approval.json']:
