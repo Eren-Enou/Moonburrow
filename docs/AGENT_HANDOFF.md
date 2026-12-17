@@ -1,6 +1,6 @@
 # Agent handoff — Moonburrow
 
-## Phase II art chosen and taken in; Playtest 49 waits for the phone — December 17, 2026 (latest)
+## Phase II art chosen and taken in; Playtest 50 built, waits for the phone — December 17, 2026 (latest)
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).
@@ -16,7 +16,7 @@
   - `tools/integrate_prepared_art.py` now takes a second art commit, the game's import rule (`imports`) and a recorded shift (`derived`).
 - **Not taken:** Velvet's Phase II rebuild, and the Wisp, Selene, Cinder, Nyx and Morel art (their tales are not built).
 
-**Phone:** Playtest 48 is still installed. **The developer said yes to Playtest 49.** It was built, then rebuilt with the Phase II art. It is not installed: the Moto G is not visible to ADB (no USB, and no wireless-debugging transport). Ask the developer to reconnect it; pairing is theirs. Then run `tools/android_playtest.py --output .tools/android-playtest/p49 install build/release-qa/moonburrow-0.3.0-playtest-49.apk` and walk through it (the Next list below).
+**Phone:** Playtest 48 is still installed. Playtest 49 (the developer's first yes) was built from `bf5d4f5`, before the Phase II art; it was never installed and is superseded. Preflight refuses to reuse a version code, so **the developer said yes to Playtest 50** for the Phase II art. It is built from `1f9545c` (BUILD_VERIFICATION.md); the Phase II pictures and the notebook script were confirmed inside the APK. It is not installed: the Moto G is not visible to ADB (no USB, and no wireless-debugging transport). Ask the developer to reconnect it; pairing is theirs. Then run `python tools/agent_session.py run --agent claude -- python tools/android_playtest.py --output .tools/android-playtest/p50 install build/release-qa/moonburrow-0.3.0-playtest-50.apk` and walk through it (the Next list below).
 
 ## Prepared art in the game, and Morel's groundwork — December 15, 2026
 
@@ -44,7 +44,7 @@ The developer's **Application Integration and Familiar Experience Milestone** (d
 **Phone:** still Playtest 48, untouched. **Playtest 49 needs the developer's yes.** None of this has been seen on Android, and nobody has played it.
 
 **Next:**
-1. With a yes, Playtest 49 on the Moto G. Walk through Button, Hex (do the phenomena feel alive?), Velvet, the Atelier, the Journal, return/reopen, rapid input, cancel, audio and memory.
+1. Playtest 50 on the Moto G (built with the developer's yes; 49 is superseded). Walk through Button, Hex (do the phenomena feel alive?), Velvet, the Atelier, the Journal, return/reopen, rapid input, cancel, audio and memory.
 2. Polish from what that shows.
 3. Morel's tale once its narrative is approved.
 4. Bring in Codex's corrections when they come.

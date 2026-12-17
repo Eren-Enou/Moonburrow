@@ -31,7 +31,7 @@ The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest sect
 - [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged.
 - [x] **C.** Morel's groundwork: `redesign` (current arrangement apart from the memory; preview, confirm, cancel), tested. Plan: docs/tales/MOREL_ARCHITECTURE.md.
 - [ ] **C.** Morel's tale itself: waits for the approved narrative.
-- [ ] **D.** Playtest 49 on the Moto G: the developer said yes (Dec 17); built, then rebuilt with Phase II. **Not installed: the phone is not reachable over ADB.** Then polish.
+- [ ] **D.** Playtest 50 on the Moto G (Phase II art, from `1f9545c`): the developer said yes (Dec 17) and it is built. 49 was built before Phase II and is superseded. **Not installed: the phone is not reachable over ADB.** Then walk through and polish.
 - [x] **E.** Feasibility notes: docs/tales/FAMILIAR_FEASIBILITY.md. Nothing implemented.
 - [ ] **People:** nobody has played any of this. Nothing here is final or human-accepted.
 
