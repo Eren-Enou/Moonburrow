@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Latest art checkpoint — December17:**resume `art/morel-modular-v2` in Moonburrow-Art. The developer approved all3 Morel revisions for development;modular preparation/all27 habitat checks are complete. [Morel modular status](docs/MOREL_MODULAR_STATUS.md) records27 textures,162 compositions,actual evidence andClaude handoff. Older art-review holds/resume branches below are historical. No live app/device changes.
+
 **Latest artwork checkpoint — December17,2026:** resume `art/morel-outcome-refinement-v2` in Moonburrow-Art. [Morel refinement status](docs/MOREL_ART_REFINEMENT_STATUS.md) covers three revised complete outcome paintings for artistic review. Originals/tray preserved;no integration assets prepared. Older resume pointers below are historical.
 
 **Latest dedicated artwork checkpoint — December17,2026:** resume `art/technical-preparation-phase-ii` in Moonburrow-Art. Actual42-texture package is now published to moonburrow-art/technical/codex-phase-ii at791d27a. Read [Phase II status](docs/ART_PHASE_II_STATUS.md) and [Morel next-adventure readiness](docs/art-review/morel-dream-garden/READINESS.md). No application or device changes. Older checkpoints below remain historical.

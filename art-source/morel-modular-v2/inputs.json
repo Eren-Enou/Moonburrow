@@ -1,0 +1,213 @@
+{
+  "records": [
+    {
+      "id": "tray",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "approved/morel/MOREL-04_v2.png",
+      "sha256": "455280936c8f4aa9e80f2306aeb2fc6ebeab5fbb5fe8685978a0c2ac33a81800",
+      "local": ".tools/morel-modular-v2/inputs/tray.png",
+      "source_role": "approved",
+      "approval": "approved original tray",
+      "frame": [
+        1585,
+        992
+      ]
+    },
+    {
+      "id": "habitat_atlas",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "review/living-dream-garden/candidate-originals/MOREL-DG-HAB_atlas-v1.png",
+      "sha256": "19e0654e5f57db117a8c796564030e3007d013a71565db21adb2c86d2b569d78",
+      "local": ".tools/morel-modular-v2/inputs/habitat_atlas.png",
+      "source_role": "review",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "growth_atlas",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "review/living-dream-garden/candidate-originals/MOREL-DG-GROW_atlas-v1.png",
+      "sha256": "47ff03d1c7208510ec2a8e1576feb166bacd086fafc3368fde34d3f3850e0aaf",
+      "local": ".tools/morel-modular-v2/inputs/growth_atlas.png",
+      "source_role": "review",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "soil",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/soil.webp",
+      "sha256": "eb820896f0bdbbd4807acf2d8a21f65f8140c85278c0aacbae5e47166818447d",
+      "local": ".tools/morel-modular-v2/inputs/soil.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "lichen",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/lichen.webp",
+      "sha256": "267e85007bf446b97208986d3add66ee9d91ca6c097c105bb80e048ab5299c78",
+      "local": ".tools/morel-modular-v2/inputs/lichen.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "leaf",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/leaf.webp",
+      "sha256": "29a875306ce541fe8a0bcce9190c8e34e7bdfbf6b52d0fc4ba83d246ce445f0b",
+      "local": ".tools/morel-modular-v2/inputs/leaf.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "bark",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/bark.webp",
+      "sha256": "f38a756f1af0ebf8489d212e966c7da9cc35cf52c4bb6889f076dfb5676ad584",
+      "local": ".tools/morel-modular-v2/inputs/bark.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "stones",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/stones.webp",
+      "sha256": "acfddfdf650bdcf01b070dfff6d98f9e043ffb6c0979341556ccf2b22dd9aa90",
+      "local": ".tools/morel-modular-v2/inputs/stones.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "flowers",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/flowers.webp",
+      "sha256": "95b77f64c92b4bc85d251c298441b5d7b3a950df745babcb319b93789bb5561a",
+      "local": ".tools/morel-modular-v2/inputs/flowers.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "amethyst",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/amethyst.webp",
+      "sha256": "cea935df79f50f92b6108132684bf9126c33097c17c8fc21c31a64d99f2757c6",
+      "local": ".tools/morel-modular-v2/inputs/amethyst.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "dormant",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/dormant.webp",
+      "sha256": "4fc4cab61e7b44e051319011a425131f0dbb3ac232e12b5135b26b0a53f562b1",
+      "local": ".tools/morel-modular-v2/inputs/dormant.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "emerge",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/emerge.webp",
+      "sha256": "70a707aa7e0d5e0fa3827564dcaa5ca995d37698ab2c02850eaf120126a6caf1",
+      "local": ".tools/morel-modular-v2/inputs/emerge.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "develop",
+      "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+      "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/develop.webp",
+      "sha256": "08b89053a23efdeb3c435aab36955ad59fa27a3a89f57f3e16bf396d46ecc0f5",
+      "local": ".tools/morel-modular-v2/inputs/develop.webp",
+      "source_role": "proofs",
+      "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+      "frame": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "moonbloom",
+      "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+      "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-moonbloom-review-v2.png",
+      "sha256": "487cd930d7478c2040f36e8048461d45a981d2a047967cb7f57df2dc3dd2b796",
+      "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-moonbloom-review-v2.png",
+      "source_role": "development-approved refined outcome",
+      "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+      "frame": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "wildsong",
+      "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+      "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-wildsong-review-v2.png",
+      "sha256": "f6f9ad5d2738a46361a2de4c38dcd538fd575c51619e83337a49fc3c231b8bc1",
+      "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-wildsong-review-v2.png",
+      "source_role": "development-approved refined outcome",
+      "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+      "frame": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "crystalroot",
+      "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+      "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-crystalroot-review-v2.png",
+      "sha256": "8724a9a2da89cba32b564a01b525be395c0834085920287d0b63d383634d6d9b",
+      "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-crystalroot-review-v2.png",
+      "source_role": "development-approved refined outcome",
+      "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+      "frame": [
+        1586,
+        992
+      ]
+    }
+  ],
+  "source_repository": "https://github.com/Eren-Enou/moonburrow-art"
+}

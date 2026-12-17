@@ -1,5 +1,9 @@
 # Development log
 
+## December17 — approved Morel outcomes made modular
+
+User approved all3 revised outcomes for development andauthorized modular preparation,27-case checks andcentral publication. On art/morel-modular-v2:deterministic native masks/cutouts,canonical tray registration,27 cropped textures/imports including11 independent shadows,ground reflection andtransparent empty-state sentinel. Exhaustivelyrendered27 habitats×6 states=162;81 full mature previews,162 mobile previews,6 unfiltered sheets.4198 checks/3204 historical images unchanged;27 exact Godot imports/162 current-domain CPU composites;287 deterministic rebuild images. One initial editor shutdown crash andempty-option fixture failure documented;finalchain passes. [Report](art-review/morel-modular-v2/REPORT.md). No image regeneration,live app/device/save/signing changes. Next:Claude narrative/scene selection,redesign/memory preservation andactual app/phone acceptance.
+
 ## December17 — three Morel outcome revisions for artistic review
 
 Review asset checkpointc9281be pushed to game branchart/morel-outcome-refinement-v2;central reviewe993d2c pushed to the same-named art-repository branch. Central inventory appends exactly3 unapproved review entries;10 indexed publication files match checked bytes andremote SHA. Source originals/previous CSV rows retained. Developer selection pending;no integration preparation.

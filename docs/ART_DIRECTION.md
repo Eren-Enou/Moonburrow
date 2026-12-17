@@ -1,5 +1,7 @@
 # Moonburrow art direction and rendering conventions
 
+**Morel approved-outcome preparation:**3 revised paintings approved for development. Deterministic masks preserve opaque subject pigment;edge cleanup,uniform scaling andattached-moss extraction are documented. All generated backgrounds discarded in favour of unchanged canonical tray. Independent restrained shadows/local light preserve painterly identity. [Report](art-review/morel-modular-v2/REPORT.md). No new image generation orfinal release approval.
+
 **Morel refinement,December17:**bounded built-in imagegen edits preserve painted woodland identity andoval-tray composition visually:Moonbloom luminous folded rim,Wildsong asymmetric mushroom family,Crystalroot organic/mineral junction. [Review](art-review/morel-dream-garden/refinement-v2/README.md) retains originals/prompts andhonest full-scene generation provenance. Not a pixel-locked production-layer claim;no integration preparation before developer review.
 
 **Technical-art boundary, December15:** Phase II preserves approved paintings; no mass redesign. One bounded image-generated Hex paw-fur alternative retains native alpha/outside-mask pixels and exact provenance. Notebook border reflow,ribbon taper,Velvet framing/bridge/invitation remain explicit review decisions. H5 master approval does not approve FP3 or silently harmonize older FP2 motifs. See [report](art-review/familiar-phase-ii/REPORT.md). All general approvals remain provisional integration approvals.

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 4198,
+  "historical_images_unchanged": 3204,
+  "prepared_textures": 27,
+  "habitats": 27,
+  "mature_compositions": 81,
+  "early_compositions": 81,
+  "total_compositions": 162,
+  "full_outcome_previews": 81,
+  "mobile_previews": 162,
+  "all_textures_base_RGBA_MiB": 6.001682281494141,
+  "selected_base_RGBA_MiB_range": [
+    3.974040985107422,
+    4.730751037597656
+  ],
+  "memory_scope": "Calculated decoded base pixels only,not measured runtime/GPU residency. Mipmaps disabled in review import settings.",
+  "protected_region": "all y>=555,all y<160,left180px,right160px equal canonical tray in every composition;intended plants/shelters may occlude the rear rim",
+  "scope": "Source preservation,alpha,registration,all27x6 Pillow compositions andcurrent-domain Godot CPU evidence. Not live app,Android,touch,save,performance,human final release acceptance."
+}

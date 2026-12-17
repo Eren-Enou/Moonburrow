@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/morel-outcome-refinement-v2
+artwork_branch: art/morel-modular-v2
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Latest art checkpoint:**user approved all3 Morel outcomes for development;requested modular preparation/all27 habitat checks complete on `art/morel-modular-v2`. [Status](MOREL_MODULAR_STATUS.md) and[handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).27 textures/162 composed states;actual app/GPU/Android integration remains separate. Older pending-review statements below are historical.
 
 **Latest art checkpoint:**3 revised Morel outcome paintings are ready for individual artistic review on `art/morel-outcome-refinement-v2`. [Status](MOREL_ART_REFINEMENT_STATUS.md) and[review](art-review/morel-dream-garden/refinement-v2/README.md). Originals/tray preserved;no integration preparation. The former Phase II branch is history for this workstream.
 

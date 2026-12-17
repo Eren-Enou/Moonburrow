@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Latest dedicated art milestone:**Morel development approval received;modular prep complete on art/morel-modular-v2. [Status](MOREL_MODULAR_STATUS.md).27 habitat combinations validated across6 growth states;27 candidate runtime textures,canonical tray andexplicit offsets/shadows. Next:selective Claude integration using approved narrative/outcome rules,then UI/GPU/Android,save/redesign andperformance checks. No further art review bottleneck for the already approved3 outcomes;final release approval separate.
+
 **Latest art milestone,December17:**3 revised Morel outcome composition candidates ready for artistic review on art/morel-outcome-refinement-v2. [Status](MOREL_ART_REFINEMENT_STATUS.md). Next:review/select before any integration-layer preparation;then canonical tray registration andfull habitat/growth-state validation. Narrative/outcome mapping andClaude app/phone acceptance remain separate. No mass production.
 
 **December17 next-adventure checkpoint:**central art publication completed at moonburrow-art/technical/codex-phase-ii@791d27a. Developer selected Morel. [Readiness](art-review/morel-dream-garden/READINESS.md) prioritizes revised narrative/mature source selection,canonical tray registration,all27 habitat composites andfull phase/outcome stress validation before Claude integration. No speculative generation or mature exports while refinement is pending.

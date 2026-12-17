@@ -1,0 +1,820 @@
+{
+  "passed": true,
+  "engine": "Godot4.5.2 standard,headless",
+  "application_revision": "ad00d751a6ba42e2ca558b527f4be45f9758941f",
+  "textures": [
+    {
+      "id": "tray",
+      "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+      "import_sha256": "9e591dca2a7f16e085c759cb13a33160d20597df4d103bc7e102b54afb98db0f",
+      "RGBA_exact": true
+    },
+    {
+      "id": "empty",
+      "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+      "import_sha256": "a85d46adc48e9de843205c8988e12f626ce369accbd7648b61a54e583745d7fe",
+      "RGBA_exact": true
+    },
+    {
+      "id": "soil",
+      "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54",
+      "import_sha256": "97c81b826a63c59eaba3a41d728570411b0a8bd61ffa3bb0298481f06d5eb86e",
+      "RGBA_exact": true
+    },
+    {
+      "id": "lichen",
+      "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a",
+      "import_sha256": "1d9df5732fb347cab5e33369e3e74ed2f1f5d7f820ceff05d720e3208490285d",
+      "RGBA_exact": true
+    },
+    {
+      "id": "leaf",
+      "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44",
+      "import_sha256": "dccb4d6899281e8c231ef8f15c88727f91f60eda695f7cba2b38d03b15d44ee8",
+      "RGBA_exact": true
+    },
+    {
+      "id": "leaf-shadow",
+      "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0",
+      "import_sha256": "32cf1b651525d2ad53d1ff8cf94f9deb4b4c33647dac5918d6e542184891a3c4",
+      "RGBA_exact": true
+    },
+    {
+      "id": "bark",
+      "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3",
+      "import_sha256": "0994cc2babf515968b8ab689567a32d005d471ce4a52420f81f9b91fdbbcf0ad",
+      "RGBA_exact": true
+    },
+    {
+      "id": "bark-shadow",
+      "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52",
+      "import_sha256": "ca687d22849ae06434e475e3edc23c75615ace95b976e5878e14aa7dcff32e14",
+      "RGBA_exact": true
+    },
+    {
+      "id": "stones",
+      "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d",
+      "import_sha256": "1c3c08f6b871f7d567c0d0318a90ae3800ecf2eafaf86b1c0c4514d8d2ab9975",
+      "RGBA_exact": true
+    },
+    {
+      "id": "stones-shadow",
+      "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34",
+      "import_sha256": "2039778585788e1f63e0fd91b3e421eb54cb47422aba5c752c1506f6764854db",
+      "RGBA_exact": true
+    },
+    {
+      "id": "flowers",
+      "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998",
+      "import_sha256": "a7a0bb0dd3827057b9877de09ac005dc2e92fa3419ddfaa19bb7cc54d0aff852",
+      "RGBA_exact": true
+    },
+    {
+      "id": "flowers-shadow",
+      "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850",
+      "import_sha256": "baa38a31ec6b6138dcf8facfcff9d27ce27631f5b4cc4787f6cebaa5d78cd3fb",
+      "RGBA_exact": true
+    },
+    {
+      "id": "amethyst",
+      "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c",
+      "import_sha256": "b1c8789070b6432b642785823e59f0f24ba03d5fd6543a81424425305441b566",
+      "RGBA_exact": true
+    },
+    {
+      "id": "amethyst-shadow",
+      "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907",
+      "import_sha256": "a2a649c9236f990a59c9735fcd0094fe8d22e0d0887dd583e0cadfd935641424",
+      "RGBA_exact": true
+    },
+    {
+      "id": "dormant",
+      "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7",
+      "import_sha256": "aa25b2d1151085fcb7965e0654fe7421ae18a2d94e83eac69457222381bbc120",
+      "RGBA_exact": true
+    },
+    {
+      "id": "dormant-shadow",
+      "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37",
+      "import_sha256": "2b508976f6e21044fa7009b7e8a59f07d5fc290adb489d4439423037e19da7b5",
+      "RGBA_exact": true
+    },
+    {
+      "id": "emerge",
+      "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd",
+      "import_sha256": "0fbffb28197ecbf897d036772c3b6cfb4cd7273497c0c6257b378f0ffa8bb9cf",
+      "RGBA_exact": true
+    },
+    {
+      "id": "emerge-shadow",
+      "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e",
+      "import_sha256": "ce7afb56fdafa5a046e86c39326ae9fa7feba57c3aba3fd1437a5635abbc87ea",
+      "RGBA_exact": true
+    },
+    {
+      "id": "develop",
+      "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476",
+      "import_sha256": "1b04643d6df00b4de9695d26b103e272d91261ea8cab3807bab41f8d824bce48",
+      "RGBA_exact": true
+    },
+    {
+      "id": "develop-shadow",
+      "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d",
+      "import_sha256": "e740b37cfe36fcd692991ccea9f1465b5eb2cef5965f652cafda761b1e31bbbb",
+      "RGBA_exact": true
+    },
+    {
+      "id": "moonbloom",
+      "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c",
+      "import_sha256": "43e802430d1bc5d1bcf7e9510d803d6e63f052f2c27214c14606677715000315",
+      "RGBA_exact": true
+    },
+    {
+      "id": "moonbloom-shadow",
+      "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e",
+      "import_sha256": "25517ae0fecd4ae0dc07948cdfc8fb2cacfff3e91266f918faa7c28fd7978912",
+      "RGBA_exact": true
+    },
+    {
+      "id": "wildsong",
+      "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6",
+      "import_sha256": "d84fb6d875da15c8f3c9af2430bb2dfaec6d9e98aaf3fbee1b2b8a3b8dd1cd13",
+      "RGBA_exact": true
+    },
+    {
+      "id": "wildsong-shadow",
+      "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0",
+      "import_sha256": "7cf63b7b84390fd520b7136457af724742e0514418ba3b991b6ccc233578c687",
+      "RGBA_exact": true
+    },
+    {
+      "id": "crystalroot",
+      "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417",
+      "import_sha256": "b16350af0da97c09fa6924dae8e115e8967ef29d6f21190ba3478d64a3d52d53",
+      "RGBA_exact": true
+    },
+    {
+      "id": "crystalroot-shadow",
+      "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc",
+      "import_sha256": "214893cb21f648e0369af3f31cde7862d730a114cab9e9f8f0fca5144d6b52c8",
+      "RGBA_exact": true
+    },
+    {
+      "id": "moonbloom-ground-light",
+      "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646",
+      "import_sha256": "de7aff16bd1a2d59c64901f7943a75a102b5356ad6c3186e23ab59eef5486851",
+      "RGBA_exact": true
+    }
+  ],
+  "compositions": [
+    {
+      "id": "moss__open__stones__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__flowers__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__amethyst__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__stones__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__flowers__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__amethyst__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__stones__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__flowers__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__amethyst__dormant",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "soil__open__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__stones__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__flowers__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__amethyst__dormant",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__stones__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__flowers__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__amethyst__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__stones__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__flowers__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__amethyst__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__stones__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__flowers__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__amethyst__emerge",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "soil__open__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__stones__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__flowers__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__amethyst__emerge",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__stones__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__flowers__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__amethyst__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__stones__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__flowers__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__amethyst__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__stones__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__flowers__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__amethyst__develop",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "soil__open__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__stones__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__flowers__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__amethyst__develop",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__stones__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__flowers__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__amethyst__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__stones__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__flowers__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__amethyst__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__stones__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__flowers__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__amethyst__moonbloom",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__open__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__open__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__leaf__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__leaf__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__leaf__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__bark__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__bark__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "soil__bark__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__open__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__open__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__open__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__leaf__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__leaf__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__leaf__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__bark__stones__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__bark__flowers__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "lichen__bark__amethyst__moonbloom",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moss__open__stones__wildsong",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__flowers__wildsong",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__amethyst__wildsong",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__stones__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__flowers__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__amethyst__wildsong",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__open__stones__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__flowers__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__open__amethyst__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__leaf__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__leaf__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moss__bark__stones__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__flowers__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moss__bark__amethyst__crystalroot",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "soil__open__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__open__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__leaf__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "soil__bark__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__open__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__leaf__amethyst__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__stones__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__flowers__crystalroot",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "lichen__bark__amethyst__crystalroot",
+      "max_channel_difference": 3
+    }
+  ],
+  "scope": "Exact RGBA texture readback;current MoonTales scene validator,placed-layer selection/order andCPU source-over composition. Synthetic arrangement dictionaries only. No shipping project,user saves,GPU scene UI,Android orrelease acceptance."
+}

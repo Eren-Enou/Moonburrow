@@ -1,5 +1,9 @@
 # Consequential decisions
 
+## December17 — modularize the approved Morel revisions
+
+Developer approval satisfies the3-outcome artistic hold for development. Use original tray as sole background;extract approved pigment deterministically withreversible masks rather than regenerate. Keep cropped assets/shadows/light andexplicit top-left placement for memory efficiency. Preserve current renderer validation witha transparent sentinel for empty choices. Test all27 habitats withall3 outcomes and3 early states instead of assuming a narrative mapping. Original source/approval roles remain explicit;no live integration orfinal release claim. [Report](art-review/morel-modular-v2/REPORT.md).
+
 ## December17 — refine outcomes before integration preparation
 
 Follow developer request with3 bounded complete imagegen edits,not additional catalogue coverage orruntime assets. Preserve exact earlier studies andcanonical tray authority;save exact generatedbytes/prompts rather thanclaim seed reproducibility. Presenteach outcome independently andhold extraction/registration/import preparation until artistic review. [Status](MOREL_ART_REFINEMENT_STATUS.md).

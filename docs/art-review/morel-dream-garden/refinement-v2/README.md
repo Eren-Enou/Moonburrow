@@ -1,5 +1,7 @@
 # Morel's three revised outcomes — artistic review v2
 
+**Superseding development checkpoint:**the developer approved all3 revised outcomes andauthorized modular preparation/publication. [Morel modular status](../../../MOREL_MODULAR_STATUS.md) records the completed technical package. Pending-review/held-export statements below describe the earlier checkpoint;they are not current development blockers. Final release approval remains separate.
+
 Published to [central review branch e993d2c](https://github.com/Eren-Enou/moonburrow-art/tree/art/morel-outcome-refinement-v2/review/living-dream-garden/refinement-v2). Game-art review checkpointc9281be preserves the previous studies alongside these revisions. Both are review publications,not artistic approval orlive integration.
 
 December17,2026. The developer requested bounded refinement of all three outcomes while preserving the current versions,tray and painterly style,with individual review before integration preparation. This package fulfils that artistic checkpoint. **No revised outcome is approved or prepared for runtime integration.**

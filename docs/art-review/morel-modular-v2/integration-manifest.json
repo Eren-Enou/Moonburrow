@@ -1,0 +1,1934 @@
+{
+  "format": 1,
+  "approval": {
+    "date": "2026-12-17",
+    "developer_text": "I approve all three revised outcomes for development. Proceed with modular preparation, tray registration and all 27 combination checks, then push the validated artwork and Claude handoff to moonburrow-art.",
+    "scope": [
+      "moonbloom",
+      "wildsong",
+      "crystalroot"
+    ],
+    "authorized_work": "modular preparation,tray registration,27 habitat combination checks,publish validated artwork/handoff",
+    "final_release_approval": false,
+    "historical_review_records": "unchanged"
+  },
+  "snapshots": {
+    "date": "2026-12-17",
+    "game_art_baseline": "49f950a82583d781e31fd79be59a0403a838d143",
+    "application": "ad00d751a6ba42e2ca558b527f4be45f9758941f",
+    "central_source": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+    "central_revised_outcomes": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+    "game_art_branch": "art/morel-modular-v2",
+    "central_branch": "technical/morel-modular-v2",
+    "no_device_or_live_application_changes": true
+  },
+  "canvas": [
+    1280,
+    801
+  ],
+  "ground": [
+    640,
+    505
+  ],
+  "coordinate_convention": "canvas origin top-left,x right,y down;at is top-left,pixels. No sprite pivots assumed.",
+  "files": [
+    {
+      "id": "tray",
+      "file": "assets/art-prepared/morel-modular-v2/tray.png",
+      "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+      "frame": [
+        1280,
+        801
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "layer": 0,
+      "source_id": "tray",
+      "source": {
+        "id": "tray",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "approved/morel/MOREL-04_v2.png",
+        "sha256": "455280936c8f4aa9e80f2306aeb2fc6ebeab5fbb5fe8685978a0c2ac33a81800",
+        "local": ".tools/morel-modular-v2/inputs/tray.png",
+        "source_role": "approved",
+        "approval": "approved original tray",
+        "frame": [
+          1585,
+          992
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "native": [
+          1585,
+          992
+        ],
+        "uniform_scale": 0.807570977917981,
+        "integer_rounding_height": 801,
+        "canonical": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/tray.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "empty",
+      "file": "assets/art-prepared/morel-modular-v2/empty.png",
+      "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+      "frame": [
+        1,
+        1
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "layer": 0,
+      "source_id": "technical sentinel",
+      "source": null,
+      "role": "transparent renderer sentinel",
+      "registration": {
+        "purpose": "Existing scene validator requires every option to name a layer. Transparent1px texture represents unchanged-base/no-shelter without modifying the renderer."
+      },
+      "application_destination": "res://assets/tales/morel_dream/empty.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "soil",
+      "file": "assets/art-prepared/morel-modular-v2/soil.png",
+      "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54",
+      "frame": [
+        396,
+        108
+      ],
+      "at": [
+        442,
+        437
+      ],
+      "layer": 10,
+      "source_id": "soil",
+      "source": {
+        "id": "soil",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/soil.webp",
+        "sha256": "eb820896f0bdbbd4807acf2d8a21f65f8140c85278c0aacbae5e47166818447d",
+        "local": ".tools/morel-modular-v2/inputs/soil.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          452,
+          450,
+          848,
+          558
+        ],
+        "target_max": [
+          540,
+          130
+        ],
+        "foot": [
+          640,
+          545
+        ],
+        "uniform_size": [
+          396,
+          108
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/soil.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "lichen",
+      "file": "assets/art-prepared/morel-modular-v2/lichen.png",
+      "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a",
+      "frame": [
+        300,
+        94
+      ],
+      "at": [
+        490,
+        451
+      ],
+      "layer": 10,
+      "source_id": "lichen",
+      "source": {
+        "id": "lichen",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/lichen.webp",
+        "sha256": "267e85007bf446b97208986d3add66ee9d91ca6c097c105bb80e048ab5299c78",
+        "local": ".tools/morel-modular-v2/inputs/lichen.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          477,
+          450,
+          823,
+          558
+        ],
+        "target_max": [
+          300,
+          112
+        ],
+        "foot": [
+          640,
+          545
+        ],
+        "uniform_size": [
+          300,
+          94
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/lichen.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "leaf",
+      "file": "assets/art-prepared/morel-modular-v2/leaf.png",
+      "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44",
+      "frame": [
+        220,
+        111
+      ],
+      "at": [
+        335,
+        303
+      ],
+      "layer": 30,
+      "source_id": "leaf",
+      "source": {
+        "id": "leaf",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/leaf.webp",
+        "sha256": "29a875306ce541fe8a0bcce9190c8e34e7bdfbf6b52d0fc4ba83d246ce445f0b",
+        "local": ".tools/morel-modular-v2/inputs/leaf.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          351,
+          328,
+          579,
+          443
+        ],
+        "target_max": [
+          220,
+          120
+        ],
+        "foot": [
+          445,
+          414
+        ],
+        "uniform_size": [
+          220,
+          111
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/leaf.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "leaf-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+      "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0",
+      "frame": [
+        183,
+        38
+      ],
+      "at": [
+        353,
+        375
+      ],
+      "layer": 29,
+      "source_id": "leaf",
+      "source": {
+        "id": "leaf",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/leaf.webp",
+        "sha256": "29a875306ce541fe8a0bcce9190c8e34e7bdfbf6b52d0fc4ba83d246ce445f0b",
+        "local": ".tools/morel-modular-v2/inputs/leaf.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/leaf-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "bark",
+      "file": "assets/art-prepared/morel-modular-v2/bark.png",
+      "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3",
+      "frame": [
+        235,
+        132
+      ],
+      "at": [
+        326,
+        292
+      ],
+      "layer": 30,
+      "source_id": "bark",
+      "source": {
+        "id": "bark",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/bark.webp",
+        "sha256": "f38a756f1af0ebf8489d212e966c7da9cc35cf52c4bb6889f076dfb5676ad584",
+        "local": ".tools/morel-modular-v2/inputs/bark.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          342,
+          300,
+          618,
+          455
+        ],
+        "target_max": [
+          242,
+          132
+        ],
+        "foot": [
+          444,
+          424
+        ],
+        "uniform_size": [
+          235,
+          132
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/bark.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "bark-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/bark-shadow.png",
+      "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52",
+      "frame": [
+        194,
+        38
+      ],
+      "at": [
+        346,
+        387
+      ],
+      "layer": 29,
+      "source_id": "bark",
+      "source": {
+        "id": "bark",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/bark.webp",
+        "sha256": "f38a756f1af0ebf8489d212e966c7da9cc35cf52c4bb6889f076dfb5676ad584",
+        "local": ".tools/morel-modular-v2/inputs/bark.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/bark-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "stones",
+      "file": "assets/art-prepared/morel-modular-v2/stones.png",
+      "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d",
+      "frame": [
+        99,
+        76
+      ],
+      "at": [
+        800,
+        427
+      ],
+      "layer": 70,
+      "source_id": "stones",
+      "source": {
+        "id": "stones",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/stones.webp",
+        "sha256": "acfddfdf650bdcf01b070dfff6d98f9e043ffb6c0979341556ccf2b22dd9aa90",
+        "local": ".tools/morel-modular-v2/inputs/stones.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          865,
+          420,
+          1006,
+          528
+        ],
+        "target_max": [
+          110,
+          76
+        ],
+        "foot": [
+          850,
+          503
+        ],
+        "uniform_size": [
+          99,
+          76
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/stones.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "stones-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/stones-shadow.png",
+      "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34",
+      "frame": [
+        92,
+        38
+      ],
+      "at": [
+        803,
+        470
+      ],
+      "layer": 69,
+      "source_id": "stones",
+      "source": {
+        "id": "stones",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/stones.webp",
+        "sha256": "acfddfdf650bdcf01b070dfff6d98f9e043ffb6c0979341556ccf2b22dd9aa90",
+        "local": ".tools/morel-modular-v2/inputs/stones.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/stones-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "flowers",
+      "file": "assets/art-prepared/morel-modular-v2/flowers.png",
+      "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998",
+      "frame": [
+        112,
+        85
+      ],
+      "at": [
+        790,
+        416
+      ],
+      "layer": 70,
+      "source_id": "flowers",
+      "source": {
+        "id": "flowers",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/flowers.webp",
+        "sha256": "95b77f64c92b4bc85d251c298441b5d7b3a950df745babcb319b93789bb5561a",
+        "local": ".tools/morel-modular-v2/inputs/flowers.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          865,
+          422,
+          1005,
+          528
+        ],
+        "target_max": [
+          112,
+          88
+        ],
+        "foot": [
+          846,
+          501
+        ],
+        "uniform_size": [
+          112,
+          85
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/flowers.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "flowers-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+      "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850",
+      "frame": [
+        103,
+        38
+      ],
+      "at": [
+        794,
+        466
+      ],
+      "layer": 69,
+      "source_id": "flowers",
+      "source": {
+        "id": "flowers",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/flowers.webp",
+        "sha256": "95b77f64c92b4bc85d251c298441b5d7b3a950df745babcb319b93789bb5561a",
+        "local": ".tools/morel-modular-v2/inputs/flowers.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/flowers-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "amethyst",
+      "file": "assets/art-prepared/morel-modular-v2/amethyst.png",
+      "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c",
+      "frame": [
+        105,
+        78
+      ],
+      "at": [
+        798,
+        423
+      ],
+      "layer": 70,
+      "source_id": "amethyst",
+      "source": {
+        "id": "amethyst",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/amethyst.webp",
+        "sha256": "cea935df79f50f92b6108132684bf9126c33097c17c8fc21c31a64d99f2757c6",
+        "local": ".tools/morel-modular-v2/inputs/amethyst.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          871,
+          432,
+          1000,
+          528
+        ],
+        "target_max": [
+          110,
+          78
+        ],
+        "foot": [
+          850,
+          501
+        ],
+        "uniform_size": [
+          105,
+          78
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/amethyst.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "amethyst-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+      "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907",
+      "frame": [
+        97,
+        38
+      ],
+      "at": [
+        802,
+        465
+      ],
+      "layer": 69,
+      "source_id": "amethyst",
+      "source": {
+        "id": "amethyst",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/amethyst.webp",
+        "sha256": "cea935df79f50f92b6108132684bf9126c33097c17c8fc21c31a64d99f2757c6",
+        "local": ".tools/morel-modular-v2/inputs/amethyst.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/amethyst-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "dormant",
+      "file": "assets/art-prepared/morel-modular-v2/dormant.png",
+      "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7",
+      "frame": [
+        60,
+        50
+      ],
+      "at": [
+        610,
+        455
+      ],
+      "layer": 50,
+      "source_id": "dormant",
+      "source": {
+        "id": "dormant",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/dormant.webp",
+        "sha256": "4fc4cab61e7b44e051319011a425131f0dbb3ac232e12b5135b26b0a53f562b1",
+        "local": ".tools/morel-modular-v2/inputs/dormant.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          614,
+          438,
+          718,
+          525
+        ],
+        "target_max": [
+          60,
+          52
+        ],
+        "foot": [
+          640,
+          505
+        ],
+        "uniform_size": [
+          60,
+          50
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/dormant.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "dormant-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/dormant-shadow.png",
+      "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37",
+      "frame": [
+        65,
+        38
+      ],
+      "at": [
+        607,
+        474
+      ],
+      "layer": 49,
+      "source_id": "dormant",
+      "source": {
+        "id": "dormant",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/dormant.webp",
+        "sha256": "4fc4cab61e7b44e051319011a425131f0dbb3ac232e12b5135b26b0a53f562b1",
+        "local": ".tools/morel-modular-v2/inputs/dormant.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/dormant-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "emerge",
+      "file": "assets/art-prepared/morel-modular-v2/emerge.png",
+      "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd",
+      "frame": [
+        92,
+        127
+      ],
+      "at": [
+        594,
+        378
+      ],
+      "layer": 50,
+      "source_id": "emerge",
+      "source": {
+        "id": "emerge",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/emerge.webp",
+        "sha256": "70a707aa7e0d5e0fa3827564dcaa5ca995d37698ab2c02850eaf120126a6caf1",
+        "local": ".tools/morel-modular-v2/inputs/emerge.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          599,
+          340,
+          733,
+          525
+        ],
+        "target_max": [
+          92,
+          132
+        ],
+        "foot": [
+          640,
+          505
+        ],
+        "uniform_size": [
+          92,
+          127
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/emerge.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "emerge-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/emerge-shadow.png",
+      "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e",
+      "frame": [
+        86,
+        38
+      ],
+      "at": [
+        597,
+        471
+      ],
+      "layer": 49,
+      "source_id": "emerge",
+      "source": {
+        "id": "emerge",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/emerge.webp",
+        "sha256": "70a707aa7e0d5e0fa3827564dcaa5ca995d37698ab2c02850eaf120126a6caf1",
+        "local": ".tools/morel-modular-v2/inputs/emerge.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/emerge-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "develop",
+      "file": "assets/art-prepared/morel-modular-v2/develop.png",
+      "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476",
+      "frame": [
+        150,
+        173
+      ],
+      "at": [
+        565,
+        332
+      ],
+      "layer": 50,
+      "source_id": "develop",
+      "source": {
+        "id": "develop",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/develop.webp",
+        "sha256": "08b89053a23efdeb3c435aab36955ad59fa27a3a89f57f3e16bf396d46ecc0f5",
+        "local": ".tools/morel-modular-v2/inputs/develop.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "source_crop": [
+          573,
+          310,
+          759,
+          525
+        ],
+        "target_max": [
+          150,
+          179
+        ],
+        "foot": [
+          640,
+          505
+        ],
+        "uniform_size": [
+          150,
+          173
+        ],
+        "hidden_rgb_zero_before_filter": true
+      },
+      "application_destination": "res://assets/tales/morel_dream/develop.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "develop-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/develop-shadow.png",
+      "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d",
+      "frame": [
+        130,
+        38
+      ],
+      "at": [
+        574,
+        469
+      ],
+      "layer": 49,
+      "source_id": "develop",
+      "source": {
+        "id": "develop",
+        "source_revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "source_path": "proofs/living-dream-garden/proofs/assets/tales/morel_dream/develop.webp",
+        "sha256": "08b89053a23efdeb3c435aab36955ad59fa27a3a89f57f3e16bf396d46ecc0f5",
+        "local": ".tools/morel-modular-v2/inputs/develop.webp",
+        "source_role": "proofs",
+        "approval": "candidate/proof habitat or growth component reused for this authorized technical preparation;not newly artistically approved",
+        "frame": [
+          1280,
+          800
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft projected source-alpha footprint,not a new painted design"
+      },
+      "application_destination": "res://assets/tales/morel_dream/develop-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "moonbloom",
+      "file": "assets/art-prepared/morel-modular-v2/moonbloom.png",
+      "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c",
+      "frame": [
+        328,
+        306
+      ],
+      "at": [
+        476,
+        218
+      ],
+      "layer": 50,
+      "source_id": "moonbloom",
+      "source": {
+        "id": "moonbloom",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-moonbloom-review-v2.png",
+        "sha256": "487cd930d7478c2040f36e8048461d45a981d2a047967cb7f57df2dc3dd2b796",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-moonbloom-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "method": "Deterministic seeded GrabCut within hand-documented contour and attached moss-bed seeds;<=24px pinholes filled;1px distance AA. Only partial edge RGB from nearest opaque interior;opaque subject pigment exact. No image generation or repaint.",
+        "polygon": [
+          [
+            615,
+            502
+          ],
+          [
+            655,
+            473
+          ],
+          [
+            685,
+            437
+          ],
+          [
+            692,
+            367
+          ],
+          [
+            702,
+            328
+          ],
+          [
+            735,
+            295
+          ],
+          [
+            774,
+            278
+          ],
+          [
+            810,
+            281
+          ],
+          [
+            850,
+            302
+          ],
+          [
+            878,
+            333
+          ],
+          [
+            915,
+            358
+          ],
+          [
+            953,
+            370
+          ],
+          [
+            989,
+            365
+          ],
+          [
+            1010,
+            370
+          ],
+          [
+            1008,
+            401
+          ],
+          [
+            984,
+            440
+          ],
+          [
+            949,
+            469
+          ],
+          [
+            901,
+            491
+          ],
+          [
+            864,
+            503
+          ],
+          [
+            850,
+            526
+          ],
+          [
+            858,
+            566
+          ],
+          [
+            884,
+            585
+          ],
+          [
+            905,
+            614
+          ],
+          [
+            899,
+            644
+          ],
+          [
+            868,
+            655
+          ],
+          [
+            820,
+            649
+          ],
+          [
+            784,
+            638
+          ],
+          [
+            755,
+            628
+          ],
+          [
+            742,
+            610
+          ],
+          [
+            741,
+            581
+          ],
+          [
+            751,
+            544
+          ],
+          [
+            755,
+            508
+          ],
+          [
+            727,
+            513
+          ],
+          [
+            703,
+            540
+          ],
+          [
+            672,
+            544
+          ],
+          [
+            642,
+            531
+          ],
+          [
+            620,
+            520
+          ]
+        ],
+        "attached_bed": [
+          [
+            786,
+            624
+          ],
+          [
+            804,
+            601
+          ],
+          [
+            822,
+            588
+          ],
+          [
+            837,
+            575
+          ],
+          [
+            853,
+            569
+          ],
+          [
+            868,
+            580
+          ],
+          [
+            879,
+            601
+          ],
+          [
+            894,
+            613
+          ],
+          [
+            897,
+            631
+          ],
+          [
+            880,
+            644
+          ],
+          [
+            853,
+            652
+          ],
+          [
+            828,
+            648
+          ],
+          [
+            809,
+            640
+          ]
+        ],
+        "source_foot": [
+          810,
+          630
+        ],
+        "native_frame": [
+          1586,
+          992
+        ],
+        "source_crop": [
+          607,
+          275,
+          1014,
+          654
+        ],
+        "uniform_scale": 0.807061790668348,
+        "target_ground": [
+          640,
+          505
+        ]
+      },
+      "application_destination": "res://assets/tales/morel_dream/moonbloom.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "moonbloom-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/moonbloom-shadow.png",
+      "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e",
+      "frame": [
+        267,
+        38
+      ],
+      "at": [
+        506,
+        503
+      ],
+      "layer": 40,
+      "source_id": "moonbloom",
+      "source": {
+        "id": "moonbloom",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-moonbloom-review-v2.png",
+        "sha256": "487cd930d7478c2040f36e8048461d45a981d2a047967cb7f57df2dc3dd2b796",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-moonbloom-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft source-alpha ground footprint"
+      },
+      "application_destination": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "wildsong",
+      "file": "assets/art-prepared/morel-modular-v2/wildsong.png",
+      "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6",
+      "frame": [
+        345,
+        308
+      ],
+      "at": [
+        468,
+        218
+      ],
+      "layer": 50,
+      "source_id": "wildsong",
+      "source": {
+        "id": "wildsong",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-wildsong-review-v2.png",
+        "sha256": "f6f9ad5d2738a46361a2de4c38dcd538fd575c51619e83337a49fc3c231b8bc1",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-wildsong-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "method": "Deterministic seeded GrabCut within hand-documented contour and attached moss-bed seeds;<=24px pinholes filled;1px distance AA. Only partial edge RGB from nearest opaque interior;opaque subject pigment exact. No image generation or repaint.",
+        "polygon": [
+          [
+            605,
+            571
+          ],
+          [
+            620,
+            555
+          ],
+          [
+            653,
+            550
+          ],
+          [
+            667,
+            531
+          ],
+          [
+            661,
+            512
+          ],
+          [
+            674,
+            493
+          ],
+          [
+            705,
+            479
+          ],
+          [
+            709,
+            462
+          ],
+          [
+            672,
+            462
+          ],
+          [
+            637,
+            470
+          ],
+          [
+            630,
+            450
+          ],
+          [
+            647,
+            418
+          ],
+          [
+            681,
+            387
+          ],
+          [
+            715,
+            376
+          ],
+          [
+            748,
+            377
+          ],
+          [
+            777,
+            390
+          ],
+          [
+            792,
+            407
+          ],
+          [
+            772,
+            432
+          ],
+          [
+            750,
+            446
+          ],
+          [
+            755,
+            486
+          ],
+          [
+            770,
+            526
+          ],
+          [
+            796,
+            532
+          ],
+          [
+            812,
+            475
+          ],
+          [
+            834,
+            397
+          ],
+          [
+            830,
+            379
+          ],
+          [
+            793,
+            373
+          ],
+          [
+            768,
+            359
+          ],
+          [
+            764,
+            342
+          ],
+          [
+            786,
+            320
+          ],
+          [
+            816,
+            301
+          ],
+          [
+            852,
+            282
+          ],
+          [
+            888,
+            274
+          ],
+          [
+            919,
+            279
+          ],
+          [
+            947,
+            297
+          ],
+          [
+            970,
+            329
+          ],
+          [
+            998,
+            349
+          ],
+          [
+            1007,
+            368
+          ],
+          [
+            984,
+            385
+          ],
+          [
+            953,
+            385
+          ],
+          [
+            912,
+            380
+          ],
+          [
+            895,
+            419
+          ],
+          [
+            890,
+            449
+          ],
+          [
+            911,
+            444
+          ],
+          [
+            942,
+            434
+          ],
+          [
+            973,
+            443
+          ],
+          [
+            1000,
+            466
+          ],
+          [
+            1024,
+            489
+          ],
+          [
+            1034,
+            505
+          ],
+          [
+            1026,
+            514
+          ],
+          [
+            1004,
+            510
+          ],
+          [
+            981,
+            502
+          ],
+          [
+            961,
+            499
+          ],
+          [
+            948,
+            538
+          ],
+          [
+            940,
+            576
+          ],
+          [
+            972,
+            594
+          ],
+          [
+            979,
+            620
+          ],
+          [
+            959,
+            641
+          ],
+          [
+            919,
+            649
+          ],
+          [
+            882,
+            640
+          ],
+          [
+            844,
+            654
+          ],
+          [
+            810,
+            652
+          ],
+          [
+            776,
+            644
+          ],
+          [
+            749,
+            650
+          ],
+          [
+            710,
+            635
+          ],
+          [
+            676,
+            646
+          ],
+          [
+            645,
+            634
+          ],
+          [
+            618,
+            627
+          ],
+          [
+            613,
+            608
+          ],
+          [
+            626,
+            593
+          ]
+        ],
+        "attached_bed": null,
+        "source_foot": [
+          817,
+          628
+        ],
+        "native_frame": [
+          1586,
+          992
+        ],
+        "source_crop": [
+          604,
+          273,
+          1032,
+          655
+        ],
+        "uniform_scale": 0.807061790668348,
+        "target_ground": [
+          640,
+          505
+        ]
+      },
+      "application_destination": "res://assets/tales/morel_dream/wildsong.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "wildsong-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/wildsong-shadow.png",
+      "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0",
+      "frame": [
+        280,
+        38
+      ],
+      "at": [
+        500,
+        505
+      ],
+      "layer": 40,
+      "source_id": "wildsong",
+      "source": {
+        "id": "wildsong",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-wildsong-review-v2.png",
+        "sha256": "f6f9ad5d2738a46361a2de4c38dcd538fd575c51619e83337a49fc3c231b8bc1",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-wildsong-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft source-alpha ground footprint"
+      },
+      "application_destination": "res://assets/tales/morel_dream/wildsong-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "crystalroot",
+      "file": "assets/art-prepared/morel-modular-v2/crystalroot.png",
+      "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417",
+      "frame": [
+        265,
+        280
+      ],
+      "at": [
+        504,
+        245
+      ],
+      "layer": 50,
+      "source_id": "crystalroot",
+      "source": {
+        "id": "crystalroot",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-crystalroot-review-v2.png",
+        "sha256": "8724a9a2da89cba32b564a01b525be395c0834085920287d0b63d383634d6d9b",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-crystalroot-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "painted component",
+      "registration": {
+        "method": "Deterministic seeded GrabCut within hand-documented contour and attached moss-bed seeds;<=24px pinholes filled;1px distance AA. Only partial edge RGB from nearest opaque interior;opaque subject pigment exact. No image generation or repaint.",
+        "polygon": [
+          [
+            646,
+            437
+          ],
+          [
+            658,
+            415
+          ],
+          [
+            689,
+            391
+          ],
+          [
+            726,
+            372
+          ],
+          [
+            760,
+            347
+          ],
+          [
+            793,
+            322
+          ],
+          [
+            822,
+            308
+          ],
+          [
+            856,
+            307
+          ],
+          [
+            893,
+            315
+          ],
+          [
+            926,
+            335
+          ],
+          [
+            948,
+            359
+          ],
+          [
+            970,
+            389
+          ],
+          [
+            977,
+            411
+          ],
+          [
+            969,
+            433
+          ],
+          [
+            951,
+            444
+          ],
+          [
+            916,
+            450
+          ],
+          [
+            883,
+            449
+          ],
+          [
+            872,
+            481
+          ],
+          [
+            876,
+            514
+          ],
+          [
+            892,
+            521
+          ],
+          [
+            926,
+            493
+          ],
+          [
+            949,
+            479
+          ],
+          [
+            965,
+            475
+          ],
+          [
+            961,
+            498
+          ],
+          [
+            949,
+            545
+          ],
+          [
+            939,
+            575
+          ],
+          [
+            920,
+            598
+          ],
+          [
+            900,
+            615
+          ],
+          [
+            879,
+            632
+          ],
+          [
+            849,
+            637
+          ],
+          [
+            822,
+            634
+          ],
+          [
+            797,
+            641
+          ],
+          [
+            770,
+            628
+          ],
+          [
+            746,
+            616
+          ],
+          [
+            724,
+            602
+          ],
+          [
+            734,
+            585
+          ],
+          [
+            768,
+            567
+          ],
+          [
+            787,
+            535
+          ],
+          [
+            791,
+            499
+          ],
+          [
+            788,
+            475
+          ],
+          [
+            764,
+            476
+          ],
+          [
+            729,
+            483
+          ],
+          [
+            691,
+            477
+          ],
+          [
+            666,
+            463
+          ],
+          [
+            650,
+            451
+          ]
+        ],
+        "attached_bed": [
+          [
+            731,
+            593
+          ],
+          [
+            751,
+            575
+          ],
+          [
+            773,
+            576
+          ],
+          [
+            806,
+            600
+          ],
+          [
+            850,
+            601
+          ],
+          [
+            883,
+            595
+          ],
+          [
+            919,
+            582
+          ],
+          [
+            940,
+            593
+          ],
+          [
+            943,
+            615
+          ],
+          [
+            921,
+            633
+          ],
+          [
+            887,
+            644
+          ],
+          [
+            851,
+            645
+          ],
+          [
+            810,
+            647
+          ],
+          [
+            775,
+            634
+          ],
+          [
+            749,
+            617
+          ]
+        ],
+        "source_foot": [
+          818,
+          626
+        ],
+        "native_frame": [
+          1586,
+          992
+        ],
+        "source_crop": [
+          649,
+          304,
+          977,
+          651
+        ],
+        "uniform_scale": 0.807061790668348,
+        "target_ground": [
+          640,
+          505
+        ]
+      },
+      "application_destination": "res://assets/tales/morel_dream/crystalroot.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "crystalroot-shadow",
+      "file": "assets/art-prepared/morel-modular-v2/crystalroot-shadow.png",
+      "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc",
+      "frame": [
+        218,
+        38
+      ],
+      "at": [
+        527,
+        504
+      ],
+      "layer": 40,
+      "source_id": "crystalroot",
+      "source": {
+        "id": "crystalroot",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-crystalroot-review-v2.png",
+        "sha256": "8724a9a2da89cba32b564a01b525be395c0834085920287d0b63d383634d6d9b",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-crystalroot-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "contact shadow",
+      "registration": {
+        "independent": true,
+        "procedural": "soft source-alpha ground footprint"
+      },
+      "application_destination": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+      "application_integration": "not integrated"
+    },
+    {
+      "id": "moonbloom-ground-light",
+      "file": "assets/art-prepared/morel-modular-v2/moonbloom-ground-light.png",
+      "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646",
+      "frame": [
+        150,
+        65
+      ],
+      "at": [
+        600,
+        483
+      ],
+      "layer": 45,
+      "source_id": "moonbloom",
+      "source": {
+        "id": "moonbloom",
+        "source_revision": "e993d2cd8b9a07d9c153dd80dc8debc93f40ad22",
+        "source_path": "review/living-dream-garden/refinement-v2/MOREL-DG-moonbloom-review-v2.png",
+        "sha256": "487cd930d7478c2040f36e8048461d45a981d2a047967cb7f57df2dc3dd2b796",
+        "local": "art-source/morel-refinement-v2/revisions/MOREL-DG-moonbloom-review-v2.png",
+        "source_role": "development-approved refined outcome",
+        "approval": "developer approved all three revised outcomes for development in this session;not final release approval",
+        "frame": [
+          1586,
+          992
+        ]
+      },
+      "role": "localized illumination",
+      "registration": {
+        "independent": true,
+        "procedural": "restrained elliptical reflection fitted to approved local lilac pool",
+        "maximum_alpha": 24
+      },
+      "application_destination": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+      "application_integration": "not integrated"
+    }
+  ],
+  "exclusions": [
+    "alloriginal/revised full-scene studies",
+    "candidate atlases",
+    "proof-only/reference/archive history",
+    "native extraction masks/cutouts",
+    "review/mobile JPEGs",
+    "nonshipping scene fixture IDs"
+  ],
+  "policy": "Copy only selectedruntime PNGs/import settings. Preserve current outcome/frame/progression IDs andoriginal memory through Claude integration. No whole-branch merge. Final release approval,live UI/GPU/Android/performance/save acceptance remain separate."
+}

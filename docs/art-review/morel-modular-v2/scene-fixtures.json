@@ -1,0 +1,1411 @@
+{
+  "scenes": [
+    {
+      "id": "morel_art_dormant",
+      "name": "Morel art validation dormant",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morel_art_emerge",
+      "name": "Morel art validation emerge",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morel_art_develop",
+      "name": "Morel art validation develop",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morel_art_moonbloom",
+      "name": "Morel art validation moonbloom",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morel_art_wildsong",
+      "name": "Morel art validation wildsong",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morel_art_crystalroot",
+      "name": "Morel art validation crystalroot",
+      "canvas": [
+        1280,
+        801
+      ],
+      "status": "nonshipping validation fixture;not narrative orsaved-ID approval",
+      "base": [
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/art-prepared/morel-modular-v2/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Moss",
+              "word": "moss",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "word": "soil",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Lichen",
+              "word": "lichen",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "options": [
+            {
+              "id": "open",
+              "name": "Open",
+              "word": "open",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/empty.png",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "order": 0
+                }
+              ]
+            },
+            {
+              "id": "leaf",
+              "name": "Leaf",
+              "word": "leaf",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Bark",
+              "word": "bark",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion",
+          "options": [
+            {
+              "id": "stones",
+              "name": "Stones",
+              "word": "stones",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Flowers",
+              "word": "flowers",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst",
+              "word": "amethyst",
+              "layers": [
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/art-prepared/morel-modular-v2/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "policy": "art-only validation fixtures against existing scene renderer;do not copy test IDs into production orsave files.",
+  "candidate_semantics": {
+    "foundation": [
+      "moss(base remains)",
+      "soil",
+      "lichen"
+    ],
+    "shelter": [
+      "open(no layer)",
+      "leaf",
+      "bark"
+    ],
+    "companion": [
+      "stones",
+      "flowers",
+      "amethyst"
+    ]
+  },
+  "narrative_mapping": "Not finalized. Existing older proof suggested open/Moonbloom,leaf/Wildsong,bark/Crystalroot;allcross-cases tested regardless."
+}

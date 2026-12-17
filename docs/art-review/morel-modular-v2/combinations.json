@@ -1,0 +1,4923 @@
+{
+  "habitat_combinations": 27,
+  "mature_outcome_checks": 81,
+  "early_phase_checks": 81,
+  "total_compositions": 162,
+  "records": [
+    {
+      "id": "moss__open__stones__dormant",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "d855123146ab5454b8670c820979c5b9a36e4c7b3c963111ff66a275fd143cb2",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__dormant",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "bd07a35fdad587f165622d4a52ec4dc66487066f9c011440e9503d2177047984",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__dormant",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "7bd5fbfca124de3a272b5d397371307497c558a7c0e92ddb6e680efd589d7a3a",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__dormant",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "c5d6d4f3b0b5adefe2d1a56d2f288f93b788bd1602d84fb73cac2efb5c9140b0",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__dormant",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "3b4eb694c798d88b2a2a6455a52ca8a59fbc37e1ed2f32605207c8a737cd246b",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__dormant",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "d60bda81a813e856b6e1dad854e1def496d2d65ff9970bfca828e483c0be887a",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__dormant",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "a6476938936fa17e81ca4f610b5bcb39c60726ed9b8202af0cca857bac6ff670",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__dormant",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "fc071e42c43ac942445fb1ba7b3ce5b1fe4cdde0cfadceab2b9e8b7683233300",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__dormant",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "f99066cb46d12cd8b34ba25701b3e488d77c3efb4efe0af70b4dd890184dc959",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__dormant",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "26ea4b9eff281de2015f1ec5a5ef119c7f92aae80826c2619454b2a62e10941f",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__dormant",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "5ec419a9dbedc3bfd2fcee5b4fe61d927c0fa3eed118494bca5bcd82e21606d4",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__dormant",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c6bf49e605296f7f68edf43f0c01f1e08029feb0b053ff0fb9eaea84852a09f9",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__dormant",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "6cf2c1c87091a6239572f97511dc68f82392bad2ce33ead9d9c0a8440126f1c1",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__dormant",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "f48d60459a7600e87b0f56ef426abefefb5094e21a3e55edc6bcf7d2750604d9",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__dormant",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "7b927da24a156c5dff5960e73f598a8f6179ac3e116feb6b275d08b3bc63758c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__dormant",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "cd6b53050d27737718d495ed26a66ca15e72c6931757e9e58f446cb58186fb25",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__dormant",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "7798e79f991262fb71614ac7aa21a51def725b9ae0b04f5bfeac258327c0cd9a",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__dormant",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "81043654ec452fb00dba279aaa611b883b4c23f3560f9b29f1f90b2c028781c3",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__dormant",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "fdd5935a88ff2aca53d0f2b999a50e7d8c77f9fd2b8b5d5cc38ea6964c5a033c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__dormant",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "79f778341ab432f54bbd7f811b9c7357642c56ce4d789ce962bb6f8a3b97b630",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__dormant",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "dd4b99ac8a761b29b28e423aa3cc9ff42a21c4f2808b6a91d2465a1b6daf4b99",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__dormant",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "bdd1e908fa7e30dd7c7559d6bab41bbbdbc8fffe2846c722614fbc6e34cb68e3",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__dormant",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "556d5313b3f67c196bc52fec652ed9466c44ddf2fc3c0397393845556e70428b",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__dormant",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "3163482653dc20c9a5684f20c3f7f4ecf2b2c193df2ff615af50880dad54d422",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__dormant",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "8d13723667a469632a8ebf611938820e55b8acf758c17163f2b7eaaec3590a57",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__dormant",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "215d3d5779cd92ac62cd99dbd546069570cd877dd431b50220287a6ab1d4702c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__dormant",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "dormant",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "dormant-shadow",
+        "dormant",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c2e3a63882db21fd5f52de41043b40e61317bf8cd08701294489e54311f55edb",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__stones__emerge",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "8fc2b4ea5d58450180bdcafaa7328183d04bb8b62baa725730be1f95ddaa7fca",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__emerge",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "707c18ca1e8533cc8d238b277553d08a455ed1e7e0be95f42eeaad249a920dd1",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__emerge",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "4401bcaa742cd4632cec317ca663cf9efc6cd1c17a58362b0bc21019157d0e57",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__emerge",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "03f5d832be144824cdf519978639ca3c47172093a932b0ce68ef1ae911c40624",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__emerge",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "b7db2c4654e4f45522ccb1b188a35c0dea55a8e250bc0ce891b68c02410a41f3",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__emerge",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c609ac9d7b9fbe71b75fde3b2d2a5b583fc324e53d2992e14308bdbbbb4ca85c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__emerge",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "0c4551b02372482acf0c9e8e551f9d90d900bdb89c1e3187ae3ae76e94f83731",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__emerge",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "7c337d30d5a2019b8d0e0b265f651304d710764fd0eb462c97ec1b718206dcff",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__emerge",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "00a184d48dfe0b2b7251f47df497bd9a1dcefc488d6d4d70c62d7874a250f22c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__emerge",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "55505fe889e9f7b1b92ebfeb4bd31fcb20afbead8e6f714b0d381201e63e1453",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__emerge",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "46bd8d2190f3e8560ab2fb30d3ad4b54c599a8568dc05b444cc2ef30615acfb9",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__emerge",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "0f38a243a237a63a168bdc209c679a94f5ddaf94c26f0a5557adba36f339f2de",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__emerge",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "93b79608f953db0d367fbdec48d7e3f3b93f2f7d87c3e54c4002db8b31378ec1",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__emerge",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "c93cb6cee7fe9c8ab37811819fe87e9c4d5a8c4101ee8817e43c98f8eb4b6ac7",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__emerge",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "dac18525f7297ebc3aca2788ee420ba9cec23c0a9568c76aa011b2d5304f818c",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__emerge",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "832da0b2955114317b315af0aab34d04d60f73413fc11b49365a6fab7d12e73d",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__emerge",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "67317c68b6fa3bcf73e211a11e8d6c9f67a1e1c219fb4d552b822530dd3a377a",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__emerge",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "3e5d784aafd1564a9bfc8c5cdb1c452777fd2a29e8b530a02861de9e93220458",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__emerge",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "d1f6426145355ddd5ceae1567295531f3deda3ec60326f36c31e1e9422c0a588",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__emerge",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "b22adc900c75dc7be1503cbf3bb43cd88a0001786c15fb64bd70fa46b09c133b",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__emerge",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "48a04b9d2010b5e05cb406b896657cea3a264316ee576e04e82c20f5b5ade556",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__emerge",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "b39766cc7943fd83df4b4306a47c092933c3bcb9c0e3f843e04b7a568f4b2da0",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__emerge",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "380c0ab9ed8f617980d872f56cb69fb52bd0500db1b3face913e201261cd7291",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__emerge",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "f4098fbb3afd98e30e245a835fa4f9d52055c41a4d611236f12a631d6f4f0d34",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__emerge",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "07b2f220f02bfde98bd10e52002d87e02c670ab3314ff0b64eb95cd58e1dbaa5",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__emerge",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "f337b3149128e93d2c8641c47b770962c74ecbf0fc2fc69b0a28261ccf1b86fb",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__emerge",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "emerge",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "emerge-shadow",
+        "emerge",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "20ec8e36c284b74d26d605822bd3a2d9bf4f24fcc00750c4319673d131de883f",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__stones__develop",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "2c26e55d79d3091258a3147903d159f8309701413d7aa160e5ae04019bdd00dc",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__develop",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "568336c072fc12e14e645bf70c6a9cb6c70fa42c76792d1e75787468ab9a8de8",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__develop",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "61e26c5bb7e6886f9b913362d32fdf33a0e81a5b65a61d43f338eecff40189fb",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__develop",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "b933cff59d2a3c2b5ace888378cb927a0653417f1e4ded35f539f03c9f7a12ab",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__develop",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "9af1dc657b77203967bde28e1ec4c10da64d45d65f0d5459bd33140979cb8a0e",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__develop",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "3a33c6195c03d10b4aabe24eecce668a0f9b6ba5eb33f6a964ab21983d23b3fd",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__develop",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "d114c8bf35037e60dbdd42dcb92c8c7f5178ea4b49aefcb1ea11a3dd289aab07",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__develop",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "bd7c0a6aa00aec29dc436b8d8bfff93e3af0e748653822398b61c4758bee1efa",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__develop",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "0973127523dd55ef014af379bfbbd1c877f7b1032050783b4bdc172eb6f232da",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__develop",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "651204ae5c41fa2c4d805fd95e09a65bb5268792c9bf653ad6d9cffcaa6b2ae5",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__develop",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "c55b7cb84aaf683e328a2a96ccd9ce27a82cce634e936a9f288ebe6114e154da",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__develop",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "135c9e0f813560584d39548a560ee23a68d1a527ecff48670a907492d4b4d0cf",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__develop",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "15b2cb6c6ef08df295801fe32f6e41ccd3dbb8294aaa48544b01d326f5f901d0",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__develop",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "3e7e05323f4d7c5d2e434017406f42da4057dd6ad8e822dde9adbcf04de9ad92",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__develop",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "b8eb7b1cf79e9d507899584c232c1c8f846fdaf706938a654aff2bf3b0abc89d",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__develop",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "f446b37e4671baa96319070a184cfcb09e53e03906cf58375dec2fdac8af9cd3",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__develop",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "a44c61773ffa5926d40992c78a1281486b98331c15e7cbf564f23621af340007",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__develop",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "ba581b71945109a512880a109295660ec7f1a55be98578ef6e0e4dbfacbb1457",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__develop",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "ed3c4f419d3474020bda9be9440a9371dda5a37e00fa727e9836d534df05a496",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__develop",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "00783296717c948ae2d0a8aaee0b72d161ddcefa0010b7d09a3af4c3ce49e82d",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__develop",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "8497c34a21bd82fcc7f9c1934777db0c6aef4a7adc3dc8b5fd23fd0675cad746",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__develop",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "a0aa31d3ca37fe0bac571eb195a7d3989b2afb5951533613156e7a6a44d89a2b",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__develop",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "5b2ef879988922d12a2fc0ba2b831b2fe1606a4f3c6b0f81571b8387305a357f",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__develop",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "e99a65bba8cdc6ef45d671b73fffbadc0ab907afaf92e52195075d2ba0f1ce3b",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__develop",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "05179addc33df7b36a1b0bd172724648a3c368f37340f36f21ad706dc1bbe55a",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__develop",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "599b827b21756af2ad055b3a0c46825cf5e815328a8e30d7a1663ee590ddd482",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__develop",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "develop",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "develop-shadow",
+        "develop",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "a98f62caba5e3d82fa1eea476e4b48b63f344ee3a2e82778c275cd11072d3b33",
+      "path": null,
+      "sha256": null,
+      "mobile": [],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__stones__moonbloom",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "c01e41657e19ccaaeea9d4599dad17d2f53c86c54a1fcded15161d7f30193017",
+      "path": "combinations/moss__open__stones__moonbloom.jpg",
+      "sha256": "8131b9099cd176eb71d17f8eb990036e533e9dba7e4d3001f5e6d74ecd220f9f",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__stones__moonbloom-363.jpg",
+          "sha256": "0c12a594323d382f0d777dfc31aec46bfa3730f67f6c8c55fa8ecee1b17269b3",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__stones__moonbloom-533.jpg",
+          "sha256": "ed32fc95d295cc8244e910811c900ecd98669af6fc39e53519b4553345c16a1c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__moonbloom",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "54f9e3c218b2e97577d7331a3b911f1290ed0936d34a188d97d57b082a3e5ae8",
+      "path": "combinations/moss__open__flowers__moonbloom.jpg",
+      "sha256": "792708062e76d5e1b8623b2e3f05b12fe0aa6bd06b72769028e33eadf2875c4c",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__flowers__moonbloom-363.jpg",
+          "sha256": "d52fe96b7521a786da78bb10d3ff0c01e333787e7d4b1c5a6560e54a2afa8208",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__flowers__moonbloom-533.jpg",
+          "sha256": "d2678b156f1d7180fcdb24d14b9f047b256f9c7ebd1222e1fa81e079e039ffe1",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__moonbloom",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "6a9e5ce467edec4d3cc8b66512d3b8664f6bb3aad1ed7473d648339e015d245d",
+      "path": "combinations/moss__open__amethyst__moonbloom.jpg",
+      "sha256": "6dea55b79cf5d2c683891069e9d8dd18680c1f21072de846864bae280edb2701",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__amethyst__moonbloom-363.jpg",
+          "sha256": "44e4c84844f49451e51e7c6049dff152898569ea9caa2b96cd8fc6627cf8e6a3",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__amethyst__moonbloom-533.jpg",
+          "sha256": "e4aaab747ecf06ac2d514e0a5351588b23185f68958f2eb6b3267b1760dc0d5d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__moonbloom",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "5da6677fe1aa8827c4ceb2632d6ed4a35492dc5ae84ccb84425d0ec61b60825b",
+      "path": "combinations/moss__leaf__stones__moonbloom.jpg",
+      "sha256": "3c3403d8734b3c6c9d734f74d262bd1c1684ca151c794e64917076bbeb02a8bd",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__stones__moonbloom-363.jpg",
+          "sha256": "2d4811f759a1d9060b245d79a569e8f03c565014d74eb41a6705764169bdcca1",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__stones__moonbloom-533.jpg",
+          "sha256": "c4c860eb03352d5a73a85cb2a1c968c0e144934b8bdabdc5919a5f6637738d8d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__moonbloom",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "f3b602e1b6034dac87a022ece3d4dcf40d0be4ff7ac6a703a4c81f7fb6cb0882",
+      "path": "combinations/moss__leaf__flowers__moonbloom.jpg",
+      "sha256": "06f6f15d9de133116fc4510aff73e3c951e8eccea6ae0a83642c43832a32fbac",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__flowers__moonbloom-363.jpg",
+          "sha256": "4e9c5c304993693976d59208df52115dfd1666d4021aa1cb53d99ea3b94866fc",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__flowers__moonbloom-533.jpg",
+          "sha256": "40c5afa7ab0eb873b8cf54ab539a30a293e6c2cd04a5d15a1c3c1e97fc9aada7",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__moonbloom",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "996421f6fa81cd2eef1e22e98daee69a3857a9b7547a8f7899de5310b5d191ac",
+      "path": "combinations/moss__leaf__amethyst__moonbloom.jpg",
+      "sha256": "cca2c8c1472d615a1ead2b0ffbf92beab15afcace81f365854898808353da1b5",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__amethyst__moonbloom-363.jpg",
+          "sha256": "23138ca63a6789d76d491b0140c02fe4a66e3869a6b5eef780709dab5a614ed0",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__amethyst__moonbloom-533.jpg",
+          "sha256": "0de1111e7bb902381fe97f4f75144cb5107be5e019c334af299a22bd29da04c8",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__moonbloom",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "e631f02fee5b3fbf486deebf95071eeb7aba7180285acddfaaebf8238fd4ff71",
+      "path": "combinations/moss__bark__stones__moonbloom.jpg",
+      "sha256": "e59e248c5c16aadc8d6db735517efe7efe1d5d541c3a2a1371ffd9c3e83bbfd9",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__stones__moonbloom-363.jpg",
+          "sha256": "da5ab17e4c4c6e935162e406914d6165b1a5341643f8ea2067c6eb67ffc0fcf1",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__stones__moonbloom-533.jpg",
+          "sha256": "07ffead77b25ad8f85608da447c30a603d5b51dd9764299b22f4cd766d3719f7",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__moonbloom",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "17e476c92210a63423bcf90c7b0daff0e6fdcaaa2160360dec32ab73b50a4cc9",
+      "path": "combinations/moss__bark__flowers__moonbloom.jpg",
+      "sha256": "d0a51d36ca60ea6e471c7d90ff57b189264ab0fbfa8e16758d2a50034dfa9236",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__flowers__moonbloom-363.jpg",
+          "sha256": "469bd72d4ca7508a8d1d9d829a7d3e921717e07b41f9a96d620a6c254b1574bd",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__flowers__moonbloom-533.jpg",
+          "sha256": "c74f4f0e51fdb91b5cef85542de47e069fda2960ebe57a104920c83209458031",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__moonbloom",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "9c771ab5be9ffae797e9f6059aba05694b438ea9f0db5df96f8660a15c5a2b49",
+      "path": "combinations/moss__bark__amethyst__moonbloom.jpg",
+      "sha256": "81d7dad5a9bd4c6e2f9ea46cdd774c70f9e60e99f04a95988bdc418a22c763b8",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__amethyst__moonbloom-363.jpg",
+          "sha256": "6350e6db7c0d65129ba9364657402f581a7fde5dd66d225b4fe20155684aa25f",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__amethyst__moonbloom-533.jpg",
+          "sha256": "9cd52909fbf101518b8191138788a96d7ee6ceca03a335ed59d5d354c2866b5c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__moonbloom",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "d67981486ca0b32fcf8a0637cf1bb024dc6dd49611e8f1a83d195861f368d47f",
+      "path": "combinations/soil__open__stones__moonbloom.jpg",
+      "sha256": "25dc743f96b1ff9edf143ef407136fe0808efb3737ca68401d7aecccd23a41c8",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__stones__moonbloom-363.jpg",
+          "sha256": "8993e225bd1f58c7874c33e0d2d180c0ed307b8b7ef3f8ef474a2749da914616",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__stones__moonbloom-533.jpg",
+          "sha256": "2998a3facf16f326772f40d7c62a5607838808b678f9373b6f3f813a9a713dcf",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__moonbloom",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "245c8678fd9f97de8c16ff188496baaf3db0578aa94422814ef3707cee05a86d",
+      "path": "combinations/soil__open__flowers__moonbloom.jpg",
+      "sha256": "7516513a2934d5aa0b4124fff5ea8e33e71e3b99726d07d8d12ae8acf0d3ae48",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__flowers__moonbloom-363.jpg",
+          "sha256": "2ae19a06f6de602e9f156dc68e9d9a1f81165dd6860b1664a8797ed576e131bc",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__flowers__moonbloom-533.jpg",
+          "sha256": "2517fec239abb13322e13ce51e44ae1e5b291df65bcc482676d73c7485e206a9",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__moonbloom",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "f2d30c0e893c4c03e4af6f8396062da184539f0a0d254879addd2773287e8bf2",
+      "path": "combinations/soil__open__amethyst__moonbloom.jpg",
+      "sha256": "9c9de498eb7a16f7ea849d8c614fef8e0051691f65c1937fb9dface7a77a2718",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__amethyst__moonbloom-363.jpg",
+          "sha256": "c85e6282b50ec3dc438bac6a607240d5f5d7fbd76edce86886979db7e6654174",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__amethyst__moonbloom-533.jpg",
+          "sha256": "10a4da786add94daccd80f4acc80fb82e30643dcf76b0ec32dfe059b8674156b",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__moonbloom",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "45b0e6f094a59e7eb87f88d5ca25dabdfb6e135d39061a95b38ea1cd9b498795",
+      "path": "combinations/soil__leaf__stones__moonbloom.jpg",
+      "sha256": "f5c0c7c9ec99590f202e03494f5eba42adbc0c3fe18c725e7095a8902942d3e6",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__stones__moonbloom-363.jpg",
+          "sha256": "ecf4f3f1480bdf11afed184f050c5c871238523d631215097a08a4a7f3499b6f",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__stones__moonbloom-533.jpg",
+          "sha256": "eac086f3abb719dc3aa95a598d36e0f328000d3214bab6e136e6c33abc4e192d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__moonbloom",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "f8c373f002811a8ff86f4d5f6f6e8a974321402c525561ec7961f31380639752",
+      "path": "combinations/soil__leaf__flowers__moonbloom.jpg",
+      "sha256": "f8173f74bc76a10642c4fdb671d00c8b3edcb33c486b172180d30b31e78337c3",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__flowers__moonbloom-363.jpg",
+          "sha256": "1b8579c513d5958de69e2bfe6052579829129d42cf47d48378e84eb3f7445fc5",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__flowers__moonbloom-533.jpg",
+          "sha256": "f4a730db19a23283f7e494e4ba2496ca87f78f50ae6c4fe3161fbb94440aaf07",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__moonbloom",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "8e7bf18dfc44ab26cc4a9e57ed7213cc093306cdb3fb91688d428ebcbe67ba02",
+      "path": "combinations/soil__leaf__amethyst__moonbloom.jpg",
+      "sha256": "4030cd3147f766492d7517c500b274d0db7c5dcded827769324de20167b98094",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__amethyst__moonbloom-363.jpg",
+          "sha256": "d7db07f1dd7e3ce3d7a5e150f3294531d21fa0c914addfa4c1cb07b0b8044a22",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__amethyst__moonbloom-533.jpg",
+          "sha256": "2cfcf069b1e929fc597fbdc0e4d2aa561d2a7fa59e28ed657f30cf6645e0c774",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__moonbloom",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "ff1f70337a8fa482290c90f8be3a1fef1a810c7f6240607bee64385d4b7bab77",
+      "path": "combinations/soil__bark__stones__moonbloom.jpg",
+      "sha256": "7a66623b2e333b30c8260fd4efd3b4b4bc815c77bb9f8782b18d28e01fcba881",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__stones__moonbloom-363.jpg",
+          "sha256": "a2ecce70344878950844171e59af75889ffc1918834833b65ceb986490a0854e",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__stones__moonbloom-533.jpg",
+          "sha256": "0fa371191c11f4e42247d8074804d8cfb26e6c9d3fa98e6b22e80c56da5466e5",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__moonbloom",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "adc587077d2c4ff2824b35e74ef893137103a3ee58fa11288467c5a87ae9bc39",
+      "path": "combinations/soil__bark__flowers__moonbloom.jpg",
+      "sha256": "f74766084b0eead63221e705b41e0725e256bbc7c5c16228b674d70a64335eaf",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__flowers__moonbloom-363.jpg",
+          "sha256": "3cb7975dd5ca4b47a430e6650f98b0b4dff99da3e8263b0f3606b67ea6b7a9bd",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__flowers__moonbloom-533.jpg",
+          "sha256": "9c1120c72af15b1b343d156734055b782e6b49078bfe1356ec1d9bee070ad5d7",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__moonbloom",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "7a4aec7117bd4158b38cbf5f16e896e87c5a218cb5574d990aa360109077c794",
+      "path": "combinations/soil__bark__amethyst__moonbloom.jpg",
+      "sha256": "bce49cc5c972434bb4b27f613bbe9a4c4a2b64f10e0b5fd98a7428543ab5ecdd",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__amethyst__moonbloom-363.jpg",
+          "sha256": "0d53a06c59a805cc820dfc08ab18ed01bb41f346114db4cf9c7acfd625aac8ab",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__amethyst__moonbloom-533.jpg",
+          "sha256": "94c3c9c14834587fc95c893f8c38a263facc9354b599ed5aa37fd15b83d15ebb",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__moonbloom",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "1f5b96a97af7c300f5eea7191bc048ba48f858d9a88a8a68622affe2fad28584",
+      "path": "combinations/lichen__open__stones__moonbloom.jpg",
+      "sha256": "77f8b1579f016fe67c38598281faf89f2899bb59566ef5069d41f83faa0cc891",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__stones__moonbloom-363.jpg",
+          "sha256": "e0346f81a1d0b6763daf7f920664c6f19eb9365cb823e441b8424ca9bafd7922",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__stones__moonbloom-533.jpg",
+          "sha256": "7214bd77da7c2d92294d605fcac434a01645ded96cc6a4f9bdb86647dfe19426",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__moonbloom",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "42c32fd94a761813eef8a973df1c96aa2624c9aa4ff620c1d7b6aa7e7b128c6d",
+      "path": "combinations/lichen__open__flowers__moonbloom.jpg",
+      "sha256": "bffbb8790cbdf2cca0797a3198746604369b30c0ecf4c0c14ecd6ec0f1095e2f",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__flowers__moonbloom-363.jpg",
+          "sha256": "249f218004242ff2c43ca6c062a0e344a9e0b1bc4c334589e64416a9d02e9808",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__flowers__moonbloom-533.jpg",
+          "sha256": "01e589f28ba10360c70ac07af9f3796aacf8000844473ea35b9ea6fb8f2fa522",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__moonbloom",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "73b600f872a7a1057d514a037ebc21982dc892db63f098fc3c11708a10a3124c",
+      "path": "combinations/lichen__open__amethyst__moonbloom.jpg",
+      "sha256": "671b991b9c174c32bd03d13a0a2be77a6cfc7f75a7e56ed3709c1b7a7a4eef33",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__amethyst__moonbloom-363.jpg",
+          "sha256": "e8aa654c20db00c1ed7cba0746ec8fffc2e6e710f6c8bbbb1e98368e07443c5b",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__amethyst__moonbloom-533.jpg",
+          "sha256": "fe27b30b0d15c37bd0d4a7272a87d092cd58d009733337c44678427762a4feeb",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__moonbloom",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "fd054415a46456579644ce349d843745262ff02dd7f4010fe5b9d3fd2bf446e1",
+      "path": "combinations/lichen__leaf__stones__moonbloom.jpg",
+      "sha256": "a61e60355de15c9d1185424b627c1f623073678da59203532a47d4cdc6dc9d70",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__stones__moonbloom-363.jpg",
+          "sha256": "d034316581905df9d34febeabba94e921f5fb26d9d640b307180ed51700cc143",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__stones__moonbloom-533.jpg",
+          "sha256": "41ebcd6677b9c771da2371c08b29d568a244f1b7cb15149a9a6b967ea7619483",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__moonbloom",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "2a7309f5ea576052e8744db222b7ed779ca8ad18f66fe41b4c07d732ecaa05ba",
+      "path": "combinations/lichen__leaf__flowers__moonbloom.jpg",
+      "sha256": "31e3e1eab3e74ca3a1fceb6a0b6fe917678dd46d8e6759f4b3503c6322bc5a84",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__flowers__moonbloom-363.jpg",
+          "sha256": "be19c9518a652287c538f2e47b49105cbd0506d3a0c98de5d1db5a840d0d8a8c",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__flowers__moonbloom-533.jpg",
+          "sha256": "e79f8064daa101d3f6e61434f853bef580f73230a125748fe19c8c426b420454",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__moonbloom",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "b0f15a724761df646ab58126673d3f54f639313db0591544200e2e54323032bf",
+      "path": "combinations/lichen__leaf__amethyst__moonbloom.jpg",
+      "sha256": "bc5f95be05ce8f07d2d0d3e1e140f45eca6a2f5c86e4208be7ec8551dd0638d8",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__amethyst__moonbloom-363.jpg",
+          "sha256": "075007409e0790424d7b17750c3662a390a70fd035864e34940178d0d0423fbd",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__amethyst__moonbloom-533.jpg",
+          "sha256": "3e5c667be5360e86cd2a2429f4842a1c3efd0d0e35fc5830e7bc564016a6bf2c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__moonbloom",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "1d16c65ea5e251e9ad63a34d3b4835116bbfebc22fe3595dbf32e534cd285462",
+      "path": "combinations/lichen__bark__stones__moonbloom.jpg",
+      "sha256": "fee1add4d69d3eb62d6d23dd23bcb388a55b6d795a3749ff9310c40a3290541d",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__stones__moonbloom-363.jpg",
+          "sha256": "a9eac15db30909e76c8eabf483e6e437c6afce4c8255e491c727eaae29480b4a",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__stones__moonbloom-533.jpg",
+          "sha256": "bc3a3e96c1ad2ec006897c6f7c81d9a4b21b946c48b8a2c4ac3ae85f676b683b",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__moonbloom",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "50f159dec9936375b4872103b89be482311002eec788784e6368fcb13358401a",
+      "path": "combinations/lichen__bark__flowers__moonbloom.jpg",
+      "sha256": "2e91f8f23970ff9fccb3c8ae0b3efb6ba226d2a70223804885148c8d676c6e82",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__flowers__moonbloom-363.jpg",
+          "sha256": "d127e2f706df268f96be4630caf82b4de25a8c2719464b084748481b483c3fce",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__flowers__moonbloom-533.jpg",
+          "sha256": "975379a9ebe4576030394675bf703e42b42ac02235b4e2fe129dba7196ec9a5d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__moonbloom",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "moonbloom",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "moonbloom-shadow",
+        "moonbloom-ground-light",
+        "moonbloom",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "3fa5bb6181b10942b5382205e6f459f4ac7064323ae108b463a9c04efc3ca56d",
+      "path": "combinations/lichen__bark__amethyst__moonbloom.jpg",
+      "sha256": "b64944302557ac6b1f03b4b899eec4594b9404586cee5c4cefb75c7fa43e95f8",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__amethyst__moonbloom-363.jpg",
+          "sha256": "e19ef089f49d46748cdf190f253847314598ee8ff9c29e8fd33baad64d0723c3",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__amethyst__moonbloom-533.jpg",
+          "sha256": "d0bca30c4a39fc962bc8726fa0e38cc0a26022ceb457749c4bec7052c7bdf96e",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__stones__wildsong",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "ae4f04cc1f96cbd78dca5e54ce4f3c386c072f26fe022607feafbf1b9dbdd212",
+      "path": "combinations/moss__open__stones__wildsong.jpg",
+      "sha256": "bcbfccf10917d7f774d7c34c85c36424b7a6f0d36ff25c7c1a6fefec2d1b6c45",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__stones__wildsong-363.jpg",
+          "sha256": "b7203cb5f91eb73677a47e7c1495f76f0dd611c436565474c1cef3f9a6834ed3",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__stones__wildsong-533.jpg",
+          "sha256": "2d763463dbd40c035af4eb095e02bfa03b6007ba7aef67b48f2cce3cd65ed958",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__wildsong",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "333869b2b57e436020802a8caf56054fc85105dfba2a41c04b77d273037b1df6",
+      "path": "combinations/moss__open__flowers__wildsong.jpg",
+      "sha256": "8421d925012522f294a50bca8643784274c81a5fc95632867b7cc70b9d7a13f7",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__flowers__wildsong-363.jpg",
+          "sha256": "808493a5f541ab7eb240844346d8c7756a178db5f4ca401d04bcea723fe9f50f",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__flowers__wildsong-533.jpg",
+          "sha256": "bd69c33c9830cb26ca7d30938e78479b18ecc71a0673300e9820d33064309dcb",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__wildsong",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "bec005abf271f1e18a8550eac20927b20ae05f55e282994bf6fd445874f51184",
+      "path": "combinations/moss__open__amethyst__wildsong.jpg",
+      "sha256": "fe1bf1357e3fe6a62bbe2d0c6951cad60845699c27abd1ab84048fc8ee2fd178",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__amethyst__wildsong-363.jpg",
+          "sha256": "88310f6dfe18e669b9402824e26142050d68e6877a2a0400f68ee66f8aa13c1e",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__amethyst__wildsong-533.jpg",
+          "sha256": "c3ff0241b98b2826ffe4e48e92697b781074d597a19a08a9afc70828762e48a1",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__wildsong",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "08adae3d31f0d1dd7021e31d8ddb7823f0c71798646bee358bc9385807eb2688",
+      "path": "combinations/moss__leaf__stones__wildsong.jpg",
+      "sha256": "cb21dccf01b59fca3e99992869bbeffcd80a367d72c13780815ac4a48155529a",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__stones__wildsong-363.jpg",
+          "sha256": "84015328ba3f4ab99fab48be2752559eb0601a191cc3f0f97db627c2ffa8e597",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__stones__wildsong-533.jpg",
+          "sha256": "3981ede5e4e40fea2056f6074f70ef999f120e797c6eea9f99a9b93136151cbc",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__wildsong",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "2f7d5de28fe56508e2612f096059d7f4615fba2bbffa6757f53d0a6a73a53418",
+      "path": "combinations/moss__leaf__flowers__wildsong.jpg",
+      "sha256": "8abb0b2821d61b46fc1448673f76b0e282e4bf08ae4c736e7d30d24cdfa1b020",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__flowers__wildsong-363.jpg",
+          "sha256": "95f5d11fefe462bc955e95f9f0a40240b9d2d1711ef292cd1d0ea9e5d5f4664e",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__flowers__wildsong-533.jpg",
+          "sha256": "adda07a57c85e6c5dd7ea4124db260e7f2951f1a3f24d2f1631765de8c9ecac8",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__wildsong",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "d59ce579cfa2f3bfa9ca30b7b4c24492338cf81a57434400b4e90b2cd2f5c101",
+      "path": "combinations/moss__leaf__amethyst__wildsong.jpg",
+      "sha256": "824a913a8e9c107326fe060b629a852f923f396f3ce86a0fee3b5d3789f0d8ca",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__amethyst__wildsong-363.jpg",
+          "sha256": "6f56806e112c92f970fcc12f7257046d29d808fa04a0f7bb3594dd9e365f7979",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__amethyst__wildsong-533.jpg",
+          "sha256": "7a28b05ace913f3a54c4faf83c94b65177b9e72536894964da3640f91a202df2",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__wildsong",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "8d993d571dfee065a709c665624410ed52af5e353c9b998a2d3bee1c14b097f2",
+      "path": "combinations/moss__bark__stones__wildsong.jpg",
+      "sha256": "edec5e0d849160a331e8f46326320dd7b3b20c8d73564d038bb305249b8830f6",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__stones__wildsong-363.jpg",
+          "sha256": "ea2abc5051e6a987e99e5fa3e22b5ef161d17f1d1bd215b817d2ec2755e72447",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__stones__wildsong-533.jpg",
+          "sha256": "9a6576cc0b1f2d2ee872f4660c87f51dfbde4693e54367213dfbca955f338cea",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__wildsong",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "fa8a248af253c57c6cddebb296326dc53aad84550bd3c62d9a797463ca56587e",
+      "path": "combinations/moss__bark__flowers__wildsong.jpg",
+      "sha256": "9a6db5b9ba3381cf88beddb631bf08c9b8ed787078ef1fb056d760eab6beada5",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__flowers__wildsong-363.jpg",
+          "sha256": "9c14368077e1b0257c4666128146a17ec86449bfd5ededefdbb0718bffb7cc16",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__flowers__wildsong-533.jpg",
+          "sha256": "e139af79081a88eec15605a36d538466e68f43b1724e1a68f560ce89f4f8dc0f",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__wildsong",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "4b3f61a16fb72ef6c6d6db775c02c02c90d51d348a40d14fb2317e1a5872138e",
+      "path": "combinations/moss__bark__amethyst__wildsong.jpg",
+      "sha256": "0ee0fccd18d83f3fdf58efeacfe245725891c01be6c5c06ce4fd93a3769d3835",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__amethyst__wildsong-363.jpg",
+          "sha256": "c50f72ede383fb77957ba1c2f846a34ac5b758c652bbb1e45be3033b807f6769",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__amethyst__wildsong-533.jpg",
+          "sha256": "a0650c3bd0ab83b3301bf6a96a049c1ba664e8fd4e7e71462942cc06ad60c281",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__wildsong",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "2c9bf3d4f7c61db252399c4e860192c736293bb66b35b825613e763061b78e40",
+      "path": "combinations/soil__open__stones__wildsong.jpg",
+      "sha256": "b3309ca84386af94142f5138beec60cbf2ad6c0789608bf5162b230ed33cc8ca",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__stones__wildsong-363.jpg",
+          "sha256": "4bf33ef59ba509518079d147afd444fa163fc9158a55e5b6e1a9827472232848",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__stones__wildsong-533.jpg",
+          "sha256": "bc48705622d9a02354607fc7ace789098924a1400534000ca8ac292fb06eb2f5",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__wildsong",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "4adf34bca1109d5dab6b03f6a57d65d3943a0581e3f6e7b8afeb26046bcaa8aa",
+      "path": "combinations/soil__open__flowers__wildsong.jpg",
+      "sha256": "7a1e0c154aa8a5ce7feb9853be3233b2ef873d015fa769eb16c8633209ca99ea",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__flowers__wildsong-363.jpg",
+          "sha256": "7d96aae21ad9c4c21c02f82d8b14d7f73af0aaf5c1425639a090b6955d94bbee",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__flowers__wildsong-533.jpg",
+          "sha256": "99a21388cb120a91de5a1a7f2e4abefb434b89571d9800f98fbe5855445ec943",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__wildsong",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "98f70a2f0affb8e11ecfa077f002aad5938796dc993752835b0fb944d69feb5d",
+      "path": "combinations/soil__open__amethyst__wildsong.jpg",
+      "sha256": "4549fe6621eec43f219ba273cbc44f57ab8709fd4a5c7c054e893dcb346045be",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__amethyst__wildsong-363.jpg",
+          "sha256": "3a2565ebbfbc2a34c70f812f1589f57fb0f6ed8261325ec373c4f740303cd39f",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__amethyst__wildsong-533.jpg",
+          "sha256": "058b6547a27140cdf73a2f3758d8f5f2460d724fff86368751b45e9da8f43742",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__wildsong",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "be5652bdbff4b84ad96a7f6090cfaeeca90ef63cde18eeaa292572f18ef75db5",
+      "path": "combinations/soil__leaf__stones__wildsong.jpg",
+      "sha256": "05e88ac9b299dd6f0e26c93305cdd4e9121ef6568cc18167e9b7121247152fef",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__stones__wildsong-363.jpg",
+          "sha256": "4abb77a8215d7ecb4ee622c7a972517fa4066e17e861fcb84402d0ffc98b28d5",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__stones__wildsong-533.jpg",
+          "sha256": "6137b7b2a2fb144cf3780bbcdeb508ccfdb70000e7135621b042a3a504527ae5",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__wildsong",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "e97ff31137d994a939d6a140d87cf94f0b139816dee249e8aefbf5d48a75b34f",
+      "path": "combinations/soil__leaf__flowers__wildsong.jpg",
+      "sha256": "aa94b304010509bcdd8d68804a47051715e03333ab1b10d6f81d9888eb9e2506",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__flowers__wildsong-363.jpg",
+          "sha256": "e485bfd8997803641e283232756eec2feb90b1827130703aa061f8b43a51f384",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__flowers__wildsong-533.jpg",
+          "sha256": "df1308a37beb858b893069cdbfa71268877c6a8bdd3f2123ff70eaaf6945ea5d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__wildsong",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c0bb3c5773d023433ccfefe540ac4b2d2c2278832e9879d1b586d916742743b2",
+      "path": "combinations/soil__leaf__amethyst__wildsong.jpg",
+      "sha256": "79d903b9ca80303be26ac7717ba4cdc2c1a8866af79153328aa7bfb4a1731899",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__amethyst__wildsong-363.jpg",
+          "sha256": "282b1498964d1b43b1eb6b115331f927041e1815ef6e89c68054f9887f2ff676",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__amethyst__wildsong-533.jpg",
+          "sha256": "68cb27b08174dbec4301d0bb803413703763d2a1d98210d8478ded584797f397",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__wildsong",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "3daa0a9607bf98c6f8a96e89e508e7cd7c95fdb9f1d61479862767bd7fe2a6d1",
+      "path": "combinations/soil__bark__stones__wildsong.jpg",
+      "sha256": "55e73f1205bb178fa56f6e718e47f4769a4a71581f36b0522b0d67d3d20866cc",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__stones__wildsong-363.jpg",
+          "sha256": "61250231795b982e5f64a193bec5c220167394858f7a3e639cfb00d752919ec2",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__stones__wildsong-533.jpg",
+          "sha256": "03d6eb52078ebfecc7a66dcc28682debadda38e6ae42099d394c62e39900f5b9",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__wildsong",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "c36627745e46f28f8c5785b2a951a807ebd2a656a43781e673976ae896fccd71",
+      "path": "combinations/soil__bark__flowers__wildsong.jpg",
+      "sha256": "71f68c6602b82684454be69ec896d2a01c48a6347ca265cef153a557c1629458",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__flowers__wildsong-363.jpg",
+          "sha256": "4f48f5126e9d658c0e5bf59495f6e8544133dfdd4fa40689ceadbba00398831d",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__flowers__wildsong-533.jpg",
+          "sha256": "6e391f56be97a86cf25cc61af16638f8194c1397277799b3e69aafc109621414",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__wildsong",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "af7ac26f5927568f1b8cc5622a97a8ed04aa7e7fe9ee01669f065537609e3486",
+      "path": "combinations/soil__bark__amethyst__wildsong.jpg",
+      "sha256": "0b0134d31e2cf0ced7ce69e5f7aca06c73cd05daac534730e251732281941ec6",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__amethyst__wildsong-363.jpg",
+          "sha256": "a7ad1bc6186c07c1eaaab5b975b25ef053e09295bbecc41e333c24026f74ebe3",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__amethyst__wildsong-533.jpg",
+          "sha256": "e465f4b2612cb22ff27735df484842ba867403e3bd95851028942ee329c84637",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__wildsong",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "45e30398580d372906b539b97d351a58f989eb097b7845293d1c173e15c57411",
+      "path": "combinations/lichen__open__stones__wildsong.jpg",
+      "sha256": "79aa8c43f31bcd88db3235774b3d3ee59d01b135eaf4ab0f9056e75fbb5a9f24",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__stones__wildsong-363.jpg",
+          "sha256": "19b8d5fce2d991bb9fc0ec85f77551e313f404d7c2db235c3328e059694012df",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__stones__wildsong-533.jpg",
+          "sha256": "6b9ea2ad9b7d1de51869b48d43988ebf277882cfed77c147cdb7cf614a43442f",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__wildsong",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "0d3ae2f4f48f49d491e8bf890d23e35bfd237110655333fc58f09066a37a9d6d",
+      "path": "combinations/lichen__open__flowers__wildsong.jpg",
+      "sha256": "20842bfd3430019fa8c03c2357237a7b3400ba02f5a4e7a138fc42fe0d4e247f",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__flowers__wildsong-363.jpg",
+          "sha256": "0a5eea47beb365e2130dd0113d240a4355e1c20d314f6efdd351ca89ebaa9776",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__flowers__wildsong-533.jpg",
+          "sha256": "ba9a1cd594b17b326629f74474e55bd6635a62844508ad3e12b238c15ced0879",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__wildsong",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "fd8358af18ed70af67fc0a3ca8fef2a5fa10e54ce123da040c2e292dc2ecd179",
+      "path": "combinations/lichen__open__amethyst__wildsong.jpg",
+      "sha256": "036d96ccef6c667240e52a134cc7aa6cb6904aa258c980c99b592209b91f4690",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__amethyst__wildsong-363.jpg",
+          "sha256": "bb176a3d2e285a6ae85243eb97b26df038a31efcc267294ae93af6602ab5f3ef",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__amethyst__wildsong-533.jpg",
+          "sha256": "23356bffc4e82b7ff828b6394268733cfa2c891ee7c0172c982af43e6b3718b4",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__wildsong",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "15d6b4159b0102a2de8469b41d9f183f31c5982f419fc0c0dbcb69fa9d8f61b2",
+      "path": "combinations/lichen__leaf__stones__wildsong.jpg",
+      "sha256": "f48165a33b406df4b922e36b5668d1922daa56594469a9960cf64e2ac210dcfa",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__stones__wildsong-363.jpg",
+          "sha256": "bd367a31cd24640ea9ce83d89abb949b971eb9a1904ac5405378ff9140141f3f",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__stones__wildsong-533.jpg",
+          "sha256": "3d5d00d9401c1d2c2239e428b4a6888a3ff152aadd40435eaec25598d1c1a28e",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__wildsong",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "eaef9da4eed51f8ed33b75dbc4cbf1403743672ce682c3b8f27e4fefd75a8e95",
+      "path": "combinations/lichen__leaf__flowers__wildsong.jpg",
+      "sha256": "41980524432a2a66fc4ba1f3dbd21cffa0acde26e5d0c5ac434ee9cac523453a",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__flowers__wildsong-363.jpg",
+          "sha256": "c94f06c952c8fe3bc9438d3318a054bdaeeb9bfa2cec5956ebaa1592e803512b",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__flowers__wildsong-533.jpg",
+          "sha256": "310c115bd65a3e0948cd9f2797814b7d459c87025d987478911b7a1a9c31e6b8",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__wildsong",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "be138387c7ab897bdeb32320ad2ff8ca5fddfbd5801a79397915635b0bd94b07",
+      "path": "combinations/lichen__leaf__amethyst__wildsong.jpg",
+      "sha256": "f313db0ec909d472653b7ea8d16ccf9d25d95f807fcb0542ec5ad3759101f98b",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__amethyst__wildsong-363.jpg",
+          "sha256": "63d4136da89e505a51ca45c19e8ee43e694f7d466fdd68d86393c0a8391d57f8",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__amethyst__wildsong-533.jpg",
+          "sha256": "ba3c192e6ac7b16bfe7b88b550e46f7aa090de9bcbdb5ca29fe7114d68104fbe",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__wildsong",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "6539a56fbf2dd5ac0f7a67c8d8e50b348b8f74b48af8c40af486474cdcae08e4",
+      "path": "combinations/lichen__bark__stones__wildsong.jpg",
+      "sha256": "15d979d100fef2b2b4a610bab2ac2686749ce4400670195eb98a4b20f43c7578",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__stones__wildsong-363.jpg",
+          "sha256": "8f4edbc7c8e5e81a23b392675d0d780d29edb57339538dad7f76644fad2fc748",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__stones__wildsong-533.jpg",
+          "sha256": "0c442ad95a275fb54877f8618e9761eb50a19d72a804d1816bc01e39359cc07c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__wildsong",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "a2de2fcb226626218fe48f154b0c3455f3594380d0704595963357767d365fb9",
+      "path": "combinations/lichen__bark__flowers__wildsong.jpg",
+      "sha256": "60996aea3e6ef3d7f71e0b2e854ec3ab4687e0fd29b1c5e8e754033cb0f3f4a2",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__flowers__wildsong-363.jpg",
+          "sha256": "ef32912e781c0ab7b0712df8712b4780badcb10d996b51f8a9d4929ac23cc771",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__flowers__wildsong-533.jpg",
+          "sha256": "03a5f50041f9183176313fd1a0bc4ce0006f19ee4c35f6556d3811ada1b957c4",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__wildsong",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "wildsong",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "wildsong-shadow",
+        "wildsong",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "3e52d24d3b112b02b47a427fb902e860e500fd25ca060533bda7480eaa5586c6",
+      "path": "combinations/lichen__bark__amethyst__wildsong.jpg",
+      "sha256": "5b56eff51df2e3207378c73177c2a416e2b7d85101cad3a245534430ca75f516",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__amethyst__wildsong-363.jpg",
+          "sha256": "5ceaea48b0c9a7b44c1c549d87b621adf69b04e1e73fa4ba92b0d3e36b224b22",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__amethyst__wildsong-533.jpg",
+          "sha256": "def1ed6b8581bbdfc56461d496cd6f0664f477b8859b0eaee4bfd60b96559f9c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__stones__crystalroot",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "53f8642b0dbbc5831163791aa466fd430ab0b91420444360bf6e071619a5fa8e",
+      "path": "combinations/moss__open__stones__crystalroot.jpg",
+      "sha256": "1a0cd343ed8dfbf483777b3b946952526c5028b5c19699e7c36bd8cc1bf4a2d5",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__stones__crystalroot-363.jpg",
+          "sha256": "f03fa48a45106632b4415c14706fd42c576905dca2b4ddd7d4128ea3bef645a2",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__stones__crystalroot-533.jpg",
+          "sha256": "621a30cc98b63eae3e292f3f126493b81d35c110845fe1811b85e06b794871e9",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__flowers__crystalroot",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "863ca4842470f4d0a9bec2147c6d4030707296f1810262a296466b020ac87790",
+      "path": "combinations/moss__open__flowers__crystalroot.jpg",
+      "sha256": "7db0d64e741cdfd62cae7abb7c62634cdca61954e3edc3cf77e5deebfb94ca95",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__flowers__crystalroot-363.jpg",
+          "sha256": "381395593d412b3dbaeb70dcaaa03f2c6a948bb64dbb7577ed6dca986356e393",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__flowers__crystalroot-533.jpg",
+          "sha256": "df24f13fb59cc48cd4561551d62df6454bf5d5cdb8544c66e59e9b1870bee78b",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__open__amethyst__crystalroot",
+      "foundation": "moss",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "empty",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "f2adb8d4bd11af77c6340d689471c48200d8b85d328535faf83015ce92731371",
+      "path": "combinations/moss__open__amethyst__crystalroot.jpg",
+      "sha256": "59948443f6ed86d079889ca38b8ee36bcc0ca0a4866f7a515e624c8ccd91969d",
+      "mobile": [
+        {
+          "path": "mobile/moss__open__amethyst__crystalroot-363.jpg",
+          "sha256": "de6c049547da533d1aef0927897a048a64388d6ec3cea301cb23668e64b22da6",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__open__amethyst__crystalroot-533.jpg",
+          "sha256": "e4cd6cd2b0f413ed25fcf9207ec48087f18d3cc3f1900a9928a8d77ebf29072d",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__stones__crystalroot",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "174b0dd89c5e70de33280d536ae9ea352b9b1c93ff3b2635b3b5932a310ecd6c",
+      "path": "combinations/moss__leaf__stones__crystalroot.jpg",
+      "sha256": "1e7b9493e70138ec093a8df0e664c02c8d7ff89d0d00d712fd5369812f3fb96f",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__stones__crystalroot-363.jpg",
+          "sha256": "b84c287694d643d7a439b862309e7f61ccd166eb7a89fbd5de035a88da47d497",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__stones__crystalroot-533.jpg",
+          "sha256": "17e4bb68bb0840a0acc6ad662f5e2821941c0fea052d0e660263d04606ab906c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__flowers__crystalroot",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "210e1098528d136a276fb8354be28c08f5f6affced3f940fe39373a08d7e47ae",
+      "path": "combinations/moss__leaf__flowers__crystalroot.jpg",
+      "sha256": "5c4e0473870f893fc6fa90c21b5799f944a06bee7d18c3e4cafe39203d2d7e4b",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__flowers__crystalroot-363.jpg",
+          "sha256": "84dc4e81efa942cd178877ecf4e5976b5666dcf3ef4c20824f80fb1a87bc01fb",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__flowers__crystalroot-533.jpg",
+          "sha256": "4df537ad311f2d23cfab99c774f368408feea81c54456c5c9a1cbfcf286400e9",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__leaf__amethyst__crystalroot",
+      "foundation": "moss",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "99e1eb00ebcf0d7936c970fb37aca60340ca791f9f1eef3d01b282c545fc73a9",
+      "path": "combinations/moss__leaf__amethyst__crystalroot.jpg",
+      "sha256": "0891785803415138f0ee0e41d4d355edc6c210548fb73c9fb8db13449fa5f086",
+      "mobile": [
+        {
+          "path": "mobile/moss__leaf__amethyst__crystalroot-363.jpg",
+          "sha256": "74538ef44bacf250d806da428f06e136f6e1bf98ed45237138d86ddbc082c532",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__leaf__amethyst__crystalroot-533.jpg",
+          "sha256": "bfedab8ca0940328277195c321d27d3d1e3cad56ff5757d6447d8deb6e61dad0",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__stones__crystalroot",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "a6bcca27b47537aa5127374d9dcb77ab764fb72413e4e839c668a0ff99cc4f31",
+      "path": "combinations/moss__bark__stones__crystalroot.jpg",
+      "sha256": "41b88c7a9319701a0a23bc83392726d1df2668d841054a5036f6917754e992bd",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__stones__crystalroot-363.jpg",
+          "sha256": "b7f033a9421d431b78f678a79b3ca22a2e156a6ef8abcaa86a4a367c4e57c3b4",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__stones__crystalroot-533.jpg",
+          "sha256": "b8cf8c656f071181e25d99451be81d29ed7d6d0863a5d6f207efa4f882f93063",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__flowers__crystalroot",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "3d3ca0fe7980ef7536afbf5ab22577b15ed679301ad229da2592bca242128e32",
+      "path": "combinations/moss__bark__flowers__crystalroot.jpg",
+      "sha256": "96fb413ba25a6a8ec573c1651ae0d76dd1eb0dce6c71ce522b4c961b13dcea46",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__flowers__crystalroot-363.jpg",
+          "sha256": "d8ad13743acfcefdd05da2c77f3d30ff32872f09dc55b38fc78e6138966bd8c7",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__flowers__crystalroot-533.jpg",
+          "sha256": "1303d143be854adbfbedf49de2e92715dd905a72a560d4b4066ac98ee76f6c02",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "moss__bark__amethyst__crystalroot",
+      "foundation": "moss",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "d24b82add76093afd0f3d8cd32d3b111a6bf680bef390833bf5306bcf6598433",
+      "path": "combinations/moss__bark__amethyst__crystalroot.jpg",
+      "sha256": "82ce10d4a6ba560c91254eaaa41e4ec6b5db854915f14efab12264615d6af9be",
+      "mobile": [
+        {
+          "path": "mobile/moss__bark__amethyst__crystalroot-363.jpg",
+          "sha256": "2cdd840c36d998a9cedcf324134973d722893ffd73e1b0b048ff363cf9c5bf59",
+          "width": 363
+        },
+        {
+          "path": "mobile/moss__bark__amethyst__crystalroot-533.jpg",
+          "sha256": "e5ca8ef177e9c62a52cfca06bb049e21191375afce645d40fc6096557b627ec0",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__stones__crystalroot",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "c31f70cc4ea4e0b9511c42cbf1f4bf1c5bc617279393b4cde02c234b03c6300e",
+      "path": "combinations/soil__open__stones__crystalroot.jpg",
+      "sha256": "b68a1b141392a77a796e3e3860a8d65a0acd794c13e9ffe43beb73c1a0ccc484",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__stones__crystalroot-363.jpg",
+          "sha256": "4c5025aa1759e4d9de0269c099da2e60db8703238f46c9ec2a54a6d0e905bfa0",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__stones__crystalroot-533.jpg",
+          "sha256": "a3ac354b433aeb4dcb3ce31927c12cea2cb45d02c5439190ff18d2aeff8a28a0",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__flowers__crystalroot",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "7def8643a5b411b81b8f3f7fdb10e620ce6a63262701394ad75fd06c1d2d391e",
+      "path": "combinations/soil__open__flowers__crystalroot.jpg",
+      "sha256": "7dad024aa52cefd5c7ad9d906b52c12733484b72c2a6d47d743193826304d72f",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__flowers__crystalroot-363.jpg",
+          "sha256": "31d116c1d0a1fc93a82db67a01c7db575c3d81206fe336bc07dafecef2b62962",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__flowers__crystalroot-533.jpg",
+          "sha256": "15295ce69f5e79a0a32fb846cd7a427c9cc88b30e2920cfaf7ebe925542adb5b",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__open__amethyst__crystalroot",
+      "foundation": "soil",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "soil",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "67cc146dbf2d985f3a6b89c32cf30a06f302a7757bbd83d4d116415c1ad1f1f9",
+      "path": "combinations/soil__open__amethyst__crystalroot.jpg",
+      "sha256": "ae8099ab2814ef3560598bf051e90da5bfe0ff97c7092769f20bdcbd3a0b0fac",
+      "mobile": [
+        {
+          "path": "mobile/soil__open__amethyst__crystalroot-363.jpg",
+          "sha256": "5e96bbc3fdabe23fd4aecff1e38cce569190c5a0728d87e17ddda4916d5df7c9",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__open__amethyst__crystalroot-533.jpg",
+          "sha256": "7f7139c3db7649f2bcbed740851cbdf205ee22448aaa819c5122aefb5477e468",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__stones__crystalroot",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "f689c8590a752a9caf4785b8bb443b93e0a32f347d22617f058bfe49494dbcf9",
+      "path": "combinations/soil__leaf__stones__crystalroot.jpg",
+      "sha256": "43a972991992fc8b594cdc2ea576c3200a7cacf47a7dec901ff76a126d550592",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__stones__crystalroot-363.jpg",
+          "sha256": "adb9598d50b15fe562befa5767a1fbc3a7a877d4b043cb8fe8ead8cd69ac3431",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__stones__crystalroot-533.jpg",
+          "sha256": "76c13958afe1a10d8fa1fbc59348e3e81400e514d0605d66936e47629113f1a8",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__flowers__crystalroot",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "68e7e8268099363c017f9a2e20af8d11f09950b6253b373e23707f20005d097b",
+      "path": "combinations/soil__leaf__flowers__crystalroot.jpg",
+      "sha256": "31eb82e104a8d2ef90d7459297124f0ed40b03489b9913ac3d8261d36c2342e6",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__flowers__crystalroot-363.jpg",
+          "sha256": "1740f9c0ca94edf0a37680377440335914657c1037a69f9204dee161cb4e136a",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__flowers__crystalroot-533.jpg",
+          "sha256": "7da44136b1f16e2892c82f2b413560225a6db6ff4830436c8a7ce16562ebd667",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__leaf__amethyst__crystalroot",
+      "foundation": "soil",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "29588add47846f79cbbd43e8247e8a16639961b92a608de42a77cc44389d3d78",
+      "path": "combinations/soil__leaf__amethyst__crystalroot.jpg",
+      "sha256": "f9a4ab8e68434b5e29789597391e9b02b0ac64a94a336dcb7c3e03e6bbccfb1e",
+      "mobile": [
+        {
+          "path": "mobile/soil__leaf__amethyst__crystalroot-363.jpg",
+          "sha256": "f3b3b5c3d7e8c5ce31c753e54b25bc2dc38c3cc3a3bc521c2d81dbeabc15763a",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__leaf__amethyst__crystalroot-533.jpg",
+          "sha256": "ba9ed5d6cae6bf499aa663efd863954599238a092bd5069c3a5e5b92fbbab826",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__stones__crystalroot",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "8bfd997f76231ba1bf31dc6f01c35c971f0b45948e0ae7202412bf4c8ea25f9d",
+      "path": "combinations/soil__bark__stones__crystalroot.jpg",
+      "sha256": "8653e2c73fd6b21b60ad7dfc06e1ccac841f435f597a0e67d88c619f1eb4d68a",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__stones__crystalroot-363.jpg",
+          "sha256": "4885de6d0340d1626fcc6e7223eda3dc9d3c425cd17354f24d413151e0c87a0e",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__stones__crystalroot-533.jpg",
+          "sha256": "394fcb8a2748abdbfdc8d7841cf0b251ef7f561aa827fc21244779125e730578",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__flowers__crystalroot",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "2d2b8e4d0b98b213e9877e132dd32ba8f80877bbdbaaa0a940b55aa525cf7b41",
+      "path": "combinations/soil__bark__flowers__crystalroot.jpg",
+      "sha256": "ae32534b26cf5b8d6dbaaeffddbe724f85e78dea8bdd53fd1ed2a8c180c9eab6",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__flowers__crystalroot-363.jpg",
+          "sha256": "20b08c9f6b15aea69a04128588274776f775bba60a5a617bc8f7327eed70cf69",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__flowers__crystalroot-533.jpg",
+          "sha256": "44670264bbabc3bd405d755f5672aa4c1852ec3f3985a0442375682dfb4a554c",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "soil__bark__amethyst__crystalroot",
+      "foundation": "soil",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "soil",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "0f565830c5db6b73cc5127c5cd71db4647bf48b4f20b86ba21ff16a0781b544f",
+      "path": "combinations/soil__bark__amethyst__crystalroot.jpg",
+      "sha256": "2c1a8ea9c3b22547a5d48b53a56fd6d0af7e49346b0fbd993e99753f18c2a03d",
+      "mobile": [
+        {
+          "path": "mobile/soil__bark__amethyst__crystalroot-363.jpg",
+          "sha256": "8b46b4df1e6f1a7c691559641e74ef0bc58e807be60b907194aa7d650aea4439",
+          "width": 363
+        },
+        {
+          "path": "mobile/soil__bark__amethyst__crystalroot-533.jpg",
+          "sha256": "b81ef02792b538ba3383f98f4575ccf3abdd8abe3e5da28fd16f83f2ec72b414",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__stones__crystalroot",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "5e817d03475377520a4b118cca4eff6817a7076c381938f7872dc6683f4c1d9d",
+      "path": "combinations/lichen__open__stones__crystalroot.jpg",
+      "sha256": "79ec202c2f13c65955d4076d4eaf35fa5a294baa7acf328d20c272b77bc9141f",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__stones__crystalroot-363.jpg",
+          "sha256": "10b776e605a503688fd604f906cc6cca4093d8951d332fb228185cde741b71af",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__stones__crystalroot-533.jpg",
+          "sha256": "bb2c967134b10677b2197394f86b2a7ab3f129049670ce7b8e3e2d330ead9dc9",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__flowers__crystalroot",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "10e713ed1c18e70dac181c61a64182bce0fd9f738ad23c6e272f6e70b880e239",
+      "path": "combinations/lichen__open__flowers__crystalroot.jpg",
+      "sha256": "b39ff601fb8bc42da334d3e62f85dcb90058f194d7ca991a427c7e7e3c8fc01b",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__flowers__crystalroot-363.jpg",
+          "sha256": "dee88ebac6e6d6175900b7c7ef21f9d52a8975ec6aaa56337a383fc708820773",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__flowers__crystalroot-533.jpg",
+          "sha256": "b1e7c5cfeaf4196c45e6cff5aa2dfd7ba2aca9fe1562b031f7bb2caf95ee2019",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__open__amethyst__crystalroot",
+      "foundation": "lichen",
+      "shelter": "open",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "empty",
+        "lichen",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c0cc026fdf98c5f05478314331f2480e64d4f236242ec6e2b06fca7c4c2f069a",
+      "path": "combinations/lichen__open__amethyst__crystalroot.jpg",
+      "sha256": "2c3ab74161756fecb5028192cdf89a53d31e6162980c217edccf4ada82311817",
+      "mobile": [
+        {
+          "path": "mobile/lichen__open__amethyst__crystalroot-363.jpg",
+          "sha256": "f1d6ef384697d1ed81e07cfdc14a1d2374d7309f47b81dd50d6d0833fb058ba8",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__open__amethyst__crystalroot-533.jpg",
+          "sha256": "131f6a90b46734e38a365975a8c4bf8df9bf62c7c922f9e12c558e15d9efff34",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__stones__crystalroot",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "6767926f99646013029e70910ee20d391fc90f7b3d69e0d9682ee9afbaf95058",
+      "path": "combinations/lichen__leaf__stones__crystalroot.jpg",
+      "sha256": "b4c601e742900d99bda460a863fc09cc2945be2c809c5b1312eb79ced7808f73",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__stones__crystalroot-363.jpg",
+          "sha256": "8ee905f87350c03ddd34376a7942193eaec84493c95436bc4f7d01880bbe1abf",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__stones__crystalroot-533.jpg",
+          "sha256": "5fad5bc7a8d731ec977d4e39bb9018b42abc40b42c50d403b0fbedf268ae09fa",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__flowers__crystalroot",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "948d6ca8edac9b11836aaf9975c38ccf358c8897d130ac3ed5062e4cb6bd6838",
+      "path": "combinations/lichen__leaf__flowers__crystalroot.jpg",
+      "sha256": "93b8ead3a6016acdfce1d825490bc84d71a939bc3cce60a447c24937dfeeacea",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__flowers__crystalroot-363.jpg",
+          "sha256": "0634870ec1872d21ec639279cab51c0ac1e810c3b016dfebd4934734c2bc3b41",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__flowers__crystalroot-533.jpg",
+          "sha256": "47e59eaafd305757e6ad9c06c422669bdb2a00cdc5c121fdb72c2a288a5507b7",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__leaf__amethyst__crystalroot",
+      "foundation": "lichen",
+      "shelter": "leaf",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "leaf-shadow",
+        "leaf",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "c5fb532647d7db9777987cb022a421b10ef9c3d214d39846405db68002d7c25d",
+      "path": "combinations/lichen__leaf__amethyst__crystalroot.jpg",
+      "sha256": "479762f5de244b28cec49873b35f15591b3f9e6fb0a382907bddb479e19fed95",
+      "mobile": [
+        {
+          "path": "mobile/lichen__leaf__amethyst__crystalroot-363.jpg",
+          "sha256": "96fc29c696c743eb7a02a3ff1fe10a8bbbb63a9b231fffb5d8b601d06d16f270",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__leaf__amethyst__crystalroot-533.jpg",
+          "sha256": "8e7e888883f0dfb9b829af9e246935793a5220e7ef9cfc5f61ad315169270328",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__stones__crystalroot",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "stones",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "stones-shadow",
+        "stones"
+      ],
+      "raw_RGBA_sha256": "17a247019dd4ac19623724d65b9753a3d89f7f60a5ab44be426b01b97d9c0dce",
+      "path": "combinations/lichen__bark__stones__crystalroot.jpg",
+      "sha256": "036cd09523b03aabdea9c9b2cf7bb5671031f2e9f0976bddf405cfbf54048861",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__stones__crystalroot-363.jpg",
+          "sha256": "dbbaaa0e20d721244b2f86460c149479580b82da2fc1cdf0e771b0d5b5c4e80a",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__stones__crystalroot-533.jpg",
+          "sha256": "98bd5b7c86ea7954db9ba38a265c0c01d741354f6b85a452f01f87f7a1824cdb",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__flowers__crystalroot",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "flowers",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "flowers-shadow",
+        "flowers"
+      ],
+      "raw_RGBA_sha256": "fafe3191cd1683927c486ea47b1c8d0982fc9eed1b2de94b8ec2eaa8f7409bd1",
+      "path": "combinations/lichen__bark__flowers__crystalroot.jpg",
+      "sha256": "1c289ee6360bf64f6465b58808cc65941ca2474e18f8e3ff38767be76891081c",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__flowers__crystalroot-363.jpg",
+          "sha256": "272c75c7686dfafbac5cc15cf643293ce8f468790402ab755d87eadf1c46bbf8",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__flowers__crystalroot-533.jpg",
+          "sha256": "a56ffd5ec4e0ee68c8a4dd5a99b377deddfe83212ca93e5e07d67405106eb580",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    },
+    {
+      "id": "lichen__bark__amethyst__crystalroot",
+      "foundation": "lichen",
+      "shelter": "bark",
+      "companion": "amethyst",
+      "phase": "crystalroot",
+      "selected": [
+        "tray",
+        "lichen",
+        "bark-shadow",
+        "bark",
+        "crystalroot-shadow",
+        "crystalroot",
+        "amethyst-shadow",
+        "amethyst"
+      ],
+      "raw_RGBA_sha256": "b5484ddce6ecf8e452c256fa5075360837d18b4652bd0524cd07f661dcbd16b3",
+      "path": "combinations/lichen__bark__amethyst__crystalroot.jpg",
+      "sha256": "a4cfcc91a74d0d3608a8852e27e4535bb93a2d583f06d8db827d8a9d585f91c7",
+      "mobile": [
+        {
+          "path": "mobile/lichen__bark__amethyst__crystalroot-363.jpg",
+          "sha256": "ccaeb4290ac014d901f95240e43b8c3a240436e46346b4d99f8bb1f5092f1fd8",
+          "width": 363
+        },
+        {
+          "path": "mobile/lichen__bark__amethyst__crystalroot-533.jpg",
+          "sha256": "dc22151cc2993761fc052e406524052d386a1423131ce8a3161edc60fd55e2dd",
+          "width": 533
+        }
+      ],
+      "canvas": [
+        1280,
+        801
+      ]
+    }
+  ],
+  "coverage": "Unfiltered exhaustive27 habitats x6 visible plant states. All3 mature outcomes tested in every habitat independently of any proposed story mapping."
+}

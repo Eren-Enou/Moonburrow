@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "byte_identical_images": 287,
+  "scope": "Deterministic native masks/cutouts,registered PNGs,allfull/mobile previews and27-case sheets. No image generation orfresh sources. Existing imported inputs remain hash-identical."
+}
