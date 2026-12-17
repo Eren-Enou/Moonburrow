@@ -1,0 +1,178 @@
+{
+  "status": "review only; do not update Claude handoff before developer review",
+  "canvas": [
+    1188,
+    1320
+  ],
+  "source_path": "approved/environments/Moonburrow_Moonwater_V2.png",
+  "source_sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+  "source_revision": "575af5c40fd39859c3252777301e5ddd738eea3b",
+  "registration": "top-left texture coordinates; contact = visible lantern base; original scale retained",
+  "records": [
+    {
+      "position": "left",
+      "contact": [
+        285,
+        730
+      ],
+      "file": "WISP-V2-left.png",
+      "sha256": "11472db4a2157a80acfc2ad1afbb02c0fc9d686d85e75ca083d81de8b3b7ea38",
+      "layers": [
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "at": [
+            218,
+            725
+          ],
+          "order": 10,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "at": [
+            218,
+            707
+          ],
+          "order": 20,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "at": [
+            246,
+            579
+          ],
+          "order": 30,
+          "scale": 1
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-left-533.png",
+          "sha256": "ec471d301114ba2dbf0657e9b139e2a36021b681e97bc6599cd2f31834398a23",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-left-363.png",
+          "sha256": "836b0f0f9f89b764995bd22b3ebd79fe30e6abed7920ca25a712731b4079036b",
+          "width": 363
+        }
+      ],
+      "background_outside_overlays_exact": true
+    },
+    {
+      "position": "centre",
+      "contact": [
+        570,
+        730
+      ],
+      "file": "WISP-V2-centre.png",
+      "sha256": "db787a5b0128fcd47737ac7f17f3115cfc979703852a4f0f42190cb11610af65",
+      "layers": [
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "at": [
+            503,
+            725
+          ],
+          "order": 10,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "at": [
+            503,
+            707
+          ],
+          "order": 20,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "at": [
+            531,
+            579
+          ],
+          "order": 30,
+          "scale": 1
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-centre-533.png",
+          "sha256": "35d0741411ac04716c1dd604ccd5151e77f8822f6bdd5d50ef3ed1a92d133830",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-centre-363.png",
+          "sha256": "05cd1331eeb4772e5bebd1b57f9ed646fa702dccab02b35ef1e06e745a505d61",
+          "width": 363
+        }
+      ],
+      "background_outside_overlays_exact": true
+    },
+    {
+      "position": "right",
+      "contact": [
+        855,
+        730
+      ],
+      "file": "WISP-V2-right.png",
+      "sha256": "dacb7dcbf81b0c56bbadf850136f8f85ee03722da99382d760cbb55dc8ba63ce",
+      "layers": [
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "at": [
+            788,
+            725
+          ],
+          "order": 10,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "at": [
+            788,
+            707
+          ],
+          "order": 20,
+          "scale": 1
+        },
+        {
+          "resource": "assets/art-prepared/wisp-three-position-v1/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "at": [
+            816,
+            579
+          ],
+          "order": 30,
+          "scale": 1
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-right-533.png",
+          "sha256": "f2ec73a63f2d5023c71251af4b33fe6773a0eb63035d39ca8dd0e13f5b67634e",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-right-363.png",
+          "sha256": "a85c8fd743a46610798816f39500d27d3c05bab36658805f964786d1ff760a2b",
+          "width": 363
+        }
+      ],
+      "background_outside_overlays_exact": true
+    }
+  ],
+  "old_handoff_unchanged_sha256": "31ab1548f2c3a35229ea872da09d82885e54abdd5c2e2b22ad0d2018816d1a69",
+  "preservation": "V2 source untouched, old package untouched; no generation, cropping, stretching or repainting",
+  "verification": "Pillow static RGBA composition and outside-overlay pixel equality; no new Godot/Android checks"
+}

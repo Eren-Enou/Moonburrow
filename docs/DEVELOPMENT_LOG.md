@@ -405,3 +405,7 @@ Started feat/keepers-atelier from c1f4128 after fetch/status inspection; preserv
 Central artwork commit: f8ead81c53847a69257751dbca07115148b15f51 on technical/wisp-three-position-v1 (remote hash confirmed). Frozen game-art package: 9dd4cbc255b06105f96aed813865cde06265c019 on art/wisp-three-position-v1. Both branches pushed; no merge performed.
 
 [Central package](https://github.com/Eren-Enou/moonburrow-art/tree/technical/wisp-three-position-v1/technical/wisp-three-position-v1) and [Claude handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/wisp-three-position-v1/technical/wisp-three-position-v1/preview/CLAUDE_HANDOFF.md). All 57 exported files were checked against staged Git blob hashes before publication. Existing approved/archive/reference sources and inventory were not modified. Actual app, GPU motion and Android acceptance remain outstanding.
+
+## Moonwater V2 review — December 17, 2026
+
+The developer explicitly selected approved Moonwater V2 for Where the Lanterns Go. Three new native portrait composites and six mobile previews are prepared on art/wisp-moonwater-v2-review. See [review](art-review/wisp-moonwater-v2-review/README.md). Source hash and background preservation checked; old package and Claude handoff unchanged. Await visual review before updating the integration handoff; no new app/Android evidence.
