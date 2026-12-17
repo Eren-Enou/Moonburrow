@@ -1,5 +1,21 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 17, evening — Playtest 51 on Moto G: the newer paintings everywhere
+
+**Build:** 51 (source `6fd8196`, SHA-256 `fb6ff672…b65affb8a`) over 50, a same-key update with the developer's yes. **51 is installed now.** Main save byte-equal and QA app unchanged at install. Same rehearsal copy as 50; its progress (Velvet at part 3) survived the update. Captures: `.tools/android-playtest/p51` (ignored). Automated taps and screenshots, not human acceptance.
+
+| Check, with real taps | Result |
+|---|---|
+| Home | **Pass.** The newer Button, Hex and Velvet sit among the other five. Velvet, a slim standing figure in the same square, reads a little smaller than the seated friends |
+| Journal cards, Grimoire | **Pass.** The newer paintings |
+| Hex: "Try something with the stone" | **Pass.** The study pose, no longer the old portrait |
+| Log | No script errors |
+| Memory, Grimoire | 269 MiB PSS |
+| Wander, company scenes, discovery, treat stories | Not opened on the phone; checked at phone size in `viewport_review.py` (Home, journal, profile, Grimoire) |
+| Rapid input, cancel, audio, the Atelier | **Not checked** |
+
+**Still the older style:** Morel, Wisp, Selene, Cinder and Nyx, so the Grimoire and Home mix the two. The app is stopped.
+
 ## December 17 — Playtest 50 on Moto G: the Phase II art in the tales
 
 **Build:** 50 (source `1f9545c`, SHA-256 `1f42e0e0…a892e94b17`) over 48, a same-key update with the developer's yes. **50 is installed now.** Main save byte-equal and QA app unchanged at install. The phone was re-paired over wireless debugging by the developer; the pairing code was entered by them. Captures: `.tools/android-playtest/p50` (ignored). Automated taps and screenshots by Claude, not human acceptance.

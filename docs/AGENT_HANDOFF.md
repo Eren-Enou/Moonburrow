@@ -1,6 +1,6 @@
 # Agent handoff — Moonburrow
 
-## Phase II art chosen and taken in; Playtest 50 on the Moto G — December 17, 2026 (latest)
+## Phase II art, the newer paintings everywhere; Playtest 51 on the Moto G — December 17, 2026 (latest)
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).
@@ -23,7 +23,9 @@
 - **Decided by the developer: the newer paintings everywhere.** Button, Hex and Velvet's catalogue picture is now their everyday pose, so Home, Wander, the journal, the Grimoire, profiles and the tales' openings and endings match the tales. Descriptions follow the new designs (docs/characters). Poses are imported at most 512 px tall (the familiar budget). The old `*-painted-v1.png` files are kept, unused. Morel, Wisp, Selene, Cinder and Nyx keep their older portraits. `tools/integrate_prepared_art.py` now keeps Godot's header when it changes a file's settings.
 - Not checked: rapid input, cancel, audio, the Atelier, the log.
 
-**Next:** Playtest 51 (needs a yes): the experiment-screen fix and the newer portraits everywhere; check Home, Wander and company scenes with them on the phone, then the unchecked items above.
+**Playtest 51** (`6fd8196`, the developer's yes) is installed: Home, the journal, the Grimoire and Hex's experiment screen checked on the phone, no script errors, 269 MiB (ANDROID_QA.md). Velvet reads a little small at Home.
+
+**Next:** on the phone, Wander, company scenes and discovery with the new portraits; rapid input, cancel, audio, the Atelier. Whether Morel, Wisp, Selene, Cinder and Nyx move to their newer masters too is the developer's call (approved masters exist in the central repository; Codex prepared Wisp, Selene, Cinder and Nyx in Phase II). Velvet's ivory waits on Codex.
 
 ## Prepared art in the game, and Morel's groundwork — December 15, 2026
 
