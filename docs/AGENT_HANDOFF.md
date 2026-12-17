@@ -1,6 +1,6 @@
 # Agent handoff — Moonburrow
 
-## Phase II art, the newer paintings everywhere; Playtest 51 on the Moto G — December 17, 2026 (latest)
+## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026 (latest)
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).
@@ -25,7 +25,7 @@
 
 **Playtest 51** (`6fd8196`, the developer's yes) is installed: Home, the journal, the Grimoire and Hex's experiment screen checked on the phone, no script errors, 269 MiB (ANDROID_QA.md). Velvet reads a little small at Home.
 
-**Next:** on the phone, Wander, company scenes and discovery with the new portraits; rapid input, cancel, audio, the Atelier. **Then all eight (the developer's yes, December 17):** Morel, Wisp, Selene, Cinder and Nyx now wear their newer approved paintings everywhere too (Phase II masters; MOREL-01 for Morel). Integrated with provenance (80 files), descriptions and character notes updated, renders checked at phone size; not yet on the phone (needs Playtest 52 and a yes). Velvet's ivory waits on Codex.
+**Next:** on the phone, Wander, company scenes and discovery with the new portraits; rapid input, cancel, audio, the Atelier. **Then all eight (the developer's yes, December 17):** Morel, Wisp, Selene, Cinder and Nyx now wear their newer approved paintings everywhere too (Phase II masters; MOREL-01 for Morel). Integrated with provenance (80 files), descriptions and character notes updated, **Playtest 52** (`6d5ac12`, the developer's yes) is installed: Home, the Grimoire and Nyx's page checked on the phone, no script errors, 243 MiB. Note: the suite's fingerprint hashes only the *names* of untracked files, so committing new game files makes `preflight stamped` say no; re-run the suite on the committed tree before building (never write the stamp by hand). Velvet's ivory waits on Codex.
 
 ## Prepared art in the game, and Morel's groundwork — December 15, 2026
 

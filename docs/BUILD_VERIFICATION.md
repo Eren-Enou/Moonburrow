@@ -45,8 +45,11 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-49.apk | 101,411,271 | ee3be9d49e20d5253b84e5af34c96637e9ef20aa671812e17933546fef6ea53b |
 | build/release-qa/moonburrow-0.3.0-playtest-50.apk | 104,529,213 | 1f42e0e0b17003903effcd2a3c6a1f2abaed9bf62e8639f43bb186a892e94b17 |
 | build/release-qa/moonburrow-0.3.0-playtest-51.apk | 103,882,045 | fb6ff672a8140c047a97423cfc16c75a07d45c3cd4ba64ecf684406b65affb8a |
+| build/release-qa/moonburrow-0.3.0-playtest-52.apk | 104,784,293 | 1db3c035c9091d9950f9184e14784497f00c92115a26efb0497fbf7ec7393698 |
 
-**Playtest 51** is from source `6fd8196`: 50, with Hex's experiment screen given its pose and Button, Hex and Velvet wearing their newer paintings everywhere (poses imported at most 512 px). Full suite passed on these files and preflight passed. Same certificate. Built with the developer's yes and **installed** on the Moto G on December 17 (ANDROID_QA.md). Trial artwork; never a release candidate.
+**Playtest 52** is from source `6d5ac12`: 51, with Morel, Wisp, Selene, Cinder and Nyx in their newer paintings too. Full suite passed on the committed tree (a second run: committing new files changes the suite's fingerprint) and preflight passed. Same certificate. Built with the developer's yes and **installed** on the Moto G on December 17 (ANDROID_QA.md). Trial artwork; never a release candidate.
+
+**Playtest 51** is from source `6fd8196`: 50, with Hex's experiment screen given its pose and Button, Hex and Velvet wearing their newer paintings everywhere (poses imported at most 512 px). Full suite passed on these files and preflight passed. Same certificate. Built with the developer's yes and installed on December 17; replaced by 52. Trial artwork; never a release candidate.
 
 **Playtest 50** is from source `1f9545c`: the Phase II art the developer chose (HEX-03 paw fur, HEX-17 notebook page, HEX-14A ribbon, Button's three poses), the notebook that fits its writing to the page, and Velvet's ornaments raised onto the bridge. Those pictures and the notebook script were confirmed inside the APK. Full suite passed on these files and preflight passed. Same certificate. Built with the developer's yes on December 17 and installed the same day; replaced by 51. Trial artwork; never a release candidate.
 

@@ -1,5 +1,20 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 17, late — Playtest 52 on Moto G: all eight in their newer paintings
+
+**Build:** 52 (source `6d5ac12`, SHA-256 `1db3c035…ec7393698`) over 51, a same-key update with the developer's yes. **52 is installed now.** Main save byte-equal and QA app unchanged at install. Same rehearsal copy. Captures: `.tools/android-playtest/p52` (ignored). Automated taps and screenshots, not human acceptance.
+
+| Check, with real taps | Result |
+|---|---|
+| Home | **Pass.** All eight in the newer style, one look. In this arrangement Velvet stands partly behind Cinder |
+| Grimoire, all eight tiles | **Pass** |
+| Nyx's page | **Pass.** New painting and description |
+| Log | No script errors |
+| Memory, Grimoire | 243 MiB PSS (51: 269 MiB) |
+| Wander, company scenes, discovery, treat stories; rapid input, cancel, audio, the Atelier | **Not checked** on the phone |
+
+The app is stopped.
+
 ## December 17, evening — Playtest 51 on Moto G: the newer paintings everywhere
 
 **Build:** 51 (source `6fd8196`, SHA-256 `fb6ff672…b65affb8a`) over 50, a same-key update with the developer's yes. **51 is installed now.** Main save byte-equal and QA app unchanged at install. Same rehearsal copy as 50; its progress (Velvet at part 3) survived the update. Captures: `.tools/android-playtest/p51` (ignored). Automated taps and screenshots, not human acceptance.
