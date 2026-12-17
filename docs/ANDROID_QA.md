@@ -41,7 +41,7 @@ The Keeper creator is the live (drawn) catalogue; the painted Atelier stays off,
 | Sit with Cinder, touch | **Pass.** "Adequate," says Cinder |
 | Sit with Velvet (Moon Altar Ruins) | **Pass.** Reads well on the stage, unlike at Home |
 | Audio, as the phone reports it (`dumpsys audio`, `media.audio_flinger`, read only) | The game holds one started media track on the speaker, 0 underruns, ~81 ms latency; media volume 11 of 15, not muted; in game music 20%, ambience 35%, effects 55% |
-| Audio, as heard | **Not checked:** nobody listened. Whether the music, ambience and chimes sound right needs a person |
+| Audio, as heard | **The developer listened on the phone and reported the sound is fine** (December 17). Their report, not an automated check |
 | Log; memory | No errors; 252 MiB PSS |
 | Treat stories ("Share a Dreamcap Tea") | Walked next (below) |
 
@@ -57,7 +57,7 @@ The app is stopped.
 | Craft (the cauldron) afterwards | Opens; "Share one with Button" still offered |
 | Log; memory | No errors; 252 MiB PSS |
 
-Not checked: audio by ear. The app is stopped.
+Audio by ear: the developer reported it fine (above). The app is stopped.
 
 ## December 17, evening — Playtest 51 on Moto G: the newer paintings everywhere
 
