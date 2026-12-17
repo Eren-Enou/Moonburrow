@@ -27,10 +27,11 @@ The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest sect
 
 - [x] **A.** Reconciled `feat/keepers-atelier`, `art/cohesion-preparation@b55636e`, `art/button-table-technical`, `art/keeper-pilot-v3@47359be` and the central art repository (`b4ef710`).
 - [x] **B.** Button, Hex and Velvet prepared art integrated (70 files, each traced; provisional). All 27 tables, all 72 masks and all 6 phenomena are drawn painted, with fallbacks. Hex's registration is as Codex proposed (1280×960, not stretched).
-- [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged. HEX-03 and HEX-17 are blocked, with documented fallbacks.
+- [x] **B.** Dec 17, from Codex's Phase II (developer's choice): HEX-03 paw fur, the HEX-17 text-safe notebook page (the notebook fits its writing to it), the softened HEX-14A ribbon, and Button's three poses. Velvet keeps its masks; ornaments raised onto the bridge. 75 files.
+- [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged.
 - [x] **C.** Morel's groundwork: `redesign` (current arrangement apart from the memory; preview, confirm, cancel), tested. Plan: docs/tales/MOREL_ARCHITECTURE.md.
 - [ ] **C.** Morel's tale itself: waits for the approved narrative.
-- [ ] **D.** Playtest 49 on the Moto G: **needs the developer's yes**, then polish.
+- [ ] **D.** Playtest 49 on the Moto G: the developer said yes (Dec 17); built, then rebuilt with Phase II. **Not installed: the phone is not reachable over ADB.** Then polish.
 - [x] **E.** Feasibility notes: docs/tales/FAMILIAR_FEASIBILITY.md. Nothing implemented.
 - [ ] **People:** nobody has played any of this. Nothing here is final or human-accepted.
 

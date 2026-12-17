@@ -142,7 +142,7 @@ func the_documents_words() -> void:
 	var fabrics: Array = scene.categories[0].colors.map(func(entry: Dictionary) -> String: return entry.id)
 	check(scene.canvas == [1280.0, 720.0] and scene.base == [{"art": "res://assets/tales/velvet_mask/worktable.png", "order": 0.0}], "The painted worktable, 1280 by 720")
 	check(scene.categories[0].options.all(func(option: Dictionary) -> bool: return option.layers.size() == 2 and option.layers[0] == {"art": "res://assets/tales/velvet_mask/shadow_%s.png" % option.id, "order": 10.0} and option.layers[1].at == [320.0, 240.0] and option.layers[1].order == 20 and option.layers[1].by_color.keys() == fabrics and not option.layers.any(func(layer: Dictionary) -> bool: return layer.has("tint"))), "Each shape: its contact shadow, then the mask painted in each of the six fabrics, at one place")
-	check(scene.categories[1].options.filter(func(option: Dictionary) -> bool: return not option.get("bare", false)).all(func(option: Dictionary) -> bool: return option.layers.size() == 2 and option.layers[0].order == 29 and option.layers[1].at == [560.0, 376.0] and option.layers[1].order == 30), "Each ornament: its own shadow, then the ornament on the one point every mask shares")
+	check(scene.categories[1].options.filter(func(option: Dictionary) -> bool: return not option.get("bare", false)).all(func(option: Dictionary) -> bool: return option.layers.size() == 2 and option.layers[0].order == 29 and option.layers[1].at == [560.0, 312.0] and option.layers[1].order == 30), "Each ornament: its own shadow, then the ornament on the one point every mask shares")
 	check(scene.categories[1].options.filter(func(option: Dictionary) -> bool: return option.get("bare", false)).map(func(option: Dictionary) -> String: return option.id) == ["none"], "No ornament draws nothing, on purpose")
 
 # What the new fields refuse, so a slip in writing them is caught before play.
@@ -226,7 +226,7 @@ func drawn(tales: MoonTales) -> Array:
 # What should be drawn, in order. `placed` adds where each placed piece sits.
 func expected(shape: String, fabric: String, ornament: String, placed: bool = true) -> Array:
 	var result := ["worktable.png|ffffff", "shadow_%s.png|ffffff" % shape, "mask_%s_%s.png|ffffff%s" % [shape, fabric, "@320,240" if placed else ""]]
-	if ornament != "none": result.append_array(["shadow_%s.png|ffffff" % {"pearl": "pearl", "amethyst": "amethyst", "rose": "rose_ornament"}[ornament], "ornament_%s.png|ffffff%s" % [ornament, "@560,376" if placed else ""]])
+	if ornament != "none": result.append_array(["shadow_%s.png|ffffff" % {"pearl": "pearl", "amethyst": "amethyst", "rose": "rose_ornament"}[ornament], "ornament_%s.png|ffffff%s" % [ornament, "@560,312" if placed else ""]])
 	return result
 
 func at_the_table() -> MoonTales:
@@ -255,7 +255,7 @@ func independent_and_accurate() -> void:
 		for ornament in ["pearl", "amethyst", "rose"]:
 			tales.arrange(ID, "silhouette", shape)
 			tales.arrange(ID, "ornament", ornament)
-			check(drawn(tales).back() == "ornament_%s.png|ffffff@560,376" % ornament and drawn(tales)[2] == "mask_%s_sage.png|ffffff@320,240" % shape, "%s on the %s mask" % [ornament, shape])
+			check(drawn(tales).back() == "ornament_%s.png|ffffff@560,312" % ornament and drawn(tales)[2] == "mask_%s_sage.png|ffffff@320,240" % shape, "%s on the %s mask" % [ornament, shape])
 
 # --- Velvet now and then --------------------------------------------------------------
 

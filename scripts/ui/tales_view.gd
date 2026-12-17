@@ -194,14 +194,15 @@ func open(id: String) -> void:
 				"experiment": experiment(id)
 				_: app.show_page("Journal")
 
-func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
+func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206, beat_pose: String = "") -> VBoxContainer:
 	var box: VBoxContainer = app.moment(app.dialog(item.name, footer, footer_action))
 	box.name = "TaleDialog"
 	if portrait_height <= 0.0: return box
 	var holder := CenterContainer.new()
 	box.add_child(holder)
-	# A part of the tale may show the familiar in a pose of its own.
-	var pose := str(domain.stage(str(item.get("id", ""))).get("pose", ""))
+	# A part of the tale may show the familiar in a pose of its own, and a
+	# beat may change it from there on (TALE_AUTHORING.md, "poses").
+	var pose := beat_pose if not beat_pose.is_empty() else str(domain.stage(str(item.get("id", ""))).get("pose", ""))
 	var portrait := MoonUI.image(pose if ResourceLoader.exists(pose) else familiar(item).portrait, Vector2(portrait_height * 0.92, portrait_height))
 	portrait.name = "TalePortrait"
 	portrait.set_meta("art", pose if ResourceLoader.exists(pose) else familiar(item).portrait)
@@ -380,6 +381,12 @@ func choose(item: Dictionary, current: Dictionary, reply: String = "") -> void:
 	for option in current.options:
 		add_button(box, str(option.text), pick.bind(item.id, str(option.id)), "TaleOption_%s_%s" % [item.id, option.id])
 
+# The pose a beat shows: the last one a beat up to here gave, if any.
+static func pose_at(beats: Array, index: int) -> String:
+	for back in range(mini(index, beats.size() - 1), -1, -1):
+		if beats[back].has("pose"): return str(beats[back].pose)
+	return ""
+
 # A conversation, one beat at a time: lines, and sometimes a question.
 # Every answer moves it on and is saved at once, so leaving mid-way loses
 # nothing; it picks up after the last answer given.
@@ -391,7 +398,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	if index >= beats.size():
 		# A conversation that ends on a question: the reply first, then on.
 		if not reply.is_empty():
-			var last := scene(item, "Not now")
+			var last := scene(item, "Not now", Callable(), 206, pose_at(beats, beats.size() - 1))
 			for line in reply:
 				var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 				answer.name = "TaleReply"
@@ -401,7 +408,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
-	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") else 206))
+	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") else 206), pose_at(beats, index))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
 	if beat.has("cue"): app.audio.play_cue(str(beat.cue))

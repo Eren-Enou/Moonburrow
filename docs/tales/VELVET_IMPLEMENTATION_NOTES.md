@@ -2,6 +2,8 @@
 
 The source is [VELVET_AN_OCCASION_OF_OUR_OWN.md](VELVET_AN_OCCASION_OF_OUR_OWN.md), kept exactly as the developer sent it on December 13, 2026. Its status is **narrative production candidate**: built as written, not approved as final. This page says where each part lives, what was decided while building it, and what still needs a person. Art: [VELVET_ART_SPEC.md](VELVET_ART_SPEC.md).
 
+> **December 17, 2026:** the ornaments were raised 64 px, to (560, 312), with their shadows, onto the bridge every mask shares (Codex measured it in Phase II; the earlier placement hung below it). The developer kept these masks rather than Phase II's rebuild.
+
 **State, December 13, 2026:** the whole adventure can be played, with placeholder pictures. Automated checks pass; **nobody has played it yet**, on a phone or otherwise. It is in no build: the next playtest build needs the developer's yes.
 
 ## Seeing it

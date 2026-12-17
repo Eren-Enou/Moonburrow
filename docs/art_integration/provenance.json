@@ -1,6 +1,10 @@
 {
   "about": "Written by tools/integrate_prepared_art.py from selection.json. One record per runtime file.",
   "art_commit": "b55636efcace349ba7e462592da216f72e209742",
+  "art_commits": [
+    "92383f42d58e0a714be6616aea7fd156bdaef628",
+    "b55636efcace349ba7e462592da216f72e209742"
+  ],
   "files": [
     {
       "runtime": "res://assets/tales/button_table/table_base.png",
@@ -941,7 +945,15 @@
     {
       "runtime": "res://assets/tales/velvet_mask/shadow_pearl.png",
       "asset_id": "VELVET-07A shadow",
-      "sha256": "fbd2cdf182d8553a66c1f0c69d6b82ad4b9632f33f19e7a6cce00e9a704281db",
+      "sha256": "b5628b23225e1afc15591cf1b5fbcb3cbda70632bd407a00325afb89392cd077",
+      "prepared_sha256": "fbd2cdf182d8553a66c1f0c69d6b82ad4b9632f33f19e7a6cce00e9a704281db",
+      "derived": {
+        "shift": [
+          0,
+          -64
+        ],
+        "why": "Raised 64 px with its ornament, onto the masks' bridge as Codex measured it in Phase II (640, 432 in their 1280x800 frame, 392 on the 1280x720 worktable). Every pixel is kept; only the picture's place in its frame moves."
+      },
       "derivative": {
         "branch": "art/cohesion-preparation",
         "commit": "b55636efcace349ba7e462592da216f72e209742",
@@ -967,7 +979,15 @@
     {
       "runtime": "res://assets/tales/velvet_mask/shadow_amethyst.png",
       "asset_id": "VELVET-07B shadow",
-      "sha256": "1a7af0b50f5a5d33fc8c681fe3d56b52f71ca11f297ba244e3272002dd85c3af",
+      "sha256": "2b523f51d0016fef42ae81b9422a1c2a7d73a50fdffdbf1ac970be88b1b8b4b9",
+      "prepared_sha256": "1a7af0b50f5a5d33fc8c681fe3d56b52f71ca11f297ba244e3272002dd85c3af",
+      "derived": {
+        "shift": [
+          0,
+          -64
+        ],
+        "why": "Raised 64 px with its ornament, onto the masks' bridge as Codex measured it in Phase II (640, 432 in their 1280x800 frame, 392 on the 1280x720 worktable). Every pixel is kept; only the picture's place in its frame moves."
+      },
       "derivative": {
         "branch": "art/cohesion-preparation",
         "commit": "b55636efcace349ba7e462592da216f72e209742",
@@ -993,7 +1013,15 @@
     {
       "runtime": "res://assets/tales/velvet_mask/shadow_rose_ornament.png",
       "asset_id": "VELVET-07C shadow",
-      "sha256": "c9c7f29ca6133b777120670c32b5f317af0ea4f6b604e7954ee2fd9354dcd38b",
+      "sha256": "f43ba36605954f896172216ca5c3b4e6d6c7db349c7a262a197608a23b708f40",
+      "prepared_sha256": "c9c7f29ca6133b777120670c32b5f317af0ea4f6b604e7954ee2fd9354dcd38b",
+      "derived": {
+        "shift": [
+          0,
+          -64
+        ],
+        "why": "Raised 64 px with its ornament, onto the masks' bridge as Codex measured it in Phase II (640, 432 in their 1280x800 frame, 392 on the 1280x720 worktable). Every pixel is kept; only the picture's place in its frame moves."
+      },
       "derivative": {
         "branch": "art/cohesion-preparation",
         "commit": "b55636efcace349ba7e462592da216f72e209742",
@@ -1485,32 +1513,6 @@
       "status": "integrated for development, provisional; not final release approval"
     },
     {
-      "runtime": "res://assets/tales/hex_workbench/echo_slender.png",
-      "asset_id": "HEX-14A",
-      "sha256": "07964af99270de102fca4f76ebe1bc0e9e3ddfb899bb3d9d3381bc7c83905ae9",
-      "derivative": {
-        "branch": "art/cohesion-preparation",
-        "commit": "b55636efcace349ba7e462592da216f72e209742",
-        "path": "assets/art-prepared/hex-velvet-v1/HEX-14A.png"
-      },
-      "approved_source": {
-        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
-        "central_commit": "b4ef710",
-        "path": "approved/Hex/HEX-14A__Moons_Echo_Slender_Ribbon.webp",
-        "sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
-        "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/phenomena/HEX-14/HEX-14A__Moons_Echo_Slender_Ribbon.webp"
-      },
-      "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
-      "import": {
-        "compress/mode": "0",
-        "mipmaps/generate": "true",
-        "process/fix_alpha_border": "false",
-        "process/premult_alpha": "false",
-        "process/size_limit": "0"
-      },
-      "status": "integrated for development, provisional; not final release approval"
-    },
-    {
       "runtime": "res://assets/tales/hex_workbench/echo_broad.png",
       "asset_id": "HEX-14B",
       "sha256": "c31493a6d414296f3ae183102d26091218783ab930a544804072d3b12739834c",
@@ -1813,6 +1815,162 @@
         "art_branch_path": "art-source/cohesion-2026-12-13/inbox/Hex/approved/character/HEX-02-V2__Excited_Discovery.webp"
       },
       "manifest": "docs/art-review/cohesion-2026-12-13/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/hex_studying.png",
+      "asset_id": "HEX-03",
+      "sha256": "ec596d548426f95dbb7c2844b9afd7cecd0301be44475ea4174a827aa46cdcf4",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/HEX-03-paw-fur-candidate-v2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-03__Quiet_Study.webp",
+        "sha256": "1370a59578f748b0d767e3545f6e611320a2110434ece0302aac1730841501d4",
+        "art_branch_path": "approved/Hex/HEX-03__Quiet_Study.webp"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/echo_slender.png",
+      "asset_id": "HEX-14A",
+      "sha256": "8c950121e8fbb7a3b84c51b5ac338edc364b06229014997bb5cfa08c5ff40bca",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/HEX-14A-edge-falloff-candidate-v2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-14A__Moons_Echo_Slender_Ribbon.webp",
+        "sha256": "dd75017dfcb6cffb9f5df5fd6b05edfb9dee74a425bbf2e0ba2ba3081833b8e3",
+        "art_branch_path": "approved/Hex/HEX-14A__Moons_Echo_Slender_Ribbon.webp"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/tales/hex_workbench/notebook_page.png",
+      "asset_id": "HEX-17-V2",
+      "sha256": "604f69ab329b832bf2ca596285dc5045b0daaedea47dfa5b8b943c44c7d202d9",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/HEX-17-text-safe-candidate-v2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Hex/HEX-17-V2__Experimental_Notebook.webp",
+        "sha256": "f345228ae27f24acb36929205df0facd32108166691f4aabbf962f0c39c9a1e2",
+        "art_branch_path": "approved/Hex/HEX-17-V2__Experimental_Notebook.webp"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "true",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/button_everyday.png",
+      "asset_id": "BUTTON-01",
+      "sha256": "35e417d18607cb074d3e225eeb7ea3367775e80016c4a7bc33b25d0e778abdd5",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-01.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Button/BUTTON-01.png",
+        "sha256": "fdbda9e845834f391ea8ff3d455e32fdd74907db6466e0a88a1b7f2dc6dc7ae0",
+        "art_branch_path": "approved/Button/BUTTON-01.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/button_welcoming.png",
+      "asset_id": "BUTTON-02-V2",
+      "sha256": "b803fb772ac6ee579b9c5600a104621bd3a2daf2fdeefd47dcc2ccc3cee145b8",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-02-V2.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Button/BUTTON-02-V2.png",
+        "sha256": "54379c991b1a69e67f342a72ed096c77697887723199b44dc2786c61463611eb",
+        "art_branch_path": "approved/Button/BUTTON-02-V2.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "0"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/button_tea.png",
+      "asset_id": "BUTTON-03",
+      "sha256": "9578513a271f5046c345fa88be7ad7205cc59209e27441c5c2fe63494f24a092",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/BUTTON-03.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/Button/BUTTON-03.png",
+        "sha256": "69b86d753860abf8164b720cb4e08e4293aaf050a91a95ac724063d112729973",
+        "art_branch_path": "approved/Button/BUTTON-03.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
       "import": {
         "compress/mode": "0",
         "mipmaps/generate": "false",

@@ -2,6 +2,8 @@
 
 > **December 15, 2026:** the prepared art (HEX-01, 02-V2, 05–16) is in the game. HEX-03 and HEX-17 are not, because they are blocked. See [docs/art_integration](../art_integration/README.md). Codex's registration (a 1280×960 bench) replaced the 1280×1024 frame described below.
 
+> **December 17, 2026:** from Codex's Phase II, chosen by the developer: HEX-03 with fur over the hind pads (Hex's pose for "Investigate the unusual stone"), HEX-17-V2 reflowed so its decoration stays out of the writing (the notebook page, 1280×1600), and HEX-14A with a softened edge. The placeholder page is gone. Provisional, not final; see docs/art_integration.
+
 For whoever paints *A Most Remarkable Accident*. The story and the direction are approved ([the document](HEX_A_MOST_REMARKABLE_ACCIDENT.md), "Artistic direction"); every picture still needs its own approval. Everything in the game now is a temporary shape, made to be replaced file by file, in any order.
 
 **Paint eight files.** The six phenomena, all light that moves and all writing are drawn by the game.

@@ -56,7 +56,8 @@
                 "“I've already crossed off most of it.”"
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/button_welcoming.png"
         },
         {
           "id": "treat",
@@ -96,7 +97,8 @@
               "word": "Midnight Macaron",
               "reply": "“Then we'll need the little plates. It would be a shame to put something so pretty on an ordinary saucer.”"
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/button_everyday.png"
         },
         {
           "id": "on_the_table",
@@ -116,7 +118,8 @@
             "“There we are. Something lovely to eat, and someone lovely to share it with.”",
             "Button carefully sets the treat aside.",
             "“Now comes my favorite part.”"
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/button_everyday.png"
         },
         {
           "id": "the_table",
@@ -136,7 +139,8 @@
             "“You know, I wouldn't have thought to put everything together quite like that.”",
             "“I'm glad I asked you.”",
             "Button reaches for a napkin, hesitates, and leaves it exactly where it is."
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/button_everyday.png"
         },
         {
           "id": "moment",
@@ -152,6 +156,7 @@
               ]
             },
             {
+              "pose": "res://assets/familiars/poses/button_tea.png",
               "lines": [
                 "“Oh. Yes. Sitting down.”",
                 "Button climbs onto the cushion."
@@ -196,7 +201,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "pose": "res://assets/familiars/poses/button_everyday.png"
         }
       ],
       "ending": [
@@ -507,7 +513,7 @@
               ]
             }
           ],
-          "pose": "res://assets/familiars/poses/hex_everyday.png"
+          "pose": "res://assets/familiars/poses/hex_studying.png"
         },
         {
           "id": "the_experiment",
@@ -1997,7 +2003,7 @@
                   "art": "res://assets/tales/velvet_mask/ornament_pearl.png",
                   "at": [
                     560,
-                    376
+                    312
                   ],
                   "order": 30
                 }
@@ -2017,7 +2023,7 @@
                   "art": "res://assets/tales/velvet_mask/ornament_amethyst.png",
                   "at": [
                     560,
-                    376
+                    312
                   ],
                   "order": 30
                 }
@@ -2036,7 +2042,7 @@
                   "art": "res://assets/tales/velvet_mask/ornament_rose.png",
                   "at": [
                     560,
-                    376
+                    312
                   ],
                   "order": 30
                 }
@@ -2229,7 +2235,7 @@
           288,
           336
         ],
-        "page": "res://assets/tales/placeholder/hex_workbench/notebook_page.svg",
+        "page": "res://assets/tales/hex_workbench/notebook_page.png",
         "mouths": {
           "moonwater": [
             144,

@@ -2,6 +2,8 @@
 
 > **December 15, 2026:** the prepared paintings are in. The bench is 1280×960, with the stone at (675, 650) and the specimens at (405, 582) and (930, 546). The six phenomena move their paintings, with the drawn shapes as fallback (`bench.painted`, `bench.mouths`, `bench.canvas`; TALE_AUTHORING.md). Hex's poses are shown in the conversations. HEX-03 and the notebook page (HEX-17) are still blocked, so the placeholder page stays. Where every file came from: [docs/art_integration](../art_integration/README.md). Provisional, not final.
 
+> **December 17, 2026:** HEX-03 (paw fur), HEX-17-V2 (text-safe page) and the softened HEX-14A are in, from Codex's Phase II. The notebook page (`scripts/ui/notebook_page.gd`) now fits its writing to the painted page's clear parchment: first a smaller picture, then, only if needed, smaller writing (never below about 9 px). Checked for a 40-letter name and a Cyrillic one at 300–500 px wide (tests/painted_scenes_test.gd).
+
 The authority is [HEX_A_MOST_REMARKABLE_ACCIDENT.md](HEX_A_MOST_REMARKABLE_ACCIDENT.md), kept exactly as the developer sent it. This page says where each part of it lives, what was decided while building it, and what still needs a person. Art: [HEX_ART_SPEC.md](HEX_ART_SPEC.md).
 
 **State, December 11, 2026:** the whole adventure can be played, with temporary pictures. Automated checks pass; **nobody has played it yet**, on a phone or otherwise.

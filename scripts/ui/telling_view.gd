@@ -31,10 +31,10 @@ func begin_telling() -> void:
 	add_button(box, str(item.accept), open.bind(told), "TellingBegin_" + told)
 
 # Leaving keeps the place until the game is closed.
-func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206) -> VBoxContainer:
+func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206, beat_pose: String = "") -> VBoxContainer:
 	if footer == "Not now": footer = "Leave it there"
 	var leave := footer_action if footer_action.is_valid() else back
-	var box := super(item, footer, leave, portrait_height)
+	var box := super(item, footer, leave, portrait_height, beat_pose)
 	app.overlay.set_meta("back", leave)
 	return box
 

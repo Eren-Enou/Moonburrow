@@ -46,7 +46,7 @@ SECRETS = (".p12", ".pfx", ".jks", ".keystore", ".dpapi", ".key", ".pem")
 PICTURE_RULES = {"importer": '"texture"', "type": '"CompressedTexture2D"', "compress/mode": "0", "mipmaps/generate": "false",
                  "process/premult_alpha": "false", "process/normal_map_invert_y": "false", "process/hdr_as_srgb": "false"}
 # Except pictures drawn at several sizes, some much smaller than painted.
-SMOOTHED = ("assets/tales/hex_workbench/", "assets/tales/placeholder/hex_workbench/")
+SMOOTHED = ("assets/tales/hex_workbench/",)
 # The provisional painted Atelier, and what is not painted yet.
 PAINTED = "content/keeper_portraits_painted.json"
 WAITING = sorted(FALLBACKS)

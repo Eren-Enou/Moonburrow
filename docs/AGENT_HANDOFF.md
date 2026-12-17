@@ -1,6 +1,24 @@
 # Agent handoff — Moonburrow
 
-## Prepared art in the game, and Morel's groundwork — December 15, 2026 (latest)
+## Phase II art chosen and taken in; Playtest 49 waits for the phone — December 17, 2026 (latest)
+
+**Done:**
+- **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).
+- **Phase II art.** Codex published Phase II (`art/technical-preparation-phase-ii@92383f4`; central repository branch `technical/codex-phase-ii`). The developer chose, and the game now has:
+  - HEX-03 with fur over the pads (`hex_studying.png`, in "Investigate the unusual stone");
+  - the HEX-17 text-safe page (`hex_workbench/notebook_page.png`; the placeholder is gone);
+  - the softened HEX-14A ribbon;
+  - Button's three poses (welcoming, standing, seated with tea).
+- **Velvet.** It keeps its masks; the developer did not choose the Phase II rebuild. The ornaments and their shadows were raised 64 px onto the measured bridge, at (560, 312).
+- **Code.**
+  - The notebook fits its writing inside the painted page's clear parchment: first the picture shrinks, then the writing. It is tested with a 40-letter name and a Cyrillic one at 300–500 px.
+  - A conversation beat may carry its own `pose`: Button sits at "Oh. Yes. Sitting down.".
+  - `tools/integrate_prepared_art.py` now takes a second art commit, the game's import rule (`imports`) and a recorded shift (`derived`).
+- **Not taken:** Velvet's Phase II rebuild, and the Wisp, Selene, Cinder, Nyx and Morel art (their tales are not built).
+
+**Phone:** Playtest 48 is still installed. **The developer said yes to Playtest 49.** It was built, then rebuilt with the Phase II art. It is not installed: the Moto G is not visible to ADB (no USB, and no wireless-debugging transport). Ask the developer to reconnect it; pairing is theirs. Then run `tools/android_playtest.py --output .tools/android-playtest/p49 install build/release-qa/moonburrow-0.3.0-playtest-49.apk` and walk through it (the Next list below).
+
+## Prepared art in the game, and Morel's groundwork — December 15, 2026
 
 The developer's **Application Integration and Familiar Experience Milestone** (delivery December 25, feature freeze December 20) is being worked through in order: A reconcile, B Button/Hex/Velvet/Atelier, C Morel, D playtest and polish, E the other familiars.
 

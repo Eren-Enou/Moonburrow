@@ -204,7 +204,9 @@ static func pictures(item: Dictionary) -> Array:
 		scenes.append(stage.get("scene", ""))
 		for beat in stage.get("beats", []): take.call(str(beat.get("picture", "")))
 		if stage.type == "experiment": for path in MoonExperiments.pictures(MoonExperiments.def(str(stage.experiment))): take.call(path)
-	for stage in item.stages: take.call(str(stage.get("pose", "")))
+	for stage in item.stages:
+		take.call(str(stage.get("pose", "")))
+		for beat in stage.get("beats", []): take.call(str(beat.get("pose", "")))
 	# A layer is one file, or one for each colour (`by_color`).
 	var layer_files := func(layer: Dictionary) -> void:
 		if layer.has("by_color"):

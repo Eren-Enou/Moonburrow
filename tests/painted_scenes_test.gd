@@ -2,7 +2,9 @@ extends SceneTree
 
 # The prepared art taken into the game on December 15 (docs/art_integration):
 # Button's painted table, Velvet's worktable and masks, Hex's bench and its
-# six phenomena. What it checks: every file is the one the art branch made,
+# six phenomena; and on December 17, from Codex's Phase II, the developer's
+# choice: Hex's paw-fur pose, notebook page and softened ribbon, and Button's
+# three poses. What it checks: every file is the one the art branch made,
 # every arrangement draws only painted files (or, if it holds a retired
 # choice, only the older ones), the sizes are those the art was prepared at,
 # a missing picture is left out rather than standing in for the rest, and the
@@ -51,7 +53,7 @@ func size_of(path: String) -> Vector2i:
 
 func provenance() -> void:
 	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/art_integration/provenance.json"))
-	check(record.files.size() == 70, "Seventy files taken in: " + str(record.files.size()))
+	check(record.files.size() == 75, "Seventy-five files taken in: " + str(record.files.size()))
 	for entry in record.files:
 		var path := str(entry.runtime)
 		check(FileAccess.get_sha256(path) == entry.sha256, "%s is the file the art branch made" % path.get_file())
@@ -59,11 +61,32 @@ func provenance() -> void:
 		check(str(entry.import.get("process/fix_alpha_border", "")) == "false" and str(entry.import.get("process/premult_alpha", "")) == "false", "%s imported as prepared: straight alpha, no border processing" % path.get_file())
 		check(ResourceLoader.exists(path), "%s imports" % path.get_file())
 	var excluded: Array = record.files.map(func(entry: Dictionary) -> String: return str(entry.asset_id))
-	check("HEX-03" not in excluded and "HEX-17-V2" not in excluded, "The two blocked Hex pictures are not taken in")
+	# The two that were blocked come only from Phase II, as corrected.
+	for id in ["HEX-03", "HEX-17-V2", "HEX-14A", "BUTTON-01", "BUTTON-02-V2", "BUTTON-03"]:
+		var from: Array = record.files.filter(func(entry: Dictionary) -> bool: return entry.asset_id == id)
+		check(from.size() == 1 and str(from[0].derivative.branch) == "art/technical-preparation-phase-ii" and str(from[0].derivative.commit).begins_with("92383f4"), "%s is the Phase II file" % id)
+	check(record.files.filter(func(entry: Dictionary) -> bool: return entry.asset_id == "HEX-03")[0].derivative.path.contains("paw-fur"), "Hex's quiet study is the paw-fur correction")
+	# The ornament shadows were moved with their ornaments; nothing else was changed.
+	var moved: Array = record.files.filter(func(entry: Dictionary) -> bool: return entry.has("derived"))
+	check(moved.map(func(entry: Dictionary) -> String: return str(entry.runtime).get_file()) == ["shadow_pearl.png", "shadow_amethyst.png", "shadow_rose_ornament.png"], "Only the three ornament shadows are derived: " + str(moved.map(func(entry: Dictionary) -> String: return str(entry.runtime).get_file())))
+	for entry in moved: check(entry.derived.shift == [0.0, -64.0] and entry.prepared_sha256 != entry.sha256, "%s: raised 64 px, its prepared file recorded" % str(entry.runtime).get_file())
+	# Pictures are imported by the game's rule: smoothed only on Hex's bench.
+	for entry in record.files:
+		check(str(entry.import["mipmaps/generate"]) == ("true" if str(entry.runtime).contains("/hex_workbench/") else "false"), "%s: mipmaps only on the bench" % str(entry.runtime).get_file())
 
 # --- Button -------------------------------------------------------------------------
 
 func button_table() -> void:
+	# Button's poses (Phase II), in the conversations; the narrative is as it was.
+	var poses := {"invitation": "button_welcoming.png", "treat": "button_everyday.png", "on_the_table": "button_everyday.png", "the_table": "button_everyday.png", "moment": "button_everyday.png"}
+	var tale: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "button_table")[0]
+	for stage in tale.stages:
+		check(str(stage.get("pose", "")).get_file() == poses.get(stage.id, "") and size_of(stage.pose) == Vector2i(512, 640), "Button's %s shows %s, 512 by 640" % [stage.id, poses.get(stage.id, "")])
+	# Button stands until "Oh. Yes. Sitting down.", then is seated with tea, to the end.
+	var moment: Array = tale.stages.filter(func(stage: Dictionary) -> bool: return stage.id == "moment")[0].beats
+	check(MoonTalesView.pose_at(moment, 0) == "" and str(MoonTalesView.pose_at(moment, 1)).ends_with("button_tea.png") and str(MoonTalesView.pose_at(moment, moment.size() - 1)).ends_with("button_tea.png") and str(moment[1].lines[0]).begins_with("“Oh. Yes. Sitting down."), "Button sits down when the words say so")
+	var hex: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "hex_spell")[0]
+	check(str(hex.stages.filter(func(stage: Dictionary) -> bool: return stage.id == "curious_things")[0].pose).ends_with("hex_studying.png"), "Hex studies the stone in the quiet-study pose")
 	var scene := MoonTales.scene_def(BUTTON)
 	check(size_of(scene.base[0].art) == Vector2i(1280, 800), "Button's table is 1280 by 800")
 	var tales := fresh()
@@ -118,7 +141,12 @@ func hex_bench() -> void:
 	check(size_of(bench.art) == Vector2i(1280, 960) and bench.canvas == [1280.0, 960.0], "The painted bench, four by three, not stretched")
 	check(size_of(bench.stone) == Vector2i(320, 240), "The stone on its cushion")
 	for thing in experiment.specimens: check(size_of(thing.art) == Vector2i(288, 336), "%s is 288 by 336" % thing.id)
-	check(bench.page.contains("/placeholder/"), "The notebook page is still the placeholder (HEX-17 waits for a page that fits the writing)")
+	# The painted page: the shape the notebook expects, its writing area
+	# where Codex measured it (165, 104, 1008, 1346 on 1280 by 1600).
+	check(bench.page == "res://assets/tales/hex_workbench/notebook_page.png" and size_of(bench.page) == Vector2i(1280, 1600), "The notebook page is the painted one, 1280 by 1600")
+	var scale := 1280.0 / MoonNotebookPage.PAPER.x
+	check(is_equal_approx(1600.0 / 1280.0, MoonNotebookPage.PAPER.y / MoonNotebookPage.PAPER.x), "The same shape as the page the notebook lays out")
+	check(Rect2(MoonNotebookPage.SAFE.position * scale, MoonNotebookPage.SAFE.size * scale).grow(1).encloses(Rect2(165, 104, 1008, 1346).grow(-1)) and Rect2(165, 104, 1008, 1346).grow(1).encloses(Rect2(MoonNotebookPage.SAFE.position * scale, MoonNotebookPage.SAFE.size * scale)), "And the writing keeps to the painted page's clear parchment")
 	for found in experiment.phenomena:
 		var picture := MoonWorkbenchPicture.new(experiment, true, 300)
 		root.add_child(picture)
@@ -211,7 +239,7 @@ func on_screen() -> void:
 	var mask: Control = images.filter(func(image: Node) -> bool: return str(image.get_meta("art")).ends_with("mask_rose_ivory.png"))[0]
 	var ornament: Control = images.filter(func(image: Node) -> bool: return str(image.get_meta("art")).ends_with("ornament_amethyst.png"))[0]
 	check(mask.get_rect().position.distance_to(Vector2(160, 120)) < 1.5 and mask.get_rect().size.distance_to(Vector2(320, 160)) < 1.5, "At half size the mask is at (160, 120), 320 by 160: " + str(mask.get_rect()))
-	check(ornament.get_rect().position.distance_to(Vector2(280, 188)) < 1.5, "And the ornament on the bridge: " + str(ornament.get_rect()))
+	check(ornament.get_rect().position.distance_to(Vector2(280, 156)) < 1.5, "And the ornament on the bridge: " + str(ornament.get_rect()))
 	holder.queue_free()
 	# A missing layer is left out, never drawn as a stand-in over the rest.
 	var scene := MoonTales.scene_def(VELVET)
@@ -222,6 +250,31 @@ func on_screen() -> void:
 	check(shown == ["worktable.png", "shadow_rose.png", "mask_rose_ivory.png", "shadow_amethyst.png"], "A lost ornament is left out, the rest drawn: " + str(shown))
 	scene.categories[1].options[1].layers[1].art = kept
 	without.free()
+	# The writing stays on the painted page's clear parchment, clear of its
+	# decorated border, with the longest name a player can give, in another
+	# alphabet too, at every width a phone gives the notebook.
+	var experiment := MoonExperiments.def("singing_stone")
+	var longest := "W".repeat(MoonExperiments.MAX_NAME)
+	for name in [longest, "Очень длинное название чуда"]:
+		for width in [300.0, 360.0, 440.0, 500.0]:
+			var page := MoonNotebookPage.new(experiment, {"phenomenon": "hearthbloom", "beside": ["flame", "moss"], "method": "whisper", "name": name}, true)
+			var box := VBoxContainer.new()
+			box.size = Vector2(width, 10)
+			root.add_child(box)
+			box.add_child(page)
+			for frame in 4: await process_frame
+			var k := minf(page.size.x / MoonNotebookPage.PAPER.x, page.size.y / MoonNotebookPage.PAPER.y)
+			var paper := Rect2((page.size - MoonNotebookPage.PAPER * k) * 0.5, MoonNotebookPage.PAPER * k)
+			var safe := Rect2(paper.position + MoonNotebookPage.SAFE.position * k, MoonNotebookPage.SAFE.size * k).grow(1)
+			# Where each line really is on screen, its scale included.
+			var drawn := func(line: Control) -> Rect2: return Rect2(line.get_global_transform().origin - page.get_global_position(), line.size * line.get_global_transform().get_scale())
+			var outside: Array = page.writing.get_children().filter(func(line: Control) -> bool: return not safe.encloses(drawn.call(line)))
+			check(outside.is_empty(), "%s at %d wide: every line on the clear parchment %s (outside: %s)" % [name.left(12), width, safe, outside.map(func(line: Control) -> String: return "%s %s" % [line.name, drawn.call(line)])])
+			# Written as large as it can be: not shrunk where it already fits.
+			if name != longest and width >= 500: check(page.writing.scale.x > 0.99, "%s at %d wide is written at full size: %s" % [name.left(12), width, page.writing.scale])
+			var smallest: float = page.writing.scale.x * 16 * 1.2
+			check(smallest >= 9.0, "%s at %d wide: the smallest writing is still %.1f px" % [name.left(12), width, smallest])
+			box.free()
 	app.audio.stop_all()
 	app.queue_free()
 	await create_timer(0.3).timeout

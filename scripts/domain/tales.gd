@@ -1163,6 +1163,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					if beats.is_empty(): errors.append(where + ": a conversation needs beats")
 					for beat in beats:
 						if beat.has("picture"): errors.append_array(check_picture(beat.picture, where))
+						if beat.has("pose") and (not beat.pose is String or not ResourceLoader.exists(beat.pose)): errors.append(where + ": a beat's pose is a picture of the familiar that exists")
 						errors.append_array(check_shown(item, beat, where))
 						if beat.has("if"): errors.append_array(check_test(item, beat["if"], where, cat))
 						errors.append_array(check_lines(item, beat.get("lines", []), where, cat))
