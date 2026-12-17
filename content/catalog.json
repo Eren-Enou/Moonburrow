@@ -271,12 +271,12 @@
       "unlock": 1,
       "reward": 15,
       "personality": "Curious scavenger with questionable mushroom knowledge.",
-      "description": "Moss curls between the ears of this woodland forager.",
+      "description": "A woodland forager in a leaf-stitched cloak, with a satchel for whatever turns up.",
       "dialogue": [
         "This mushroom is definitely a hat. Probably."
       ],
-      "art": "res://assets/familiars/morel-painted-v1.png",
-      "portrait": "res://assets/familiars/morel-painted-v1.png",
+      "art": "res://assets/familiars/poses/morel_everyday.png",
+      "portrait": "res://assets/familiars/poses/morel_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -331,8 +331,8 @@
       "dialogue": [
         "Oh. Was that a wall? How thoughtful of it to move."
       ],
-      "art": "res://assets/familiars/wisp-painted-v1.png",
-      "portrait": "res://assets/familiars/wisp-painted-v1.png",
+      "art": "res://assets/familiars/poses/wisp_everyday.png",
+      "portrait": "res://assets/familiars/poses/wisp_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -359,8 +359,8 @@
       "dialogue": [
         "The moon came to see me again. Do invite it in."
       ],
-      "art": "res://assets/familiars/selene-painted-v1.png",
-      "portrait": "res://assets/familiars/selene-painted-v1.png",
+      "art": "res://assets/familiars/poses/selene_everyday.png",
+      "portrait": "res://assets/familiars/poses/selene_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -387,8 +387,8 @@
       "dialogue": [
         "Five more minutes. And perhaps another blanket."
       ],
-      "art": "res://assets/familiars/cinder-painted-v1.png",
-      "portrait": "res://assets/familiars/cinder-painted-v1.png",
+      "art": "res://assets/familiars/poses/cinder_everyday.png",
+      "portrait": "res://assets/familiars/poses/cinder_everyday.png",
       "animation": {
         "bounce": 8
       },
@@ -439,12 +439,12 @@
       "unlock": 7,
       "reward": 100,
       "personality": "Elusive, mysterious, secretly affectionate.",
-      "description": "An ink-dark rabbit with immense ears and a crescent at the brow.",
+      "description": "An ink-dark rabbit with immense ears, stars at the brow and a crescent at the collar.",
       "dialogue": [
         "You kept a light on. I noticed."
       ],
-      "art": "res://assets/familiars/nyx-painted-v1.png",
-      "portrait": "res://assets/familiars/nyx-painted-v1.png",
+      "art": "res://assets/familiars/poses/nyx_everyday.png",
+      "portrait": "res://assets/familiars/poses/nyx_everyday.png",
       "animation": {
         "bounce": 8
       },

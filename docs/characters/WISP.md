@@ -45,6 +45,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval pending. Pale blue-lilac rabbit with long trailing ear tips, a crescent and a star on the brow, a parted, wondering look; a cream ribbon with a small lit candle hanging from it.
+- **[approved]** **December 17, 2026: the developer chose the newer approved paintings for all eight familiars, everywhere.** The design is now the master `approved/masters/WISP-00_h5.png`: a lilac-blue rabbit with long wavy ears, a star on the brow, a quilted lilac coat with crescent buttons and a cream bow. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles) is `assets/familiars/poses/wisp_everyday.png`, prepared by Codex in Phase II (docs/art_integration). The older `wisp-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/wisp-painted-v1.png`. At Home Wisp breathes slowly and fades a little.
 
 ## Approved shared memories

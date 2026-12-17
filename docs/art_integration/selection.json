@@ -19,8 +19,8 @@
     "HEX-17-V2 (single-page crop)": "Superseded on December 17 by Codex's text-safe reflow (Phase II), chosen by the developer.",
     "VELVET Phase II rebuild (VELVET-04/05/06/07 v2)": "Not chosen (developer, December 17): the game keeps the earlier prepared masks. Only the measured bridge was used, to raise the ornaments (see derived).",
     "VELVET-06A/B/C (unprojected)": "Technical sources only; the projected colour variants are used instead.",
-    "WISP, SELENE, CINDER, NYX, MOREL (Phase II)": "Prepared, but their tales are not built (docs/tales/FAMILIAR_FEASIBILITY.md, MOREL_ARCHITECTURE.md).",
-    "blush_soft_b3h": "Atelier correction: carried with the Atelier, not activated until the full painted catalogue is assembled."
+    "blush_soft_b3h": "Atelier correction: carried with the Atelier, not activated until the full painted catalogue is assembled.",
+    "WISP, SELENE, CINDER, NYX, MOREL scene and pose art (Phase II)": "Prepared, but their tales are not built (docs/tales/FAMILIAR_FEASIBILITY.md, MOREL_ARCHITECTURE.md). Only each one's catalogue picture is used (December 17)."
   },
   "groups": [
     {
@@ -391,7 +391,7 @@
       "manifest": "phase_ii",
       "art_branch": "art/technical-preparation-phase-ii",
       "art_commit": "92383f4",
-      "chosen": "By the developer on December 17, 2026, from Codex's Phase II review: all three Hex candidates and Button's three poses. Velvet's Phase II rebuild was not chosen.",
+      "chosen": "By the developer on December 17, 2026, from Codex's Phase II review: all three Hex candidates and Button's three poses. Velvet's Phase II rebuild was not chosen. Later that day the developer chose the newer paintings for all eight familiars everywhere: the five others' catalogue pictures (Wisp, Selene, Cinder and Nyx from their prepared masters; Morel from MOREL-01, the prepared painting nearest its master, which Phase II did not prepare).",
       "files": [
         [
           "HEX-03",
@@ -422,6 +422,31 @@
           "BUTTON-03",
           "assets/art-prepared/familiar-phase-ii-v1/BUTTON-03.png",
           "assets/familiars/poses/button_tea.png"
+        ],
+        [
+          "MOREL-01-v1",
+          "assets/art-prepared/familiar-phase-ii-v1/MOREL-01-v1.png",
+          "assets/familiars/poses/morel_everyday.png"
+        ],
+        [
+          "WISP-00-H5",
+          "assets/art-prepared/familiar-phase-ii-v1/WISP-00-H5.png",
+          "assets/familiars/poses/wisp_everyday.png"
+        ],
+        [
+          "SELENE-00-H4",
+          "assets/art-prepared/familiar-phase-ii-v1/SELENE-00-H4.png",
+          "assets/familiars/poses/selene_everyday.png"
+        ],
+        [
+          "CINDER-00-H3",
+          "assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png",
+          "assets/familiars/poses/cinder_everyday.png"
+        ],
+        [
+          "NYX-00-H5",
+          "assets/art-prepared/familiar-phase-ii-v1/NYX-00-H5.png",
+          "assets/familiars/poses/nyx_everyday.png"
         ]
       ]
     }

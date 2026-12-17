@@ -45,6 +45,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval pending. Fawn-spotted brown rabbit, very large upright ears, open smile, a spotted rose mushroom cap with a moss wreath, a moss collar with a ribbon and two small mushrooms.
+- **[approved]** **December 17, 2026: the developer chose the newer approved paintings for all eight familiars, everywhere.** The design is now MOREL-01_v1 (`approved/morel/`), the prepared painting nearest the master `approved/masters/MOREL-00_v2.png`: a brown-and-cream rabbit with a leaf sprig behind one ear, an olive cloak stitched with leaves, a waistcoat and a leather satchel; no mushroom cap. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles) is `assets/familiars/poses/morel_everyday.png`, prepared by Codex in Phase II (docs/art_integration). The older `morel-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/morel-painted-v1.png`.
 
 ## Approved shared memories

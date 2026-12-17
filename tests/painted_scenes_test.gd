@@ -53,7 +53,11 @@ func size_of(path: String) -> Vector2i:
 
 func provenance() -> void:
 	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/art_integration/provenance.json"))
-	check(record.files.size() == 75, "Seventy-five files taken in: " + str(record.files.size()))
+	check(record.files.size() == 80, "Eighty files taken in: " + str(record.files.size()))
+	# All eight familiars' catalogue pictures; five of them from Phase II masters.
+	for id in ["MOREL-01-v1", "WISP-00-H5", "SELENE-00-H4", "CINDER-00-H3", "NYX-00-H5"]:
+		var from: Array = record.files.filter(func(entry: Dictionary) -> bool: return entry.asset_id == id)
+		check(from.size() == 1 and str(from[0].derivative.commit).begins_with("92383f4") and str(from[0].runtime).ends_with("_everyday.png"), "%s is a familiar's Phase II picture" % id)
 	for entry in record.files:
 		var path := str(entry.runtime)
 		check(FileAccess.get_sha256(path) == entry.sha256, "%s is the file the art branch made" % path.get_file())
@@ -95,7 +99,7 @@ func button_table() -> void:
 	# December 17: the developer chose the newer paintings everywhere, so the
 	# catalogue's picture is the everyday pose (Home, journal, Grimoire, profiles).
 	var catalog := MoonCatalog.new()
-	for id in ["button", "hex", "velvet"]:
+	for id in ["button", "morel", "hex", "wisp", "selene", "cinder", "velvet", "nyx"]:
 		var entry: Dictionary = catalog.find_entry("familiars", id)
 		var everyday := "res://assets/familiars/poses/%s_everyday.png" % id
 		check(entry.art == everyday and entry.portrait == everyday and ResourceLoader.exists(everyday), "%s is the newer painting everywhere" % id)

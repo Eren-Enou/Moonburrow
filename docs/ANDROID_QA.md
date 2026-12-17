@@ -14,7 +14,7 @@
 | Wander, company scenes, discovery, treat stories | Not opened on the phone; checked at phone size in `viewport_review.py` (Home, journal, profile, Grimoire) |
 | Rapid input, cancel, audio, the Atelier | **Not checked** |
 
-**Still the older style:** Morel, Wisp, Selene, Cinder and Nyx, so the Grimoire and Home mix the two. The app is stopped.
+**Still the older style in 51:** Morel, Wisp, Selene, Cinder and Nyx. The developer then chose the newer paintings for them too (after 51; not yet on the phone). The app is stopped.
 
 ## December 17 — Playtest 50 on Moto G: the Phase II art in the tales
 

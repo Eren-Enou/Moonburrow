@@ -1979,6 +1979,136 @@
         "process/size_limit": "512"
       },
       "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/morel_everyday.png",
+      "asset_id": "MOREL-01-v1",
+      "sha256": "0b6971b8b4000ee697fd0d511e8ff7084577c32396d586aaf420eb372b44548c",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/MOREL-01-v1.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/morel/MOREL-01_v1.png",
+        "sha256": "c5e1f4366c1e8a71f5acb98a6356813910c5f3035a9061124691229edefa3ad3",
+        "art_branch_path": "approved/morel/MOREL-01_v1.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "512"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/wisp_everyday.png",
+      "asset_id": "WISP-00-H5",
+      "sha256": "3c6facde6d35588bdc2ee845455e75320f3a060e7a9a4d0de9c404e2d0204420",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/WISP-00-H5.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/masters/WISP-00_h5.png",
+        "sha256": "0d65f26ca883fb79cec9de365b00a8c7df935a8364bb8d4bc78550f8fa2522a4",
+        "art_branch_path": "approved/masters/WISP-00_h5.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "512"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/selene_everyday.png",
+      "asset_id": "SELENE-00-H4",
+      "sha256": "ab2a2624e2074d289af206e75cd377cbfc404e3c3870d0490dbe485cb52c2b5f",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/SELENE-00-H4.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/masters/SELENE-00_h4.png",
+        "sha256": "91e3b9df2032b51aedc3359546d80e8f096f4983f7c66bdc0e107091cebcf10b",
+        "art_branch_path": "approved/masters/SELENE-00_h4.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "512"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/cinder_everyday.png",
+      "asset_id": "CINDER-00-H3",
+      "sha256": "fc6845b798ed60d27d492c154c724dc21c80b993020893925974f7eb0500ed92",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/masters/CINDER-00_h3.png",
+        "sha256": "aa4e604c0015bab91c6c46fac0c881d678efa9806a2dbef0419d53e5cc6d4b30",
+        "art_branch_path": "approved/masters/CINDER-00_h3.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "512"
+      },
+      "status": "integrated for development, provisional; not final release approval"
+    },
+    {
+      "runtime": "res://assets/familiars/poses/nyx_everyday.png",
+      "asset_id": "NYX-00-H5",
+      "sha256": "6c235283255c30764aad3f0fa164873a12af7d6abdccd4c40f9eeba152a47b7d",
+      "derivative": {
+        "branch": "art/technical-preparation-phase-ii",
+        "commit": "92383f42d58e0a714be6616aea7fd156bdaef628",
+        "path": "assets/art-prepared/familiar-phase-ii-v1/NYX-00-H5.png"
+      },
+      "approved_source": {
+        "central_repository": "https://github.com/Eren-Enou/moonburrow-art",
+        "central_commit": "b4ef710",
+        "path": "approved/masters/NYX-00_h5.png",
+        "sha256": "8dfb4ce913f59edd2ba5051b0fd97257cad4a1f4f67fdb4b2ec5c894c0168749",
+        "art_branch_path": "approved/masters/NYX-00_h5.png"
+      },
+      "manifest": "docs/art-review/familiar-phase-ii/integration-manifest.json",
+      "import": {
+        "compress/mode": "0",
+        "mipmaps/generate": "false",
+        "process/fix_alpha_border": "false",
+        "process/premult_alpha": "false",
+        "process/size_limit": "512"
+      },
+      "status": "integrated for development, provisional; not final release approval"
     }
   ]
 }

@@ -44,6 +44,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval pending. White rabbit, chin lifted; gold crescent and stars painted on brow, cheeks and inner ears; an engraved gold collar with a hanging star.
+- **[approved]** **December 17, 2026: the developer chose the newer approved paintings for all eight familiars, everywhere.** The design is now the master `approved/masters/SELENE-00_h4.png`: a white rabbit with gold moon and stars on brow and ears, a gold collar, and an embroidered cream-and-blue capelet and coat. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles) is `assets/familiars/poses/selene_everyday.png`, prepared by Codex in Phase II (docs/art_integration). The older `selene-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/selene-painted-v1.png`.
 
 ## Approved shared memories

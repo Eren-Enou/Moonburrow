@@ -44,6 +44,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval pending. Charcoal rabbit with ember-orange ear tips and cheeks, half-closed amber eyes, a small frown, a knotted orange neckerchief, pale paws.
+- **[approved]** **December 17, 2026: the developer chose the newer approved paintings for all eight familiars, everywhere.** The design is now the master `approved/masters/CINDER-00_h3.png`: a fluffy charcoal rabbit with ember-orange ears and cheeks, a half-lidded frown, an orange neckerchief and a tweed waistcoat. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles) is `assets/familiars/poses/cinder_everyday.png`, prepared by Codex in Phase II (docs/art_integration). The older `cinder-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/cinder-painted-v1.png`.
 
 ## Approved shared memories

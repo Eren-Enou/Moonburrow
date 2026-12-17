@@ -44,6 +44,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 ## Visual identity
 
 - **[approved]** Design approved December 7 for development; final release approval pending. Ink-violet rabbit with immense upright ears, gold eyes and a gold crescent on the brow, rimmed with moonlight; a dark ribbon with a small crescent charm.
+- **[approved]** **December 17, 2026: the developer chose the newer approved paintings for all eight familiars, everywhere.** The design is now the master `approved/masters/NYX-00_h5.png`: an ink-violet rabbit with immense ears, gold eyes and small stars at the brow, in a dark coat with a crescent charm on its bow and a star chart in the pocket. The catalogue's picture (Home, Wander, the journal, the Grimoire, profiles) is `assets/familiars/poses/nyx_everyday.png`, prepared by Codex in Phase II (docs/art_integration). The older `nyx-painted-v1.png` is kept, unused.
 - **[in the game]** `assets/familiars/nyx-painted-v1.png`. At Home Nyx breathes very slowly and fades a little.
 
 ## Approved shared memories
