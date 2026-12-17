@@ -87,6 +87,13 @@ func button_table() -> void:
 	check(MoonTalesView.pose_at(moment, 0) == "" and str(MoonTalesView.pose_at(moment, 1)).ends_with("button_tea.png") and str(MoonTalesView.pose_at(moment, moment.size() - 1)).ends_with("button_tea.png") and str(moment[1].lines[0]).begins_with("“Oh. Yes. Sitting down."), "Button sits down when the words say so")
 	var hex: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "hex_spell")[0]
 	check(str(hex.stages.filter(func(stage: Dictionary) -> bool: return stage.id == "curious_things")[0].pose).ends_with("hex_studying.png"), "Hex studies the stone in the quiet-study pose")
+	# Found on the Moto G (Playtest 50): a stage with no pose falls back to the
+	# companion portrait, so Hex changed design for one screen mid-tale.
+	for stage in hex.stages:
+		check(str(stage.get("pose", "")).begins_with("res://assets/familiars/poses/hex_"), "Hex has a painted pose in every stage: " + str(stage.id))
+	var velvet: Dictionary = MoonTales.shared_data().tales.filter(func(item: Dictionary) -> bool: return item.id == "velvet_masquerade")[0]
+	for stage in velvet.stages:
+		check(str(stage.get("pose", "")).begins_with("res://assets/familiars/poses/velvet_"), "Velvet has a painted pose in every stage: " + str(stage.id))
 	var scene := MoonTales.scene_def(BUTTON)
 	check(size_of(scene.base[0].art) == Vector2i(1280, 800), "Button's table is 1280 by 800")
 	var tales := fresh()

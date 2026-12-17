@@ -45,7 +45,7 @@ Both built by Claude with `release_signing.ps1 -Action BuildQA -SigningDirectory
 | build/release-qa/moonburrow-0.3.0-playtest-49.apk | 101,411,271 | ee3be9d49e20d5253b84e5af34c96637e9ef20aa671812e17933546fef6ea53b |
 | build/release-qa/moonburrow-0.3.0-playtest-50.apk | 104,529,213 | 1f42e0e0b17003903effcd2a3c6a1f2abaed9bf62e8639f43bb186a892e94b17 |
 
-**Playtest 50** is from source `1f9545c`: the Phase II art the developer chose (HEX-03 paw fur, HEX-17 notebook page, HEX-14A ribbon, Button's three poses), the notebook that fits its writing to the page, and Velvet's ornaments raised onto the bridge. Those pictures and the notebook script were confirmed inside the APK. Full suite passed on these files and preflight passed. Same certificate. Built with the developer's yes on December 17; **not yet installed** (the phone was not reachable). Trial artwork; never a release candidate.
+**Playtest 50** is from source `1f9545c`: the Phase II art the developer chose (HEX-03 paw fur, HEX-17 notebook page, HEX-14A ribbon, Button's three poses), the notebook that fits its writing to the page, and Velvet's ornaments raised onto the bridge. Those pictures and the notebook script were confirmed inside the APK. Full suite passed on these files and preflight passed. Same certificate. Built with the developer's yes on December 17 and **installed** on the Moto G the same day (ANDROID_QA.md). Trial artwork; never a release candidate.
 
 **Playtest 49** is from source `bf5d4f5`: the prepared art of December 15 and Hex's poses without mipmaps, before Phase II. Built with the developer's yes, never installed, superseded by 50.
 

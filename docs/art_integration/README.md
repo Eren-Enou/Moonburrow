@@ -39,7 +39,7 @@ Under the Application Integration milestone, Claude took the prepared art for Bu
 
 ## For Codex: findings from the game
 
-1. **Velvet ivory (all three masks).** At phone size, ivory reads grey-green rather than ivory. Each mask also keeps a pink patch at the bridge, carried over from the mulberry source. The moth has pink near its eyes too. Please recheck the ivory projection. **Still so in Phase II** (`velvet72/moth__ivory__none.jpg`: mint, with pink at the bridge), although the scene's ivory value is a warm (0.96, 0.93, …).
+1. **Velvet ivory (all three masks).** At phone size, ivory reads grey-green rather than ivory. Each mask also keeps a pink patch at the bridge, carried over from the mulberry source. The moth has pink near its eyes too. Please recheck the ivory projection. **Still so in Phase II** (`velvet72/moth__ivory__none.jpg`: mint, with pink at the bridge), although the scene's ivory value is a warm (0.96, 0.93, …). **Seen on the Moto G (Playtest 50):** ivory beside sage reads as a paler sage ([phone-50.jpg](phone-50.jpg), last panel).
 2. **Velvet dusty rose with the silk rose**, the weakest pair the milestone named. The fabric reads mauve and the rose stays visible on it. Acceptable, but worth a look.
 3. **HEX-14 echo ribbons:** a faint rectangular edge shows when the ribbon is large, the known source-edge warning. In motion it is softened by the alpha fade, but not gone. **December 17:** the slender ribbon is now the Phase II falloff; the broad and secondary ribbons are unchanged. Whether the edge is gone needs the phone.
 4. **Button's cloths:** the layer-kit check flags rose velvet and midnight blue as close in colour to the table. At Moto G size both read clearly. Recorded, not a fault.

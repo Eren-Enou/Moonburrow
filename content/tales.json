@@ -521,6 +521,7 @@
           "title": "Try something with the stone",
           "experiment": "singing_stone",
           "hint": "Nothing on the workbench is ever used up.",
+          "pose": "res://assets/familiars/poses/hex_studying.png",
           "prompt": [
             "“Let's see how the stone responds when we bring two things close to it.”",
             "“Choose whichever you find most interesting.”"

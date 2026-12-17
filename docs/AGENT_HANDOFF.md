@@ -1,6 +1,6 @@
 # Agent handoff — Moonburrow
 
-## Phase II art chosen and taken in; Playtest 50 built, waits for the phone — December 17, 2026 (latest)
+## Phase II art chosen and taken in; Playtest 50 on the Moto G — December 17, 2026 (latest)
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).
@@ -16,7 +16,14 @@
   - `tools/integrate_prepared_art.py` now takes a second art commit, the game's import rule (`imports`) and a recorded shift (`derived`).
 - **Not taken:** Velvet's Phase II rebuild, and the Wisp, Selene, Cinder, Nyx and Morel art (their tales are not built).
 
-**Phone:** Playtest 48 is still installed. Playtest 49 (the developer's first yes) was built from `bf5d4f5`, before the Phase II art; it was never installed and is superseded. Preflight refuses to reuse a version code, so **the developer said yes to Playtest 50** for the Phase II art. It is built from `1f9545c` (BUILD_VERIFICATION.md); the Phase II pictures and the notebook script were confirmed inside the APK. It is not installed: the Moto G is not visible to ADB (no USB, and no wireless-debugging transport). Ask the developer to reconnect it; pairing is theirs. Then run `python tools/agent_session.py run --agent claude -- python tools/android_playtest.py --output .tools/android-playtest/p50 install build/release-qa/moonburrow-0.3.0-playtest-50.apk` and walk through it (the Next list below).
+**Phone: Playtest 50 is installed and walked through** (ANDROID_QA.md, December 17). The developer re-paired wireless debugging. 49 was built before Phase II, never installed, superseded. Main save byte-equal, QA app unchanged; the developer's "Painted Atelier · continue" was not opened.
+- Pass: Button's three poses where the words say; Hex's paw-fur pose; the softened ribbon; the notebook page with a 40-letter name; Velvet's pearl on the bridge; reopening mid-tale; the name field above the keyboard. Memory 285–300 MiB, 84–87 fps.
+- Fixed after the run: Hex's "Try something with the stone" had no pose, so one screen showed the old companion portrait. It now uses the study pose, and painted_scenes_test checks every Hex and Velvet stage has one. Seen on the phone only after Playtest 51.
+- Art, for Codex: Velvet's ivory paints as a pale sage.
+- **Waiting on the developer:** each familiar has two designs on screen. The tale poses are the newer approved paintings; the offer screen, closing scene, journal card and Home use the older companion portraits. Which design is canonical is theirs to decide.
+- Not checked: rapid input, cancel, audio, the Atelier, the log.
+
+**Next:** the developer's answer on the companion portraits; Playtest 51 (needs a yes) for the experiment-screen fix and whatever that answer brings; then the unchecked items above.
 
 ## Prepared art in the game, and Morel's groundwork — December 15, 2026
 

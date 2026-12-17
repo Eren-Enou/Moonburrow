@@ -1,5 +1,32 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 17 — Playtest 50 on Moto G: the Phase II art in the tales
+
+**Build:** 50 (source `1f9545c`, SHA-256 `1f42e0e0…a892e94b17`) over 48, a same-key update with the developer's yes. **50 is installed now.** Main save byte-equal and QA app unchanged at install. The phone was re-paired over wireless debugging by the developer; the pairing code was entered by them. Captures: `.tools/android-playtest/p50` (ignored). Automated taps and screenshots by Claude, not human acceptance.
+
+**Where:** the chooser's "Tale rehearsal · Button's table" (its own copy of the established sanctuary). Button's, Hex's and Velvet's tales were played there. "Painted Atelier · continue", Fresh and Established were not opened.
+
+| Check, with real taps | Result |
+|---|---|
+| Button: welcoming, standing, seated with tea | **Pass.** Welcoming at the invitation, standing through the treat and table, seated from "Oh. Yes. Sitting down." to the end |
+| Hex: paw-fur study pose (HEX-03) | **Pass.** Shown in "Investigate the unusual stone". At about 190 px the pads are too small to judge the fur |
+| Hex: Moon's Echo ribbon (HEX-14A) | **Pass.** No hard edges, enlarged from the capture |
+| Hex: notebook page (HEX-17) with a 40-letter name | **Pass.** Picture, name and notes all inside the clear parchment |
+| Velvet: ornaments on the bridge | **Pass.** The pearl sits on the bridge |
+| Velvet: ivory | **Fail (art).** Ivory paints as a pale sage, with pink leaves; the swatch is cream. For Codex (docs/art_integration) |
+| Hex: "Try something with the stone" | **Fixed after the run.** The stage had no pose, so for one screen Hex became the old companion portrait. It now uses the study pose; tested for every Hex and Velvet stage. Needs Playtest 51 to be seen on the phone |
+| Return and reopen mid-tale | **Pass.** Closed during Velvet's part 1; Home offered "See what Velvet found" and the journal said Part 1 of 4 |
+| Name field with the keyboard up | **Pass.** The field and its button move above the keyboard |
+| Memory, Velvet's worktable after all three tales | 285 to 300 MiB PSS |
+| Frames, sampled while idle on a tale | 84 to 87 fps, p95 interval 11 ms, worst 67 ms |
+| Rapid input, cancel, audio, the Atelier, log | **Not checked** this run. The app was stopped before the log was read |
+
+![Button, Hex and Velvet on the Moto G](art_integration/phone-50.jpg)
+
+**For the developer: two designs of each familiar.** The tale poses are the newer approved paintings (for Button, the central `approved/masters/BUTTON-00_v3.png`: a tan lop in a green cardigan). The offer screen, the closing scene, the journal card and Home still use the older companion portraits (a cream rabbit with a pink bow for Button, a lilac witch for Hex, a pink lop for Velvet). On the phone each tale opens and closes on the old design and shows the new one in between. This predates Phase II for Hex and Velvet. Which design is Button's, Hex's and Velvet's everywhere is the developer's decision.
+
+**Left as found:** the rehearsal copy holds a finished Button tale and Velvet at part 3; it begins again from the chooser. The app is stopped.
+
 ## December 11, afternoon — Playtest 48 on Moto G: hair fitted, eight brows
 
 **Build:** 48 (source `7159e0b`, SHA-256 `d02c9c62…685ddbe`) over 47, a same-key update with the developer's yes. **48 is installed now.** Main save byte-equal and QA app unchanged at install.
