@@ -178,3 +178,11 @@ No main merge is authorized by this handoff. Preserve linear validated commits o
 Central artwork commit: f8ead81c53847a69257751dbca07115148b15f51 on technical/wisp-three-position-v1 (remote hash confirmed). Frozen game-art package: 9dd4cbc255b06105f96aed813865cde06265c019 on art/wisp-three-position-v1. Both branches pushed; no merge performed.
 
 [Central package](https://github.com/Eren-Enou/moonburrow-art/tree/technical/wisp-three-position-v1/technical/wisp-three-position-v1) and [Claude handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/wisp-three-position-v1/technical/wisp-three-position-v1/preview/CLAUDE_HANDOFF.md). All 57 exported files were checked against staged Git blob hashes before publication. Existing approved/archive/reference sources and inventory were not modified. Actual app, GPU motion and Android acceptance remain outstanding.
+
+## Confirmed Moonwater V2 publication — December 17, 2026
+
+Central commit 8719e39e8985a47c0d07c726b25865e99a1df976 on technical/wisp-moonwater-v2 is pushed and its remote SHA confirmed. Frozen game-art package bc2dd433b0e047bbda8dd196b2ce701df678ce3a is pushed on art/wisp-moonwater-v2.
+
+[Current Claude handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/wisp-moonwater-v2/technical/wisp-moonwater-v2/preview/CLAUDE_HANDOFF.md) and [package](https://github.com/Eren-Enou/moonburrow-art/tree/technical/wisp-moonwater-v2/technical/wisp-moonwater-v2). All 42 indexed package file hashes checked. Only the new package and central README pointer changed; the original package, paintings and review receipts remain intact. No branch merge.
+
+Actual evidence: 24 static checks, five exact Godot RGBA imports, three isolated domain CPU compositions, 15 byte-identical rebuilt images and 3529 unchanged historical images. Native portrait canvas 1188 x 1320; all five textures total 6.929 MiB calculated base RGBA, not measured runtime memory. Actual app UI/GPU/motion/Android/save acceptance remains outstanding. Codex used only its art worktree lease, no device or application changes; confirm lease released before resuming this worktree.

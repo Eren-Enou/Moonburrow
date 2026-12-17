@@ -412,3 +412,11 @@ Central artwork commit: f8ead81c53847a69257751dbca07115148b15f51 on technical/wi
 ## Moonwater V2 review — December 17, 2026
 
 The developer explicitly selected approved Moonwater V2 for Where the Lanterns Go. Three new native portrait composites and six mobile previews are prepared on art/wisp-moonwater-v2-review. See [review](art-review/wisp-moonwater-v2-review/README.md). Source hash and background preservation checked; old package and Claude handoff unchanged. Await visual review before updating the integration handoff; no new app/Android evidence.
+
+## Confirmed Moonwater V2 publication — December 17, 2026
+
+Central commit 8719e39e8985a47c0d07c726b25865e99a1df976 on technical/wisp-moonwater-v2 is pushed and its remote SHA confirmed. Frozen game-art package bc2dd433b0e047bbda8dd196b2ce701df678ce3a is pushed on art/wisp-moonwater-v2.
+
+[Current Claude handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/wisp-moonwater-v2/technical/wisp-moonwater-v2/preview/CLAUDE_HANDOFF.md) and [package](https://github.com/Eren-Enou/moonburrow-art/tree/technical/wisp-moonwater-v2/technical/wisp-moonwater-v2). All 42 indexed package file hashes checked. Only the new package and central README pointer changed; the original package, paintings and review receipts remain intact. No branch merge.
+
+Actual evidence: 24 static checks, five exact Godot RGBA imports, three isolated domain CPU compositions, 15 byte-identical rebuilt images and 3529 unchanged historical images. Native portrait canvas 1188 x 1320; all five textures total 6.929 MiB calculated base RGBA, not measured runtime memory. Actual app UI/GPU/motion/Android/save acceptance remains outstanding. Codex used only its art worktree lease, no device or application changes; confirm lease released before resuming this worktree.
