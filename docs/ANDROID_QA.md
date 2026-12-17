@@ -11,9 +11,26 @@
 | Nyx's page | **Pass.** New painting and description |
 | Log | No script errors |
 | Memory, Grimoire | 243 MiB PSS (51: 269 MiB) |
-| Wander, company scenes, discovery, treat stories; rapid input, cancel, audio, the Atelier | **Not checked** on the phone |
+| Wander, company scenes, discovery, treat stories; rapid input, cancel, audio, the Atelier | Not checked in the first pass; Wander and the Atelier walked the same evening (below) |
 
 The app is stopped.
+
+**Same evening, Wander and the Atelier on 52** (real taps, same rehearsal copy):
+
+| Check | Result |
+|---|---|
+| Wander: Moonlit Meadow, Moon Altar Ruins, Moonwater Shallows, Starfall Clearing | **Pass.** Button, Hex, Velvet, Wisp, Selene and Nyx stand in their newer paintings; Morel and Cinder were seen at Home only |
+| A glimmer (sporecaps) | **Pass.** Discovery card, Duskmushroom to the pantry |
+| Tapping Hex in the meadow | **Pass.** Hex's line appears below the scene |
+| Keeper creator: hair choice, Undo, Redo | **Pass** |
+| Rapid input: 12 taps on Surprise me in 8 s | **Pass.** It opened its chooser of four and stayed responsive |
+| Cancel with edits | **Pass.** "Keep this Keeper?" offers save, discard or keep editing; discard returned to the Atelier with nothing saved |
+| Animal creator (familiar designs): opens, Coat tab, Cancel | **Pass.** Still the original drawn style, kept as the separate companion system; beside the painted familiars it now looks plainer |
+| Log | No errors |
+| Memory | 254 MiB PSS |
+| Audio, Morel's and Cinder's Wander spots, company scenes and treat stories | **Not checked** |
+
+The Keeper creator is the live (drawn) catalogue; the painted Atelier stays off, as instructed. The app is stopped.
 
 ## December 17, evening — Playtest 51 on Moto G: the newer paintings everywhere
 
