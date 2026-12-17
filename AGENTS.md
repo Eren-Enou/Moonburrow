@@ -1,5 +1,7 @@
 # Moonburrow
 
+**December17 central publication:** actual prepared art is pushed to `Eren-Enou/moonburrow-art`, branch `technical/codex-phase-ii`, commit791d27a. See [status](docs/ART_PHASE_II_STATUS.md). Morel is the selected next adventure; no mature exports or app/device changes. Older publication restrictions below are historical.
+
 **Latest dedicated artwork checkpoint — December15,2026:** resume `art/technical-preparation-phase-ii` in Moonburrow-Art. Read [Phase II status](docs/ART_PHASE_II_STATUS.md) for source reconciliation,42 candidate textures,72 Velvet cases,13 proofs and explicit unresolved art/integration gates. No application or device changes. Older checkpoints below remain historical.
 
 **Dedicated artwork worktree resume:** read `docs/ART_COHESION_STATUS.md` first for the December13 milestone on `art/cohesion-preparation`. Approved Hex/Velvet originals and their reference/archive distinctions are authoritative; prepared derivatives still require review. Use only the artwork writer lease, never Claude's device lease. Current application status must be read from its fetched branch, not inferred from inherited application summaries in this art checkout. Integrate only the explicit selected files after review, never the entire art history.

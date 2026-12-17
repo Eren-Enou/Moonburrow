@@ -1,5 +1,9 @@
 # Agent handoff — Moonburrow
 
+## Latest dedicated art checkpoint — December17,2026
+
+Art worktree branch remains `art/technical-preparation-phase-ii`. Actual42 prepared PNGs/imports and associated edit material/manifests/review sheets now published in **moonburrow-art**, branch `technical/codex-phase-ii`, commit **791d27ac7ab18b345d513e40ec7f534dadd68bda**.108 index files and remote SHA verified;original-source trees/main unchanged. Earlier unpublished/rejected notes are historical. [Status](ART_PHASE_II_STATUS.md) and [scoped handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) contain links. Developer selected Morel next: [readiness](art-review/morel-dream-garden/READINESS.md). No mature exports until revised art/narrative selection. App3fe9e58 read via Git only;Claude's checkout/device untouched. `tools/familiar_phase_ii/publish_central.py --index` verifies the exact central payload; `--stage` refuses different existing bytes and performs no Git commits/pushes. No whole-branch merge authorized. Codex releases only its writer lease after final checkpoint/push;verify held=false before writing. An unused local art/next-adventure-readiness branch exists at a609be1;do not resume it as the latest checkpoint.
+
 ## Latest art handoff — December15,2026
 
 Dedicated `art/technical-preparation-phase-ii` from b55636e; principal checkpoint6e02270. [Phase II status](ART_PHASE_II_STATUS.md) and [scoped handoff](art-review/familiar-phase-ii/CLAUDE_HANDOFF.md) are authoritative for this artwork worktree.42 candidates,72 current-contract Velvet cases,13 proofs,50 mobile previews;3,469 checks,42 exact Godot imports,202 byte-identical rebuilds and2,991 historical images unchanged. H5 approved,FP3 held,Morel mature held,six Atelier replacements missing. No app/device/save/signing changes. Check writer ownership; Codex releases after final push. Claude retains app/device ownership. Older app/art notes below are history. No whole-branch merge.

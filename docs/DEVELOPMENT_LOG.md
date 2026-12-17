@@ -1,5 +1,9 @@
 # Development log
 
+## December17,2026 — actual art fixes published to central repository
+
+Developer selected Morel next,then explicitly requested pushing the art fixes to moonburrow-art. Published central branch `technical/codex-phase-ii` at **791d27ac7ab18b345d513e40ec7f534dadd68bda**:42 prepared PNGs/imports,Hex edit source/masks,provenance and72-case review sheets.108 indexed files match checked bytes;remote SHA confirmed;original approved/review/proof/reference/archive trees unchanged. No central main merge. Publication resolves the historical December15 restriction without changing approval states. [Publication/status](ART_PHASE_II_STATUS.md) and [Morel readiness](art-review/morel-dream-garden/READINESS.md) are updated. App3fe9e58 inspected read-only;Morel sources/6 proof files verified,not exported or regenerated. No device/save/signing activity. Next: revised Morel narrative and mature-art selection,canonical tray registration,all27-case technical preparation;Claude continues app integration/phone validation independently.
+
 ## December15,2026 — centralized source reconciliation and Phase II
 
 Continued b55636e on art/technical-preparation-phase-ii; principal checkpoint6e02270. Reconciled372 central inventory rows/56 prior source matches against b4ef710;88 rows locally checksum-verified. Prepared20 approved-source derivatives,19 Velvet current-contract adaptations and3 gated Hex alternatives,13 proofs/50 previews.3,469 checks,42 exact Godot imports,72 synthetic current-domain CPU compositions,202 byte-identical regenerated images and2,991 preserved historical images. No live app/phone changes. [Report](art-review/familiar-phase-ii/REPORT.md) records actual evidence, bounded generated paw edit, Hex registration/page/ribbon decisions, weakest Velvet pairing and all pending sources. Next: review/select, then Claude UI/GPU/phone integration before December20; no speculative catalogue growth.

@@ -1,5 +1,7 @@
 # Technical Artwork Preparation Phase II — December15,2026
 
+**December17 publication addendum:** after the developer explicitly requested pushing the art fixes to the central repository,42 prepared PNGs/imports and their provenance/review materials were successfully published at [moonburrow-art commit791d27a](https://github.com/Eren-Enou/moonburrow-art/commit/791d27ac7ab18b345d513e40ec7f534dadd68bda) on `technical/codex-phase-ii`. All108 indexed files checked byte-for-byte; remote SHA confirmed; original-source trees unchanged. Historical failed-publication notes below remain a record of December15,not a current blocker. This publication does not change artistic approval or application integration.
+
 The bounded technical preparation is delivered for review. **No application integration or final artistic acceptance is claimed.** Start with the [offline gallery](index.html), [42-texture sheet](candidate-contact-sheet.jpg), [exact integration allowlist](integration-manifest.json) and [Claude handoff](CLAUDE_HANDOFF.md). Old Button, Keeper, Hex and Velvet work remains intact.
 
 ## Source reconciliation
