@@ -1,0 +1,120 @@
+{
+  "id": "wisp_art_positions",
+  "name": "Wisp V2 art fixture",
+  "canvas": [
+    1188,
+    1320
+  ],
+  "base": [
+    {
+      "art": "res://assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+      "at": [
+        0,
+        0
+      ],
+      "order": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "placement",
+      "name": "Placement",
+      "options": [
+        {
+          "id": "left",
+          "name": "Left",
+          "word": "left",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+              "at": [
+                218,
+                725
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+              "at": [
+                218,
+                707
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+              "at": [
+                246,
+                579
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "centre",
+          "name": "Centre",
+          "word": "centre",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+              "at": [
+                503,
+                725
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+              "at": [
+                503,
+                707
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+              "at": [
+                531,
+                579
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "name": "Right",
+          "word": "right",
+          "layers": [
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+              "at": [
+                788,
+                725
+              ],
+              "order": 10
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+              "at": [
+                788,
+                707
+              ],
+              "order": 20
+            },
+            {
+              "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+              "at": [
+                816,
+                579
+              ],
+              "order": 30
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "nonshipping fixture; not a narrative/save-ID contract"
+}

@@ -1,5 +1,8 @@
 # Development log
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 ## December17 — Wisp approved reflection prepared forall3positions
 
 Developer approved refinedreflection/glow andauthorizedleft/centre/right prep,originalMoonwater preservation,compositevalidation andcentralhandoff. Newart/wisp-three-position-v1.5sharedPNG/imports:Moonwater,lantern,reflection,glow,FP3 storypose;H5alreadyintegrated byClaude. Complementaryalpha split retainsapprovedeffectwithin1/255;visiblecontacts330/640/950 aty460.3full/6mobile/3detail previews,position sheet/posematteinspection.3586checks,3497historicalimages unchanged,5exactGodotimports/3current-domaincomposites,22byte-identicalimages. Initialfontimporttermination isolated byexcludingunusedfonts;finalchainpasses. No regeneration,liveapp,device,saves orsigning changes. [Report](art-review/wisp-three-position-v1/REPORT.md). Next:Claude selectiveintegration andruntime/phone/narrative checks.

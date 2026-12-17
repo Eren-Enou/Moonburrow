@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": 24,
+  "positions": 3,
+  "full_composites_exact_to_review": true,
+  "source_bytes_exact": true,
+  "background_outside_overlay_exact": true,
+  "previous_package_and_review_untouched": true,
+  "scope": "Static Pillow/pixel/hash validation only; Godot results separate"
+}

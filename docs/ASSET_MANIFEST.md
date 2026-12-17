@@ -1,5 +1,8 @@
 # Asset manifest
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 **Wisp three-position-v1:**[Allowlist](art-review/wisp-three-position-v1/integration-manifest.json) maps5PNG/imports tosourceSHA,registration/proposedappdestinations. Moonwaterunchanged;sharedlantern/reflection/glow;FP3 storypose410x512. H5alreadyintegrated,FP2preserved. Approvedeffect/FP3receipts retained;currentfixtureIDs/previews/source derivatives excludedfromruntime. No newgeneration orliveintegration.
 
 **Wisp review-v2:**one native imagegen transparent effect plusone centre composite,before/mobile/detail previews underart-source/wisp-reflection-v2 anddocs/art-review/wisp-reflection-v2. FP3 approved fordevelopment withrawsource SHA retained;FP2/original taleMoonwater unchanged. Effect isunapproved review material;runtime exports0,noall3positionset. [Report](art-review/wisp-reflection-v2/REPORT.md).

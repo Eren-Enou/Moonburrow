@@ -1,5 +1,8 @@
 # Agent handoff — Moonburrow
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 ## Wisp three-position package — latest dedicated art checkpoint
 
 Resume **art/wisp-three-position-v1**,central **technical/wisp-three-position-v1**. Developer approved refinedeffect/glow andauthorizedall3positions;FP3 alreadyapproved. [Status](WISP_THREE_POSITION_STATUS.md),[report](art-review/wisp-three-position-v1/REPORT.md),[gallery](art-review/wisp-three-position-v1/index.html),[Claude handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).5PNG/imports,3registeredcomposites,6mobileviews;3586checks/3497oldimages unchanged;5exactGodotimports/3current-domaincomposites;22deterministicimages. OriginalMoonwater/FP2 preserved;H5 alreadyintegrated inClaude appa7a5672,not duplicated. Effectsplit preservesapprovedappearance within1/255. No liveapp/phone/save/signing/motion work. Coldfontimport failure corrected byexcludingunusedfonts fromnon-UI fixture;finalchainpasses. Next:selectiveClaudeintegration,actualtale IDs/narrative,UI/GPU/motion/Android/save QA. No newartgate forapprovedeffectreuse. Release onlyCodexlocalwriterlease;Claude retains app/device.

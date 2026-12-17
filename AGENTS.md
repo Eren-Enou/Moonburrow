@@ -1,5 +1,8 @@
 # Moonburrow
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 **Latest art checkpoint — December17:**resume `art/wisp-three-position-v1` in Moonburrow-Art. Refinedreflection/glow andFP3 approved fordevelopment;all3positions prepared/validated. [Wisp three-position status](docs/WISP_THREE_POSITION_STATUS.md) records5textures,exactsource preservation andClaude handoff. Earlier pending-effect-review statements below arehistorical. No liveapp/device changes.
 
 **Latest art checkpoint — December17:**resume `art/wisp-reflection-v2` in Moonburrow-Art. [Wisp reflection status](docs/WISP_REFLECTION_STATUS.md):FP3 approved for development;one centre reflection/glow study awaiting review before all3 positions are prepared. FP2/original Moonwater preserved;no runtime exports/app/device changes. Morel remains approved for integration. Older branch pointers below are history.

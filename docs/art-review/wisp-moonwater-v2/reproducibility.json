@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "images_rebuilt_byte_identically": 15,
+  "historical_images_unchanged": 3529,
+  "historical_baseline": "f98036c",
+  "new_generation": false
+}

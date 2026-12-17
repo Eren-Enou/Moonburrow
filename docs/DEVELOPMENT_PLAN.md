@@ -1,5 +1,8 @@
 # Development roadmap
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 **Current art milestone:**Wisp effectapproval received;3positionpackage complete onart/wisp-three-position-v1. [Status](WISP_THREE_POSITION_STATUS.md).5registeredresources,3validatedcomposites,sourcepainting/FP2 preserved. Next:Claude selectiveintegration/actualtale data andUI/GPU/motion/reducedmotion/Android/save/performance acceptance. No further reviewhold forreusing approvedeffect. Morel integrationapproval remainsvalid.
 
 **Current art checkpoint:**Wisp FP3 development approval recorded. One centre reflection/local-glow study ready forreview;FP2 andoriginal Moonwater preserved. [Status](WISP_REFLECTION_STATUS.md). Next:review effect before all3-position layer/registration work;actual motion/GPU/phone acceptance later withClaude. Morel reviewed-art integration remains authorized,separate from this newreview gate.

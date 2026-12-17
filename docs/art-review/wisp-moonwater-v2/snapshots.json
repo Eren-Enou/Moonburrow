@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "game_art_baseline": "b41da6463977239ba4e1553a330cdabf4acf8c6e",
+  "application": "a7a56723683c6001c8d418a7653a6bf27e8a527b",
+  "central_review": "9c1310f4b85df058e7dd8541c7eb2d11bcde137b",
+  "central_main_observed": "575af5c40fd39859c3252777301e5ddd738eea3b",
+  "central_main_note": "Latest main adds source-chat/archive/review reconciliation,not substituted for the approved WISP-02 painting/effect.",
+  "game_branch": "art/wisp-three-position-v1",
+  "central_branch": "technical/wisp-three-position-v1"
+}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "engine": "Godot4.5.2 standard headless",
+  "application_revision": "a7a56723683c6001c8d418a7653a6bf27e8a527b",
+  "textures": [
+    {
+      "id": "moonwater",
+      "sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+      "import_sha256": "ba15c89ebda9d5c683655f63048f152b56323e010016204e697ba9814300de10",
+      "RGBA_exact": true
+    },
+    {
+      "id": "lantern",
+      "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+      "import_sha256": "5985af5b6350038d236f19f9e418b9f1878509ca8e890395e2f230cc1097073b",
+      "RGBA_exact": true
+    },
+    {
+      "id": "reflection",
+      "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+      "import_sha256": "47a8b934e43de1fbc905a6e5fbdece49411b28375ece297ba5d1bdaa40aaf44a",
+      "RGBA_exact": true
+    },
+    {
+      "id": "glow",
+      "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+      "import_sha256": "487ef5a822fe3ca592a9a8375bb894a9f0f0533988612af4a8654786e48741b0",
+      "RGBA_exact": true
+    },
+    {
+      "id": "wisp_fp3",
+      "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3",
+      "import_sha256": "088257225310fb1165b1f292b576911261feb3e24995bf709ffe313c967ef429",
+      "RGBA_exact": true
+    }
+  ],
+  "composites": [
+    {
+      "id": "left",
+      "maximum_channel_difference": 3
+    },
+    {
+      "id": "centre",
+      "maximum_channel_difference": 3
+    },
+    {
+      "id": "right",
+      "maximum_channel_difference": 2
+    }
+  ],
+  "scope": "Isolated exactRGBA import/current MoonTales scene validation,placed-layer selection/order andCPU source-over. No shipping autoload/main scene,save access,live UI/GPU,Android ormotion tests."
+}

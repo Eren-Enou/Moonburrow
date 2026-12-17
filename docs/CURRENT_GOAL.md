@@ -3,12 +3,16 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/wisp-moonwater-v2-review
+artwork_branch: art/wisp-moonwater-v2
 ---
 
 # Current goal — primary humanoid Keeper Creation
 
-**Latest art checkpoint:** Moonwater V2 selected for Wisp. New registration composites await visual review on rt/wisp-moonwater-v2-review; existing Claude handoff intentionally unchanged. See [review](art-review/wisp-moonwater-v2-review/README.md). Older backdrop guidance below is historical.
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
+
+**Latest art checkpoint:** Moonwater V2 selected for Wisp. New registration composites await visual review on art/wisp-moonwater-v2-review; existing Claude handoff intentionally unchanged. See [review](art-review/wisp-moonwater-v2-review/README.md). Older backdrop guidance below is historical.
 
 **Current art checkpoint:**refinedWisp effect approved;all3positionsprepared/validated on`art/wisp-three-position-v1`. [Status](WISP_THREE_POSITION_STATUS.md) and[handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).5resources,3staticlayouts;originalpainting/FP2preserved. Actualapp/motion/Android/narrative acceptance separate;no olderpending-effectreviewhold.
 

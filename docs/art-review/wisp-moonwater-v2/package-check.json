@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "runtime_pngs": 5,
+  "positions": 3,
+  "base_RGBA_bytes": 7265284,
+  "base_RGBA_MiB": 6.928714752197266,
+  "memory_scope": "Calculated base pixel storage only, not measured runtime/GPU residency",
+  "source_V2_bytes_exact": true,
+  "historical_images_unchanged": 3529,
+  "rebuild_images_exact": 15,
+  "Godot_exact_RGBA_imports": 5,
+  "actual_app_Android_motion_tests": false
+}

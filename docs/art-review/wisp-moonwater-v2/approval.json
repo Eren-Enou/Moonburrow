@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-17",
+  "developer_text": "I approve all three lantern positions on Moonwater V2 for development integration. Update Claude\u2019s handoff and push the revised artwork package to moonburrow-art, preserving the previous version.",
+  "approved_for_development_integration": true,
+  "final_release_approval": false,
+  "review_registration_sha256": "034ab9e9976ac4075f2bbf8cf2dbbef798190010a0b6a6e27fc4f7eb8e45f6ba",
+  "reviewed_composites": [
+    {
+      "position": "left",
+      "file": "WISP-V2-left.png",
+      "sha256": "11472db4a2157a80acfc2ad1afbb02c0fc9d686d85e75ca083d81de8b3b7ea38"
+    },
+    {
+      "position": "centre",
+      "file": "WISP-V2-centre.png",
+      "sha256": "db787a5b0128fcd47737ac7f17f3115cfc979703852a4f0f42190cb11610af65"
+    },
+    {
+      "position": "right",
+      "file": "WISP-V2-right.png",
+      "sha256": "dacb7dcbf81b0c56bbadf850136f8f85ee03722da99382d760cbb55dc8ba63ce"
+    }
+  ]
+}

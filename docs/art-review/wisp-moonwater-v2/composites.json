@@ -1,0 +1,170 @@
+{
+  "records": [
+    {
+      "id": "left",
+      "file": "WISP-V2-left.png",
+      "sha256": "11472db4a2157a80acfc2ad1afbb02c0fc9d686d85e75ca083d81de8b3b7ea38",
+      "foot": [
+        285,
+        730
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+          "at": [
+            218,
+            725
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+          "at": [
+            218,
+            707
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+          "at": [
+            246,
+            579
+          ],
+          "order": 30
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-left-533.png",
+          "sha256": "ec471d301114ba2dbf0657e9b139e2a36021b681e97bc6599cd2f31834398a23",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-left-363.png",
+          "sha256": "836b0f0f9f89b764995bd22b3ebd79fe30e6abed7920ca25a712731b4079036b",
+          "width": 363
+        }
+      ]
+    },
+    {
+      "id": "centre",
+      "file": "WISP-V2-centre.png",
+      "sha256": "db787a5b0128fcd47737ac7f17f3115cfc979703852a4f0f42190cb11610af65",
+      "foot": [
+        570,
+        730
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+          "at": [
+            503,
+            725
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+          "at": [
+            503,
+            707
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+          "at": [
+            531,
+            579
+          ],
+          "order": 30
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-centre-533.png",
+          "sha256": "35d0741411ac04716c1dd604ccd5151e77f8822f6bdd5d50ef3ed1a92d133830",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-centre-363.png",
+          "sha256": "05cd1331eeb4772e5bebd1b57f9ed646fa702dccab02b35ef1e06e745a505d61",
+          "width": 363
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "file": "WISP-V2-right.png",
+      "sha256": "dacb7dcbf81b0c56bbadf850136f8f85ee03722da99382d760cbb55dc8ba63ce",
+      "foot": [
+        855,
+        730
+      ],
+      "layers": [
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/reflection.png",
+          "at": [
+            788,
+            725
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/glow.png",
+          "at": [
+            788,
+            707
+          ],
+          "order": 20
+        },
+        {
+          "art": "res://assets/art-prepared/wisp-moonwater-v2/lantern.png",
+          "at": [
+            816,
+            579
+          ],
+          "order": 30
+        }
+      ],
+      "mobile": [
+        {
+          "file": "WISP-V2-right-533.png",
+          "sha256": "f2ec73a63f2d5023c71251af4b33fe6773a0eb63035d39ca8dd0e13f5b67634e",
+          "width": 533
+        },
+        {
+          "file": "WISP-V2-right-363.png",
+          "sha256": "a85c8fd743a46610798816f39500d27d3c05bab36658805f964786d1ff760a2b",
+          "width": 363
+        }
+      ]
+    }
+  ],
+  "positions": 3
+}

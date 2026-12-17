@@ -1,5 +1,8 @@
 # Verification evidence and procedures
 
+**Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
+
+
 **Wisp three-position evidence:**3586checks,3497priorimages unchanged;5exactGodotRGBAimports;3current-domainCPUcomposites within4/255;approvedeffectrecompositionwithin1/255 forall3;22byte-identicalrebuildimages. All3layouts/FP3light-dark edges inspected. [Evidence](art-review/wisp-three-position-v1/validation.json). Initialunused-fontimportfailure isolated;finalfont-excluded chainpasses. No actualUI,GPU/motion,Android,touch,save ormeasuredperformance claims.
 
 **Wisp single-position review evidence:**4original source hashes,2existingpreparedinputs,genuine generatedRGBA/partialalpha,water effect bounds,exact originalpixels outside overlay andunchangedsky/moon/architecture.6PNGimages rerender byte-identically;8local gallerylinks valid. Full-size/363px visual inspection only;noGodot/GPU/Android,save,performance orall3position verification. [Validation](art-review/wisp-reflection-v2/validation.json).
