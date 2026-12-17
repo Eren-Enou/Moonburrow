@@ -1,5 +1,7 @@
 # Morel — approved outcomes, modular preparation v2
 
+Published review/preparation checkpoints:game-art ada7ce4;central [396b805](https://github.com/Eren-Enou/moonburrow-art/tree/technical/morel-modular-v2/technical/morel-modular-v2). Exact central/runtime mapping is in publication.json.346 files verified against the central index;remote SHA confirmed. Source originals/main/inventory remain unchanged.
+
 December17,2026. **Moonbloom, Wildsong and Crystalroot are approved for development**, and the requested modular preparation/tray registration/all27 habitat checks are complete. Final release approval and live application/Android acceptance remain separate. Start with the [offline gallery](index.html), [Claude handoff](CLAUDE_HANDOFF.md), [runtime allowlist](integration-manifest.json), [validation](validation.json) and [Godot evidence](godot-check.json).
 
 ## Delivered artwork

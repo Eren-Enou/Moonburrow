@@ -2,6 +2,8 @@
 
 ## Morel modular preparation — latest dedicated art checkpoint
 
+Published:game-art ada7ce4;central **396b805** ontechnical/morel-modular-v2. [Central handoff](https://github.com/Eren-Enou/moonburrow-art/blob/technical/morel-modular-v2/technical/morel-modular-v2/preview/CLAUDE_HANDOFF.md) and[status](MOREL_MODULAR_STATUS.md) pin fullSHAs.346 indexed publication files match checked bytes;remote SHA/main/source-tree preservation confirmed. No pending publication step. Requested art work is complete;next is selective Claude integration andactual app/phone verification.
+
 Resume **art/morel-modular-v2**,from49f950a;central branch **technical/morel-modular-v2**. User approval of all3 revised outcomes for development is explicit andretained verbatim;the artistic-review gate is satisfied for this preparation. [Status](MOREL_MODULAR_STATUS.md),[report](art-review/morel-modular-v2/REPORT.md),[gallery](art-review/morel-modular-v2/index.html) and[Claude handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).27 PNGs/imports,27 habitats×6 states=162 compositions,4198 checks,3204 old images unchanged,27 exact Godot imports,287 byte-identical images. Canonical1280×801 tray,ground640,505,cropped top-left placement;no live app/phone/save/signing work. Historical proof/candidate habitat provenance remains explicit. Claude appad00d75 inspected read-only. Final publication commits recorded in status. Release only Codex localwriter lease after checkpoint/push;verify held=false. No whole-branch merge;Claude owns app/device.
 
 ## Morel outcome refinement — latest art checkpoint,December17
