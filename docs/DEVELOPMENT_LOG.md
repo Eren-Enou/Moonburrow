@@ -1,5 +1,14 @@
 # Development log
 
+## December 17, 2026 — Wisp's Moonwater V2 art staged (assets only)
+
+- **What came in.** The five resources Eren approved for development integration on December 17 (central package `technical/wisp-moonwater-v2`, art branch `art/wisp-moonwater-v2` @ 9fb798b), taken selectively per that branch's `CLAUDE_HANDOFF.md` and `integration-manifest.json`: Moonwater V2 (1188×1320, the original painting's exact bytes), the lantern, its reflection and glow, under `assets/tales/wisp_lanterns/`, and Wisp's FP3 story pose as `assets/familiars/poses/wisp_lantern.png`. All five are byte-identical to the manifest's sha256. The art branch was not merged; no previews, masks, recipes, approval documents or fixtures were brought in.
+- **Import.** The handoff's settings: lossless, straight alpha, no border processing, no mipmaps; FP3 alone capped at 512 px. Reimported at the final paths, so each has a new UID; the art fixture's UIDs and cache paths were not reused.
+- **Registration.** `assets/tales/wisp_lanterns/registration.json` writes down the handoff's canvas, the left/centre/right contacts and layer positions (top-left of each cropped texture, scale 1) and the draw order moonwater 0 < reflection 10 < glow 20 < lantern 30. The three keys are art positions, not story, save or migration IDs.
+- **Not done (out of scope).** Wisp's tale isn't written yet, so there is no dialogue, story flow or position choice, and nothing loads these files. Wisp's everyday H5 art and catalogue entry stay as they are; FP3 does not replace them. Saves and saved IDs are unchanged.
+- **Tested.** `tests/wisp_moonwater_assets_test.gd` (now part of `run_checks.ps1`) checks the hashes, imported sizes, import settings, fresh UIDs, registration values, and a headless composite built from it for each position (draw order, inside the canvas, scale 1, one shared texture per layer, the same offsets in all three positions). No GPU render, portrait framing, memory or phone check was done; those come when the tale uses the art.
+- **Approval.** Provisional: approved for development integration, not final release approval.
+
 ## December 9, 2026, late — the Keeper editor is ready for painted art
 
 - **Picture choices.** Every piece is shown on the player's own Keeper, close up (`MoonKeeperThumbs`). Pictures are drawn one at a time in a small offscreen viewport and kept, so only one option's full layers are in memory at once and no thumbnail files are needed.

@@ -113,3 +113,17 @@ Written by hand; `tools/update_asset_manifest.py` would drop it.
 |---|---|---|---|
 | `assets/tales/placeholder/hex_workbench/*.svg` (7) | Temporary workbench, stone, four specimens, notebook page | Claude, drawn as plain shapes for this project | None sought. To be replaced: docs/tales/HEX_ART_SPEC.md |
 | `assets/audio/tales/*.wav` (7; 32 kHz mono) | The stone's note and one sound for each phenomenon | `tools/create_tale_sounds.py`, sine waves alone; no samples | Provisional; nobody has listened on a phone |
+
+## Wisp on Moonwater V2 (2026-12-17, provisional)
+
+Written by hand; `tools/update_asset_manifest.py` would drop it. Staged selectively from `art/wisp-moonwater-v2` @ 9fb798b (central package `technical/wisp-moonwater-v2`), per its `docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md` and `integration-manifest.json`. Exact bytes, never re-encoded. Import: lossless, straight alpha, no border processing, no mipmaps; size limit 0 except FP3 (512). Fresh UIDs at these paths. Layout: `assets/tales/wisp_lanterns/registration.json` (canvas 1188×1320, top-left `at`, scale 1). Asset staging only: nothing loads these files yet, because Wisp's tale isn't written. Checked by `tests/wisp_moonwater_assets_test.gd`. **Approval:** Eren approved development integration of all three lantern positions on December 17. Provisional, not final release approval. GPU render, framing, memory and phone checks are still to do.
+
+| Path | Size | Order | Source (SHA-256) | Shipped SHA-256 |
+|---|---|---|---|---|
+| res://assets/tales/wisp_lanterns/moonwater.png | 1188×1320 | 0, at (0,0) | central `approved/environments/Moonburrow_Moonwater_V2.png` @ 575af5c (98f0b6af…) | 98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c |
+| res://assets/tales/wisp_lanterns/reflection.png | 134×142 | 10 | central `review/wisp-lanterns/reflection-v2/…/reflection-glow-v2.png` @ 9c1310f (637bbf25…), approved alpha split | cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f |
+| res://assets/tales/wisp_lanterns/glow.png | 134×52 | 20 | same split as the reflection; moves with it | 5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d |
+| res://assets/tales/wisp_lanterns/lantern.png | 79×155 | 30 | central `approved/wisp/WISP-03_v1.png` @ 4f10a59 (2b2cc815…) | b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0 |
+| res://assets/familiars/poses/wisp_lantern.png | 410×512 (512 px cap) | — (story pose) | central `review/celestial/WISP-01_fp3.png` @ 4f10a59 (cde54b40…), cropped and fitted by Codex | 4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3 |
+
+Positions (texture top-left): left: reflection (218,725), glow (218,707), lantern (246,579), contact (285,730). Centre: (503,725), (503,707), (531,579), contact (570,730). Right: (788,725), (788,707), (816,579), contact (855,730). Wisp's everyday art (`wisp_everyday.png`, WISP-00-H5) is unchanged and is still the catalogue picture.
