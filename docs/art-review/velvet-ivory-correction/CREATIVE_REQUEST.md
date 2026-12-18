@@ -2,6 +2,8 @@
 
 **Status: blocked; correction not delivered.** December 17, 2026. Branch `art/velvet-ivory-correction`, from department checkpoint `fa2ea9d`. No approved source, existing derivative, shipping catalogue or engineering file changed. Rejected tests are not integration assets.
 
+Published investigation: **`c1b2560`**, pushed to `origin/art/velvet-ivory-correction`; subsequent documentation records this publication only. Worktree lease is released at final handoff; verify `status` before resuming.
+
 ## What is already decided
 
 Ivory applies to the primary fabric. Gold embroidery, eye rims, pink botanical decoration and ornaments retain their painted colors. Keep the current fixed-variant contract: three 640×320 mask PNGs at `(320,240)` on the unchanged 1280×720 worktable; ornaments remain 160×160 at `(560,312)`. No new art style, colors, ornament choices, geometry, saved IDs or Phase II framing is proposed.
