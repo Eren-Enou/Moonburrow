@@ -1,0 +1,70 @@
+{
+  "canvas": [
+    1586,
+    992
+  ],
+  "arch_boxes": [
+    [
+      319,
+      133,
+      784,
+      740
+    ],
+    [
+      900,
+      133,
+      1365,
+      740
+    ]
+  ],
+  "mask_convention": "native pixels; bounded antialiased interiors; frame painting outside masks preserved",
+  "crescent_source_crop": [
+    539,
+    63,
+    1227,
+    623
+  ],
+  "crescent_size": [
+    96,
+    78
+  ],
+  "crescent_at": [
+    791,
+    773
+  ],
+  "crescent_contact_y": 851,
+  "crescent_shadow": "independent local ellipse, 3px blur; proposed not approved",
+  "records": [
+    {
+      "id": "natural-romantic",
+      "keepers": [
+        "Natural",
+        "Romantic"
+      ],
+      "file": "SELENE-natural-romantic.png",
+      "sha256": "b33e922c371e212df66f5e2154ce9b035855ad99d8c7277a1c5c8fcaba013525",
+      "outside_overlay_pixels_exact": true
+    },
+    {
+      "id": "gothic-alternative",
+      "keepers": [
+        "Gothic",
+        "Alternative"
+      ],
+      "file": "SELENE-gothic-alternative.png",
+      "sha256": "4870db434bc7f4bc3633cd796157180400a8c4310dbe3e5aa3be7b96056a6f7d",
+      "outside_overlay_pixels_exact": true
+    },
+    {
+      "id": "romantic-natural",
+      "keepers": [
+        "Romantic",
+        "Natural"
+      ],
+      "file": "SELENE-romantic-natural.png",
+      "sha256": "fffb6bbb6fe9f20a11443746aba673118b406f281a33ff8a25aad776c2dd7fca",
+      "outside_overlay_pixels_exact": true
+    }
+  ],
+  "status": "artistic review only; not application integration"
+}

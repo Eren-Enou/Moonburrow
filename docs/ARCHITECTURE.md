@@ -1,5 +1,7 @@
 # Architecture
 
+Technical art checkpoint (December 17): [department report](TECHNICAL_ART_DEPARTMENT_STATUS.md). Current Selene work uses the existing isolated CPU compositor and numeric arch masks; no runtime renderer, coordination infrastructure, schema or save contract changed. Engineering `ce249a8` is the audited application snapshot.
+
 **Wisp art-only contract:**noapp/state/savecodechanges. Existingplacedlayers support1280x801 with3visiblecontactanchors330/640/950 aty460.5sharedtextures;alpha-factoredreflection/glow andtrimmedlantern;FP3within512pxbudget. One3optionfixture validatescurrentselector,notshippingnarrative/IDs. [Handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).
 
 **Morel art contract:**no app architecture/state/save code changed. Existing arbitrary scene canvas/top-left placed layers support27 cropped resources at1280×801,ground640,505. Transparent1px resource represents empty choices under current validator without a code change. Six art-only fixtures validate current scene selector/CPU composition;theirIDs must not ship. [Handoff](art-review/morel-modular-v2/CLAUDE_HANDOFF.md).

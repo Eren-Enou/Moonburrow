@@ -1,5 +1,7 @@
 # Verification evidence and procedures
 
+**December 17, art department checkpoint:** [department report](TECHNICAL_ART_DEPARTMENT_STATUS.md). `selene_gallery_review_check.py` passes 36 independent provenance/preservation/frame checks; `--rebuild` repeats isolated Godot import/CPU portraits/composition with all 17 PNGs byte-identical. Approved gallery/crescent hashes and pixels outside overlay support are exact. Existing authoring renderer emits expected raw-image/export warnings; this is not export validation. Ivory diagnosis changes no pixels and does not prove the perceived mint cause. No new application/GPU/Android/save/audio/performance/human tests.
+
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
 
 

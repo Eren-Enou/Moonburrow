@@ -1,0 +1,36 @@
+{
+  "scope": "Diagnostic only; channel thresholds do not distinguish embroidered ornament from fabric.",
+  "findings": [
+    {
+      "asset": "VELVET-06A",
+      "source_sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4",
+      "mask_sha256": "d9159d15e8d9dee7fd4b093f81b23bd2e69993a7257d9cc38d7d4ab3ea8e1b8a",
+      "opaque_green_samples": 0,
+      "green_samples_mask_below_half": 0,
+      "opaque_pink_samples": 23510,
+      "pink_samples_mask_below_half": 556
+    },
+    {
+      "asset": "VELVET-06B",
+      "source_sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8",
+      "mask_sha256": "165a029880c5d7d601a672848a07a288849e26a8e802b00b96133b5331fe0248",
+      "opaque_green_samples": 0,
+      "green_samples_mask_below_half": 0,
+      "opaque_pink_samples": 44373,
+      "pink_samples_mask_below_half": 973
+    },
+    {
+      "asset": "VELVET-06C",
+      "source_sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652",
+      "mask_sha256": "0ef5295bbb32beeac4a80a47a2cab2c8d892204432a0d0794d5195c72189c4bc",
+      "opaque_green_samples": 0,
+      "green_samples_mask_below_half": 0,
+      "opaque_pink_samples": 32777,
+      "pink_samples_mask_below_half": 417
+    }
+  ],
+  "cause": "Phase I mask selects dark saturated pink hues. Some pink samples remain below half coverage; Phase II reuses that mask and its complementary trim retains source RGB. This supports a residual-pink investigation but does not semantically identify fabric. No opaque green samples pass the stated thresholds. The perceived mint cast remains unresolved: review fabric value, warm tint, fixed embroidery and surrounding scene together; do not claim green source contamination is proved.",
+  "next": "Review explicit fabric/embroidery segmentation for all three silhouettes. Correct only ivory variants using the currently integrated 640x320 contract; preserve eye holes, alpha, painted gold/embroidery, all other colors and existing IDs. Compare against sage and source at native and phone size; validate 12 ivory ornament cases in the real renderer before engineering adoption.",
+  "artwork_modified": false,
+  "creative_correction_approved": false
+}

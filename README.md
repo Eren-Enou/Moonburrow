@@ -1,5 +1,7 @@
 # Moonburrow
 
+**Technical art department checkpoint, December 17:** resume `art/selene-gallery-review`. [Department state](docs/TECHNICAL_ART_DEPARTMENT_STATUS.md) reconciles all eight stories with engineering `ce249a8`: newer everyday art and Hex corrections are integrated; Morel/Wisp packages await engineering; Selene study is validated for creative review; Velvet ivory remains a correction task. Historical branch/hold statements below are superseded by this report. No Studio/app/device changes.
+
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
 
 

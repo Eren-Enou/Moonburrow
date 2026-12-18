@@ -1,5 +1,7 @@
 # Asset manifest
 
+**Technical art checkpoint, December 17:** [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md) indexes current eight-story sources/allowlists. Selene review adds 17 nonshipping PNGs, native registration, pinned synthetic portrait provenance and independent validation/rebuild evidence under `docs/art-review/selene-gallery-review`; approved source hashes/pixels outside overlays remain exact. `ivory-diagnosis.json` adds measurements only. No new runtime allowlist or approved source replacement.
+
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
 
 

@@ -1,5 +1,11 @@
 # Development log
 
+## December 17, 2026 — technical art department readiness
+
+Reconciled all eight stories against fetched engineering `ce249a8` and current ownership. Developer confirmed the former Codex worker stopped; recovered its held art lock, confirmed free, acquired only the Codex art lease. Claude's engineering/device ownership stayed intact. Preserved inherited untracked Selene work on `art/selene-gallery-review`, completed review documentation and independent checks. Published department state in [TECHNICAL_ART_DEPARTMENT_STATUS.md](TECHNICAL_ART_DEPARTMENT_STATUS.md); this supersedes obsolete integration holds in older art reports.
+
+Actual new validation: 36 Selene source/provenance/native-mask/contact/hash/outside-overlay checks pass; all 17 PNGs rebuild byte-identically through isolated Godot 4.5.2 import/CPU portrait rendering and composition. Current-catalogue synthetic looks only; no personal saves. Ivory diagnostic confirms residual pink-channel samples outside strong fabric-mask coverage, but no opaque green samples meet its thresholds: perceived mint cause remains unresolved; no correction claimed or artwork changed. No domain/runtime code, Studio, app checkout, Android, saves, signing or audio changes. No final creative/release acceptance. Next: bounded ivory correction and creative/source intake; engineering integrates approved Morel/Wisp packages selectively. Checkpoint/push and release only the Codex art lease at handoff.
+
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
 
 

@@ -1,5 +1,7 @@
 # Moonburrow game design
 
+Technical art state (December 17): [department report](TECHNICAL_ART_DEPARTMENT_STATUS.md). This audit changes no narrative, gameplay, rewards or saved IDs; paired Selene review portraits are composition studies, not approved mechanics.
+
 **Phase II technical preparation, December15:** no gameplay design or saved choice IDs changed. Wisp/Selene/Cinder placement proofs and Nyx diagnostic constellation layouts are art demonstrations,not new implemented systems. Morel mature outcomes remain pending. [Report](art-review/familiar-phase-ii/REPORT.md) separates approved source art from runtime proposals.
 
 Keeper source pilot now composes six original illustrated portrait studies with independent hair/face/colors/clothing/fantasy/backgrounds (KEEPER_PORTRAIT_PILOT.md). It does not yet save Keeper characters or implement the new editor/notes/framed room link. The normal animal/economy/save schema remain unchanged; QA-only art viewing grants/spends nothing. This distinction matters for both playability claims and the mass-production art review gate.

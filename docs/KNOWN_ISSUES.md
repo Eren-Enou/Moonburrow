@@ -1,5 +1,7 @@
 # Known issues, limits and open gates
 
+**Current technical art audit, December 17:** [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md) reconciles against engineering `ce249a8`. Hex pads/notebook/slender-ribbon integration holds are resolved; Velvet ivory remains unresolved (residual pink mask evidence, perceived mint cause unproved). Morel/Wisp prepared art is approved; actual story integration remains open. Selene/Cinder composition review, Nyx approved overlays, six Atelier replacements and human/final acceptance remain open. No new app/device verification.
+
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.
 
 

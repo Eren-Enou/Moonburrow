@@ -1,5 +1,7 @@
 # Moonburrow audio direction and production conventions
 
+December 17 technical art audit: [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md). No audio assets, mix controls or audio acceptance changed. Selene CPU rendering and static art validation supply no new listening evidence.
+
 All current music, SFX and direction approvals are **provisional for development/integration**, not final release approval. Make routine creative choices autonomously within Moonburrow's established mood. Evaluate the whole game through play, then refine the mix and assets after physical Android testing.
 
 The musical identity is a gentle, dark celestial refuge: slow minor-key phrases, delicate music-box tones, restrained organ warmth and breathing space. Audio should reward an action without urgency, guilt, startling peaks or a wall of overlapping effects. Avoid recognizable borrowed melodies or unlicensed samples. Sound and animation never delay saving or gameplay.
