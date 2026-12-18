@@ -2,6 +2,8 @@
 
 December 17, 2026 · Lead Technical Artist: Codex · development approval is separate from final release acceptance.
 
+Published deliverable checkpoint: **`8338c25`**, pushed to [art/selene-gallery-review](https://github.com/Eren-Enou/Moonburrow/tree/art/selene-gallery-review). Later documentation commits only record publication/handoff; no merge into engineering or main.
+
 This is a portable department report for later import into Moonburrow Studio, not a new coordination system. No Studio, engineering worktree, device, saves or approved source paintings were modified.
 
 ## Verified scope and ownership
