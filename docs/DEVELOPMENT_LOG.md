@@ -1,5 +1,11 @@
 # Development log
 
+## December 17, 2026 — Velvet ivory material-separation follow-up
+
+Continued exclusively from departmental `fa2ea9d` on `art/velvet-ivory-correction`, under an available exclusive Codex art lease; Claude's engineering/device leases remained intact. Reviewed the approved sources,diagnosis,current fixed-variant contract and source-based recoloring. A wider hue/value selection removed cloth stains but also whitened pink botanical infills; coarse protection around roses preserved mulberry halos. Rejected the tests and stopped short of replacing existing assets. [Specific source request/engineering handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md) asks for authoritative fabric/trim separation rather than new artwork or an invented direction change.
+
+Actual checks:24 inherited PNG/mask inputs unchanged against `fa2ea9d`;three approved source SHA256s match central inventory;all three rejected tests retain640×320 frame/exact legacy alpha;six rejected images/metadata rebuild byte-identically. No corrected derivatives or updated historical runtime allowlist;new integration-status manifest explicitly lists no runtime files. No Godot/GPU/Android/save/signing/Studio/engineering checkout changes. The ivory defect remains open;the tested threshold method is insufficient,but manual separation is not declared impossible. Checkpoint/push,and release only the art lease before yielding.
+
 ## December 17, 2026 — technical art department readiness
 
 Reconciled all eight stories against fetched engineering `ce249a8` and current ownership. Developer confirmed the former Codex worker stopped; recovered its held art lock, confirmed free, acquired only the Codex art lease. Claude's engineering/device ownership stayed intact. Preserved inherited untracked Selene work on `art/selene-gallery-review`, completed review documentation and independent checks. Published department state in [TECHNICAL_ART_DEPARTMENT_STATUS.md](TECHNICAL_ART_DEPARTMENT_STATUS.md); this supersedes obsolete integration holds in older art reports.

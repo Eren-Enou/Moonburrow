@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/selene-gallery-review
+artwork_branch: art/velvet-ivory-correction
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Velvet-only follow-up:** resume `art/velvet-ivory-correction` from departmental `fa2ea9d`. [Source request/handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md). Numerical separation tests failed decorative-pigment preservation and were rejected. No ivory replacement or engineering integration delivered. Existing source/18 variants/registration unchanged; artist-confirmed fabric/trim masks are requested before further recoloring. No Studio/app/device work.
 
 **Latest technical art checkpoint, December 17:** [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md) is the current art resumption record on `art/selene-gallery-review`. Eight-story readiness reconciled with engineering `ce249a8`; Selene's inherited study now has 36 checks/17 byte-identical rebuilds and a creative-review handoff; Velvet ivory diagnosis is retained. Morel/Wisp preparation remains complete and approved. No Studio/engineering checkout/device changes. Earlier art branch pointers below are historical.
 

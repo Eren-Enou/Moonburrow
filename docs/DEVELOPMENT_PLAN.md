@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Velvet-only follow-up:** correction remains open after rejected pigment-separation tests. Next input: artist-confirmed fabric-only masks/equivalent separated source layers, then three replacements and12 ivory ornament compositions. [Bounded request/handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md). Do not integrate rejected images or replace whole source paintings; no other roadmap work was undertaken.
+
 **Technical art priorities, December 17:** use [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md) on `art/selene-gallery-review`. First correct Velvet ivory in the selected existing contract; engineering consumes already approved Morel/Wisp packages; creative development reviews Selene/Cinder/Button support and provides Nyx/Atelier sources and remaining narratives. Eight-story integration status supersedes historical holds below.
 
 **Latest Wisp integration checkpoint — December 17:** all three Moonwater V2 positions are explicitly approved for development integration. Resume art/wisp-moonwater-v2; central package technical/wisp-moonwater-v2. [Current handoff](art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md). Original WISP-02 and the previous package are preserved; older pending-review/backdrop statements below are historical. Actual app/Android/final release acceptance remains separate.

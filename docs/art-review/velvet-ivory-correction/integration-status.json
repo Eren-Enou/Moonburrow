@@ -1,0 +1,12 @@
+{
+  "status": "blocked-source-material-separation",
+  "baseline": "fa2ea9d",
+  "engineering_revision": "ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+  "runtime_allowlist": [],
+  "replace_existing_derivatives": false,
+  "modify_historical_manifests": false,
+  "creative_direction_changed": false,
+  "required_source": "Artist-confirmed fabric-only masks or equivalent separated fabric/trim layers for the three approved VELVET-06 sources; see CREATIVE_REQUEST.md.",
+  "reason": "Wider hue selection changes decorative pink infills; coarse protection leaves mulberry halos. Rejected prototypes must not be integrated.",
+  "scope": "Only the outstanding Velvet ivory correction was investigated. Existing 18 variants, registration, palette IDs, alpha, scene architecture and approved sources remain unchanged."
+}

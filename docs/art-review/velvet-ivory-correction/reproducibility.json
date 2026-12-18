@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "byte_identical_rejected_images": 6,
+  "investigation_metadata_exact": true,
+  "images": {
+    "A-mask.png": "53a99a68629d825ee4bfb8701b4e9fb846ace19cb22c387937b164ae2e16b662",
+    "A.png": "b6964566b37f8a2082905f6c88607430442f51a9d38acaac562dbbe7d29f0f0d",
+    "B-mask.png": "e445185010ceb7cc41e794948d6524828bd5ac634f099199b140b67fd5185172",
+    "B.png": "f689c904282821116dc9e9efceb9bed5107f5889df54b48474dd4a1ccce44cb8",
+    "C-mask.png": "027cbc149ca878a3e18ef81e422e1696b604101ef7b154e61c49f591a676203a",
+    "C.png": "0ff984df8541b64ee46f44ebbd6572b972d076e520b768cd2fbfd39ab1f7249d"
+  },
+  "scope": "Reproducible rejected tests; not acceptance of corrected artwork."
+}

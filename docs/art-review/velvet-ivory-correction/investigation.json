@@ -1,0 +1,135 @@
+{
+  "status": "rejected; creative/source input required",
+  "runtime_allowlist": [],
+  "checks_passed": {
+    "historical_inputs_byte_exact": 24,
+    "approved_sources_hash_exact": 3,
+    "prototype_frames_and_alpha_exact": 3
+  },
+  "preserved_inputs": [
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-charcoal.png",
+      "sha256": "8dc080c8bbb3664d03d0cfc5aedea2b35a511d56ea23d018525d3fdfe3c23fb3"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-dusty_rose.png",
+      "sha256": "957c71b6157daf221e18eeac76ffab64e3d492897bfb2f32800b2657102c2db8"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-ivory.png",
+      "sha256": "7f6bd594c18fb5b994daa050457255cd683c5ccf9878517c0e80d9cb80938dbd"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-midnight_blue.png",
+      "sha256": "8d623d6624da2928917e915ec618b9719099775a7a6cfe697f9cfef1c051d45e"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-mulberry.png",
+      "sha256": "19d974731d921cdc1ab5d111316df3abe77049e102697fc091f8475fd199d9be"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06A-sage.png",
+      "sha256": "cc5d6cf056e8eb634d0adadafa5c70e156fe662581d39f3a270693fea6ef2520"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-charcoal.png",
+      "sha256": "371126d164f7bcd9c706dd8d2e0ab3b492139c3e6987f1c7a4ef6fe5bb753425"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-dusty_rose.png",
+      "sha256": "855cd67a14259bcece740fd713b42d48c950d2c677d5ebdc1a64d4e50cc7bfe2"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-ivory.png",
+      "sha256": "b7e115196022e5ed3a8c40c75ed53dd47eb7ec25d3ecaad00f6d39ed4fb96124"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-midnight_blue.png",
+      "sha256": "45a56a6ede956124ca173ddac95cb56a121c6a63354bc901ee5674c5f1bd4a6b"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-mulberry.png",
+      "sha256": "15d2da98e57f66564dd1945612bd99ea963ac1a9491f533846520372a2bfa4f3"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06B-sage.png",
+      "sha256": "a7e018a143e20c21a4b2482d04bdc361fc2384674c2144e0c3942ad9782f3931"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-charcoal.png",
+      "sha256": "a11f8b4b51fca5e731e1aba6c5445b519f03eeacdaab4949d863280b4b885873"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-dusty_rose.png",
+      "sha256": "538fa5c2e1aef4ecef32c128dfdcae5d6fc40bafd4c6206ca01d3bb44e5284da"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-ivory.png",
+      "sha256": "35031b60b20972a9fa6be816d2bea6e431bfa89a544f536a11f596c257f239c6"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-midnight_blue.png",
+      "sha256": "7671c77fe26f8c6c74e32be0a7a622b9ece2cfe4f5c0ecde20213301e667fe08"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-mulberry.png",
+      "sha256": "dc7370dde1498964e3f8b7fc62febfff8fceb8586226ca5cd1e385cd5baed3f3"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/velvet-colors/VELVET-06C-sage.png",
+      "sha256": "cb0a551c2ff8193b5bd961eb1b1bc306e031484036e31cb5ebeec3a3935cad8f"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-06A.png",
+      "sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-06B.png",
+      "sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8"
+    },
+    {
+      "path": "assets/art-prepared/hex-velvet-v1/VELVET-06C.png",
+      "sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652"
+    },
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06A-fabric-mask.png",
+      "sha256": "d9159d15e8d9dee7fd4b093f81b23bd2e69993a7257d9cc38d7d4ab3ea8e1b8a"
+    },
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06B-fabric-mask.png",
+      "sha256": "165a029880c5d7d601a672848a07a288849e26a8e802b00b96133b5331fe0248"
+    },
+    {
+      "path": "art-source/cohesion-2026-12-13/derived/VELVET-06C-fabric-mask.png",
+      "sha256": "0ef5295bbb32beeac4a80a47a2cab2c8d892204432a0d0794d5195c72189c4bc"
+    }
+  ],
+  "approved_sources": [
+    {
+      "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+      "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d"
+    },
+    {
+      "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+      "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204"
+    },
+    {
+      "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+      "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f"
+    }
+  ],
+  "rejected_images": {
+    "A-mask.png": "53a99a68629d825ee4bfb8701b4e9fb846ace19cb22c387937b164ae2e16b662",
+    "A.png": "b6964566b37f8a2082905f6c88607430442f51a9d38acaac562dbbe7d29f0f0d",
+    "B-mask.png": "e445185010ceb7cc41e794948d6524828bd5ac634f099199b140b67fd5185172",
+    "B.png": "f689c904282821116dc9e9efceb9bed5107f5889df54b48474dd4a1ccce44cb8",
+    "C-mask.png": "027cbc149ca878a3e18ef81e422e1696b604101ef7b154e61c49f591a676203a",
+    "C.png": "0ff984df8541b64ee46f44ebbd6572b972d076e520b768cd2fbfd39ab1f7249d"
+  },
+  "visual_failures": [
+    "Moth: the wider cloth hue selection whitens parts of approved pink leaf/petal infills.",
+    "Rose: coarse protection of pink flowers/buds preserves unwanted mulberry fabric halos.",
+    "Crescent: improved ivory appearance alone does not prove exact painted-trim preservation across the full set."
+  ],
+  "scope": "Rejected CPU material-separation diagnostic; not corrected runtime textures, import/GPU/Android validation or creative approval."
+}

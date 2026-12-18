@@ -1,5 +1,7 @@
 # Technical art department state
 
+**Velvet-only follow-up, December 17:** branch `art/velvet-ivory-correction` from `fa2ea9d`. Correction remains **unresolved**, not integrated or ready: a wider source-color selection changes pink decorative infills, while coarse protection leaves mulberry halos. Tests were rejected; no historical artwork/derivatives changed. [Specific fabric/trim source request and engineering handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md); [empty integration allowlist](art-review/velvet-ivory-correction/integration-status.json). Next input is artist-confirmed material separation, not a replacement illustration or another broad direction approval. This does not prove manual separation impossible; it records the failed method and its fidelity limit. Other departments/stories were not developed in this follow-up.
+
 December 17, 2026 · Lead Technical Artist: Codex · development approval is separate from final release acceptance.
 
 Published deliverable checkpoint: **`8338c25`**, pushed to [art/selene-gallery-review](https://github.com/Eren-Enou/Moonburrow/tree/art/selene-gallery-review). Later documentation commits only record publication/handoff; no merge into engineering or main.
