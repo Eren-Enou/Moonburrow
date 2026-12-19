@@ -66,15 +66,18 @@ func show_result(id: String, result: Dictionary) -> void:
 	var item := domain.tale(id)
 	if not result.get("finished", false):
 		# A part that ends without a word goes straight on to the next.
-		if result.lines.is_empty():
+		if result.lines.is_empty() and not result.has("grew"):
 			open(id)
 			return
-		var box := scene(item, "Leave it there")
+		var box := scene(item, "Leave it there", Callable(), 116 if result.has("grew") else 206)
+		if result.has("grew"): box.add_child(grown_picture(id, result.grew))
 		lines(box, result.lines)
 		add_button(box, "Carry on", open.bind(id), "TellingOnward_" + id)
 		return
 	ended = true
 	var same := JSON.stringify(tidy((domain as MoonTelling).remembered())) == JSON.stringify(tidy(first.record().done.get(id, {})))
+	# What the tale made goes on living from its first telling, so that one stays.
+	if not first.redesign_scene(id).is_empty(): same = true
 	var box := scene(item, "Close the book" if same else "Keep the first telling")
 	lines(box, result.lines)
 	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))

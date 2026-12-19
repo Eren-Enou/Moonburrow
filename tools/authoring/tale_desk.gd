@@ -95,7 +95,7 @@ func desk() -> void:
 static func scenes(item: Dictionary) -> Array:
 	var result: Array = []
 	for stage in item.stages:
-		if stage.has("scene"): result.append(str(stage.scene))
+		if stage.has("scene") and str(stage.scene) not in result: result.append(str(stage.scene))
 	if item.get("practice", {}).has("scene"): result.append(str(item.practice.scene))
 	return result
 
@@ -154,7 +154,8 @@ func drawn(scene_id: String, arrangement: Dictionary, height: float) -> Control:
 		if scene_id in scenes(item): owner = str(item.id)
 	var paper := MoonTelling.new(app.tales, owner)
 	paper.record().active[owner] = {"stage": paper.tale(owner).stages[0].id, "picks": {}, "scenes": {scene_id: arrangement}}
-	return MoonTalesView.new(app, paper).picture(owner, scene_id, height)
+	var phases: Array = MoonTales.scene_def(scene_id).get("growth", [])
+	return MoonTalesView.new(app, paper).picture(owner, scene_id, height, "", {}, str(phases.back().id) if not phases.is_empty() else "")
 
 # --- Review pictures ----------------------------------------------------------
 
@@ -213,6 +214,10 @@ func tale_shots(id: String) -> void:
 					await shot("%s_%s_%s_writing" % [label, beat.id, option.id])
 				telling.answer_beat(id, beat_index, str(option.id), Walker.OWN_NAME)
 				await shot("%s_%s_%s" % [label, beat.id, option.id])
+		if stage.type == "tend":
+			begin(str(stage.id))
+			telling.tended(id, str(stage.id))
+			await shot("%s_grown" % label)
 		if stage.type == "experiment":
 			for way in Walker.experiments(str(stage.experiment)):
 				begin(str(stage.id))
@@ -228,6 +233,14 @@ func tale_shots(id: String) -> void:
 	(telling.domain as MoonTelling).finish(id, [])
 	memory()
 	await shot("%s_90_memory" % id)
+	if item.has("redesign"):
+		app.tales_view.visit(id)
+		await shot("%s_91_visit" % id)
+		app.tales_view.redesign(id)
+		await shot("%s_92_redesign" % id)
+		app.tales_view.preview_redesign(id)
+		await shot("%s_93_preview" % id)
+		app.tales_view.leave_redesign(id)
 	for scene_id in scenes(item):
 		var count := ceili(Walker.arrangements(MoonTales.scene_def(scene_id), true).size() / 8.0)
 		for page in count:

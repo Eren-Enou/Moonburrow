@@ -138,6 +138,7 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 | `choose` | `prompt`, `options` | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
 | `give` | `offerings` (recipe ids) | A button per listed treat the player has brewed. Giving spends one; treats can always be brewed again |
+| `tend` | `scene`, `prompt`, `action`, `grows` | One action on something that grows (below, "Growing"). Its button says `action`; the scene then changes to the phase `grows`, with the stage's `lines`. Always succeeds, costs nothing, and is saved at once |
 | `talk` | `lines` | A single line of conversation with "Listen". Prefer `conversation` |
 
 **Prompts** (`choose`, `arrange`, `keeper`) may be one line or a list of lines, said in order before the question. **A give stage** may add `"remembers": true` (the offering actually given is kept in `picks` under the stage id, so lines can test `{"choice": "<stage id>", "is": "<recipe id>"}`) and `"chosen_by": "<question id>"` (a question whose answer ids are recipe ids: that treat is offered first and named by `{choice:…}` in the hint; any listed treat may still be given, and if the chosen one is not in Craft yet the hint says when it will be). A **conversation may end on a question**: the reply is shown with "Carry on".
@@ -175,6 +176,18 @@ A scene lives in the top-level `scenes` list:
 | `canvas` | Optional `[width, height]` of the painting the scene is laid out on. Needed for any layer with `at`; the picture then keeps those proportions, and every placed piece scales with it (Velvet: 1280 × 720) |
 | `legacy_base`, option `legacy_layers` | Only in a scene with retired choices: the pictures an arrangement made **before** the scene was repainted is drawn with. An arrangement holding a retired option or colour is drawn whole in these (and the retired option's own layers), so it never mixes two styles; anything else is drawn with the new ones. Button's table keeps its first sketches this way |
 | `effects` | Optional combination effects: `{"id", "when": {"<category>": "<option>" or ["<option>", …]}, "layers", "reaction"}`. When every listed category holds, the effect's layers are drawn too, and the moment it comes together the familiar says its `reaction` instead of the option's own line. Needs layers or a reaction (or both). Works in tale arrangements and in practice |
+
+### Growing, and a garden that goes on living
+
+A scene may have `growth`: two or more phases in order, each `{"id", "layers"}`. The last may have no layers; its picture is then the scene's `effects`, which must cover every arrangement. The scene is drawn at the phase the tale has reached: the first while it is arranged, then one further for each `tend` stage, in order, none of them conditional. The validator insists it is full grown by the end. Nothing extra is saved, nothing is timed, and the arrangement never changes as it grows.
+
+With `"redesign": {"scene": "<id>"}` the finished tale's card and memory also lead to what was made as it stands now: look, Redesign, Preview, Keep arranging, Confirm, Cancel, and Return to the original arrangement. Optional words: `visit` (the button, otherwise "Visit it") and `prompt` (said on arriving at the arranging). Conditional lines and placeholders always speak of the **first** arrangement, except a remark made while redesigning. "Tell it again" never replaces the first telling of such a tale.
+
+A scene whose `canvas` is taller than wide, or that has `growth`, is drawn the width of the page (`MoonTalesView.roomy`); the rest are 250 tall.
+
+A part that ends with no `lines` goes straight on to the next when that is also with the familiar. Give a part `lines` when there should be a pause.
+
+Examples, with stand-in words and real art: `tests/fixtures/morel_garden_technical.json`, `tests/fixtures/wisp_moonwater_technical.json`. Tests: `tests/garden_test.gd`.
 
 ### Experiments: two things, and a way to ask
 

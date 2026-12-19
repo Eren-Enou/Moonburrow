@@ -1,5 +1,6 @@
 # Known issues, limits and open gates
 
+- **Nothing from December 19 has been on a phone:** Wisp's tall scene, Morel's garden, and the removed empty pages in Button, Hex and Velvet (`feat/wisp-morel-integration`). Layout was looked at in desktop pictures at the Moto G's size only. Texture memory is calculated, not measured.
 - **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").
 - **Small pictures are now held between pages, about 30 MB at most.** They make pages open sooner on the desktop. Whether the Moto G has the memory to spare is to be measured; `MoonUI.KEPT_SIZE` in `scripts/ui/ui_kit.gd` is the one place to change it.
 - **Compact buttons are about 43 dp tall on the Moto G and 40 dp on the S26 Ultra**, under Android's advised 48. Main buttons are above it. Left as they are: taller ones push choices off the screen. Watch for missed taps in a playtest.

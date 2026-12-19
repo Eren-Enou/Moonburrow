@@ -1,6 +1,19 @@
 # Agent handoff — Moonburrow
 
-## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026 (latest)
+## Wisp's scene and Morel's garden, without their words — December 19, 2026 (latest)
+
+**Branch:** `feat/wisp-morel-integration`, on top of MB-0001 (`be9b95a`). Merging it into `feat/keepers-atelier` needs the developer's approval and brings MB-0001 with it. In no build; not seen on a phone.
+
+**Done:** DEVELOPMENT_LOG.md, December 19. Both tales are technical drafts in `tests/fixtures/`; no player can reach them. Button, Hex and Velvet lost their empty "Next: …" pages.
+
+**Needs the developer:**
+- Morel: the production handoff package, in `Moonburrow-Art-Inbox/morel-story/`. Do not write the narrative from a summary.
+- Wisp: the approved narrative, what (if anything) each lantern place means, the tale's ids and name, its reward.
+- The phone: another session held the device lease. Then a playtest build, for speed, memory, legibility and touch.
+
+**Next:** put Morel's approved words into content/tales.json and run the package's `qa/Acceptance.md` (docs/tales/MOREL_ARCHITECTURE.md).
+
+## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).

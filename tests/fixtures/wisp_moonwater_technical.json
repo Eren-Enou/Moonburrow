@@ -1,0 +1,163 @@
+{
+ "tales": [
+  {
+   "id": "wisp_lanterns_technical",
+   "familiar": "wisp",
+   "status": "TECHNICAL DEMONSTRATION: not narrative, not in the game, no saved IDs agreed",
+   "name": "Where the Lanterns Go",
+   "offer": "[Stand-in: the offer.]",
+   "requires": [
+    {
+     "kind": "familiar",
+     "id": "wisp"
+    }
+   ],
+   "opening": [
+    "[Stand-in: the opening.]"
+   ],
+   "accept": "Begin",
+   "stages": [
+    {
+     "id": "lantern",
+     "type": "arrange",
+     "title": "Set the lantern",
+     "scene": "wisp_moonwater",
+     "pose": "res://assets/familiars/poses/wisp_lantern.png",
+     "prompt": "[Stand-in: where the lantern goes.]"
+    }
+   ],
+   "ending": [
+    "[Stand-in: the ending.]"
+   ],
+   "ending_scene": "wisp_moonwater",
+   "reward": {
+    "note": "still_to_make"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "wisp_moonwater",
+   "name": "Moonwater",
+   "canvas": [
+    1188,
+    1320
+   ],
+   "base": [
+    {
+     "art": "res://assets/tales/wisp_lanterns/moonwater.png",
+     "at": [
+      0,
+      0
+     ],
+     "order": 0
+    }
+   ],
+   "categories": [
+    {
+     "id": "position",
+     "name": "The lantern",
+     "default": "centre",
+     "options": [
+      {
+       "id": "left",
+       "name": "Left",
+       "word": "left",
+       "layers": [
+        {
+         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "at": [
+          218,
+          725
+         ],
+         "order": 10
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "at": [
+          218,
+          707
+         ],
+         "order": 20
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "at": [
+          246,
+          579
+         ],
+         "order": 30
+        }
+       ],
+       "reaction": "[Stand-in: Wisp, with the lantern to the left.]"
+      },
+      {
+       "id": "centre",
+       "name": "Centre",
+       "word": "centre",
+       "layers": [
+        {
+         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "at": [
+          503,
+          725
+         ],
+         "order": 10
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "at": [
+          503,
+          707
+         ],
+         "order": 20
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "at": [
+          531,
+          579
+         ],
+         "order": 30
+        }
+       ],
+       "reaction": "[Stand-in: Wisp, with the lantern in the centre.]"
+      },
+      {
+       "id": "right",
+       "name": "Right",
+       "word": "right",
+       "layers": [
+        {
+         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "at": [
+          788,
+          725
+         ],
+         "order": 10
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "at": [
+          788,
+          707
+         ],
+         "order": 20
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "at": [
+          816,
+          579
+         ],
+         "order": 30
+        }
+       ],
+       "reaction": "[Stand-in: Wisp, with the lantern to the right.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

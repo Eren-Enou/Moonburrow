@@ -116,7 +116,7 @@ Written by hand; `tools/update_asset_manifest.py` would drop it.
 
 ## Wisp on Moonwater V2 (2026-12-17, provisional)
 
-Written by hand; `tools/update_asset_manifest.py` would drop it. Staged selectively from `art/wisp-moonwater-v2` @ 9fb798b (central package `technical/wisp-moonwater-v2`), per its `docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md` and `integration-manifest.json`. Exact bytes, never re-encoded. Import: lossless, straight alpha, no border processing, no mipmaps; size limit 0 except FP3 (512). Fresh UIDs at these paths. Layout: `assets/tales/wisp_lanterns/registration.json` (canvas 1188×1320, top-left `at`, scale 1). Asset staging only: nothing loads these files yet, because Wisp's tale isn't written. Checked by `tests/wisp_moonwater_assets_test.gd`. **Approval:** Eren approved development integration of all three lantern positions on December 17. Provisional, not final release approval. GPU render, framing, memory and phone checks are still to do.
+Written by hand; `tools/update_asset_manifest.py` would drop it. Staged selectively from `art/wisp-moonwater-v2` @ 9fb798b (central package `technical/wisp-moonwater-v2`), per its `docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md` and `integration-manifest.json`. Exact bytes, never re-encoded. Import: lossless, straight alpha, no border processing, no mipmaps; size limit 0 except FP3 (512). Fresh UIDs at these paths. Layout: `assets/tales/wisp_lanterns/registration.json` (canvas 1188×1320, top-left `at`, scale 1). Only the technical draft `tests/fixtures/wisp_moonwater_technical.json` draws them, because Wisp's tale isn't written. Checked by `tests/wisp_moonwater_assets_test.gd`. **Approval:** Eren approved development integration of all three lantern positions on December 17. Provisional, not final release approval. GPU render, framing, memory and phone checks are still to do.
 
 | Path | Size | Order | Source (SHA-256) | Shipped SHA-256 |
 |---|---|---|---|---|
@@ -127,3 +127,36 @@ Written by hand; `tools/update_asset_manifest.py` would drop it. Staged selectiv
 | res://assets/familiars/poses/wisp_lantern.png | 410×512 (512 px cap) | — (story pose) | central `review/celestial/WISP-01_fp3.png` @ 4f10a59 (cde54b40…), cropped and fitted by Codex | 4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3 |
 
 Positions (texture top-left): left: reflection (218,725), glow (218,707), lantern (246,579), contact (285,730). Centre: (503,725), (503,707), (531,579), contact (570,730). Right: (788,725), (788,707), (816,579), contact (855,730). Wisp's everyday art (`wisp_everyday.png`, WISP-00-H5) is unchanged and is still the catalogue picture.
+
+## Morel's garden, modular V2 (2026-12-19, provisional)
+
+Written by hand; `tools/update_asset_manifest.py` would drop it. 26 runtime pictures copied byte for byte from `art/morel-modular-v2` @ 096307d (central package `technical/morel-modular-v2` @ 0bae08e). `empty.png` was left out: options that draw nothing are `bare`. Canvas 1280×801, top-left `at`, scale 1. Import as prepared: lossless, no border processing, no mipmaps. Only the technical draft `tests/fixtures/morel_garden_technical.json` draws them. Hashes, places and orders are pinned in `tests/garden_test.gd`. Provisional, not final release approval.
+
+| Runtime file | Size | Order, place | sha256 |
+|---|---|---|---|
+| res://assets/tales/morel_dream/tray.png | 1280×801 | 0, at (0,0) | 27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03 |
+| res://assets/tales/morel_dream/soil.png | 396×108 | 10, at (442,437) | cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54 |
+| res://assets/tales/morel_dream/lichen.png | 300×94 | 10, at (490,451) | ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a |
+| res://assets/tales/morel_dream/leaf.png | 220×111 | 30, at (335,303) | effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44 |
+| res://assets/tales/morel_dream/leaf-shadow.png | 183×38 | 29, at (353,375) | 0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0 |
+| res://assets/tales/morel_dream/bark.png | 235×132 | 30, at (326,292) | d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3 |
+| res://assets/tales/morel_dream/bark-shadow.png | 194×38 | 29, at (346,387) | 4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52 |
+| res://assets/tales/morel_dream/stones.png | 99×76 | 70, at (800,427) | 99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d |
+| res://assets/tales/morel_dream/stones-shadow.png | 92×38 | 69, at (803,470) | 2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34 |
+| res://assets/tales/morel_dream/flowers.png | 112×85 | 70, at (790,416) | b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998 |
+| res://assets/tales/morel_dream/flowers-shadow.png | 103×38 | 69, at (794,466) | e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850 |
+| res://assets/tales/morel_dream/amethyst.png | 105×78 | 70, at (798,423) | e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c |
+| res://assets/tales/morel_dream/amethyst-shadow.png | 97×38 | 69, at (802,465) | abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907 |
+| res://assets/tales/morel_dream/dormant.png | 60×50 | 50, at (610,455) | d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7 |
+| res://assets/tales/morel_dream/dormant-shadow.png | 65×38 | 49, at (607,474) | 569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37 |
+| res://assets/tales/morel_dream/emerge.png | 92×127 | 50, at (594,378) | 456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd |
+| res://assets/tales/morel_dream/emerge-shadow.png | 86×38 | 49, at (597,471) | ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e |
+| res://assets/tales/morel_dream/develop.png | 150×173 | 50, at (565,332) | b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476 |
+| res://assets/tales/morel_dream/develop-shadow.png | 130×38 | 49, at (574,469) | 9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d |
+| res://assets/tales/morel_dream/moonbloom.png | 328×306 | 50, at (476,218) | 5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c |
+| res://assets/tales/morel_dream/moonbloom-shadow.png | 267×38 | 40, at (506,503) | 15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e |
+| res://assets/tales/morel_dream/wildsong.png | 345×308 | 50, at (468,218) | 09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6 |
+| res://assets/tales/morel_dream/wildsong-shadow.png | 280×38 | 40, at (500,505) | 04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0 |
+| res://assets/tales/morel_dream/crystalroot.png | 265×280 | 50, at (504,245) | 4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417 |
+| res://assets/tales/morel_dream/crystalroot-shadow.png | 218×38 | 40, at (527,504) | dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc |
+| res://assets/tales/morel_dream/moonbloom-ground-light.png | 150×65 | 45, at (600,483) | cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646 |

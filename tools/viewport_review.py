@@ -21,6 +21,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 GODOT = ROOT / '.tools/godot/Godot_v4.5.2-stable_win64_console.exe'
+if not GODOT.exists():
+    # A linked worktree uses the main checkout's Godot, as run_checks.ps1 does.
+    GODOT = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()).parent / GODOT.relative_to(ROOT)
 PHONES = {
     's26-ultra': (1440, 3120),      # primary presentation target, full resolution
     's26-ultra-fhd': (1080, 2340),  # the same phone at Samsung's lower screen setting

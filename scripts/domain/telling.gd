@@ -61,5 +61,7 @@ func remembered() -> Dictionary:
 func replace_memory(real: MoonTales) -> Dictionary:
 	var memory := remembered()
 	if memory.is_empty() or not real.done(told): return {"ok": false, "message": "That telling has no ending yet."}
+	# What goes on living after the tale has one beginning, and keeps it.
+	if not real.redesign_scene(told).is_empty(): return {"ok": false, "message": "The first telling stays as it was."}
 	real.record().done[told] = memory
 	return {"ok": true, "message": "Remembered this way now.", "cue": "page"}

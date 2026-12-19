@@ -1,5 +1,16 @@
 # Development log
 
+## December 19, 2026 — Wisp's scene shown, Morel's garden built without its words, fewer empty pages
+
+Branch `feat/wisp-morel-integration`, on top of `be9b95a`. Not merged; in no build; **not seen on a phone**.
+
+- **Wisp.** Moonwater V2 is shown whole at 1188×1320, the width of the page, with the lantern, reflection and glow at each of the three registered places (within 0.6 px on screen). A tall scene used to be squeezed into a 250-high frame; `MoonTalesView.roomy` gives it room. FP3 is the story pose and the everyday H5 is unchanged. The painting is static, so reduced motion has nothing to change. It is a technical draft (`tests/fixtures/wisp_moonwater_technical.json`): not in content/tales.json, no player can reach it. Missing: the approved narrative, what choosing a place means, saved ids, a reward.
+- **Morel.** All but the words: docs/tales/MOREL_ARCHITECTURE.md. New in the framework: scene `growth`, the `tend` stage, and the screens for `redesign`. The save format is unchanged.
+- **Pacing.** Button, Hex and Velvet stopped on an empty page ("Next: …", one button) after being accepted and between parts that end without a word. They now go straight on, as "Tell it again" already did. No line changed. Journal objectives are still on the journal card.
+- **Texture memory, calculated and not measured:** Wisp's scene about 6.1 MiB; one garden about 4.0 to 4.7 MiB.
+- **Tools.** `tale_preview.py` pictures work from a linked worktree.
+- **Cinder, Selene, Nyx, against what exists:** Nyx's five story pages are the condition `{"kind": "story", "count": 5}`, independent of other tales, and the selector is an arrangement scene. Cinder's two quilt places are an arrangement scene, and the truffle is a `give` stage with `optional` and `remembers`, spent only when given. Selene's optional Keeper and lasting snapshot are a `keeper` stage with `optional`; drawing the portrait inside the painted frame is still to write, and needs the frame's registration from Codex. All three wait for approved words and prepared art.
+
 ## December 17, 2026 — Wisp's Moonwater V2 art staged (assets only)
 
 - **What came in.** The five resources Eren approved for development integration on December 17 (central package `technical/wisp-moonwater-v2`, art branch `art/wisp-moonwater-v2` @ 9fb798b), taken selectively per that branch's `CLAUDE_HANDOFF.md` and `integration-manifest.json`: Moonwater V2 (1188×1320, the original painting's exact bytes), the lantern, its reflection and glow, under `assets/tales/wisp_lanterns/`, and Wisp's FP3 story pose as `assets/familiars/poses/wisp_lantern.png`. All five are byte-identical to the manifest's sha256. The art branch was not merged; no previews, masks, recipes, approval documents or fixtures were brought in.

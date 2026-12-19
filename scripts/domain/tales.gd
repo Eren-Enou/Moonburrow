@@ -30,10 +30,13 @@ var chatter := {}
 # {"scene", "chosen"}. Never saved: only confirming keeps it, and cancelling
 # leaves everything as it was.
 var drafts := {}
+# The tale whose draft is being remarked on just now. Everything else that is
+# said of a finished tale is about what it remembers, never about a draft.
+var remarking := ""
 
-const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
+const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment", "tend"]
 # Stages that happen in conversation with the familiar, rather than in the world.
-const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
+const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name", "experiment", "tend"]
 # Parts an `optional` stage may be: ones that ask something of the player.
 const OPTIONAL_TYPES := ["gather", "give", "keeper", "name"]
 # What a conditional line may test (TALE_AUTHORING.md, "Lines").
@@ -224,7 +227,7 @@ func ready(id: String) -> bool:
 		"talk": return true
 		"gather": return met_count(id) >= int(current.need)
 		"give": return not offerings_ready(id).is_empty()
-		"choose", "conversation", "arrange", "name", "experiment": return true
+		"choose", "conversation", "arrange", "name", "experiment", "tend": return true
 		"keeper": return not state.value.atelier.get("keeper_designs", []).is_empty()
 	return false
 
@@ -304,6 +307,13 @@ func advance(id: String, choice: String = "") -> Dictionary:
 			record().active[id]["scenes"] = record().active[id].get("scenes", {})
 			record().active[id].scenes[str(current.scene)] = chosen
 			lines = say(id, current.get("lines", []))
+		"tend":
+			# One action, always the right one; what was arranged stays as it is
+			# and grows to its next phase. Moving on is what is saved, so a phase
+			# once reached is never lost.
+			var grew := {"scene": str(current.scene), "from": grown_to(id, str(current.scene)), "to": str(current.grows)}
+			lines = say(id, current.get("lines", []))
+			return move_on(id, current, lines).merged({"grew": grew})
 		"experiment":
 			if discovery(id, str(current.experiment)).is_empty(): return {"ok": false, "message": "Choose one to remember first. Any of them."}
 			lines = say(id, current.get("lines", []))
@@ -435,7 +445,7 @@ func line_holds(id: String, test: Dictionary) -> bool:
 	if test.has("choice"): return str(picks_of(subject).get(str(test.choice), "")) in wanted
 	if test.has("scene"):
 		if not active(subject) and not done(subject): return false
-		return str(selection(subject, str(test.scene)).get(str(test.get("category", "")), {}).get("option", "")) in wanted
+		return str(spoken_selection(subject, str(test.scene)).get(str(test.get("category", "")), {}).get("option", "")) in wanted
 	return false
 
 # The lines that hold now, with their placeholders filled in.
@@ -474,7 +484,7 @@ func format_line(id: String, text: String) -> String:
 		else:
 			var scene_id := found.get_string(2)
 			var category := found.get_string(3)
-			var pick: Dictionary = selection(id, scene_id).get(category, {})
+			var pick: Dictionary = spoken_selection(id, scene_id).get(category, {})
 			if found.get_string(4) == "color":
 				# {scene:ID.CAT.color}: the colour chosen for that part.
 				var colour := scene_color(scene_category(scene_def(scene_id), category), str(pick.get("color", "")))
@@ -596,6 +606,19 @@ func selection(id: String, scene_id: String) -> Dictionary:
 	elif done(id): saved = record().done[id].get("scenes", {}).get(scene_id, {})
 	return completed(scene_id, saved)
 
+# What the tale itself holds: the arrangement under way, or the one its memory
+# keeps. Never a draft and never a practice.
+func kept_arrangement(id: String, scene_id: String) -> Dictionary:
+	var entry: Dictionary = record().active.get(id, record().done.get(id, {}))
+	return completed(scene_id, entry.get("scenes", {}).get(scene_id, {}))
+
+# The arrangement words are about. An open redesign is only spoken of by the
+# remarks made while arranging it (`remarking`): a memory, an afterword or
+# another tale's line goes on describing what was made.
+func spoken_selection(id: String, scene_id: String) -> Dictionary:
+	if drafts.has(id) and remarking != id: return kept_arrangement(id, scene_id)
+	return selection(id, scene_id)
+
 # Every category of the scene, as saved or else at its default.
 static func completed(scene_id: String, saved: Dictionary) -> Dictionary:
 	var result := {}
@@ -618,6 +641,8 @@ func arrange(id: String, category_id: String, option_id: String, color_id: Strin
 		# Choosing anew never keeps a retired colour.
 		if not offered_colors.any(func(entry: Dictionary) -> bool: return entry.id == color_id): color_id = str(offered_colors[0].id) if not offered_colors.is_empty() else ""
 	if not category.get("colors", []).any(func(entry: Dictionary) -> bool: return entry.id == color_id) and not color_id.is_empty(): return {"ok": false, "message": "That is not one of the colours."}
+	# What a combination brings about is only seen once everything has grown.
+	var settled := full_grown(scene, grown_to(id, scene.id))
 	var effects_before := effects(scene, selection(id, scene.id))
 	chosen[category_id] = {"option": option_id, "color": color_id}
 	if active(id):
@@ -631,9 +656,12 @@ func arrange(id: String, category_id: String, option_id: String, color_id: Strin
 	elif before.color != color_id: reaction = str(category.get("color_reaction", ""))
 	# A combination that has just come together says its own line instead.
 	for effect in effects(scene, chosen):
-		if effect not in effects_before and effect.has("reaction"): reaction = str(effect.reaction)
+		if settled and effect not in effects_before and effect.has("reaction"): reaction = str(effect.reaction)
 	if scene.has("occasional"): reaction = now_and_then(id, scene, category_id, before, chosen[category_id], reaction)
-	return {"ok": true, "changed": true, "reaction": format_line(id, reaction) if not reaction.is_empty() else ""}
+	remarking = id
+	var remark := format_line(id, reaction) if not reaction.is_empty() else ""
+	remarking = ""
+	return {"ok": true, "changed": true, "reaction": remark}
 
 # A familiar who only remarks now and then (a scene's `occasional`): never on
 # two choices running, each remark once a session, and something to say about
@@ -674,8 +702,12 @@ func now_and_then(id: String, scene: Dictionary, category_id: String, before: Di
 # An arrangement that holds a retired choice was made for the older pictures:
 # it is drawn whole in them (`legacy_base`, each option's `legacy_layers`),
 # never as old pieces on new art.
-func scene_layers(id: String, scene_id: String, arrangement: Dictionary = {}) -> Array:
+#
+# A scene with `growth` also draws the phase it has reached (or the `phase`
+# asked for); its combination effects are what the last phase looks like.
+func scene_layers(id: String, scene_id: String, arrangement: Dictionary = {}, phase: String = "") -> Array:
 	var scene := scene_def(scene_id)
+	if phase.is_empty(): phase = grown_to(id, scene_id)
 	var chosen := completed(scene_id, arrangement) if not arrangement.is_empty() else selection(id, scene_id)
 	var older := scene.has("legacy_base") and arranged_before(scene, chosen)
 	var result: Array = []
@@ -690,8 +722,12 @@ func scene_layers(id: String, scene_id: String, arrangement: Dictionary = {}) ->
 		var option := scene_option(scene, category.id, pick.option)
 		for layer in option.get("legacy_layers" if older and option.has("legacy_layers") else "layers", []):
 			result.append(drawn(layer, str(pick.color), tint if layer.get("tint", false) else Color.WHITE))
-	for effect in effects(scene, chosen):
-		for layer in effect.get("layers", []): result.append(drawn(layer, "", Color.WHITE))
+	for entry in scene.get("growth", []):
+		if entry.id == phase:
+			for layer in entry.get("layers", []): result.append(drawn(layer, "", Color.WHITE))
+	if full_grown(scene, phase):
+		for effect in effects(scene, chosen):
+			for layer in effect.get("layers", []): result.append(drawn(layer, "", Color.WHITE))
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
 	return result
 
@@ -700,6 +736,29 @@ static func drawn(layer: Dictionary, color_id: String, tint: Color) -> Dictionar
 	var result := {"art": art, "order": float(layer.get("order", 0)), "tint": tint}
 	if layer.has("at"): result.at = Vector2(layer.at[0], layer.at[1])
 	return result
+
+# --- Growing ---------------------------------------------------------------
+#
+# A scene with `growth` (a list of phases, in order) grows as the tale's `tend`
+# parts are done, one action each. Where it has got to is read from where the
+# tale has got to, so nothing more is saved, nothing is timed, and a closed
+# game comes back to exactly the phase it left. A finished tale is full grown.
+
+static func full_grown(scene: Dictionary, phase: String) -> bool:
+	var phases: Array = scene.get("growth", [])
+	return phases.is_empty() or str(phases.back().id) == phase
+
+# The phase this telling has reached ("" for a scene that does not grow).
+func grown_to(id: String, scene_id: String) -> String:
+	var phases: Array = scene_def(scene_id).get("growth", [])
+	if phases.is_empty(): return ""
+	if not active(id): return str(phases.back().id)
+	var current := stage(id)
+	var reached := str(phases[0].id)
+	for entry in path(id):
+		if entry == current: break
+		if str(entry.type) == "tend" and str(entry.scene) == scene_id: reached = str(entry.grows)
+	return reached
 
 # Whether an arrangement holds something only the older pictures have.
 static func arranged_before(scene: Dictionary, chosen: Dictionary) -> bool:
@@ -1080,10 +1139,12 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				errors.append_array(check_reactions(item, str(practice_def.scene), cat))
 		if item.has("redesign"):
 			var redesign_def: Variant = item.redesign
-			if not redesign_def is Dictionary or redesign_def.keys() != ["scene"] or not item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(redesign_def.get("scene", ""))):
-				errors.append("Tale %s: redesign is {\"scene\": one of the scenes the tale arranges}" % id)
+			if not redesign_def is Dictionary or not redesign_def.keys().all(func(key: Variant) -> bool: return key in ["scene", "visit", "prompt"]) or not item.stages.any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(redesign_def.get("scene", ""))):
+				errors.append("Tale %s: redesign is {\"scene\": one of the scenes the tale arranges}, with optional words: visit and prompt" % id)
 			elif str(item.get("practice", {}).get("scene", "")) == str(redesign_def.scene):
 				errors.append("Tale %s: a scene is practised or redesigned, not both" % id)
+			else:
+				errors.append_array(check_plain(redesign_def, "Tale %s redesign" % id, ["visit", "prompt"]))
 		if item.has("ending_discovery") and not str(item.ending_discovery) in experiments_of(item): errors.append("Tale %s: ending_discovery must name an experiment one of its parts holds" % id)
 		if item.has("ending_cue") and not MoonAudio.known(str(item.ending_cue)): errors.append("Tale %s: unknown ending_cue" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
@@ -1202,8 +1263,10 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
 					else: errors.append_array(check_reactions(item, str(entry.scene), cat))
 					errors.append_array(check_prompt(item, entry, where, cat))
+				"tend": errors.append_array(check_tend(item, entry, where, cat))
 				_:
 					errors.append(where + ": unknown stage type " + str(entry.get("type", "")))
+		errors.append_array(check_growing(item, "Tale " + id))
 		if older: continue
 		var reward: Dictionary = item.get("reward", {})
 		if reward.is_empty(): errors.append("Tale %s has no reward" % id)
@@ -1230,6 +1293,34 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 	errors.append_array(cycles())
 	errors.append_array(validate_scenes())
 	errors.append_array(MoonExperiments.validate(data.get("experiments", [])))
+	return errors
+
+# One action on something that grows: words, a button, and the phase it leads to.
+func check_tend(item: Dictionary, entry: Dictionary, where: String, cat: MoonCatalog) -> PackedStringArray:
+	var errors := check_prompt(item, entry, where, cat)
+	var phases: Array = scene_def(str(entry.get("scene", ""))).get("growth", [])
+	if phases.is_empty(): errors.append(where + ": tend needs a scene that grows (growth)")
+	elif not phases.slice(1).any(func(phase: Dictionary) -> bool: return phase.get("id") == entry.get("grows")): errors.append(where + ": grows must name a later phase of the scene")
+	if str(entry.get("action", "")).strip_edges().is_empty(): errors.append(where + ": tend needs an action, the words on its button")
+	errors.append_array(check_plain(entry, where, ["action"]))
+	var earlier: Array = item.stages.slice(0, item.stages.find(entry))
+	if not earlier.any(func(part: Dictionary) -> bool: return part.get("type") == "arrange" and part.get("scene") == entry.get("scene") and not part.has("if")): errors.append(where + ": what is tended must be arranged in an earlier part")
+	return errors
+
+# What grows only ever grows, and is full grown by the end.
+static func check_growing(item: Dictionary, where: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	for scene_id in scenes_of(item):
+		var phases: Array = scene_def(scene_id).get("growth", []).map(func(phase: Dictionary) -> String: return str(phase.get("id", "")))
+		if phases.is_empty(): continue
+		var at := 0
+		for entry in item.get("stages", []):
+			if entry.get("type") != "tend" or entry.get("scene") != scene_id: continue
+			if entry.has("if"): errors.append("%s: part %s cannot have an if, or the growth could be missed" % [where, entry.get("id", "?")])
+			var to: int = phases.find(str(entry.get("grows", "")))
+			if to != at + 1: errors.append("%s: part %s must grow to the very next phase" % [where, entry.get("id", "?")])
+			at = maxi(at, to)
+		if at != phases.size() - 1: errors.append("%s: %s is not full grown by the end" % [where, scene_id])
 	return errors
 
 static func experiments_of(item: Dictionary) -> Array:
@@ -1376,6 +1467,32 @@ func validate_scenes() -> PackedStringArray:
 						if scene_option(scene, str(category_id), str(option_id)).is_empty(): errors.append(where + ": effect %s names an unknown %s option %s" % [effect_id, category_id, option_id])
 			if effect.get("layers", []).is_empty() and str(effect.get("reaction", "")).is_empty(): errors.append(where + ": effect %s does nothing" % effect_id)
 			for layer in effect.get("layers", []): errors.append_array(check_layer(layer, where, scene))
+		if scene.has("growth"): errors.append_array(check_phases(scene, where))
+	return errors
+
+# Phases in order, each drawn. The last may leave its picture to the effects,
+# which then have to cover every arrangement there is.
+static func check_phases(scene: Dictionary, where: String) -> PackedStringArray:
+	var phases: Variant = scene.growth
+	if not phases is Array or phases.size() < 2 or not phases.all(func(phase: Variant) -> bool: return phase is Dictionary and str(phase.get("id", "")).is_valid_identifier()): return PackedStringArray([where + ": growth is two or more phases, each with an id"])
+	var errors := PackedStringArray()
+	var ids: Array = []
+	for phase in phases:
+		if phase.id in ids: errors.append(where + ": growth phase %s is named twice" % phase.id)
+		ids.append(phase.id)
+		for layer in phase.get("layers", []): errors.append_array(check_layer(layer, where, scene))
+		if phase.get("layers", []).is_empty() and phase != phases.back(): errors.append(where + ": growth phase %s draws nothing" % phase.id)
+	if not phases.back().get("layers", []).is_empty(): return errors
+	var ways: Array = [{}]
+	for category in scene.get("categories", []):
+		var more: Array = []
+		for way in ways:
+			for option in category.get("options", []): more.append(way.merged({category.id: {"option": option.id}}))
+		ways = more
+	for way in ways:
+		if not effects(scene, way).any(func(effect: Dictionary) -> bool: return not effect.get("layers", []).is_empty()):
+			errors.append(where + ": full grown, some arrangements would show nothing")
+			break
 	return errors
 
 static func check_layer(layer: Variant, where: String, scene: Dictionary = {}, category: Dictionary = {}) -> PackedStringArray:
