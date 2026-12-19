@@ -160,6 +160,7 @@ func act(choice: Array) -> void:
 					for beat in stage.beats:
 						if beat.has("options"): tales.answer(id, beat.id, beat.options[rng.randi_range(0, beat.options.size() - 1)].id, "Ours")
 					ok = tales.advance(id, "").ok
+				"name": ok = (tales.advance(id, str(stage.suggestions[0])) if rng.randi_range(0, 1) == 0 or not stage.get("optional", false) else tales.pass_by(id)).ok
 				"experiment":
 					var experiment := MoonExperiments.def(str(stage.experiment))
 					var first := rng.randi_range(0, experiment.specimens.size() - 1)

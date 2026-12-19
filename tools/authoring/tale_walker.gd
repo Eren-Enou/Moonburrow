@@ -173,7 +173,7 @@ func moves(telling: MoonTelling, id: String, beat: int) -> Array:
 	var current := telling.stage(id)
 	var skip: Array = [["pass", ""]] if current.get("optional", false) else []
 	match str(current.get("type", "")):
-		"talk", "gather", "tend": return [["advance", ""]] + skip
+		"talk", "gather": return [["advance", ""]] + skip
 		"give": return current.offerings.map(func(offering: String) -> Array: return ["advance", offering]) + skip
 		"choose": return current.options.map(func(option: Dictionary) -> Array: return ["advance" if option.get("advance", true) else "miss", option.id])
 		"keeper": return telling.state.value.atelier.keeper_designs.slice(0, 1).map(func(keeper: Dictionary) -> Array: return ["advance", keeper.id]) + skip
@@ -358,7 +358,6 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 				if current.type == "choose": pages.append(["you", MoonTales.option_of(current, str(way[1])).text])
 				elif current.type == "give": pages.append(["you", "(gives %s)" % MoonCatalog.one(catalog.find_entry("recipes", str(way[1])).name)])
 				elif current.type == "keeper": pages.append(["you", "(brings Ash)"])
-				elif current.type == "tend": pages.append(["you", str(current.action)])
 				elif current.type == "name": pages.append(["you", "(names it %s)" % way[1]])
 				result = telling.advance(id, str(way[1]))
 		beat = 0

@@ -22,8 +22,8 @@ func _init(host, tales: MoonTales) -> void:
 	app = host
 	domain = tales
 
-func keep() -> void:
-	app.store.save(app.state)
+func keep() -> bool:
+	return app.store.save(app.state)
 
 func ready_count() -> int:
 	return domain.data.tales.filter(func(item: Dictionary) -> bool: return domain.active(item.id) and domain.ready(item.id)).size()
@@ -86,7 +86,7 @@ func card(item: Dictionary) -> void:
 			again.name = "TaleMemory_" + item.id
 			again.add_theme_font_size_override("font_size", 18)
 			box.add_child(again)
-			if item.has("redesign"): add_button(box, str(item.redesign.get("visit", "Visit it")), visit.bind(item.id), "TaleVisit_" + item.id)
+			if not domain.redesign_scene(item.id).is_empty(): add_button(box, domain.redesign_word(item.id, "visit"), visit.bind(item.id), "TaleVisit_" + item.id)
 			if item.has("practice"):
 				var practise := MoonUI.button(str(item.practice.button), practise_with.bind(item.id))
 				practise.name = "TalePractice_" + item.id
@@ -129,10 +129,6 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 		"arrange":
 			box.add_child(picture(item.id, str(current.scene), 170))
 			add_button(box, str(current.title), open.bind(item.id), "TaleArrange_" + item.id)
-		"tend":
-			box.add_child(picture(item.id, str(current.scene), 170))
-			add_button(box, str(current.title), open.bind(item.id), "TaleTend_" + item.id)
-			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 		"keeper":
 			if domain.ready(item.id):
 				add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
@@ -150,8 +146,10 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 func pass_button(box: VBoxContainer, item: Dictionary, current: Dictionary) -> void:
 	if not current.get("optional", false): return
 	var leave := MoonUI.button(str(current.get("pass", "Skip this part")), func() -> void:
+		if str(domain.stage(item.id).get("id", "")) != str(current.id): return
+		var naming := str(current.type) == "name"
 		app.close_overlay()
-		show_result(item.id, domain.pass_by(item.id)), app.store.writable)
+		after(item.id, domain.pass_by(item.id), naming), app.store.writable)
 	leave.name = "TalePass_" + item.id
 	leave.add_theme_font_size_override("font_size", 18)
 	box.add_child(leave)
@@ -194,7 +192,6 @@ func open(id: String) -> void:
 				"talk": talk(item, current)
 				"conversation": converse(id, domain.resume_beat(id))
 				"arrange": arrange(id)
-				"tend": tend(id)
 				"keeper": cast(id)
 				"name": name_it(id)
 				"experiment": experiment(id)
@@ -274,22 +271,28 @@ func roomy(scene_id: String) -> float:
 	var page: Vector2 = app.get_viewport_rect().size
 	return clampf((page.x - 60.0) * canvas.y / canvas.x, 170.0, page.y * 0.46)
 
+static func grows(scene_id: String) -> bool:
+	return MoonTales.scene_def(scene_id).has("growth")
+
+# As large as the page allows for what grows, whose changes are small.
+func shown_height(scene_id: String, otherwise: float) -> float:
+	return roomy(scene_id) if grows(scene_id) else otherwise
+
 # Something that has just grown: as it was, giving way to as it is. Under
 # reduced motion it is simply as it is.
-func grown_picture(id: String, grew: Dictionary) -> Control:
-	var scene_id := str(grew.scene)
-	var now := picture(id, scene_id, roomy(scene_id), "", {}, str(grew.to))
-	now.set_meta("phase", str(grew.to))
-	if calm(): return now
-	var before := picture(id, scene_id, 0, "", {}, str(grew.from))
+func grown_picture(id: String, scene_id: String, phase: String) -> Control:
+	var now := picture(id, scene_id, roomy(scene_id), "", {}, phase)
+	var earlier := MoonTales.phase_before(scene_id, phase)
+	if calm() or earlier.is_empty(): return now
+	var before := picture(id, scene_id, 0, "", {}, earlier)
 	before.name = "TaleGrewFrom"
 	before.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	now.add_child(before)
 	now.ready.connect(func() -> void:
-		var turn := before.create_tween()
-		turn.tween_interval(0.35)
-		turn.tween_property(before, "modulate:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
-		turn.tween_callback(before.queue_free), CONNECT_ONE_SHOT)
+		var turning := before.create_tween()
+		turning.tween_interval(0.35)
+		turning.tween_property(before, "modulate:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
+		turning.tween_callback(before.queue_free), CONNECT_ONE_SHOT)
 	return now
 
 # What a finished tale looks like: its last scene as it was arranged, its
@@ -298,7 +301,9 @@ func illustration(item: Dictionary, height: float) -> Control:
 	var found := domain.discovery(item.id, str(item.get("ending_discovery", "")))
 	if not found.is_empty(): return found_there(str(item.ending_discovery), found, height)
 	# As the tale keeps it: never a redesign, open or confirmed.
-	if item.has("ending_scene"): return picture(item.id, str(item.ending_scene), height, "", domain.kept_arrangement(item.id, str(item.ending_scene)))
+	if item.has("ending_scene"):
+		var kept := domain.kept_arrangement(item.id, str(item.ending_scene))
+		return picture(item.id, str(item.ending_scene), height, "", kept) if not kept.is_empty() else null
 	if item.has("ending_picture"): return picture(item.id, "", height, str(item.ending_picture))
 	if item.has("practice") and not domain.practice_scene(item.id).is_empty(): return picture(item.id, domain.practice_scene(item.id), height)
 	return null
@@ -433,6 +438,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	var current := domain.stage(id)
 	var beats: Array = current.get("beats", [])
 	index = domain.next_beat(id, index)
+	var opened := str(current.get("id", ""))
 	if index >= beats.size():
 		# A conversation that ends on a question: the reply first, then on.
 		if not reply.is_empty():
@@ -441,7 +447,10 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 				var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 				answer.name = "TaleReply"
 				last.add_child(answer)
-			add_button(last, "Carry on", advance.bind(id, ""), "TaleBeatNext_" + id)
+			if beats.back().has("scene"):
+				last.add_child(picture(id, str(beats.back().scene), roomy(str(beats.back().scene))))
+				last.move_child(last.get_child(-1), last.get_child_count() - 1 - reply.size())
+			add_button(last, "Carry on", turn.bind(id, opened, beats.size()), "TaleBeatNext_" + id)
 			return
 		advance(id, "")
 		return
@@ -453,7 +462,11 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
 	# What was made together, as it stands.
-	if beat.has("scene"): box.add_child(picture(id, str(beat.scene), 220))
+	if beat.has("scene"):
+		# Something that grew just now is seen growing.
+		var grew: bool = index == 0 and arriving == opened and current.has("grown")
+		arriving = ""
+		box.add_child(grown_picture(id, str(beat.scene), str(current.grown.phase)) if grew else picture(id, str(beat.scene), shown_height(str(beat.scene), 220)))
 	for line in reply:
 		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 		answer.name = "TaleReply"
@@ -470,9 +483,22 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 			var action := write_name.bind(id, index, str(option.id)) if option.get("write", false) else answer_beat.bind(id, index, str(option.id))
 			add_button(box, domain.format_line(id, str(option.text)) if beat.has("names") else str(option.text), action, "TaleAnswer_%s_%s_%s" % [id, beat.id, option.id])
 	else:
-		add_button(box, str(beat.get("next", "Carry on")), converse.bind(id, index + 1, []), "TaleBeatNext_" + id)
+		add_button(box, str(beat.get("next", "Carry on")), turn.bind(id, opened, index + 1), "TaleBeatNext_" + id)
+
+# The part just reached, while its first beat has yet to be shown; and until
+# when a tap is the tail of the one before. Where one growth follows another
+# in the same place, a double tap must not be two of them.
+var arriving := ""
+var quiet_until := 0
+const QUIET := 450
+
+# On to a beat, or past the last, if the part is still the one the button was for.
+func turn(id: String, stage_id: String, index: int) -> void:
+	if str(domain.stage(id).get("id", "")) != stage_id or Time.get_ticks_msec() < quiet_until: return
+	converse(id, index)
 
 func answer_beat(id: String, index: int, option_id: String, written: String = "") -> void:
+	if index >= domain.stage(id).get("beats", []).size(): return
 	var beat: Dictionary = domain.stage(id).beats[index]
 	var result := domain.answer(id, str(beat.id), option_id, written)
 	if not result.ok:
@@ -530,7 +556,7 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	if is_instance_valid(app.overlay) and app.overlay.has_meta("arranging") and app.overlay.get_meta("arranging") == id:
 		at = (app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical
 	var leave := leave_redesign.bind(id) if redesigning else Callable()
-	var box := scene(item, "Done" if practising else ("Cancel" if redesigning else "Not now"), leave, 90 if practising or redesigning else 120)
+	var box := scene(item, "Done" if practising else (domain.redesign_word(id, "cancel") if redesigning else "Not now"), leave, 90 if practising or redesigning or grows(str(scene_data.id)) else 120)
 	app.overlay.set_meta("arranging", id)
 	if redesigning:
 		app.overlay.set_meta("back", leave)
@@ -539,9 +565,13 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	var prompt := str(item.practice.prompt) if practising else ""
 	# The prompt once, on arriving; after a choice, only what is said of it.
 	if reaction.is_empty() and not chose:
-		if redesigning: lines(box, [item.redesign.prompt] if item.redesign.has("prompt") else [])
+		if redesigning: lines(box, [domain.redesign_word(id, "invite")] if not domain.redesign_word(id, "invite").is_empty() else [])
 		else: lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
-	box.add_child(picture(id, scene_data.id, roomy(str(scene_data.id))))
+	# A draft of something that grows starts small again, until it is previewed.
+	var phases: Array = scene_data.get("growth", []) if redesigning else []
+	# Every choice, and the way on, in reach below it on the phone.
+	var tall := minf(roomy(str(scene_data.id)), 260.0) if grows(str(scene_data.id)) else roomy(str(scene_data.id))
+	box.add_child(picture(id, scene_data.id, tall, "", {}, str(phases[0].id) if not phases.is_empty() else ""))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
 		said_line.name = "TaleReaction"
@@ -594,10 +624,10 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 				swatch.add_child(chip)
 				colours.add_child(swatch)
 	if redesigning:
-		add_button(box, "Preview", preview_redesign.bind(id), "TaleRedesignPreview_" + id)
+		add_button(box, domain.redesign_word(id, "preview"), preview_redesign.bind(id), "TaleRedesignPreview_" + id)
 		return
 	if not practising:
-		add_button(box, str(domain.stage(id).get("done", "That's it")), advance.bind(id, ""), "TaleArrangeDone_" + id)
+		add_button(box, str(domain.stage(id).get("done", "That's it")), advance.bind(id, "", str(domain.stage(id).get("id", ""))), "TaleArrangeDone_" + id)
 		return
 	var seen: Array = domain.seen_effects.get(id, [])
 	if not seen.is_empty():
@@ -605,78 +635,64 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 		noted.name = "TaleSpellsSeen"
 		box.add_child(noted)
 
-# --- Tending something that grows ---------------------------------------------
-
-# One action, and what comes of it. Done, it is saved with the part, so the
-# phase it led to is there whenever the player comes back.
-func tend(id: String) -> void:
-	var current := domain.stage(id)
-	var box := scene(domain.tale(id), "Not now", Callable(), 116)
-	lines(box, domain.say(id, MoonTales.as_lines(current.prompt)))
-	box.add_child(picture(id, str(current.scene), roomy(str(current.scene))))
-	add_button(box, str(current.action), tended.bind(id, str(current.id)), "TaleTendDo_" + id)
-
-# A second tap of the same button arrives when the part is already done, and
-# does nothing more.
-func tended(id: String, stage_id: String) -> void:
-	if str(domain.stage(id).get("id", "")) == stage_id: advance(id, "")
-
 # --- What a finished tale made, as it stands now --------------------------------
 
 # The last arrangement confirmed, or else the first. The memory is elsewhere
-# (Remember it) and is never changed from here.
-func visit(id: String, back: Callable = Callable()) -> void:
+# (Remember it) and is never changed from here. `word` is the redesign word
+# said on arriving, if the tale has one for it.
+func visit(id: String, back: Callable = Callable(), word: String = "greeting") -> void:
 	domain.cancel_redesign(id)
 	var item := domain.tale(id)
 	var scene_id := domain.redesign_scene(id)
 	if scene_id.is_empty(): return
-	var box: VBoxContainer = app.moment(app.linked(item.name, back, "Close"))
+	var title := domain.redesign_word(id, "current_title")
+	var box := scene(item.merged({"name": title}, true) if not title.is_empty() else item, domain.redesign_word(id, "close"), back, 116)
+	if back.is_valid(): app.overlay.set_meta("back", back)
 	box.name = "TaleVisit"
+	if not domain.redesign_word(id, word).is_empty(): lines(box, [domain.redesign_word(id, word)])
 	box.add_child(picture(id, scene_id, roomy(scene_id), "", domain.current_arrangement(id)))
-	add_button(box, "Redesign", redesign.bind(id, back), "TaleRedesign_" + id)
-	if JSON.stringify(domain.current_arrangement(id)) != JSON.stringify(domain.remembered_arrangement(id)):
-		add_button(box, "Return to the original arrangement", redesign.bind(id, back, true), "TaleRedesignOriginal_" + id)
-	app.memories_view.link(box, "Remember it", "TaleVisitMemory", remember.bind(id, visit.bind(id, back)))
+	add_button(box, domain.redesign_word(id, "redesign"), redesign.bind(id, back), "TaleRedesign_" + id)
+	app.memories_view.link(box, domain.redesign_word(id, "remember"), "TaleVisitMemory", remember.bind(id, visit.bind(id, back)))
 
 # Where a redesign goes back to, by tale id.
 var visiting_from := {}
 
-# A draft over what stands now. `original` starts it from the first arrangement
-# and goes straight to the preview, to be confirmed like any other.
-func redesign(id: String, back: Callable = Callable(), original: bool = false) -> void:
+# A draft over what stands now.
+func redesign(id: String, back: Callable = Callable()) -> void:
 	if not domain.begin_redesign(id): return
 	visiting_from[id] = back
-	if not original:
-		arrange(id)
-		return
-	var first := domain.remembered_arrangement(id)
-	for category_id in first: domain.arrange(id, category_id, str(first[category_id].option), str(first[category_id].color))
-	preview_redesign(id)
+	arrange(id)
 
 func preview_redesign(id: String) -> void:
-	if not domain.redesigning(id): return
-	var leave := leave_redesign.bind(id)
-	var keep_arranging := arrange.bind(id)
-	var box: VBoxContainer = app.moment(app.dialog(domain.tale(id).name, "Cancel", leave))
+	if not domain.preview_redesign(id): return
+	quiet_until = Time.get_ticks_msec() + QUIET
+	var box := scene(domain.tale(id), domain.redesign_word(id, "cancel"), leave_redesign.bind(id), 90)
 	box.name = "TaleRedesignPreview"
-	app.overlay.set_meta("back", keep_arranging)
+	app.overlay.set_meta("back", leave_redesign.bind(id))
 	var scene_id := domain.arranging(id)
 	box.add_child(picture(id, scene_id, roomy(scene_id)))
-	box.add_child(MoonUI.label("Confirm to keep it this way. The memory of the first one stays as it was.", 18, Color("d8cce4")))
-	add_button(box, "Confirm", confirm_redesign.bind(id), "TaleRedesignConfirm_" + id)
-	app.memories_view.link(box, "Keep arranging", "TaleRedesignKeepArranging", keep_arranging)
+	lines(box, [domain.redesign_word(id, "preview_line")])
+	add_button(box, domain.redesign_word(id, "confirm"), confirm_redesign.bind(id), "TaleRedesignConfirm_" + id)
+	app.memories_view.link(box, domain.redesign_word(id, "edit"), "TaleRedesignKeepArranging", arrange.bind(id))
 
+# Only what has been saved is said to be kept.
 func confirm_redesign(id: String) -> void:
+	if Time.get_ticks_msec() < quiet_until: return
+	var before: Dictionary = domain.record().done.get(id, {}).duplicate(true)
 	var result := domain.confirm_redesign(id)
 	if not result.ok: return
 	if result.changed:
-		keep()
+		if not keep():
+			domain.record().done[id] = before
+			visit(id, visiting_from.get(id, Callable()), "")
+			lines(app.overlay.find_child("TaleVisit", true, false), ["That could not be saved, so everything is as it was."])
+			return
 		app.audio.play_cue("craft")
-	visit(id, visiting_from.get(id, Callable()))
+	visit(id, visiting_from.get(id, Callable()), str(result.kept))
 
 func leave_redesign(id: String) -> void:
 	domain.cancel_redesign(id)
-	visit(id, visiting_from.get(id, Callable()))
+	visit(id, visiting_from.get(id, Callable()), "")
 
 # A finished tale's practice scene: try any combination, as often as you
 # like. Nothing is saved, spent or given; every combination works.
@@ -745,7 +761,7 @@ func remember(id: String, back: Callable = Callable()) -> void:
 			app.atelier_view.keeper_view.view(str(memory.keeper.id)))
 	# On its own line: a garden is somewhere to go, not a footnote.
 	if not domain.redesign_scene(id).is_empty() and not back.is_valid():
-		app.memories_view.link(box, str(item.redesign.get("visit", "Visit it")), "MemoryToVisit", visit.bind(id, here))
+		app.memories_view.link(box, domain.redesign_word(id, "visit"), "MemoryToVisit", visit.bind(id, here))
 	if item.reward.has("look") or item.reward.has("palette"):
 		app.memories_view.link(links, "Collections", "MemoryToCollections", func() -> void:
 			app.close_overlay()
@@ -770,8 +786,9 @@ func tell_again(id: String, back: Callable) -> void:
 func name_it(id: String) -> void:
 	var item := domain.tale(id)
 	var current := domain.stage(id)
-	var box := scene(item, "Not now", Callable(), 150)
+	var box := scene(item, "Not now", Callable(), 90 if current.has("scene") else 150)
 	box.name = "TaleNaming"
+	if current.has("scene"): box.add_child(picture(id, str(current.scene), shown_height(str(current.scene), 200)))
 	if current.has("picture"): box.add_child(picture(id, "", 200, str(current.picture)))
 	lines(box, domain.say(id, MoonTales.as_lines(current.prompt)))
 	var field := LineEdit.new()
@@ -795,7 +812,7 @@ func name_it(id: String) -> void:
 			refused.show()
 			return
 		DisplayServer.virtual_keyboard_hide()
-		advance(id, field.text.strip_edges())
+		advance(id, field.text.strip_edges(), str(current.id))
 	field.text_submitted.connect(func(_text: String) -> void: settle_on.call())
 	add_button(box, "That's its name", settle_on, "TaleNameDone_" + id)
 	box.add_child(refused)
@@ -883,21 +900,40 @@ func pick(id: String, option_id: String) -> void:
 	app.close_overlay()
 	show_result(id, result)
 
-func advance(id: String, choice: String) -> void:
+# `from` is the part a button belongs to: pressed again once that part is
+# done, it must not finish the next one too.
+func advance(id: String, choice: String, from: String = "") -> void:
+	if not from.is_empty() and str(domain.stage(id).get("id", "")) != from: return
+	var naming := str(domain.stage(id).get("type", "")) == "name"
 	app.close_overlay()
-	show_result(id, domain.advance(id, choice))
+	after(id, domain.advance(id, choice), naming)
+
+# What is said of a name is said in the conversation it leads into, if it
+# leads into one; every other part says its closing lines on a page of their own.
+func after(id: String, result: Dictionary, naming: bool) -> void:
+	if naming and result.ok and not result.get("finished", false) and str(domain.stage(id).get("type", "")) == "conversation":
+		settle_in(id, result)
+		converse(id, 0, result.lines)
+		return
+	show_result(id, result)
+
+# Saved, and the next part is new.
+func settle_in(id: String, result: Dictionary) -> void:
+	app.act(result)
+	arriving = str(domain.stage(id).get("id", ""))
+	if domain.stage(id).has("grown"): quiet_until = Time.get_ticks_msec() + QUIET
 
 func show_result(id: String, result: Dictionary) -> void:
 	if not result.ok:
 		app.status = result.message
 		app.toast.text = result.message
 		return
-	app.act(result)
+	settle_in(id, result)
 	var item := domain.tale(id)
 	var finished: bool = result.get("finished", false)
 	# A part that ends without a word goes straight on to the next, as when the
 	# tale is told again. There would be nothing on the page but a button.
-	if not finished and result.lines.is_empty() and not result.has("grew") and str(domain.stage(id).get("type", "")) in MoonTales.TALK_TYPES:
+	if not finished and result.lines.is_empty() and str(domain.stage(id).get("type", "")) in MoonTales.TALK_TYPES:
 		open(id)
 		return
 	var onward := Callable()
@@ -906,12 +942,10 @@ func show_result(id: String, result: Dictionary) -> void:
 		onward = back_to_journal if not finished else func() -> void:
 			app.close_overlay()
 			app.journal_view.open_at(id)
-	var box := scene(item, "Carry on" if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if result.has("grew") else 206)
-	if result.has("grew"): box.add_child(grown_picture(id, result.grew))
+	var box := scene(item, "Carry on" if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206)
 	lines(box, result.lines)
 	if finished:
-		if item.has("ending_scene"):
-			if str(result.get("grew", {}).get("scene", "")) != str(item.ending_scene): box.add_child(picture(id, str(item.ending_scene), 250))
+		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
 		elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
 		elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 		if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")

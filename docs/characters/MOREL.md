@@ -2,7 +2,7 @@
 
 *Nature · Common · from 1 friend home*
 
-**No approved narrative.** Everything below comes from lines already in the game, the world guide and the [brief](../TALE_BRIEFS.md).
+**Narrative:** [The Garden That Dreamed](../tales/MOREL_THE_GARDEN_THAT_DREAMED.md), authorized for development December 19, 2026; final acceptance is separate. The rest below comes from lines already in the game and the world guide.
 
 See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) for how everyone is with everyone else.
 
@@ -50,9 +50,8 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 
 ## Approved shared memories
 
-- **[undecided]** None. *The Garden That Dreamed* is a brief, not a story.
+- **[in the game]** The first garden, watched from opposite sides of the tray, and a nudge: “Look.”
 
 ## Outstanding creative decisions
 
-- **[undecided]** The tale itself, and its one distinctive activity. The [garden prototype](../PROTOTYPES.md) is a technical demonstration only.
 - **[undecided]** Whether Morel is ever right.

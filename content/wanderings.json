@@ -61,7 +61,8 @@
     {"id": "selene_incense", "familiar": "selene", "text": "Selene lights Lunar Incense at the window so that the moon will always know where she lives."},
     {"id": "cinder_truffle", "familiar": "cinder", "text": "Cinder warms each Ember Truffle on the hearth before eating it. This takes a very long time and must not be interrupted."},
     {"id": "velvet_curio", "familiar": "velvet", "text": "Velvet keeps every Rose Curio she has ever been given, arranged by how impressed she was."},
-    {"id": "nyx_charm", "familiar": "nyx", "text": "Nyx keeps the Eclipse Charm under the rug by the door. Nyx says it is for safekeeping. It is for you."}
+    {"id": "nyx_charm", "familiar": "nyx", "text": "Nyx keeps the Eclipse Charm under the rug by the door. Nyx says it is for safekeeping. It is for you."},
+    {"id": "morel_dream_garden", "familiar": "morel", "text": "Morel can watch both sides of a garden at once, provided the Keeper watches one of them."}
   ],
   "locations": [
     {

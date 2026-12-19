@@ -269,6 +269,12 @@ func play_tales(help: bool) -> void:
 						tap(app.tales_view.advance.bind(id, str(keepers[0].id)))
 						tap(app.close_overlay)
 						moved = true
+				"name":
+					# The first name suggested.
+					tap(app.tales_view.open.bind(id))
+					tap(app.tales_view.advance.bind(id, str(stage.suggestions[0])))
+					tap(app.close_overlay)
+					moved = true
 				"choose", "talk":
 					for option in stage.get("options", [{"id": ""}]):
 						tap(app.tales_view.open.bind(id))

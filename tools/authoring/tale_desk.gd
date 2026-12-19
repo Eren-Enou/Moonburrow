@@ -214,10 +214,6 @@ func tale_shots(id: String) -> void:
 					await shot("%s_%s_%s_writing" % [label, beat.id, option.id])
 				telling.answer_beat(id, beat_index, str(option.id), Walker.OWN_NAME)
 				await shot("%s_%s_%s" % [label, beat.id, option.id])
-		if stage.type == "tend":
-			begin(str(stage.id))
-			telling.tended(id, str(stage.id))
-			await shot("%s_grown" % label)
 		if stage.type == "experiment":
 			for way in Walker.experiments(str(stage.experiment)):
 				begin(str(stage.id))

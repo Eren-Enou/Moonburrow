@@ -90,7 +90,7 @@ func run() -> void:
 	app.show_page("Home", true)
 	app.show_page("Journal")
 	await settle()
-	check(app.journal_view.tab == "now" and app.content.find_children("Tale_*", "", true, false).filter(func(node: Node) -> bool: return not str(node.name).contains("Scene")).is_empty(), "Finished tales are not among what is open")
+	check(app.journal_view.tab == "now" and app.content.find_children("Tale_*", "", true, false).filter(func(node: Node) -> bool: return str(node.name).trim_prefix("Tale_") in app.tales.record().done).is_empty() and app.content.find_child("Tale_morel_garden", true, false) != null, "Finished tales are not among what is open")
 	check(here("Project_cosy_corner") == null and here("Project_lived_in") != null, "Open projects only")
 	await press("JournalMemories")
 	for id in ["hex_spell", "velvet_masquerade", "button_table"]: check(here("TaleMemory_" + id) != null, "%s is kept" % id)

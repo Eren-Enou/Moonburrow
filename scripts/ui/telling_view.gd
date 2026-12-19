@@ -19,8 +19,12 @@ func _init(host, real: MoonTales, id: String, return_to: Callable) -> void:
 	back = return_to
 
 # Nothing here is saved.
-func keep() -> void:
-	pass
+func keep() -> bool:
+	return true
+
+func settle_in(id: String, _result: Dictionary) -> void:
+	arriving = str(domain.stage(id).get("id", ""))
+	if domain.stage(id).has("grown"): quiet_until = Time.get_ticks_msec() + QUIET
 
 func begin_telling() -> void:
 	var item := domain.tale(told)
@@ -66,21 +70,21 @@ func show_result(id: String, result: Dictionary) -> void:
 	var item := domain.tale(id)
 	if not result.get("finished", false):
 		# A part that ends without a word goes straight on to the next.
-		if result.lines.is_empty() and not result.has("grew"):
+		settle_in(id, result)
+		if result.lines.is_empty():
 			open(id)
 			return
-		var box := scene(item, "Leave it there", Callable(), 116 if result.has("grew") else 206)
-		if result.has("grew"): box.add_child(grown_picture(id, result.grew))
+		var box := scene(item, "Leave it there")
 		lines(box, result.lines)
 		add_button(box, "Carry on", open.bind(id), "TellingOnward_" + id)
 		return
 	ended = true
 	var same := JSON.stringify(tidy((domain as MoonTelling).remembered())) == JSON.stringify(tidy(first.record().done.get(id, {})))
 	# What the tale made goes on living from its first telling, so that one stays.
-	if not first.redesign_scene(id).is_empty(): same = true
+	if item.has("redesign"): same = true
 	var box := scene(item, "Close the book" if same else "Keep the first telling")
 	lines(box, result.lines)
-	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), 250))
+	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
 	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
 	elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 	if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")

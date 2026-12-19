@@ -89,6 +89,7 @@ func lifecycle() -> void:
 
 	# Confirming with nothing changed writes nothing.
 	tales.begin_redesign(ID)
+	tales.preview_redesign(ID)
 	var same := tales.confirm_redesign(ID)
 	check(same.ok and not same.changed and JSON.stringify(tales.state.value) == before, "Confirming no change saves nothing")
 
@@ -96,6 +97,8 @@ func lifecycle() -> void:
 	tales.begin_redesign(ID)
 	tales.arrange(ID, "cloth", "midnight_blue")
 	tales.arrange(ID, "centre", "fallen_star")
+	check(not tales.confirm_redesign(ID).ok, "Nothing is kept before it is looked at")
+	tales.preview_redesign(ID)
 	var kept := tales.confirm_redesign(ID)
 	check(kept.ok and kept.changed and not tales.redesigning(ID), "A redesign is kept")
 	check(tales.current_arrangement(ID).cloth.option == "midnight_blue" and tales.current_arrangement(ID).centre.option == "fallen_star", "What stands now is the new one")
@@ -115,6 +118,7 @@ func lifecycle() -> void:
 		tales.begin_redesign(ID)
 		check(tales.selection(ID, SCENE) == tales.current_arrangement(ID), "Round %d starts from what stands" % round)
 		tales.arrange(ID, "cloth", cloths[round % 3])
+		tales.preview_redesign(ID)
 		tales.confirm_redesign(ID)
 	check(tales.current_arrangement(ID).cloth.option == cloths[11 % 3] and tales.remembered_arrangement(ID) == made, "Twelve redesigns later the memory is unchanged")
 	check(tales.record().done[ID].keys().count("current") == 1 and tales.record().done[ID].current.size() == 1, "One current arrangement, never a history")
@@ -132,6 +136,7 @@ func records() -> void:
 	finished(tales)
 	tales.begin_redesign(ID)
 	tales.arrange(ID, "cloth", "midnight_blue")
+	tales.preview_redesign(ID)
 	tales.confirm_redesign(ID)
 	var good: Dictionary = JSON.parse_string(JSON.stringify(tales.record()))
 	var damaged := {

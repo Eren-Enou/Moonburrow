@@ -28,6 +28,9 @@ func buttons(prefix: String) -> Array:
 func press(prefix: String, which: int = 0) -> bool:
 	var found := buttons(prefix)
 	if found.is_empty(): return false
+	# After something grows, a tap waits a moment.
+	for telling in app.tales_view.tellings.values():
+		while Time.get_ticks_msec() < telling.quiet_until: await process_frame
 	found[mini(which, found.size() - 1)].pressed.emit()
 	await settle()
 	return true
@@ -47,7 +50,7 @@ func tell(id: String, which: int) -> int:
 			moved = true
 		var field := app.overlay.find_child("DiscoveryNameField", true, false) as LineEdit
 		if field != null: field.text = "Another one, {friends}"
-		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "OpenNotebook", "RememberDiscovery", "ObserveStone", "DiscoveryNameDone", "TaleAnswer_", "TaleOption_"]:
+		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "OpenNotebook", "RememberDiscovery", "ObserveStone", "DiscoveryNameDone", "TalePass_", "TaleAnswer_", "TaleOption_"]:
 			var turn := which
 			# A wrong guess answers and asks again; then take another.
 			if prefix == "TaleOption_" and app.overlay.find_child("TaleReply", true, false) != null: turn = which + steps
@@ -77,6 +80,7 @@ func run() -> void:
 	done["button_table"] = {"picks": {}}
 	done["hex_spell"] = {"picks": {"before_going": "more"}, "discoveries": {"singing_stone": {"beside": ["moss", "flame"], "phenomenon": "hearthbloom", "method": "hum", "name": "Our Little Wonder"}}}
 	done["velvet_masquerade"] = {"picks": {}, "keepers": {"guest": {"id": keeper, "name": "Ash", "appearance": looks[0].appearance}}}
+	done["morel_garden"] = {"picks": {}, "scenes": {"morel_dream_habitat": {"foundation": {"option": "soil", "color": ""}, "shelter": {"option": "open", "color": ""}, "companion": {"option": "flowers", "color": ""}}}}
 	check(app.store.save(app.state), "The finished tales are a sound save")
 	check(app.atelier.save_keeper("", "Birch", "", looks[1].appearance).ok and app.atelier.delete_keeper(keeper).ok, "One guest has since left")
 	app.show_page("Home")
@@ -105,6 +109,11 @@ func run() -> void:
 		var rewards := [value.wander.palettes.duplicate(), value.wander.notes.duplicate(), value.offerings.duplicate(), int(value.dust)]
 		await press("MemoryTellAgain")
 		check(await tell(id, 1) > 0, id + " is told another way")
+		# What goes on living keeps its one beginning.
+		if item.has("redesign"):
+			check(buttons("TellingKeep_").is_empty() and JSON.stringify(app.state.value) == before, id + ": the first telling is the one kept")
+			app.close_overlay()
+			continue
 		check(await press("TellingKeep_"), id + ": this telling can be the one remembered")
 		check(JSON.stringify(app.state.value) != before and app.tales.done(id) and app.store.valid(app.state.value), id + ": the memory is the new one, and sound")
 		check(rewards == [value.wander.palettes, value.wander.notes, value.offerings, int(value.dust)], id + ": keeping it gives nothing")

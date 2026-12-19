@@ -6,6 +6,8 @@
 
 ## Morel — The Garden That Dreamed
 
+> Superseded December 19, 2026 by the authorized script, [The Garden That Dreamed](tales/MOREL_THE_GARDEN_THAT_DREAMED.md), which is in the game. Kept as history.
+
 - **Premise:** Morel is certain the grove's mushrooms have been dreaming, because they look "rested". Morel would like to plant a dream garden in the burrow, to see what grows. Probably fine.
 - **Voice:** cheerful, generous, confidently wrong. Every theory is announced; none is checked.
 - **Draws on:** growing and merging (the Forage board) and the grove. A **condition on the board itself** is new: "grow a fungal 3" (`inventory` or board ownership). This would be the one new condition kind, and worth adding: no tale uses the board yet.

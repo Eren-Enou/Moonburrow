@@ -1,17 +1,17 @@
 # Agent handoff — Moonburrow
 
-## Wisp's scene and Morel's garden, without their words — December 19, 2026 (latest)
+## Morel's tale, and Wisp's scene without its words — December 19, 2026 (latest)
 
 **Branch:** `feat/wisp-morel-integration`, on top of MB-0001 (`be9b95a`). Merging it into `feat/keepers-atelier` needs the developer's approval and brings MB-0001 with it. In no build; not seen on a phone.
 
-**Done:** DEVELOPMENT_LOG.md, December 19. Both tales are technical drafts in `tests/fixtures/`; no player can reach them. Button, Hex and Velvet lost their empty "Next: …" pages.
+**Done:** DEVELOPMENT_LOG.md, December 19 (two entries). Morel's tale is in the game (docs/tales/MOREL_ARCHITECTURE.md). Wisp's scene is a technical draft in `tests/fixtures/`, which no player can reach. Button, Hex and Velvet lost their empty "Next: …" pages.
 
 **Needs the developer:**
-- Morel: the production handoff package, in `Moonburrow-Art-Inbox/morel-story/`. Do not write the narrative from a summary.
+- Morel: a reading on the phone. The package's A12 and A13 (phone sizes, keyboard, a fresh player) are not done.
 - Wisp: the approved narrative, what (if anything) each lantern place means, the tale's ids and name, its reward.
-- The phone: another session held the device lease. Then a playtest build, for speed, memory, legibility and touch.
+- The phone: another session held the device lease. Then a playtest build.
 
-**Next:** put Morel's approved words into content/tales.json and run the package's `qa/Acceptance.md` (docs/tales/MOREL_ARCHITECTURE.md).
+**For Codex:** check Morel's scene in the app against the package (02-Codex-Technical-Art.md, "Art acceptance still needed"). The Studio objective is drafted: Moonburrow-Studio/objectives.
 
 ## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026
 

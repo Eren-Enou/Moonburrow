@@ -130,7 +130,7 @@ Positions (texture top-left): left: reflection (218,725), glow (218,707), lanter
 
 ## Morel's garden, modular V2 (2026-12-19, provisional)
 
-Written by hand; `tools/update_asset_manifest.py` would drop it. 26 runtime pictures copied byte for byte from `art/morel-modular-v2` @ 096307d (central package `technical/morel-modular-v2` @ 0bae08e). `empty.png` was left out: options that draw nothing are `bare`. Canvas 1280×801, top-left `at`, scale 1. Import as prepared: lossless, no border processing, no mipmaps. Only the technical draft `tests/fixtures/morel_garden_technical.json` draws them. Hashes, places and orders are pinned in `tests/garden_test.gd`. Provisional, not final release approval.
+Written by hand; `tools/update_asset_manifest.py` would drop it. 26 runtime pictures copied byte for byte from `art/morel-modular-v2` @ 096307d (central package `technical/morel-modular-v2` @ 0bae08e). `empty.png` was left out: options that draw nothing are `bare`. Canvas 1280×801, top-left `at`, scale 1. Import as prepared: lossless, no border processing, no mipmaps. Morel's tale draws them. Hashes, places and orders are pinned in `tests/garden_test.gd`. Provisional, not final release approval.
 
 | Runtime file | Size | Order, place | sha256 |
 |---|---|---|---|
@@ -160,3 +160,5 @@ Written by hand; `tools/update_asset_manifest.py` would drop it. 26 runtime pict
 | res://assets/tales/morel_dream/crystalroot.png | 265×280 | 50, at (504,245) | 4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417 |
 | res://assets/tales/morel_dream/crystalroot-shadow.png | 218×38 | 40, at (527,504) | dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc |
 | res://assets/tales/morel_dream/moonbloom-ground-light.png | 150×65 | 45, at (600,483) | cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646 |
+
+Also `res://assets/familiars/poses/morel_garden.png`, Morel seated: MOREL-02-v1 from `art/technical-preparation-phase-ii` (central `technical/codex-phase-ii` @ 791d27a), byte for byte, sha256 03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c; lossless, 512 px height limit like the other poses.

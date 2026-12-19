@@ -389,6 +389,18 @@ scene hex_practice_cauldron word can be backwards
 scene hex_practice_cauldron word can be sung
 scene hex_practice_cauldron word can be whisper
 scene hex_practice_cauldron word without a colour
+scene morel_dream_habitat companion can be amethyst
+scene morel_dream_habitat companion can be flowers
+scene morel_dream_habitat companion can be stones
+scene morel_dream_habitat companion without a colour
+scene morel_dream_habitat foundation can be lichen
+scene morel_dream_habitat foundation can be moss
+scene morel_dream_habitat foundation can be soil
+scene morel_dream_habitat foundation without a colour
+scene morel_dream_habitat shelter can be bark
+scene morel_dream_habitat shelter can be leaf
+scene morel_dream_habitat shelter can be open
+scene morel_dream_habitat shelter without a colour
 scene velvet_mask ornament can be amethyst
 scene velvet_mask ornament can be none
 scene velvet_mask ornament can be pearl
@@ -413,6 +425,7 @@ story hex_crystal of hex
 story hex_macaron of hex
 story hex_scorch of hex
 story hex_spell of hex
+story morel_dream_garden of morel
 story morel_labels of morel
 story morel_patch of morel
 story morel_tea of morel
@@ -492,6 +505,22 @@ tale hex_spell remembers what_will_happen: favorite
 tale hex_spell remembers what_will_happen: how
 tale hex_spell remembers what_will_happen: nothing
 tale hex_spell with hex
+tale morel_garden can be at dream_v3_arrange
+tale morel_garden can be at dream_v3_cultivate
+tale morel_garden can be at dream_v3_developing
+tale morel_garden can be at dream_v3_discovery
+tale morel_garden can be at dream_v3_emerging
+tale morel_garden can be at dream_v3_keep
+tale morel_garden can be at dream_v3_name
+tale morel_garden can be at dream_v3_reveal
+tale morel_garden gives note morel_dream_garden
+tale morel_garden keeps the scene morel_dream_habitat
+tale morel_garden remembers a name at dream_v3_name
+tale morel_garden remembers dream_v3_end_response: again
+tale morel_garden remembers dream_v3_end_response: leave
+tale morel_garden remembers dream_v3_observe: show
+tale morel_garden remembers dream_v3_observe: up
+tale morel_garden with morel
 tale velvet_masquerade can be at costume
 tale velvet_masquerade can be at guest
 tale velvet_masquerade can be at inspiration

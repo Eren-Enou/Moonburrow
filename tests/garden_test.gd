@@ -1,21 +1,22 @@
 extends SceneTree
 
-# Something that grows, and goes on living after its tale: the mechanics of
-# Morel's garden (docs/tales/MOREL_ARCHITECTURE.md) and the portrait scene Wisp's
-# lanterns need, played on technical drafts with stand-in words
-# (tests/fixtures/*_technical.json). Neither tale is in the game: their words
-# are not Claude's to write. Everything else here is real: the approved art,
-# the app's own dialogs, and saves written and read back after every step.
+# Morel's tale, The Garden That Dreamed (MB-0002), against its own acceptance
+# matrix (tests/fixtures/morel_27_arrangements.txt), through the real domain,
+# saves and dialogs; and the portrait scene Wisp's lanterns need, on a
+# technical draft with stand-in words, since Wisp's are not written.
 #
 #   Godot --headless --path . --script tests/garden_test.gd
 
 const Walker := preload("res://tools/authoring/tale_walker.gd")
 const ID := "morel_garden"
-const SCENE := "dream_garden"
+const SCENE := "morel_dream_habitat"
+const NAMING := "dream_v3_name"
+const MATRIX := "res://tests/fixtures/morel_27_arrangements.txt"
+const STAGES := ["dream_v3_discovery", "dream_v3_arrange", "dream_v3_cultivate", "dream_v3_emerging", "dream_v3_developing", "dream_v3_reveal", "dream_v3_name", "dream_v3_keep"]
 const WISP := "wisp_lanterns_technical"
 const SAVE := "user://garden-test.json"
 const ART := "res://assets/tales/morel_dream/"
-const PHASES := ["dormant", "emerging", "developing", "mature"]
+const PHASES := ["dormant", "emerge", "develop", "mature"]
 const OUTCOMES := {"open": "moonbloom", "leaf": "wildsong", "bark": "crystalroot"}
 # art/morel-modular-v2 @ 096307d (central technical/morel-modular-v2 @ 0bae08e):
 # sha256, top-left on the 1280 x 801 canvas, drawing order.
@@ -72,22 +73,43 @@ func settle(frames: int = 4) -> void:
 func run() -> void:
 	clean()
 	var live: Dictionary = MoonTales.shared_data()
-	check(MoonTales.find(ID).is_empty() and MoonTales.find(WISP).is_empty() and MoonTales.scene_def(SCENE).is_empty(), "Neither draft is in the game")
-	for draft in ["morel_garden_technical", "wisp_moonwater_technical"]:
-		check(Walker.use_draft("res://tests/fixtures/%s.json" % draft).is_empty(), draft + " loads")
-	check(not Walker.standing_in.any(func(line: String) -> bool: return line.begins_with("picture")), "Every picture is the real one: " + str(Walker.standing_in))
+	check(MoonTales.find(WISP).is_empty(), "Wisp's draft is not in the game")
+	matrix()
 	art()
 	validation()
 	pictures()
 	every_garden()
 	living()
-	refused_records()
+	records()
 	await on_screen()
+	check(Walker.use_draft("res://tests/fixtures/wisp_moonwater_technical.json").is_empty(), "Wisp's draft loads")
+	check(not Walker.standing_in.any(func(line: String) -> bool: return line.begins_with("picture")), "with its real pictures: " + str(Walker.standing_in))
 	await lanterns()
 	MoonTales.shared = live
 	clean()
 	print("GARDEN: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+# --- The acceptance matrix ----------------------------------------------------
+
+var rows: Array = []
+
+func matrix() -> void:
+	var file := FileAccess.open(MATRIX, FileAccess.READ)
+	var keys := file.get_csv_line()
+	while not file.eof_reached():
+		var line := file.get_csv_line()
+		if line.size() < keys.size(): continue
+		var row := {}
+		for at in keys.size(): row[keys[at]] = line[at]
+		rows.append(row)
+	check(rows.size() == 27, "27 rows")
+
+func pick(option: String) -> Dictionary:
+	return {"option": option, "color": ""}
+
+func garden_of(row: Dictionary) -> Dictionary:
+	return {"foundation": pick(row.foundation), "shelter": pick(row.shelter), "companion": pick(row.companion)}
 
 # --- The approved art ---------------------------------------------------------
 
@@ -114,57 +136,53 @@ func errors_of(change: Callable) -> String:
 
 func validation() -> void:
 	var sound := errors_of(func(_item: Dictionary, _scene: Dictionary) -> void: pass)
-	check(sound.is_empty(), "Both drafts are valid: " + sound)
+	check(sound.is_empty(), "The tale is valid: " + sound)
+	var item := MoonTales.find(ID)
+	check(item.stages.map(func(entry: Dictionary) -> String: return entry.id) == STAGES, "The parts and their saved ids, as handed over")
+	check(item.requires == [{"kind": "familiar", "id": "morel"}] and item.reward == {"note": "morel_dream_garden"}, "It asks only that Morel is home, and gives one note")
 	for mistake in [
-		["must grow to the very next phase", func(item: Dictionary, _scene: Dictionary) -> void: item.stages[1].grows = "developing"],
-		["not full grown by the end", func(item: Dictionary, _scene: Dictionary) -> void: item.stages.remove_at(3)],
-		["grows must name a later phase", func(item: Dictionary, _scene: Dictionary) -> void: item.stages[1].grows = "dormant"],
-		["tend needs an action", func(item: Dictionary, _scene: Dictionary) -> void: item.stages[1].erase("action")],
-		["arranged in an earlier part", func(item: Dictionary, _scene: Dictionary) -> void: item.stages.push_back(item.stages.pop_front())],
-		["cannot have an if", func(item: Dictionary, _scene: Dictionary) -> void: item.stages[2]["if"] = {"home": "hex"}],
-		["some arrangements would show nothing", func(_item: Dictionary, scene: Dictionary) -> void: scene.effects.pop_back()],
-		["draws nothing", func(_item: Dictionary, scene: Dictionary) -> void: scene.growth[1].erase("layers")],
-		["named twice", func(_item: Dictionary, scene: Dictionary) -> void: scene.growth[1].id = "dormant"],
-		["redesign is", func(item: Dictionary, _scene: Dictionary) -> void: item.redesign["cost"] = 3]]:
+		["must grow to the very next phase", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages[3].grown.phase = "develop"],
+		["not full grown by the end", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages[5].erase("grown")],
+		["must grow to the very next phase", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages[4].grown.phase = "bloom"],
+		["grown needs a scene", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages[3].grown.scene = "velvet_mask"],
+		["arranged in an earlier part", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages.push_back(tale.stages.pop_at(1))],
+		["cannot have an if", func(tale: Dictionary, _scene: Dictionary) -> void: tale.stages[3]["if"] = {"home": "hex"}],
+		["some arrangements would show nothing", func(_tale: Dictionary, scene: Dictionary) -> void: scene.effects.pop_back()],
+		["draws nothing", func(_tale: Dictionary, scene: Dictionary) -> void: scene.growth[1].erase("layers")],
+		["named twice", func(_tale: Dictionary, scene: Dictionary) -> void: scene.growth[1].id = "dormant"],
+		["redesign is", func(tale: Dictionary, _scene: Dictionary) -> void: tale.redesign["cost"] = 3]]:
 		var found := errors_of(mistake[1])
 		check(found.contains(mistake[0]), "Refused: %s; got: %s" % [mistake[0], found])
 
 # --- Every garden, in every phase -------------------------------------------------
 
-func gardens() -> Array:
-	return Walker.arrangements(MoonTales.scene_def(SCENE))
-
-func wanted(garden: Dictionary, phase: String) -> Array:
+func wanted(row: Dictionary, phase: String) -> Array:
 	var names: Array = ["tray"]
-	if garden.foundation.option != "moss": names.append(garden.foundation.option)
-	if garden.shelter.option != "open": names.append_array([garden.shelter.option + "-shadow", garden.shelter.option])
-	names.append_array([garden.companion.option + "-shadow", garden.companion.option])
-	if phase == "mature":
-		var outcome: String = OUTCOMES[garden.shelter.option]
-		names.append_array([outcome + "-shadow", outcome])
-		if outcome == "moonbloom": names.append("moonbloom-ground-light")
-	else:
-		var sprout: String = {"dormant": "dormant", "emerging": "emerge", "developing": "develop"}[phase]
-		names.append_array([sprout + "-shadow", sprout])
+	if row.foundation != "moss": names.append(row.foundation)
+	if row.shelter != "open": names.append_array([row.shelter + "-shadow", row.shelter])
+	names.append_array([row.companion + "-shadow", row.companion])
+	var body: String = row.mature if phase == "mature" else phase
+	names.append_array([body + "-shadow", body])
+	if body == "moonbloom": names.append("moonbloom-ground-light")
 	names.sort_custom(func(a: String, b: String) -> bool: return PINS[a][2] < PINS[b][2])
 	return names
 
 func pictures() -> void:
-	var tales := MoonTales.new(fresh(), catalog)
+	var tales := told(fresh())
 	var seen := {}
-	for garden in gardens():
+	for row in rows:
 		for phase in PHASES:
-			var drawn: Array = tales.scene_layers(ID, SCENE, garden, phase)
+			var drawn: Array = tales.scene_layers(ID, SCENE, garden_of(row), phase)
 			var names: Array = drawn.map(func(layer: Dictionary) -> String: return str(layer.art).get_file().get_basename())
-			check(names == wanted(garden, phase), "%s %s: %s" % [garden.values().map(func(part: Dictionary) -> String: return part.option), phase, names])
+			check(names == wanted(row, phase), "%s %s: %s" % [row.case, phase, names])
 			check(drawn.all(func(layer: Dictionary) -> bool: return layer.at == PINS[str(layer.art).get_file().get_basename()][1]), "each piece at its registered place")
 			seen[names] = true
-	check(gardens().size() == 27 and seen.size() == 108, "27 gardens in 4 phases, all different: %d" % seen.size())
+	check(seen.size() == 108, "27 gardens in 4 phases, all different: %d" % seen.size())
 
 func fresh() -> MoonState:
 	var state := MoonState.new()
 	state.value.tutorial = 6
-	state.value.familiars = ["morel", "wisp"]
+	state.value.familiars = ["morel"]
 	return state
 
 func told(state: MoonState) -> MoonTales:
@@ -178,106 +196,163 @@ func reopened(tales: MoonTales, where: String) -> MoonTales:
 	check(JSON.stringify(again.record(), "", true) == JSON.stringify(JSON.parse_string(JSON.stringify(tales.record())), "", true), "Reads back the same at " + where)
 	return again
 
-func choose(tales: MoonTales, garden: Dictionary) -> void:
-	for category in garden: check(tales.arrange(ID, category, garden[category].option).ok, "Chosen: " + garden[category].option)
+func spoken(tales: MoonTales) -> String:
+	return " ".join(tales.say(ID, tales.stage(ID).beats[0].lines))
 
-# Told to the end with the game closed after every step.
-func grow(garden: Dictionary, name: String) -> MoonTales:
+# Told to its end, closed and opened again after every step.
+func grow(row: Dictionary, seen: String, after: String, name: String) -> MoonTales:
+	var garden := garden_of(row)
 	var tales := told(fresh())
 	check(tales.start(ID).ok, "It begins")
-	for category in garden:
-		tales.arrange(ID, category, garden[category].option)
-		tales = reopened(tales, "choosing the " + category)
-	check(tales.grown_to(ID, SCENE) == "dormant", "Dormant while it is arranged")
+	check(tales.answer(ID, "dream_v3_observe", seen).ok, "Answered")
+	tales = reopened(tales, "the first answer")
+	check(tales.resume_beat(ID) == 1, "It resumes after the answer")
 	tales.advance(ID)
-	for step in 3:
+	for category in garden:
+		# Away and back: the last choice is the one that counts.
+		for option in MoonTales.scene_category(MoonTales.scene_def(SCENE), category).options: tales.arrange(ID, category, option.id)
+		var result := tales.arrange(ID, category, garden[category].option)
+		check(result.ok and (result.reaction.is_empty() or result.reaction == MoonTales.scene_option(MoonTales.scene_def(SCENE), category, garden[category].option).reaction), "Only what was just chosen is remarked on")
+	tales = reopened(tales, "the arranging")
+	check(tales.grown_to(ID, SCENE) == "dormant", "Nothing grows while it is arranged")
+	tales.advance(ID)
+	for step in 4:
 		tales = reopened(tales, PHASES[step])
-		check(tales.grown_to(ID, SCENE) == PHASES[step] and tales.selection(ID, SCENE) == garden, "Back at %s, the garden as it was chosen" % PHASES[step])
-		var result := tales.advance(ID)
-		check(result.ok and result.grew == {"scene": SCENE, "from": PHASES[step], "to": PHASES[step + 1]}, "One action, one phase")
-	tales = reopened(tales, "mature")
-	check(tales.grown_to(ID, SCENE) == "mature" and str(tales.stage(ID).id) == "naming", "Mature before it is named")
-	var end: Dictionary = tales.advance(ID, name) if not name.is_empty() else tales.pass_by(ID)
-	check(end.ok and end.get("finished", false) and end.rewards.size() == 1, "It ends, with its reward")
-	var outcome: String = OUTCOMES[garden.shelter.option].capitalize()
-	var named: Array = end.lines.filter(func(line: String) -> bool: return line.contains("became"))
-	check(named.size() == 1 and named[0].contains(outcome), "The ending names the one that grew: " + str(named))
+		check(tales.stage(ID).id == STAGES[step + 2] and tales.grown_to(ID, SCENE) == PHASES[step] and tales.selection(ID, SCENE) == garden, "%s: back at %s, as it was arranged" % [row.case, PHASES[step]])
+		if step < 3: check(tales.advance(ID).lines.is_empty(), "On to the next, with no page between")
+	var reveal := spoken(tales)
+	check(reveal.contains(row.reveal_line), "It says what grew: " + reveal)
+	for other in OUTCOMES.values(): check(reveal.to_lower().contains(other) == (other == row.mature), "and only that")
+	check(tales.answer(ID, "dream_v3_end_response", after).ok, "Answered again")
+	tales = reopened(tales, "the last answer")
+	tales.advance(ID)
+	tales = reopened(tales, "the naming")
+	check(tales.stage(ID).id == NAMING and tales.grown_to(ID, SCENE) == "mature", "Full grown before it is named")
+	var result: Dictionary = tales.advance(ID, name) if not name.is_empty() else tales.pass_by(ID)
+	check(result.ok and not result.get("finished", false) and result.lines.size() == (1 if name.is_empty() else 2), "Named or not, it goes on")
+	tales = reopened(tales, "the last look")
+	var end := tales.advance(ID)
+	check(end.ok and end.get("finished", false) and end.rewards.size() == 1 and end.lines.back() == "“Look.”", "It ends on “Look.”, with one note")
+	check(not tales.advance(ID).ok and not tales.start(ID).ok and tales.state.value.wander.notes.count("morel_dream_garden") == 1, "and only once")
 	return reopened(tales, "the end")
 
+func expected_memory(row: Dictionary, seen: String, after: String, name: String) -> Array:
+	var said: Array = ["It began with a raindrop that went up in Mosswild Grove. We watched from opposite sides of the tray.", row.journal_line]
+	if not name.is_empty(): said.append("We called it “%s”." % name)
+	said.append("You asked how far up the drop went." if seen == "up" else "You felt the cool spot beside Morel’s paw.")
+	said.append("You liked the garden just as it grew." if after == "leave" else "You were already wondering what else might grow.")
+	return said
+
+func all_that_is_said(tales: MoonTales) -> String:
+	return JSON.stringify([tales.memory(ID), tales.afterwords("morel"), tales.kept_arrangement(ID, SCENE)])
+
+# Every row, both first answers, both last ones, and unnamed, suggested and
+# the player's own: 324 tellings. Then each row's own redesign.
 func every_garden() -> void:
-	var names := ["", "Suggestion one", "Ночной сад", "夢の庭", "Ж".repeat(24), "It's 3 o'clock & <b>we</b>"]
-	for index in gardens().size():
-		var garden: Dictionary = gardens()[index]
-		var name: String = names[index % names.size()].left(24).strip_edges()
-		var tales := grow(garden, name)
-		check(tales.remembered_arrangement(ID) == garden and tales.current_arrangement(ID) == garden, "Kept as it was made")
-		var entry: Dictionary = tales.record().done[ID]
-		check(not entry.has("current") and entry.get("names", {}).get("naming", "") == name and entry.has("names") == (not name.is_empty()), "Named only if the player named it: " + JSON.stringify(entry.get("names", {})))
-		var memory: String = " ".join(tales.memory(ID).lines)
-		for category in garden:
-			for option in MoonTales.scene_category(MoonTales.scene_def(SCENE), category).options:
-				check(memory.contains(option.word) == (option.id == garden[category].option), "The memory speaks only of what was chosen: " + option.word)
-		check(memory.contains("called") == (not name.is_empty()) and (name.is_empty() or memory.contains(name)), "and of a name only if there is one")
+	var own := ["Ночной сад", "夢の庭", "Ж".repeat(24), "It's 3 o'clock & <b>we</b>", "Little Flowers"]
+	var tellings := 0
+	for index in rows.size():
+		var row: Dictionary = rows[index]
+		for seen in ["up", "show"]:
+			for after in ["leave", "again"]:
+				for name in ["", MoonTales.find(ID).stages[6].suggestions[index % 3], own[index % own.size()].left(24).strip_edges()]:
+					var tales := grow(row, seen, after, name)
+					tellings += 1
+					check(tales.memory(ID).lines == expected_memory(row, seen, after, name), "%s: remembered as it was: %s" % [row.case, tales.memory(ID).lines])
+					check(tales.record().done[ID].get("names", {}) == ({} if name.is_empty() else {NAMING: name}), "Named only if the player named it")
+					if seen == "up" and after == "leave": redesigned(row, tales)
+	check(tellings == 324, "324 tellings: %d" % tellings)
 	var tales := told(fresh())
 	tales.start(ID)
-	for step in 4: tales.advance(ID)
-	for bad in ["", "   ", "Ж".repeat(25), "two\nlines", "{scene:x}"]: check(not tales.advance(ID, bad).ok and str(tales.stage(ID).id) == "naming", "Not a name: " + JSON.stringify(bad))
+	tales.answer(ID, "dream_v3_observe", "up")
+	tales.advance(ID)
+	tales.advance(ID)
+	check(JSON.stringify(tales.record().active[ID].scenes[SCENE], "", true) == JSON.stringify(garden_of({"foundation": "moss", "shelter": "leaf", "companion": "stones"}), "", true), "Untouched, the first choices are written down")
+	for step in 4:
+		if step == 3: tales.answer(ID, "dream_v3_end_response", "leave")
+		tales.advance(ID)
+	for bad in ["", "   ", "Ж".repeat(25), "two\nlines", "{scene:x}"]: check(not tales.advance(ID, bad).ok and tales.stage(ID).id == NAMING and tales.given_name(ID, NAMING).is_empty(), "Not a name: " + JSON.stringify(bad))
+
+func after_redesign(tales: MoonTales) -> String:
+	return OUTCOMES[tales.current_arrangement(ID).shelter.option]
+
+func redesigned(row: Dictionary, tales: MoonTales) -> void:
+	var garden := garden_of(row)
+	var memory := all_that_is_said(tales)
+	var rest_before := tales.state.value.duplicate(true)
+	rest_before.erase("tales")
+	var first := JSON.stringify(tales.record().done[ID], "", true)
+	tales.begin_redesign(ID)
+	tales.arrange(ID, "shelter", row.redesign_to)
+	check(not tales.confirm_redesign(ID).ok and tales.redesigning(ID), "What has not been looked at cannot be kept")
+	tales.preview_redesign(ID)
+	check(all_that_is_said(tales) == memory, "No word of the memory follows the draft")
+	check(after_redesign(reopened(tales, "an open draft")) == row.after_cancel, "Closing the game forgets the draft")
+	tales.arrange(ID, "companion", "stones" if row.companion != "stones" else "flowers")
+	check(not tales.confirm_redesign(ID).ok, "A change after looking has to be looked at again")
+	tales.cancel_redesign(ID)
+	check(after_redesign(tales) == row.after_cancel and JSON.stringify(tales.record().done[ID], "", true) == first, "Cancelled, all as it was")
+	for step in [[row.redesign_to, "changed", row.after_keep], [row.redesign_to, "unchanged", row.after_keep], [row.shelter, "restored", row.after_restore], [row.shelter, "unchanged", row.after_restore]]:
+		tales.begin_redesign(ID)
+		tales.arrange(ID, "shelter", step[0])
+		tales.preview_redesign(ID)
+		check(tales.confirm_redesign(ID).kept == step[1], "Kept as " + step[1])
+		check(not tales.confirm_redesign(ID).ok, "once")
+		tales = reopened(tales, step[1])
+		check(after_redesign(tales) == step[2] and tales.remembered_arrangement(ID) == garden and all_that_is_said(tales) == memory, "%s: %s stands, and the first is remembered" % [row.case, step[2]])
+	var now := tales.state.value.duplicate(true)
+	now.erase("tales")
+	check(JSON.stringify(now, "", true) == JSON.stringify(JSON.parse_string(JSON.stringify(rest_before)), "", true), "Nothing was given or taken")
+	var entry: Dictionary = tales.record().done[ID].duplicate(true)
+	entry.erase("current")
+	check(JSON.stringify(entry, "", true) == first, "Only the current garden was ever written")
 
 # --- The garden afterwards --------------------------------------------------------
 
-func all_that_is_said(tales: MoonTales) -> String:
-	return JSON.stringify([tales.memory(ID), tales.afterwords("morel"), tales.kept_arrangement(ID, SCENE), tales.say(ID, MoonTales.find(ID).ending)])
-
 func living() -> void:
-	var first := {"foundation": {"option": "moss", "color": ""}, "shelter": {"option": "leaf", "color": ""}, "companion": {"option": "stones", "color": ""}}
-	var tales := grow(first, "Ночной сад")
-	var everything_else := tales.state.value.duplicate(true)
-	everything_else.erase("tales")
-	var memory := all_that_is_said(tales)
+	var tales := grow(rows[0], "up", "leave", "Ночной сад")
 	var saved := JSON.stringify(tales.record())
-	for garden in gardens():
-		# An open draft is seen and remarked on, and changes nothing else.
-		check(tales.begin_redesign(ID), "A redesign opens")
-		for category in garden:
-			var result := tales.arrange(ID, category, garden[category].option)
-			check(result.ok, "Arranged")
-		check(tales.selection(ID, SCENE) == garden, "The draft is what is being arranged")
-		check(all_that_is_said(tales) == memory, "No word of the memory follows the draft")
-		check(JSON.stringify(tales.record()) == saved, "Nothing of it is kept yet")
-		# Closed in the middle.
-		check(reopened(tales, "an open draft").current_arrangement(ID) == tales.current_arrangement(ID), "Closing the game leaves the last one kept")
-		tales.cancel_redesign(ID)
-		check(JSON.stringify(tales.record()) == saved, "Cancelled, all as it was")
+	var memory := all_that_is_said(tales)
+	for row in rows:
 		tales.begin_redesign(ID)
-		choose(tales, garden)
-		check(tales.confirm_redesign(ID).ok and tales.current_arrangement(ID) == garden, "Confirmed, it stands")
-		tales = reopened(tales, "a confirmed redesign")
-		check(tales.current_arrangement(ID) == garden and tales.remembered_arrangement(ID) == first and all_that_is_said(tales) == memory, "and the first one is remembered as it was")
-		saved = JSON.stringify(tales.record())
-	var now := tales.state.value.duplicate(true)
-	now.erase("tales")
-	check(JSON.stringify(now, "", true) == JSON.stringify(JSON.parse_string(JSON.stringify(everything_else)), "", true), "27 redesigns gave and took nothing")
-	check(not tales.start(ID).ok and not tales.advance(ID).ok, "It cannot be finished twice")
+		for category in garden_of(row): tales.arrange(ID, category, row[category])
+		check(tales.selection(ID, SCENE) == garden_of(row) and all_that_is_said(tales) == memory and JSON.stringify(tales.record()) == saved, "%s as a draft is seen, and nothing else" % row.case)
+	tales.cancel_redesign(ID)
 	# Told again: for its own sake only.
 	var telling := MoonTelling.new(tales, ID)
-	for step in 4: telling.advance(ID)
-	check(telling.pass_by(ID).get("finished", false), "It can be told again")
-	check(not telling.replace_memory(tales).ok and JSON.stringify(tales.record()) == saved, "but never in place of the first garden, or of the living one")
+	var steps := 0
+	while not telling.done(ID) and steps < 12:
+		steps += 1
+		if telling.stage(ID).id == NAMING: telling.pass_by(ID)
+		else: telling.advance(ID)
+	check(telling.done(ID), "It can be told again")
+	check(not telling.replace_memory(tales).ok and JSON.stringify(tales.record()) == saved, "but never in place of the first garden")
 
-func refused_records() -> void:
+func records() -> void:
 	var store := MoonSaveStore.new(catalog, SAVE)
-	var old := fresh()
-	check(store.valid(old.value), "A save from before gardens is as valid as it was")
-	var tales := grow(gardens()[5], "")
+	var old := MoonState.new()
+	old.value.tutorial = 6
+	check(store.valid(old.value) and told(old).status(ID) != "available", "An older save is as valid as it was, and without Morel nothing is offered")
+	old.value.familiars = ["morel"]
+	check(told(old).status(ID) == "available" and old.value.wander.found.is_empty(), "With Morel home it is, whatever else has been found")
+	var tales := grow(rows[5], "up", "leave", "")
 	for damage in [
 		["an unknown part", func(entry: Dictionary) -> void: entry.scenes[SCENE].shelter.option = "umbrella"],
 		["a garden with no beginning", func(entry: Dictionary) -> void:
 			entry["current"] = entry.scenes.duplicate(true)
 			entry.erase("scenes")],
-		["a name too long", func(entry: Dictionary) -> void: entry["names"] = {"naming": "x".repeat(25)}]]:
+		["a name too long", func(entry: Dictionary) -> void: entry["names"] = {NAMING: "x".repeat(25)}]]:
 		var copy: Dictionary = tales.state.value.duplicate(true)
 		damage[1].call(copy.tales.done[ID])
 		check(not store.valid(copy), "Refused: " + damage[0])
+	# A record that lost what it first made: nothing is made up in its place.
+	for loss in [func(entry: Dictionary) -> void: entry.erase("scenes"), func(entry: Dictionary) -> void: entry.scenes[SCENE].erase("shelter")]:
+		var state := MoonState.new()
+		state.value = tales.state.value.duplicate(true)
+		loss.call(state.value.tales.done[ID])
+		var left := told(state)
+		check(store.valid(state.value) and left.kept_arrangement(ID, SCENE).is_empty() and not left.begin_redesign(ID), "No garden is guessed at")
+		check(not " ".join(left.memory(ID).lines).contains("Our first garden grew") and left.memory(ID).lines.size() == 3, "nor spoken of: " + str(left.memory(ID).lines))
 
 # --- On the screen ----------------------------------------------------------------
 
@@ -288,7 +363,12 @@ func button(prefix: String) -> Button:
 			if node.is_visible_in_tree() and not node.disabled: return node
 	return null
 
+# The moment after something grows, when a tap is the tail of the one before.
+func rest() -> void:
+	while Time.get_ticks_msec() < app.tales_view.quiet_until: await process_frame
+
 func press(prefix: String) -> void:
+	await rest()
 	var found := button(prefix)
 	check(found != null, "There is a button " + prefix)
 	if found != null: found.pressed.emit()
@@ -322,6 +402,9 @@ func find_tales(value: Variant) -> Dictionary:
 			if not found.is_empty(): return found
 	return {}
 
+func words() -> String:
+	return "\n".join(app.overlay.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text))
+
 func on_screen() -> void:
 	app = load("res://scenes/main.tscn").instantiate()
 	app.save_path = SAVE + ".ui"
@@ -334,105 +417,157 @@ func on_screen() -> void:
 		if app.state.value.settings.has(key): app.state.value.settings[key] = 0.0
 	app.state.value.settings.reduced_motion = false
 	app.store.save(app.state)
+	var ratio := 1280.0 / 801.0
+	app.show_page("Home")
+	app.tales_view.open(ID)
+	await settle()
+	check(words().contains("Then it fell back up.") and button("TaleAccept_").text == "Show me", "The offer, in Morel's words")
+	await press("DialogAction")
+	check(not app.tales.active(ID), "Not now changes nothing")
 	app.tales_view.open(ID)
 	await settle()
 	await press("TaleAccept_")
-	await framed(1280.0 / 801.0, "The garden")
+	await press("TaleAnswer_morel_garden_dream_v3_observe_show")
+	check(words().contains("Put your hand beside my paw") and words().contains("Will you watch the other one?"), "The answer, and what Morel asks")
+	await press("TaleBeatNext_")
+	await framed(ratio, "The garden")
+	check(button("TaleArrangeDone_").text == "Set the habitat" and words().contains("You choose. I’ll hold the edge."), "The worktable")
 	await press("TaleSceneOption_foundation_lichen")
+	check(words().contains("Look at those little frills"), "A remark on the lichen")
 	await press("TaleSceneOption_shelter_bark")
+	check(words().contains("A roof with a way out at both ends") and not words().contains("little frills"), "then on the bark alone")
 	await press("TaleSceneOption_companion_amethyst")
 	check(shown() == ["tray", "lichen", "bark-shadow", "bark", "dormant-shadow", "dormant", "amethyst-shadow", "amethyst"], "What is chosen is drawn at once: " + str(shown()))
 	await press("TaleArrangeDone_")
+	var earlier := ["dormant", "emerge", "develop"]
 	for step in 3:
-		if step == 0: await press("TaleOnward_")
-		var action := button("TaleTendDo_")
+		await rest()
+		var action := button("TaleBeatNext_")
 		check(action != null and action.text == ["Place the dew", "Clear the rim", "Open the gap"][step], "One plain action: " + str(action.text if action != null else "none"))
-		await framed(1280.0 / 801.0, "Tending")
-		# Three quick taps on the same button are one action.
+		check(str(app.overlay.find_child("TalePortrait", true, false).get_meta("art")).ends_with("morel_garden.png"), "Morel, seated")
+		await framed(ratio, PHASES[step])
+		# Three quick taps, and one on whatever took its place, are one action.
 		for tap in 3: action.pressed.emit()
+		var next := button("TaleBeatNext_")
+		if next != null: next.pressed.emit()
 		await settle(2)
-		check(app.tales.grown_to(ID, SCENE) == PHASES[step + 1], "Quick taps grow it once: " + app.tales.grown_to(ID, SCENE))
+		check(app.tales.stage(ID).id == STAGES[step + 3] and app.tales.grown_to(ID, SCENE) == PHASES[step + 1], "Quick taps grow it once: " + app.tales.stage(ID).id)
 		var before: Control = app.overlay.find_child("TaleGrewFrom", true, false)
-		check(before != null and ("bark" in shown(before)) and (["dormant", "emerge", "develop"][step] in shown(before)), "The change is seen happening")
-		check(find_tales(on_disk()).active[ID].stage == ["rim", "gap", "naming"][step], "and is already saved")
-		# Closed with Back and picked up again from the journal.
+		check(before != null and "bark" in shown(before) and earlier[step] in shown(before), "The change is seen happening")
+		check(find_tales(on_disk()).active[ID].stage == STAGES[step + 3], "and is already saved")
 		await back()
 		app.show_page("Journal")
 		await settle()
 		app.tales_view.open(ID)
 		await settle()
-		check(["emerge", "develop", "crystalroot"][step] in shown() or step == 2, "Picked up where it was left")
-	await press("TalePass_")
-	check(app.tales.done(ID) and "crystalroot" in shown(), "It ends, unnamed, with what grew")
-	var notes: int = app.state.value.wander.notes.size()
+		check(["emerge", "develop", "crystalroot"][step] in shown() and app.overlay.find_child("TaleGrewFrom", true, false) == null, "Picked up where it was left, without growing again")
+	check(words().contains("Crystalroot. See how it’s tucked") and not words().contains("Moonbloom") and not words().contains("Wildsong"), "What grew, and only that")
+	await press("TaleBeatNext_")
+	await press("TaleAnswer_morel_garden_dream_v3_end_response_again")
+	check(words().contains("respectable while") and "crystalroot" in shown(), "The reply, beside the garden")
+	await press("TaleBeatNext_")
+	check("crystalroot" in shown() and words().contains("Shall we give this first one a name?") and button("TalePass_").text == "Leave unnamed", "A name, if they like, under the garden itself")
+	await framed(ratio, "The naming")
+	await press("TaleNameDone_")
+	check(app.tales.stage(ID).id == NAMING and (app.overlay.find_child("TaleNameRefused", true, false) as Label).visible, "Nothing written is not a name")
+	await press("TaleNameIdea_0")
+	check((app.overlay.find_child("TaleNameField", true, false) as LineEdit).text == "The Crooked Drop", "A suggestion fills the field")
+	var named := button("TaleNameDone_")
+	for tap in 3: named.pressed.emit()
+	await settle()
+	check(app.tales.stage(ID).id == "dream_v3_keep" and words().contains("Morel whispers the name.") and words().contains("Same sides next time?"), "The name, whispered, and straight on: " + words())
+	await rest()
+	var keep := button("TaleBeatNext_")
+	check(keep.text == "Keep our first garden", "Keep our first garden")
+	for tap in 3: keep.pressed.emit()
+	await settle()
+	check(app.tales.done(ID) and "crystalroot" in shown() and words().contains("“Look.”") and app.state.value.wander.notes.count("morel_dream_garden") == 1, "It ends on the garden")
 	app.state.value.settings.reduced_motion = true
 
 	# The card: the memory, and the garden.
 	app.close_overlay()
 	app.journal_view.open_at(ID)
 	await settle()
-	check(button("TaleMemory_") != null, "Remember it")
+	check(button("TaleVisit_").text == "Visit garden", "Visit garden")
 	await press("TaleVisit_")
-	await framed(1280.0 / 801.0, "The visit")
-	check(button("TaleRedesignOriginal_") == null, "Nothing to return to yet")
+	await framed(ratio, "The visit")
+	check(words().contains("Our living garden") and words().contains("Have a look from your side.") and not words().contains("The Crooked Drop"), "The living garden, greeted, without the first one's name")
 	var kept := JSON.stringify(find_tales(on_disk()))
 
 	# Arranged, then left by Cancel, by Back, and from the preview.
 	for way in ["cancel", "back", "preview"]:
 		await press("TaleRedesign_")
-		check("crystalroot" in shown(), "It opens on the garden as it stands, full grown")
+		check("dormant" in shown() and not "crystalroot" in shown() and words().contains("Our first garden’s safe in the Journal."), "A draft starts small, from the garden as it stands")
 		await press("TaleSceneOption_shelter_open")
-		check("moonbloom" in shown() and "moonbloom-ground-light" in shown(), "The draft shows what it would be")
-		check(app.overlay.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.name == "TaleReaction"), "and is remarked on")
-		check(JSON.stringify(find_tales(on_disk())) == kept, "Nothing is saved by arranging")
-		# Put away by Android and brought back: still not kept.
+		check("dormant" in shown() and not "bark" in shown() and words().contains("Nothing between it and the moon."), "with the same remarks")
 		app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
-		check(JSON.stringify(find_tales(on_disk())) == kept, "nor by leaving the app")
 		app._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+		check(JSON.stringify(find_tales(on_disk())) == kept, "Nothing is saved by arranging, nor by leaving the app")
 		match way:
-			"cancel": app.tales_view.leave_redesign(ID)
+			"cancel": await press("DialogAction")
 			"back": await back()
 			"preview":
 				await press("TaleRedesignPreview_")
-				await framed(1280.0 / 801.0, "The preview")
-				await back()
-				check(button("TaleSceneOption_shelter_open") != null and app.tales.redesigning(ID) and "moonbloom" in shown(), "Back from the preview keeps arranging")
-				await press("TaleRedesignPreview_")
+				await framed(ratio, "The preview")
+				check("moonbloom" in shown() and words().contains("Shall we keep it this way?") and button("TaleRedesignConfirm_").text == "Keep this garden", "Previewed full grown in one step")
 				await press("TaleRedesignKeepArranging")
-				check("moonbloom" in shown() and app.tales.redesigning(ID), "So does Keep arranging")
-				app.tales_view.leave_redesign(ID)
-		await settle()
-		check(not app.tales.redesigning(ID) and app.overlay.find_child("TaleVisit", true, false) != null and "crystalroot" in shown(), "Left by %s: back in the garden, unchanged" % way)
+				check("dormant" in shown() and app.tales.redesigning(ID) and app.tales.selection(ID, SCENE).shelter.option == "open", "Keep arranging goes back to the draft")
+				await press("TaleRedesignPreview_")
+				await back()
+		check(not app.tales.redesigning(ID) and app.overlay.find_child("TaleVisit", true, false) != null and "crystalroot" in shown() and not words().contains("I thought I recognised"), "Left by %s: back in the garden, unchanged, and nothing said to be kept" % way)
 		check(JSON.stringify(find_tales(on_disk())) == kept, "and on disk")
 
-	# Confirmed.
+	# A draft left open does not reach a memory opened over it.
+	await press("TaleRedesign_")
+	await press("TaleSceneOption_shelter_leaf")
+	app.tales_view.remember(ID)
+	await settle()
+	check("crystalroot" in shown() and words().contains("Our first garden grew Crystalroot.") and not words().contains("Wildsong"), "The memory is of the first garden, whatever is being tried")
+	app.close_overlay()
+	app.tales_view.visit(ID)
+	await settle()
+
+	# It cannot be saved: nothing is said to be kept, and nothing is.
 	await press("TaleRedesign_")
 	await press("TaleSceneOption_shelter_open")
 	await press("TaleRedesignPreview_")
-	var confirm := button("TaleRedesignConfirm_")
-	for tap in 3: confirm.pressed.emit()
+	await rest()
+	var keeping := button("TaleRedesignConfirm_")
+	app.store.writable = false
+	keeping.pressed.emit()
 	await settle()
-	check("moonbloom" in shown() and find_tales(on_disk()).done[ID].current[SCENE].shelter.option == "open", "Confirmed, it stands and is saved")
-	await press("TaleVisitMemory")
-	check("crystalroot" in shown() and not "moonbloom" in shown(), "The memory shows the first garden")
-	var remembered: Array = app.overlay.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	check(remembered.any(func(line: String) -> bool: return line.contains("curved bark")) and not remembered.any(func(line: String) -> bool: return line.contains("open moonlight") or line.contains("Moonbloom")), "in its own words")
-	await back()
-	check("moonbloom" in shown(), "and leads back to the garden")
+	check("crystalroot" in shown() and app.tales.current_arrangement(ID).shelter.option == "bark" and not words().contains("I’ll start over here") and words().contains("could not be saved"), "A save that fails keeps the garden as it was, and says so")
+	app.store.writable = true
+	app.tales_view.visit(ID)
+	await settle()
 
-	# Home again to the first arrangement, by the same preview.
-	await press("TaleRedesignOriginal_")
-	check("crystalroot" in shown() and find_tales(on_disk()).done[ID].current[SCENE].shelter.option == "open", "The first arrangement is previewed, not imposed")
-	await press("TaleRedesignConfirm_")
-	check("crystalroot" in shown() and button("TaleRedesignOriginal_") == null, "Returned to the first arrangement")
-	check(app.state.value.wander.notes.size() == notes, "No reward came twice")
+	# Kept, kept again, and brought back by hand.
+	for step in [["open", "moonbloom", "I’ll start over here."], ["open", "moonbloom", "I thought I recognised that view."], ["bark", "crystalroot", "You were just there."]]:
+		await press("TaleRedesign_")
+		await press("TaleSceneOption_shelter_" + step[0])
+		await press("TaleRedesignPreview_")
+		app.tales_view.quiet_until = Time.get_ticks_msec() + 450
+		# The tail of a double tap does not keep what was only just shown.
+		button("TaleRedesignConfirm_").pressed.emit()
+		check(app.tales.redesigning(ID), "Looking is not keeping")
+		await rest()
+		var confirm := button("TaleRedesignConfirm_")
+		for tap in 3: confirm.pressed.emit()
+		await settle()
+		check(step[1] in shown() and words().contains(step[2]) and find_tales(on_disk()).done[ID].current[SCENE].shelter.option == step[0], "%s: %s" % [step[1], words()])
+		await press("TaleVisitMemory")
+		check("crystalroot" in shown() and not "moonbloom" in shown() and words().contains("We called it “The Crooked Drop”."), "The memory stays the first garden, with its name")
+		await back()
+		check(step[1] in shown(), "and leads back to the garden")
+	check(app.state.value.wander.notes.count("morel_dream_garden") == 1, "No reward came twice")
 
-	# From the memory, the garden is one step away. Told again, it is not replaced.
+	# Morel's page in the Grimoire leads to the same memory.
 	app.close_overlay()
-	app.tales_view.remember(ID)
+	app.show_profile("morel")
 	await settle()
-	await press("MemoryToVisit")
-	check(app.overlay.find_child("TaleVisit", true, false) != null, "The garden, from its memory")
+	check(words().contains("provided the Keeper watches one of them"), "The note is on Morel's page")
+	await press("ProfileTale")
+	check("crystalroot" in shown() and app.overlay.find_child("TaleMemory", true, false) != null, "and so is the first garden")
 	app.close_overlay()
 
 # --- Wisp's lanterns: a tall painting ------------------------------------------------

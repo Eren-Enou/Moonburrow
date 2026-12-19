@@ -1,10 +1,10 @@
 # Morel's garden: how it will be built (prepared December 15, 2026)
 
-> **December 19: the whole mechanism is built and tested; only the words are missing.** The approved art is in (`assets/tales/morel_dream/`, 26 pictures, hash-pinned), with all 27 arrangements, four phases, the three actions, the three outcomes, optional naming, the saved checkpoints, the immutable memory, and the living garden's screens. It runs today on a draft with stand-in words, outside the game: `python tools/tale_preview.py open morel_garden --draft tests/fixtures/morel_garden_technical.json`. Tests: `tests/garden_test.gd`.
+> **December 19: built.** The authorized narrative (MB-0002) is in: [the script](MOREL_THE_GARDEN_THAT_DREAMED.md), `morel_garden` and `morel_dream_habitat` in content/tales.json, the note `morel_dream_garden` in content/wanderings.json. The stage ids, arrangement keys and the rule that shelter alone decides what grows are now in saves: changing any of them needs an edition or a migration. Tests: `tests/garden_test.gd`, on the package's own matrix (`tests/fixtures/morel_27_arrangements.txt`).
 >
-> **Blocked on:** `MB-0002-Morel-Production-Handoff.zip`, which is not on this computer. When it arrives (put it in `Moonburrow-Art-Inbox/morel-story/`): take the lines, names, ids, defaults and reward from `content/morel.draft.json` into content/tales.json, compare its `registration.json` with the pinned values, and run its `qa/Acceptance.md`. The ids in the technical draft have never been saved by any build and may all change.
+> Where the package and the game differ: growth is `growth`/`grown` in the content rather than a separate sidecar; options that draw nothing are `bare` rather than `empty.png`; the return copy sits in `redesign`; "Tell it again", which every tale has, is there too and never replaces the first garden. Going back to the first arrangement is choosing its three options again, as the script has it; there is no button for it.
 >
-> Two faults in the groundwork were found and fixed: an open redesign leaked into the memory's pictures, lines and afterwords; and "Tell it again, remember it this way" would have replaced the first garden and dropped the living one.
+> Faults found and fixed on the way: an open redesign leaked into the memory's pictures, lines and afterwords; "Tell it again, remember it this way" would have replaced the first garden and dropped the living one; a changed draft could be kept without being previewed; a double tap on naming ran on and finished the tale.
 >
 > The art package's `empty.png` was left out: the game has had options that draw nothing (`bare`) since Velvet. The sections below are the December 15 plan.
 

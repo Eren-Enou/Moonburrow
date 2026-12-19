@@ -1,11 +1,19 @@
 # Development log
 
+## December 19, 2026 (later) — Morel's tale, The Garden That Dreamed
+
+On `feat/wisp-morel-integration`. The developer's MB-0002 package arrived (sha256 checked) and its narrative is authorized for development. **In the game now:** the whole tale, with 27 gardens, three outcomes, four phases, an optional name, the first garden as a memory, and the living one to visit and redesign. Not seen on a phone, not played by a person, not final.
+
+- The `tend` stage written this morning is gone, replaced by `grown` on ordinary conversation stages, which is what the package's checkpoints ask for and is less code. No build ever had it.
+- `tests/garden_test.gd` plays all 324 tellings through the real domain, saving and reopening after every step, then each row's redesign, and the whole tale through the app's dialogs (double taps, Back, failed save, reduced motion, sound off).
+- Changed for every tale: "That's its name", the arranging button and the skip button act only on the part they belong to.
+
 ## December 19, 2026 — Wisp's scene shown, Morel's garden built without its words, fewer empty pages
 
 Branch `feat/wisp-morel-integration`, on top of `be9b95a`. Not merged; in no build; **not seen on a phone**.
 
 - **Wisp.** Moonwater V2 is shown whole at 1188×1320, the width of the page, with the lantern, reflection and glow at each of the three registered places (within 0.6 px on screen). A tall scene used to be squeezed into a 250-high frame; `MoonTalesView.roomy` gives it room. FP3 is the story pose and the everyday H5 is unchanged. The painting is static, so reduced motion has nothing to change. It is a technical draft (`tests/fixtures/wisp_moonwater_technical.json`): not in content/tales.json, no player can reach it. Missing: the approved narrative, what choosing a place means, saved ids, a reward.
-- **Morel.** All but the words: docs/tales/MOREL_ARCHITECTURE.md. New in the framework: scene `growth`, the `tend` stage, and the screens for `redesign`. The save format is unchanged.
+- **Morel.** All but the words (they came later the same day, above). New in the framework: scene `growth` and the screens for `redesign`. The save format is unchanged.
 - **Pacing.** Button, Hex and Velvet stopped on an empty page ("Next: …", one button) after being accepted and between parts that end without a word. They now go straight on, as "Tell it again" already did. No line changed. Journal objectives are still on the journal card.
 - **Texture memory, calculated and not measured:** Wisp's scene about 6.1 MiB; one garden about 4.0 to 4.7 MiB.
 - **Tools.** `tale_preview.py` pictures work from a linked worktree.

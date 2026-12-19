@@ -1,5 +1,7 @@
 # Moonburrow world guide
 
+Who is acting, and where, in every tale: [narrative conventions](tales/NARRATIVE_CONVENTIONS.md). The Keeper is always humanoid, with no assumed look; only familiars have paws.
+
 An internal guide for anyone writing words, choosing art or adding content. It describes what already exists in the game and keeps new material consistent with it. Nothing here is mandatory reading for the player: the world shows itself through finds, familiar observations, descriptions and optional stories.
 
 ## What Moonburrow is

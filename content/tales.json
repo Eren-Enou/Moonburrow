@@ -1237,6 +1237,323 @@
           "ending_keeper": "guest"
         }
       ]
+    },
+    {
+      "id": "morel_garden",
+      "name": "The Garden That Dreamed",
+      "familiar": "morel",
+      "status": "MB-0002 narrative, authorized by Eren for development (docs/tales/MOREL_THE_GARDEN_THAT_DREAMED.md, Dec 19 2026); final release acceptance is separate",
+      "requires": [
+        {
+          "kind": "familiar",
+          "id": "morel"
+        }
+      ],
+      "offer": "Morel has brought home a little curl with a very odd idea about rain.",
+      "opening": [
+        "In the burrow, Morel opens one paw. Something much smaller stays curled up.",
+        "“I was in Mosswild Grove, beneath the frog-light lanterns. A drop of rain fell off a root.”",
+        "“Then it fell back up.”"
+      ],
+      "accept": "Show me",
+      "decline": "Not now",
+      "stages": [
+        {
+          "id": "dream_v3_discovery",
+          "type": "conversation",
+          "title": "Where the drop went",
+          "pose": "res://assets/familiars/poses/morel_everyday.png",
+          "beats": [
+            {
+              "id": "dream_v3_observe",
+              "ask": "Morel holds the little curl closer.",
+              "options": [
+                {
+                  "id": "up",
+                  "text": "Up the root?",
+                  "reply": "“Past it. Right into this little curl. It missed my nose twice. Once each way.”",
+                  "remember": "You asked how far up the drop went."
+                },
+                {
+                  "id": "show",
+                  "text": "Show me where it landed.",
+                  "reply": "“Put your hand beside my paw. Feel the cool bit? Right there.”",
+                  "remember": "You felt the cool spot beside Morel’s paw."
+                }
+              ]
+            },
+            {
+              "lines": [
+                "“I think it’s asleep. I brought it home to see what it’s dreaming.”",
+                "“Every time I go round for a better look, I miss what happens on this side. Will you watch the other one?”"
+              ],
+              "next": "Make a little world"
+            }
+          ]
+        },
+        {
+          "id": "dream_v3_arrange",
+          "type": "arrange",
+          "title": "Make a little world",
+          "scene": "morel_dream_habitat",
+          "pose": "res://assets/familiars/poses/morel_everyday.png",
+          "prompt": [
+            "By the burrow window, a tiny curl rests in the middle of a round tray.",
+            "“You choose. I’ll hold the edge.”"
+          ],
+          "done": "Set the habitat"
+        },
+        {
+          "id": "dream_v3_cultivate",
+          "type": "conversation",
+          "title": "One drop",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "beats": [
+            {
+              "lines": [
+                "The little curl sits low in the tray.",
+                "“One drop of dew. This one’s sure to go down. It hasn’t far to go.”"
+              ],
+              "next": "Place the dew",
+              "scene": "morel_dream_habitat"
+            }
+          ],
+          "grown": {
+            "scene": "morel_dream_habitat",
+            "phase": "dormant"
+          }
+        },
+        {
+          "id": "dream_v3_emerging",
+          "type": "conversation",
+          "title": "A little higher",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "beats": [
+            {
+              "lines": [
+                "A pale stem lifts the tightly folded cap.",
+                "“The drop went down. The rest of it went up.”"
+              ],
+              "next": "Clear the rim",
+              "scene": "morel_dream_habitat"
+            }
+          ],
+          "grown": {
+            "scene": "morel_dream_habitat",
+            "phase": "emerge"
+          }
+        },
+        {
+          "id": "dream_v3_developing",
+          "type": "conversation",
+          "title": "Under the cap",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "beats": [
+            {
+              "lines": [
+                "As you brush the rim clear, the cap opens on one side. Fine ridges show underneath.",
+                "You hold a hand above it. Morel peers into the shade.",
+                "“Could you let a little light through? Just between two fingers.”"
+              ],
+              "next": "Open the gap",
+              "scene": "morel_dream_habitat"
+            }
+          ],
+          "grown": {
+            "scene": "morel_dream_habitat",
+            "phase": "develop"
+          }
+        },
+        {
+          "id": "dream_v3_reveal",
+          "type": "conversation",
+          "title": "What grew",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "beats": [
+            {
+              "scene": "morel_dream_habitat",
+              "lines": [
+                "A narrow stripe of light slips between your fingers.",
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "open"
+                  },
+                  "text": "Moonlight catches the upturned rim of a broad cap. Bright beads hang along the edge."
+                },
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "open"
+                  },
+                  "text": "“Moonbloom. We put one drop in. Would you count what came out?”"
+                },
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "leaf"
+                  },
+                  "text": "The cap rises high above a little crowd of smaller caps."
+                },
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "leaf"
+                  },
+                  "text": "“Wildsong. I brought home one mushroom. I distinctly remember counting to one.”"
+                },
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "bark"
+                  },
+                  "text": "The stem broadens into roots. Violet points catch the light between them."
+                },
+                {
+                  "if": {
+                    "scene": "morel_dream_habitat",
+                    "category": "shelter",
+                    "is": "bark"
+                  },
+                  "text": "“Crystalroot. See how it’s tucked the shiny bit in close? I do that with my favourite things.”"
+                }
+              ],
+              "next": "Look from here"
+            },
+            {
+              "id": "dream_v3_end_response",
+              "scene": "morel_dream_habitat",
+              "ask": "Morel leans to one side to see what you can see.",
+              "options": [
+                {
+                  "id": "leave",
+                  "text": "Let’s leave it just like that.",
+                  "reply": "“I’ve already taken my paw off the edge.”",
+                  "remember": "You liked the garden just as it grew."
+                },
+                {
+                  "id": "again",
+                  "text": "Could we try another way sometime?",
+                  "reply": "“I was going to wait a respectable while before I asked. Is this long enough?”",
+                  "remember": "You were already wondering what else might grow."
+                }
+              ]
+            }
+          ],
+          "grown": {
+            "scene": "morel_dream_habitat",
+            "phase": "mature"
+          }
+        },
+        {
+          "id": "dream_v3_name",
+          "type": "name",
+          "title": "A name for our first garden",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "prompt": "“Shall we give this first one a name?”",
+          "suggestions": [
+            "The Crooked Drop",
+            "The Bright Bit",
+            "Our Small Wood"
+          ],
+          "unsaid": "our first garden",
+          "optional": true,
+          "pass": "Leave unnamed",
+          "lines": [
+            "“Let me try it. Very quietly, in case it’s still dreaming.”",
+            "Morel whispers the name."
+          ],
+          "skip_lines": [
+            "“I’ll know it anyway.”"
+          ],
+          "scene": "morel_dream_habitat"
+        },
+        {
+          "id": "dream_v3_keep",
+          "type": "conversation",
+          "title": "Our first garden",
+          "pose": "res://assets/familiars/poses/morel_garden.png",
+          "beats": [
+            {
+              "scene": "morel_dream_habitat",
+              "lines": [
+                "Morel starts round the tray, catches sight of you on the other side and settles back down.",
+                "“Same sides next time?”"
+              ],
+              "next": "Keep our first garden"
+            }
+          ]
+        }
+      ],
+      "ending": [
+        "“If you see anything move, give me a nudge.”",
+        "You’ve barely turned back to the garden when a soft paw nudges your hand.",
+        "“Look.”"
+      ],
+      "ending_scene": "morel_dream_habitat",
+      "redesign": {
+        "scene": "morel_dream_habitat",
+        "visit": "Visit garden",
+        "remember": "Remember it",
+        "current_title": "Our living garden",
+        "greeting": "“There you are. Have a look from your side.”",
+        "redesign": "Redesign",
+        "invite": "“Shall we try it another way? Our first garden’s safe in the Journal.”",
+        "preview": "Place the dew",
+        "preview_line": "“Have a good look. Shall we keep it this way?”",
+        "edit": "Keep arranging",
+        "cancel": "Leave it as it was",
+        "confirm": "Keep this garden",
+        "changed": "“You look from there. I’ll start over here.”",
+        "unchanged": "“I thought I recognised that view.”",
+        "restored": "“Oh, I remember this part. You were just there.”",
+        "close": "Back"
+      },
+      "memory": [
+        "It began with a raindrop that went up in Mosswild Grove. We watched from opposite sides of the tray.",
+        {
+          "if": {
+            "scene": "morel_dream_habitat",
+            "category": "shelter",
+            "is": "open"
+          },
+          "text": "Our first garden grew Moonbloom."
+        },
+        {
+          "if": {
+            "scene": "morel_dream_habitat",
+            "category": "shelter",
+            "is": "leaf"
+          },
+          "text": "Our first garden grew Wildsong."
+        },
+        {
+          "if": {
+            "scene": "morel_dream_habitat",
+            "category": "shelter",
+            "is": "bark"
+          },
+          "text": "Our first garden grew Crystalroot."
+        },
+        {
+          "if": {
+            "named": "dream_v3_name"
+          },
+          "text": "We called it “{name:dream_v3_name}”."
+        }
+      ],
+      "afterwards": [
+        "“I went round to your side for a peek. You do get a very good view.”",
+        "“I’ve been watching the garden. I think it’s caught on.”"
+      ],
+      "reward": {
+        "note": "morel_dream_garden"
+      }
     }
   ],
   "scenes": [
@@ -2064,6 +2381,357 @@
         1280,
         720
       ]
+    },
+    {
+      "id": "morel_dream_habitat",
+      "name": "Our little garden",
+      "canvas": [
+        1280,
+        801
+      ],
+      "base": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        }
+      ],
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "Foundation",
+          "default": "moss",
+          "options": [
+            {
+              "id": "moss",
+              "name": "Soft moss",
+              "reaction": "“Soft enough for a nap. A very small nap.”",
+              "layers": [],
+              "bare": true
+            },
+            {
+              "id": "soil",
+              "name": "Woodland soil",
+              "reaction": "“Good earth. I’ve had some of that behind my ear all day.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/soil.png",
+                  "at": [
+                    442,
+                    437
+                  ],
+                  "order": 10
+                }
+              ]
+            },
+            {
+              "id": "lichen",
+              "name": "Silvery lichen",
+              "reaction": "“Look at those little frills. All that work, right down at ground level.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/lichen.png",
+                  "at": [
+                    490,
+                    451
+                  ],
+                  "order": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "name": "Shelter",
+          "default": "leaf",
+          "options": [
+            {
+              "id": "leaf",
+              "name": "Broad leaf",
+              "reaction": "“One good drip off the end of that will do nicely.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+                  "at": [
+                    353,
+                    375
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/tales/morel_dream/leaf.png",
+                  "at": [
+                    335,
+                    303
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "bark",
+              "name": "Curved bark",
+              "reaction": "“A roof with a way out at both ends. Very handy.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/bark-shadow.png",
+                  "at": [
+                    346,
+                    387
+                  ],
+                  "order": 29
+                },
+                {
+                  "art": "res://assets/tales/morel_dream/bark.png",
+                  "at": [
+                    326,
+                    292
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "open",
+              "name": "Open moonlight",
+              "reaction": "“There. Nothing between it and the moon.”",
+              "layers": [],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "id": "companion",
+          "name": "Companion accents",
+          "default": "stones",
+          "options": [
+            {
+              "id": "stones",
+              "name": "River stones",
+              "reaction": "“I picked the smooth ones. It took both paws.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/stones-shadow.png",
+                  "at": [
+                    803,
+                    470
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/tales/morel_dream/stones.png",
+                  "at": [
+                    800,
+                    427
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "flowers",
+              "name": "Tiny woodland flowers",
+              "reaction": "“I said I’d bring one. They came together.”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+                  "at": [
+                    794,
+                    466
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/tales/morel_dream/flowers.png",
+                  "at": [
+                    790,
+                    416
+                  ],
+                  "order": 70
+                }
+              ]
+            },
+            {
+              "id": "amethyst",
+              "name": "Amethyst chips",
+              "reaction": "“Turn your head a little. See the purple go pale?”",
+              "layers": [
+                {
+                  "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+                  "at": [
+                    802,
+                    465
+                  ],
+                  "order": 69
+                },
+                {
+                  "art": "res://assets/tales/morel_dream/amethyst.png",
+                  "at": [
+                    798,
+                    423
+                  ],
+                  "order": 70
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "growth": [
+        {
+          "id": "dormant",
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+              "at": [
+                607,
+                474
+              ],
+              "order": 49
+            },
+            {
+              "art": "res://assets/tales/morel_dream/dormant.png",
+              "at": [
+                610,
+                455
+              ],
+              "order": 50
+            }
+          ]
+        },
+        {
+          "id": "emerge",
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+              "at": [
+                597,
+                471
+              ],
+              "order": 49
+            },
+            {
+              "art": "res://assets/tales/morel_dream/emerge.png",
+              "at": [
+                594,
+                378
+              ],
+              "order": 50
+            }
+          ]
+        },
+        {
+          "id": "develop",
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/develop-shadow.png",
+              "at": [
+                574,
+                469
+              ],
+              "order": 49
+            },
+            {
+              "art": "res://assets/tales/morel_dream/develop.png",
+              "at": [
+                565,
+                332
+              ],
+              "order": 50
+            }
+          ]
+        },
+        {
+          "id": "mature"
+        }
+      ],
+      "effects": [
+        {
+          "id": "moonbloom",
+          "when": {
+            "shelter": "open"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+              "at": [
+                506,
+                503
+              ],
+              "order": 40
+            },
+            {
+              "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+              "at": [
+                600,
+                483
+              ],
+              "order": 45
+            },
+            {
+              "art": "res://assets/tales/morel_dream/moonbloom.png",
+              "at": [
+                476,
+                218
+              ],
+              "order": 50
+            }
+          ]
+        },
+        {
+          "id": "wildsong",
+          "when": {
+            "shelter": "leaf"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+              "at": [
+                500,
+                505
+              ],
+              "order": 40
+            },
+            {
+              "art": "res://assets/tales/morel_dream/wildsong.png",
+              "at": [
+                468,
+                218
+              ],
+              "order": 50
+            }
+          ]
+        },
+        {
+          "id": "crystalroot",
+          "when": {
+            "shelter": "bark"
+          },
+          "layers": [
+            {
+              "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+              "at": [
+                527,
+                504
+              ],
+              "order": 40
+            },
+            {
+              "art": "res://assets/tales/morel_dream/crystalroot.png",
+              "at": [
+                504,
+                245
+              ],
+              "order": 50
+            }
+          ]
+        }
+      ],
+      "status": "Morel's modular garden V2 (art/morel-modular-v2 @ 096307d, approved for development). Pinned: shelter alone decides what grows; the original garden is redrawn from it, so changing the rule needs a new edition."
     }
   ],
   "experiments": [

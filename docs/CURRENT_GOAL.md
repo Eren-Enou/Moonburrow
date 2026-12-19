@@ -31,7 +31,8 @@ The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest sect
 - [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged.
 - [x] **C.** Morel's groundwork: `redesign` (current arrangement apart from the memory; preview, confirm, cancel), tested. Plan: docs/tales/MOREL_ARCHITECTURE.md.
 - [x] **C.** Dec 19: Morel's garden works from beginning to end on stand-in words, outside the game (`feat/wisp-morel-integration`, not merged).
-- [ ] **C.** Morel's tale itself: waits for `MB-0002-Morel-Production-Handoff.zip` in `Moonburrow-Art-Inbox/morel-story/`.
+- [x] **C.** Dec 19: Morel's tale, from the authorized MB-0002 package, in content and tested on the desktop (same branch).
+- [ ] **C.** Morel on the phone, Codex's technical art check, and the developer's reading.
 - [x] **E.** Dec 19: Wisp's Moonwater scene shown whole, as a technical draft (same branch).
 - [ ] **E.** Wisp's tale: waits for the approved narrative.
 - [ ] **D.** Playtest 50 (Phase II art, `1f9545c`) installed on the Moto G and walked through on Dec 17 (ANDROID_QA.md): the new art passes; Hex's experiment screen lacked a pose (fixed, needs Playtest 51); Velvet's ivory is for Codex; the developer then chose the newer paintings everywhere for Button, Hex and Velvet (done the same day; Playtest 51 installed and checked on Home, the journal, the Grimoire and Hex's experiment screen); then all eight, the other five from Phase II (Playtest 52 installed and checked on Home, the Grimoire and a profile). Rapid input, cancel, audio, the Atelier and the log are still to check. Then polish.
