@@ -1,0 +1,7041 @@
+{
+  "memory_current_cancel_in_memory_checks": true,
+  "scope": "Actual captured uncommitted domain; selectors and in-memory records only, no save files/Android/human acceptance",
+  "selector_cases": [
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G01-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G01-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G01-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G01-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G02-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G02-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G02-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G02-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G03-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G03-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G03-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G03-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G04-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G04-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G04-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G04-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G05-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G05-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G05-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G05-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G06-dormant",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G06-emerge",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G06-develop",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G06-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G07-dormant",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G07-emerge",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G07-develop",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G07-mature",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G08-dormant",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G08-emerge",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G08-develop",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G08-mature",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G09-dormant",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G09-emerge",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G09-develop",
+      "layers": 5
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G09-mature",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G10-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G10-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G10-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G10-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G11-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G11-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G11-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G11-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G12-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G12-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G12-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G12-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G13-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G13-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G13-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G13-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G14-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G14-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G14-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G14-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G15-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G15-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G15-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G15-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G16-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G16-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G16-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G16-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G17-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G17-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G17-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G17-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G18-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G18-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G18-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/soil.png",
+          "at": [
+            442,
+            437
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G18-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G19-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G19-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G19-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G19-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G20-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G20-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G20-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G20-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G21-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G21-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G21-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf-shadow.png",
+          "at": [
+            353,
+            375
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/leaf.png",
+          "at": [
+            335,
+            303
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong-shadow.png",
+          "at": [
+            500,
+            505
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/wildsong.png",
+          "at": [
+            468,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G21-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G22-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G22-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G22-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G22-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G23-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G23-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G23-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G23-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G24-dormant",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G24-emerge",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G24-develop",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark-shadow.png",
+          "at": [
+            346,
+            387
+          ],
+          "order": 29
+        },
+        {
+          "art": "res://assets/tales/morel_dream/bark.png",
+          "at": [
+            326,
+            292
+          ],
+          "order": 30
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot-shadow.png",
+          "at": [
+            527,
+            504
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/crystalroot.png",
+          "at": [
+            504,
+            245
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G24-mature",
+      "layers": 8
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G25-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G25-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G25-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones-shadow.png",
+          "at": [
+            803,
+            470
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/stones.png",
+          "at": [
+            800,
+            427
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G25-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G26-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G26-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G26-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers-shadow.png",
+          "at": [
+            794,
+            466
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/flowers.png",
+          "at": [
+            790,
+            416
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G26-mature",
+      "layers": 7
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant-shadow.png",
+          "at": [
+            607,
+            474
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/dormant.png",
+          "at": [
+            610,
+            455
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G27-dormant",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge-shadow.png",
+          "at": [
+            597,
+            471
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/emerge.png",
+          "at": [
+            594,
+            378
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G27-emerge",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop-shadow.png",
+          "at": [
+            574,
+            469
+          ],
+          "order": 49
+        },
+        {
+          "art": "res://assets/tales/morel_dream/develop.png",
+          "at": [
+            565,
+            332
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G27-develop",
+      "layers": 6
+    },
+    {
+      "actual": [
+        {
+          "art": "res://assets/tales/morel_dream/tray.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "art": "res://assets/tales/morel_dream/lichen.png",
+          "at": [
+            490,
+            451
+          ],
+          "order": 10
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-shadow.png",
+          "at": [
+            506,
+            503
+          ],
+          "order": 40
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom-ground-light.png",
+          "at": [
+            600,
+            483
+          ],
+          "order": 45
+        },
+        {
+          "art": "res://assets/tales/morel_dream/moonbloom.png",
+          "at": [
+            476,
+            218
+          ],
+          "order": 50
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst-shadow.png",
+          "at": [
+            802,
+            465
+          ],
+          "order": 69
+        },
+        {
+          "art": "res://assets/tales/morel_dream/amethyst.png",
+          "at": [
+            798,
+            423
+          ],
+          "order": 70
+        }
+      ],
+      "exact_selection": true,
+      "expected": [],
+      "id": "G27-mature",
+      "layers": 7
+    }
+  ],
+  "stage_phase_checks": [
+    {
+      "exact": true,
+      "expected": "dormant",
+      "observed": "dormant",
+      "stage": "dream_v3_arrange"
+    },
+    {
+      "exact": true,
+      "expected": "dormant",
+      "observed": "dormant",
+      "stage": "dream_v3_cultivate"
+    },
+    {
+      "exact": true,
+      "expected": "emerge",
+      "observed": "emerge",
+      "stage": "dream_v3_emerging"
+    },
+    {
+      "exact": true,
+      "expected": "develop",
+      "observed": "develop",
+      "stage": "dream_v3_developing"
+    },
+    {
+      "exact": true,
+      "expected": "mature",
+      "observed": "mature",
+      "stage": "dream_v3_reveal"
+    },
+    {
+      "exact": true,
+      "expected": "mature",
+      "observed": "mature",
+      "stage": "dream_v3_name"
+    },
+    {
+      "exact": true,
+      "expected": "mature",
+      "observed": "mature",
+      "stage": "dream_v3_keep"
+    }
+  ],
+  "startup_scene_errors": [
+    "Scene morel_dream_habitat: option moss draws nothing",
+    "Scene morel_dream_habitat: option open draws nothing",
+    "Scene morel_dream_habitat: effect ids must be unique and present",
+    "Scene morel_dream_habitat: effect ids must be unique and present",
+    "Scene morel_dream_habitat: effect ids must be unique and present"
+  ]
+}

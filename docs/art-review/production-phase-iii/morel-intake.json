@@ -1,0 +1,229 @@
+{
+  "canonical_delivery": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\zips\\MB-0002-Morel-Production-Handoff.zip",
+  "zip_sha256": "c5be46efd02c909dbcddfc7315d9bc8cd494c4ec81a040bd14c850ed78e3cd07",
+  "expected_sha256": "c5be46efd02c909dbcddfc7315d9bc8cd494c4ec81a040bd14c850ed78e3cd07",
+  "members": [
+    {
+      "member": "00-Studio-Intake.md",
+      "sha256": "77264f412967f42d031f745e17ae10dbd86ac3a4a07c4e609337671254db57d3"
+    },
+    {
+      "member": "01-Creative-Specification.md",
+      "sha256": "973f64fa2555c297407eb03e60b586777f10d6a13b04d0199d2affcc01163573"
+    },
+    {
+      "member": "02-Codex-Technical-Art.md",
+      "sha256": "19a7b8eb0c58769e24e399300a72374ddb03fcb86a92ae9e714c94493183c922"
+    },
+    {
+      "member": "03-Claude-Engineering.md",
+      "sha256": "58787c028b26a1f96c660788e8cb68e54125f5844764353b38d6d8b6954b4c1e"
+    },
+    {
+      "member": "04-Familiar-Narrative-Conventions.md",
+      "sha256": "ba1cd03ee683c09f2064b6bd4a3550d8c1a2b2351d173f0d70ed66c54165aef7"
+    },
+    {
+      "member": "Morel-Garden-Review.html",
+      "sha256": "69515bfe4047b3d742c5dee9d2545009b7e4aea030aef564381945968ea9fb3b"
+    },
+    {
+      "member": "content/morel.draft.json",
+      "sha256": "b53ff254955b574df5e46544ad65566427abf4e66bf97569ca55a20ca063585f"
+    },
+    {
+      "member": "content/presentation.json",
+      "sha256": "196033147186e737ffd5a566e914e41c9757b885144d40f06577bac436404441"
+    },
+    {
+      "member": "content/registration.json",
+      "sha256": "bc02cca3bf9c73c16dd0d55a22e2ee12bf2a996b14603dbb9c0a8bc5d2ede1d0"
+    },
+    {
+      "member": "qa/27-arrangements.csv",
+      "sha256": "a749828cf6134b3df09906726600a451deb69b47a45d0626b9eca15253f0512b"
+    },
+    {
+      "member": "qa/Acceptance.md",
+      "sha256": "59e2eab9dd2a1f34fb7ecf8f757fb3a93d99cd74451d98dc52c33553e982be69"
+    },
+    {
+      "member": "qa/verify_candidate.py",
+      "sha256": "969668a68f2c1904f47afc438cbff647999aa8b0b0bd9067ce1eae3af8ba6e59"
+    }
+  ],
+  "package_extracted_by_codex": false,
+  "intake_owner": "Claude; no Studio state or approval changes",
+  "source_convention": "Moonburrow-Studio/zips is the shared Astra delivery directory authorized by Eren",
+  "registration": {
+    "canvas": [
+      1280,
+      801
+    ],
+    "ground": [
+      640,
+      505
+    ],
+    "source_commit": "0bae08e02f114277ed911250b42f06bba9a038f4"
+  },
+  "resources": [
+    {
+      "id": "tray",
+      "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+      "exact": true
+    },
+    {
+      "id": "empty",
+      "status": "accepted empty visual state; sentinel omission allowed"
+    },
+    {
+      "id": "soil",
+      "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54",
+      "exact": true
+    },
+    {
+      "id": "lichen",
+      "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a",
+      "exact": true
+    },
+    {
+      "id": "leaf",
+      "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44",
+      "exact": true
+    },
+    {
+      "id": "leaf-shadow",
+      "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0",
+      "exact": true
+    },
+    {
+      "id": "bark",
+      "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3",
+      "exact": true
+    },
+    {
+      "id": "bark-shadow",
+      "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52",
+      "exact": true
+    },
+    {
+      "id": "stones",
+      "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d",
+      "exact": true
+    },
+    {
+      "id": "stones-shadow",
+      "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34",
+      "exact": true
+    },
+    {
+      "id": "flowers",
+      "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998",
+      "exact": true
+    },
+    {
+      "id": "flowers-shadow",
+      "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850",
+      "exact": true
+    },
+    {
+      "id": "amethyst",
+      "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c",
+      "exact": true
+    },
+    {
+      "id": "amethyst-shadow",
+      "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907",
+      "exact": true
+    },
+    {
+      "id": "dormant",
+      "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7",
+      "exact": true
+    },
+    {
+      "id": "dormant-shadow",
+      "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37",
+      "exact": true
+    },
+    {
+      "id": "emerge",
+      "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd",
+      "exact": true
+    },
+    {
+      "id": "emerge-shadow",
+      "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e",
+      "exact": true
+    },
+    {
+      "id": "develop",
+      "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476",
+      "exact": true
+    },
+    {
+      "id": "develop-shadow",
+      "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d",
+      "exact": true
+    },
+    {
+      "id": "moonbloom",
+      "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c",
+      "exact": true
+    },
+    {
+      "id": "moonbloom-shadow",
+      "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e",
+      "exact": true
+    },
+    {
+      "id": "wildsong",
+      "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6",
+      "exact": true
+    },
+    {
+      "id": "wildsong-shadow",
+      "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0",
+      "exact": true
+    },
+    {
+      "id": "crystalroot",
+      "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417",
+      "exact": true
+    },
+    {
+      "id": "crystalroot-shadow",
+      "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc",
+      "exact": true
+    },
+    {
+      "id": "moonbloom-ground-light",
+      "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646",
+      "exact": true
+    }
+  ],
+  "seated_pose": {
+    "exists": true,
+    "expected_sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c",
+    "sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c",
+    "exact": true
+  },
+  "habitat_count": 27,
+  "growth_phases": [
+    "dormant",
+    "emerge",
+    "develop",
+    "mature"
+  ],
+  "mapping": {
+    "open": "moonbloom",
+    "leaf": "wildsong",
+    "bark": "crystalroot"
+  },
+  "actual_tale_id": "morel_garden",
+  "actual_scene_id": "morel_dream_habitat",
+  "discrepancies": [],
+  "tale_present": true,
+  "snapshot_head": "81cd9aa5ca82fefc15a91b4cf2767800764f064a",
+  "scope": "Source/registration audit of isolated captured uncommitted implementation; gameplay/Android acceptance still unverified."
+}

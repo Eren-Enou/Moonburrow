@@ -1,0 +1,48 @@
+{
+  "branch": "feat/wisp-morel-integration",
+  "head": "81cd9aa5ca82fefc15a91b4cf2767800764f064a",
+  "source_worktree": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-worktrees\\wisp-morel",
+  "dirty_sources": [
+    {
+      "path": "assets/familiars/poses/morel_garden.png",
+      "sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "assets/familiars/poses/morel_garden.png.import",
+      "sha256": "44877efe4fafe152eb6e9ba40bcc87ed2a435eccf2a73a16caaaa8a115742a3f",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "content/tales.json",
+      "sha256": "2d09d0cedcc893622599c08b14e58a80b3e747365b4887efcf50d8cc575de5ed",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "content/wanderings.json",
+      "sha256": "a27f2b8d22cca07193a3dcedb5b1a1fb241bf403a31c67398dd76205c6cb0c51",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "scripts/domain/tales.gd",
+      "sha256": "ceec222293931421e9a3dc301d8f746d892ae230d3f3120aaffb47dbfee108fb",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "scripts/domain/telling.gd",
+      "sha256": "22f838aa5d87920f356306fe765e779606b87d3aae463642e2cf3d2ea767f784",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "scripts/ui/tales_view.gd",
+      "sha256": "a5de1803d13a8aabca36a333f315247d3b7befa53dd5c24f007f6d4c76eba424",
+      "state": "uncommitted; provisional read-only snapshot"
+    },
+    {
+      "path": "scripts/ui/telling_view.gd",
+      "sha256": "f0c15fb31c1170ac7399aaeb283c8b0f5f4967836cbc6d7b1464e239bb3a7f57",
+      "state": "uncommitted; provisional read-only snapshot"
+    }
+  ],
+  "scope": "Read-only captured resources/code, not a committed or Android-validated build. No source worktree/device writes. All Godot runs use isolated custom user data."
+}

@@ -1,5 +1,11 @@
 # Agent handoff — Moonburrow
 
+## Phase III current coordination — official MB-0002 delivery
+
+Resume `art/technical-production-phase-iii`, from `0dba17c`. The official ZIP is now verified at `C:/Users/Aaron/CoderViber2/Moonburrow-Studio/zips/MB-0002-Morel-Production-Handoff.zip`, SHA256 `c5be46efd02c909dbcddfc7315d9bc8cd494c4ec81a040bd14c850ed78e3cd07`. Studio/zips is Eren's canonical shared Astra delivery directory; Claude owns intake/extraction/objective registration. Codex read the ZIP in place, verified its12 member checksums and created no competing package copy or Studio state.
+
+**Actionable provisional integration blocker:** the captured uncommitted MB-0002 import at HEAD81cd9aa rejects startup: moss/open options need the existing explicit empty-state marker, and three effects need IDs. [Engineering handoff](art-review/production-phase-iii/CLAUDE_HANDOFF.md), [source hashes](art-review/production-phase-iii/snapshot.json). All26 painted textures,registration and seated pose match;108/108 actual selector cases and7 stage-phase bindings match;original/current/cancel in-memory checks pass. Those passes do not override the startup failure or establish save/Android acceptance. No engine/app source was edited; Claude's uncommitted work and device lease remain untouched. A separate committed81cd9aa fixture supports the visual audit while integration is provisional.
+
 ## Current technical production — December 19
 
 **Publication / latest engineering:** art review/package **`854e863`** is pushed on `origin/art/technical-production-2026-12-19`. Claude's newly observed active `feat/wisp-morel-integration@81cd9aa` includes Wispbe9b95a and Morel21f51ba;26 painted Morel assets independently match exactly,empty1px fixture omitted intentionally. It has untracked`tests/garden_test.gd.uid`,preserved. Not merged/deployed. Morel production ZIP and Wisp narrative contract are missing source inputs;[intake](art-review/production-2026-12-19/ASTRA_INTAKE.md) is updated. Reproduction of these checks needs the local unpushed objects;do not fabricate a remote publication. The art task's tests remain pinned to maince249a8. Subsequent commit records this reconciliation only;all artwork pixels unchanged.
