@@ -2,6 +2,8 @@
 
 December 19. Branch `art/technical-production-2026-12-19` from `04f8a10`. [Gallery](index.html), [report](REPORT.md), [creative decisions/intake](ASTRA_INTAKE.md). No application branch merge, Studio-state change, phone/saves/signing or runtime catalogue edits.
 
+Published review/artwork checkpoint **`854e863`** on `origin/art/technical-production-2026-12-19`; later checkpoint commits update reconciliation/handoff only.
+
 **No new runtime allowlist:** Velvet and the proposed Cinder composition resources remain Eren-review candidates. Do not merge this branch wholesale or ship role masks, templates, galleries, proofs or fixtures.
 
 ## Velvet
@@ -34,6 +36,8 @@ Later Atelier changes must not mutate the remembered recipe. Validate legacy par
 - **Morel:** central `technical/morel-modular-v2@0bae08e`; local allowlist `docs/art-review/morel-modular-v2/integration-manifest.json`. All27 local resource hashes and import conventions checked. Preserve V3 narrative direction from Eren/Astra,27 habitats,four phases,1280×801 and shelter mapping open moonlight→Moonbloom,broad leaf→Wildsong,curved bark→Crystalroot. Original memory and editable current garden remain engineering responsibilities; technical fixtures are not shipping saved IDs.
 - **Atelier:** seven B3j makeup styles × nine eyes and48 dye masks exist in current painted catalogue. Six older replacement stand-ins remain; blush correction is prepared but not consumed. [Intake](ASTRA_INTAKE.md#atelier) names exact files/templates. Do not stage another partial catalogue or redo the existing coils/curtain fixes.
 
+**Latest parallel engineering:** `feat/wisp-morel-integration@81cd9aa` in `C:/Users/Aaron/CoderViber2/Moonburrow-worktrees/wisp-morel` builds on Wisp staging and `21f51ba` Morel import. All26 painted Morel assets are byte-exact; the package's1px `empty` fixture sentinel is deliberately unnecessary. Its garden/tall-scene mechanisms and drafts are not merged or deployed. Do not restage either package or discard the branch's untracked `tests/garden_test.gd.uid`. Our renderer tests remain pinned to the actual main application `ce249a8`, not claimed as tests of this newer branch. Reconcile it before final candidate integration. Missing Morel production ZIP and Wisp narrative contract, rather than art pixels, are the remaining source inputs for that work.
+
 ## Reproduction
 
 Hold the Codex art writer lease, then run each via `python tools/agent_session.py run --agent codex -- python`:
@@ -46,3 +50,5 @@ Hold the Codex art writer lease, then run each via `python tools/agent_session.p
 6. `tools/production_1219/validate.py --rebuild`
 
 Python uses existing ignored Pillow/numpy/OpenCV; Godot4.5.2 is resolved from the shared Git directory. The fixture is isolated under `.tools/production-1219/application` at pinned engineering `ce249a8`; fonts and unrelated UI are excluded from this non-UI check, while exact source copies of MoonAudio/MoonWorkbenchPicture/MoonUI satisfy the domain's compile dependencies. Initial incomplete-class/cold-font import failures were corrected in fixture setup; use final reports, not earlier partial logs. No app entry point or protected saves are run.
+
+Full reconciliation reproduction also requires the recorded **local** engineering Git objects `be9b95a`, `21f51ba` and `81cd9aa`. They have not been pushed by this task; a fresh remote-only clone must obtain them from Claude's authorized publication before claiming to reproduce those read-only integration checks. No automatic fetch/push/merge of those gated branches is attempted.

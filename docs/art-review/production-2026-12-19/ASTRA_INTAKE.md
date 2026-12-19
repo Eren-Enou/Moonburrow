@@ -14,6 +14,12 @@ No geometry, eye openings, palette identifiers or ornament positions changed. Nu
 
 Review the two existing proofs as **By the hearth** and **In the shade**, now the established two-placement activity. Both preserve the approved folded quilt exactly after the existing one-time technical scaling. Decide whether the shared scale/contact treatment is suitable, and whether the same painted highlight is acceptable in the darker right-hand placement. No relighting is assumed. Sleeping Loaf remains a separate conversation illustration.
 
+## Active engineering input — Morel and Wisp
+
+Claude now has both packages on local `feat/wisp-morel-integration@81cd9aa`; do not commission another set of garden/lantern artwork. Its current source request is **`MB-0002-Morel-Production-Handoff.zip`**, expected in `Moonburrow-Art-Inbox/morel-story/`, but absent from the documented project inbox. Return the authoritative V3 `content/morel.draft.json`, corresponding `registration.json` and `qa/Acceptance.md`, including the approved words, IDs, defaults and reward. Preserve open moonlight→Moonbloom, broad leaf→Wildsong, curved bark→Crystalroot;27 habitats,four phases and original memory versus editable living garden. Do not reconstruct narrative from this art summary or promote the branch's technical fixture IDs to final content.
+
+Wisp still needs its approved narrative, meaning (if any) of the three lantern positions, actual tale ID/name and reward. The approved Moonwater V2 art/FP3/anchors need no replacement. These are precise missing engineering inputs from Astra/Eren, not new technical art blockers or permission to change gameplay here.
+
 ## Selene
 
 The preferred separate-snapshot presentation removes the need to approve a portrait baked into a painted arch. Keep the approved gallery unchanged as the establishing illustration and empty-frame route; use FP2 independently for appreciation. No canonical player portrait is requested.

@@ -308,6 +308,149 @@
       "broad_leaf": "wildsong",
       "curved_bark": "crystalroot"
     },
+    "latest_local_integration": {
+      "branch": "feat/wisp-morel-integration",
+      "commit": "81cd9aa",
+      "asset_commit": "21f51ba",
+      "worktree": "C:/Users/Aaron/CoderViber2/Moonburrow-worktrees/wisp-morel",
+      "verified_resources": [
+        {
+          "destination": "assets/tales/morel_dream/tray.png",
+          "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/soil.png",
+          "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/lichen.png",
+          "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/leaf.png",
+          "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/leaf-shadow.png",
+          "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/bark.png",
+          "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/bark-shadow.png",
+          "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/stones.png",
+          "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/stones-shadow.png",
+          "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/flowers.png",
+          "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/flowers-shadow.png",
+          "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/amethyst.png",
+          "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/amethyst-shadow.png",
+          "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/dormant.png",
+          "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/dormant-shadow.png",
+          "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/emerge.png",
+          "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/emerge-shadow.png",
+          "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/develop.png",
+          "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/develop-shadow.png",
+          "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/moonbloom.png",
+          "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/moonbloom-shadow.png",
+          "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/wildsong.png",
+          "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/wildsong-shadow.png",
+          "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/crystalroot.png",
+          "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/crystalroot-shadow.png",
+          "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/morel_dream/moonbloom-ground-light.png",
+          "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646",
+          "exact": true
+        }
+      ],
+      "omitted_package_resources": [
+        "empty"
+      ],
+      "note": "The omitted 1px transparent fixture sentinel is not painted content. Current engineering supports empty visual options; no art discrepancy. Feature branch is not merged/deployed. Its technical drafts are outside playable content.",
+      "engineering_blocker": "Morel production handoff MB-0002-Morel-Production-Handoff.zip absent from documented project inbox; authoritative words/IDs/defaults/reward and registration/acceptance specification needed from Eren/Astra. Wisp narrative/position semantics/IDs/reward also pending."
+    },
     "preserved_contract": {
       "canvas": [
         1280,

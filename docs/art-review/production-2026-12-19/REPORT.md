@@ -4,11 +4,15 @@
 
 Current work: `Moonburrow-Art`, branch `art/technical-production-2026-12-19`, baseline `04f8a10`. The writer lease was available and acquired only for Codex's art checkout. Claude still holds the application/device leases. No Studio source or state was modified; no competing objectives, orchestration or delegated agents were created.
 
+Published artwork/review package: **`854e863e3de8654140906097ef8f2265256e5bce`** on `origin/art/technical-production-2026-12-19`. Subsequent checkpoint commits reconcile newer parallel engineering and record the handoff; artwork pixels remain the same.
+
 ## Reconciliation and engineering blockers
 
 Fetched game and central art remote refs; application `origin/feat/keepers-atelier` remains `ce249a8`. Its three known untracked direction documents were read only as filenames and preserved. Central Morel `0bae08e`, Wisp `8719e39` and Phase II `791d27a` remain available; local source clone is clean. Studio is a local Git repository with no remote. Read its department instructions, approved objective and task state without dispatching or editing them.
 
-Newer verified work: local engineering `studio/OBJ-0001-stage-the-approved-wisp-moonwater-v2-art@be9b95a`. Five staged PNGs match the approved Wisp source bytes; registration retains all three contacts, top-left offsets and orders0/10/20/30. Studio MB-0001 awaits Eren, technical review tasks are done and no task was running when inspected. The objective's six-run budget is exhausted; any orchestration continuation belongs to Claude/Eren. This direct art-production task is separately authorized by the current user instruction; it does not change or push the gated Wisp objective. No active engineering request requires asset repainting.
+Newer verified work: Studio staging `be9b95a`, then Claude's active local **`feat/wisp-morel-integration@81cd9aa`**, in `C:/Users/Aaron/CoderViber2/Moonburrow-worktrees/wisp-morel`. It includes Morel asset commit `21f51ba` and new garden/tall-scene mechanisms with technical drafts outside playable content. All26 selected Morel PNGs match the approved package exactly; only its1×1 `empty` fixture sentinel is intentionally omitted because empty options already work. No painted art is missing. Wisp's five PNGs/three contacts/offsets/orders0/10/20/30 also match. The feature branch is not merged/deployed; its untracked test UID and all engineering edits were preserved. This task did not run or claim its new gameplay tests.
+
+Studio MB-0001 awaits Eren, technical reviews are done and no task was running when inspected. Its six-run budget is exhausted; orchestration continuation belongs to Claude/Eren. This direct art task is separately authorized and neither changes nor pushes that gated objective/feature branch. **Actual engineering input blockers:** the authoritative `MB-0002-Morel-Production-Handoff.zip` is absent from the documented project inbox, and Wisp's approved words/position semantics/IDs/reward remain missing. The exact request is in the Astra intake; no art rebuild or narrative written from summaries is warranted.
 
 ## Velvet — new review candidates
 

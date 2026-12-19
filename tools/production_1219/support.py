@@ -57,6 +57,17 @@ def engineering():
  assert registration['base']['order']==0 and [registration['layers'][x]['order']for x in ['reflection','glow','lantern']]==[10,20,30]
  report['wisp']['new_engineering_work']['registration_checked_exact']=registration
  report['morel']['required_mapping']={'open_moonlight':'moonbloom','broad_leaf':'wildsong','curved_bark':'crystalroot'}
+ integrated=[];omitted=[]
+ manifest=json.loads((ROOT/'docs/art-review/morel-modular-v2/integration-manifest.json').read_text())
+ for resource in manifest['files']:
+  destination=resource['application_destination'].removeprefix('res://')
+  exists=subprocess.run(['git','cat-file','-e','81cd9aa:'+destination],cwd=ROOT,capture_output=True).returncode==0
+  if not exists:
+   omitted.append(resource['id']);continue
+  blob=git('show','81cd9aa:'+destination);assert hashlib.sha256(blob).hexdigest()==resource['sha256']
+  integrated.append({'destination':destination,'sha256':resource['sha256'],'exact':True})
+ assert len(integrated)==26 and len(omitted)==1
+ report['morel']['latest_local_integration']={'branch':'feat/wisp-morel-integration','commit':'81cd9aa','asset_commit':'21f51ba','worktree':'C:/Users/Aaron/CoderViber2/Moonburrow-worktrees/wisp-morel','verified_resources':integrated,'omitted_package_resources':omitted,'note':'The omitted 1px transparent fixture sentinel is not painted content. Current engineering supports empty visual options; no art discrepancy. Feature branch is not merged/deployed. Its technical drafts are outside playable content.','engineering_blocker':'Morel production handoff MB-0002-Morel-Production-Handoff.zip absent from documented project inbox; authoritative words/IDs/defaults/reward and registration/acceptance specification needed from Eren/Astra. Wisp narrative/position semantics/IDs/reward also pending.'}
  report['morel']['preserved_contract']={'canvas':[1280,801],'habitat_arrangements':27,'growth_phases':4,'mature_outcomes':['moonbloom','wildsong','crystalroot'],'remembered_and_editable_gardens':'Separate; engineering implements persistence, no code change here'}
  dump(REVIEW/'engineering-reconciliation.json',report)
 

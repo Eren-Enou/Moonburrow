@@ -2,6 +2,8 @@
 
 **Current production checkpoint — December 19, 2026.** Resume `art/technical-production-2026-12-19`, from `04f8a10`, in `C:/Users/Aaron/CoderViber2/Moonburrow-Art`. [Consolidated visual gallery](art-review/production-2026-12-19/index.html) · [production report](art-review/production-2026-12-19/REPORT.md) · [engineering handoff](art-review/production-2026-12-19/CLAUDE_HANDOFF.md) · [Astra intake / Eren decisions](art-review/production-2026-12-19/ASTRA_INTAKE.md).
 
+Published art/review package **`854e863`**. **Latest parallel reconciliation:** Claude's local `feat/wisp-morel-integration@81cd9aa` now includes Wispbe9b95a and Morel21f51ba. All26 painted Morel files match the approved package; the1px empty fixture sentinel is intentionally omitted. New draft mechanisms are not merged/deployed. Morel's authoritative production ZIP and Wisp's narrative/IDs/reward are the remaining inputs requested from Astra/Eren. Preserve that active worktree and its untracked test UID; none of it was edited or tested here.
+
 The current user explicitly authorized localized material tracing and non-destructive review derivatives. The former Velvet request for external masks is therefore historical: technical separation candidates have now been authored here. **No new candidate is in a runtime allowlist.** No source painting, application code, saved ID, Studio state, device or signing material changed.
 
 | Workstream | Current deliverable / approval state | Next dependency |
