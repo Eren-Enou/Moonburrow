@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Current art production, December 19:** [review/report](art-review/production-2026-12-19/REPORT.md) on`art/technical-production-2026-12-19`. Velvet material candidates/72 checks and Cinder shared registration are prepared for Eren's localized review; no runtime allowlist. Selene uses existing separate snapshots. Next: selected approved package,Nyx Cup/Ears/Lamp sources and six Atelier replacements. Wisp is already staged locallybe9b95a under Studio's Eren gate; Morel preparation remains done. No duplicated application/orchestration work.
+
 **Velvet-only follow-up:** correction remains open after rejected pigment-separation tests. Next input: artist-confirmed fabric-only masks/equivalent separated source layers, then three replacements and12 ivory ornament compositions. [Bounded request/handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md). Do not integrate rejected images or replace whole source paintings; no other roadmap work was undertaken.
 
 **Technical art priorities, December 17:** use [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md) on `art/selene-gallery-review`. First correct Velvet ivory in the selected existing contract; engineering consumes already approved Morel/Wisp packages; creative development reviews Selene/Cinder/Button support and provides Nyx/Atelier sources and remaining narratives. Eight-story integration status supersedes historical holds below.

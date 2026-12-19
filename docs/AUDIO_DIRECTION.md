@@ -1,5 +1,7 @@
 # Moonburrow audio direction and production conventions
 
+December19 technical art supplied no audio asset,mix or listening changes. The isolated domain compile uses the unchanged MoonAudio class without starting audio playback. Independent volume controls and human/device audio acceptance remain as previously recorded. [Art scope](art-review/production-2026-12-19/REPORT.md).
+
 December 17 technical art audit: [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md). No audio assets, mix controls or audio acceptance changed. Selene CPU rendering and static art validation supply no new listening evidence.
 
 All current music, SFX and direction approvals are **provisional for development/integration**, not final release approval. Make routine creative choices autonomously within Moonburrow's established mood. Evaluate the whole game through play, then refine the mix and assets after physical Android testing.

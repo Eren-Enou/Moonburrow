@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "exact_imports": [
+    {
+      "path": "art-source/cinder-registration-v1/quilt.png",
+      "sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f",
+      "frame": [
+        293,
+        220
+      ],
+      "base_RGBA_MiB": 0.2458953857421875
+    },
+    {
+      "path": "art-source/cinder-registration-v1/shadow.png",
+      "sha256": "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49",
+      "frame": [
+        277,
+        182
+      ],
+      "base_RGBA_MiB": 0.19231414794921875
+    }
+  ],
+  "settings": {
+    "compress/mode": "0",
+    "mipmaps/generate": "false",
+    "process/fix_alpha_border": "false",
+    "process/premult_alpha": "false",
+    "process/size_limit": "0"
+  },
+  "scope": "Isolated Godot RGBA readbacks for the shared quilt/shadow derivatives; not live application/GPU/Android acceptance."
+}

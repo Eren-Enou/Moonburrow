@@ -1,0 +1,512 @@
+{
+  "morel": {
+    "central_branch": "technical/morel-modular-v2",
+    "central_tip": "0bae08e02f114277ed911250b42f06bba9a038f4",
+    "manifest": "docs/art-review/morel-modular-v2/integration-manifest.json",
+    "manifest_sha256": "123f36d6db7f818a983a0470f004e0861d42909c8f7f35ce760086386a3d3fdf",
+    "resources_local": [
+      {
+        "path": "assets/art-prepared/morel-modular-v2/tray.png",
+        "sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/empty.png",
+        "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/soil.png",
+        "sha256": "cc6e112b079bd33e6b8967cc171bd764c61f3f024138433b45a0983be4febe54",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/lichen.png",
+        "sha256": "ad94b207781d0c50b4fd1d335d69890d6749d7a6ffd072041d3070472d83a78a",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/leaf.png",
+        "sha256": "effa11972a86c6d3460ded19daabb8ae7ad63c935d34956d4e99a7c9c7ee8a44",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/leaf-shadow.png",
+        "sha256": "0c4efdc658ccf9c43ee9d71ba76c2ccfbf36af1d0e9402cdbca2ab8caab5faa0",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/bark.png",
+        "sha256": "d691f0a6068236bf7c094d11b39bba60ce17ed078286215584f421f68a1599e3",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/bark-shadow.png",
+        "sha256": "4867e4ea32f1ca2eaea1a013d2f46b029556a5c56b6e1813eb95ba9a27405d52",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/stones.png",
+        "sha256": "99efd276c315ce2520007860f494468623f0c04c91b4cbd81a40e33d3c99be0d",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/stones-shadow.png",
+        "sha256": "2685ebf54bc90940f0cbcd1a62ae0c24840f1ded4f069f2771be26ebe791ba34",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/flowers.png",
+        "sha256": "b3db00c1b519c99afb46e019c25f15082bf4d16006f542c56a17caa13169a998",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/flowers-shadow.png",
+        "sha256": "e32d1f5c2261994d70547b888fc5ecd3d0334208e09e204a9d29357a012e0850",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/amethyst.png",
+        "sha256": "e8172215175cb55ee49d146198154b752eb3f4e6a72ae4637501d88cfd70ce9c",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/amethyst-shadow.png",
+        "sha256": "abd61499da6c61dd6afe851747f6846675a93479c006494bdb7c4825890ac907",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/dormant.png",
+        "sha256": "d5fa05d7796ed5a676c79eb769e4da84958e8418c7f942a980672535ba0158b7",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/dormant-shadow.png",
+        "sha256": "569b08cf79ceffc10a3a14a2a5f232d145c50a2468b1095fd936cc6aa785ab37",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/emerge.png",
+        "sha256": "456f1a3968550e550fdbbe6680187b7e6c105c6db1bd6b8a9b087d1b2131abbd",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/emerge-shadow.png",
+        "sha256": "ef3475ff2f4533139d0550ea151f86ca838d82a9abe1b38400e8d56768f4a55e",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/develop.png",
+        "sha256": "b22f03ef36f709317aecd689b5e92b00cefd6a0473d309e928202d340d25d476",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/develop-shadow.png",
+        "sha256": "9adc7ff1405163531051325ddd9fd8c312b5f6722713e9a76d4fce8b63328c5d",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/moonbloom.png",
+        "sha256": "5aafddf0b78239b176bd400aa7bbba6afa6c9a78809bd2c154a0bd14762d841c",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/moonbloom-shadow.png",
+        "sha256": "15c1bd8fb79fc63896cdfbbcd926a50667a29ec79be5f46c885d0bdf9f72323e",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/wildsong.png",
+        "sha256": "09fc5abf1731bb09d993f20976de2c8fae83fe71b1c0590d534879d07ccef2d6",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/wildsong-shadow.png",
+        "sha256": "04b9e82e63f1ec4d4b270fd831737adf8428af764d57e8955dead4a651d335f0",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/crystalroot.png",
+        "sha256": "4e1206a6c9c3e2c1760cb7619873ac46755993939ef8ea0767d02ea0e33c0417",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/crystalroot-shadow.png",
+        "sha256": "dc3a8be0d32d9faf02003e074fe052cc1d2272a2718e126f5e23e2db4565a0dc",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/morel-modular-v2/moonbloom-ground-light.png",
+        "sha256": "cf1330002c2fb8ec9a223d6b858f130c01fa6a404489f83666e2bdee11301646",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      }
+    ],
+    "required_mapping": {
+      "open_moonlight": "moonbloom",
+      "broad_leaf": "wildsong",
+      "curved_bark": "crystalroot"
+    },
+    "preserved_contract": {
+      "canvas": [
+        1280,
+        801
+      ],
+      "habitat_arrangements": 27,
+      "growth_phases": 4,
+      "mature_outcomes": [
+        "moonbloom",
+        "wildsong",
+        "crystalroot"
+      ],
+      "remembered_and_editable_gardens": "Separate; engineering implements persistence, no code change here"
+    }
+  },
+  "wisp": {
+    "central_branch": "technical/wisp-moonwater-v2",
+    "central_tip": "8719e39e8985a47c0d07c726b25865e99a1df976",
+    "manifest": "docs/art-review/wisp-moonwater-v2/integration-manifest.json",
+    "manifest_sha256": "76bb77a1cdb02bbc653d1b2f9598f0f1084e995cae5deed942f102ac8325d994",
+    "resources_local": [
+      {
+        "path": "assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+        "sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/wisp-moonwater-v2/lantern.png",
+        "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/wisp-moonwater-v2/reflection.png",
+        "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/wisp-moonwater-v2/glow.png",
+        "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "0"
+        }
+      },
+      {
+        "path": "assets/art-prepared/wisp-moonwater-v2/wisp_fp3.png",
+        "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3",
+        "import_settings": {
+          "compress/mode": "0",
+          "mipmaps/generate": "false",
+          "process/fix_alpha_border": "false",
+          "process/premult_alpha": "false",
+          "process/size_limit": "512"
+        }
+      }
+    ],
+    "new_engineering_work": {
+      "branch": "studio/OBJ-0001-stage-the-approved-wisp-moonwater-v2-art",
+      "commit": "be9b95a",
+      "five_resources": [
+        {
+          "destination": "assets/tales/wisp_lanterns/moonwater.png",
+          "sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/wisp_lanterns/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/wisp_lanterns/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "exact": true
+        },
+        {
+          "destination": "assets/tales/wisp_lanterns/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "exact": true
+        },
+        {
+          "destination": "assets/familiars/poses/wisp_lantern.png",
+          "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3",
+          "exact": true
+        }
+      ],
+      "integration_state": "staged and technically reviewed; Studio task MB-0001 awaiting_eren; not merged into feat/keepers-atelier",
+      "runtime_evidence": "Studio supplied evidence, not rerun or claimed as new tests here",
+      "registration_checked_exact": {
+        "format": 1,
+        "status": "provisional: approved for development integration 2026-12-17; not final release approval",
+        "source": "art/wisp-moonwater-v2 @ 9fb798b, docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md and integration-manifest.json (central package technical/wisp-moonwater-v2)",
+        "note": "Asset registration only. Wisp's tale is not written; the left/centre/right keys are art registration positions, not story, save or migration identifiers.",
+        "canvas": [
+          1188,
+          1320
+        ],
+        "origin": "top-left; x right, y down; 'at' is the cropped-texture top-left; every layer at scale 1",
+        "base": {
+          "art": "res://assets/tales/wisp_lanterns/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        "layers": {
+          "reflection": {
+            "art": "res://assets/tales/wisp_lanterns/reflection.png",
+            "order": 10
+          },
+          "glow": {
+            "art": "res://assets/tales/wisp_lanterns/glow.png",
+            "order": 20
+          },
+          "lantern": {
+            "art": "res://assets/tales/wisp_lanterns/lantern.png",
+            "order": 30
+          }
+        },
+        "positions": {
+          "left": {
+            "contact": [
+              285,
+              730
+            ],
+            "reflection": [
+              218,
+              725
+            ],
+            "glow": [
+              218,
+              707
+            ],
+            "lantern": [
+              246,
+              579
+            ]
+          },
+          "centre": {
+            "contact": [
+              570,
+              730
+            ],
+            "reflection": [
+              503,
+              725
+            ],
+            "glow": [
+              503,
+              707
+            ],
+            "lantern": [
+              531,
+              579
+            ]
+          },
+          "right": {
+            "contact": [
+              855,
+              730
+            ],
+            "reflection": [
+              788,
+              725
+            ],
+            "glow": [
+              788,
+              707
+            ],
+            "lantern": [
+              816,
+              579
+            ]
+          }
+        },
+        "story_pose": "res://assets/familiars/poses/wisp_lantern.png"
+      }
+    }
+  }
+}

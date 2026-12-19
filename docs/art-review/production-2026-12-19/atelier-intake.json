@@ -1,0 +1,385 @@
+{
+  "application_revision": "ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+  "painted_catalog_sha256": "24bee4bbf6991b9d4e33cd9af78ee2e03f446aa8ef74a7b236ec1bc8d525bfd2",
+  "live_catalog_sha256": "3aada6cb810c39eb695a3865b665b1c2f95aadd67251e5b5a7259bdffb3a4dbf",
+  "painted_is_separate_from_live": true,
+  "missing": [
+    {
+      "id": "celestial_drape",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/celestial_drape_color.svg",
+          "order": 30,
+          "channel": "cloth_primary",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/celestial_drape_ink.svg",
+          "order": 31,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/celestial_drape_details.svg",
+          "order": 32,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    },
+    {
+      "id": "back_prism",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/back_prism.svg",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    },
+    {
+      "id": "mosswild_collar",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/mosswild_collar_color.svg",
+          "order": 30,
+          "channel": "cloth_primary",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/mosswild_collar_ink.svg",
+          "order": 31,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/mosswild_collar_details.svg",
+          "order": 32,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    },
+    {
+      "id": "back_moss",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/back_moss.svg",
+          "order": 0,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    },
+    {
+      "id": "ears_elf",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/ears_elf_color.svg",
+          "order": 40,
+          "channel": "skin",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/ears_elf_ink.svg",
+          "order": 41,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    },
+    {
+      "id": "mouth_fangs",
+      "current_layers": [
+        {
+          "art": "res://assets/keepers/pilot-v1/mouth_fangs_color.svg",
+          "order": 84,
+          "channel": "lip",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/mouth_fangs.svg",
+          "order": 85,
+          "channel": "",
+          "hair_pattern": false
+        },
+        {
+          "art": "res://assets/keepers/pilot-v1/mouth_fangs_detail.svg",
+          "order": 86,
+          "channel": "",
+          "hair_pattern": false
+        }
+      ],
+      "request_reference": "docs/KEEPER_ART_REQUESTS.md at ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+      "status": "older stand-in still present; complete painted replacement required"
+    }
+  ],
+  "templates": [
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/paint_clothing.png",
+      "sha256": "870067a887df18eaaaa7debc0553724ed25b25652b92982f2d96dd154740a6c3",
+      "review_copy": "atelier/paint_clothing.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/paint_ears.png",
+      "sha256": "54981c2553d2a4c154a08f94b4fa1adf79f157699488f94b4452cfa4cda9b6c6",
+      "review_copy": "atelier/paint_ears.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/paint_mouth.png",
+      "sha256": "e61cdba2fcff6dcf34b1f0a17a74f3c5237d09c24ac4abc7e66435057577c4c1",
+      "review_copy": "atelier/paint_mouth.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/paint_brows.png",
+      "sha256": "43eb5a234ae62d714905dde1771974c534c74a987b4ec18cd472e9bfc41e0be6",
+      "review_copy": "atelier/paint_brows.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/paint_hair.png",
+      "sha256": "2af7476190d03796a1181d7094fe6d3bb5ce383055afc3e5ce9a752954bfc8e3",
+      "review_copy": "atelier/paint_hair.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/heads.png",
+      "sha256": "57310136302f1462c7080b9aa93c97db05385c8d00e594971a4b8fceebdeedfe",
+      "review_copy": "atelier/heads.png"
+    },
+    {
+      "source": "docs/art-review/keeper-painted/paint-templates/placement.png",
+      "sha256": "d2ac931a48021435d3d4bfe3062d2762795bb7233608853e61c75beeab84a638",
+      "review_copy": "atelier/placement.png"
+    }
+  ],
+  "preserved_personalized_hairstyles": [
+    "hair_moonwater_waves",
+    "hair_copper_reverie",
+    "hair_rose_tousle",
+    "hair_velvet_sweep",
+    "hair_hearth_layers",
+    "hair_carnival_buns",
+    "hair_dreamtide_half_up",
+    "hair_wildflower_shag",
+    "hair_ribbon_waves",
+    "hair_astral_cascade"
+  ],
+  "dye_mask_paths": [
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/fringe_blunt_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/front_parted_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_astral_cascade_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_carnival_buns_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_copper_reverie_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_dreamtide_half_up_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_hearth_layers_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_moonwater_waves_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_ribbon_waves_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_rose_tousle_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_velvet_sweep_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/hair_wildflower_shag_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_bob_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_crop_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_curls_streaks.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_gradient.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_split.png",
+    "res://assets/keepers/pilot-v3/production-v1/dye_masks/rear_waves_streaks.png"
+  ],
+  "current_fit_overrides": {
+    "rear_curls": [
+      [
+        -54.34,
+        -16.4,
+        624.64,
+        691.2
+      ],
+      [
+        -54.34,
+        -16.4,
+        624.64,
+        691.2
+      ],
+      [
+        -54.34,
+        -16.4,
+        624.64,
+        691.2
+      ]
+    ],
+    "front_parted": [
+      [
+        -30.72,
+        -85.0,
+        573.44,
+        800.0
+      ],
+      [
+        -30.72,
+        -85.0,
+        573.44,
+        800.0
+      ]
+    ]
+  },
+  "makeup_eye_mappings": [
+    {
+      "role": "shadow",
+      "style": "shadow_smoky_b3h",
+      "order": 69.2,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "shadow",
+      "style": "shadow_soft_b3h",
+      "order": 69.2,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "liner",
+      "style": "liner_classic_b3h",
+      "order": 69.4,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "liner",
+      "style": "liner_dramatic_b3h",
+      "order": 69.4,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "liner",
+      "style": "liner_gothic_b3h",
+      "order": 69.4,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "lashes",
+      "style": "lashes_wispy_b3h",
+      "order": 69.6,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    },
+    {
+      "role": "lashes",
+      "style": "lashes_dramatic_b3h",
+      "order": 69.6,
+      "eye_variants": [
+        "eyes_almond",
+        "eyes_round",
+        "eyes_dreamy",
+        "eyes_soft",
+        "eyes_liner_prod",
+        "eyes_almond_taller_exp",
+        "eyes_round_taller_exp",
+        "eyes_dreamy_taller_exp",
+        "eyes_almond_larger_exp"
+      ]
+    }
+  ],
+  "corrected_blush": {
+    "existing_candidate": "assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png",
+    "candidate_sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+    "current_application_reference": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png",
+    "application_sha256": "3751e816779f0ff2653c34ad98bb11786287ccc7f3c5b2780098d822d322f58f",
+    "same_bytes": false
+  },
+  "status": "No catalogue edited; six replacements remain missing. Current engineering already consumes B3j makeup in provisional painted playtest; not an unintegrated package to duplicate. New brow shapes are optional creative breadth, not six-blocker replacements."
+}

@@ -1,0 +1,255 @@
+{
+  "id": "velvet_mask",
+  "name": "Velvet's worktable",
+  "status": "prepared art (art/cohesion-preparation b55636e; provisional, docs/art_integration/provenance.json): table 1280x720, masks at (320,240), ornaments at (560,376), full-frame contact shadows.",
+  "base": [
+    {
+      "art": "res://assets/tales/velvet_mask/worktable.png",
+      "order": 0
+    }
+  ],
+  "occasional": {
+    "changed_mind": "\u201cOh, you've changed your mind. Good. That's what all these things are here for.\u201d",
+    "later": [
+      {
+        "after": 4,
+        "line": "\u201cI do enjoy watching something take shape that didn't exist a moment ago.\u201d"
+      },
+      {
+        "after": 9,
+        "line": "\u201cThe first thing I made today looked entirely different. I couldn't tell you where that idea went.\u201d"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "silhouette",
+      "name": "Mask",
+      "colors_name": "Fabric colour",
+      "color_reaction": "\u201cQuite a different feeling now, isn't it?\u201d",
+      "options": [
+        {
+          "id": "moth",
+          "name": "Moth",
+          "word": "moth",
+          "reaction": "\u201cThose lovely sweeping edges. There's something rather delightful about their movement.\u201d",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_moth.png",
+              "order": 10
+            },
+            {
+              "by_color": {
+                "mulberry": "res://assets/tales/velvet_mask/mask_moth_mulberry.png",
+                "dusty_rose": "res://assets/tales/velvet_mask/mask_moth_dusty_rose.png",
+                "midnight_blue": "res://assets/tales/velvet_mask/mask_moth_midnight_blue.png",
+                "sage": "res://assets/tales/velvet_mask/mask_moth_sage.png",
+                "ivory": "res://assets/tales/velvet_mask/mask_moth_ivory.png",
+                "charcoal": "res://assets/tales/velvet_mask/mask_moth_charcoal.png"
+              },
+              "at": [
+                320,
+                240
+              ],
+              "order": 20
+            }
+          ]
+        },
+        {
+          "id": "rose",
+          "name": "Rose",
+          "word": "rose",
+          "reaction": "\u201cWonderful. We could make that beautifully understated or entirely excessive. Both excellent prospects.\u201d",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_rose.png",
+              "order": 10
+            },
+            {
+              "by_color": {
+                "mulberry": "res://assets/tales/velvet_mask/mask_rose_mulberry.png",
+                "dusty_rose": "res://assets/tales/velvet_mask/mask_rose_dusty_rose.png",
+                "midnight_blue": "res://assets/tales/velvet_mask/mask_rose_midnight_blue.png",
+                "sage": "res://assets/tales/velvet_mask/mask_rose_sage.png",
+                "ivory": "res://assets/tales/velvet_mask/mask_rose_ivory.png",
+                "charcoal": "res://assets/tales/velvet_mask/mask_rose_charcoal.png"
+              },
+              "at": [
+                320,
+                240
+              ],
+              "order": 20
+            }
+          ]
+        },
+        {
+          "id": "crescent",
+          "name": "Crescent",
+          "word": "crescent",
+          "reaction": "\u201cA little moonlight. We are certainly not lacking inspiration for that.\u201d",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_crescent.png",
+              "order": 10
+            },
+            {
+              "by_color": {
+                "mulberry": "res://assets/tales/velvet_mask/mask_crescent_mulberry.png",
+                "dusty_rose": "res://assets/tales/velvet_mask/mask_crescent_dusty_rose.png",
+                "midnight_blue": "res://assets/tales/velvet_mask/mask_crescent_midnight_blue.png",
+                "sage": "res://assets/tales/velvet_mask/mask_crescent_sage.png",
+                "ivory": "res://assets/tales/velvet_mask/mask_crescent_ivory.png",
+                "charcoal": "res://assets/tales/velvet_mask/mask_crescent_charcoal.png"
+              },
+              "at": [
+                320,
+                240
+              ],
+              "order": 20
+            }
+          ]
+        }
+      ],
+      "colors": [
+        {
+          "id": "mulberry",
+          "name": "Mulberry",
+          "rgba": [
+            0.5,
+            0.2,
+            0.38,
+            1
+          ]
+        },
+        {
+          "id": "dusty_rose",
+          "name": "Dusty rose",
+          "rgba": [
+            0.83,
+            0.6,
+            0.63,
+            1
+          ]
+        },
+        {
+          "id": "midnight_blue",
+          "name": "Midnight blue",
+          "rgba": [
+            0.2,
+            0.24,
+            0.45,
+            1
+          ]
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rgba": [
+            0.6,
+            0.68,
+            0.55,
+            1
+          ]
+        },
+        {
+          "id": "ivory",
+          "name": "Ivory",
+          "rgba": [
+            0.96,
+            0.93,
+            0.85,
+            1
+          ]
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "rgba": [
+            0.27,
+            0.27,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ornament",
+      "name": "Finishing ornament",
+      "default": "none",
+      "options": [
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "word": "finished with a pearl",
+          "reaction": "\u201cSuch a little detail. And yet it changes the whole thing.\u201d",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_pearl.png",
+              "order": 29
+            },
+            {
+              "art": "res://assets/tales/velvet_mask/ornament_pearl.png",
+              "at": [
+                560,
+                312
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "amethyst",
+          "name": "Amethyst crystal",
+          "word": "finished with an amethyst crystal",
+          "reaction": "\u201cSuch a little detail. And yet it changes the whole thing.\u201d",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_amethyst.png",
+              "order": 29
+            },
+            {
+              "art": "res://assets/tales/velvet_mask/ornament_amethyst.png",
+              "at": [
+                560,
+                312
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "rose",
+          "name": "Decorative rose",
+          "word": "finished with a decorative rose",
+          "layers": [
+            {
+              "art": "res://assets/tales/velvet_mask/shadow_rose_ornament.png",
+              "order": 29
+            },
+            {
+              "art": "res://assets/tales/velvet_mask/ornament_rose.png",
+              "at": [
+                560,
+                312
+              ],
+              "order": 30
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "name": "No ornament",
+          "word": "with no ornament",
+          "reaction": "\u201cSometimes the shape says quite enough.\u201d",
+          "layers": [],
+          "bare": true
+        }
+      ]
+    }
+  ],
+  "canvas": [
+    1280,
+    720
+  ]
+}

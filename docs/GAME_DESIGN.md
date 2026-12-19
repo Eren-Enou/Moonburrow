@@ -1,5 +1,7 @@
 # Moonburrow game design
 
+December19 technical art preserves the established two Cinder placements,optional/empty Selene snapshot route,Nyx Cup/Ears/Lamp intent,and Morel shelter mapping supplied by Eren. No gameplay state,narrative flow or saved ID was implemented/renamed in this artwork pass. [Current handoff](art-review/production-2026-12-19/CLAUDE_HANDOFF.md).
+
 Technical art state (December 17): [department report](TECHNICAL_ART_DEPARTMENT_STATUS.md). This audit changes no narrative, gameplay, rewards or saved IDs; paired Selene review portraits are composition studies, not approved mechanics.
 
 **Phase II technical preparation, December15:** no gameplay design or saved choice IDs changed. Wisp/Selene/Cinder placement proofs and Nyx diagnostic constellation layouts are art demonstrations,not new implemented systems. Morel mature outcomes remain pending. [Report](art-review/familiar-phase-ii/REPORT.md) separates approved source art from runtime proposals.

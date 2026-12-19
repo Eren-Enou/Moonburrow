@@ -3,10 +3,12 @@ development_branch: feat/keepers-atelier
 status: active
 roadmap_approved: 2026-12-08
 creative_amendment: humanoid-primary-2026-12-08
-artwork_branch: art/velvet-ivory-correction
+artwork_branch: art/technical-production-2026-12-19
 ---
 
 # Current goal — primary humanoid Keeper Creation
+
+**Current art goal checkpoint, December 19:** resume `art/technical-production-2026-12-19` from `04f8a10`. [Review](art-review/production-2026-12-19/index.html), [report](art-review/production-2026-12-19/REPORT.md), [handoff](art-review/production-2026-12-19/CLAUDE_HANDOFF.md). User-authorized Velvet tracing produced review candidates, not runtime approval. Cinder's two proofs are consolidated with one shared quilt/shadow; separate Selene snapshots avoid canonical portraits. Nyx/Atelier sources requested precisely; all10 personalized hairstyles/48 masks preserved. Wisp is already staged at local `be9b95a`, pending Eren's Studio gate, not merged into app `ce249a8`. Next: localized Eren review, then selected integration preparation; continue independent source intake. No Studio/app/device or approved-original changes. Earlier resumption/Velvet-source holds are historical.
 
 **Velvet-only follow-up:** resume `art/velvet-ivory-correction` from departmental `fa2ea9d`. [Source request/handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md). Numerical separation tests failed decorative-pigment preservation and were rejected. No ivory replacement or engineering integration delivered. Existing source/18 variants/registration unchanged; artist-confirmed fabric/trim masks are requested before further recoloring. No Studio/app/device work.
 

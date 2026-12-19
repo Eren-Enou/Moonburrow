@@ -1,5 +1,13 @@
 # Development log
 
+## December 19, 2026 — technical art production review
+
+From04f8a10 on`art/technical-production-2026-12-19`, reconciled game/central refs,read-only Studio instructions/objective/tasks and exclusive ownership. Current appce249a8; newer local Wispbe9b95a is staged/reviewed and awaits Eren's gate. Five payloads/registration and existing27 Morel resources/imports verified; no duplicate preparation. Claude's main/device ownership preserved.
+
+User-authorized source-space tracing now separates Velvet fabric/metal/pink motifs in nine masks. Three ivory candidates preserve current silhouette/alpha,ornament anchors and all15 other color resources;12 native/24 mobile compositions,72-case sheets,source/sage comparisons and edge inspections delivered. They remain review-only. Cinder's existing hearth/shade proofs reuse one quilt/one identical cropped shadow at different offsets; no extra variation. Selene now has explicit existing-renderer/separate-snapshot guidance and empty-gallery route; no canonical Keeper. Nyx intake pins actual portrait Starfall1190×1322 and Cup/Ears/Lamp guides. Atelier confirms10 personal styles,48 masks,seven9-eye B3j mappings,current fits,six old stand-ins and an unconsumed blush correction; exact source requests/templates retained.
+
+Validation:412 checks,88 PNGs deterministic after full bounded rebuild,137 links;3 Velvet+2 Cinder exact Godot imports,72 actual-domain CPU cases within4/255;original hashes,protected RGB cores,alpha/holes,stable data and exact Cinder reconstruction. Initial isolated class/font import failures corrected without changing domain source. New candidates need Eren's localized material/value/composition review;runtime allowlists empty. No app/Studio/phone/save/signing/runtime/GPU/human/final-release acceptance. [Full evidence/report](art-review/production-2026-12-19/REPORT.md). Next: accepted selective package and independent Nyx/Atelier intake. Checkpoint/push and release Codex art lease.
+
 ## December 17, 2026 — Velvet ivory material-separation follow-up
 
 Continued exclusively from departmental `fa2ea9d` on `art/velvet-ivory-correction`, under an available exclusive Codex art lease; Claude's engineering/device leases remained intact. Reviewed the approved sources,diagnosis,current fixed-variant contract and source-based recoloring. A wider hue/value selection removed cloth stains but also whitened pink botanical infills; coarse protection around roses preserved mulberry halos. Rejected the tests and stopped short of replacing existing assets. [Specific source request/engineering handoff](art-review/velvet-ivory-correction/CREATIVE_REQUEST.md) asks for authoritative fabric/trim separation rather than new artwork or an invented direction change.

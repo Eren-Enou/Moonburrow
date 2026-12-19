@@ -1,0 +1,609 @@
+{
+  "application_revision": "ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+  "cases": [
+    {
+      "id": "moth__mulberry__none",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "none",
+      "RGBA_sha256": "94d8c90186b4991f5c357210cefc3e10b51a5940bb49acbb5ed04d7fa1e90365",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__mulberry__pearl",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "RGBA_sha256": "762b8e60ea9340e2414038c41d0893198c55c8ae85a04000edc6e58c40fa1f9f",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__mulberry__amethyst",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "RGBA_sha256": "fa536201941a0f088edc47782434b520934f44356bbb3f0d30236d02c2e0f462",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__mulberry__rose",
+      "silhouette": "moth",
+      "color": "mulberry",
+      "ornament": "rose",
+      "RGBA_sha256": "f00c4783369d4642c255a040ca453f2f12c8f9d3196dfc382d0d73751c67bd45",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__dusty_rose__none",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "RGBA_sha256": "43b04cdeb4f3bb21cd4b1878f5bb58060aa6ed586ebe62b940bebc60d18eeb0d",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__dusty_rose__pearl",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "RGBA_sha256": "7540c5577fde6c7a0e2bec36f610f2e6e0a4b172194d0a6cc656fec118fbc6f2",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__dusty_rose__amethyst",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "RGBA_sha256": "35eac1d3e0bc47e889ab871966300d3feac06909802c64cf6e40421cc9476df9",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__dusty_rose__rose",
+      "silhouette": "moth",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "RGBA_sha256": "282f92cd974330ab49708d3335a0baec8cab02ba64380c4a5ae2b8f571427afe",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__midnight_blue__none",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "RGBA_sha256": "475d0d16a093f7ab75171bdac665790e2bf355777dccda1968394044ff86181a",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__midnight_blue__pearl",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "RGBA_sha256": "60d43ec0c22592ade9ccc6b65a91af63773177c608f0c9d8a84894332b2da4a0",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__midnight_blue__amethyst",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "RGBA_sha256": "98e7e9835161bcd72316a480fe4d7eb4418269beadb4fe78874766537595a904",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__midnight_blue__rose",
+      "silhouette": "moth",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "RGBA_sha256": "2accbf6b26b75badc021a809d51ac3f54464a49d0a473115c8468002233f8898",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__sage__none",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "none",
+      "RGBA_sha256": "036bc88ffecf7381e6c8d8f02ed5f25c817bdf873fe42b1348215862f2777c94",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__sage__pearl",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "pearl",
+      "RGBA_sha256": "1d38640a422d25bda696baae992784d7f155658389fab03f0048298d2cf53b66",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__sage__amethyst",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "amethyst",
+      "RGBA_sha256": "8e57458a5d6001358cb8bc953bb9b96da6295cb71da8dec1426667b9dbaa4fe2",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__sage__rose",
+      "silhouette": "moth",
+      "color": "sage",
+      "ornament": "rose",
+      "RGBA_sha256": "513a2aaad59256810e1d282e02355a67dc209512290b5d0c62053fde3567986a",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__ivory__none",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "none",
+      "RGBA_sha256": "3735110f56392252ec6fc04e856f74674622e0ab5be5f54034eb571f5476961a",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/moth__ivory__none.png",
+      "sha256": "370f2227da4718c9815ea41fa2f2317c3d6d066a3cf794162bf20839c7b52267"
+    },
+    {
+      "id": "moth__ivory__pearl",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "pearl",
+      "RGBA_sha256": "a7d61b58d5292f311e0a187751f86b1fe5a97b96a43bbb0cffaefd8095db5b49",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/moth__ivory__pearl.png",
+      "sha256": "5517e9678651de06c86bc543307b6665c09b5b2e26bce87bf49a7e01d5300a9b"
+    },
+    {
+      "id": "moth__ivory__amethyst",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "RGBA_sha256": "83f65622ad6873baecfd2a669160817e3eb26ff78e4b2feeb27c45db4711b06a",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/moth__ivory__amethyst.png",
+      "sha256": "f57d288c21498a0f8fd19e261996384a80c35ec7ad4576b2db7f8b4cd41c8c94"
+    },
+    {
+      "id": "moth__ivory__rose",
+      "silhouette": "moth",
+      "color": "ivory",
+      "ornament": "rose",
+      "RGBA_sha256": "4c41fc71ece76a5f63cd603ed72f0160e0044b1d30c8e3a10db75352e20a53c5",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/moth__ivory__rose.png",
+      "sha256": "d6ba4cd6e33d47fc06e5f2d8eeb92265f72662619734a8b494b439fa2599d444"
+    },
+    {
+      "id": "moth__charcoal__none",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "none",
+      "RGBA_sha256": "2e5e91eba80f4deb27787cf0c5f681cfeadc6a2f9d64360852d79a2b302ff82d",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__charcoal__pearl",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "RGBA_sha256": "f9f2226636a27653273c1ed78150a455756cca58bf604c43840f97f026f85993",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__charcoal__amethyst",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "RGBA_sha256": "b1fac49bb9e257b0f37630b16e0f31cda7a3607ac0ad7b58c0d36aafbc2690cb",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "moth__charcoal__rose",
+      "silhouette": "moth",
+      "color": "charcoal",
+      "ornament": "rose",
+      "RGBA_sha256": "e27b1a493d990d385408afea86751b49035401c29a27b176ebb48b2841a115cd",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__mulberry__none",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "none",
+      "RGBA_sha256": "e1cf5eda6bf5601422dd10e748d585da196419eebc8b0c339dcb6c21d1d79362",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__mulberry__pearl",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "RGBA_sha256": "f91a90811d7cecf878c7caf23623201597a2eae43c2b3e47f67f585e2ed931a4",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__mulberry__amethyst",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "RGBA_sha256": "46549c0071943196d47f9249a2219a1c492a31c65051e2192950d6d7fce5e800",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__mulberry__rose",
+      "silhouette": "rose",
+      "color": "mulberry",
+      "ornament": "rose",
+      "RGBA_sha256": "8c6e711bd1c9126770957f450ab46c2e93f0a26663c2405e8bb489093227827b",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__dusty_rose__none",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "RGBA_sha256": "d90770f96a3cc63f28bce3f43a8ccc50a8643432092839e1525564f88fbe7e02",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__dusty_rose__pearl",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "RGBA_sha256": "14481be840812b5da17b1eb91b925c94a4411a2a0b3d46b159913048bfdcf398",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__dusty_rose__amethyst",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "RGBA_sha256": "7d3426892c387d43cc3dacb75833910ab686cab8d9de4d07af772530cc90e991",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__dusty_rose__rose",
+      "silhouette": "rose",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "RGBA_sha256": "91180254c6e4c57890ce2e4eca8b78e13b8570cb1ff83f26a2c2187738ef72a9",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__midnight_blue__none",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "RGBA_sha256": "e61f1555361620bd77aea9d25ebde2da91382f3a4cce0d7cd09e91214b13acf6",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__midnight_blue__pearl",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "RGBA_sha256": "362ef5379b054d8f07af4b647abdb2a38e1b8884f45b5003abeb126611171218",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__midnight_blue__amethyst",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "RGBA_sha256": "0347428af8b6e1e334b6fa91cc60cec923ae1ef7b1f1c28aaca4d563dd2dbae9",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__midnight_blue__rose",
+      "silhouette": "rose",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "RGBA_sha256": "67cadd7b289d9987e4a275323b9eba91148fd3a11abab8ab8ce8d067f41e1591",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__sage__none",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "none",
+      "RGBA_sha256": "da9bf8b7b51c7714ed1324923f19302bf909d47da3f8225e2ee580152ebb9cd7",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__sage__pearl",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "pearl",
+      "RGBA_sha256": "4b88c780f3e7a905c1d90b53549de11fae06db7f3316d7070b544d5733db3063",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__sage__amethyst",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "amethyst",
+      "RGBA_sha256": "cc57e386e2298f7d999fbd7a9981600b560a58155f326ec7330e9c6bab759885",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__sage__rose",
+      "silhouette": "rose",
+      "color": "sage",
+      "ornament": "rose",
+      "RGBA_sha256": "03a21ce09febf03a8b2d5a200212306c284aab22a23bfe04c6004b37d435df53",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__ivory__none",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "none",
+      "RGBA_sha256": "7ba4ada446217ea8e0c844a22bdf11363c69a8398673434e891f93323d0e194c",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/rose__ivory__none.png",
+      "sha256": "66b66fa89f68cc2b7491d3be4fa530ea5362a4b5a8a3c93ade554113d2b74202"
+    },
+    {
+      "id": "rose__ivory__pearl",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "pearl",
+      "RGBA_sha256": "7d1fc4e3c8f729deb8e695ff28fca718ec5f053e5da16262a77f2c8f244f4db6",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/rose__ivory__pearl.png",
+      "sha256": "e804f46d26a6acdd6b6a2fd407a3352be8627e046cb8e29c5a90d53244bdf60b"
+    },
+    {
+      "id": "rose__ivory__amethyst",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "RGBA_sha256": "a66dec00327f4dd4257b6513fe90da0bbb92c54161706543fb7373eea597295f",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/rose__ivory__amethyst.png",
+      "sha256": "4a39f5352028d37dd1022fecfc0e076096a958fe9a7f311d5cc1cca58b7f5358"
+    },
+    {
+      "id": "rose__ivory__rose",
+      "silhouette": "rose",
+      "color": "ivory",
+      "ornament": "rose",
+      "RGBA_sha256": "45b891f4f8febd511e074571b0e0b1ddf400da2828ac9cb63cdc7c66a5b1620e",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/rose__ivory__rose.png",
+      "sha256": "c75addc4440719728b7dbd176fbc835713eca5d88176fd164fdfc263a3e74ab3"
+    },
+    {
+      "id": "rose__charcoal__none",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "none",
+      "RGBA_sha256": "9863f919b5e025d5129ecc070a2877e39d788b73a1e7f11d16ec6e7e13850225",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__charcoal__pearl",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "RGBA_sha256": "a1e975556f709d8031ebbf7a27d2462adeea808f98dfedfa4bd8c9d20ff42b81",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__charcoal__amethyst",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "RGBA_sha256": "c2954fc005dad9673a5be651a22b0389aa3160db09bf1ccee58664dbad95f4bd",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "rose__charcoal__rose",
+      "silhouette": "rose",
+      "color": "charcoal",
+      "ornament": "rose",
+      "RGBA_sha256": "c373cbc414cbdc3d0642ab89bcc9a65cd4d29661979bff68f7d382d21a81ab82",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__mulberry__none",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "none",
+      "RGBA_sha256": "f67187cabd16fb9f1b55c921aa9740d0f0004f575e11128070f69029c0066777",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__mulberry__pearl",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "pearl",
+      "RGBA_sha256": "87279ed49d2bce42a429bc0ad1097931f68f6ca49afb8bb07139220d21915400",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__mulberry__amethyst",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "amethyst",
+      "RGBA_sha256": "8136b0fa3a03e339ece36cf913c574799a3066a4372768d1f98dae58daf22619",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__mulberry__rose",
+      "silhouette": "crescent",
+      "color": "mulberry",
+      "ornament": "rose",
+      "RGBA_sha256": "463746e7b02171ac843494f81992a13234f169ae62bbc30c4d085d77adc5bfb0",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__dusty_rose__none",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "none",
+      "RGBA_sha256": "afccb1a594772eb2da15ee65371393caf510ff0dec329c73e2d2a251c95ca437",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__dusty_rose__pearl",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "pearl",
+      "RGBA_sha256": "5ff3b7df1b5019403c7364747f085d391db8607d51c32b7fb4ae98f7e9f76ec2",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__dusty_rose__amethyst",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "amethyst",
+      "RGBA_sha256": "d6daae2fc2599e0921946477f4904953328bcc040f846fc1d2b2b7f7e3477477",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__dusty_rose__rose",
+      "silhouette": "crescent",
+      "color": "dusty_rose",
+      "ornament": "rose",
+      "RGBA_sha256": "add7b6273989a4b019af75fd3de8378e2d930cc33d3b0ef274fe6c3c332f8ea7",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__midnight_blue__none",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "none",
+      "RGBA_sha256": "931d90e04160c2a38efe021de75be2d1742e23c330f22fa9cc6b8fc2d1906b8a",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__midnight_blue__pearl",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "pearl",
+      "RGBA_sha256": "f537843238efc4c3da3daa2ef2c40b6cf9be518000d9b98b10f366f75a1b95b0",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__midnight_blue__amethyst",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "amethyst",
+      "RGBA_sha256": "dcf104c84a0b0b4b7f0a8114954bc29064ad4b146c2f5d211dc504fef0513050",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__midnight_blue__rose",
+      "silhouette": "crescent",
+      "color": "midnight_blue",
+      "ornament": "rose",
+      "RGBA_sha256": "c78e69358748f51a9737f877283a8f91e2abb413d07457e0444cfe2705a6b2bc",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__sage__none",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "none",
+      "RGBA_sha256": "1105a321c64d551cc04233842835f155bc6811f294129367eb8fa3fea3ad59f9",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__sage__pearl",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "pearl",
+      "RGBA_sha256": "c0b09d065fe642e71486965bc095c3dea6e84661741037220064986c2c6fa9c6",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__sage__amethyst",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "amethyst",
+      "RGBA_sha256": "f5c46216693569c2a65dfba8912c31efe92f2fd87c07d8ff4bdd1d8db2baebdb",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__sage__rose",
+      "silhouette": "crescent",
+      "color": "sage",
+      "ornament": "rose",
+      "RGBA_sha256": "b865541e1bc80ec1fc2c8de12c4d7b61e0b65df2ddc6ac4a2ef50e3a7b7d6efc",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__ivory__none",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "none",
+      "RGBA_sha256": "38d45fa488a8752a56aa3620dc802518231bef474f07de9891dd791fb0078a1d",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/crescent__ivory__none.png",
+      "sha256": "53f38d2991b303add7e8c96b9f7adf9decaa66b245d0e0d557cb30b30fa8fb53"
+    },
+    {
+      "id": "crescent__ivory__pearl",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "pearl",
+      "RGBA_sha256": "e8718409addb20781b55f8f5eab291069d5692b0274ae0ec8a077ba472049ab3",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/crescent__ivory__pearl.png",
+      "sha256": "83964cc73f37e92127fd1c47946c3a7f9437fbad26fe796efbbbdf1de79dc407"
+    },
+    {
+      "id": "crescent__ivory__amethyst",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "amethyst",
+      "RGBA_sha256": "0db1131b193c9677a4178846a52a57c8ac3436cce33ebbebffe9d2704758dfcb",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/crescent__ivory__amethyst.png",
+      "sha256": "4ecdf9e6579dec7065e484c81c3c7c03cad394c7e3b3e8061bac4b5c94c33866"
+    },
+    {
+      "id": "crescent__ivory__rose",
+      "silhouette": "crescent",
+      "color": "ivory",
+      "ornament": "rose",
+      "RGBA_sha256": "5d6c6ced11a751698f4dce1f2c43a59f0bb7bf0a97aa76e7e9a1d71855df3d5f",
+      "unchanged_non_ivory": false,
+      "file": "velvet/native/crescent__ivory__rose.png",
+      "sha256": "a4cb25e6e4256eb3359ec28887a2aa0d7670f9656d969637af33324c4bf1349a"
+    },
+    {
+      "id": "crescent__charcoal__none",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "none",
+      "RGBA_sha256": "324b98235264ea74c36b8fb209bbc6b86db3330e74ac497dcc1d5c08a52009be",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__charcoal__pearl",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "pearl",
+      "RGBA_sha256": "64bd4b09386a75d69495cdf14d4261e8b0c623853da28cba8b5d802c8f10737e",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__charcoal__amethyst",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "amethyst",
+      "RGBA_sha256": "affb9e6524d81d85cdc5a4a46cc417fe18b04122c0b6c6e65ee1302d135a5ef1",
+      "unchanged_non_ivory": true
+    },
+    {
+      "id": "crescent__charcoal__rose",
+      "silhouette": "crescent",
+      "color": "charcoal",
+      "ornament": "rose",
+      "RGBA_sha256": "464cdb5a2ba65eed985984c2cff70926e5877a7ff44ddc9843e567fb7dd3d70a",
+      "unchanged_non_ivory": true
+    }
+  ],
+  "total": 72,
+  "unchanged_cases": 60,
+  "changed_ivory_cases": 12,
+  "scope": "Pinned actual scene/layers/current ornament anchors; Python source-over. Godot selector/readback verification is separate."
+}

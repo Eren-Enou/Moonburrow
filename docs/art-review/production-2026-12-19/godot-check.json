@@ -1,0 +1,300 @@
+{
+  "passed": true,
+  "exact_imports": [
+    "VELVET-06A",
+    "VELVET-06B",
+    "VELVET-06C"
+  ],
+  "cases": [
+    {
+      "id": "moth__mulberry__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__mulberry__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__mulberry__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__mulberry__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__dusty_rose__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__dusty_rose__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__dusty_rose__amethyst",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__dusty_rose__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__midnight_blue__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__midnight_blue__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__midnight_blue__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__midnight_blue__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__sage__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__sage__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__sage__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__sage__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__ivory__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__ivory__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__ivory__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__ivory__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__charcoal__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "moth__charcoal__pearl",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "moth__charcoal__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "moth__charcoal__rose",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__mulberry__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__mulberry__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__mulberry__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__mulberry__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__dusty_rose__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__dusty_rose__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__dusty_rose__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__dusty_rose__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__midnight_blue__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__midnight_blue__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__midnight_blue__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__midnight_blue__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__sage__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__sage__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__sage__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__sage__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__ivory__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__ivory__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__ivory__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__ivory__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "rose__charcoal__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "rose__charcoal__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__charcoal__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "rose__charcoal__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__mulberry__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__mulberry__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__mulberry__amethyst",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__mulberry__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__dusty_rose__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__dusty_rose__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__dusty_rose__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__dusty_rose__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__midnight_blue__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__midnight_blue__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__midnight_blue__amethyst",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__midnight_blue__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__sage__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__sage__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__sage__amethyst",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__sage__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__ivory__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__ivory__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__ivory__amethyst",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__ivory__rose",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__charcoal__none",
+      "max_channel_difference": 2
+    },
+    {
+      "id": "crescent__charcoal__pearl",
+      "max_channel_difference": 4
+    },
+    {
+      "id": "crescent__charcoal__amethyst",
+      "max_channel_difference": 3
+    },
+    {
+      "id": "crescent__charcoal__rose",
+      "max_channel_difference": 3
+    }
+  ],
+  "application_revision": "ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+  "scope": "Godot 4.5.2 isolated import/current MoonTales selector/CPU blend; not GPU/application/Android or save acceptance."
+}

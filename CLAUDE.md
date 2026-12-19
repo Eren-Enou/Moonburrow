@@ -1,5 +1,7 @@
 # Moonburrow — Claude Code entry point
 
+**Current technical production, December 19:** resume art/technical-production-2026-12-19 from04f8a10. [Gallery/report/handoff](docs/art-review/production-2026-12-19/CLAUDE_HANDOFF.md). Velvet material candidates and Cinder shared registration await localized Eren review;runtime allowlists empty. Wisp is already staged locallybe9b95a;do not duplicate or bypass Studio gates. Nyx/Atelier intake reconciled;no app/Studio/device changes. Earlier art pointers/holds are historical.
+
 **Velvet-only follow-up:** resume art/velvet-ivory-correction from fa2ea9d. [Source request and handoff](docs/art-review/velvet-ivory-correction/CREATIVE_REQUEST.md): separation tests rejected; no runtime correction, approved source changes or app/device work. Artist-confirmed material separation requested.
 
 **Technical art department checkpoint, December 17:** resume art/selene-gallery-review; see [department state](docs/TECHNICAL_ART_DEPARTMENT_STATUS.md). Eight-story status is reconciled with engineering ce249a8; Selene is validated for creative review, ivory remains unresolved, Morel/Wisp are already prepared and approved. No Studio/app/device changes; older art branch pointers below are historical.

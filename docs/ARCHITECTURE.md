@@ -1,5 +1,7 @@
 # Architecture
 
+December19 art production uses existing fixed`by_color` textures and placed-layer registration;no material shader,portrait editor,gallery renderer,domain/save schema or coordination infrastructure is introduced. Separate Selene snapshots reuse current rendering/memory contracts. Role masks are source-edit data only. [Engineering handoff](art-review/production-2026-12-19/CLAUDE_HANDOFF.md).
+
 Technical art checkpoint (December 17): [department report](TECHNICAL_ART_DEPARTMENT_STATUS.md). Current Selene work uses the existing isolated CPU compositor and numeric arch masks; no runtime renderer, coordination infrastructure, schema or save contract changed. Engineering `ce249a8` is the audited application snapshot.
 
 **Wisp art-only contract:**noapp/state/savecodechanges. Existingplacedlayers support1280x801 with3visiblecontactanchors330/640/950 aty460.5sharedtextures;alpha-factoredreflection/glow andtrimmedlantern;FP3within512pxbudget. One3optionfixture validatescurrentselector,notshippingnarrative/IDs. [Handoff](art-review/wisp-three-position-v1/CLAUDE_HANDOFF.md).

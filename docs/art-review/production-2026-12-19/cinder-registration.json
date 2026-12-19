@@ -1,0 +1,109 @@
+{
+  "status": "proposed runtime registration pending Eren composition approval",
+  "runtime_allowlist": [],
+  "canvas": [
+    1280,
+    801
+  ],
+  "origin": "top-left, x right, y down; at means texture top-left",
+  "background": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+  "background_sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+  "quilt": "art-source/cinder-registration-v1/quilt.png",
+  "order": {
+    "background": 0,
+    "shadow": 10,
+    "quilt": 20
+  },
+  "placements": [
+    {
+      "review_label": "by_the_hearth",
+      "existing_proof": "docs/art-review/familiar-phase-ii/proofs/CINDER-quilt-left.png",
+      "proof_sha256": "b39037b19a79909d31a4a6fe3b1baa521181d16776b74abcd87ed0c0075f7b44",
+      "quilt_at": [
+        289,
+        325
+      ],
+      "quilt_frame": [
+        293,
+        220
+      ],
+      "logical_frame_bottom": [
+        435,
+        545
+      ],
+      "visible_alpha_bbox_in_local_frame": [
+        16,
+        27,
+        277,
+        193
+      ],
+      "shadow": "art-source/cinder-registration-v1/shadow.png",
+      "shadow_at": [
+        297,
+        349
+      ],
+      "shadow_frame": [
+        277,
+        182
+      ],
+      "reconstructs_existing_proof_exactly": true
+    },
+    {
+      "review_label": "in_the_shade",
+      "existing_proof": "docs/art-review/familiar-phase-ii/proofs/CINDER-quilt-right.png",
+      "proof_sha256": "7e81551374eda99b4c0d07ba46722f217ffd0d22a25ad7334551909c542b4300",
+      "quilt_at": [
+        784,
+        325
+      ],
+      "quilt_frame": [
+        293,
+        220
+      ],
+      "logical_frame_bottom": [
+        930,
+        545
+      ],
+      "visible_alpha_bbox_in_local_frame": [
+        16,
+        27,
+        277,
+        193
+      ],
+      "shadow": "art-source/cinder-registration-v1/shadow.png",
+      "shadow_at": [
+        792,
+        349
+      ],
+      "shadow_frame": [
+        277,
+        182
+      ],
+      "reconstructs_existing_proof_exactly": true
+    }
+  ],
+  "resources": [
+    {
+      "path": "art-source/cinder-registration-v1/quilt.png",
+      "sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f",
+      "frame": [
+        293,
+        220
+      ],
+      "base_RGBA_MiB": 0.2458953857421875
+    },
+    {
+      "path": "art-source/cinder-registration-v1/shadow.png",
+      "sha256": "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49",
+      "frame": [
+        277,
+        182
+      ],
+      "base_RGBA_MiB": 0.19231414794921875
+    }
+  ],
+  "sleeping_pose": "assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png",
+  "sleeping_pose_usage": "independent conversation illustration; never baked into quilt scene",
+  "master": "assets/art-prepared/familiar-phase-ii-v1/CINDER-00-H3.png",
+  "note": "Use current layer placement renderer; do not introduce fixture labels as saved IDs. Native quilt source pigment and alpha are reused, with the same single resampling as the existing approved-source proof."
+}

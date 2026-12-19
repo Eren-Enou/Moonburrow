@@ -1,5 +1,7 @@
 # Moonburrow
 
+**December 19 technical art production:** [consolidated visual gallery](docs/art-review/production-2026-12-19/index.html), [department state](docs/TECHNICAL_ART_DEPARTMENT_STATUS.md), [engineering handoff](docs/art-review/production-2026-12-19/CLAUDE_HANDOFF.md). Resume `art/technical-production-2026-12-19`. Velvet now has localized material-separation candidates and all72 cases; Cinder reuses two proofs with shared quilt/shadow; Selene uses separate snapshots; Nyx/Atelier intake is precise. Candidate approval and actual integration remain open.
+
 **Velvet ivory follow-up:** `art/velvet-ivory-correction`; [specific source request](docs/art-review/velvet-ivory-correction/CREATIVE_REQUEST.md). Recoloring trials were rejected because they alter pink decoration or retain mulberry halos. No runtime correction shipped; existing art is preserved. The department report records the unresolved material-separation dependency.
 
 **Technical art department checkpoint, December 17:** resume `art/selene-gallery-review`. [Department state](docs/TECHNICAL_ART_DEPARTMENT_STATUS.md) reconciles all eight stories with engineering `ce249a8`: newer everyday art and Hex corrections are integrated; Morel/Wisp packages await engineering; Selene study is validated for creative review; Velvet ivory remains a correction task. Historical branch/hold statements below are superseded by this report. No Studio/app/device changes.

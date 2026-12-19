@@ -1,5 +1,7 @@
 # Consequential decisions
 
+**December19:** implement Eren's explicit local-mask authorization as non-destructive review candidates rather than continue the earlier external-mask hold. Trace/protect botanical regions separately,retain metallic/source highlights,keep old assets and empty runtime allowlists. Reuse Cinder proofs with one identical shadow;prefer separate existing Keeper snapshots for Selene;pin Nyx to actual1190×1322 Starfall. Do not restage Wisp's newer gatedbe9b95a work or change Studio state. [Report and pending decisions](art-review/production-2026-12-19/REPORT.md).
+
 **December 17, technical art department audit:** reconcile application adoption from fetched `feat/keepers-atelier@ce249a8` rather than historical art-worktree claims. Preserve and finish the inherited Selene review study after developer-confirmed writer recovery; retain it as unapproved compositing evidence. Diagnose ivory without blindly desaturating painted embroidery. Approved Morel/Wisp packages need selective engineering integration, not regeneration. [State, priorities and limits](TECHNICAL_ART_DEPARTMENT_STATUS.md).
 
 ## December17 — modularize the approved Morel revisions

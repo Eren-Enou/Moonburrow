@@ -1,0 +1,101 @@
+{
+  "status": "review only; not approved for runtime",
+  "runtime_allowlist": [],
+  "proposed_resources": [
+    {
+      "asset": "VELVET-06A",
+      "input": "assets/art-prepared/hex-velvet-v1/VELVET-06A.png",
+      "input_sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4",
+      "approved_source": {
+        "repository": "Eren-Enou/moonburrow-art",
+        "revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "path": "approved/Velvet/VELVET-06A__Moth_Mask.webp",
+        "sha256": "8c8b3d394bdb86dd7245dc61c536e967885bdb9450aa122d183906f532b5bc4d",
+        "approval": "inherited source approval; new material separation/value mapping still requires review"
+      },
+      "candidate": "art-source/velvet-material-v3/candidates/VELVET-06A-ivory-v3.png",
+      "sha256": "274f6a36d25e620c65867b627bb9a6e499c9d0e4c6418603825b0dd01863d8b5",
+      "proposed_destination": "res://assets/tales/velvet_mask/mask_moth_ivory.png",
+      "frame": [
+        640,
+        320
+      ],
+      "at": [
+        320,
+        240
+      ],
+      "original_alpha_exact": true,
+      "base_RGBA_MiB": 0.78125
+    },
+    {
+      "asset": "VELVET-06B",
+      "input": "assets/art-prepared/hex-velvet-v1/VELVET-06B.png",
+      "input_sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8",
+      "approved_source": {
+        "repository": "Eren-Enou/moonburrow-art",
+        "revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "path": "approved/Velvet/VELVET-06B__Rose_Mask.webp",
+        "sha256": "418a23856b6ac1b7a93ddd1aad34f27e751acd172c5c16509f494056d7096204",
+        "approval": "inherited source approval; new material separation/value mapping still requires review"
+      },
+      "candidate": "art-source/velvet-material-v3/candidates/VELVET-06B-ivory-v3.png",
+      "sha256": "2466ad53414057aa36345e81be5c22e25f4076c8d609a3672337cd251d724ee5",
+      "proposed_destination": "res://assets/tales/velvet_mask/mask_rose_ivory.png",
+      "frame": [
+        640,
+        320
+      ],
+      "at": [
+        320,
+        240
+      ],
+      "original_alpha_exact": true,
+      "base_RGBA_MiB": 0.78125
+    },
+    {
+      "asset": "VELVET-06C",
+      "input": "assets/art-prepared/hex-velvet-v1/VELVET-06C.png",
+      "input_sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652",
+      "approved_source": {
+        "repository": "Eren-Enou/moonburrow-art",
+        "revision": "b4ef7109b47a780e8b32f5ea19939dc84cc1e268",
+        "path": "approved/Velvet/VELVET-06C__Crescent_Mask.webp",
+        "sha256": "b242e4ec479ed1c6717dd0981bc4f45a5894f70ba386e69de1e120c90bd3a63f",
+        "approval": "inherited source approval; new material separation/value mapping still requires review"
+      },
+      "candidate": "art-source/velvet-material-v3/candidates/VELVET-06C-ivory-v3.png",
+      "sha256": "591ef1e241f348a513a6e8c1774c561efe37690495e4c62f4aced8b293726053",
+      "proposed_destination": "res://assets/tales/velvet_mask/mask_crescent_ivory.png",
+      "frame": [
+        640,
+        320
+      ],
+      "at": [
+        320,
+        240
+      ],
+      "original_alpha_exact": true,
+      "base_RGBA_MiB": 0.78125
+    }
+  ],
+  "application_revision": "ce249a8796864cd3a9e442170808c7eebd9aa6a1",
+  "registration": {
+    "canvas": [
+      1280,
+      720
+    ],
+    "mask_at": [
+      320,
+      240
+    ],
+    "ornament_at": [
+      560,
+      312
+    ],
+    "ornament_frame": [
+      160,
+      160
+    ]
+  },
+  "preservation": "Original sources, prior variants, scene identifiers and layer data untouched; only isolated fixture ivory bytes replaced."
+}

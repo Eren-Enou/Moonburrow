@@ -1,5 +1,7 @@
 # Moonburrow art direction and rendering conventions
 
+December19:localized Velvet material separation is authorized,but candidates still need Eren's review of boundaries/value mapping. Established source silhouettes,embroidery,brushwork,metallic pigment,eye openings and placements remain the authority. Cinder lighting stays source-native until review;Selene gets no canonical player art;no Nyx/Atelier character redesign. [Consolidated review/intake](art-review/production-2026-12-19/index.html).
+
 December 17 technical art checkpoint: [department state](TECHNICAL_ART_DEPARTMENT_STATUS.md). Established direction unchanged. Selene's portrait fit and crescent shadow remain review proposals; numeric ivory diagnostics do not authorize removing embroidery or declare its mint cast solved. Approved originals remain intact.
 
 **Wisp approvedeffect reuse:**all3positions useexactapprovedpaintedreflection/glow atsharedscale/contact. Complementaryalpha factor givesseparate references with≤1/255staticrounding. OriginalMoonwater solebackdrop;FP2preserved;FP3 edgecleanup/normalization retainsreliablenativepigment. No newartgeneration. [Report](art-review/wisp-three-position-v1/REPORT.md). Finalreleaseapproval separate.
