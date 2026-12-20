@@ -73,9 +73,10 @@ func preview_room(placements: Dictionary, height: float = 300.0, friends: bool =
 		if familiar.id not in app.state.value.familiars: continue
 		var friend := MoonUI.image(familiar.art, Vector2.ZERO)
 		# Where they are sitting at home today, if they are.
-		friend.set_meta("room_position", app.seating.get(familiar.id, Vector2(float(familiar.sanctuary_position[0]), float(familiar.sanctuary_position[1]))))
+		var stands := MoonHousehold.standing(app.seating.get(familiar.id, Vector2(float(familiar.sanctuary_position[0]), float(familiar.sanctuary_position[1]))))
+		friend.set_meta("room_position", stands.get_center())
 		friend.set_meta("friend", true)
-		friend.set_meta("room_size", Vector2(118, 118))
+		friend.set_meta("room_size", stands.size)
 		friend.z_index = 3 + index
 		room.add_child(friend)
 		index += 1

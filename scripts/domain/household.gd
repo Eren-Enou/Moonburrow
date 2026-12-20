@@ -185,6 +185,15 @@ func take_nearest(id: String, spot: Vector2, own: Dictionary, free: Array, resul
 	result[id] = own[best]
 	free.erase(best)
 
+# How much of the room a friend takes up at a place: a little less at the back
+# and a little more at the front, with their feet where they were. All one
+# size, whoever sat in front looked the smallest.
+static func standing(spot: Vector2, scale: float = 1.0) -> Rect2:
+	var size := Vector2(118, 118) * scale
+	var feet := spot + Vector2(0, size.y * 0.5)
+	size *= clampf(remap(spot.y, 405.0, 532.0, 0.94, 1.10), 0.92, 1.12)
+	return Rect2(feet - Vector2(size.x * 0.5, size.y), size)
+
 # Where something they love is placed, or INF.
 func beloved_spot(id: String) -> Vector2:
 	var profile := companions.profile(id)

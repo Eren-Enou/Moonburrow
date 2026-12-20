@@ -80,6 +80,12 @@ func run() -> void:
 		app.show_page(pair[0])
 		var lit: Array = app.navigation_buttons.keys().filter(func(key: String) -> bool: return (app.navigation_buttons[key].get_theme_stylebox("normal") as StyleBoxFlat).border_color == MoonUI.GOLD)
 		check(lit == [pair[1]], "%s lights the %s tab: %s" % [pair[0], pair[1], lit])
+	# --- Collections show what they hold ---
+	app.show_page("Collections")
+	await settle()
+	var shown: Array = app.content.find_children("Treasure_*", "TextureRect", true, false)
+	check(not shown.is_empty() and shown.all(func(picture: TextureRect) -> bool: return (picture.material == null) == (str(picture.name).trim_prefix("Treasure_") in value.owned_decor)), "Treasures in colour are the ones owned: %d shown" % shown.size())
+	for shelf in app.content.find_children("Treasures_*", "HBoxContainer", true, false): check(shelf.get_combined_minimum_size().x <= shelf.get_parent().size.x + 0.5, "%s fits its card" % shelf.name)
 	# --- A friend's page leads to their tale ---
 	app.show_page("Home")
 	if app.tales.available("button_table"):

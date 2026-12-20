@@ -36,6 +36,7 @@ func fill(parent: Control, navigable: bool) -> void:
 		var box := MoonUI.card(parent)
 		box.get_parent().name = "Collection_" + group.id
 		box.add_child(MoonUI.label("%s  ·  %d of %d" % [group.name, count.x, count.y], 24, MoonUI.GOLD))
+		if navigable: treasures(box, group.id)
 		box.add_child(MoonUI.label(group.blurb, 17, Color("d8cce4")))
 		# Who and where it belongs to, in a line: a collection is a place to
 		# dress from, not a checklist.
@@ -78,6 +79,21 @@ func fill(parent: Control, navigable: bool) -> void:
 			var line := MoonUI.label(("✓ " if item.owned else "○ ") + KIND_NAMES[item.kind] + " · " + str(item.name) + ("" if item.owned else " — " + str(item.how)), 18, MoonUI.IVORY if item.owned else Color("bfb0cc"))
 			line.name = "Member_%s_%s" % [item.kind, item.id]
 			box.add_child(line)
+
+# The theme's treasures at a glance: what is yours in full, the rest as a
+# shape, as the Grimoire shows friends.
+func treasures(box: VBoxContainer, id: String) -> void:
+	var shelf := HBoxContainer.new()
+	shelf.name = "Treasures_" + id
+	shelf.mouse_filter = Control.MOUSE_FILTER_PASS
+	shelf.add_theme_constant_override("separation", 10)
+	for item in domain.members(id):
+		if item.kind != "treasure": continue
+		var picture := MoonUI.image(str(app.catalog.find_entry("decorations", item.id).art), Vector2(60, 60), not item.owned)
+		picture.name = "Treasure_" + str(item.id)
+		shelf.add_child(picture)
+	if shelf.get_child_count() > 0: box.add_child(shelf)
+	else: shelf.free()
 
 func unfold(id: String) -> void:
 	unfolded = id

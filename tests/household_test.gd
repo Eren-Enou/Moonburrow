@@ -111,6 +111,10 @@ func domain_checks() -> void:
 		if seats.nyx.distance_to(Vector2(270, 500)) < 70: close += 1
 	check(arrangements.size() >= 3, "They do not always sit the same way: %d ways" % arrangements.size())
 	check(close > 30, "Nyx is often on the midnight rug: %d of 60" % close)
+	var back := MoonHousehold.standing(Vector2(270, 405))
+	var front := MoonHousehold.standing(Vector2(270, 532))
+	check(back.size.y < 118.0 and front.size.y > 118.0 and is_equal_approx(back.end.y, 405.0 + 59.0) and is_equal_approx(front.end.y, 532.0 + 59.0), "Nearer is larger, with their feet where they were")
+	check(own.values().all(func(spot: Vector2) -> bool: return Rect2(0, 0, 540, 600).encloses(MoonHousehold.standing(spot + Vector2(5, 3))) and Rect2(0, 0, 540, 600).encloses(MoonHousehold.standing(spot - Vector2(5, 3)))), "and everyone within the room")
 	var hosted := household.seating(all, ["hex"])
 	check(hosted.hex == own.hex, "A guest the player placed stays where they were put")
 	check(household.seating(["button"]).size() == 1, "One friend has the room to themselves")

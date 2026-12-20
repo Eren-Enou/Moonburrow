@@ -627,8 +627,9 @@ func home() -> void:
 			rabbit.name = "CustomGuest_" + id
 			rabbit.pressed.connect(atelier_guest.bind(custom_id))
 		rabbit.mouse_filter = Control.MOUSE_FILTER_PASS
-		rabbit.set_meta("room_position", seats[id])
-		rabbit.set_meta("room_size", Vector2(118, 118) * float(familiar.get("sanctuary_scale", 1.0)))
+		var stands := MoonHousehold.standing(seats[id], float(familiar.get("sanctuary_scale", 1.0)))
+		rabbit.set_meta("room_position", stands.get_center())
+		rabbit.set_meta("room_size", stands.size)
 		# Whoever sits nearer the front is drawn in front.
 		rabbit.z_index = 3 + seats.values().filter(func(spot: Vector2) -> bool: return spot.y < seats[id].y).size()
 		rabbit.tooltip_text = familiar.name if custom_id.is_empty() else atelier_view.title(atelier.design(custom_id))

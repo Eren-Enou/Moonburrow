@@ -12,6 +12,8 @@ On `feat/wisp-morel-integration`, after `8c0e0d0`. In no build; desktop only, no
 - **Starting again starts everything again.** A tale half told a second time, and what was "ready", came along from the old sanctuary until the app was closed.
 - **A choice still being drawn shows a faint crescent,** in the Atelier and the sketchbook, instead of an empty square (Codex's audit).
 - **A new colour is a small sample with its name.** It was a bare band across the page that looked like a fault (Codex's review of all 76 tale pages).
+- **Collections show their treasures,** yours painted and the rest as shapes, like the Grimoire's friends. It was the only one of the three books without pictures.
+- **Friends at home have depth.** All were one size, so whoever sat in front looked the smallest and was lost against the rug (Codex's review). The front place is 10% larger and the back row 6% smaller, feet where they were, with a little more room beside the front one. No picture changed, and nothing of it is saved.
 - **Chimes are made ahead.** Each was worked out when first heard: 52 ms on the desktop for an arrival, several times that on a phone, just as the friend appears. A worker makes them all at launch; they sound the same. Whether this was the 452 ms pause is not known.
 - **For Cinder, when there is a story:** the quilt in both places, as a draft in tests.
 - **For Selene, when there is a story:** a saved Keeper can be drawn inside a painted frame ([contracts](tales/ENGINEERING_CONTRACTS.md)). Nothing in the game uses it.
