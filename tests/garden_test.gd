@@ -391,6 +391,23 @@ func framed(ratio: float, where: String) -> void:
 		check(canvas.size.x >= 300 and canvas.get_global_rect().position.x >= 0 and canvas.get_global_rect().end.x <= app.size.x, "%s is large and on the page: %s" % [where, canvas.get_global_rect()])
 	for node in app.overlay.find_children("*", "Button", true, false): check(node.size.y >= 56, "%s is large enough to tap: %s" % [node.name, node.size.y])
 
+# The way on is whole on the Moto G, which keeps 64 pixels for its camera,
+# before anything is scrolled.
+func in_reach(where: String) -> void:
+	var before := root.size
+	root.size = Vector2i(720, 1600)
+	MoonSafeArea.trial = Rect2i(0, 64, 720, 1536)
+	app.check_safe_area()
+	await settle(8)
+	var done := button("TaleArrangeDone_")
+	var page := app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+	check(app.safe.top > 0.0 and page.scroll_vertical == 0, "%s: the camera's space is kept" % where)
+	check(done.get_global_rect().end.y <= page.get_global_rect().end.y + 0.5, "%s, the way on is whole: %s in %s" % [where, done.get_global_rect(), page.get_global_rect()])
+	MoonSafeArea.trial = Rect2i()
+	root.size = before
+	app.check_safe_area()
+	await settle(8)
+
 func on_disk() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(SAVE + ".ui"))
 
@@ -432,6 +449,7 @@ func on_screen() -> void:
 	await press("TaleBeatNext_")
 	await framed(ratio, "The garden")
 	check(button("TaleArrangeDone_").text == "Set the habitat" and words().contains("You choose. I’ll hold the edge."), "The worktable")
+	await in_reach("On arriving, under the Moto G's camera")
 	await press("TaleSceneOption_foundation_lichen")
 	check(words().contains("Look at those little frills"), "A remark on the lichen")
 	await press("TaleSceneOption_shelter_bark")

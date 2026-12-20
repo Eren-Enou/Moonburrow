@@ -569,8 +569,9 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 		else: lines(box, [domain.format_line(id, prompt)] if practising else domain.say(id, MoonTales.as_lines(domain.stage(id).prompt)))
 	# A draft of something that grows starts small again, until it is previewed.
 	var phases: Array = scene_data.get("growth", []) if redesigning else []
-	# Every choice, and the way on, in reach below it on the phone.
-	var tall := minf(roomy(str(scene_data.id)), 260.0) if grows(str(scene_data.id)) else roomy(str(scene_data.id))
+	# Every choice, and the way on, in reach below it on the phone, under the
+	# space it keeps for its camera (seen on the Moto G, Playtest 53).
+	var tall := minf(roomy(str(scene_data.id)), 225.0) if grows(str(scene_data.id)) else roomy(str(scene_data.id))
 	box.add_child(picture(id, scene_data.id, tall, "", {}, str(phases[0].id) if not phases.is_empty() else ""))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
