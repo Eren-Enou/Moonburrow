@@ -1,5 +1,16 @@
 # Development log
 
+## December 20, 2026 — all four tales played with touches: a double tap is one tap
+
+On `feat/wisp-morel-integration`, `cfe4b4f`. In no build; desktop only, not on a phone.
+
+- **Found.** `tests/tale_walk_test.gd` plays Button, Hex, Velvet and Morel from offer to memory with real touch events, once tapped singly and once doubly. Doubly tapped, Button's tale lost a passage, answered a question the player never saw (an answer kept in the save), and finished the table after one choice. "Become the Keeper" ran on into "Decide later", so the first Keeper was never offered.
+- **Fixed once, for every dialog** (`MoonburrowApp.tail_of_a_tap`): a second tap in the same spot within 350 ms, or before the new page has been on the screen for 200 ms, counts only if the button it began with is still there. A button marked `toggles` (Hex's specimens) does not undo itself. Pages outside dialogs are untouched, so quick foraging is as quick.
+- **The way on.** `MoonMoreBelow` fades the bottom of a dialog that goes on, with an arrow: Hex's notebook page could end exactly at the edge with "Carry on" out of sight. Velvet's worktable now fits its last choice and "I think it's finished." Pages with "Carry on talking" had a second "Carry on" that left the tale; it now says "Not now".
+- **A save that fails during a tale** is said on the page itself (it used to be said behind it). `MoonSaveStore.unsaved`; the next step that can be saved saves everything.
+- **Next four tales:** [engineering contracts](tales/ENGINEERING_CONTRACTS.md). No code was needed or written for them.
+- Checked and left alone: the longest Keeper names, titles and notes fit every page that shows them.
+
 ## December 19, 2026 (later) — Morel's tale, The Garden That Dreamed
 
 On `feat/wisp-morel-integration`. The developer's MB-0002 package arrived (sha256 checked) and its narrative is authorized for development. **In the game now:** the whole tale, with 27 gardens, three outcomes, four phases, an optional name, the first garden as a memory, and the living one to visit and redesign. Walked through on the Moto G that night (Playtest 53), where the way on from arranging was partly cut off; fixed after it. Not played by a person, not final.

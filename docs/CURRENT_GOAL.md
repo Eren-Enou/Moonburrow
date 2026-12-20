@@ -33,6 +33,7 @@ The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest sect
 - [x] **C.** Dec 19: Morel's garden works from beginning to end on stand-in words, outside the game (`feat/wisp-morel-integration`, not merged).
 - [x] **C.** Dec 19: Morel's tale, from the authorized MB-0002 package, in content and tested on the desktop (same branch).
 - [x] **C.** Dec 19: Morel walked through on the Moto G in Playtest 53 (ANDROID_QA.md); one layout fault, fixed after it.
+- [x] **C.** Dec 20: Button, Hex, Velvet and Morel played through with touches on the desktop; double taps, hidden ways on and unseen save warnings fixed; engineering contracts for the last four tales. Suite passed on `cfe4b4f`. Playtest 54 waits for a yes.
 - [ ] **C.** Codex's technical art check, and the developer's reading.
 - [x] **E.** Dec 19: Wisp's Moonwater scene shown whole, as a technical draft (same branch).
 - [ ] **E.** Wisp's tale: waits for the approved narrative.
