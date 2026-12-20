@@ -85,6 +85,7 @@ func picture(appearance: Dictionary, view: String) -> Texture2D:
 	if blank == null or Vector2i(blank.get_size()) != size:
 		var empty := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
 		empty.fill(BACKDROP)
+		waiting_mark(empty)
 		blank = ImageTexture.create_from_image(empty)
 	# One choice of hair asks for every picture on the page again: a picture
 	# gets memory of its own only when there is something to put in it.
@@ -93,6 +94,17 @@ func picture(appearance: Dictionary, view: String) -> Texture2D:
 	waiting[key] = {"texture": texture, "appearance": appearance, "view": view, "size": size}
 	set_process(true)
 	return texture
+
+# A faint crescent: this one is on its way, not missing.
+static func waiting_mark(image: Image) -> void:
+	var middle := Vector2(image.get_size()) * 0.5
+	var radius := minf(middle.x, middle.y) * 0.22
+	var colour := BACKDROP.lerp(Color("bfb0cc"), 0.45)
+	for y in range(int(middle.y - radius) - 1, int(middle.y + radius) + 2):
+		for x in range(int(middle.x - radius) - 1, int(middle.x + radius) + 2):
+			var at := Vector2(x + 0.5, y + 0.5)
+			var within := clampf(radius - at.distance_to(middle) + 0.5, 0.0, 1.0) * clampf(at.distance_to(middle + Vector2(radius * 0.45, -radius * 0.2)) - radius * 0.85 + 0.5, 0.0, 1.0)
+			if within > 0.0: image.set_pixel(x, y, BACKDROP.lerp(colour, within))
 
 func density() -> float:
 	return clampf(get_viewport().get_screen_transform().get_scale().x, 1.0, 2.0) if is_inside_tree() else 1.0
