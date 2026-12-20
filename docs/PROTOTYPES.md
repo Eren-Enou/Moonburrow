@@ -77,7 +77,7 @@ A seat, a lamp, something within reach and a rug, all from the existing decorati
 - The workshop lends every decoration. A real version should decide whether it lends or uses only what the player owns.
 
 ### Nyx: a constellation of your own
-Twenty-two stars in each of three patches of sky. Tap one, then another, or draw from star to star without lifting (December 20). Any shape is a constellation, and it can be named.
+Twenty-two stars in each of three patches of sky, and five on a fourth: the approved painting with Codex's proposed stars. Tap one, then another, or draw from star to star without lifting (December 20). Any shape is a constellation, and it can be named.
 
 - **Works well:** the least explanation, the most personal result, and the name matters most here.
 - **Limits:** a constellation is stored as star numbers, so a patch of sky can never be changed once players have kept something in it.

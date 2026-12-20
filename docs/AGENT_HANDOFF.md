@@ -1,6 +1,18 @@
 # Agent handoff — Moonburrow
 
-## Playtest 54 is on the phone; all four tales walked with touches — December 20, 2026 (latest)
+## The whole game looked over; drafts for Selene, Cinder and Nyx — December 20, 2026, evening (latest)
+
+**Branch:** `feat/wisp-morel-integration`, after `8c0e0d0`. Every suite step passed on `8f3b6c5`; after it only the Nyx prototype and documents changed. **In no build, not on a phone.** The freeze is postponed and all eight tales are in scope (the developer, December 20).
+
+**Done:** DEVELOPMENT_LOG.md, "the whole game looked at as a player sees it". No save field, id or story changed.
+
+**Ready for a story, all outside the game:** Wisp's lantern (`tests/fixtures/wisp_moonwater_technical.json`), Cinder's quilt and Selene's framed Keeper (`tests/familiar_drafts_test.gd`), Nyx's stars (`python tools/workshop.py open`, Nyx, the fourth part of the sky). What each still needs: [tales/ENGINEERING_CONTRACTS.md](tales/ENGINEERING_CONTRACTS.md).
+
+**Needs the developer:** the choices in Codex's gallery (Moonburrow-Art, `docs/art-review/production-phase-iii/index.html`); a reading of Morel; a yes to the next playtest build; the merges.
+
+**For the next build, look on the phone at:** how the sounds start when a friend arrives (they are made ahead now), the first growth page turn (452 ms once in 54), friends' sizes at home, the arrow on main pages, Moonwater's glimmers.
+
+## Playtest 54 is on the phone; all four tales walked with touches — December 20, 2026
 
 **Branch:** `feat/wisp-morel-integration`. The full suite passed on `cfe4b4f`. **Playtest 54 is on the Moto G** and passed its walk (ANDROID_QA.md).
 

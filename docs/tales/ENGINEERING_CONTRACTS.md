@@ -61,10 +61,10 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 **Ready:** coming last is a matter of `requires` (story pages, other tales, friends). Stars placed at fixed points are an arranging scene; what they make together is an `effect` of the scene.
 
-- **Not in the game:** drawing a constellation with a finger. The hard part is solved in the workshop prototype (`prototypes/nyx_constellation.gd`, December 20): stars are joined by tapping or by drawing, the page does not scroll under a drawing finger, and there is no way to fail. A tale would need it as one new kind of part, with its own phone check. **That part will not be written on a guess**: choosing stars may be all the story needs.
+- **Not in the game:** drawing a constellation with a finger. The hard part is solved in the workshop prototype (`prototypes/nyx_constellation.gd`, December 20): stars are joined by tapping or by drawing, the page does not scroll under a drawing finger, and there is no way to fail. Its fourth sky is the approved NYX-02 with Codex's five proposed places and stars. A tale would need it as one new kind of part, with its own phone check. **That part will not be written on a guess**: choosing stars may be all the story needs.
 - **A caution for the story:** a requirement on every other tale makes Nyx the one thing a player may never see. The notes suggest the five story pages and no more.
 - **Astra:** the narrative; what comes before; whether the player chooses, places or traces; how many outcomes, and that none is the right one.
-- **Codex:** star pieces and lines for each outcome on the landscape Starfall (NYX-02), with their points; none exists yet. Any line must be its own piece, so that it can appear.
+- **Codex:** star pieces and lines for each outcome on the landscape Starfall (NYX-02), with their points. A lit and an unlit star and five places are proposed (December 20); which stars, and how many outcomes, waits for the story. The game draws the lines.
 
 ## Order
 

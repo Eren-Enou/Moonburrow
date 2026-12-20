@@ -5,13 +5,19 @@ extends "res://prototypes/prototype.gd"
 # Any shape is a constellation, because somebody drew it. Exploratory; the
 # words are placeholders.
 
-# Three patches of sky. Kept constellations point at stars by number, so a
+# Four patches of sky. Kept constellations point at stars by number, so a
 # patch, once anything is kept, must never be reordered.
 const SKIES := [
 	[Vector2(147, 329), Vector2(304, 92), Vector2(215, 335), Vector2(336, 32), Vector2(454, 266), Vector2(145, 124), Vector2(393, 266), Vector2(302, 307), Vector2(269, 229), Vector2(225, 33), Vector2(47, 180), Vector2(425, 41), Vector2(447, 163), Vector2(44, 95), Vector2(180, 241), Vector2(369, 382), Vector2(109, 383), Vector2(89, 58), Vector2(236, 103), Vector2(146, 44), Vector2(234, 175), Vector2(338, 160)],
 	[Vector2(105, 379), Vector2(47, 199), Vector2(186, 210), Vector2(218, 261), Vector2(292, 223), Vector2(355, 330), Vector2(441, 285), Vector2(350, 147), Vector2(158, 292), Vector2(199, 31), Vector2(373, 206), Vector2(37, 327), Vector2(189, 116), Vector2(79, 39), Vector2(317, 376), Vector2(402, 93), Vector2(437, 163), Vector2(248, 358), Vector2(250, 112), Vector2(123, 187), Vector2(92, 241), Vector2(105, 128)],
 	[Vector2(28, 270), Vector2(452, 344), Vector2(287, 248), Vector2(312, 139), Vector2(408, 291), Vector2(173, 304), Vector2(200, 142), Vector2(60, 327), Vector2(172, 87), Vector2(440, 151), Vector2(49, 43), Vector2(246, 321), Vector2(272, 87), Vector2(113, 283), Vector2(365, 36), Vector2(113, 148), Vector2(438, 91), Vector2(447, 29), Vector2(51, 164), Vector2(342, 295), Vector2(191, 26), Vector2(276, 187)],
+	# Over the approved painting, at the five places Codex proposed for it
+	# (docs/art-review/nyx-presentation-study in Moonburrow-Art). A study.
+	[Vector2(121, 130), Vector2(230, 122), Vector2(336, 133), Vector2(303, 228), Vector2(145, 225)],
 ]
+const PAINTED := 3
+const STUDY := "res://prototypes/nyx_study/%s.png"
+const PAINTING := Rect2(0, 60, 480, 300.2)
 const MOST := 40
 const NEAR := 34.0
 const SAYINGS := ["“Yes,” says Nyx.", "“I know that one,” says Nyx. Nobody has drawn it before.", "Nyx looks at it for a long time.", "“It was waiting,” says Nyx."]
@@ -115,6 +121,7 @@ func undo() -> void:
 # --- The picture -----------------------------------------------------------
 
 func paint(canvas: Control, t: float) -> void:
+	if int(state.sky) == PAINTED: return paint_study(canvas)
 	canvas.night(Color("0f0d20"), Color("241c3c"), 40 + int(state.sky), 70, t)
 	canvas.glow(Vector2(120 + int(state.sky) * 120, 250), 260, Color(Color("6d5a9c"), 0.20))
 	var field: Array = SKIES[int(state.sky)]
@@ -132,3 +139,23 @@ func paint(canvas: Control, t: float) -> void:
 		canvas.star(field[index], 9.0 if lit else 6.0, Color("fff5da") if lit else Color("d5cbe6"))
 	if from >= 0 and finger != NOWHERE: canvas.draw_line(field[from], finger, Color(Color("f0e2b8"), 0.45), 2, true)
 	if from >= 0: canvas.draw_arc(field[from], 17, 0, TAU, 30, Color("d6ba85"), 2, true)
+
+# The same, with the painting and the two painted stars.
+func paint_study(canvas: Control) -> void:
+	canvas.draw_texture_rect(art(STUDY % "sky"), PAINTING, false)
+	var field: Array = SKIES[PAINTED]
+	for index in state.lines.size():
+		var a: Vector2 = field[int(state.lines[index][0])]
+		var b: Vector2 = field[int(state.lines[index][1])]
+		var along := (b - a).normalized() * 7.0
+		a += along
+		b -= along
+		if index == state.lines.size() - 1 and not canvas.still: b = a.lerp(b, clampf(canvas.since() * 2.6, 0.0, 1.0))
+		canvas.draw_line(a, b, Color(Color("f0e2b8"), 0.10), 4, true)
+		canvas.draw_line(a, b, Color(Color("f0e2b8"), 0.60), 0.9, true)
+	if from >= 0 and finger != NOWHERE: canvas.draw_line(field[from], finger, Color(Color("f0e2b8"), 0.40), 0.9, true)
+	var used := stars_of(state)
+	for index in field.size():
+		var star: Texture2D = art(STUDY % ("star_lit" if index in used or index == from else "star_unlit"))
+		var size := star.get_size() * PAINTING.size.x / 1586.0
+		canvas.draw_texture_rect(star, Rect2(field[index] - size * 0.5, size), false)

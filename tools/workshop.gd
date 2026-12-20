@@ -22,6 +22,7 @@ const SHOTS := [
 	["selene", "rose", {"sky": "rose", "phase": "full", "frame": "silver", "pieces": [{"kind": "branch", "x": 400, "y": 120}, {"kind": "cloud", "x": 300, "y": 310}]}],
 	["cinder", "candlelit", {"seat": "moss_cushion", "lamp": "cozy_lantern", "rug": "patchwork_rug", "beside": "spellbook_stack", "light": "candlelit"}],
 	["cinder", "violet", {"seat": "cloud_pillow", "lamp": "star_lantern", "rug": "midnight_rug", "beside": "mushroom_terrarium", "light": "violet_hour"}],
+	["nyx", "painted", {"sky": 3, "lines": [[0, 1], [1, 2]]}],
 	["nyx", "constellation", {"sky": 0, "lines": [[5, 18], [18, 1], [1, 21], [21, 8], [8, 20], [20, 18]]}],
 ]
 
