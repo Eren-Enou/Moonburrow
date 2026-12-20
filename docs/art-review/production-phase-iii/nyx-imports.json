@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "settings": {
+    "compress/mode": "0",
+    "mipmaps/generate": "false",
+    "process/fix_alpha_border": "false",
+    "process/premult_alpha": "false",
+    "process/size_limit": "0"
+  },
+  "checks": [
+    {
+      "path": "art-source/nyx-cup-study-v1/paths.png",
+      "RGBA_exact": true,
+      "sha256": "07a1b967a3a5d3aceba5ca2ca8f1a17e6b922d4ead9bae47e9edf06f9daab163"
+    },
+    {
+      "path": "art-source/nyx-cup-study-v1/stars.png",
+      "RGBA_exact": true,
+      "sha256": "884381dbf0efea3d1a21a6ab12bf9d8d60da200aa8ea79dac3dec23dbfcff68a"
+    },
+    {
+      "path": "art-source/nyx-cup-study-v1/local-glow.png",
+      "RGBA_exact": true,
+      "sha256": "e34bef63089821a94661b257b59189caa7717b8c16b435ae07447af4a5a7393c"
+    }
+  ],
+  "scope": "Three cropped technical layers, isolated Godot readback; not approved runtime artwork or Android proof."
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "file": "overlap-leaf-moss-stones-4x.png",
+    "source": "leaf-moss.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-moss-flowers-4x.png",
+    "source": "leaf-moss.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-moss-amethyst-4x.png",
+    "source": "leaf-moss.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-soil-stones-4x.png",
+    "source": "leaf-soil.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-soil-flowers-4x.png",
+    "source": "leaf-soil.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-soil-amethyst-4x.png",
+    "source": "leaf-soil.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-lichen-stones-4x.png",
+    "source": "leaf-lichen.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-lichen-flowers-4x.png",
+    "source": "leaf-lichen.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-leaf-lichen-amethyst-4x.png",
+    "source": "leaf-lichen.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-moss-stones-4x.png",
+    "source": "bark-moss.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-moss-flowers-4x.png",
+    "source": "bark-moss.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-moss-amethyst-4x.png",
+    "source": "bark-moss.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-soil-stones-4x.png",
+    "source": "bark-soil.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-soil-flowers-4x.png",
+    "source": "bark-soil.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-soil-amethyst-4x.png",
+    "source": "bark-soil.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-lichen-stones-4x.png",
+    "source": "bark-lichen.png",
+    "column": 3,
+    "row": 0,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-lichen-flowers-4x.png",
+    "source": "bark-lichen.png",
+    "column": 3,
+    "row": 1,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "overlap-bark-lichen-amethyst-4x.png",
+    "source": "bark-lichen.png",
+    "column": 3,
+    "row": 2,
+    "tile_crop": [
+      130,
+      100,
+      530,
+      315
+    ],
+    "scale": 4
+  },
+  {
+    "file": "edge-leaf-6x.png",
+    "source": "leaf-moss.png",
+    "column": 0,
+    "row": 0,
+    "tile_crop": [
+      150,
+      125,
+      280,
+      210
+    ],
+    "scale": 6
+  },
+  {
+    "file": "edge-bark-6x.png",
+    "source": "bark-moss.png",
+    "column": 0,
+    "row": 0,
+    "tile_crop": [
+      145,
+      135,
+      285,
+      225
+    ],
+    "scale": 6
+  },
+  {
+    "file": "edge-stones-6x.png",
+    "source": "open-moss.png",
+    "column": 0,
+    "row": 0,
+    "tile_crop": [
+      375,
+      180,
+      485,
+      255
+    ],
+    "scale": 6
+  },
+  {
+    "file": "edge-flowers-6x.png",
+    "source": "open-moss.png",
+    "column": 0,
+    "row": 1,
+    "tile_crop": [
+      355,
+      185,
+      465,
+      265
+    ],
+    "scale": 6
+  },
+  {
+    "file": "edge-amethyst-6x.png",
+    "source": "open-moss.png",
+    "column": 0,
+    "row": 2,
+    "tile_crop": [
+      365,
+      185,
+      485,
+      270
+    ],
+    "scale": 6
+  },
+  {
+    "file": "edge-lichen-6x.png",
+    "source": "open-lichen.png",
+    "column": 0,
+    "row": 0,
+    "tile_crop": [
+      240,
+      205,
+      410,
+      290
+    ],
+    "scale": 6
+  }
+]

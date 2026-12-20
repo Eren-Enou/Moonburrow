@@ -1,0 +1,126 @@
+{
+  "source_commit": "81cd9aa; painted trial catalogue, distinct from live pilot-v1",
+  "severity_scale": {
+    "P0": "Broken/missing presentation",
+    "P1": "Significant visual inconsistency",
+    "P2": "Noticeable polish",
+    "P3": "Optional refinement"
+  },
+  "findings": [
+    {
+      "id": "MB2-STARTUP",
+      "severity": "P0",
+      "where": "captured uncommitted content/tales.json / morel_dream_habitat",
+      "finding": "Five scene-validation errors abort app startup; empty-option metadata and effect IDs are incomplete.",
+      "remedy": "Claude completes the explicit empty-option convention and unique effect IDs, then validates the actual content. No new painting/sentinel required.",
+      "evidence": "morel-selectors.json",
+      "approval": "Engineering repair; preserve canonical ZIP and resource mapping.",
+      "resolved_at": "7f8593e34f3bb442b4e2aa101ceba265269f6d54",
+      "status": "resolved; historical provisional snapshot only"
+    },
+    {
+      "id": "celestial_drape",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/celestial_drape_color.svg",
+        "assets/keepers/pilot-v1/celestial_drape_ink.svg",
+        "assets/keepers/pilot-v1/celestial_drape_details.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/59.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "back_prism",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/back_prism.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/103.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "mosswild_collar",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/mosswild_collar_color.svg",
+        "assets/keepers/pilot-v1/mosswild_collar_ink.svg",
+        "assets/keepers/pilot-v1/mosswild_collar_details.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/60.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "back_moss",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/back_moss.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/104.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "ears_elf",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/ears_elf_color.svg",
+        "assets/keepers/pilot-v1/ears_elf_ink.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/58.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "mouth_fangs",
+      "severity": "P1",
+      "where": [
+        "assets/keepers/pilot-v1/mouth_fangs_color.svg",
+        "assets/keepers/pilot-v1/mouth_fangs.svg",
+        "assets/keepers/pilot-v1/mouth_fangs_detail.svg"
+      ],
+      "finding": "Older flat SVG art remains in the otherwise painted trial catalogue; material/finish inconsistency, not a missing runtime file.",
+      "remedy": "Deliver the individual painted source brief; preserve ID and complete catalogue compatibility.",
+      "evidence": "keeper/portraits/49.png",
+      "approval": "Astra source production, Eren artistic review."
+    },
+    {
+      "id": "BLUSH-LOCAL",
+      "severity": "P2",
+      "where": "assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png",
+      "finding": "Current painted catalogue still references the old cosmetic with documented third patch. Existing correction is not consumed.",
+      "remedy": "Reuse assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png in the future complete candidate; do not repaint cheeks.1252 RGBA pixels differ only inside(398,617)-(430,667), including419 pixels above alpha4 and faint tail; both main cheek patches remain exact.",
+      "evidence": "keeper/correction-proposal.json",
+      "approval": "Review/integrate the existing localized derivative, no catalogue switch here."
+    },
+    {
+      "id": "THUMB-COLD",
+      "severity": "P2",
+      "where": "scripts/ui/keeper_thumbs.gd",
+      "finding": "The cold queue intentionally starts blank. Early editor capture has blank options; all fill after queue completion. This is not missing artwork.",
+      "remedy": "Optional visible loading cue; preserve one-at-a-time renderer and memory bounds. Do not generate duplicate fixed thumbnails.",
+      "evidence": "application/painted/thumbnail-observation.json",
+      "approval": "Engineering polish, no source redraw."
+    },
+    {
+      "id": "HAIR-FITS",
+      "severity": "P3",
+      "where": [
+        "rear_curls fit [-54.34,-16.4,624.64,691.2]",
+        "front_parted fit [-30.72,-85,573.44,800], order99.5"
+      ],
+      "finding": "Current fit corrections already cover hairlines in the audited Larger/head matrix. Slight curl stretch is an existing technical accommodation.",
+      "remedy": "Retain current files/fits; optional future source refinement only with creative justification. Side-lock-only roots without rear hair remain a previously documented compatibility caveat, not newly proved here.",
+      "evidence": "keeper/hair-board.png",
+      "approval": "No automatic redesign or new hair request."
+    }
+  ],
+  "scope": "113 synthetic probes plus actual committed UI captures; no personal save or Android acceptance. No new verified eye/brow/lip-registration failure warrants redesigning approved faces."
+}

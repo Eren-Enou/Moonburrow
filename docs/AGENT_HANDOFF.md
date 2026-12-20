@@ -1,5 +1,9 @@
 # Agent handoff — Moonburrow
 
+## Current technical art handoff — December 20
+
+Worktree `C:/Users/Aaron/CoderViber2/Moonburrow-Art`, branch `art/technical-production-phase-iii`. [Current report](art-review/phase-iv-2026-12-20/REPORT.md) and [offline review gallery](art-review/production-phase-iii/index.html) supersede the older provisional Morel P0 below. Studio MSG-0008, MSG-0022, MSG-0025–0035 are complete or accepted; MSG-0051 requests four post-fix captures from Claude. Latest inspected engineering `feat/wisp-morel-integration@f797765` is read-only. Morel startup blocker was closed at `7f8593e`; 108 garden selector states and seven stage bindings match, with no scene errors. Nine sheets/17 pages/Playtest 54 and three Wisp positions were independently inspected. New Morel moss, Wisp light, Velvet folds, Cinder, Selene, Nyx and Keeper studies are review-only. Engineering retains application/device ownership; Eren/Astra retain creative approvals. Do not infer Android acceptance from CPU studies or supplied screenshots. Check `tools/agent_session.py status` before any art edit; only the Codex art writer lease may be used/released here.
+
 ## Phase III current coordination — official MB-0002 delivery
 
 Resume `art/technical-production-phase-iii`, from `0dba17c`. The official ZIP is now verified at `C:/Users/Aaron/CoderViber2/Moonburrow-Studio/zips/MB-0002-Morel-Production-Handoff.zip`, SHA256 `c5be46efd02c909dbcddfc7315d9bc8cd494c4ec81a040bd14c850ed78e3cd07`. Studio/zips is Eren's canonical shared Astra delivery directory; Claude owns intake/extraction/objective registration. Codex read the ZIP in place, verified its12 member checksums and created no competing package copy or Studio state.

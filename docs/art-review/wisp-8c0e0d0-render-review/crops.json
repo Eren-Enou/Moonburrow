@@ -1,0 +1,86 @@
+[
+  {
+    "position": "left",
+    "kind": "lantern-edge",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-left.png",
+    "source_sha256": "63e0030c80e17cd8ebf3a989f17d0300eadf7cf27e94e71953de4d35f24dc553",
+    "crop": [
+      116,
+      310,
+      192,
+      406
+    ],
+    "scale": 6,
+    "file": "left-lantern-edge-6x.png"
+  },
+  {
+    "position": "left",
+    "kind": "reflection-glow",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-left.png",
+    "source_sha256": "63e0030c80e17cd8ebf3a989f17d0300eadf7cf27e94e71953de4d35f24dc553",
+    "crop": [
+      106,
+      376,
+      202,
+      492
+    ],
+    "scale": 6,
+    "file": "left-reflection-glow-6x.png"
+  },
+  {
+    "position": "centre",
+    "kind": "lantern-edge",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-centre.png",
+    "source_sha256": "c9008c2caafa8c52d6f5126c4a6dc6bcc1a20b3caf6059487d3d856bae5e2983",
+    "crop": [
+      271,
+      310,
+      347,
+      406
+    ],
+    "scale": 6,
+    "file": "centre-lantern-edge-6x.png"
+  },
+  {
+    "position": "centre",
+    "kind": "reflection-glow",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-centre.png",
+    "source_sha256": "c9008c2caafa8c52d6f5126c4a6dc6bcc1a20b3caf6059487d3d856bae5e2983",
+    "crop": [
+      261,
+      376,
+      357,
+      492
+    ],
+    "scale": 6,
+    "file": "centre-reflection-glow-6x.png"
+  },
+  {
+    "position": "right",
+    "kind": "lantern-edge",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-right.png",
+    "source_sha256": "fd524ff883c0d989539c6640472e7cd1c6d6b7de856112e7511fceeda9f085ee",
+    "crop": [
+      424,
+      310,
+      500,
+      406
+    ],
+    "scale": 6,
+    "file": "right-lantern-edge-6x.png"
+  },
+  {
+    "position": "right",
+    "kind": "reflection-glow",
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\wisp-8c0e0d0\\moonwater-right.png",
+    "source_sha256": "fd524ff883c0d989539c6640472e7cd1c6d6b7de856112e7511fceeda9f085ee",
+    "crop": [
+      414,
+      376,
+      510,
+      492
+    ],
+    "scale": 6,
+    "file": "right-reflection-glow-6x.png"
+  }
+]

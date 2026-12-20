@@ -1,0 +1,482 @@
+{
+  "source": {
+    "moonwater": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+    "lantern": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+    "reflection": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+    "glow": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d"
+  },
+  "canvas": [
+    1188,
+    1320
+  ],
+  "review_only": true,
+  "runtime_allowlist": [],
+  "candidates": [
+    {
+      "candidate": "A-current",
+      "approval": "review only",
+      "pieces": [
+        {
+          "id": "lantern",
+          "path": "docs/art-review/wisp-light-candidates/A-current/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "size": [
+            79,
+            155
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "reflection",
+          "path": "docs/art-review/wisp-light-candidates/A-current/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "size": [
+            134,
+            142
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "glow",
+          "path": "docs/art-review/wisp-light-candidates/A-current/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "size": [
+            134,
+            52
+          ],
+          "straight_alpha": true
+        }
+      ],
+      "positions": {
+        "left": {
+          "reflection": [
+            218,
+            725
+          ],
+          "glow": [
+            218,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            246,
+            579
+          ]
+        },
+        "centre": {
+          "reflection": [
+            503,
+            725
+          ],
+          "glow": [
+            503,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            531,
+            579
+          ]
+        },
+        "right": {
+          "reflection": [
+            788,
+            725
+          ],
+          "glow": [
+            788,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            816,
+            579
+          ]
+        }
+      },
+      "draw_order": [
+        "moonwater",
+        "reflection",
+        "glow",
+        "lantern"
+      ]
+    },
+    {
+      "candidate": "B-warm-window",
+      "approval": "review only",
+      "pieces": [
+        {
+          "id": "lantern",
+          "path": "docs/art-review/wisp-light-candidates/B-warm-window/lantern.png",
+          "sha256": "b717fa50d89309478934dc1aa923cfa5a39959fb749430ec9736df76597c5998",
+          "size": [
+            79,
+            155
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "reflection",
+          "path": "docs/art-review/wisp-light-candidates/B-warm-window/reflection.png",
+          "sha256": "cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f",
+          "size": [
+            134,
+            142
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "glow",
+          "path": "docs/art-review/wisp-light-candidates/B-warm-window/glow.png",
+          "sha256": "5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d",
+          "size": [
+            134,
+            52
+          ],
+          "straight_alpha": true
+        }
+      ],
+      "positions": {
+        "left": {
+          "reflection": [
+            218,
+            725
+          ],
+          "glow": [
+            218,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            246,
+            579
+          ]
+        },
+        "centre": {
+          "reflection": [
+            503,
+            725
+          ],
+          "glow": [
+            503,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            531,
+            579
+          ]
+        },
+        "right": {
+          "reflection": [
+            788,
+            725
+          ],
+          "glow": [
+            788,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            816,
+            579
+          ]
+        }
+      },
+      "draw_order": [
+        "moonwater",
+        "reflection",
+        "glow",
+        "lantern"
+      ]
+    },
+    {
+      "candidate": "C-water-light",
+      "approval": "review only",
+      "pieces": [
+        {
+          "id": "lantern",
+          "path": "docs/art-review/wisp-light-candidates/C-water-light/lantern.png",
+          "sha256": "b671e9722899d623f5be433a6a7c64e80bd22e670356e53c5af417dd6c686fa0",
+          "size": [
+            79,
+            155
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "reflection",
+          "path": "docs/art-review/wisp-light-candidates/C-water-light/reflection.png",
+          "sha256": "e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc",
+          "size": [
+            134,
+            142
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "glow",
+          "path": "docs/art-review/wisp-light-candidates/C-water-light/glow.png",
+          "sha256": "a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225",
+          "size": [
+            134,
+            52
+          ],
+          "straight_alpha": true
+        }
+      ],
+      "positions": {
+        "left": {
+          "reflection": [
+            218,
+            725
+          ],
+          "glow": [
+            218,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            246,
+            579
+          ]
+        },
+        "centre": {
+          "reflection": [
+            503,
+            725
+          ],
+          "glow": [
+            503,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            531,
+            579
+          ]
+        },
+        "right": {
+          "reflection": [
+            788,
+            725
+          ],
+          "glow": [
+            788,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            816,
+            579
+          ]
+        }
+      },
+      "draw_order": [
+        "moonwater",
+        "reflection",
+        "glow",
+        "lantern"
+      ]
+    },
+    {
+      "candidate": "D-combined",
+      "approval": "review only",
+      "pieces": [
+        {
+          "id": "lantern",
+          "path": "docs/art-review/wisp-light-candidates/D-combined/lantern.png",
+          "sha256": "b717fa50d89309478934dc1aa923cfa5a39959fb749430ec9736df76597c5998",
+          "size": [
+            79,
+            155
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "reflection",
+          "path": "docs/art-review/wisp-light-candidates/D-combined/reflection.png",
+          "sha256": "e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc",
+          "size": [
+            134,
+            142
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "glow",
+          "path": "docs/art-review/wisp-light-candidates/D-combined/glow.png",
+          "sha256": "a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225",
+          "size": [
+            134,
+            52
+          ],
+          "straight_alpha": true
+        }
+      ],
+      "positions": {
+        "left": {
+          "reflection": [
+            218,
+            725
+          ],
+          "glow": [
+            218,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            246,
+            579
+          ]
+        },
+        "centre": {
+          "reflection": [
+            503,
+            725
+          ],
+          "glow": [
+            503,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            531,
+            579
+          ]
+        },
+        "right": {
+          "reflection": [
+            788,
+            725
+          ],
+          "glow": [
+            788,
+            707
+          ],
+          "air-halo": null,
+          "lantern": [
+            816,
+            579
+          ]
+        }
+      },
+      "draw_order": [
+        "moonwater",
+        "reflection",
+        "glow",
+        "lantern"
+      ]
+    },
+    {
+      "candidate": "E-visible-halo",
+      "approval": "review only",
+      "pieces": [
+        {
+          "id": "lantern",
+          "path": "docs/art-review/wisp-light-candidates/E-visible-halo/lantern.png",
+          "sha256": "57aa18abe41cf6d1f90715f7758fe05a39af0edd8a46cc584bda024ea8e7193e",
+          "size": [
+            79,
+            155
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "reflection",
+          "path": "docs/art-review/wisp-light-candidates/E-visible-halo/reflection.png",
+          "sha256": "e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc",
+          "size": [
+            134,
+            142
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "glow",
+          "path": "docs/art-review/wisp-light-candidates/E-visible-halo/glow.png",
+          "sha256": "a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225",
+          "size": [
+            134,
+            52
+          ],
+          "straight_alpha": true
+        },
+        {
+          "id": "air-halo",
+          "path": "docs/art-review/wisp-light-candidates/E-visible-halo/air-halo.png",
+          "sha256": "2878168dee5ead71577fc8bbbbaad04ce1253082d70f37f2aa2a1863df183af9",
+          "size": [
+            160,
+            220
+          ],
+          "straight_alpha": true
+        }
+      ],
+      "positions": {
+        "left": {
+          "reflection": [
+            218,
+            725
+          ],
+          "glow": [
+            218,
+            707
+          ],
+          "air-halo": [
+            206,
+            546
+          ],
+          "lantern": [
+            246,
+            579
+          ]
+        },
+        "centre": {
+          "reflection": [
+            503,
+            725
+          ],
+          "glow": [
+            503,
+            707
+          ],
+          "air-halo": [
+            491,
+            546
+          ],
+          "lantern": [
+            531,
+            579
+          ]
+        },
+        "right": {
+          "reflection": [
+            788,
+            725
+          ],
+          "glow": [
+            788,
+            707
+          ],
+          "air-halo": [
+            776,
+            546
+          ],
+          "lantern": [
+            816,
+            579
+          ]
+        }
+      },
+      "draw_order": [
+        "moonwater",
+        "reflection",
+        "glow",
+        "air-halo",
+        "lantern"
+      ]
+    }
+  ],
+  "method": "B adds local soft warm glass light to approved lantern; C adjusts reflection/glow alpha in place; D combines. Cropped pieces keep approved sizes, anchors and draw order."
+}

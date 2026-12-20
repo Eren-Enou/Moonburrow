@@ -1,0 +1,102 @@
+{
+  "canvas": [
+    1280,
+    801
+  ],
+  "review_only": true,
+  "runtime_allowlist": [],
+  "approved_sources": [
+    {
+      "path": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+      "sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0"
+    },
+    {
+      "path": "assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png",
+      "sha256": "4ff5669dd3d826c52880560e0c4f389f6efe19e59ed2889250adbb503b8af6fc"
+    }
+  ],
+  "sleeping_study": {
+    "piece": "docs/art-review/cinder-nook-study/sleeping-study-piece.png",
+    "sha256": "1101520b3dfea9e97d8a1278a8b984f1693e57f9de0a98dc9aeefd686b777b17",
+    "size": [
+      365,
+      221
+    ],
+    "at": [
+      690,
+      295
+    ],
+    "draw_order": 20,
+    "straight_alpha": true,
+    "source_crop": [
+      26,
+      332,
+      486,
+      610
+    ],
+    "scope": "technical proof only; contact/occlusion and costume context require creative review"
+  },
+  "placements": [
+    {
+      "id": "hearth",
+      "background": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+      "background_sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+      "quilt": "art-source/cinder-registration-v1/quilt.png",
+      "quilt_sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f",
+      "quilt_size": [
+        293,
+        220
+      ],
+      "quilt_at": [
+        289,
+        325
+      ],
+      "quilt_order": 20,
+      "shadow": "contact-shadow-hearth.png",
+      "shadow_sha256": "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49",
+      "shadow_size": [
+        277,
+        182
+      ],
+      "shadow_at": [
+        297,
+        349
+      ],
+      "shadow_order": 10,
+      "composite": "quilt-hearth-native.png",
+      "composite_sha256": "b39037b19a79909d31a4a6fe3b1baa521181d16776b74abcd87ed0c0075f7b44",
+      "straight_alpha": true
+    },
+    {
+      "id": "shade",
+      "background": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+      "background_sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+      "quilt": "art-source/cinder-registration-v1/quilt.png",
+      "quilt_sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f",
+      "quilt_size": [
+        293,
+        220
+      ],
+      "quilt_at": [
+        784,
+        325
+      ],
+      "quilt_order": 20,
+      "shadow": "contact-shadow-shade.png",
+      "shadow_sha256": "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49",
+      "shadow_size": [
+        277,
+        182
+      ],
+      "shadow_at": [
+        792,
+        349
+      ],
+      "shadow_order": 10,
+      "composite": "quilt-shade-native.png",
+      "composite_sha256": "7e81551374eda99b4c0d07ba46722f217ffd0d22a25ad7334551909c542b4300",
+      "straight_alpha": true
+    }
+  ],
+  "shadow_note": "Two position-specific files are byte-identical copies of the approved shared shadow; distinct filenames permit independent scene registration without repainting."
+}

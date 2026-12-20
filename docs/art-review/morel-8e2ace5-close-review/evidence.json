@@ -1,0 +1,472 @@
+{
+  "source": "Studio handoff morel-8e2ace5 and Playtest54; screenshots are read-only",
+  "garden_crop_records": [
+    {
+      "file": "moss-dormant-contact-4x.png",
+      "source": "open-moss.png",
+      "source_sha256": "dcd2d3ad89f0e4e45b0b11b056e2d18a6595250a5000ae81c3151fa18fa2a1c1",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        285,
+        193,
+        360,
+        265
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "moss-emerge-contact-4x.png",
+      "source": "open-moss.png",
+      "source_sha256": "dcd2d3ad89f0e4e45b0b11b056e2d18a6595250a5000ae81c3151fa18fa2a1c1",
+      "tile": [
+        1,
+        0
+      ],
+      "source_crop": [
+        285,
+        185,
+        365,
+        270
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "moss-develop-contact-4x.png",
+      "source": "open-moss.png",
+      "source_sha256": "dcd2d3ad89f0e4e45b0b11b056e2d18a6595250a5000ae81c3151fa18fa2a1c1",
+      "tile": [
+        2,
+        0
+      ],
+      "source_crop": [
+        270,
+        175,
+        390,
+        280
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "moss-wildsong-contact-4x.png",
+      "source": "leaf-moss.png",
+      "source_sha256": "2b82b902bb3bf0b61a1aa955c4b3d554cc3f9f6103003f52ccacac1ab1768fd0",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        260,
+        155,
+        415,
+        300
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "moss-crystalroot-contact-4x.png",
+      "source": "bark-moss.png",
+      "source_sha256": "b5581fd022db73b4a87333fe0fd83db43cd938f9aa5e54316fc4e48a5fa5ba49",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "moss-moonbloom-contact-4x.png",
+      "source": "open-moss.png",
+      "source_sha256": "dcd2d3ad89f0e4e45b0b11b056e2d18a6595250a5000ae81c3151fa18fa2a1c1",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-dormant-contact-4x.png",
+      "source": "open-soil.png",
+      "source_sha256": "e0cc587bb35809fca182d1cd6bae6e803cc3507a558533c4819a28cf344a27c6",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        285,
+        193,
+        360,
+        265
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-emerge-contact-4x.png",
+      "source": "open-soil.png",
+      "source_sha256": "e0cc587bb35809fca182d1cd6bae6e803cc3507a558533c4819a28cf344a27c6",
+      "tile": [
+        1,
+        0
+      ],
+      "source_crop": [
+        285,
+        185,
+        365,
+        270
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-develop-contact-4x.png",
+      "source": "open-soil.png",
+      "source_sha256": "e0cc587bb35809fca182d1cd6bae6e803cc3507a558533c4819a28cf344a27c6",
+      "tile": [
+        2,
+        0
+      ],
+      "source_crop": [
+        270,
+        175,
+        390,
+        280
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-wildsong-contact-4x.png",
+      "source": "leaf-soil.png",
+      "source_sha256": "158b35c51628bafc4e3b9555894feca640fcff3e8ec41f46e304cc7100e0d50d",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        260,
+        155,
+        415,
+        300
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-crystalroot-contact-4x.png",
+      "source": "bark-soil.png",
+      "source_sha256": "38b8f1cb1dd389e056e59ca428fd53f90b534968ef71fd90d221ce09b03d8d2e",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "soil-moonbloom-contact-4x.png",
+      "source": "open-soil.png",
+      "source_sha256": "e0cc587bb35809fca182d1cd6bae6e803cc3507a558533c4819a28cf344a27c6",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-dormant-contact-4x.png",
+      "source": "open-lichen.png",
+      "source_sha256": "971f2b8fe6f1eeb4a90f90719111d02194a577af3804921ed4d05e3eea29d3c2",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        285,
+        193,
+        360,
+        265
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-emerge-contact-4x.png",
+      "source": "open-lichen.png",
+      "source_sha256": "971f2b8fe6f1eeb4a90f90719111d02194a577af3804921ed4d05e3eea29d3c2",
+      "tile": [
+        1,
+        0
+      ],
+      "source_crop": [
+        285,
+        185,
+        365,
+        270
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-develop-contact-4x.png",
+      "source": "open-lichen.png",
+      "source_sha256": "971f2b8fe6f1eeb4a90f90719111d02194a577af3804921ed4d05e3eea29d3c2",
+      "tile": [
+        2,
+        0
+      ],
+      "source_crop": [
+        270,
+        175,
+        390,
+        280
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-wildsong-contact-4x.png",
+      "source": "leaf-lichen.png",
+      "source_sha256": "8942aa5f5d833ef5eca51812ecf6ddd991f7705936b2f4694ce911c86c1e1fc1",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        260,
+        155,
+        415,
+        300
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-crystalroot-contact-4x.png",
+      "source": "bark-lichen.png",
+      "source_sha256": "bd50a33736a9653d1f22cd1668a8c8a54301fcd3631809992c4441184042f800",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    },
+    {
+      "file": "lichen-moonbloom-contact-4x.png",
+      "source": "open-lichen.png",
+      "source_sha256": "971f2b8fe6f1eeb4a90f90719111d02194a577af3804921ed4d05e3eea29d3c2",
+      "tile": [
+        3,
+        0
+      ],
+      "source_crop": [
+        255,
+        145,
+        420,
+        305
+      ],
+      "scale": 4,
+      "finding": "Visual inspection required; crop preserves source pixels with nearest-neighbour enlargement."
+    }
+  ],
+  "edge_crop_records": [
+    {
+      "file": "edge-leaf-2x.png",
+      "render_sheet": "leaf-moss.png",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        90,
+        70,
+        550,
+        330
+      ],
+      "scale": 2
+    },
+    {
+      "file": "edge-bark-2x.png",
+      "render_sheet": "leaf-moss.png",
+      "tile": [
+        1,
+        0
+      ],
+      "source_crop": [
+        70,
+        70,
+        570,
+        330
+      ],
+      "scale": 2
+    },
+    {
+      "file": "edge-stones-2x.png",
+      "render_sheet": "leaf-moss.png",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        70,
+        70,
+        570,
+        330
+      ],
+      "scale": 2
+    },
+    {
+      "file": "edge-flowers-2x.png",
+      "render_sheet": "leaf-moss.png",
+      "tile": [
+        0,
+        1
+      ],
+      "source_crop": [
+        70,
+        70,
+        570,
+        330
+      ],
+      "scale": 2
+    },
+    {
+      "file": "edge-amethyst-2x.png",
+      "render_sheet": "leaf-moss.png",
+      "tile": [
+        0,
+        2
+      ],
+      "source_crop": [
+        70,
+        70,
+        570,
+        330
+      ],
+      "scale": 2
+    },
+    {
+      "file": "edge-lichen-2x.png",
+      "render_sheet": "open-lichen.png",
+      "tile": [
+        0,
+        0
+      ],
+      "source_crop": [
+        70,
+        70,
+        570,
+        330
+      ],
+      "scale": 2
+    }
+  ],
+  "phone_comparisons": [
+    {
+      "capture": "handoffs/claude/playtest54/e1.png",
+      "capture_sha256": "455eb5ad1558cf226fdcd856c2f40876b0543be991e6fd84afd7aa9a73f7db59",
+      "compared_page": "morel_garden_12.png",
+      "page_sha256": "9c723267358994182c33fd5c4735951ad1fbccec06c7acb74bb9aeaa94a84fc8",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/f1.png",
+      "capture_sha256": "a93222cf8cac4da60e3d6af0d5b82b65025f5e9c1242dce1f708e1e9e8df3cdb",
+      "compared_page": "morel_garden_04.png",
+      "page_sha256": "23fb7dc1ddc9ea9dec14e5482818e1850208fd0af40820dc5ec78dd7ce57af6c",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/g1.png",
+      "capture_sha256": "e9010cbe59d5e20110b406f9c0dbaf2ddfca003d11d9ff3fb93cd92907c11b46",
+      "compared_page": "morel_garden_06.png",
+      "page_sha256": "5269b1f560ccd67529d96921cd26a4c2a24b2292e1595ef6fb30cf52cd250dc5",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/m1.png",
+      "capture_sha256": "fd950cac594934492d63f5933560d4ee8057ae66f09ffbb253317f266ebd8bd1",
+      "compared_page": "morel_garden_11.png",
+      "page_sha256": "59026c1c9f26ccc0393feb843a427431c82810a7cad542163b5e1f284548f308",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/n3.png",
+      "capture_sha256": "53483ef7c13e49a91e45163303cc7eb294ab9df86f8e3d39e10f81991314cb06",
+      "compared_page": "morel_garden_14.png",
+      "page_sha256": "ce014e552a04334984c2c1e7998f70a17d7ced7ecfc745e9371f8572b7db65ba",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/o1.png",
+      "capture_sha256": "6b632497b83e5bdc6ba55470c96a673093ddf461042ca4fa2f390b5f32db811a",
+      "compared_page": "morel_garden_16.png",
+      "page_sha256": "a2a86c27eecdabb5d7e785e7f76265844e20c84dbc46afc4410505a64c91e984",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/r1.png",
+      "capture_sha256": "06dbc80d77f115d55ce62ac2bb17b5805a19dd1e9cd240692739dd90aad81725",
+      "compared_page": "morel_garden_17_memory.png",
+      "page_sha256": "86ad7ebebae657d606149a1ebecb527a015e96cf20ba8a21055f62717af4001a",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/v5.png",
+      "capture_sha256": "3653be01652865ad10a4db4796e19fe34a5c5efe333549fafa85a846e9ffb53f",
+      "compared_page": "morel_garden_04.png",
+      "page_sha256": "23fb7dc1ddc9ea9dec14e5482818e1850208fd0af40820dc5ec78dd7ce57af6c",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    },
+    {
+      "capture": "handoffs/claude/playtest54/w1.png",
+      "capture_sha256": "edaa6d459c22429f3fc690d5c759067a2288f6aa7ed827b31e041ead02ca6253",
+      "compared_page": "morel_garden_05.png",
+      "page_sha256": "f00b128a07287a237c89a1a23aad286749b14fea1bb2141d34961efed97eaa11",
+      "comparison": "Visual side-by-side; route may show different selected state from the static page fixture."
+    }
+  ],
+  "observations": {
+    "coverage": "18 contact crops (six growth/outcome types x three foundations); six material-edge crops; nine actual Moto G captures compared with story page captures.",
+    "limitations": "Contact crops are enlarged pixels from 640x400 rendered sheets; sheets do not expose separate alpha edges. Phone comparisons are visual, not pixel-difference because interaction state differs. Playtest53 is superseded by Playtest54."
+  }
+}

@@ -15,7 +15,7 @@
     },
     {
       "path": "content/tales.json",
-      "sha256": "2d09d0cedcc893622599c08b14e58a80b3e747365b4887efcf50d8cc575de5ed",
+      "sha256": "3e6f6b89ce1632c4a94be48aa18ad9d8bc2c8d204b771f4b3d80d654ca205b65",
       "state": "uncommitted; provisional read-only snapshot"
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "path": "scripts/domain/tales.gd",
-      "sha256": "ceec222293931421e9a3dc301d8f746d892ae230d3f3120aaffb47dbfee108fb",
+      "sha256": "edb013195d0fb9daf42bd8343dd465e836129bb1e7a7681586b532da4b45f4f1",
       "state": "uncommitted; provisional read-only snapshot"
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "path": "scripts/ui/tales_view.gd",
-      "sha256": "a5de1803d13a8aabca36a333f315247d3b7befa53dd5c24f007f6d4c76eba424",
+      "sha256": "506dc3387706651858bfea364609d6636e783e4b903f05c1a9c4b5d78a9a2d0b",
       "state": "uncommitted; provisional read-only snapshot"
     },
     {

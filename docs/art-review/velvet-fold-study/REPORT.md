@@ -1,0 +1,15 @@
+# Velvet ivory fold test · MSG-0032
+
+**Decision: do not promote this study.** The later material-separated ivory v3 is a substantial improvement over the historical mint/rose-stained runtime texture, but its cloth has less depth than sage and dusty rose. I tested only the open technical idea: deepen shadow folds from the approved source luminance **inside the existing traced fabric masks**. The earlier failed broad hue selection was not repeated. At actual 320px mask width the before/after difference is negligible, while the enlarged bridge becomes modestly darker. It does not solve the artistic complaint about fold depth.
+
+| Mask | Current ivory / shadow-only study / unchanged sage / unchanged dusty rose, each 320px | Native 640px quartet | Enlarged bridge |
+| --- | --- | --- | --- |
+| Moth | [display](moth-display-320-each.png) | [native](moth-ivory-before-after-sage-rose.png) | [4×](moth-bridge-4x.png) |
+| Rose | [display](rose-display-320-each.png) | [native](rose-ivory-before-after-sage-rose.png) | [4×](rose-bridge-4x.png) |
+| Crescent | [display](crescent-display-320-each.png) | [native](crescent-ivory-before-after-sage-rose.png) | [4×](crescent-bridge-4x.png) |
+
+I opened all three display quartets and enlarged bridge crops. The comparison also shows that sage and dusty rose source files were merely read and remain byte-identical; their SHA-256 values are in [manifest.json](manifest.json). The three 640×320 candidates retain **exact prior alpha** and exact bytes outside the projected study region. The underlying approved source and all current runtime files are untouched. Source/fabric-mask/candidate hashes and reproducible formula are in the manifest; a second run reproduced the manifest byte-identically. No Godot or Android acceptance is claimed.
+
+The weak display result is evidence that simply amplifying darker source brush values is inadequate. Any stronger or hand-placed fold shadow would interpret the intended ivory cloth lighting. **Astra request:** using the approved `assets/art-prepared/hex-velvet-v1/VELVET-06A.png`, `06B.png`, `06C.png` and the already traced `art-source/velvet-material-v3/masks/{A,B,C}-fabric.png`, provide a separate **8-bit grayscale ivory fold/value map for each mask at the unprojected 640×320 source registration**. White = existing ivory highlight; darker values = artist-intended cloth folds and cool shadow. Keep metallic rims, eye holes, botanical infill and embroidery outside the fold map; do not redesign the silhouettes. Indicate whether the map is multiplicative over the current warm ivory `(0.96,0.93,0.85)` or supply a matching painted cream/ivory fabric layer. Eren should approve the resulting three full-mask proofs beside sage and dusty rose before runtime selection. These are material instructions, not replacement character illustrations.
+
+The existing v3 mask boundaries themselves still need Eren's separate artistic review, especially moth/rose botanical mixed pixels. Current runtime ivory remains unchanged. The fold study has an empty runtime allowlist.

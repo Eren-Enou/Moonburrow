@@ -52,6 +52,21 @@
       "sha256": "969668a68f2c1904f47afc438cbff647999aa8b0b0bd9067ce1eae3af8ba6e59"
     }
   ],
+  "claude_extracted_copy": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\astra\\inbox\\MB-0002-Morel-Production-Handoff",
+  "claude_copy_verified_members": [
+    "00-Studio-Intake.md",
+    "01-Creative-Specification.md",
+    "02-Codex-Technical-Art.md",
+    "03-Claude-Engineering.md",
+    "04-Familiar-Narrative-Conventions.md",
+    "Morel-Garden-Review.html",
+    "content/morel.draft.json",
+    "content/presentation.json",
+    "content/registration.json",
+    "qa/27-arrangements.csv",
+    "qa/Acceptance.md",
+    "qa/verify_candidate.py"
+  ],
   "package_extracted_by_codex": false,
   "intake_owner": "Claude; no Studio state or approval changes",
   "source_convention": "Moonburrow-Studio/zips is the shared Astra delivery directory authorized by Eren",
@@ -74,7 +89,7 @@
     },
     {
       "id": "empty",
-      "status": "accepted empty visual state; sentinel omission allowed"
+      "status": "Omitted sentinel; conditional acceptance requires correct explicit empty-state metadata. See actual startup-validation findings."
     },
     {
       "id": "soil",

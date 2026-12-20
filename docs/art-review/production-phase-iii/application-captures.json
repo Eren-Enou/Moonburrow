@@ -1,0 +1,250 @@
+{
+  "source_commit": "81cd9aa",
+  "working_copy_rendered": false,
+  "reason": "Uncommitted intake fails startup validation; see engineering handoff. Visual fixture uses committed presentation without altering engineering.",
+  "renderer": "actual native Godot UI through existing hidden-desktop helper; Windows desktop, not Android",
+  "custom_user_data": "Moonburrow-Technical-Art-PhaseIII-Visual",
+  "fixtures": "synthetic complete-v1 state and synthetic Keeper; no personal save access",
+  "images": [
+    {
+      "file": "application/live/activity-button.png",
+      "sha256": "4db3939875856cdec20e8370361d2a6dfaf9c07a663e17d1ed1d2c43e8acc1b5",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/activity-hex.png",
+      "sha256": "3862007e77750a12fe9d7e7cabda80beb5f8df44c896cbde911d4a5d4e5109b3",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/activity-velvet.png",
+      "sha256": "6bfa8e4c4018b17591717e4290b4c05cf82b8ee008322cb71a3ad7c0cd198c85",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/atelier.png",
+      "sha256": "1f338665421be0c3c165ecb6a325ca0b741eb859b16a94a68dcff9ea56222617",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/discovery-button.png",
+      "sha256": "edc94f661e41b1e3124f7e2838e27867fa21f26aeb2467621cd29b91070d03d4",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/exploration-starfall.png",
+      "sha256": "fd59b4deaa9f90463338389f85b7f7eb86a5e11ce3328b4c1c072c31f5116e5d",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/grimoire.png",
+      "sha256": "ff98567ccfdc09bd2f33025e5d2cd37f55897cef367faa82845abd27f069070a",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/home.png",
+      "sha256": "7e9df764bc38dcafeae44c4320875f1664908401a037b4a1a9320485f4911dd5",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/intro.png",
+      "sha256": "fa3a8e2ee0b92fd5347577829bdbb7cedcdab48636a413c87a2226739739860e",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/journal.png",
+      "sha256": "2f992c7bc3ffd2bb4831971dddcec122cbec01b7ddbd0bbad0e63097edba5d49",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/keeper-card.png",
+      "sha256": "235b55331f6476fa7b474fa6f26d99d24c6cf8f28468aafc547a0558d2596969",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/keeper-editor-early.png",
+      "sha256": "d8f2bb3209ba5bb7a21e3d64fb8c2805ee778b633f98cc2d90e679164f6865ed",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/keeper-editor.png",
+      "sha256": "a9787975582f76688f2c32a830eb408e2b71161dfdaa5df131d8e1fb8fc0b20d",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/profile-morel.png",
+      "sha256": "36a2f55315a8ff44f00ff8142890d6436b88b2635bd9799e16fd3288d5301751",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/live/wander.png",
+      "sha256": "123226d746459e5985208010a4f6c87a7c8b1e444db37d88ae13f9bddbf85e58",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/activity-button.png",
+      "sha256": "4db3939875856cdec20e8370361d2a6dfaf9c07a663e17d1ed1d2c43e8acc1b5",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/activity-hex.png",
+      "sha256": "3862007e77750a12fe9d7e7cabda80beb5f8df44c896cbde911d4a5d4e5109b3",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/activity-velvet.png",
+      "sha256": "6bfa8e4c4018b17591717e4290b4c05cf82b8ee008322cb71a3ad7c0cd198c85",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/atelier.png",
+      "sha256": "1f338665421be0c3c165ecb6a325ca0b741eb859b16a94a68dcff9ea56222617",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/discovery-button.png",
+      "sha256": "edc94f661e41b1e3124f7e2838e27867fa21f26aeb2467621cd29b91070d03d4",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/exploration-starfall.png",
+      "sha256": "fd59b4deaa9f90463338389f85b7f7eb86a5e11ce3328b4c1c072c31f5116e5d",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/grimoire.png",
+      "sha256": "ff98567ccfdc09bd2f33025e5d2cd37f55897cef367faa82845abd27f069070a",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/home.png",
+      "sha256": "eb84205edd4aeff13ebd8399e0db53eff7c0a9b61081dba170e016947e6dc8bf",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/intro.png",
+      "sha256": "fa3a8e2ee0b92fd5347577829bdbb7cedcdab48636a413c87a2226739739860e",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/journal.png",
+      "sha256": "2f992c7bc3ffd2bb4831971dddcec122cbec01b7ddbd0bbad0e63097edba5d49",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/keeper-card.png",
+      "sha256": "7b02389977b84f21b9eea4b8ad472b04ac9dbb100c1df9e2698954f1b553e930",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/keeper-editor-early.png",
+      "sha256": "3832f204d4efdb4c2c50c6ae3b329539b00a7e36d915ab112678e7c5e1c7894c",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/keeper-editor.png",
+      "sha256": "fb20d833c2721ede18371793538199ec1f98ed230d47c9035445bc48ed04ba39",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/profile-morel.png",
+      "sha256": "36a2f55315a8ff44f00ff8142890d6436b88b2635bd9799e16fd3288d5301751",
+      "frame": [
+        720,
+        1600
+      ]
+    },
+    {
+      "file": "application/painted/wander.png",
+      "sha256": "123226d746459e5985208010a4f6c87a7c8b1e444db37d88ae13f9bddbf85e58",
+      "frame": [
+        720,
+        1600
+      ]
+    }
+  ]
+}

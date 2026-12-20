@@ -1,0 +1,86 @@
+{
+  "status": "exploratory; Eren approval pending",
+  "canvas": [
+    1586,
+    992
+  ],
+  "opening_xywh": [
+    900,
+    133,
+    465,
+    607
+  ],
+  "arch_mask": {
+    "path": "docs\\art-review\\selene-gallery-review\\components\\arch-914.png",
+    "sha256": "ed3655ee323de13b939d71a39c727030fe3da2f8f4d6d1696058bd93c1090a43",
+    "size": [
+      1586,
+      992
+    ]
+  },
+  "frame_rim": {
+    "path": "right-frame-rim.png",
+    "size": [
+      505,
+      665
+    ],
+    "sha256": "d3e0ceaeaaa3de17804e26979ced939851f6933c2d93e16f40dddef682bf7104",
+    "top_left": [
+      880,
+      100
+    ],
+    "alpha": "straight"
+  },
+  "rotation_degrees": 0,
+  "perspective": "frontal painted arches; curved upper rim",
+  "draw_order": [
+    "approved fixed gallery",
+    "saved Keeper portrait clipped to opening rectangle",
+    "right-frame-rim"
+  ],
+  "glass_light": "none; approved gallery supplies painted light and shadow",
+  "approved_source": {
+    "path": ".tools\\central-art-repository\\approved\\selene\\SELENE-04_v1.png",
+    "sha256": "69dac90c9b243360ee9baa7daeabb0d18b6996c580e1a3ab0d121a9661cd881a"
+  },
+  "synthetic_portrait": {
+    "path": "docs\\art-review\\selene-gallery-review\\portraits\\natural.png",
+    "sha256": "8b06d0beb5a4f14dd07ff1ec32483fe3ce0e735c4b2030a660cf3743d5bdc690"
+  },
+  "proofs": [
+    {
+      "path": "empty-native.png",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "6bda0ba62daa6bf9afdc94b8a28083b6ac282c63e4c28916b795940fdcc464dc"
+    },
+    {
+      "path": "snapshot-native.png",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "4426da24651ff55a39d98385f60961c5363418b5cf4bf874f10e4071b6bd1b18"
+    },
+    {
+      "path": "empty-480.png",
+      "size": [
+        480,
+        300
+      ],
+      "sha256": "c03f92dcd54478bc4274d9995128cd4c92be31c52ee5ef5319fc55afdc992bfd"
+    },
+    {
+      "path": "snapshot-480.png",
+      "size": [
+        480,
+        300
+      ],
+      "sha256": "a5708f87649745a54098df63466bfaecb41d42a52be6e702e1c7ca8e3cbda0d3"
+    }
+  ],
+  "outside_opening_pixels_exact": true,
+  "runtime_allowlist": []
+}

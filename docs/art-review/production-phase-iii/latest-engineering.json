@@ -1,0 +1,14 @@
+{
+  "head": "7f8593e34f3bb442b4e2aa101ceba265269f6d54",
+  "branch": "feat/wisp-morel-integration",
+  "source_worktree": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-worktrees\\wisp-morel",
+  "scene_errors": [],
+  "exact_selectors": 108,
+  "total_selectors": 108,
+  "exact_stage_bindings": 7,
+  "memory_current_cancel_in_memory_checks": true,
+  "resources": {
+    "seated_pose_sha256": "03b8b4aac459d55c4ae03560b4716d7666c86c36601b16f94e07d426edf6246c"
+  },
+  "earlier_snapshot": "snapshot.json and morel-selectors.json retain provisional evidence; superseded for current startup status."
+}

@@ -1,0 +1,21 @@
+{
+  "runtime_allowlist": [],
+  "source_reference": "res://assets/keepers/pilot-v3/facial-options-v1/makeup_blush/makeup_blush_100_b3g.png",
+  "old_sha256": "3751e816779f0ff2653c34ad98bb11786287ccc7f3c5b2780098d822d322f58f",
+  "existing_corrected_resource": "assets/art-prepared/atelier-corrections-v1/blush_soft_b3h.png",
+  "corrected_sha256": "860d5e9d3c9d974d8b5bcfb5f0458d50421eb899611831e6e4e07b747e39e80f",
+  "same_frame": [
+    1024,
+    1280
+  ],
+  "changed_RGBA_pixels": 1252,
+  "changed_bbox": [
+    398,
+    617,
+    427,
+    667
+  ],
+  "outside_documented_rectangle_exact": true,
+  "prior_evidence": "docs/art-review/cohesion-2026-12-13/blush-correction-check.json; 419 pixels above alpha4 plus faint tail intentionally removed",
+  "scope": "Existing localized correction reused for review/future complete candidate. No catalogue activation or repainting."
+}

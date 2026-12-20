@@ -1,0 +1,15 @@
+# Morel Soft moss alternatives — MSG-0026
+
+Review only. [Comparison at 640×400](ground-comparison-640.png): columns A current bare tray, B reused rim moss, C wider reused rim moss, Woodland soil, Silvery lichen; first row dormant, second mature Moonbloom. The [manifest](manifest.json) pins approved tray SHA-256, both transparent derivative hashes, frame sizes and order-10 top-left positions on the 1280×801 canvas. Growth/shadows were drawn afterward from the current scene's exact `growth` and `effects` placements. I opened the full comparison and [B](dormant-B-rim-moss-detail-4x.png)/[C](dormant-C-rim-moss-wide-detail-4x.png) 4× dormant and mature details before making the assessment.
+
+**B** adds a small painted moss island under the curl. Growth and mature Moonbloom remain grounded; the approved growth shadow is still visible near the stem. The moss is easy to distinguish from bare soil, but the reused crop includes a faint horizontal brown streak and its left-weighted cushion does not sit perfectly under the curl. This is a compositing study, not an integration-ready correction.
+
+**C** makes the green cover clearer at phone width but pulls a pale horizontal tray-rim highlight into the bed. The highlight looks like a stray wood edge under the growth. Reject C as a production candidate. Its growth shadow remains legible, but the source-context artifact breaks the painting.
+
+**Recommendation:** retain A while Astra/Eren decide whether a visibly distinct moss foundation is desired. If yes, request one **new painted moss ground** on the existing 1280×801 tray perspective, delivered as a cropped straight-alpha piece at order 10 beneath all six growth/shadow states, with a central cushion around source x≈610–680, y≈450–520 and no wood-rim pixels. Preserve tray lighting, contact softness and all existing category IDs. B and C demonstrate that copying rim moss does not meet the quality bar; neither enters the runtime allowlist. This is a creative-source dependency, not a fault in the approved bare-state implementation.
+
+## D follow-up: moss-only collage
+
+Claude requested one further extraction after rejecting B/C. [A/D/soil/lichen comparison](D-comparison-640.png) shows dormant and mature at 640×400. The [dormant](dormant-D-detail-4x.png) and [mature](mature-D-detail-4x.png) 4× details were opened. [D manifest](D-manifest.json) records the 360×128 straight-alpha piece at `(459,427)`, order 10, source tray hash, output hash and four moss-patch sources. The green/lightness mask successfully removes the brown soil and wood streaks, but it also removes so much subdued olive moss that D is almost indistinguishable from A at phone width. The curl and grown stem stay grounded by their existing shadows; D adds no useful visual identity.
+
+**D is rejected for review promotion.** The viable choices are the approved A or a new painted moss ground from Astra after Eren decides that “Soft moss” must look materially distinct. Further threshold extraction from the same rim would trade faintness for the rejected soil/wood artifacts, so this technical source is exhausted.

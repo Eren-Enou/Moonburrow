@@ -21,6 +21,7 @@ def main():
  with log.open('w',encoding='utf-8')as f:r=subprocess.run([str(engine()),'--headless','--audio-driver','Dummy','--path',str(APP),'--script','res://morel-art-check.gd','--',str(STAGE/'morel-jobs.json'),str(OUT/'morel-selectors.json'),str(folder)],stdout=f,stderr=subprocess.STDOUT,timeout=120)
  text=log.read_text(encoding='utf-8',errors='replace');assert r.returncode==0 and 'SCRIPT ERROR'not in text and 'ERROR:'not in text,text[-4000:]
  for path in folder.glob('G*.png'):
+  if not __import__('re').fullmatch(r'G\d{2}-(dormant|emerge|develop|mature)',path.stem):continue
   im=Image.open(path);save(folder/(path.stem+'-363.png'),im.resize((363,round(im.height*363/im.width)),Image.Resampling.LANCZOS))
  print(text.strip()[-500:])
 

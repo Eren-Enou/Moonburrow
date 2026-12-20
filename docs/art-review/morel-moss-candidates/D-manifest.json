@@ -1,0 +1,20 @@
+{
+  "status": "review only",
+  "runtime_allowlist": [],
+  "source_tray_sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+  "piece": {
+    "path": "docs/art-review/morel-moss-candidates/D-moss-only.png",
+    "sha256": "a49ea67ba4bce4f25b72cc58105465b78d46dc5db7fefad93cb59153e77c63f4",
+    "size": [
+      360,
+      128
+    ],
+    "at": [
+      459,
+      427
+    ],
+    "order": 10,
+    "straight_alpha": true
+  },
+  "method": "Four tray-rim moss patches; green/lightness mask and 2.5px feather; mirrored patches retain painted pixels."
+}

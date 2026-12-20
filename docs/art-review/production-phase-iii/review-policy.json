@@ -1,0 +1,22 @@
+{
+  "runtime_allowlist": [],
+  "synthetic_examples": [
+    "Cinder conversation layout",
+    "Selene snapshot and empty-route layout",
+    "Keeper probes and synthetic UI fixtures"
+  ],
+  "source_reuse": "Velvet source/legacy/candidate/sage/all72 and Cinder native/mobile proofs remain at production-2026-12-19 and familiar-phase-ii. No duplication or new approval implied.",
+  "individual_comparison_paths": [
+    "docs/art-review/production-phase-iii/decisions/cinder-left-363.png",
+    "docs/art-review/production-phase-iii/decisions/cinder-left-conversation.png",
+    "docs/art-review/production-phase-iii/decisions/cinder-right-363.png",
+    "docs/art-review/production-phase-iii/decisions/cinder-right-conversation.png",
+    "docs/art-review/production-phase-iii/decisions/selene-empty-363.png",
+    "docs/art-review/production-phase-iii/decisions/selene-empty-conversation.png",
+    "docs/art-review/production-phase-iii/decisions/selene-snapshot-363.png",
+    "docs/art-review/production-phase-iii/decisions/selene-snapshot-conversation.png",
+    "docs/art-review/production-phase-iii/decisions/velvet-crescent-metal.png",
+    "docs/art-review/production-phase-iii/decisions/velvet-moth-metal.png",
+    "docs/art-review/production-phase-iii/decisions/velvet-rose-metal.png"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "status": "exploratory shadow-only fabric study, Eren approval pending",
+  "method": "existing spatial fabric mask; low-frequency source-luminance fold difference; shadow-only factor 1-3.0*clip(blur18-blur5,0,.16)*fabric; no broad hue selection",
+  "canvas": [
+    640,
+    320
+  ],
+  "runtime_allowlist": [],
+  "records": [
+    {
+      "mask": "moth",
+      "original_source_sha256": "a9f66d006eedafe5b8b32da4391fcb5f09c02d32aa994a5c3314439c6c7808f4",
+      "prior_candidate_sha256": "274f6a36d25e620c65867b627bb9a6e499c9d0e4c6418603825b0dd01863d8b5",
+      "fabric_mask_sha256": "86d3f770cc559c6ee7f967712ae532596ec299b00bb0d816d1baf53c1ce126b7",
+      "native": {
+        "path": "moth-folds-native.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "06cf51d58334a55af58afe51c97fc70921e4f01287400302a95206fd4c09d7dc"
+      },
+      "projected": {
+        "path": "moth-folds-projected.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "afb92dae43963423db1108ad37a2eefca7e4b581613a849b7cd3e2a400dd4fc7"
+      },
+      "proofs": [
+        {
+          "path": "moth-ivory-before-after-sage-rose.png",
+          "size": [
+            2560,
+            320
+          ],
+          "sha256": "f73e30b7d8e2ee80c485d1b3ff5a9f5beb705d875c0cc5522c9ebedbd2873974"
+        },
+        {
+          "path": "moth-display-320-each.png",
+          "size": [
+            1280,
+            160
+          ],
+          "sha256": "aaedf6344b1a00def7623072695a0db7e64dad3b1ca38001ec73c8436aae8f20"
+        },
+        {
+          "path": "moth-bridge-4x.png",
+          "size": [
+            640,
+            460
+          ],
+          "sha256": "a2e07f891fea110f2494956ee2bda4bfc42bba8a6f750d0901e5e26ea475cdfc"
+        }
+      ],
+      "alpha_exact": true,
+      "unchanged_outside_projected_study_region": true,
+      "other_dyes": {
+        "sage": "cc5d6cf056e8eb634d0adadafa5c70e156fe662581d39f3a270693fea6ef2520",
+        "dusty_rose": "957c71b6157daf221e18eeac76ffab64e3d492897bfb2f32800b2657102c2db8"
+      }
+    },
+    {
+      "mask": "rose",
+      "original_source_sha256": "4bed32de4e2c66d93bb8d070a0fdbb7456fe0fd5348825a9f45c3ff73f94def8",
+      "prior_candidate_sha256": "2466ad53414057aa36345e81be5c22e25f4076c8d609a3672337cd251d724ee5",
+      "fabric_mask_sha256": "52567e8b5ac0fba8210e670d451efe1661900b406b79c14f64f70f1053e33d0a",
+      "native": {
+        "path": "rose-folds-native.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "c95293fce63d6254c06393efdb36f4589d38cfd91fb2a064c39caa96c6e12841"
+      },
+      "projected": {
+        "path": "rose-folds-projected.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "dc522cd82333fb8ac592f8f902853ece5a7dd4afa0a98a2ce37b3893a9a21268"
+      },
+      "proofs": [
+        {
+          "path": "rose-ivory-before-after-sage-rose.png",
+          "size": [
+            2560,
+            320
+          ],
+          "sha256": "6c8fd3432094522fe74076ba8764294d97aa393f9623862bfd852f17c8dd88ba"
+        },
+        {
+          "path": "rose-display-320-each.png",
+          "size": [
+            1280,
+            160
+          ],
+          "sha256": "d975f53fe5cc2c5da0f6b4e69e7a568f49ebf0549bcc04eb166f3e7a85c6fec1"
+        },
+        {
+          "path": "rose-bridge-4x.png",
+          "size": [
+            640,
+            460
+          ],
+          "sha256": "f1039cefbe60ded169906b79e782c8ecc0ae9e89131f056ab35b017963793c1a"
+        }
+      ],
+      "alpha_exact": true,
+      "unchanged_outside_projected_study_region": true,
+      "other_dyes": {
+        "sage": "a7e018a143e20c21a4b2482d04bdc361fc2384674c2144e0c3942ad9782f3931",
+        "dusty_rose": "855cd67a14259bcece740fd713b42d48c950d2c677d5ebdc1a64d4e50cc7bfe2"
+      }
+    },
+    {
+      "mask": "crescent",
+      "original_source_sha256": "5d122d2c9f3c9c821f70ff2d09f0b26837ef87692d5dda86e6ddb9750ab39652",
+      "prior_candidate_sha256": "591ef1e241f348a513a6e8c1774c561efe37690495e4c62f4aced8b293726053",
+      "fabric_mask_sha256": "8f954e85e502080e4e2a2c879e3c817dd2beaaba8d90d5b020f7c07407a9eb5e",
+      "native": {
+        "path": "crescent-folds-native.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "737adcc29fb8b9c0c7fc0ed5bef63fbdb3e8511d0de4dfb2b23c42c52d12ee08"
+      },
+      "projected": {
+        "path": "crescent-folds-projected.png",
+        "size": [
+          640,
+          320
+        ],
+        "sha256": "6e28d27c15402a8e4b0e5aff331912965262657455ab6495903de5faf2e8d8f5"
+      },
+      "proofs": [
+        {
+          "path": "crescent-ivory-before-after-sage-rose.png",
+          "size": [
+            2560,
+            320
+          ],
+          "sha256": "e9c4e85346c824305b84bdaf1c6e1f13efa7e5a19b2b03f3ec3f1f5299aa3898"
+        },
+        {
+          "path": "crescent-display-320-each.png",
+          "size": [
+            1280,
+            160
+          ],
+          "sha256": "578fa3a86fc740b519378db654b590a8093e638945aa3b0c90146b05a70ff68a"
+        },
+        {
+          "path": "crescent-bridge-4x.png",
+          "size": [
+            640,
+            480
+          ],
+          "sha256": "3fa7bbc93923f48542cd2c4d8b8fa833f8dae7fec6f5edab69210abf1a94d51b"
+        }
+      ],
+      "alpha_exact": true,
+      "unchanged_outside_projected_study_region": true,
+      "other_dyes": {
+        "sage": "cb0a551c2ff8193b5bd961eb1b1bc306e031484036e31cb5ebeec3a3935cad8f",
+        "dusty_rose": "538fa5c2e1aef4ecef32c128dfdcae5d6fc40bafd4c6206ca01d3bb44e5284da"
+      }
+    }
+  ]
+}

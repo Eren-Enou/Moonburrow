@@ -1,0 +1,50 @@
+{
+  "source_tray_sha256": "27dafd9a33f822d9b0a4a9ff76e0507f9ab1aff7915460a175d51f8b6904ea03",
+  "canvas": [
+    1280,
+    801
+  ],
+  "runtime_allowlist": [],
+  "candidate_pieces": [
+    {
+      "id": "B-rim-moss",
+      "path": "docs/art-review/morel-moss-candidates/B-rim-moss.png",
+      "sha256": "7cc91c96c50f8fee556bae95782a4a8aeba5f85677f45a12cbbceccad82d87c3",
+      "size": [
+        188,
+        72
+      ],
+      "at": [
+        451,
+        445
+      ],
+      "order": 10,
+      "straight_alpha": true,
+      "source_crop": "tray.png moss at rim; review collage, not approved painted ground"
+    },
+    {
+      "id": "C-rim-moss-wide",
+      "path": "docs/art-review/morel-moss-candidates/C-rim-moss-wide.png",
+      "sha256": "d0b7f1c2ca6023895a512e95ff929122974823b77711a73bb4e495fcc7401487",
+      "size": [
+        270,
+        100
+      ],
+      "at": [
+        433,
+        430
+      ],
+      "order": 10,
+      "straight_alpha": true,
+      "source_crop": "tray.png moss at rim; review collage, not approved painted ground"
+    }
+  ],
+  "growth": "Authoritative scene growth/effect placements; open moonlight, dormant and mature Moonbloom; shadows above order-10 candidate ground",
+  "comparison_labels": [
+    "A-bare",
+    "B-rim-moss",
+    "C-rim-moss-wide",
+    "Woodland-soil",
+    "Silvery-lichen"
+  ]
+}

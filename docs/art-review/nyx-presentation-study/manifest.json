@@ -1,0 +1,140 @@
+{
+  "status": "exploratory placeholder, no creative approval",
+  "background": {
+    "path": ".tools\\central-art-repository\\approved\\nyx\\NYX-02_v1.png",
+    "sha256": "8c8d40eadb9830efafff251e745497c12a73dc403e1553ec24834d61e09c732d",
+    "size": [
+      1586,
+      992
+    ]
+  },
+  "canvas": [
+    1586,
+    992
+  ],
+  "points": [
+    [
+      400,
+      230
+    ],
+    [
+      760,
+      205
+    ],
+    [
+      1110,
+      240
+    ],
+    [
+      1000,
+      555
+    ],
+    [
+      480,
+      545
+    ]
+  ],
+  "min_pair_distance_at_640": 131.14754098360655,
+  "layers": {
+    "star-unlit": {
+      "path": "star-unlit.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6c746bd0abab543a944ce6f56a0ba05d698a262d3fdf7d50fea2df26e585394b",
+      "anchor": [
+        16,
+        16
+      ],
+      "alpha": "straight",
+      "pixel_width_at_640": 12.91
+    },
+    "star-lit": {
+      "path": "star-lit.png",
+      "size": [
+        50,
+        50
+      ],
+      "sha256": "0bf4381f2a13edacb6defe8509ec7815860136c0a360174bf5844347c3377a3a",
+      "anchor": [
+        25,
+        25
+      ],
+      "alpha": "straight",
+      "pixel_width_at_640": 20.18
+    },
+    "line-preview": {
+      "path": "line-preview.png",
+      "size": [
+        712,
+        356
+      ],
+      "sha256": "2c0b4aae418f965714e0cc86e88a5961260820ad82f693dafb94dd9175a164d2",
+      "at": [
+        398,
+        202
+      ],
+      "alpha": "straight",
+      "width_canvas_px": 8,
+      "width_at_640": 3.23,
+      "runtime_piece": false
+    }
+  },
+  "proofs": [
+    {
+      "path": "stars-only-native.png",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "80473638ef2883475f641774c29e09cf4eb8dca1d9de24a02bf4fc259450f90c"
+    },
+    {
+      "path": "stars-only-640.png",
+      "size": [
+        640,
+        400
+      ],
+      "sha256": "89a15325f9fc10cf2b90215bd42f9487a170ee1697886d52e8bbe0dd21d057b8"
+    },
+    {
+      "path": "connected-native.png",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "eb9182da86c7e6347829172cc27232822ed0ab16cd6f9f5d91b62057fc2e8cd2"
+    },
+    {
+      "path": "connected-640.png",
+      "size": [
+        640,
+        400
+      ],
+      "sha256": "7a7ec7a4364e783ac58848565fc5cfa6dde83562a0cd4c04ec3f6a3035d10e89"
+    },
+    {
+      "path": "waking-3-of-5-native.png",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "e2278ffff082e3e638766484ebc28b73878293c18cc505465450a6a7162924de"
+    },
+    {
+      "path": "waking-3-of-5-640.png",
+      "size": [
+        640,
+        400
+      ],
+      "sha256": "bc345ff52f047e789ae8c28a41a540f867bd344a56127547eec2b0a35a68106e"
+    }
+  ],
+  "draw_order": [
+    "approved NYX-02",
+    "engine-drawn line if selected",
+    "individual dim or lit star sprites centred at points"
+  ],
+  "runtime_allowlist": []
+}

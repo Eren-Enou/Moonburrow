@@ -1,0 +1,138 @@
+[
+  {
+    "id": "49",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\49.png",
+    "source_sha256": "86cf474c42b0decd77de369c06d76992520962354c81449d54ea6650e1750b38",
+    "crop_xyxy": [
+      78,
+      125,
+      180,
+      214
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\49-detail-3x.png",
+    "output_sha256": "0bfd35c3ac1dab49510347c6608c0e872cab9e59f94a1845203b6ba44557257a",
+    "output_size": [
+      306,
+      267
+    ]
+  },
+  {
+    "id": "58",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\58.png",
+    "source_sha256": "3d05a641565b60cb0e7acfee22a7a838f8da5b15ed7a203011f43bea667d55fb",
+    "crop_xyxy": [
+      22,
+      90,
+      236,
+      225
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\58-detail-3x.png",
+    "output_sha256": "bd8bdf963bab293497c88d387bd6454013ea90e9649af95cde519e098087a14f",
+    "output_size": [
+      642,
+      405
+    ]
+  },
+  {
+    "id": "59",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\59.png",
+    "source_sha256": "eb44a1a1b1d7628058ab4f7e9f88e8b5e0a5d2d3cdfc7c9ba760e89cf14c1315",
+    "crop_xyxy": [
+      6,
+      170,
+      250,
+      320
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\59-detail-3x.png",
+    "output_sha256": "42cc193a02a461ab49a204b37dff16ae3412be7f63b1edee00505d2f4f683c87",
+    "output_size": [
+      732,
+      450
+    ]
+  },
+  {
+    "id": "60",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\60.png",
+    "source_sha256": "2ead7e89c79b0d74c262e3fca1c1b69910c39fc5a4f62761dd5aed7851944b08",
+    "crop_xyxy": [
+      6,
+      170,
+      250,
+      320
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\60-detail-3x.png",
+    "output_sha256": "e3279a7794ce6f8b3e733a55247ee03487532efd1f16bb2d004f4c5afdea5aa4",
+    "output_size": [
+      732,
+      450
+    ]
+  },
+  {
+    "id": "105",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\105.png",
+    "source_sha256": "d260d0cf2d5e042a7dd6d85036e063b96086c1d1fb52b0dd1ba45cdff9283b37",
+    "crop_xyxy": [
+      48,
+      105,
+      214,
+      210
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\105-detail-3x.png",
+    "output_sha256": "c9ee70e99850788b665632c2c0b69f2dcc91abebd1857de039fe0e92cee166b9",
+    "output_size": [
+      498,
+      315
+    ]
+  },
+  {
+    "id": "109",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\109.png",
+    "source_sha256": "54c49d39e43e983a517f089cc7460b493a9cab0cb4689487c6b56b4984505fb2",
+    "crop_xyxy": [
+      85,
+      38,
+      235,
+      130
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\109-detail-3x.png",
+    "output_sha256": "f2411d82bca2d18483344de9fab468229631b80bef3de2a35cc75bfb3e56d92c",
+    "output_size": [
+      450,
+      276
+    ]
+  },
+  {
+    "id": "110",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\110.png",
+    "source_sha256": "271746b8e7cb77f04c1a950d6d9a67981347bf6e35dd19307565f5279a9d447b",
+    "crop_xyxy": [
+      45,
+      12,
+      220,
+      120
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\110-detail-3x.png",
+    "output_sha256": "1ae5ca1563c843f36ac716ea0c424af29fb71aed25f32b0e5dc6bf7307b3d792",
+    "output_size": [
+      525,
+      324
+    ]
+  },
+  {
+    "id": "111",
+    "source": "docs\\art-review\\production-phase-iii\\keeper\\portraits\\111.png",
+    "source_sha256": "516bc36f7bedd041b4f6e378c1ee7db2ba54b0573957715eb5aec7a695a0587d",
+    "crop_xyxy": [
+      45,
+      8,
+      220,
+      125
+    ],
+    "output": "docs\\art-review\\keeper-current-audit\\crops\\111-detail-3x.png",
+    "output_sha256": "0ffd0fa70a1b9216418f8e44b5d8a6b646f9b68c239c7a0ab5b3bcd80d996918",
+    "output_size": [
+      525,
+      351
+    ]
+  }
+]
