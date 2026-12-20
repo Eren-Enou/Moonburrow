@@ -1,6 +1,7 @@
 # Known issues, limits and open gates
 
-- **Nothing from December 20 has been on a phone:** the double-tap guard, the "more below" arrow, Velvet's fitted worktable, the save warning, and the arranging-page fix `9e23e1c`. Playtest 53 has Morel's tale without them. The guard's times (350 and 200 ms) are judged, not measured on a finger.
+- **From December 20, not yet on a phone:** the note that a save failed, and the double tap on the very first page. The rest passed in Playtest 54. The double-tap guard's times (350 and 200 ms) are judged, not measured on a finger.
+- **One 452 ms pause** on a growth page turn in Playtest 54, once in three measured turns. Unexplained.
 - **Wisp's tall scene has not been on a phone.** No player can reach it yet.
 - **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").
 - **Small pictures are now held between pages, about 30 MB at most.** They make pages open sooner on the desktop. Whether the Moto G has the memory to spare is to be measured; `MoonUI.KEPT_SIZE` in `scripts/ui/ui_kit.gd` is the one place to change it.

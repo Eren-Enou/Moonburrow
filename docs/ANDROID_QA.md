@@ -1,8 +1,32 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 20 — Playtest 54 on Moto G: what 53 left open, and double taps
+
+**Build:** 54 (source `d8c4562`, game code `cfe4b4f`, SHA-256 `762ef7aa…6ddad535`) over 53, a same-key update with the developer's yes. **54 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary only; "Painted Atelier · continue" and "Fresh start" were not opened. Captures: `.tools/android-playtest/p54` (ignored). Automated taps and screenshots, not human acceptance.
+
+| Check, with real taps | Result |
+|---|---|
+| Yesterday's first garden and living garden after the update | **Pass.** Crystalroot and Moonbloom |
+| The arranging page whole on first view (cut off in 53) | **Pass**, first telling's page and redesign |
+| Wildsong, previewed in a redesign and grown in the tale | **Pass** |
+| "Leave it as it was" after a preview, then force-stop and reopen | **Pass.** Still Moonbloom |
+| Morel told again with a double tap on every page but the two growth turns, which were single taps | **Pass.** One step each, nothing skipped |
+| Left unnamed | **Pass.** "I'll know it anyway." |
+| The first garden, its name and choices after telling it again | **Pass.** Unchanged |
+| Button's first three pages with double taps (skipped lines before) | **Pass.** "Not now" keeps the place |
+| Velvet to the worktable with double taps; the worktable after one choice | **Pass.** All of it fits, with "I think it's finished." |
+| The arrow on pages that go on | **Pass.** Gone at the bottom |
+| Frames on a page turn with a picture | Two growth turns and one mask: 95% within 11.3 ms. Worst 34 and 45 ms, but **452 ms once**, on the first growth turn measured; not seen again and not explained |
+| Memory after three tales | 304 MiB PSS |
+| Log of the last launch | No errors |
+| "Soft moss" | Draws nothing, as specified, and reads as soil on the phone too |
+| Sound, a failed save, the first Keeper's double tap, Hex, a person's reading | Not checked |
+
+The app is stopped. Button's and Velvet's tales are part-way through in Established sanctuary.
+
 ## December 19, night — Playtest 53 on Moto G: Morel's tale
 
-**Build:** 53 (source `7f8593e`, SHA-256 `35f38a6e…9a7e3659`) over 52, a same-key update with the developer's yes. **53 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary; the developer's "Painted Atelier · continue" was not opened. Captures: `.tools/android-playtest/p53` in the wisp-morel worktree (ignored). Automated taps and screenshots, not human acceptance.
+**Build:** 53 (source `7f8593e`, SHA-256 `35f38a6e…9a7e3659`) over 52, a same-key update with the developer's yes. 53 was installed until December 20. Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary; the developer's "Painted Atelier · continue" was not opened. Captures: `.tools/android-playtest/p53` in the wisp-morel worktree (ignored). Automated taps and screenshots, not human acceptance.
 
 | Check, with real taps | Result |
 |---|---|

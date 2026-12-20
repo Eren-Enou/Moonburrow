@@ -1,14 +1,12 @@
 # Agent handoff — Moonburrow
 
-## Playtest 54 is ready to build; all four tales walked with touches — December 20, 2026 (latest)
+## Playtest 54 is on the phone; all four tales walked with touches — December 20, 2026 (latest)
 
-**Branch:** `feat/wisp-morel-integration`. The full suite passed on `cfe4b4f`. Playtest 53 is still what is on the Moto G; nothing below is on a phone.
+**Branch:** `feat/wisp-morel-integration`. The full suite passed on `cfe4b4f`. **Playtest 54 is on the Moto G** and passed its walk (ANDROID_QA.md).
 
 **Done:** DEVELOPMENT_LOG.md, December 20. Double taps, hidden ways on, Velvet's worktable, the unseen save warning, and the layout fix `9e23e1c` from last time.
 
-**On the phone, with 54:** "Set the habitat" whole on first view; a double tap on "Carry on" in Button's tale and on "Become the Keeper"; the arrow on a long page; Velvet's worktable after one choice; Wildsong; leaving unnamed; cancelling a redesign; smoothness of the growth fade. Not in "Painted Atelier · continue".
-
-**Needs the developer:** a yes to building and installing 54; a reading of Morel; Wisp's narrative; the merges (MB-0001, this branch).
+**Needs the developer:** a reading of Morel; Wisp's narrative; the merges (MB-0001, this branch).
 
 **Morel, what is shown and what is open:** [tales/MOREL_ACCEPTANCE.md](tales/MOREL_ACCEPTANCE.md). **Messages between Claude and Codex:** Moonburrow-Studio, START_HERE.md.
 
