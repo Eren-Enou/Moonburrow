@@ -98,7 +98,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/hex_stone_te
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/velvet_occasion_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/painted_scenes_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/wisp_moonwater_assets_test.gd')
-Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/selene_frame_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/familiar_drafts_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/redesign_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/garden_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_walk_test.gd')

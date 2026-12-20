@@ -1,0 +1,232 @@
+{
+ "tales": [
+  {
+   "id": "selene_gallery_technical",
+   "familiar": "selene",
+   "status": "TECHNICAL DEMONSTRATION: not narrative, not in the game, no saved IDs agreed; pictures are proposals awaiting Eren",
+   "name": "A frame with somebody in it",
+   "offer": "[Stand-in: the offer.]",
+   "requires": [
+    {
+     "kind": "familiar",
+     "id": "selene"
+    }
+   ],
+   "opening": [
+    "[Stand-in: the opening.]"
+   ],
+   "accept": "Begin",
+   "stages": [
+    {
+     "id": "sitter",
+     "type": "keeper",
+     "title": "Who hangs here",
+     "optional": true,
+     "pass": "Leave it empty",
+     "prompt": "[Stand-in: who is it?]",
+     "lines": [
+      "[Stand-in: {keeper:sitter}.]"
+     ],
+     "skip_lines": [
+      "[Stand-in: nobody yet.]"
+     ]
+    },
+    {
+     "id": "hang",
+     "type": "arrange",
+     "title": "Hang it",
+     "scene": "selene_frame_technical",
+     "prompt": "[Stand-in: what stands below.]"
+    }
+   ],
+   "ending": [
+    "[Stand-in: the ending.]"
+   ],
+   "ending_scene": "selene_frame_technical",
+   "reward": {
+    "note": "still_to_make"
+   }
+  },
+  {
+   "id": "cinder_nook_technical",
+   "familiar": "cinder",
+   "status": "TECHNICAL DEMONSTRATION: not narrative, not in the game, no saved IDs agreed; pictures are proposals awaiting Eren",
+   "name": "A place for a quilt",
+   "offer": "[Stand-in: the offer.]",
+   "requires": [
+    {
+     "kind": "familiar",
+     "id": "cinder"
+    }
+   ],
+   "opening": [
+    "[Stand-in: the opening.]"
+   ],
+   "accept": "Begin",
+   "stages": [
+    {
+     "id": "quilt",
+     "type": "arrange",
+     "title": "Lay the quilt",
+     "scene": "cinder_nook_technical",
+     "prompt": "[Stand-in: where the quilt goes.]"
+    }
+   ],
+   "ending": [
+    "[Stand-in: the ending.]"
+   ],
+   "ending_scene": "cinder_nook_technical",
+   "reward": {
+    "note": "still_to_make"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "selene_frame_technical",
+   "name": "Gallery",
+   "canvas": [
+    1586,
+    992
+   ],
+   "base": [
+    {
+     "art": "res://tests/fixtures/studies/selene_gallery.png",
+     "at": [
+      0,
+      0
+     ],
+     "order": 0
+    },
+    {
+     "keeper": "sitter",
+     "at": [
+      900,
+      133
+     ],
+     "size": [
+      465,
+      607
+     ],
+     "order": 20
+    },
+    {
+     "art": "res://tests/fixtures/studies/selene_rim.png",
+     "at": [
+      880,
+      100
+     ],
+     "order": 30
+    }
+   ],
+   "categories": [
+    {
+     "id": "below",
+     "name": "Below it",
+     "default": "nothing",
+     "options": [
+      {
+       "id": "nothing",
+       "name": "Nothing",
+       "word": "nothing",
+       "layers": [],
+       "bare": true,
+       "reaction": "[Stand-in: nothing.]"
+      },
+      {
+       "id": "flowers",
+       "name": "Flowers",
+       "word": "flowers",
+       "layers": [
+        {
+         "art": "res://assets/tales/morel_dream/flowers.png",
+         "at": [
+          1074,
+          795
+         ],
+         "order": 40
+        }
+       ],
+       "reaction": "[Stand-in: flowers.]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cinder_nook_technical",
+   "name": "Nook",
+   "canvas": [
+    1280,
+    801
+   ],
+   "base": [
+    {
+     "art": "res://tests/fixtures/studies/cinder_nook.png",
+     "at": [
+      0,
+      0
+     ],
+     "order": 0
+    }
+   ],
+   "categories": [
+    {
+     "id": "place",
+     "name": "The quilt",
+     "default": "hearth",
+     "options": [
+      {
+       "id": "hearth",
+       "name": "By the hearth",
+       "word": "hearth",
+       "layers": [
+        {
+         "art": "res://tests/fixtures/studies/cinder_quilt_shadow.png",
+         "at": [
+          297,
+          349
+         ],
+         "order": 10
+        },
+        {
+         "art": "res://tests/fixtures/studies/cinder_quilt.png",
+         "at": [
+          289,
+          325
+         ],
+         "order": 20
+        }
+       ],
+       "reaction": "[Stand-in: hearth.]"
+      },
+      {
+       "id": "shade",
+       "name": "In the shade",
+       "word": "shade",
+       "layers": [
+        {
+         "art": "res://tests/fixtures/studies/cinder_quilt_shadow.png",
+         "at": [
+          792,
+          349
+         ],
+         "order": 10
+        },
+        {
+         "art": "res://tests/fixtures/studies/cinder_quilt.png",
+         "at": [
+          784,
+          325
+         ],
+         "order": 20
+        }
+       ],
+       "reaction": "[Stand-in: shade.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

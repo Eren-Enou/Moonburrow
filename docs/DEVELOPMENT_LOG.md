@@ -10,6 +10,8 @@ On `feat/wisp-morel-integration`, after `8c0e0d0`. In no build; desktop only, no
 - **A friend's own page leads to their tale.** It could be told only from Home or the Journal. The Grimoire's list says who has something to tell.
 - **Morel's garden is heard growing.** Each growth has the game's own "craft" sound and the last its "discovery" sound, where there was only a page turning. No new sound was made; a beat's own `cue` still comes first.
 - **Starting again starts everything again.** A tale half told a second time, and what was "ready", came along from the old sanctuary until the app was closed.
+- **Chimes are made ahead.** Each was worked out when first heard: 52 ms on the desktop for an arrival, several times that on a phone, just as the friend appears. A worker makes them all at launch; they sound the same. Whether this was the 452 ms pause is not known.
+- **For Cinder, when there is a story:** the quilt in both places, as a draft in tests.
 - **For Selene, when there is a story:** a saved Keeper can be drawn inside a painted frame ([contracts](tales/ENGINEERING_CONTRACTS.md)). Nothing in the game uses it.
 - **For Nyx, when there is a story:** stars can be joined by drawing with a finger, without the page scrolling under it. In the workshop prototype only ([contracts](tales/ENGINEERING_CONTRACTS.md)).
 
