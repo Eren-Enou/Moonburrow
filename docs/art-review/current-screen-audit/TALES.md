@@ -1,6 +1,6 @@
 # Four implemented tales · current player-view art review (MSG-0033)
 
-**Post-capture reconciliation (December 20, 2026):** The Velvet page 14 capture predates `03ee958` on `feat/wisp-morel-integration`. That commit replaces the bare full-width reward color band with a 72×40 named swatch in `scripts/ui/journal_view.gd`. The code-level cause is addressed; the P1 row below is retained as historical capture evidence until Claude supplies a fresh render. No revised visual or Android acceptance is claimed.
+**Post-capture reconciliation (December 20, 2026):** The Velvet page 14 capture predates `03ee958` on `feat/wisp-morel-integration`. The fresh [post-fix rendered review](AFTER_FIX_REVIEW.md) shows a bordered, named 72×40 swatch; the prior blank-band P1 is closed for that desktop state. The P1 row below is retained as historical capture evidence. No Android acceptance is claimed.
 
 Source: Claude's `handoffs/claude/tales-current`, 720×1600 native desktop Godot captures. I inspected all **76 pages** using [seven 12-page contact sheets](tales-current-01.jpg) ([2](tales-current-02.jpg), [3](tales-current-03.jpg), [4](tales-current-04.jpg), [5](tales-current-05.jpg), [6](tales-current-06.jpg), [7](tales-current-07.jpg)), then opened the seven native screens and exact crops in [evidence](evidence/). Source hashes and page-to-sheet mapping: [source manifest](source-manifest.json). This is a visual assessment of captured states, not a full story-path, touch, save, or Android acceptance test.
 

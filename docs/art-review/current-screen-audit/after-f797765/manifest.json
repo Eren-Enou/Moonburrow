@@ -1,0 +1,92 @@
+[
+  {
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\after-f797765\\home.png",
+    "source_sha256": "9963f89d745da03fb7d35fab2719079b92b07d815a53c48b06d3fc1cbdef6d8b",
+    "copy": "docs\\art-review\\current-screen-audit\\after-f797765\\home.png",
+    "copy_sha256": "9963f89d745da03fb7d35fab2719079b92b07d815a53c48b06d3fc1cbdef6d8b",
+    "size": [
+      720,
+      1600
+    ],
+    "crop_xyxy": [
+      27,
+      868,
+      683,
+      1243
+    ],
+    "crop": "docs\\art-review\\current-screen-audit\\after-f797765\\home-crop-2x.png",
+    "crop_sha256": "1ea8fb44699dbfa5eeb9d830de86a2c37da3442db517621a8da5367e7a16b269"
+  },
+  {
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\after-f797765\\early_home.png",
+    "source_sha256": "739e62fd54dbd70fa9e78fe6893e8b9c2c52d0fca516ced39932270c4eef809f",
+    "copy": "docs\\art-review\\current-screen-audit\\after-f797765\\early_home.png",
+    "copy_sha256": "739e62fd54dbd70fa9e78fe6893e8b9c2c52d0fca516ced39932270c4eef809f",
+    "size": [
+      720,
+      1600
+    ],
+    "crop_xyxy": [
+      27,
+      636,
+      683,
+      1378
+    ],
+    "crop": "docs\\art-review\\current-screen-audit\\after-f797765\\early_home-crop-2x.png",
+    "crop_sha256": "fbce15dbf77b111570072f025b693c7c776acde01482fc1154dbfd897cfb8f11"
+  },
+  {
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\after-f797765\\collections.png",
+    "source_sha256": "ec00e7423031d406b3eded045c25ac58790f3ecefbcf23e91530f9388c35e682",
+    "copy": "docs\\art-review\\current-screen-audit\\after-f797765\\collections.png",
+    "copy_sha256": "ec00e7423031d406b3eded045c25ac58790f3ecefbcf23e91530f9388c35e682",
+    "size": [
+      720,
+      1600
+    ],
+    "crop_xyxy": [
+      27,
+      474,
+      683,
+      1130
+    ],
+    "crop": "docs\\art-review\\current-screen-audit\\after-f797765\\collections-crop-2x.png",
+    "crop_sha256": "924c89f2be227a4c5f99c9e2bfd29ae0cc26f6da62dd6c6a972d03ddad6a3581"
+  },
+  {
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\after-f797765\\keeper_editor.png",
+    "source_sha256": "61a098c428b4ac9903a4b423018f3db0fbab176c2135364718c879a08ccdbe2e",
+    "copy": "docs\\art-review\\current-screen-audit\\after-f797765\\keeper_editor.png",
+    "copy_sha256": "61a098c428b4ac9903a4b423018f3db0fbab176c2135364718c879a08ccdbe2e",
+    "size": [
+      720,
+      1600
+    ],
+    "crop_xyxy": [
+      27,
+      715,
+      683,
+      1121
+    ],
+    "crop": "docs\\art-review\\current-screen-audit\\after-f797765\\keeper_editor-crop-2x.png",
+    "crop_sha256": "5018bf7234bf1ff115db9f7a997677e3ce536239efc68f3bab761fa82bd90c38"
+  },
+  {
+    "source": "C:\\Users\\Aaron\\CoderViber2\\Moonburrow-Studio\\handoffs\\claude\\after-f797765\\velvet\\velvet_masquerade_14.png",
+    "source_sha256": "83b44f68b8e4ede64bcd2b82af024d264d00df164667db517b0d1f91514e0c2e",
+    "copy": "docs\\art-review\\current-screen-audit\\after-f797765\\velvet_masquerade_14.png",
+    "copy_sha256": "83b44f68b8e4ede64bcd2b82af024d264d00df164667db517b0d1f91514e0c2e",
+    "size": [
+      720,
+      1600
+    ],
+    "crop_xyxy": [
+      30,
+      1250,
+      690,
+      1460
+    ],
+    "crop": "docs\\art-review\\current-screen-audit\\after-f797765\\velvet_masquerade_14-crop-2x.png",
+    "crop_sha256": "dba01b5c9a5920d44ecf090dac41ad959e91924f632213c574b382e13f719a85"
+  }
+]
