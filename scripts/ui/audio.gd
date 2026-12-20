@@ -44,6 +44,12 @@ var voices: Array = []
 var sfx_db := 0.0
 # Made once each, then kept: kind and variation to stream.
 var made := {}
+# The chimes are worked out note by note, the fuller ones long enough to hold
+# up the very moment they belong to. So a worker makes them all at the start,
+# the longest first; one needed sooner is made there and then.
+var making := -1
+var made_ahead := {}   # the worker's alone until it has finished
+var enough := [false]
 var heard := {}
 var music: AudioStreamPlayer
 var ambience: AudioStreamPlayer
@@ -60,12 +66,32 @@ func stop_all() -> void:
 		if is_instance_valid(player):
 			player.stop()
 			player.stream = null
+	enough[0] = true
+	collect(true)
 	made.clear()
 
 func _exit_tree() -> void:
 	stop_all()
 
+# Static, so that it holds nothing but what it is given.
+static func make_ahead(into: Dictionary, stop: Array) -> void:
+	var kinds := CUES.keys()
+	kinds.sort_custom(func(a: String, b: String) -> bool: return CUES[a].length * CUES[a].chimes.size() > CUES[b].length * CUES[b].chimes.size())
+	for kind in kinds:
+		for which in CUES[kind].vary.size():
+			if stop[0]: return
+			into["%s %d" % [kind, which]] = chime(kind, which)
+
+# Takes what the worker made, once it has finished.
+func collect(wait: bool = false) -> void:
+	if making < 0 or not (wait or WorkerThreadPool.is_task_completed(making)): return
+	WorkerThreadPool.wait_for_task_completion(making)
+	making = -1
+	made.merge(made_ahead)
+	made_ahead = {}
+
 func _ready() -> void:
+	making = WorkerThreadPool.add_task(make_ahead.bind(made_ahead, enough), false, "Chimes")
 	for index in 3:
 		var voice := AudioStreamPlayer.new()
 		voices.append(voice)
@@ -134,10 +160,15 @@ func play_cue(kind: String = "tap", shade: float = 0.0) -> void:
 
 func cue(kind: String, which: int = 0) -> AudioStreamWAV:
 	var key := "%s %d" % [kind, which]
+	collect()
 	if made.has(key): return made[key]
 	if SOUNDS.has(kind):
 		made[key] = load(SOUNDS[kind])
 		return made[key]
+	made[key] = chime(kind, which)
+	return made[key]
+
+static func chime(kind: String, which: int) -> AudioStreamWAV:
 	var shape: Dictionary = CUES[kind]
 	var total: int = int(float(shape.length) * RATE)
 	var mixed := PackedFloat32Array()
@@ -160,5 +191,4 @@ func cue(kind: String, which: int = 0) -> AudioStreamWAV:
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate = RATE
 	stream.data = samples
-	made[key] = stream
 	return stream

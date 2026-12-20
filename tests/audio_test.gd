@@ -79,6 +79,24 @@ func run() -> void:
 	audio.play_cue("select")
 	check(absf(audio.effects.volume_db - audio.sfx_db) < 0.01,"after some quiet it is itself again")
 	check(audio.cue("craft") == audio.cue("craft"),"a sound is made once and kept")
+	# Made ahead by a worker, they are the sounds they would have been.
+	var ahead := MoonAudio.new()
+	root.add_child(ahead)
+	while not WorkerThreadPool.is_task_completed(ahead.making): await process_frame
+	ahead.cue("tap")
+	var same := true
+	var count := 0
+	for kind in MoonAudio.CUES:
+		for which in MoonAudio.CUES[kind].vary.size():
+			count += 1
+			same = same and ahead.made.has("%s %d" % [kind,which]) and ahead.cue(kind,which).data == MoonAudio.chime(kind,which).data
+	check(ahead.making == -1 and same and ahead.made.size() == count,"every chime is ready before it is needed, and unchanged")
+	ahead.free()
+	var hasty := MoonAudio.new()
+	root.add_child(hasty)
+	hasty.play_cue("arrival")
+	check(hasty.effects.stream != null and hasty.effects.stream.data == MoonAudio.chime("arrival",0).data,"one needed at once does not wait for the rest")
+	hasty.free()
 	var started := Time.get_ticks_usec()
 	for kind in MoonAudio.CUES:
 		for which in MoonAudio.CUES[kind].vary.size(): audio.cue(kind,which)
