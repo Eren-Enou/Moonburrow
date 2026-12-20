@@ -1,5 +1,8 @@
 # Known issues, limits and open gates
 
+- **In no build yet (December 20, later):** the wish above the room, the arrow on the main pages, the tale on a friend's page, the sounds of Morel's garden growing. DEVELOPMENT_LOG.md.
+- **Starting again keeps an unsaved Atelier sketch.** Deliberate: it is offered, not applied, and can be discarded.
+
 - **From December 20, not yet on a phone:** the note that a save failed, and the double tap on the very first page. The rest passed in Playtest 54. The double-tap guard's times (350 and 200 ms) are judged, not measured on a finger.
 - **One 452 ms pause** on a growth page turn in Playtest 54, once in three measured turns. Unexplained.
 - **Wisp's tall scene has not been on a phone.** No player can reach it yet.

@@ -51,16 +51,16 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 **Ready:** the player's Keeper as they were, drawn by the same code as the Atelier; every Keeper offered from the Sketchbook; no Keeper yet leads to the Atelier or, if the part is optional, past it. The painted gallery with an empty frame is the right picture for a player without one.
 
-- **Not decided:** where the portrait stands. *Beside* the gallery picture costs nothing and works today. *Inside* a painted frame needs the frame's opening as a rectangle on the canvas and a small addition (a scene piece that draws a saved Keeper); it would be built only if the approved composition asks for it.
+- **Not decided:** where the portrait stands. *Beside* the gallery picture costs nothing and works today. *Inside* a painted frame works too since December 20: a scene piece `{"keeper": "<the keeper part>", "at", "size", "order"}` draws whoever was brought, as they were that day, cut off at the opening's edges; with nobody brought it draws nothing and the painted frame stays empty. `tests/selene_frame_test.gd` runs it with stand-ins, in tests only. The opening is a rectangle: an oval or leaning frame needs its rim painted over the portrait as a separate piece.
 - **Known risk:** portraits are drawn from part ids. Snapshots taken with today's Atelier must still draw after a painted catalogue replaces it. Shipped ids are never removed, so this holds as long as Codex's replacements keep the same ids.
 - **Astra:** the narrative; whether one portrait or several; what is said when there is none; what is chosen (a frame? a place? a title?) and what stays changeable.
-- **Codex:** the gallery at shipping size; the frame's opening in canvas pixels, if the portrait goes inside; each choice as its own piece.
+- **Codex:** the gallery at shipping size; the frame's opening in canvas pixels, if the portrait goes inside, and the frame's rim as its own piece if it is not a plain rectangle; each choice as its own piece.
 
 ## Nyx
 
 **Ready:** coming last is a matter of `requires` (story pages, other tales, friends). Stars placed at fixed points are an arranging scene; what they make together is an `effect` of the scene.
 
-- **Not there:** tracing a constellation with a finger. It would be one new kind of part: guide points, a wide tolerance, no way to fail, tapping the stars in order as the other way, nothing of the stroke saved. It also must not scroll the page under the finger. About a day with its phone check. **It will not be started on a guess**: choosing stars may be all the story needs.
+- **Not in the game:** drawing a constellation with a finger. The hard part is solved in the workshop prototype (`prototypes/nyx_constellation.gd`, December 20): stars are joined by tapping or by drawing, the page does not scroll under a drawing finger, and there is no way to fail. A tale would need it as one new kind of part, with its own phone check. **That part will not be written on a guess**: choosing stars may be all the story needs.
 - **A caution for the story:** a requirement on every other tale makes Nyx the one thing a player may never see. The notes suggest the five story pages and no more.
 - **Astra:** the narrative; what comes before; whether the player chooses, places or traces; how many outcomes, and that none is the right one.
 - **Codex:** star pieces and lines for each outcome on the landscape Starfall (NYX-02), with their points; none exists yet. Any line must be its own piece, so that it can appear.

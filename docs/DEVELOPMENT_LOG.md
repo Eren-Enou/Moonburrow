@@ -1,5 +1,18 @@
 # Development log
 
+## December 20, 2026 (later) — the whole game looked at as a player sees it
+
+On `feat/wisp-morel-integration`, after `8c0e0d0`. In no build; desktop only, not on a phone. All 74 pages were drawn at Moto G size and read in order.
+
+- **The next thing to do is above the room.** Home said it below the painting, off the first screen. It is now one line over it ("A small wish"), which leads where the wish needs you.
+- **Pages that go on say so.** The fade and arrow the dialogs have are on the main pages too.
+- **The tab you came through stays lit.** Journal, Collections and Atelier left every tab dark; they light Home.
+- **A friend's own page leads to their tale.** It could be told only from Home or the Journal. The Grimoire's list says who has something to tell.
+- **Morel's garden is heard growing.** Each growth has the game's own "craft" sound and the last its "discovery" sound, where there was only a page turning. No new sound was made; a beat's own `cue` still comes first.
+- **Starting again starts everything again.** A tale half told a second time, and what was "ready", came along from the old sanctuary until the app was closed.
+- **For Selene, when there is a story:** a saved Keeper can be drawn inside a painted frame ([contracts](tales/ENGINEERING_CONTRACTS.md)). Nothing in the game uses it.
+- **For Nyx, when there is a story:** stars can be joined by drawing with a finger, without the page scrolling under it. In the workshop prototype only ([contracts](tales/ENGINEERING_CONTRACTS.md)).
+
 ## December 20, 2026 — all four tales played with touches: a double tap is one tap
 
 On `feat/wisp-morel-integration`, `cfe4b4f`. In no build; desktop only, not on a phone.

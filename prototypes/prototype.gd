@@ -39,6 +39,16 @@ func paint(_canvas: Control, _t: float) -> void:
 func touched(_point: Vector2) -> void:
 	pass
 
+# Whether a finger put down here draws instead of scrolling the page.
+func grabs(_point: Vector2) -> bool:
+	return false
+
+func drawn(_from: Vector2, _to: Vector2) -> void:
+	pass
+
+func lifted() -> void:
+	pass
+
 # Whether there is anything to keep yet.
 func something() -> bool:
 	return true

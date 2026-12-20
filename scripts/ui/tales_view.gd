@@ -244,6 +244,9 @@ func picture(id: String, scene_id: String, height: float, path: String = "", arr
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		fit.add_child(holder)
 	for layer in layers:
+		if layer.has("keeper"):
+			holder.add_child(framed_keeper(layer, canvas))
+			continue
 		if not ResourceLoader.exists(str(layer.art)):
 			push_warning("Missing scene art, left out: " + str(layer.art))
 			continue
@@ -266,6 +269,32 @@ func picture(id: String, scene_id: String, height: float, path: String = "", arr
 		image.set_meta("art", layer.art)
 		holder.add_child(image)
 	return frame
+
+# A Keeper inside a painted frame: fills the opening, cut off at its edges as a
+# picture is by its frame. Drawn by the Atelier's own code.
+func framed_keeper(layer: Dictionary, canvas: Vector2) -> Control:
+	var opening := Control.new()
+	opening.name = "SceneKeeper_" + str(layer.keeper)
+	opening.clip_contents = true
+	opening.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var far: Vector2 = (layer.at + layer.size) / canvas
+	opening.anchor_left = layer.at.x / canvas.x
+	opening.anchor_top = layer.at.y / canvas.y
+	opening.anchor_right = far.x
+	opening.anchor_bottom = far.y
+	var portrait := MoonKeeperPortrait.new()
+	var frame: Array = portrait.registry.entry("bases", layer.appearance.base).canvas
+	var fill := AspectRatioContainer.new()
+	fill.ratio = float(frame[0]) / float(frame[1])
+	fill.stretch_mode = AspectRatioContainer.STRETCH_COVER
+	# What has to go goes from below: never the hair.
+	fill.alignment_vertical = AspectRatioContainer.ALIGNMENT_BEGIN
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	opening.add_child(fill)
+	fill.add_child(portrait)
+	portrait.set_appearance(layer.appearance)
+	return opening
 
 # The height that shows a scene as large as the screen comfortably allows. Most
 # are wide and 250 suits them. A tall painting, or one whose changes are small,
@@ -463,13 +492,15 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") else 206), pose_at(beats, index))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
+	# Growing is heard as well as seen; the last of it more fully.
+	var grew: bool = index == 0 and arriving == opened and current.has("grown")
 	if beat.has("cue"): app.audio.play_cue(str(beat.cue))
+	elif grew: app.audio.play_cue("discovery" if MoonTales.full_grown(MoonTales.scene_def(str(current.grown.scene)), str(current.grown.phase)) else "craft")
 	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 206, str(beat.picture)))
 	# What was made together, as it stands.
 	if beat.has("scene"):
 		# Something that grew just now is seen growing.
-		var grew: bool = index == 0 and arriving == opened and current.has("grown")
 		arriving = ""
 		box.add_child(grown_picture(id, str(beat.scene), str(current.grown.phase)) if grew else picture(id, str(beat.scene), shown_height(str(beat.scene), 220)))
 	for line in reply:

@@ -291,6 +291,21 @@ func closed_midway() -> void:
 		await open_app()
 		check(project in app.state.value.journal.done and app.state.value.wander.palettes == colours and not app.journal.finish(project).ok, "A finished page and its colour are kept together, once")
 	else: check(false, "There is a page to finish")
+	# Starting again: nothing half-told comes along, and the old sanctuary is
+	# kept in a copy.
+	app.close_overlay()
+	app.state.value.tales.active.erase("button_table")
+	app.state.value.tales.done["button_table"] = {"picks": {}}
+	app.tales_view.tell_again("button_table", Callable())
+	check(app.tales_view.half_told("button_table"), "A tale is being told again")
+	app.tales_ready_seen = 3
+	var copies := func() -> int: return Array(DirAccess.get_files_at("user://")).filter(func(name: String) -> bool: return name.begins_with(SAVE.get_file() + ".")).size()
+	var copies_before: int = copies.call()
+	app.close_overlay()
+	app.reset_game()
+	check(not app.tales_view.half_told("button_table") and app.tales_ready_seen == 0, "Starting again begins every tale afresh")
+	check(app.state.value.familiars.is_empty() and copies.call() > copies_before, "and the old sanctuary is kept in a copy")
+	check(MoonSaveStore.new(app.catalog, SAVE).load_state().value.familiars.is_empty(), "and the new one is saved")
 	app.close_overlay()
 	app.audio.stop_all()
 	app.queue_free()

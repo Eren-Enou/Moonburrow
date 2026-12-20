@@ -62,6 +62,44 @@ func run() -> void:
 	app.show_page("Forage")
 	await settle()
 	check(find("ForageHandful") == null and find("StoreWanted") == null, "The first minutes show only the basic tools")
+	# --- One friend home: the next step stays in sight ---
+	value.familiars = ["button"]
+	value.tutorial = 6
+	app.show_page("Home")
+	await settle()
+	var step := find("WishAction") as Button
+	check(step != null and step.get_global_rect().end.y < (find("Room") as Control).global_position.y, "With a friend home the next wish is above the room")
+	check(step != null and app.scroll.get_global_rect().encloses(step.get_global_rect()), "It can be reached without scrolling")
+	check(step != null and "\n" in step.text and step.text.contains(str(app.catalog.find_entry("recipes", app.next_familiar().offering).name)), "It names what to gather")
+	var cue := find("MoreBelow") as Control
+	check(cue != null and cue.visible, "A page that goes on below says so")
+	app.scroll.scroll_vertical = 100000
+	await settle()
+	check(cue != null and not cue.visible, "At its end the cue is gone")
+	for pair in [["Journal", "Home"], ["Collections", "Home"], ["Atelier", "Home"], ["Forage", "Wander"], ["Craft", "Craft"]]:
+		app.show_page(pair[0])
+		var lit: Array = app.navigation_buttons.keys().filter(func(key: String) -> bool: return (app.navigation_buttons[key].get_theme_stylebox("normal") as StyleBoxFlat).border_color == MoonUI.GOLD)
+		check(lit == [pair[1]], "%s lights the %s tab: %s" % [pair[0], pair[1], lit])
+	# --- A friend's page leads to their tale ---
+	app.show_page("Home")
+	if app.tales.available("button_table"):
+		app.show_page("Grimoire")
+		await settle()
+		check(find("GrimoireTale_button_table") != null, "The Grimoire says who has something to tell")
+		app.show_page("Home")
+		app.show_profile("button")
+		await settle()
+		await press("ProfileTaleNow_button_table")
+		check(find("TaleAccept_button_table") != null, "A friend's page opens the tale they have to tell")
+		app.close_overlay()
+	app.tales.record().active["button_table"] = {"stage": "treat", "picks": {}}
+	for stage in app.tales.tale("button_table").stages:
+		if str(stage.type) in ["gather", "give"]: app.tales.record().active["button_table"].stage = stage.id
+	app.show_profile("button")
+	await settle()
+	await press("ProfileTaleNow_button_table")
+	check(app.page == "Journal" and not is_instance_valid(app.overlay), "A part that is gathered or given opens its card in the Journal")
+	app.tales.record().active.erase("button_table")
 	# --- The board's helpers ---
 	value.familiars = ["button"]
 	value.tutorial = 6

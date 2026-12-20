@@ -1,0 +1,124 @@
+{
+ "tales": [
+  {
+   "id": "selene_gallery_technical",
+   "familiar": "selene",
+   "status": "TECHNICAL DEMONSTRATION: not narrative, not in the game, no saved IDs agreed, not the gallery painting",
+   "name": "A frame with somebody in it",
+   "offer": "[Stand-in: the offer.]",
+   "requires": [
+    {
+     "kind": "familiar",
+     "id": "selene"
+    }
+   ],
+   "opening": [
+    "[Stand-in: the opening.]"
+   ],
+   "accept": "Begin",
+   "stages": [
+    {
+     "id": "sitter",
+     "type": "keeper",
+     "title": "Who hangs here",
+     "optional": true,
+     "pass": "Leave it empty",
+     "prompt": "[Stand-in: who is it?]",
+     "lines": [
+      "[Stand-in: {keeper:sitter}.]"
+     ],
+     "skip_lines": [
+      "[Stand-in: nobody yet.]"
+     ]
+    },
+    {
+     "id": "hang",
+     "type": "arrange",
+     "title": "Hang it",
+     "scene": "selene_frame_technical",
+     "prompt": "[Stand-in: what goes beside it.]"
+    }
+   ],
+   "ending": [
+    "[Stand-in: the ending.]"
+   ],
+   "ending_scene": "selene_frame_technical",
+   "reward": {
+    "note": "still_to_make"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "selene_frame_technical",
+   "name": "Frame",
+   "canvas": [
+    1189,
+    1323
+   ],
+   "base": [
+    {
+     "art": "res://assets/environments/burrow-painted-v2.png",
+     "at": [
+      0,
+      0
+     ],
+     "order": 0
+    },
+    {
+     "keeper": "sitter",
+     "at": [
+      420,
+      300
+     ],
+     "size": [
+      350,
+      440
+     ],
+     "order": 20
+    }
+   ],
+   "categories": [
+    {
+     "id": "beside",
+     "name": "Beside it",
+     "default": "mirror",
+     "options": [
+      {
+       "id": "mirror",
+       "name": "A mirror",
+       "word": "mirror",
+       "layers": [
+        {
+         "art": "res://assets/decorations/crescent_mirror-painted-v1.png",
+         "at": [
+          700,
+          420
+         ],
+         "order": 30
+        }
+       ],
+       "reaction": "[Stand-in: the mirror.]"
+      },
+      {
+       "id": "ball",
+       "name": "A ball",
+       "word": "ball",
+       "layers": [
+        {
+         "art": "res://assets/decorations/crystal_ball-painted-v1.png",
+         "at": [
+          700,
+          420
+         ],
+         "order": 30
+        }
+       ],
+       "reaction": "[Stand-in: the ball.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

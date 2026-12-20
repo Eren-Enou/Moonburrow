@@ -137,7 +137,11 @@ func open(id: String) -> void:
 	clear()
 	current = prototype(id)
 	content.add_child(MoonUI.label(current.title, 28, MoonUI.GOLD))
-	add_picture(current).touched.connect(current.touched)
+	var picture := add_picture(current)
+	picture.touched.connect(current.touched)
+	picture.grabs = current.grabs
+	picture.drawn.connect(current.drawn)
+	picture.lifted.connect(current.lifted)
 	line = MoonUI.passage("", 19)
 	line.name = "Line"
 	line.custom_minimum_size.y = 84   # the controls do not jump about

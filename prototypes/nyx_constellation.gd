@@ -1,6 +1,7 @@
 extends "res://prototypes/prototype.gd"
 
-# Nyx: a constellation of your own. Tap a star, then another; the line stays.
+# Nyx: a constellation of your own. Tap a star, then another, or draw from one
+# to the next without lifting; the line stays.
 # Any shape is a constellation, because somebody drew it. Exploratory; the
 # words are placeholders.
 
@@ -17,16 +18,20 @@ const SAYINGS := ["“Yes,” says Nyx.", "“I know that one,” says Nyx. Nobo
 
 # The star the next line starts from; -1 when the paw is lifted.
 var from := -1
+# Where the drawing finger is; off the picture when there is none.
+const NOWHERE := Vector2(-1, -1)
+var finger := NOWHERE
 
 func _init() -> void:
 	id = "nyx"
 	friend = "nyx"
 	title = "A constellation of your own"
-	intro = "Tap a star, and then another. Tap the same star again to lift your paw."
+	intro = "Tap a star, and then another, or draw from star to star. Tap the same star again to lift your paw."
 	keep_text = "Name it and keep it"
 
 func fresh() -> Dictionary:
 	from = -1
+	finger = NOWHERE
 	return {"sky": 0, "lines": []}
 
 func something() -> bool:
@@ -56,11 +61,38 @@ func build(box: VBoxContainer) -> void:
 		changed("Nyx turns you round, gently, by one sleeve.")]])
 	box.add_child(MoonUI.label("This part is empty again if you look away, unless you keep it." if something() else "There is no right shape. There are no wrong ones either.", 17, Color("bfb0cc")))
 
-func touched(point: Vector2) -> void:
+func star_at(point: Vector2, near: float = NEAR) -> int:
 	var field: Array = SKIES[int(state.sky)]
 	var nearest := -1
 	for index in field.size():
-		if point.distance_to(field[index]) < NEAR and (nearest < 0 or point.distance_to(field[index]) < point.distance_to(field[nearest])): nearest = index
+		if point.distance_to(field[index]) < near and (nearest < 0 or point.distance_to(field[index]) < point.distance_to(field[nearest])): nearest = index
+	return nearest
+
+func grabs(point: Vector2) -> bool:
+	return star_at(point) >= 0
+
+# A quick finger is reported here and there, so the way between is walked.
+# Passing close to a star is not reaching it: drawing has to come nearer than
+# a tap does.
+func drawn(start: Vector2, to: Vector2) -> void:
+	if finger == NOWHERE:
+		finger = start
+		from = star_at(start)
+	var steps := maxi(1, ceili(finger.distance_to(to) / 8.0))
+	var began := finger
+	finger = to
+	for step in range(1, steps + 1):
+		var star := star_at(began.lerp(to, float(step) / steps), 18.0)
+		if star >= 0 and star != from: touched(SKIES[int(state.sky)][star])
+	picture.queue_redraw()
+
+func lifted() -> void:
+	finger = NOWHERE
+	from = -1
+	changed(said, false)
+
+func touched(point: Vector2) -> void:
+	var nearest := star_at(point)
 	if nearest < 0: return
 	if from == nearest: from = -1
 	elif from < 0: from = nearest
@@ -98,4 +130,5 @@ func paint(canvas: Control, t: float) -> void:
 		var lit := index in used
 		canvas.glow(field[index], 24 if lit else 15, Color(Color("fff0c8"), (0.55 if lit else 0.30) + 0.08 * sin(t * 1.2 + index)))
 		canvas.star(field[index], 9.0 if lit else 6.0, Color("fff5da") if lit else Color("d5cbe6"))
+	if from >= 0 and finger != NOWHERE: canvas.draw_line(field[from], finger, Color(Color("f0e2b8"), 0.45), 2, true)
 	if from >= 0: canvas.draw_arc(field[from], 17, 0, TAU, 30, Color("d6ba85"), 2, true)

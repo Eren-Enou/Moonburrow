@@ -9,6 +9,8 @@ const SIZE := Vector2(480, 420)
 const NIGHT := Color("191324")
 
 signal touched(point: Vector2)
+signal drawn(from: Vector2, to: Vector2)  # a finger drawing, see `grabs`
+signal lifted
 
 var painter: Callable
 var still := false       # reduced motion: one moment, held
@@ -16,6 +18,10 @@ var moment := 1.4        # which moment that is
 var clock := 0.0
 var begun := 0.0         # when the last thing started, by `clock`
 var pressed_at := Vector2(-1, -1)
+# point -> bool: a finger put down there draws, and does not scroll the page.
+var grabs := Callable()
+var grabbed := false
+var drawing := false
 
 static var soft: GradientTexture2D
 
@@ -55,9 +61,26 @@ func _draw() -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 func _gui_input(event: InputEvent) -> void:
+	if grabbed and (event is InputEventScreenTouch or event is InputEventScreenDrag): accept_event()
+	if grabbed and event is InputEventMouseMotion:
+		accept_event()
+		if drawing or event.position.distance_to(pressed_at) >= 14.0:
+			drawing = true
+			drawn.emit(fit().affine_inverse() * pressed_at, fit().affine_inverse() * event.position)
+		return
 	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT: return
 	if event.pressed:
 		pressed_at = event.position
+		drawing = false
+		grabbed = grabs.is_valid() and grabs.call(fit().affine_inverse() * event.position)
+		if grabbed: accept_event()
+		return
+	if grabbed: accept_event()
+	grabbed = false
+	if drawing:
+		drawing = false
+		pressed_at = Vector2(-1, -1)
+		lifted.emit()
 		return
 	# A tap, not the end of a scroll.
 	if pressed_at.x >= 0 and event.position.distance_to(pressed_at) < 14.0:

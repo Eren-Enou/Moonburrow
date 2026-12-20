@@ -401,6 +401,7 @@ func build_shell() -> void:
 		column.add_child(caption)
 		navigation.add_child(button)
 		navigation_buttons[destination] = button
+	add_child(MoonMoreBelow.new(scroll, MoonUI.INK))
 	apply_safe_area()
 
 func clear_content() -> void:
@@ -546,8 +547,11 @@ func navigate(destination: String) -> void:
 	else:
 		show_page(destination)
 
+# The tab a page belongs to. The books and the Atelier open from Home, and
+# Android's Back leads there again.
 func nav_key(destination: String) -> String:
-	return "Wander" if destination in ["Wander", "Place", "Forage"] else destination
+	if destination in ["Place", "Forage"]: return "Wander"
+	return "Home" if destination in ["Journal", "Collections", "Atelier"] else destination
 
 func home() -> void:
 	var milestone_name := "The Forgotten Burrow"
@@ -563,6 +567,7 @@ func home() -> void:
 	content.add_child(doors)
 	doors.add_child(door("OpenAtelier", "Keeper’s Atelier", "create & dress", show_page.bind("Atelier")))
 	if not alone: doors.add_child(door("OpenJournal", "Moon Journal", journal_view.entry_text(), show_page.bind("Journal")))
+	if not alone: wish_line()
 	var room := Control.new()
 	room.name = "Room"
 	room.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -671,7 +676,7 @@ func home() -> void:
 		content.add_child(changes)
 		for entry in [["HomeArrange", "Arrange the room", "room"], ["HomeLight", "Change the light", "lights"]]:
 			changes.add_child(sanctuary_view.small(entry[1], entry[0], sanctuary_view.open_section.bind(entry[2])))
-	if not alone: wish_card()
+	if not alone and next_familiar().is_empty(): wish_card()
 	ideas_card()
 	if not state.value.atelier.project.is_empty(): atelier_view.project_card(content)
 	var companion := MoonUI.card(content)
@@ -744,6 +749,18 @@ func wish_card() -> void:
 		card.add_child(wish_action)
 	else:
 		content.add_child(MoonUI.label("Every little soul. One place to belong.", 23, MoonUI.GOLD))
+
+# With friends at home the same wish is one line above the room: below it, the
+# next step lay past the edge of the screen.
+func wish_line() -> void:
+	var next := next_familiar()
+	if next.is_empty(): return
+	var recipe: String = catalog.find_entry("recipes", next.offering).name
+	var line := door("WishAction", "A small wish", {
+		"gather": "Gather for %s" % recipe,
+		"brew": "Your pantry has everything for %s" % recipe,
+		"altar": "%s is prepared; someone is waiting" % recipe}[wish_step(next)], follow_wish)
+	content.add_child(line)
 
 # A way into one of the burrow's books: its name, and what waits inside.
 func door(node_name: String, title: String, detail: String, action: Callable) -> Button:
@@ -1357,6 +1374,11 @@ func grimoire_screen() -> void:
 		row.add_child(text)
 		text.add_child(MoonUI.label((familiar.name + (" · NEW" if familiar.id in state.value.new_familiars else "")) if found else "An unknown friend", 22, MoonUI.GOLD))
 		text.add_child(MoonUI.label((familiar.affinity + " · " + familiar.rarity) if found else "Drawn to " + catalog.find_entry("recipes", familiar.offering).name, 17))
+		for tale in tales.data.tales:
+			if tale.familiar != familiar.id or tales.status(tale.id) not in ["available", "active"]: continue
+			var waiting := MoonUI.label("Has something to tell you" if tales.available(tale.id) else "In the middle of “%s”" % tales.tale(tale.id).name, 17, Color("e7a3c0"))
+			waiting.name = "GrimoireTale_" + str(tale.id)
+			text.add_child(waiting)
 		card.add_child(MoonUI.button("Read their page" if found else "A whisper in the margins", show_profile.bind(familiar.id)))
 
 func decor_screen() -> void:
@@ -1841,7 +1863,12 @@ func show_profile(id: String, back: Callable = Callable()) -> void:
 			beside.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			together.add_child(beside)
 		for tale in tales.data.tales:
-			if tale.familiar == id and tales.done(tale.id): memories_view.link(box, "Remember “%s”" % tales.tale(tale.id).name, "ProfileTale_" + tale.id, tales_view.remember.bind(str(tale.id), here))
+			if tale.familiar != id: continue
+			# A tale to hear or go on with, which else only Home and the Journal knew.
+			if tales.status(tale.id) in ["available", "active"]:
+				var words := "Hear %s out" % familiar.name if tales.available(tale.id) else "Go on with “%s”" % tales.tale(tale.id).name
+				memories_view.link(box, words, "ProfileTaleNow_" + tale.id, tell_tale.bind(str(tale.id)))
+			if tales.done(tale.id): memories_view.link(box, "Remember “%s”" % tales.tale(tale.id).name, "ProfileTale_" + tale.id, tales_view.remember.bind(str(tale.id), here))
 		if wandering.open(bond.place):
 			var haunt: String = wandering.location(bond.place).name
 			if wandering.progress(bond.place).x > 0: memories_view.link(box, "Often found at %s" % haunt, "ProfilePlace", memories_view.album.bind(str(bond.place), here))
@@ -1859,6 +1886,15 @@ func show_profile(id: String, back: Callable = Callable()) -> void:
 		if state.value.familiars.size() < int(familiar.unlock):
 			hint = "Welcome %s to reveal the way." % remaining_friend_phrase(int(familiar.unlock))
 		box.add_child(MoonUI.label(hint, 20))
+
+# From a familiar's page into their tale. A part that is gathered or given is
+# done from its card in the Journal.
+func tell_tale(id: String) -> void:
+	if tales.available(id) or str(tales.stage(id).type) in MoonTales.TALK_TYPES:
+		tales_view.open(id)
+		return
+	close_overlay()
+	journal_view.open_at(id)
 
 func remaining_friend_phrase(required: int) -> String:
 	var remaining := maxi(0, required - state.value.familiars.size())
@@ -1983,6 +2019,12 @@ func reset_game() -> void:
 	store.save(state)
 	selected = -1
 	pending_placement = ""
+	# Nothing half-done in the old sanctuary carries on in the new one.
+	opened_recipe = ""
+	seating = {}
+	tales_view.tellings.clear()
+	journal_ready_seen = journal.ready_count()
+	tales_ready_seen = tales_view.ready_count()
 	status = "A new beginning, beneath the same moon."
 	close_overlay()
 	show_page("Home")

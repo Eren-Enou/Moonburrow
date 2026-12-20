@@ -464,12 +464,17 @@ func on_screen() -> void:
 		check(action != null and action.text == ["Place the dew", "Clear the rim", "Open the gap"][step], "One plain action: " + str(action.text if action != null else "none"))
 		check(str(app.overlay.find_child("TalePortrait", true, false).get_meta("art")).ends_with("morel_garden.png"), "Morel, seated")
 		await framed(ratio, PHASES[step])
+		app.audio.heard.clear()
+		var sfx: float = app.audio.sfx_db
+		app.audio.sfx_db = -20.0
 		# Three quick taps, and one on whatever took its place, are one action.
 		for tap in 3: action.pressed.emit()
 		var next := button("TaleBeatNext_")
 		if next != null: next.pressed.emit()
 		await settle(2)
 		check(app.tales.stage(ID).id == STAGES[step + 3] and app.tales.grown_to(ID, SCENE) == PHASES[step + 1], "Quick taps grow it once: " + app.tales.stage(ID).id)
+		app.audio.sfx_db = sfx
+		check(app.audio.heard.has("discovery" if step == 2 else "craft"), "Growing is heard: " + str(app.audio.heard.keys()))
 		var before: Control = app.overlay.find_child("TaleGrewFrom", true, false)
 		check(before != null and "bark" in shown(before) and earlier[step] in shown(before), "The change is seen happening")
 		check(find_tales(on_disk()).active[ID].stage == STAGES[step + 3], "and is already saved")

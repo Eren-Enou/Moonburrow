@@ -35,6 +35,49 @@ func keep_as(shop: Control, title: String) -> void:
 	(shop.find_child("NameField", true, false) as LineEdit).text = title
 	check(press(shop, "KeepIt"), "It can be kept")
 
+# One finger on the screen, through these points of the picture.
+func finger(picture: Control, points: Array) -> void:
+	var at := func(point: Vector2) -> Vector2: return picture.get_global_transform_with_canvas() * (picture.fit() * point)
+	for down in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.pressed = down
+		touch.position = root.get_final_transform() * at.call(points[0] if down else points.back())
+		Input.parse_input_event(touch)
+		await process_frame
+		if not down: continue
+		for index in range(1, points.size()):
+			for step in range(1, 5):
+				var drag := InputEventScreenDrag.new()
+				drag.position = root.get_final_transform() * at.call(points[index - 1].lerp(points[index], step / 4.0))
+				drag.relative = (points[index] - points[index - 1]) / 4.0
+				Input.parse_input_event(drag)
+				await process_frame
+	await process_frame
+
+# Drawn with a finger: the page holds still under it, and scrolls from anywhere
+# that is not a star.
+func draw_stars(shop: Control, nyx: RefCounted) -> void:
+	root.size = Vector2i(540, 700)
+	Input.emulate_mouse_from_touch = true
+	for frame in 4: await process_frame
+	var lines: Array = nyx.state.lines.duplicate(true)
+	nyx.state = nyx.fresh()
+	var picture: Control = shop.find_child("Picture", true, false)
+	var scroll: Node = picture
+	while not scroll is ScrollContainer: scroll = scroll.get_parent()
+	check(scroll.get_v_scroll_bar().max_value > scroll.get_v_scroll_bar().page, "The page is long enough to scroll")
+	var sky: Array = nyx.SKIES[0]
+	await finger(picture, [sky[6], sky[4], sky[12]])
+	check(nyx.state.lines == [[6, 4], [4, 12]], "Drawn from star to star without lifting: %s" % str(nyx.state.lines))
+	check(nyx.from == -1 and nyx.finger == nyx.NOWHERE, "Lifting the finger ends it")
+	check(scroll.scroll_vertical == 0, "The page holds still under a drawing finger: %d" % scroll.scroll_vertical)
+	await finger(picture, [sky[6], Vector2(400, 330)])
+	check(nyx.state.lines.size() == 2, "A line that reaches no star is not kept")
+	await finger(picture, [Vector2(250, 415), Vector2(250, 150)])
+	check(nyx.state.lines.size() == 2 and scroll.scroll_vertical > 0, "From open sky the page scrolls: %d" % scroll.scroll_vertical)
+	nyx.state = {"sky": 0, "lines": lines}
+	nyx.changed("")
+
 func run() -> void:
 	if FileAccess.file_exists(PATH): DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 	var before := DirAccess.get_files_at("user://")
@@ -134,6 +177,7 @@ func run() -> void:
 	check(nyx.state.lines.size() == 3, "The same line is not drawn twice")
 	press(shop, "NyxUndo")
 	check(nyx.state.lines.size() == 2, "A line comes back")
+	await draw_stars(shop, nyx)
 	keep_as(shop, "The Teapot")
 	for sky in nyx.SKIES:
 		for a in sky.size():
