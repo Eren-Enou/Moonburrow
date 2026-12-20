@@ -10,6 +10,8 @@
 
 **Needs the developer:** a yes to building and installing 54; a reading of Morel; Wisp's narrative; the merges (MB-0001, this branch).
 
+**Morel, what is shown and what is open:** [tales/MOREL_ACCEPTANCE.md](tales/MOREL_ACCEPTANCE.md). **Messages between Claude and Codex:** Moonburrow-Studio, START_HERE.md.
+
 **For Astra and Codex:** what Wisp, Cinder, Selene and Nyx each still need is in [tales/ENGINEERING_CONTRACTS.md](tales/ENGINEERING_CONTRACTS.md). Codex: `latest-engineering` should move to `cfe4b4f`; the art itself is unchanged. New deliveries: `python mb.py packages` in Moonburrow-Studio lists what is in `zips/`.
 
 **Pictures of every tale page:** `python tools/viewport_review.py moto-g --script tests/tale_walk_test.gd --out DIR` (`--screens` takes tale ids).
