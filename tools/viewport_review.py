@@ -95,6 +95,7 @@ def main():
     parser.add_argument('--screens', default='', help='only these, separated by commas')
     parser.add_argument('--out', type=Path, default=None)
     parser.add_argument('--cutout', type=int, default=None, help='pixels held back at the top for the camera')
+    parser.add_argument('--script', default='tools/viewport_review.gd', help='tests/tale_walk_test.gd draws every page of every tale (--screens names tales)')
     parser.add_argument('--seconds', type=int, default=240)
     args = parser.parse_args()
     if sys.platform != 'win32':
@@ -105,7 +106,7 @@ def main():
     (out / 'report.json').unlink(missing_ok=True)
     log = out / 'godot.log'
     command = [GODOT, '--path', ROOT, '--rendering-driver', 'opengl3', '--audio-driver', 'Dummy', '--resolution', '320x320',
-               '--log-file', log, '--script', 'tools/viewport_review.gd', '--', size[0], size[1], out.as_posix(),
+               '--log-file', log, '--script', args.script, '--', size[0], size[1], out.as_posix(),
                CUTOUTS.get(args.phone, 0) if args.cutout is None else args.cutout, args.screens]
     code = run_hidden(command, args.seconds)
     if code is None:

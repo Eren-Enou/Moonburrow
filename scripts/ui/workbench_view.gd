@@ -59,6 +59,7 @@ func open(tale_id: String) -> void:
 	for specimen in experiment.specimens:
 		var put := small(str(specimen.short), place.bind(str(specimen.id)), "Specimen_" + specimen.id, here)
 		put.tooltip_text = str(specimen.name)
+		put.set_meta("toggles", true)
 		put.icon = MoonUI.texture(str(specimen.art))
 		put.expand_icon = true
 		put.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -127,7 +128,7 @@ func small(text: String, action: Callable, node_name: String, enabled: bool) -> 
 	tick.autowrap_mode = TextServer.AUTOWRAP_OFF
 	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tick.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	tick.position = Vector2(9, 3)
+	tick.position = Vector2(5, 1)
 	tick.hide()
 	made.add_child(tick)
 	return made

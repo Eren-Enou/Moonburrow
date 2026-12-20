@@ -147,7 +147,9 @@ func screens() -> void:
 	await shot("memory_find", func() -> void: app.memories_view.look_back("meadow_signpost", app.memories_view.album.bind("meadow")))
 	await shot("memory_story", func() -> void: app.wander_view.show_story())
 	await shot("memory_tale", func() -> void:
-		app.tales.record().done["velvet_masquerade"] = {"picks": {}, "keepers": {str(app.tales.tale("velvet_masquerade").ending_keeper): app.tales.keeper_record(keeper()).duplicate(true)}}
+		var mask := {}
+		for category in MoonTales.scene_def("velvet_mask").categories: mask[category.id] = MoonTales.default_selection(category)
+		app.tales.record().done["velvet_masquerade"] = {"picks": {}, "scenes": {"velvet_mask": mask}}
 		app.tales_view.remember("velvet_masquerade"))
 	app.tales.record().done.erase("velvet_masquerade")
 	app.state.value.wander.notes = kept

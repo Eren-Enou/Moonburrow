@@ -200,6 +200,11 @@ func open(id: String) -> void:
 func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206, beat_pose: String = "") -> VBoxContainer:
 	var box: VBoxContainer = app.moment(app.dialog(item.name, footer, footer_action))
 	box.name = "TaleDialog"
+	if app.store.unsaved:
+		# Behind this page, the line that usually says so cannot be seen.
+		var note := MoonUI.label("This could not be saved just now. Your place is kept while the game stays open, and each step tries again.", 17, Color("e7a3c0"))
+		note.name = "TaleUnsaved"
+		box.add_child(note)
 	if portrait_height <= 0.0: return box
 	var holder := CenterContainer.new()
 	box.add_child(holder)
@@ -460,7 +465,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	app.effects.enter(box)
 	if beat.has("cue"): app.audio.play_cue(str(beat.cue))
 	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
-	if beat.has("picture"): box.add_child(picture(id, "", 220, str(beat.picture)))
+	if beat.has("picture"): box.add_child(picture(id, "", 206, str(beat.picture)))
 	# What was made together, as it stands.
 	if beat.has("scene"):
 		# Something that grew just now is seen growing.
@@ -507,6 +512,9 @@ func answer_beat(id: String, index: int, option_id: String, written: String = ""
 	keep()
 	converse(id, index + 1, result.lines)
 
+static func field_style(field: LineEdit) -> void:
+	for state in ["normal", "focus"]: field.add_theme_stylebox_override(state, MoonUI.style(Color("231e2c"), MoonUI.GOLD if state == "focus" else Color("56465f")))
+
 # A name of the player's own for what they found, shown afterwards exactly as
 # they wrote it. The names offered before are one tap back.
 func write_name(id: String, index: int, option_id: String) -> void:
@@ -521,7 +529,7 @@ func write_name(id: String, index: int, option_id: String) -> void:
 	field.name = "DiscoveryNameField"
 	field.max_length = MoonExperiments.MAX_NAME
 	field.placeholder_text = "Up to %d letters" % MoonExperiments.MAX_NAME
-	for state in ["normal", "focus"]: field.add_theme_stylebox_override(state, MoonUI.style(Color("231e2c"), MoonUI.GOLD if state == "focus" else Color("56465f")))
+	field_style(field)
 	field.custom_minimum_size.y = 66
 	field.add_theme_font_size_override("font_size", 23)
 	box.add_child(field)
@@ -556,7 +564,10 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	if is_instance_valid(app.overlay) and app.overlay.has_meta("arranging") and app.overlay.get_meta("arranging") == id:
 		at = (app.overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical
 	var leave := leave_redesign.bind(id) if redesigning else Callable()
-	var box := scene(item, "Done" if practising else (domain.redesign_word(id, "cancel") if redesigning else "Not now"), leave, 90 if practising or redesigning or grows(str(scene_data.id)) else 120)
+	# The more there is to choose, the smaller what stands above it, so that
+	# the last choice and the way on are on the screen with the first.
+	var crowded: bool = scene_data.categories.any(func(category: Dictionary) -> bool: return category.has("colors"))
+	var box := scene(item, "Done" if practising else (domain.redesign_word(id, "cancel") if redesigning else "Not now"), leave, 90 if practising or redesigning or grows(str(scene_data.id)) else (76 if crowded else 120))
 	app.overlay.set_meta("arranging", id)
 	if redesigning:
 		app.overlay.set_meta("back", leave)
@@ -572,6 +583,7 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	# Every choice, and the way on, in reach below it on the phone, under the
 	# space it keeps for its camera (seen on the Moto G, Playtest 53).
 	var tall := minf(roomy(str(scene_data.id)), 225.0) if grows(str(scene_data.id)) else roomy(str(scene_data.id))
+	if crowded and not practising: tall = minf(tall, 202.0)
 	box.add_child(picture(id, scene_data.id, tall, "", {}, str(phases[0].id) if not phases.is_empty() else ""))
 	if not reaction.is_empty():
 		var said_line := MoonUI.label(reaction, 20, Color("e7a3c0"))
@@ -591,7 +603,8 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	for category in scene_data.categories:
 		box.add_child(MoonUI.label(str(category.name), 22, MoonUI.GOLD))
 		var grid := GridContainer.new()
-		grid.columns = 3
+		# Four sit in one row: a fourth on its own reads as something apart.
+		grid.columns = 4 if category.options.size() == 4 else 3
 		grid.name = "TaleSceneOptions_" + category.id
 		box.add_child(grid)
 		for option in category.options:
@@ -796,6 +809,7 @@ func name_it(id: String) -> void:
 	field.name = "TaleNameField"
 	field.max_length = MoonTales.MAX_GIVEN_NAME
 	field.placeholder_text = "A name of your own"
+	field_style(field)
 	field.custom_minimum_size.y = 66
 	field.add_theme_font_size_override("font_size", 25)
 	var ideas := HFlowContainer.new()
@@ -938,12 +952,14 @@ func show_result(id: String, result: Dictionary) -> void:
 		open(id)
 		return
 	var onward := Callable()
+	# One way on at a time: beside "Carry on talking", the footer leaves.
+	var talking := not finished and str(domain.stage(id).get("type", "")) in MoonTales.TALK_TYPES
 	if app.page == "Journal":
 		# A finished tale has just moved to Memories; go there with it.
 		onward = back_to_journal if not finished else func() -> void:
 			app.close_overlay()
 			app.journal_view.open_at(id)
-	var box := scene(item, "Carry on" if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206)
+	var box := scene(item, ("Not now" if talking else "Carry on") if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206)
 	lines(box, result.lines)
 	if finished:
 		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))

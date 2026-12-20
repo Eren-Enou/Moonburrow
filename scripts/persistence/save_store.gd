@@ -3,6 +3,9 @@ extends RefCounted
 
 var base_path: String
 var writable := true
+# The last save did not reach the disk. The game goes on from memory, every
+# later action tries again, and the pages in front of the player say so.
+var unsaved := false
 var notice := ""
 var catalog: MoonCatalog
 var atelier := MoonAtelierCatalog.new()
@@ -298,6 +301,10 @@ func known_good() -> bool:
 	return valid_source(read_file(base_path))
 
 func save(state: MoonState) -> bool:
+	unsaved = not write(state)
+	return not unsaved
+
+func write(state: MoonState) -> bool:
 	if not writable or not valid(state.value):
 		return false
 	var pending := base_path + ".tmp"

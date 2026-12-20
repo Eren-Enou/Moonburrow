@@ -142,7 +142,7 @@ func _ready() -> void:
 	build_shell()
 	get_viewport().size_changed.connect(check_safe_area)
 	effects = MoonEffects.new()
-	MoonUI.answer_press = effects.press
+	MoonUI.answer_press = tapping
 	add_child(effects)
 	show_page("Home")
 	if not store.notice.is_empty():
@@ -186,6 +186,7 @@ func keep_clear(margin: MarginContainer, usual: Dictionary) -> void:
 	for side in usual: margin.add_theme_constant_override("margin_" + side, MoonSafeArea.margin(usual[side], safe[side]))
 
 func _process(delta: float) -> void:
+	note_turning()
 	safe_wait += delta
 	if safe_wait >= 1.0:
 		safe_wait = 0.0
@@ -235,10 +236,56 @@ func lift_above_keyboard(keyboard_top: float) -> void:
 # focused, outlined in gold as if it had been chosen. Keyboard focus, which
 # never drags, is left alone.
 func _input(event: InputEvent) -> void:
+	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed and tail_of_a_tap(event.position):
+		get_viewport().set_input_as_handled()
+		return
 	if finger_only and event is InputEventScreenTouch and event.index == 0 and not event.pressed: pointer_away.call_deferred()
 	if not event is InputEventScreenDrag: return
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused is BaseButton and not (focused as BaseButton).is_pressed(): focused.release_focus()
+
+# A hurried double tap is one tap. A page that answers the first is gone by
+# the second, which would land on whatever came to rest in the same place: a
+# line nobody read, or an answer to a question nobody saw, kept for good. So
+# a second tap in the same spot counts only if the button it began with is
+# still there. Pages outside dialogs change in place and are left alone:
+# foraging quickly is foraging quickly.
+const TAIL := 350
+const SETTLING := 200
+const SAME_SPOT := 60.0
+var tapped: Button
+var tapped_at := Vector2.ZERO
+var tapped_when := -TAIL
+var tapped_over := 0
+var turning := 0
+var turned_when := -SETTLING
+
+func overlay_id() -> int:
+	return int(overlay.get_instance_id()) if is_instance_valid(overlay) else 0
+
+# Once a frame: when the dialog last changed, as the player sees it.
+func note_turning() -> void:
+	if turning == overlay_id(): return
+	turning = overlay_id()
+	turned_when = Time.get_ticks_msec()
+
+func tapping(button: Button, down: bool) -> void:
+	effects.press(button, down)
+	if not down: return
+	tapped = button
+	tapped_at = button.get_global_mouse_position()
+	tapped_when = Time.get_ticks_msec()
+	tapped_over = overlay_id()
+
+func tail_of_a_tap(at: Vector2) -> bool:
+	if tapped_when < 0 or at.distance_to(tapped_at) > SAME_SPOT: return false
+	if tapped_over == 0 and overlay_id() == 0: return false
+	var now := Time.get_ticks_msec()
+	if is_instance_valid(tapped) and tapped.is_visible_in_tree() and tapped.get_global_rect().has_point(at):
+		# Still there: the same thing again, unless again would undo it.
+		return tapped.has_meta("toggles") and now - tapped_when < TAIL
+	# A page slow to open is still opening, however long ago the tap was.
+	return now - tapped_when < TAIL or turning != overlay_id() or (tapped_over != overlay_id() and now - turned_when < SETTLING)
 
 # The pointer leaves the screen with the finger. Left where a scroll ended,
 # it lit up whatever came to rest under it, as if that had been chosen.
@@ -483,7 +530,9 @@ func advance_tutorial() -> void:
 
 func tutorial_hint() -> String:
 	var hints := ["Welcome, Keeper.", "Forage Leaves twice to find two sprouts.", "Tap one sprout, then the other to merge.", "Select Moonleaf and Store in pantry.", "Visit Craft and brew a Clover Biscuit.", "Place your Clover Biscuit at the altar.", ""]
-	return hints[clampi(int(state.value.tutorial), 0, 6)]
+	# Back on the very first page leaves the opening untold; the board still
+	# says what to do first.
+	return hints[clampi(int(state.value.tutorial), 1, 6)]
 
 func heading(title: String, subtitle: String) -> void:
 	content.add_child(MoonUI.label(title, 32, MoonUI.IVORY))
@@ -1616,6 +1665,7 @@ func dialog(title: String, footer_text: String = "Carry on", footer_action: Call
 	var footer := MoonUI.button(footer_text, action)
 	footer.name = "DialogAction"
 	column.add_child(footer)
+	overlay.add_child(MoonMoreBelow.new(scroller, veil.color))
 	if not again: effects.enter(scroller)
 	return inner
 

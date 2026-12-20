@@ -479,6 +479,25 @@ func on_screen() -> void:
 		app.tales_view.open(ID)
 		await settle()
 		check(["emerge", "develop", "crystalroot"][step] in shown() and app.overlay.find_child("TaleGrewFrom", true, false) == null, "Picked up where it was left, without growing again")
+	# The phone will not write: the tale goes on, says so where it can be seen,
+	# and the next step that can be saved saves everything.
+	var place: String = app.store.base_path
+	var until_now := JSON.stringify(find_tales(on_disk()))
+	app.store.base_path = "user://no-such-folder/save.json"
+	await press("TaleBeatNext_")
+	await press("TaleAnswer_morel_garden_dream_v3_end_response_leave")
+	check(app.overlay.find_child("TaleUnsaved", true, false) != null and app.tales.stage(ID).id == "dream_v3_reveal", "A page that could not be saved says so: " + words())
+	check(JSON.stringify(find_tales(on_disk())) == until_now, "and the save before it is as it was")
+	app.store.base_path = place
+	app.show_page("Home")
+	app.act({"ok": true, "message": ""})
+	app.close_overlay()
+	check(not app.store.unsaved and find_tales(on_disk()).active[ID].picks.has("dream_v3_end_response"), "The next step saves it, and nothing is lost")
+	# Back to before the answer, for the rest of the telling.
+	app.tales.record().active[ID].picks.erase("dream_v3_end_response")
+	app.tales_view.open(ID)
+	await settle()
+	check(app.overlay.find_child("TaleUnsaved", true, false) == null, "and no more is said of it")
 	check(words().contains("Crystalroot. See how it’s tucked") and not words().contains("Moonbloom") and not words().contains("Wildsong"), "What grew, and only that")
 	await press("TaleBeatNext_")
 	await press("TaleAnswer_morel_garden_dream_v3_end_response_again")
