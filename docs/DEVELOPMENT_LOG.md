@@ -11,6 +11,7 @@ On `feat/wisp-morel-integration`, after `8c0e0d0`. In no build; desktop only, no
 - **Morel's garden is heard growing.** Each growth has the game's own "craft" sound and the last its "discovery" sound, where there was only a page turning. No new sound was made; a beat's own `cue` still comes first.
 - **Starting again starts everything again.** A tale half told a second time, and what was "ready", came along from the old sanctuary until the app was closed.
 - **A choice still being drawn shows a faint crescent,** in the Atelier and the sketchbook, instead of an empty square (Codex's audit).
+- **A new colour is a small sample with its name.** It was a bare band across the page that looked like a fault (Codex's review of all 76 tale pages).
 - **Chimes are made ahead.** Each was worked out when first heard: 52 ms on the desktop for an arrival, several times that on a phone, just as the friend appears. A worker makes them all at launch; they sound the same. Whether this was the 452 ms pause is not known.
 - **For Cinder, when there is a story:** the quilt in both places, as a draft in tests.
 - **For Selene, when there is a story:** a saved Keeper can be drawn inside a painted frame ([contracts](tales/ENGINEERING_CONTRACTS.md)). Nothing in the game uses it.

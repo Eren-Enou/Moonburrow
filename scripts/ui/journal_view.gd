@@ -164,12 +164,22 @@ func finish_project(id: String) -> void:
 func reward_preview(box: VBoxContainer, palette: String) -> void:
 	if palette.is_empty() or not app.wandering.data.palettes.has(palette): return
 	var rgba: Array = app.wandering.data.palettes[palette].rgba
-	var swatch := ColorRect.new()
+	# A small sample with its name: a bare band of colour looked like a mistake.
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(row)
+	var swatch := Panel.new()
 	swatch.name = "ProjectSwatch"
 	swatch.mouse_filter = Control.MOUSE_FILTER_PASS
-	swatch.color = Color(rgba[0], rgba[1], rgba[2], 1.0)
-	swatch.custom_minimum_size = Vector2(0, 40)
-	box.add_child(swatch)
+	swatch.add_theme_stylebox_override("panel", MoonUI.style(Color(rgba[0], rgba[1], rgba[2], 1.0), MoonUI.GOLD))
+	swatch.custom_minimum_size = Vector2(72, 40)
+	row.add_child(swatch)
+	var its_name := MoonUI.label(str(app.wandering.data.palettes[palette].name), 19)
+	its_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	its_name.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	row.add_child(its_name)
 	var keepers: Array = app.state.value.atelier.keeper_designs
 	if keepers.is_empty() or app.wandering.data.palettes[palette].get("skin", false): return
 	var record: Dictionary = keepers[0]
