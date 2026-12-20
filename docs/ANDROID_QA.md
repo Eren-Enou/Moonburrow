@@ -1,5 +1,28 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 19, night — Playtest 53 on Moto G: Morel's tale
+
+**Build:** 53 (source `7f8593e`, SHA-256 `35f38a6e…9a7e3659`) over 52, a same-key update with the developer's yes. **53 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary; the developer's "Painted Atelier · continue" was not opened. Captures: `.tools/android-playtest/p53` in the wisp-morel worktree (ignored). Automated taps and screenshots, not human acceptance.
+
+| Check, with real taps | Result |
+|---|---|
+| The older save opens; Morel's card in the Journal | **Pass** |
+| Lichen, bark, amethyst: each drawn at once, with its remark | **Pass** |
+| First view of the arranging page | **Fault.** The bottom of "Set the habitat" was cut off by the space kept for the camera; still tappable. Fixed after the run (`9e23e1c`) and measured by `garden_test`; not in 53 |
+| Four phases to Crystalroot | **Pass** |
+| Two quick taps on "Place the dew" and on "That's its name" | **Pass.** One step each |
+| Force-stop at the second phase, reopen | **Pass.** Part 4 of 8, same picture and words |
+| A name on the phone's own keyboard; Back closes it | **Pass.** The field stays above the keyboard and keeps the name |
+| Ending, Memories, Remember it | **Pass** |
+| Redesign to open moonlight, preview, keep | **Pass.** Moonbloom |
+| Force-stop, reopen: first garden and living garden | **Pass.** Memory still Crystalroot, living garden still Moonbloom |
+| Home and back | **Pass.** Same page |
+| Memory | 239 MiB PSS |
+| Log of the last launch | No errors. Earlier launches' logs were not read |
+| Wildsong, leaving it unnamed, Cancel, sound, frame rate, a person's reading of it | Not checked |
+
+The app is stopped.
+
 ## December 17, late — Playtest 52 on Moto G: all eight in their newer paintings
 
 **Build:** 52 (source `6d5ac12`, SHA-256 `1db3c035…ec7393698`) over 51, a same-key update with the developer's yes. **52 is installed now.** Main save byte-equal and QA app unchanged at install. Same rehearsal copy. Captures: `.tools/android-playtest/p52` (ignored). Automated taps and screenshots, not human acceptance.

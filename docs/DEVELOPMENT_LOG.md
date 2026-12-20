@@ -2,7 +2,7 @@
 
 ## December 19, 2026 (later) — Morel's tale, The Garden That Dreamed
 
-On `feat/wisp-morel-integration`. The developer's MB-0002 package arrived (sha256 checked) and its narrative is authorized for development. **In the game now:** the whole tale, with 27 gardens, three outcomes, four phases, an optional name, the first garden as a memory, and the living one to visit and redesign. Not seen on a phone, not played by a person, not final.
+On `feat/wisp-morel-integration`. The developer's MB-0002 package arrived (sha256 checked) and its narrative is authorized for development. **In the game now:** the whole tale, with 27 gardens, three outcomes, four phases, an optional name, the first garden as a memory, and the living one to visit and redesign. Walked through on the Moto G that night (Playtest 53), where the way on from arranging was partly cut off; fixed after it. Not played by a person, not final.
 
 - The `tend` stage written this morning is gone, replaced by `grown` on ordinary conversation stages, which is what the package's checkpoints ask for and is less code. No build ever had it.
 - `tests/garden_test.gd` plays all 324 tellings through the real domain, saving and reopening after every step, then each row's redesign, and the whole tale through the app's dialogs (double taps, Back, failed save, reduced motion, sound off).

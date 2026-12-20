@@ -2,14 +2,14 @@
 
 ## Morel's tale, and Wisp's scene without its words — December 19, 2026 (latest)
 
-**Branch:** `feat/wisp-morel-integration`, on top of MB-0001 (`be9b95a`). Merging it into `feat/keepers-atelier` needs the developer's approval and brings MB-0001 with it. In no build; not seen on a phone.
+**Branch:** `feat/wisp-morel-integration`, on top of MB-0001 (`be9b95a`). Merging it into `feat/keepers-atelier` needs the developer's approval and brings MB-0001 with it. Morel is in Playtest 53, installed on the Moto G and walked through there (ANDROID_QA.md, December 19). The layout fix `9e23e1c` came after it and is in no build.
 
 **Done:** DEVELOPMENT_LOG.md, December 19 (two entries). Morel's tale is in the game (docs/tales/MOREL_ARCHITECTURE.md). Wisp's scene is a technical draft in `tests/fixtures/`, which no player can reach. Button, Hex and Velvet lost their empty "Next: …" pages.
 
 **Needs the developer:**
-- Morel: a reading on the phone. The package's A12 and A13 (phone sizes, keyboard, a fresh player) are not done.
+- Morel: a reading on the phone. Of the package's A12 and A13, the Moto G and its keyboard are done; other phones and a fresh player are not.
 - Wisp: the approved narrative, what (if anything) each lantern place means, the tale's ids and name, its reward.
-- The phone: another session held the device lease. Then a playtest build.
+- A yes to Playtest 54, for the layout fix.
 
 **For Codex:** check Morel's scene in the app against the package (02-Codex-Technical-Art.md, "Art acceptance still needed"). The Studio objective is drafted: Moonburrow-Studio/objectives.
 
