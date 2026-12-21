@@ -1,5 +1,7 @@
 # Agent handoff — Moonburrow
 
+**Phase V art work:** resume `art/technical-production-phase-v`. Eren's new approvals are in [decision record](art-review/phase-v-2026-12-21/DECISIONS.md). Wisp E and Cinder's two quilt placements now have exact selected art packages, verified composites and [Claude handoff](art-review/phase-v-2026-12-21/CLAUDE_HANDOFF.md). Morel retains A and needs no moss painting. Next independent art: Selene portrait-surface/paired review, Nyx painterly Cup trail, then Velvet/Keeper source-intake validators. Claude retains app/device ownership. Check lease status; no protected merge or Android claim from art proofs.
+
 **Creative department export:** `Moonburrow-Creative-Review-01.zip` at `C:/Users/Aaron/CoderViber2/Moonburrow-Studio/zips`, SHA-256 `63fd0ac09de518b2ec3cab683856de384663379af4e7da9b24d5b4b2ca785a84`. [Receipt](art-review/creative-review-01/REPORT.md), [reproducible exporter](../tools/phase3/creative_review_export.py), and [Velvet map brief](art-review/creative-review-01/IVORY_FOLD_MAP_BRIEF.md). Extract then open root `index.html`. This is review only; Claude retains intake/Studio objective ownership and no runtime asset was selected.
 
 ## Current technical art handoff — December 20

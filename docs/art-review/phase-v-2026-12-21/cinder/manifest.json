@@ -1,0 +1,163 @@
+{
+  "status": "both placements Eren-approved for continued production",
+  "approval": "Moonburrow Studio Creative Approval and Production Phase V directive",
+  "canvas": [
+    1280,
+    801
+  ],
+  "background": {
+    "path": "assets/art-prepared/familiar-phase-ii-v1/CINDER-02-v1.png",
+    "sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0",
+    "size": [
+      1280,
+      801
+    ],
+    "alpha": {
+      "zero": 0,
+      "partial": 0,
+      "opaque": 1025280
+    }
+  },
+  "quilt": {
+    "path": "assets/art-prepared/cinder-dual-quilt-v1/quilt.png",
+    "sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f",
+    "size": [
+      293,
+      220
+    ],
+    "alpha": {
+      "zero": 27891,
+      "partial": 36016,
+      "opaque": 553
+    }
+  },
+  "contact_shadow": {
+    "path": "assets/art-prepared/cinder-dual-quilt-v1/contact-shadow.png",
+    "sha256": "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49",
+    "size": [
+      277,
+      182
+    ],
+    "alpha": {
+      "zero": 6529,
+      "partial": 43885,
+      "opaque": 0
+    }
+  },
+  "draw_order": [
+    "approved resting nook",
+    "contact shadow",
+    "folded quilt"
+  ],
+  "positions": [
+    {
+      "technical_position": "hearth",
+      "quilt_at": [
+        289,
+        325
+      ],
+      "shadow_at": [
+        297,
+        349
+      ],
+      "native": {
+        "path": "docs/art-review/phase-v-2026-12-21/cinder/hearth-native.png",
+        "sha256": "b39037b19a79909d31a4a6fe3b1baa521181d16776b74abcd87ed0c0075f7b44",
+        "size": [
+          1280,
+          801
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1025280
+        }
+      },
+      "mobile": {
+        "path": "docs/art-review/phase-v-2026-12-21/cinder/hearth-640.png",
+        "sha256": "44d6c060b61429aa48c71a37ceb3e2a506ea6da6d184da63e1d17bb1073dc257",
+        "size": [
+          640,
+          400
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 256000
+        }
+      }
+    },
+    {
+      "technical_position": "shade",
+      "quilt_at": [
+        784,
+        325
+      ],
+      "shadow_at": [
+        792,
+        349
+      ],
+      "native": {
+        "path": "docs/art-review/phase-v-2026-12-21/cinder/shade-native.png",
+        "sha256": "7e81551374eda99b4c0d07ba46722f217ffd0d22a25ad7334551909c542b4300",
+        "size": [
+          1280,
+          801
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1025280
+        }
+      },
+      "mobile": {
+        "path": "docs/art-review/phase-v-2026-12-21/cinder/shade-640.png",
+        "sha256": "df96e64a6450144fdea673652ff4f08022467796d27343e06e019e428b73eb2d",
+        "size": [
+          640,
+          400
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 256000
+        }
+      }
+    }
+  ],
+  "technical_labels_only": [
+    "hearth",
+    "shade"
+  ],
+  "meaning": {
+    "hearth": "warmth",
+    "shade": "quiet comfort",
+    "neither": "failure or inferior care"
+  },
+  "sleeping_fp1": {
+    "path": "assets/art-prepared/familiar-phase-ii-v1/CINDER-01-FP1.png",
+    "sha256": "4ff5669dd3d826c52880560e0c4f389f6efe19e59ed2889250adbb503b8af6fc",
+    "size": [
+      512,
+      640
+    ],
+    "alpha": {
+      "zero": 234287,
+      "partial": 92909,
+      "opaque": 484
+    }
+  },
+  "sleeping_pose_separate": true,
+  "import": {
+    "format": "lossless PNG RGBA straight alpha",
+    "premultiply_alpha": false,
+    "fix_alpha_border": false,
+    "mipmaps": false,
+    "size_limit": 0
+  },
+  "selected_art_assets": [
+    "assets/art-prepared/cinder-dual-quilt-v1/quilt.png",
+    "assets/art-prepared/cinder-dual-quilt-v1/contact-shadow.png"
+  ],
+  "narrative_ids_and_rewards_pending": true
+}

@@ -1,0 +1,275 @@
+{
+  "status": "Eren-approved for development integration; narrative route remains gated",
+  "approval": "Moonburrow Studio Creative Approval and Production Phase V directive",
+  "canvas": [
+    1188,
+    1320
+  ],
+  "background": {
+    "path": "assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+    "sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+    "size": [
+      1188,
+      1320
+    ],
+    "alpha": {
+      "zero": 0,
+      "partial": 0,
+      "opaque": 1568160
+    }
+  },
+  "wisp_fp3_unchanged": {
+    "path": "assets/art-prepared/wisp-moonwater-v2/wisp_fp3.png",
+    "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3",
+    "size": [
+      410,
+      512
+    ],
+    "alpha": {
+      "zero": 86906,
+      "partial": 122322,
+      "opaque": 692
+    }
+  },
+  "pieces": {
+    "lantern": {
+      "path": "assets/art-prepared/wisp-luminosity-e-v1/lantern.png",
+      "sha256": "57aa18abe41cf6d1f90715f7758fe05a39af0edd8a46cc584bda024ea8e7193e",
+      "size": [
+        79,
+        155
+      ],
+      "alpha": {
+        "zero": 4177,
+        "partial": 7637,
+        "opaque": 431
+      }
+    },
+    "reflection": {
+      "path": "assets/art-prepared/wisp-luminosity-e-v1/reflection.png",
+      "sha256": "e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc",
+      "size": [
+        134,
+        142
+      ],
+      "alpha": {
+        "zero": 1336,
+        "partial": 15502,
+        "opaque": 2190
+      }
+    },
+    "glow": {
+      "path": "assets/art-prepared/wisp-luminosity-e-v1/glow.png",
+      "sha256": "a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225",
+      "size": [
+        134,
+        52
+      ],
+      "alpha": {
+        "zero": 2329,
+        "partial": 4320,
+        "opaque": 319
+      }
+    },
+    "air-halo": {
+      "path": "assets/art-prepared/wisp-luminosity-e-v1/air-halo.png",
+      "sha256": "2878168dee5ead71577fc8bbbbaad04ce1253082d70f37f2aa2a1863df183af9",
+      "size": [
+        160,
+        220
+      ],
+      "alpha": {
+        "zero": 231,
+        "partial": 34969,
+        "opaque": 0
+      }
+    }
+  },
+  "draw_order": [
+    "moonwater",
+    "reflection",
+    "glow",
+    "air-halo",
+    "lantern"
+  ],
+  "positions": [
+    {
+      "position": "left",
+      "top_left": {
+        "reflection": [
+          218,
+          725
+        ],
+        "glow": [
+          218,
+          707
+        ],
+        "air-halo": [
+          206,
+          546
+        ],
+        "lantern": [
+          246,
+          579
+        ]
+      },
+      "native": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-left-native.png",
+        "sha256": "800788bb246d5c032fdd74b1d5ae9a6f74ccf91cd8df023081106abf4e6a39a8",
+        "size": [
+          1188,
+          1320
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1568160
+        }
+      },
+      "mobile": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-left-640.png",
+        "sha256": "0f3e1fdf49b8d44cb1314f288fccf6795f67491fb66ce398dec9728d9174ee84",
+        "size": [
+          640,
+          711
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 455040
+        }
+      },
+      "horizontal_centers": {
+        "lantern": 285.5,
+        "reflection": 285.0,
+        "glow": 285.0,
+        "air-halo": 286.0
+      }
+    },
+    {
+      "position": "centre",
+      "top_left": {
+        "reflection": [
+          503,
+          725
+        ],
+        "glow": [
+          503,
+          707
+        ],
+        "air-halo": [
+          491,
+          546
+        ],
+        "lantern": [
+          531,
+          579
+        ]
+      },
+      "native": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-centre-native.png",
+        "sha256": "e9ee2e021a403492d7b893e0a5c7e27cb45e3ea492f55916f6195ee4574fcac7",
+        "size": [
+          1188,
+          1320
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1568160
+        }
+      },
+      "mobile": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-centre-640.png",
+        "sha256": "38ffd0f1863793f80025ac30653e1c5738db77230bad6a0d70f255f2ce5202e6",
+        "size": [
+          640,
+          711
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 455040
+        }
+      },
+      "horizontal_centers": {
+        "lantern": 570.5,
+        "reflection": 570.0,
+        "glow": 570.0,
+        "air-halo": 571.0
+      }
+    },
+    {
+      "position": "right",
+      "top_left": {
+        "reflection": [
+          788,
+          725
+        ],
+        "glow": [
+          788,
+          707
+        ],
+        "air-halo": [
+          776,
+          546
+        ],
+        "lantern": [
+          816,
+          579
+        ]
+      },
+      "native": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-right-native.png",
+        "sha256": "f3c7c81d389ad9cdc50ad6dfaeb83e1bc63f63f1d1ba94c9222d1d57771d2cc3",
+        "size": [
+          1188,
+          1320
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1568160
+        }
+      },
+      "mobile": {
+        "path": "docs/art-review/phase-v-2026-12-21/wisp/E-right-640.png",
+        "sha256": "d3fc118ba0125e7137f015de8c73f35029a19a3415d6f53891177b6f3c9f5887",
+        "size": [
+          640,
+          711
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 455040
+        }
+      },
+      "horizontal_centers": {
+        "lantern": 855.5,
+        "reflection": 855.0,
+        "glow": 855.0,
+        "air-halo": 856.0
+      }
+    }
+  ],
+  "import": {
+    "format": "lossless PNG RGBA straight alpha",
+    "premultiply_alpha": false,
+    "fix_alpha_border": false,
+    "mipmaps": false,
+    "size_limit": 0
+  },
+  "selected_art_assets": [
+    "assets/art-prepared/wisp-luminosity-e-v1/lantern.png",
+    "assets/art-prepared/wisp-luminosity-e-v1/reflection.png",
+    "assets/art-prepared/wisp-luminosity-e-v1/glow.png",
+    "assets/art-prepared/wisp-luminosity-e-v1/air-halo.png"
+  ],
+  "not_selected": [
+    "B-warm-window",
+    "C-water-light",
+    "D-combined"
+  ],
+  "review_originals_preserved": true
+}
