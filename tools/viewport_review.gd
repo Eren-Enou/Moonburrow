@@ -231,6 +231,10 @@ func beginnings() -> void:
 	var lived: Dictionary = app.state.value
 	app.state.value = MoonState.new().value
 	app.state.value.settings = lived.settings.duplicate()
+	# The title and its invitation, as a first launch opens.
+	await shot("intro", func() -> void:
+		app.show_page("Home")
+		app.show_intro())
 	await shot("new_home", func() -> void: app.show_page("Home"))
 	await shot("new_forage", func() -> void: app.show_page("Forage"))
 	app.state.value.familiars = ["button"]
