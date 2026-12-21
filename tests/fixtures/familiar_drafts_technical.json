@@ -162,7 +162,7 @@
    ],
    "base": [
     {
-     "art": "res://tests/fixtures/studies/cinder_nook.png",
+     "art": "res://assets/tales/cinder_nook/nook.png",
      "at": [
       0,
       0
@@ -182,7 +182,7 @@
        "word": "hearth",
        "layers": [
         {
-         "art": "res://tests/fixtures/studies/cinder_quilt_shadow.png",
+         "art": "res://assets/tales/cinder_nook/contact_shadow.png",
          "at": [
           297,
           349
@@ -190,7 +190,7 @@
          "order": 10
         },
         {
-         "art": "res://tests/fixtures/studies/cinder_quilt.png",
+         "art": "res://assets/tales/cinder_nook/quilt.png",
          "at": [
           289,
           325
@@ -206,7 +206,7 @@
        "word": "shade",
        "layers": [
         {
-         "art": "res://tests/fixtures/studies/cinder_quilt_shadow.png",
+         "art": "res://assets/tales/cinder_nook/contact_shadow.png",
          "at": [
           792,
           349
@@ -214,7 +214,7 @@
          "order": 10
         },
         {
-         "art": "res://tests/fixtures/studies/cinder_quilt.png",
+         "art": "res://assets/tales/cinder_nook/quilt.png",
          "at": [
           784,
           325

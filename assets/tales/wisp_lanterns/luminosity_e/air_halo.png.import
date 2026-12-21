@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy3r3df2uvq7i"
-path="res://.godot/imported/cinder_quilt_shadow.png-1766e447552dfaa9ff08f6b7038fe111.ctex"
+uid="uid://cw1f17ekmq7ej"
+path="res://.godot/imported/air_halo.png-d2301ba715feb6e47fcc1648acf9a7d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/fixtures/studies/cinder_quilt_shadow.png"
-dest_files=["res://.godot/imported/cinder_quilt_shadow.png-1766e447552dfaa9ff08f6b7038fe111.ctex"]
+source_file="res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png"
+dest_files=["res://.godot/imported/air_halo.png-d2301ba715feb6e47fcc1648acf9a7d2.ctex"]
 
 [params]
 

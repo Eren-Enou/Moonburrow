@@ -1,9 +1,11 @@
 extends SceneTree
 
 # Drafts for Selene and Cinder: a saved Keeper inside the painted frame, and a
-# quilt in either of two places. Pictures are Codex's proposals of December 20
-# (docs/art-review/selene-frame-study and cinder-nook-study in Moonburrow-Art);
-# the words are stand-ins. None of it is in the game.
+# quilt in either of two places. Selene's pictures are Codex's proposals of
+# December 20 (docs/art-review/selene-frame-study in Moonburrow-Art). Cinder's
+# nook, quilt and shadow, both places included, are approved by Eren for
+# development (Phase V, art/technical-production-phase-iii @ c23be3a) and live in
+# assets/tales/cinder_nook. The words are stand-ins. No player can reach either.
 #   Godot --headless --path . --script tests/familiar_drafts_test.gd
 #   python tools/viewport_review.py moto-g --script tests/familiar_drafts_test.gd --out DIR   (draws it)
 
@@ -91,7 +93,13 @@ func run() -> void:
 		check(not tales.validate(app.catalog, MoonWandering.new()).is_empty(), "Refused: a wrong " + change[0])
 		MoonTales.shared = whole
 		tales.data = whole
-	# Cinder's quilt, in both places.
+	# Cinder's quilt, in both places, with exactly the approved pictures.
+	for art in [["nook.png", "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0", Vector2i(1280, 801)], ["quilt.png", "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f", Vector2i(293, 220)], ["contact_shadow.png", "944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49", Vector2i(277, 182)]]:
+		var path: String = "res://assets/tales/cinder_nook/" + art[0]
+		var texture := load(path) as Texture2D
+		check(FileAccess.get_sha256(path) == art[1] and texture != null and Vector2i(texture.get_size()) == art[2], "Cinder's %s is the approved picture" % art[0])
+		var config := ConfigFile.new()
+		check(config.load(path + ".import") == OK and config.get_value("params", "compress/mode") == 0 and not config.get_value("params", "mipmaps/generate") and not config.get_value("params", "process/premult_alpha") and not config.get_value("params", "process/fix_alpha_border") and config.get_value("params", "process/size_limit") == 0, "%s imports lossless, straight alpha, uncapped" % art[0])
 	check(tales.start("cinder_nook_technical").ok and tales.stage("cinder_nook_technical").id == "quilt", "Cinder's draft begins")
 	app.tales_view.arrange("cinder_nook_technical")
 	await settle()

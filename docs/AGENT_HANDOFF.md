@@ -1,6 +1,10 @@
 # Agent handoff — Moonburrow
 
-## Playtest 55 is on the phone — December 20, 2026, night (latest)
+## Wisp E and Cinder's quilt in the game's assets — December 20, 2026, night (latest)
+
+Eren's choices from Phase V, prepared by Codex at `c23be3a`: Wisp's light E and both of Cinder's quilt places (DEVELOPMENT_LOG.md). Still drafts no player can reach; both wait for Astra's words. Not in a build; Playtest 55 does not have them.
+
+## Playtest 55 is on the phone — December 20, 2026, night
 
 **Branch:** `feat/wisp-morel-integration` at `f797765`; the full suite passed on it and **Playtest 55 is on the Moto G** (ANDROID_QA.md, December 20, evening). Passed: friends' sizes, the arrow, a tale from a friend's page, Moonwater's glimmers, Morel's garden kept after telling again. **Open:** the first growth turn still pauses once (246 ms, was 452); sounds were not heard.
 

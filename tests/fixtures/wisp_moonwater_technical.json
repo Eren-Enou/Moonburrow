@@ -65,7 +65,7 @@
        "word": "left",
        "layers": [
         {
-         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
          "at": [
           218,
           725
@@ -73,7 +73,7 @@
          "order": 10
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
          "at": [
           218,
           707
@@ -81,7 +81,15 @@
          "order": 20
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+         "at": [
+          206,
+          546
+         ],
+         "order": 25
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
          "at": [
           246,
           579
@@ -97,7 +105,7 @@
        "word": "centre",
        "layers": [
         {
-         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
          "at": [
           503,
           725
@@ -105,7 +113,7 @@
          "order": 10
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
          "at": [
           503,
           707
@@ -113,7 +121,15 @@
          "order": 20
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+         "at": [
+          491,
+          546
+         ],
+         "order": 25
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
          "at": [
           531,
           579
@@ -129,7 +145,7 @@
        "word": "right",
        "layers": [
         {
-         "art": "res://assets/tales/wisp_lanterns/reflection.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
          "at": [
           788,
           725
@@ -137,7 +153,7 @@
          "order": 10
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/glow.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
          "at": [
           788,
           707
@@ -145,7 +161,15 @@
          "order": 20
         },
         {
-         "art": "res://assets/tales/wisp_lanterns/lantern.png",
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+         "at": [
+          776,
+          546
+         ],
+         "order": 25
+        },
+        {
+         "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
          "at": [
           816,
           579

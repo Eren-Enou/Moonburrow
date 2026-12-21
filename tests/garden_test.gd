@@ -621,7 +621,7 @@ func lanterns() -> void:
 	await press("TaleAccept_")
 	for place in ["left", "centre", "right", "left"]:
 		await press("TaleSceneOption_position_" + place)
-		check(shown() == ["moonwater", "reflection", "glow", "lantern"], "Moonwater, then reflection, glow and lantern: " + str(shown()))
+		check(shown() == ["moonwater", "reflection", "glow", "air_halo", "lantern"], "Moonwater, then reflection, glow, halo and lantern: " + str(shown()))
 		await framed(1188.0 / 1320.0, "Moonwater")
 		var canvas: Control = app.overlay.find_child("SceneCanvas", true, false).get_child(0)
 		var scale := canvas.size.x / 1188.0

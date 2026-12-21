@@ -1,20 +1,107 @@
 {
   "format": 1,
-  "status": "provisional: approved for development integration 2026-12-17; not final release approval",
-  "source": "art/wisp-moonwater-v2 @ 9fb798b, docs/art-review/wisp-moonwater-v2/CLAUDE_HANDOFF.md and integration-manifest.json (central package technical/wisp-moonwater-v2)",
+  "status": "provisional: Wisp E (visible halo) approved by Eren for development integration, Phase V directive 2026-12-20; not final release approval",
+  "source": "art/technical-production-phase-iii @ c23be3a, docs/art-review/phase-v-2026-12-21/CLAUDE_HANDOFF.md and wisp/manifest.json (moonwater and FP3 from art/wisp-moonwater-v2 @ 9fb798b, unchanged)",
   "note": "Asset registration only. Wisp's tale is not written; the left/centre/right keys are art registration positions, not story, save or migration identifiers.",
-  "canvas": [1188, 1320],
+  "canvas": [
+    1188,
+    1320
+  ],
   "origin": "top-left; x right, y down; 'at' is the cropped-texture top-left; every layer at scale 1",
-  "base": {"art": "res://assets/tales/wisp_lanterns/moonwater.png", "at": [0, 0], "order": 0},
+  "base": {
+    "art": "res://assets/tales/wisp_lanterns/moonwater.png",
+    "at": [
+      0,
+      0
+    ],
+    "order": 0
+  },
   "layers": {
-    "reflection": {"art": "res://assets/tales/wisp_lanterns/reflection.png", "order": 10},
-    "glow": {"art": "res://assets/tales/wisp_lanterns/glow.png", "order": 20},
-    "lantern": {"art": "res://assets/tales/wisp_lanterns/lantern.png", "order": 30}
+    "reflection": {
+      "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
+      "order": 10
+    },
+    "glow": {
+      "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
+      "order": 20
+    },
+    "air_halo": {
+      "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+      "order": 25
+    },
+    "lantern": {
+      "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
+      "order": 30
+    }
   },
   "positions": {
-    "left": {"contact": [285, 730], "reflection": [218, 725], "glow": [218, 707], "lantern": [246, 579]},
-    "centre": {"contact": [570, 730], "reflection": [503, 725], "glow": [503, 707], "lantern": [531, 579]},
-    "right": {"contact": [855, 730], "reflection": [788, 725], "glow": [788, 707], "lantern": [816, 579]}
+    "left": {
+      "contact": [
+        285,
+        730
+      ],
+      "reflection": [
+        218,
+        725
+      ],
+      "glow": [
+        218,
+        707
+      ],
+      "air_halo": [
+        206,
+        546
+      ],
+      "lantern": [
+        246,
+        579
+      ]
+    },
+    "centre": {
+      "contact": [
+        570,
+        730
+      ],
+      "reflection": [
+        503,
+        725
+      ],
+      "glow": [
+        503,
+        707
+      ],
+      "air_halo": [
+        491,
+        546
+      ],
+      "lantern": [
+        531,
+        579
+      ]
+    },
+    "right": {
+      "contact": [
+        855,
+        730
+      ],
+      "reflection": [
+        788,
+        725
+      ],
+      "glow": [
+        788,
+        707
+      ],
+      "air_halo": [
+        776,
+        546
+      ],
+      "lantern": [
+        816,
+        579
+      ]
+    }
   },
-  "story_pose": "res://assets/familiars/poses/wisp_lantern.png"
+  "story_pose": "res://assets/familiars/poses/wisp_lantern.png",
+  "kept": "Candidate A's reflection, glow and lantern stay beside it in wisp_lanterns/, unused, until the art is final."
 }

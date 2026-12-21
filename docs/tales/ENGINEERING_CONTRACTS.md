@@ -31,10 +31,10 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 ## Wisp
 
-**Ready:** the whole scene. Lantern, reflection and glow move together between three places; each choice is seen at once and can be changed until confirmed; "Not now" keeps the place; it comes back after the game closes. `tests/fixtures/wisp_moonwater_technical.json` runs it with stand-in lines, in tests only.
+**Ready:** the whole scene, in the light Eren chose (candidate E, with a halo, December 20). Lantern, reflection, glow and halo move together between three places; each choice is seen at once and can be changed until confirmed; "Not now" keeps the place; it comes back after the game closes. `tests/fixtures/wisp_moonwater_technical.json` runs it with stand-in lines, in tests only.
 
 - **Astra:** the approved narrative. What each of the three places means, or that they differ only in look; what is said of each; whether the lantern can be moved again on later visits (`redesign`) or rests where it was left; title, reward, requirement.
-- **Codex:** nothing more for the scene. `MB-0001` (the five files) waits for Eren's merge.
+- **Codex:** nothing more for the scene. `MB-0001` (the five files) waits for Eren's merge; E's four pieces are in `assets/tales/wisp_lanterns/luminosity_e/`.
 - **Engineering, once the words are in:** content, the saved ids, the picture test on the final ids, a phone check of the tall painting. The painting is 1188 × 1320 and takes nearly half the screen, so a prompt on that page should be three short lines at most.
 
 ## Cinder
@@ -43,10 +43,10 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 - **What "inventory-based" can mean today.** *Something brewed, spent*: `give`, optional if wanted. *Something owned, not spent*: a `gather` condition on a treasure kept or placed; optional too. *Something foraged, spent*: **does not exist**. Nothing in the game takes a foraged thing outside brewing, so the story should not need it.
 - **Cinder inside the scene:** a layer in the scene like any other piece, at a registered point. It cannot walk or blink. If Cinder should be drawn in the nook, Codex must supply Cinder as a piece for that canvas; the conversation portrait is a different picture and should not be pasted in.
-- **Seen working:** Codex's quilt and shadow in both places, with stand-in words, in tests only (`tests/familiar_drafts_test.gd`). The pictures wait for Eren.
+- **Seen working:** the quilt and shadow in both places, with stand-in words, in tests only (`tests/familiar_drafts_test.gd`). Eren approved both places on December 20; the pictures are in `assets/tales/cinder_nook/`.
 - **Later visits:** `redesign` if the quilt may move; otherwise the memory is enough.
 - **Astra:** the narrative; what each place for the quilt means; whether anything is given, and whether it may be passed by.
-- **Codex:** the approved quilt and its shadow at both places (`cinder-registration.json` is a proposal; scale, contact and light wait for Eren).
+- **Codex:** done; the quilt and shadow at both places are approved and in the game's assets. Cinder drawn on the quilt would need its own contact art.
 
 ## Selene
 

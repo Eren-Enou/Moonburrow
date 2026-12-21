@@ -1,5 +1,13 @@
 # Development log
 
+## December 20, 2026 (night, later) — Wisp's light E and Cinder's quilt, as approved
+
+Eren's Phase V directive chose Wisp candidate E and both of Cinder's quilt places; Codex prepared them at `c23be3a`. Both tales stay drafts no player can reach, waiting for Astra's words.
+
+- **Wisp.** Four new pieces in `assets/tales/wisp_lanterns/luminosity_e/`: a brighter lantern, reflection and glow, and an air halo drawn between the glow and the lantern. `registration.json` and the draft use them; A's pieces stay beside them, unused. `wisp_moonwater_assets_test` checks every byte, import and position; `garden_test` the drawing order on the page.
+- **Cinder.** The nook, quilt and shadow, already the approved bytes, moved from `tests/fixtures/studies/` to `assets/tales/cinder_nook/`; `familiar_drafts_test` now checks their bytes and imports.
+- Drawn at the Moto G's size (desktop, not a phone): the lantern reads as lit in all three places; the quilt sits on its shadow in both.
+
 ## December 20, 2026 (night) — Playtest 55 on the Moto G
 
 `f797765`; the official suite passed on it first, the build's preflights found 0 problems. Installed over 54 with the saves kept. The day's changes behaved on the phone (ANDROID_QA.md); the first growth turn still pauses once, at about half its old length.

@@ -128,6 +128,31 @@ Written by hand; `tools/update_asset_manifest.py` would drop it. Staged selectiv
 
 Positions (texture top-left): left: reflection (218,725), glow (218,707), lantern (246,579), contact (285,730). Centre: (503,725), (503,707), (531,579), contact (570,730). Right: (788,725), (788,707), (816,579), contact (855,730). Wisp's everyday art (`wisp_everyday.png`, WISP-00-H5) is unchanged and is still the catalogue picture.
 
+### Wisp's light, candidate E (2026-12-20, approved for development)
+
+Eren chose candidate E, the visible halo (Phase V directive). Four pieces copied byte for byte from `art/technical-production-phase-iii` @ c23be3a (`assets/art-prepared/wisp-luminosity-e-v1/`, `docs/art-review/phase-v-2026-12-21/wisp/manifest.json`); `air-halo.png` is renamed `air_halo.png`. The moonwater and FP3 above are unchanged. Candidate A's reflection, glow and lantern stay in `wisp_lanterns/`, unused and unchanged. Lossless, straight alpha, no mipmaps, no border fix, no size cap.
+
+| Path | Size | Order | SHA-256 |
+|---|---|---|---|
+| res://assets/tales/wisp_lanterns/luminosity_e/reflection.png | 134×142 | 10 | e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc |
+| res://assets/tales/wisp_lanterns/luminosity_e/glow.png | 134×52 | 20 | a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225 |
+| res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png | 160×220 | 25 | 2878168dee5ead71577fc8bbbbaad04ce1253082d70f37f2aa2a1863df183af9 |
+| res://assets/tales/wisp_lanterns/luminosity_e/lantern.png | 79×155 | 30 | 57aa18abe41cf6d1f90715f7758fe05a39af0edd8a46cc584bda024ea8e7193e |
+
+Halo top-left: left (206,546), centre (491,546), right (776,546); the other pieces keep the positions above.
+
+## Cinder's nook and quilt (2026-12-20, approved for development)
+
+Written by hand. Both placements approved by Eren (Phase V directive); `docs/art-review/phase-v-2026-12-21/cinder/manifest.json` @ c23be3a. Moved, bytes and import identities unchanged, from `tests/fixtures/studies/` (where they were Codex's proposals). Only the technical draft `tests/fixtures/familiar_drafts_technical.json` uses them; no player can reach it. "hearth" and "shade" are technical labels, not saved ids.
+
+| Path | Size | Order | SHA-256 |
+|---|---|---|---|
+| res://assets/tales/cinder_nook/nook.png | 1280×801 | 0, at (0,0) | 585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0 |
+| res://assets/tales/cinder_nook/contact_shadow.png | 277×182 | 10 | 944177dad1dc8a45837d8b64659f57aa82e3aa1a5f6b6463e73b9588d9753f49 |
+| res://assets/tales/cinder_nook/quilt.png | 293×220 | 20 | 8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f |
+
+Hearth: shadow (297,349), quilt (289,325). Shade: shadow (792,349), quilt (784,325). Cinder's sleeping pose (FP1) is a separate conversation picture and is not placed on the quilt.
+
 ## Morel's garden, modular V2 (2026-12-19, provisional)
 
 Written by hand; `tools/update_asset_manifest.py` would drop it. 26 runtime pictures copied byte for byte from `art/morel-modular-v2` @ 096307d (central package `technical/morel-modular-v2` @ 0bae08e). `empty.png` was left out: options that draw nothing are `bare`. Canvas 1280×801, top-left `at`, scale 1. Import as prepared: lossless, no border processing, no mipmaps. Morel's tale draws them. Hashes, places and orders are pinned in `tests/garden_test.gd`. Provisional, not final release approval.

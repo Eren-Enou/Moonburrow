@@ -2,8 +2,11 @@ extends SceneTree
 
 # Wisp on Moonwater V2: the five resources Eren approved on December 17 for
 # development integration (provisional, not final release approval), staged
-# from art/wisp-moonwater-v2 @ 9fb798b. Asset staging only: Wisp's tale is not
-# written, so there is no dialogue, story flow or position choice here.
+# from art/wisp-moonwater-v2 @ 9fb798b, and the light Eren chose on December 20,
+# candidate E (art/technical-production-phase-iii @ c23be3a, phase-v-2026-12-21
+# CLAUDE_HANDOFF.md): a brighter lantern, reflection and glow, and an air halo
+# drawn between the glow and the lantern. Candidate A's three pieces stay beside
+# them, unused and unchanged. Asset staging only: Wisp's tale is not written.
 #
 # What it checks, against the values in the art branch's CLAUDE_HANDOFF.md and
 # integration-manifest.json (copied here, not read from the art branch):
@@ -18,6 +21,7 @@ extends SceneTree
 #   Godot --headless --path . --script tests/wisp_moonwater_assets_test.gd
 
 const DIR := "res://assets/tales/wisp_lanterns/"
+const E := DIR + "luminosity_e/"
 const POSE := "res://assets/familiars/poses/wisp_lantern.png"
 const EVERYDAY := "res://assets/familiars/poses/wisp_everyday.png"
 const CANVAS := Vector2i(1188, 1320)
@@ -29,17 +33,21 @@ const FILES := {
 	DIR + "reflection.png": ["cf159da03ba2bb59ef930ed35db65d3195bbfa7b33d0db1d7ea3d13a3d00412f", Vector2i(134, 142), 0],
 	DIR + "glow.png": ["5a4e03c7a3909cec612de7ecfff42c948559d430583e75c1b265e50e7cbb473d", Vector2i(134, 52), 0],
 	POSE: ["4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3", Vector2i(410, 512), 512],
+	E + "lantern.png": ["57aa18abe41cf6d1f90715f7758fe05a39af0edd8a46cc584bda024ea8e7193e", Vector2i(79, 155), 0],
+	E + "reflection.png": ["e35f72f965c9f3ca3d34f1e986229baf1c676029e03f2ec1e1bcb9fa6d1967dc", Vector2i(134, 142), 0],
+	E + "glow.png": ["a7d96b289f59a209121749527c3d0142da4f2d4b5f1176d3bef70ddb5b1e6225", Vector2i(134, 52), 0],
+	E + "air_halo.png": ["2878168dee5ead71577fc8bbbbaad04ce1253082d70f37f2aa2a1863df183af9", Vector2i(160, 220), 0],
 }
 
 # UIDs generated inside the isolated art fixture; they must not reappear here.
 const FIXTURE_UIDS := ["uid://b575astnyn3ux", "uid://dwmlvjpes6hxv", "uid://bkiw08iqq205", "uid://t2nky5ks5blq", "uid://bjgaux4bhemvo"]
 
 # The handoff's table: layer -> order, and position -> contact and layer tops.
-const ORDER := {"reflection": 10, "glow": 20, "lantern": 30}
+const ORDER := {"reflection": 10, "glow": 20, "air_halo": 25, "lantern": 30}
 const POSITIONS := {
-	"left": {"contact": Vector2i(285, 730), "reflection": Vector2i(218, 725), "glow": Vector2i(218, 707), "lantern": Vector2i(246, 579)},
-	"centre": {"contact": Vector2i(570, 730), "reflection": Vector2i(503, 725), "glow": Vector2i(503, 707), "lantern": Vector2i(531, 579)},
-	"right": {"contact": Vector2i(855, 730), "reflection": Vector2i(788, 725), "glow": Vector2i(788, 707), "lantern": Vector2i(816, 579)},
+	"left": {"contact": Vector2i(285, 730), "reflection": Vector2i(218, 725), "glow": Vector2i(218, 707), "air_halo": Vector2i(206, 546), "lantern": Vector2i(246, 579)},
+	"centre": {"contact": Vector2i(570, 730), "reflection": Vector2i(503, 725), "glow": Vector2i(503, 707), "air_halo": Vector2i(491, 546), "lantern": Vector2i(531, 579)},
+	"right": {"contact": Vector2i(855, 730), "reflection": Vector2i(788, 725), "glow": Vector2i(788, 707), "air_halo": Vector2i(776, 546), "lantern": Vector2i(816, 579)},
 }
 
 var checks := 0
@@ -109,9 +117,9 @@ func registration() -> Dictionary:
 	check(vec(data.get("canvas")) == CANVAS, "canvas is 1188 x 1320")
 	check(data.base.art == DIR + "moonwater.png" and vec(data.base.at) == Vector2i.ZERO and int(data.base.order) == 0, "moonwater fixed at (0,0), order 0")
 	check(data.story_pose == POSE, "story pose is FP3 at its destination")
-	check(data.layers.size() == ORDER.size(), "three overlay layers")
+	check(data.layers.size() == ORDER.size(), "four overlay layers")
 	for layer: String in ORDER:
-		check(data.layers.has(layer) and int(data.layers[layer].order) == ORDER[layer] and data.layers[layer].art == DIR + layer + ".png", "%s is order %d" % [layer, ORDER[layer]])
+		check(data.layers.has(layer) and int(data.layers[layer].order) == ORDER[layer] and data.layers[layer].art == E + layer + ".png", "%s is order %d" % [layer, ORDER[layer]])
 	check(data.positions.size() == POSITIONS.size(), "three positions")
 	for position: String in POSITIONS:
 		check(data.positions.has(position), "position %s exists" % position)
@@ -142,7 +150,7 @@ func composite(data: Dictionary) -> void:
 		get_root().add_child(root)
 		var drawn: Array = root.get_children()
 		drawn.sort_custom(func(a: Sprite2D, b: Sprite2D) -> bool: return a.z_index < b.z_index)
-		check(drawn.map(func(s: Sprite2D) -> String: return s.texture.resource_path.get_file()) == ["moonwater.png", "reflection.png", "glow.png", "lantern.png"], "%s draws moonwater, reflection, glow, lantern" % position)
+		check(drawn.map(func(s: Sprite2D) -> String: return s.texture.resource_path.get_file()) == ["moonwater.png", "reflection.png", "glow.png", "air_halo.png", "lantern.png"], "%s draws moonwater, reflection, glow, halo, lantern" % position)
 		var canvas := Rect2(Vector2.ZERO, Vector2(CANVAS))
 		for sprite: Sprite2D in drawn:
 			check(sprite.scale == Vector2.ONE, "%s %s at scale 1" % [position, sprite.name])
@@ -154,7 +162,7 @@ func composite(data: Dictionary) -> void:
 		var relative := {}
 		for layer: String in ORDER:
 			relative[layer] = (root.get_node(layer) as Sprite2D).position - contact
-			check(root.get_node(layer).texture == load(DIR + layer + ".png"), "%s %s shares the one texture" % [position, layer])
+			check(root.get_node(layer).texture == load(E + layer + ".png"), "%s %s shares the one texture" % [position, layer])
 		offsets[position] = relative
 		root.free()
 	check(offsets.left == offsets.centre and offsets.centre == offsets.right, "every layer keeps the same offset from its contact in all three positions")

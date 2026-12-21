@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh5u54dtmgv3t"
-path="res://.godot/imported/cinder_quilt.png-c18512e1fcb422a70a55a7c829302535.ctex"
+uid="uid://bwm6d505713pa"
+path="res://.godot/imported/glow.png-4ac8e32f670e2dbe55f359294dfc3b9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/fixtures/studies/cinder_quilt.png"
-dest_files=["res://.godot/imported/cinder_quilt.png-c18512e1fcb422a70a55a7c829302535.ctex"]
+source_file="res://assets/tales/wisp_lanterns/luminosity_e/glow.png"
+dest_files=["res://.godot/imported/glow.png-4ac8e32f670e2dbe55f359294dfc3b9b.ctex"]
 
 [params]
 
