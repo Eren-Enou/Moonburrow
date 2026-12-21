@@ -4,6 +4,7 @@
 - **Starting again keeps an unsaved Atelier sketch.** Deliberate: it is offered, not applied, and can be discarded.
 
 - **From December 20, not yet on a phone:** the note that a save failed, and the double tap on the very first page. The rest passed in Playtest 54. The double-tap guard's times (350 and 200 ms) are judged, not measured on a finger.
+- **Home's bubbles after the face fix (December 20, night) are in no build yet.** A friend in the front row whose bubble had to go high gets a short point, not one reaching them.
 - **The first growth page turn pauses once:** 452 ms in Playtest 54, 246 ms in 55. The second turn is smooth (22 ms), so it is a first-time cost; which one (a picture, a sound, a shader) is not yet known.
 - **Wisp's tall scene has not been on a phone.** No player can reach it yet.
 - **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").

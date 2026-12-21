@@ -7,6 +7,8 @@ Eren's Phase V directive chose Wisp candidate E and both of Cinder's quilt place
 - **Wisp.** Four new pieces in `assets/tales/wisp_lanterns/luminosity_e/`: a brighter lantern, reflection and glow, and an air halo drawn between the glow and the lantern. `registration.json` and the draft use them; A's pieces stay beside them, unused. `wisp_moonwater_assets_test` checks every byte, import and position; `garden_test` the drawing order on the page.
 - **Cinder.** The nook, quilt and shadow, already the approved bytes, moved from `tests/fixtures/studies/` to `assets/tales/cinder_nook/`; `familiar_drafts_test` now checks their bytes and imports.
 - Drawn at the Moto G's size (desktop, not a phone): the lantern reads as lit in all three places; the quilt sits on its shadow in both.
+- **What friends say at home no longer hides the faces behind them** (Codex, MSG-0051). `MoonApp.bubble_spot` tries above the speaker, a little to either side, and above each face in the way, and takes the nearest place that hides the least. With eight friends each speaking Button's longest line, faces hidden went from about 53,000 px² to none (`household_test`). Lifted bubbles point down to the speaker only when the point crosses no other face; otherwise a short point leans their way. A bubble asked for before the room had a size was given a negative width; it is now at least 120 px.
+- **Nyx's prototype line** has the accepted study's weight and gap: 2.4 px wide, 3.6 px short of each star (Codex, MSG-0055). Prototype only.
 
 ## December 20, 2026 (night) — Playtest 55 on the Moto G
 

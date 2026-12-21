@@ -164,6 +164,23 @@ func room_checks() -> void:
 		await settle()
 		bubble = room.get_node_or_null("SpeechBubble") as Label
 		check(bubble != null and Rect2(Vector2.ZERO, room.size).encloses(Rect2(bubble.position, bubble.size)), "Every bubble stays inside the room")
+	# A bubble keeps clear of the other friends' faces where the room allows.
+	var said_by := room.get_children().filter(func(node: Node) -> bool: return str(node.name).begins_with("Familiar_"))
+	var hidden_before := 0.0
+	var hidden_now := 0.0
+	for speaker: Control in said_by:
+		bubble = app.speech_bubble(speaker, "Button has set out eight cushions, and one more, just in case somebody else comes home.")
+		var rest := speaker.get_meta("rest_position", speaker.position) as Vector2
+		var old := Vector2(clampf(rest.x + speaker.size.x * 0.5 - bubble.size.x * 0.5, 8.0, maxf(8.0, room.size.x - bubble.size.x - 8.0)), rest.y - bubble.size.y - 4.0)
+		if old.y < 4.0: old.y = maxf(4.0, minf(rest.y + speaker.size.y + 4.0, room.size.y - bubble.size.y - 4.0))
+		for other: Control in said_by:
+			if other == speaker: continue
+			var face := Rect2(other.get_meta("rest_position", other.position), Vector2(other.size.x, other.size.y * 0.5))
+			hidden_before += Rect2(old, bubble.size).intersection(face).get_area()
+			hidden_now += Rect2(bubble.position, bubble.size).intersection(face).get_area()
+		check(Rect2(Vector2.ZERO, room.size).encloses(Rect2(bubble.position, bubble.size)), "%s's bubble stays inside the room" % speaker.name)
+	print("faces hidden by bubbles, %d friends: before %.0f px², now %.0f px²" % [said_by.size(), hidden_before, hidden_now])
+	check(hidden_now <= hidden_before and (hidden_before == 0.0 or hidden_now < hidden_before * 0.5), "Bubbles hide less than half of what they hid: %.0f, was %.0f" % [hidden_now, hidden_before])
 	# An exchange: the second line follows the first, and a tap ends it.
 	var exchange: Dictionary = app.household.data.moments.filter(func(moment: Dictionary) -> bool: return moment.id == "truffle")[0]
 	app.play_exchange(room, exchange, 0)

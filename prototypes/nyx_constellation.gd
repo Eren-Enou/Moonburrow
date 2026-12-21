@@ -147,13 +147,15 @@ func paint_study(canvas: Control) -> void:
 	for index in state.lines.size():
 		var a: Vector2 = field[int(state.lines[index][0])]
 		var b: Vector2 = field[int(state.lines[index][1])]
-		var along := (b - a).normalized() * 7.0
+		# Weight and gap of the accepted study (MSG-0029): 3.2 px wide and 4.8 px
+		# short of each star at 640 wide, that is 2.4 and 3.6 here.
+		var along := (b - a).normalized() * 3.6
 		a += along
 		b -= along
 		if index == state.lines.size() - 1 and not canvas.still: b = a.lerp(b, clampf(canvas.since() * 2.6, 0.0, 1.0))
 		canvas.draw_line(a, b, Color(Color("f0e2b8"), 0.10), 4, true)
-		canvas.draw_line(a, b, Color(Color("f0e2b8"), 0.60), 0.9, true)
-	if from >= 0 and finger != NOWHERE: canvas.draw_line(field[from], finger, Color(Color("f0e2b8"), 0.40), 0.9, true)
+		canvas.draw_line(a, b, Color(Color("f0e2b8"), 0.60), 2.4, true)
+	if from >= 0 and finger != NOWHERE: canvas.draw_line(field[from], finger, Color(Color("f0e2b8"), 0.40), 2.4, true)
 	var used := stars_of(state)
 	for index in field.size():
 		var star: Texture2D = art(STUDY % ("star_lit" if index in used or index == from else "star_unlit"))

@@ -1628,33 +1628,83 @@ func speech_bubble(rabbit: Control, text: String) -> Label:
 	bubble.add_theme_stylebox_override("normal", style)
 	# As wide as the words need, up to three lines' worth on the narrowest phone.
 	var written := bubble.get_theme_default_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 26.0
-	var width := clampf(written, 120.0, minf(room.size.x - 16.0, 320.0))
+	var width := clampf(written, 120.0, maxf(120.0, minf(room.size.x - 16.0, 320.0)))
 	bubble.custom_minimum_size.x = width
 	bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	room.add_child(bubble)
 	bubble.size = Vector2(width, 0)
 	bubble.reset_size()
 	var above := rabbit.get_meta("rest_position", rabbit.position) as Vector2
-	var x := clampf(above.x + rabbit.size.x * 0.5 - width * 0.5, 8.0, maxf(8.0, room.size.x - width - 8.0))
 	var tall := bubble.get_combined_minimum_size().y
-	var y := above.y - tall - 4.0
-	# Nothing above a high shelf: say it beneath instead.
-	if y < 4.0: y = maxf(4.0, minf(above.y + rabbit.size.y + 4.0, room.size.y - tall - 4.0))
-	bubble.position = Vector2(x, y)
-	# A small point toward whoever is speaking: with eight friends close
-	# together, a box alone does not say whose words they are.
+	var spot := bubble_spot(room, rabbit, Vector2(width, tall))
+	var x := spot.x
+	var y := spot.y
+	bubble.position = spot
+	# A point toward whoever is speaking: with eight friends close together, a
+	# box alone does not say whose words they are. Lifted clear of the faces
+	# behind, the point reaches down to the speaker, unless it would cross
+	# somebody else's face; then it is a short point leaning their way.
 	var below := y > above.y
+	var middle := above.x + rabbit.size.x * 0.5 - x
+	var base := clampf(middle, 18.0, width - 18.0)
+	var reach := maxf(9.0, above.y - (y + tall) + 2.0) if not below else 9.0
+	if reach > 9.0:
+		var start := Vector2(x + base, y + tall)
+		var end := Vector2(x + base + clampf(middle - base, -24.0, 24.0), y + tall + reach)
+		for face in faces_besides(room, rabbit):
+			for step in 11:
+				if face.grow(-2.0).has_point(start.lerp(end, step / 10.0)): reach = 9.0
 	var tip := Polygon2D.new()
 	tip.name = "Tail"
 	tip.color = Color("e7a3c0")
-	tip.polygon = PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(0, -9 if below else 9)])
-	tip.position = Vector2(clampf(above.x + rabbit.size.x * 0.5 - x, 18.0, width - 18.0), 0.0 if below else tall)
+	tip.polygon = PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(clampf(middle - base, -24.0, 24.0) if reach > 9.0 else 0.0, -9 if below else reach)])
+	tip.position = Vector2(base, 0.0 if below else tall)
 	bubble.add_child(tip)
 	var fade := bubble.create_tween()
 	fade.tween_interval(MoonHousehold.reading_time(text))
 	fade.tween_property(bubble, "modulate:a", 0.0, 0.6)
 	fade.tween_callback(bubble.queue_free)
 	return bubble
+
+# Where a bubble of this size goes: above the speaker if that hides no other
+# friend's face, otherwise the nearest place that hides the least, within the
+# room. Faces are the top half of each friend at rest.
+static func faces_besides(room: Control, rabbit: Control) -> Array[Rect2]:
+	var faces: Array[Rect2] = []
+	for other in room.get_children():
+		if other != rabbit and other is Control and str(other.name).begins_with("Familiar_"):
+			var at := other.get_meta("rest_position", other.position) as Vector2
+			faces.append(Rect2(at, Vector2(other.size.x, other.size.y * 0.5)).abs())
+	return faces
+
+static func bubble_spot(room: Control, rabbit: Control, size: Vector2) -> Vector2:
+	var above := rabbit.get_meta("rest_position", rabbit.position) as Vector2
+	var faces := faces_besides(room, rabbit)
+	var high := 4.0
+	var low := maxf(high, room.size.y - size.y - 4.0)
+	var right := maxf(8.0, room.size.x - size.x - 8.0)
+	var centre := above.x + rabbit.size.x * 0.5
+	var first := Vector2(clampf(centre - size.x * 0.5, 8.0, right), above.y - size.y - 4.0)
+	# Nothing above a high shelf: say it beneath instead.
+	if first.y < high: first.y = clampf(above.y + rabbit.size.y + 4.0, high, low)
+	var xs := [first.x, clampf(centre - 24.0, 8.0, right), clampf(centre + 24.0 - size.x, 8.0, right)]
+	var ys := [first.y]
+	for face in faces:
+		var lifted := face.position.y - size.y - 4.0
+		if lifted < first.y and lifted >= high: ys.append(lifted)
+	var best := first
+	var least := INF
+	for y: float in ys:
+		for x: float in xs:
+			var box := Rect2(Vector2(x, y), size).abs()
+			var hidden := 0.0
+			for face in faces:
+				hidden += box.intersection(face).get_area()
+			var cost := hidden * 100.0 + absf(y - first.y) + absf(x - first.x)
+			if cost < least:
+				least = cost
+				best = Vector2(x, y)
+	return best
 
 func dialog(title: String, footer_text: String = "Carry on", footer_action: Callable = Callable()) -> VBoxContainer:
 	# The same dialog drawn again after a choice simply changes in place.
