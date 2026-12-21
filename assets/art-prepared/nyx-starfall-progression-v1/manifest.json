@@ -130,10 +130,24 @@
         0,
         1
       ],
-      "visual_node_indices": [
+      "new_visual_node_indices": [
         0,
         1,
         2
+      ],
+      "new_visual_node_source_coordinates": [
+        [
+          420,
+          360
+        ],
+        [
+          535,
+          375
+        ],
+        [
+          705,
+          345
+        ]
       ],
       "trail_asset": "group-1-trail.png"
     },
@@ -145,12 +159,24 @@
         4,
         5
       ],
-      "visual_node_indices": [
-        0,
-        2,
+      "new_visual_node_indices": [
         3,
         4,
         5
+      ],
+      "new_visual_node_source_coordinates": [
+        [
+          715,
+          475
+        ],
+        [
+          610,
+          520
+        ],
+        [
+          465,
+          480
+        ]
       ],
       "trail_asset": "group-2-trail.png"
     },
@@ -162,12 +188,24 @@
         8,
         9
       ],
-      "visual_node_indices": [
-        2,
-        3,
+      "new_visual_node_indices": [
         6,
         7,
         8
+      ],
+      "new_visual_node_source_coordinates": [
+        [
+          805,
+          365
+        ],
+        [
+          850,
+          425
+        ],
+        [
+          795,
+          485
+        ]
       ],
       "trail_asset": "group-3-trail.png"
     }
@@ -195,6 +233,19 @@
     }
   ],
   "render_rule": "Draw active group trails in ascending order, then exactly one stage star texture; never stack replacement star textures.",
+  "engineering_touch_contract_msg_0068": {
+    "source_to_logical_scale_at_720x1600": 0.40336134453781514,
+    "picture_logical_x_bounds": [
+      30,
+      510
+    ],
+    "picture_logical_height": 533,
+    "proposed_group_region": "For only the next live group, union of 84-source-px circles around its new visual nodes plus their hull; tap or trace wakes whole group. Claude owns final implementation.",
+    "minimum_edge_clearance_source_px": 40,
+    "alternative": "Wake the next stars button below the picture",
+    "interruption": "Background keeps in-memory progress; leaving tale resets to unselected; no saved ID before narrative contract.",
+    "reduced_motion": "Swap still stages immediately; normal motion may crossfade about 1.1 seconds."
+  },
   "draw_order": [
     "approved Starfall",
     "current cumulative trail layer",

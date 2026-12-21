@@ -142,19 +142,37 @@ def main():
         "runtime_allowlist": [], "story_identifiers": None, "rewards": None,
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    new_nodes = []
+    seen = set()
+    for group in GROUPS:
+        current = {v for i in group for v in SEGMENTS[i]}
+        new_nodes.append(sorted(current - seen))
+        seen.update(current)
+    assert new_nodes == [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
     prepared = {
         "status": "prepared registered technical layers; integration and narrative gates remain",
         "source_starfall": {"path": BASE.relative_to(ROOT).as_posix(), "sha256": sha(BASE), "size": [W, H]},
         "coordinate_system": "Starfall source pixels, top-left; place each cropped PNG at origin without scaling",
         "assets": registered,
         "groups": [{"number": n, "segment_indices": list(group),
-                    "visual_node_indices": sorted({v for i in group for v in SEGMENTS[i]}),
+                    "new_visual_node_indices": new_nodes[n - 1],
+                    "new_visual_node_source_coordinates": [NODES[i] for i in new_nodes[n - 1]],
                     "trail_asset": f"group-{n}-trail.png"}
                    for n, group in enumerate(GROUPS, 1)],
         "stages": [{"name": name, "groups_active": count,
                     "star_asset": f"{name}-stars.png"}
                    for name, count in STAGES],
         "render_rule": "Draw active group trails in ascending order, then exactly one stage star texture; never stack replacement star textures.",
+        "engineering_touch_contract_msg_0068": {
+            "source_to_logical_scale_at_720x1600": 480 / 1190,
+            "picture_logical_x_bounds": [30, 510],
+            "picture_logical_height": 533,
+            "proposed_group_region": "For only the next live group, union of 84-source-px circles around its new visual nodes plus their hull; tap or trace wakes whole group. Claude owns final implementation.",
+            "minimum_edge_clearance_source_px": 40,
+            "alternative": "Wake the next stars button below the picture",
+            "interruption": "Background keeps in-memory progress; leaving tale resets to unselected; no saved ID before narrative contract.",
+            "reduced_motion": "Swap still stages immediately; normal motion may crossfade about 1.1 seconds.",
+        },
         "draw_order": manifest["draw_order"], "runtime_allowlist": [],
         "import": "lossless RGBA straight alpha, no premultiplication, no alpha-border fix, no mipmaps or size cap",
         "validation": "Each registered crop reconstructs its full-canvas source exactly for alpha and all nontransparent RGBA pixels; review proofs are CPU composites, not Godot or Android acceptance.",
