@@ -248,6 +248,12 @@ func live(fixture: String, number: int) -> int:
 	progression.advance_milestones()
 	check(int(state.value.dust) == dust and kept() == had, "Asking again gives nothing again")
 	check(store.save(state) and MoonSaveStore.new(catalog, SAVE).load_state().value.familiars.size() == 8, "and the whole life saves and loads")
+	# Loaded again, nothing in it is lost or changed, and saving that changes nothing.
+	var written: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	var again := MoonSaveStore.new(catalog, SAVE)
+	var reloaded := again.load_state()
+	check(JSON.parse_string(JSON.stringify(reloaded.value)) == written, "The whole life loads back exactly as it was saved")
+	check(again.save(reloaded) and JSON.parse_string(FileAccess.get_file_as_string(SAVE)) == written, "and saving it again writes the same life")
 	return steps
 
 func run() -> void:

@@ -1,5 +1,13 @@
 # Development log
 
+## December 21 (afternoon) — release readiness
+
+- Starfall compared at the tale view's 480 x 533 against the workshop's 378 x 420 (desktop, Moto G density). Registration and feedback hold; reach is 34 logical px only at full width. Codex accepted it (MSG-0083).
+- Screen review now photographs the title and its invitation (`intro`). Current captures for Codex's release audit: no new defect (art e5146e3).
+- Hex's flat practice cauldron is confined to saves from Playtests 24–45 (edition `an_unfinished_spell`, `unless: discoveries`); Codex agreed.
+- The progression audit now checks that a finished life loads back exactly and re-saves unchanged: 1,566,770 checks, 0 failures.
+- RELEASE_CHECKLIST.md opens with the December 24 candidate's state.
+
 ## December 21, 2026 — Nyx's Starfall, waking in three parts (prototype)
 
 Eren's Review 03 choice, as recorded by Codex (art `be0421e`): the Starfall is Nyx's sky, waking in three groups, each made easy to touch. Engineering's touch contract (Studio MSG-0068) was accepted in MSG-0078.

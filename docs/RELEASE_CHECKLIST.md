@@ -1,4 +1,48 @@
-# Christmas release gate
+# Release candidate for December 24 (checked December 21)
+
+Nothing below is a release. A final build, its installation as the gift and every
+merge need Eren's explicit approval. "Desktop" never stands in for the phone.
+
+**Candidate today:** Playtest 56 (game code ce32856, on the Moto G since December 21).
+Since then only tools, tests and docs changed (to 27c5306 and this commit), so
+there is no reason for a Playtest 57 until a story or fix arrives.
+
+## Engineering evidence in hand
+
+- [x] Full suite on ce32856: `run_checks.ps1` all 73 steps pass; preflight source 9500, stage 8142, APK 2437 checks, 0 problems.
+- [x] Progression and saves (December 21): `tests/progression_audit.gd`, 24 random players from a fresh save and 15 from three real older saves (0.1.12, native v1, Atelier v2) all reach everything; the save stays valid after every step; nothing given is taken away or given twice; the finished life now loads back **exactly** and re-saves unchanged (1,566,770 checks, 0 failures).
+- [x] Same-signer update on the phone: 56 over 55 kept the main save byte-equal and the QA app unchanged.
+- [x] Older saves are kept whole: Button's retired table choices keep their pictures; *An Unfinished Spell* stays for saves from Playtests 24–45 (its flat practice cauldron is reachable only there; Codex, MSG-0086: optional polish, not a blocker).
+- [x] First opening on desktop at Moto G size: title and invitation, first Keeper, new and early Home (Studio handoffs/claude/rc-160e7ec). Codex found no new defect (art report e5146e3).
+- [x] Nyx's Starfall at the tale view's 480 x 533: registration and feedback pass, reach 34 logical px (Codex, MSG-0083). Prototype only.
+
+## Still to check on the phone (needs the Moto G and someone listening)
+
+- [ ] Sound in 56: friend arriving, Morel's garden growing, music and ambience levels, mute.
+- [ ] The first growth page turn's one-time pause (246 ms in 55): trace it.
+- [ ] From December 20: the save-failed note; the first page's double tap.
+- [ ] First-time experience on a fresh profile, by a person: intro, first Keeper, Button's arrival, first craft. Only Eren's "Fresh start" is clean, and it is Eren's.
+- [ ] Back button and returning after Android closes the game, on 56.
+- [ ] Compact buttons (43 dp): watch for missed taps.
+
+## Content that is not finished (what a player would meet)
+
+- [ ] **Four of eight friends have no tale: Wisp, Cinder, Selene, Nyx.** They arrive, live at Home, share treats, have wander notes and collections; their tales wait for Astra's stories. Art is ready for Wisp, Cinder and Nyx; Selene's right-hand route needs no new painting.
+- [ ] **The Keeper is drawn in vector beside a painted world** (Codex: P1 quality gap). Either six paintings arrive and the painted catalogue is reviewed whole, or Eren accepts the vector Keeper for this gift.
+- [ ] Velvet's ivory folds read flat until Astra's three fold maps (optional).
+- [ ] Makeup has no live styles (system built, nothing shown); Neon Menagerie has no early look; two Wanderings finds use stand-in icons; Moon Dust has no use once every treasure is kept.
+- [ ] Eren's reading of Morel's tale, and final approval of Button, Hex, Velvet.
+
+## Release steps, in order, each needing Eren
+
+- [ ] Eren approves scope: ship with four tales, or wait for the others.
+- [ ] Merge decisions (MB-0001 and `feat/wisp-morel-integration`).
+- [ ] Final signed build from the approved commit, its checksum archived, installed as an update on the phone with progress kept.
+- [ ] README, known issues and release notes match the shipped build.
+
+
+## Earlier gate (December 8)
+
 
 Overall goal is incomplete. These checks apply to the actual final build, not merely this alpha's files.
 
