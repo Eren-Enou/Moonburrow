@@ -308,8 +308,8 @@
    },
    {
     "id": "mouth_fangs",
-    "name": "Playful fangs (old art)",
-    "state": "old art",
+    "name": "Playful fangs",
+    "state": "painted",
     "owned": "free"
    }
   ],
@@ -372,8 +372,8 @@
    },
    {
     "id": "ears_elf",
-    "name": "Woodland ears (old art)",
-    "state": "old art",
+    "name": "Woodland ears",
+    "state": "painted",
     "owned": "free"
    }
   ],
@@ -426,14 +426,14 @@
    },
    {
     "id": "celestial_drape",
-    "name": "Celestial drape (old art)",
-    "state": "old art",
+    "name": "Celestial drape",
+    "state": "painted",
     "owned": "free"
    },
    {
     "id": "mosswild_collar",
-    "name": "Mosswild collar (old art)",
-    "state": "old art",
+    "name": "Mosswild collar",
+    "state": "painted",
     "owned": "free"
    }
   ],
@@ -512,14 +512,14 @@
    },
    {
     "id": "back_prism",
-    "name": "Prismatic daydream (old art)",
-    "state": "old art",
+    "name": "Prismatic daydream",
+    "state": "painted",
     "owned": "free"
    },
    {
     "id": "back_moss",
-    "name": "Woodland dusk (old art)",
-    "state": "old art",
+    "name": "Woodland dusk",
+    "state": "painted",
     "owned": "free"
    }
   ],
@@ -554,14 +554,7 @@
   ]
  },
  "painted_pieces": 61,
- "old_art": [
-  "celestial_drape",
-  "mosswild_collar",
-  "back_prism",
-  "back_moss",
-  "ears_elf",
-  "mouth_fangs"
- ],
+ "old_art": [],
  "retired": {
   "front_swept": "",
   "front_short": "",

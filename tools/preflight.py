@@ -278,8 +278,10 @@ def check_painted(report, folder, place):
     for name in ("tools/keeper_candidate.gd", "tools/keeper_candidate_check.gd", "tests/fixtures/android_complete_v1.json", "tests/fixtures/keepers_before_painted.json"):
         own.append(place / pathlib.Path(name).name)
         own[-1].write_bytes((ROOT / name).read_bytes())
+    # The playtest carries the live game beside it, so the live art ships too.
+    waiting = ["--playtest", ",".join(WAITING)] if WAITING else []
     ran = subprocess.run([str(GODOT), "--headless", "--path", str(folder), "--script", "res://tools/keeper_candidate_check.gd", "--", "--catalog", "res://" + PAINTED,
-                          "--save", str(own[2]), "--save", str(own[3]), "--playtest", ",".join(WAITING)],
+                          "--save", str(own[2]), "--save", str(own[3]), "--also-ships", "res://content/keeper_portraits.json", *waiting],
                          capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     for line in ran.stdout.splitlines():
         if re.match(r"(PASS|FAIL|NOT RUN|VERDICT|PLAYTEST| +- )", line):
