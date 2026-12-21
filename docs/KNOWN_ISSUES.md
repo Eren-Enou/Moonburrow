@@ -1,10 +1,10 @@
 # Known issues, limits and open gates
 
-- **Playtest 55 (December 20, evening) has the day's changes.** Seen there by automated taps: the arrow, a tale from a friend's page, friends' sizes, Moonwater's glimmers. Not heard: the sounds of a friend arriving and of Morel's garden growing.
+- **Playtest 56 (December 21) is installed:** Home's bubbles seen clear of faces on the phone. Earlier: **Playtest 55 (December 20, evening) had that day's changes.** Seen there by automated taps: the arrow, a tale from a friend's page, friends' sizes, Moonwater's glimmers. Not heard: the sounds of a friend arriving and of Morel's garden growing.
 - **Starting again keeps an unsaved Atelier sketch.** Deliberate: it is offered, not applied, and can be discarded.
 
 - **From December 20, not yet on a phone:** the note that a save failed, and the double tap on the very first page. The rest passed in Playtest 54. The double-tap guard's times (350 and 200 ms) are judged, not measured on a finger.
-- **Home's bubbles after the face fix (December 20, night) are in no build yet.** A friend in the front row whose bubble had to go high gets a short point, not one reaching them.
+- **Home's bubbles:** a friend in the front row whose bubble had to go high gets a short point, not one reaching them.
 - **The first growth page turn pauses once:** 452 ms in Playtest 54, 246 ms in 55. The second turn is smooth (22 ms), so it is a first-time cost. Not the game's own work: on the desktop the turn costs the same each time (about 30 ms, December 21), and the chimes are made ahead at start. What is left is the phone's: a first texture upload, a shader compiled by the GL Compatibility renderer, or the save written to storage. It needs a trace on the phone.
 - **Wisp's tall scene has not been on a phone.** No player can reach it yet.
 - **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").

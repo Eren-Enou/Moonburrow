@@ -1,5 +1,17 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 21 — Playtest 56 on the Moto G
+
+Built from `ce32856` after the official checks (preflight source 9500, stage 8142, apk 2437 checks; 0 problems). APK SHA-256 `1dd02ca94a33b90487626fd9334cf6366e5e3013757ce9b5eed9e2d616bb8c95`, versionCode 56, the same certificate. Installed over 55 as an update; the main save stayed byte-equal and the QA app unchanged.
+
+| Checked | Result |
+| --- | --- |
+| Launch and the sanctuary list | **Pass.** All five entries present |
+| Home in "Established sanctuary", Button's longest line | **Pass.** The bubble sits above the friends, hides no face and points to the speaker. The first time on a phone |
+| Memory, logcat | 195 MiB PSS at Home. No Moonburrow errors (four system lines from the phone's own libraries) |
+
+Not checked: sound, and the growth turn's pause (unchanged code; needs a trace). Wisp E and Cinder's pieces are in the APK but no player can reach them. The Starfall prototype is not in the APK.
+
 ## December 20, evening — Playtest 55 on Moto G: the day's changes
 
 **Build:** 55 (source `f797765`, SHA-256 `11609da4…6418329c99`) over 54, a same-key update the developer asked for ("build playtest"). The full official suite passed on this exact code first; the build's three preflights found 0 problems. **55 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary only; "Painted Atelier · continue" and "Fresh start" were not opened. Captures: `.tools/android-playtest/p55` (ignored). Automated taps and screenshots, not human acceptance.
