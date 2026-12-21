@@ -107,3 +107,8 @@ Pass isolated import readback and current-domain compositions for every selected
 - Current bounded work: `art/selene-gallery-review`; `tools/selene_gallery_review.py`, `tools/selene_gallery_review_check.py`, `tools/familiar_phase_ii/diagnose_ivory.py`. These are art recipes/checks, not orchestration infrastructure. No whole-branch merge is recommended.
 
 </details>
+# December 21 Creative Review 03 continuation
+
+Eren approved Starfall and its technical constellation placement, B unselected/C localized awakening/C completed. Cropped registered layers and four-state proof: `assets/art-prepared/nyx-starfall-progression-v1/` and `docs/art-review/phase-v-2026-12-21/nyx-starfall-approved-progression/`. Cup remains a technical study; Claude owns three comfortable touch groups and interruption recovery. Eren accepted Selene's original left portrait brief; `tools/phase5/validate_selene_portrait.py` is ready for Astra's source. No portrait was generated or integrated. Earlier 4c6d4f9 Home/Nyx reviews remain accepted in Studio MSG-0051/0055.
+
+\n

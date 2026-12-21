@@ -1,10 +1,16 @@
 # Phase V art handoff — first approved resources
 
-## Creative Review 02 decisions — current
+## Creative Review 03 — current Nyx and Selene handoff
+
+Eren approved **Starfall** and the existing placement for Nyx, with B unselected, localized C awakening and C completed. [Prepared Nyx layers](../../../../assets/art-prepared/nyx-starfall-progression-v1/manifest.json) provide seven cropped textures with exact 1190 × 1322 source offsets: three additive trail groups and four replacement star layers. Draw active trails in order and one current star layer. [Four-state proof and assessment](nyx-starfall-approved-progression/REPORT.md) remain separate from runtime. The group indices are visual only; provide three comfortable sequential touch regions, preserve interruption recovery, and do not turn nine close visual stars into nine precision taps. No permanent constellation IDs or rewards.
+
+Eren accepted [Astra's Selene portrait brief](selene-portrait-intake/ASTRA_BRIEF.md). [Structural intake and reversible compositing validator](selene-portrait-intake/VALIDATION.md) is ready for the original painting, which has not arrived. Preserve existing gallery, empty route, approved right Keeper surface and immutable snapshot. Current paired FP2 proof stays exploratory.
+
+## Creative Review 02 decisions — historical context
 
 Eren approved the restrained **right-hand Selene Keeper surface treatment** shown in [the Selene manifest](selene/manifest.json). The 1586 × 992 gallery, right mask `[900,133,1365,740)`, centre crop, 92% immutable saved snapshot / 8% painted-wall material mix, small warm/cool light bias and mask-confined 1.2 px softening are the art reference. Keep the original saved snapshot unchanged and apply the treatment only to its display derivative. Empty and personalized routes remain. The paired **concept** is approved for development, while the current full-body FP2 proof is still exploratory; [Astra's dedicated left portrait brief](selene-portrait-intake/ASTRA_BRIEF.md) and safe mask are ready. Do not make the paired route production art or a permanent save field until that new portrait and narrative route pass review.
 
-Eren also approved Nyx's champagne-gold palette, irregular trails and progressive awakening as direction. [Starfall A/B/C manifest](nyx-starfall-visibility/manifest.json) proposes independent **1190 × 1322** source coordinates, and [technical assessment](nyx-starfall-visibility/REPORT.md) recommends B for visibility review. The nearest two of nine visual points are only **22.88 px** apart at 363-wide presentation, so they cannot serve as nine independent conventional phone targets. Studio MSG-0068 requests your touch/viewport contract. Keep these proofs outside runtime and saved identifiers; NYX-02 remains a separate supporting candidate, not the Starfall registration.
+Eren also approved Nyx's champagne-gold palette, irregular trails and progressive awakening as direction. [Starfall A/B/C manifest](nyx-starfall-visibility/manifest.json) retains the comparison that led to the Review 03 B/C progression above. The nearest two of nine visual points are only **22.88 px** apart at 363-wide presentation, so they cannot serve as nine independent conventional phone targets. Studio MSG-0068 requests your touch/viewport contract. Keep these proofs outside runtime and saved identifiers; NYX-02 remains a separate supporting candidate, not the Starfall registration.
 
 ## Earlier review-only studies and intake gates (historical)
 

@@ -1,0 +1,545 @@
+{
+  "status": "Review 03 approved illumination direction; technical groups proposed for engineering",
+  "source": {
+    "path": "docs/art-review/production-2026-12-19/nyx/starfall-current-reference.png",
+    "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+    "size": [
+      1190,
+      1322
+    ]
+  },
+  "origin": "top-left source pixels; x right, y down",
+  "visual_nodes": [
+    [
+      420,
+      360
+    ],
+    [
+      535,
+      375
+    ],
+    [
+      705,
+      345
+    ],
+    [
+      715,
+      475
+    ],
+    [
+      610,
+      520
+    ],
+    [
+      465,
+      480
+    ],
+    [
+      805,
+      365
+    ],
+    [
+      850,
+      425
+    ],
+    [
+      795,
+      485
+    ]
+  ],
+  "ordered_segments": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "groups": [
+    {
+      "number": 1,
+      "segment_indices": [
+        0,
+        1
+      ],
+      "visual_node_indices": [
+        0,
+        1,
+        2
+      ],
+      "trail_delta": "group-1-trail-delta.png"
+    },
+    {
+      "number": 2,
+      "segment_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_node_indices": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "trail_delta": "group-2-trail-delta.png"
+    },
+    {
+      "number": 3,
+      "segment_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "visual_node_indices": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "trail_delta": "group-3-trail-delta.png"
+    }
+  ],
+  "stages": [
+    {
+      "name": "unselected",
+      "groups_active": 0,
+      "lit_visual_node_indices": [],
+      "cumulative_segment_indices": [],
+      "trail_layer": "unselected-trails-cumulative.png",
+      "replace_star_layer": "unselected-stars-replace.png"
+    },
+    {
+      "name": "awakening-1",
+      "groups_active": 1,
+      "lit_visual_node_indices": [
+        0,
+        1,
+        2
+      ],
+      "cumulative_segment_indices": [
+        0,
+        1
+      ],
+      "trail_layer": "awakening-1-trails-cumulative.png",
+      "replace_star_layer": "awakening-1-stars-replace.png"
+    },
+    {
+      "name": "awakening-2",
+      "groups_active": 2,
+      "lit_visual_node_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cumulative_segment_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "trail_layer": "awakening-2-trails-cumulative.png",
+      "replace_star_layer": "awakening-2-stars-replace.png"
+    },
+    {
+      "name": "completed",
+      "groups_active": 3,
+      "lit_visual_node_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cumulative_segment_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trail_layer": "completed-trails-cumulative.png",
+      "replace_star_layer": "completed-stars-replace.png"
+    }
+  ],
+  "illumination": {
+    "unselected": "B-moderate dim visual stars; no trails",
+    "awakening": "C-diffused lit stars and irregular trails, localized to activated groups",
+    "completed": "C-diffused full lit stars and irregular trails"
+  },
+  "draw_order": [
+    "approved Starfall",
+    "current cumulative trail layer",
+    "current replacement star layer"
+  ],
+  "transparent_layers": [
+    {
+      "path": "group-1-trail-delta.png",
+      "sha256": "378c3aa28ccbadbe4300b7489d30720e305591254277c907d879212f78fe8593",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1566681,
+        "partial": 6499,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "group-2-trail-delta.png",
+      "sha256": "7af851db917ce756a62b51b8f70163f183dfe8f83e0cccd04a40d5744bf07b27",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1561629,
+        "partial": 11551,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "group-3-trail-delta.png",
+      "sha256": "31f2f4d0d27f985e457b5421f761ea5375f2b7a7f2300f6ccc37d7ed1ad9987e",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1565589,
+        "partial": 7591,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "unselected-trails-cumulative.png",
+      "sha256": "15f30b16ba2cba51b3b1954b73e9aca87e5718ae9482a5e8a0e88ad372f9393a",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1573180,
+        "partial": 0,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "unselected-stars-replace.png",
+      "sha256": "d43897df226a4b0c2157be65a1dbf9865df8feacd0c4f335e442dad3a14e6609",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1558159,
+        "partial": 15021,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "awakening-1-trails-cumulative.png",
+      "sha256": "378c3aa28ccbadbe4300b7489d30720e305591254277c907d879212f78fe8593",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1566681,
+        "partial": 6499,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "awakening-1-stars-replace.png",
+      "sha256": "1584ae68e7b6bf899efe5698393828b137dbe59834a281460f6757067fe83c79",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1532899,
+        "partial": 40185,
+        "opaque": 96
+      }
+    },
+    {
+      "path": "awakening-2-trails-cumulative.png",
+      "sha256": "4d0d3c9ab49ad5a0e6622942bf9d81c93dd4868574efe5b503b6bb1a8f652e46",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1555787,
+        "partial": 17393,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "awakening-2-stars-replace.png",
+      "sha256": "f425a76a2eeae666062b97cdfe33b24d18608657a049763e3939749df211d234",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1521596,
+        "partial": 51392,
+        "opaque": 192
+      }
+    },
+    {
+      "path": "completed-trails-cumulative.png",
+      "sha256": "1454e28459cec533878dece84b2fa2532c4539d74d13d4a3d854955c2c1b491d",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1548756,
+        "partial": 24424,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "completed-stars-replace.png",
+      "sha256": "713b97c5f36db4056a068d31819c5f5f2b1e444ad68cf796cb11600ac8654a8b",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1511938,
+        "partial": 60954,
+        "opaque": 288
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "path": "unselected-native.png",
+      "sha256": "c2cebc183d36b3b1cf2cb9d23fcfc078e4598e3bc095e652e9c059e335a6dc6a",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "unselected-480.png",
+      "sha256": "33398cf63bc64812bbde2ce8eac290f686125124400e3178cf94c7ac30c6e506",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "unselected-363.png",
+      "sha256": "9b5e3a507c3e5bac3931dcf493a31da5adac5fb68d31e21da0b0534218d3fcba",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "awakening-1-native.png",
+      "sha256": "63f0f2d957bef4487e5f13bb8ccc6af20c7737be78de9e18481dd9d42fd39970",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "awakening-1-480.png",
+      "sha256": "f3e441680bef1247d7d1a3a79cc95b4df8653507740ea0f82a59bd18a95aa613",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "awakening-1-363.png",
+      "sha256": "21c987cd134c0687b84e88488c0bfa0b4fa50dd9225321a372e473ec13b9c878",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "awakening-2-native.png",
+      "sha256": "56f88c93e79164dd3c045cdc2689ceb1767681fbfa91a0b8ddbc9baf0919492b",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "awakening-2-480.png",
+      "sha256": "4194fb2014526881155690b0e633235638eef302b6bcc833a0fd1dea7528c75c",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "awakening-2-363.png",
+      "sha256": "29edb4bb0e5ca405f9b91702b134823958ffa23a358129e04882dce509d13539",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "completed-native.png",
+      "sha256": "f1bddd16b6226a1d1e0c81a9d16c250df8dd59b230e4003d2fd3e78cef8372f9",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "completed-480.png",
+      "sha256": "44bfd47111b30b7b1798244dfc575307b130a525e28cbadbc56abf1cb9a9a6f8",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "completed-363.png",
+      "sha256": "479a0c0ba9fdb2170c704c139b228398c1dbdd0fe09e278984dc8422eeb1f7ad",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    }
+  ],
+  "comparison_sheet": {
+    "path": "approved-progression-363.png",
+    "sha256": "d15dbecd16c39ae23756989241cb86ca1da867b758b64b6d1b4ce1c6ea90e58b",
+    "size": [
+      1452,
+      435
+    ]
+  },
+  "nearest_visual_node_at_363_width_px": 22.88,
+  "touch_contract": "Three comfortable sequential group regions are Claude-owned; these nine points are visual only, not nine precision tap targets.",
+  "interruption_recovery": "Render one of the four visual stages from engineering state; no narrative IDs established here.",
+  "nyx_02": "separate supporting illustration; no Starfall coordinate reuse",
+  "runtime_allowlist": [],
+  "story_identifiers": null,
+  "rewards": null
+}

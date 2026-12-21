@@ -1,0 +1,7 @@
+# Selene original portrait intake
+
+Eren accepted [Astra's original-painting brief](ASTRA_BRIEF.md). The painting has not arrived. The approved gallery, restrained right-hand Keeper treatment, empty route and immutable saved snapshot remain unchanged. The old FP2 full-body paired proof is exploratory only.
+
+When Astra supplies the registered 1586 x 992 RGBA painting, run `python tools/phase5/validate_selene_portrait.py PORTRAIT.png OUTPUT_DIRECTORY` under the art writer lease. This read-only intake pins the original gallery, left arch and 16 px safe mask by SHA-256; verifies PNG integrity, canvas, alpha exterior, border clearance and overlap; reports clipped and outside-safe painted pixels; and generates native/480 px left-only and paired fixture previews. It asserts that pixels outside the left arch match the source gallery or paired fixture exactly. The paired preview uses a **synthetic** Keeper reference and must not be mistaken for a saved player snapshot.
+
+The intake was exercised with an ignored technical oval fixture, not a substitute Selene portrait. The fixture passed structural checks, produced four proofs, and its 480 px paired output was opened to inspect masking and frame registration. Art review must still inspect fur/whisker edge, face scale, lighting, material harmony, crop and mobile readability on Astra's actual painting. Claude must validate live presentation, snapshot persistence and the empty route separately. No portrait was promoted to a runtime allowlist.

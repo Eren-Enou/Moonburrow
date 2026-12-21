@@ -1,0 +1,206 @@
+{
+  "status": "prepared registered technical layers; integration and narrative gates remain",
+  "source_starfall": {
+    "path": "docs/art-review/production-2026-12-19/nyx/starfall-current-reference.png",
+    "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+    "size": [
+      1190,
+      1322
+    ]
+  },
+  "coordinate_system": "Starfall source pixels, top-left; place each cropped PNG at origin without scaling",
+  "assets": [
+    {
+      "path": "group-1-trail.png",
+      "sha256": "3d5f3422533e1fe67cdd42fc91454448fd6953b949b355865951eca5b30b05f1",
+      "size": [
+        303,
+        54
+      ],
+      "origin": [
+        411,
+        334
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "group-2-trail.png",
+      "sha256": "e41498bb72e5542b1506ceb894a8bf26e5c7ea849e6841d6c8ca00cec480da83",
+      "size": [
+        319,
+        195
+      ],
+      "origin": [
+        409,
+        336
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "group-3-trail.png",
+      "sha256": "06286025ef9770172effdb5616d9483ecc340502c597ee809d0e3a04f8c53304",
+      "size": [
+        165,
+        164
+      ],
+      "origin": [
+        696,
+        333
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "unselected-stars.png",
+      "sha256": "537403a0568694b0b3cc0c6492e3ae6cf56f456a1bd3ca9bf33ed345901baadf",
+      "size": [
+        481,
+        226
+      ],
+      "origin": [
+        395,
+        320
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "awakening-1-stars.png",
+      "sha256": "740028292c974b3d7f8a9d343835fb41e96f6fe3c00d609a259dc69872ead771",
+      "size": [
+        513,
+        257
+      ],
+      "origin": [
+        372,
+        297
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "awakening-2-stars.png",
+      "sha256": "583f95e954c2ff63bfc1f3298142e46f04851115920b1112f2fcb9c1d301856e",
+      "size": [
+        513,
+        272
+      ],
+      "origin": [
+        372,
+        297
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    },
+    {
+      "path": "completed-stars.png",
+      "sha256": "96aef4507d78ba9502f2ba68018f106e9e26c230e058936d45daa85b586618fe",
+      "size": [
+        527,
+        272
+      ],
+      "origin": [
+        372,
+        297
+      ],
+      "full_canvas": [
+        1190,
+        1322
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "number": 1,
+      "segment_indices": [
+        0,
+        1
+      ],
+      "visual_node_indices": [
+        0,
+        1,
+        2
+      ],
+      "trail_asset": "group-1-trail.png"
+    },
+    {
+      "number": 2,
+      "segment_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_node_indices": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "trail_asset": "group-2-trail.png"
+    },
+    {
+      "number": 3,
+      "segment_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "visual_node_indices": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "trail_asset": "group-3-trail.png"
+    }
+  ],
+  "stages": [
+    {
+      "name": "unselected",
+      "groups_active": 0,
+      "star_asset": "unselected-stars.png"
+    },
+    {
+      "name": "awakening-1",
+      "groups_active": 1,
+      "star_asset": "awakening-1-stars.png"
+    },
+    {
+      "name": "awakening-2",
+      "groups_active": 2,
+      "star_asset": "awakening-2-stars.png"
+    },
+    {
+      "name": "completed",
+      "groups_active": 3,
+      "star_asset": "completed-stars.png"
+    }
+  ],
+  "render_rule": "Draw active group trails in ascending order, then exactly one stage star texture; never stack replacement star textures.",
+  "draw_order": [
+    "approved Starfall",
+    "current cumulative trail layer",
+    "current replacement star layer"
+  ],
+  "runtime_allowlist": [],
+  "import": "lossless RGBA straight alpha, no premultiplication, no alpha-border fix, no mipmaps or size cap",
+  "validation": "Each registered crop reconstructs its full-canvas source exactly for alpha and all nontransparent RGBA pixels; review proofs are CPU composites, not Godot or Android acceptance."
+}
