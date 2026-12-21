@@ -242,4 +242,6 @@ Ears and Lantern three-group Starfall overlay studies are in `assets/art-prepare
 
 **Astra V2 review continuation:** `assets/art-prepared/nyx-starfall-silhouette-v2/` contains registered Ears/Lantern shape refinements, still with empty runtime allowlists. `docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/` contains V1/V2 four-stage comparisons at 363 and 480 px, native proofs and Claude handoff. `tools/phase5/validate_nyx_starfall_silhouette_v2.py` verifies immutable Starfall/V1, alpha registration and deterministic output. Await Eren's final silhouette choice before selective engineering import; no application or device work was performed.
 
+**Wisp 8ef69f6 independent art review:** `docs/art-review/wisp-approved-2026-12-21/INTEGRATED_8EF69F6_REVIEW.md` records seven-item disposition after opening all 32 supplied desktop viewport screenshots. Resource hashes, import definitions and source registration match. Far-bank pages 11–12 show FP3 holding a lantern while the story's lantern is still afloat: request Claude switch those pages to lantern-free H5. The live left preview, Journal and Grimoire-note pages were not supplied, so those visual checks remain open. No Android/device or application work was done by Codex.
+
 \n
