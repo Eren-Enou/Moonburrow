@@ -12,7 +12,7 @@ In a terminal, from the repository (this one opens a window):
 python tools/agent_session.py run --agent claude -- python tools/workshop.py open
 ```
 
-`python tools/workshop.py shots [hex|morel|wisp|selene|cinder|nyx] [--phone s26-ultra]` takes pictures on a hidden desktop instead.
+`python tools/workshop.py shots [hex|morel|wisp|selene|cinder|nyx|starfall] [--phone s26-ultra]` takes pictures on a hidden desktop instead.
 
 ## How it is kept apart
 
@@ -83,6 +83,13 @@ Twenty-two stars in each of three patches of sky, and five on a fourth: the appr
 - **Limits:** a constellation is stored as star numbers, so a patch of sky can never be changed once players have kept something in it.
 - Lines cannot be taken out of the middle, only the last one.
 - **Drawing is proven with touch events, not with a finger.** Put down on a star, the finger draws and the page holds still; put down on open sky, it scrolls. A star is joined when the line comes within 18 of its middle; tapping allows 34. How that feels on glass is still to be tried.
+
+### Nyx: the Starfall, waking (December 21)
+The approved 1190 × 1322 Starfall with Codex's registered layers (`prototypes/nyx_starfall/`, from art `be0421e`, bytes as in its manifest). Three groups wake in turn: the rim (stars 0–2), the bowl (3–5), the handle (6–8). Only the next group listens. A tap within 84 source px of any of its stars, or of the way between two of them, wakes the whole group, as does a finger drawn onto it or the "Wake the next stars" button. Nothing can be missed or done wrong. Each group fades in over 1.1 s; under reduced motion it is simply there. One trail per awake group and exactly one star layer are drawn, as the manifest says. "Look away" puts the sky back to sleep: progress is never saved.
+
+- **Why groups:** the nearest two of the nine stars are 75 source px apart, 30 logical px on a Moto G, too close for separate taps. 84 source px is the game's 34 logical px reach at the 480-wide size a tall scene has on that phone.
+- **"Show where a touch is heard"** draws the regions, for review only.
+- No identity, outcome or reward. Kept pieces only record how much is awake, in the workshop's own file.
 
 ## What merits making
 

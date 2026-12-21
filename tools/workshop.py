@@ -1,7 +1,7 @@
 """The workshop of unapproved prototypes (docs/PROTOTYPES.md). Nothing in it ships.
 
     python tools/agent_session.py run --agent claude -- python tools/workshop.py open
-    python tools/agent_session.py run --agent claude -- python tools/workshop.py shots [hex|morel|wisp|selene|cinder|nyx] [--phone s26-ultra] [--out DIR]
+    python tools/agent_session.py run --agent claude -- python tools/workshop.py shots [hex|morel|wisp|selene|cinder|nyx|starfall] [--phone s26-ultra] [--out DIR]
 
 `open` shows a window to play with. `shots` takes pictures on a hidden desktop.
 """

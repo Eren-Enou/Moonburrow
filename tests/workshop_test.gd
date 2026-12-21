@@ -83,7 +83,7 @@ func run() -> void:
 	var before := DirAccess.get_files_at("user://")
 	var shop := fresh()
 	await process_frame
-	check(shop.prototypes.size() == 6, "Six prototypes")
+	check(shop.prototypes.size() == 7, "Seven prototypes")
 	for made in shop.prototypes: check(shop.find_child("Open_" + made.id, true, false) != null, made.id + " is on the front page")
 
 	# Hex: six pairs, three manners, all different, none refused.
@@ -183,9 +183,40 @@ func run() -> void:
 		for a in sky.size():
 			for b in range(a + 1, sky.size()): check(sky[a].distance_to(sky[b]) >= 44.0, "Stars are far enough apart to be tapped")
 
+	# Nyx's Starfall: three groups, one listening at a time, nothing to miss.
+	shop.open("starfall")
+	var fall: RefCounted = shop.current
+	var sky: Control = shop.find_child("Picture", true, false)
+	var at := func(index: int) -> Vector2: return fall.to_picture(fall.STARS[index])
+	check(fall.state.awake == 0 and not fall.something(), "The Starfall begins asleep")
+	sky.touched.emit(at.call(3))
+	sky.touched.emit(at.call(7))
+	check(fall.state.awake == 0, "Stars of a later group do not answer yet")
+	sky.touched.emit(fall.to_picture(Vector2(1000, 1200)))
+	check(fall.state.awake == 0, "Open sky is simply open sky")
+	sky.touched.emit(fall.to_picture(fall.STARS[0] + Vector2(fall.REACH - 2.0, 0)))
+	check(fall.state.awake == 1, "A touch near enough to the rim wakes it")
+	sky.touched.emit(at.call(0))
+	check(fall.state.awake == 1, "An awake group asks nothing more")
+	sky.touched.emit(fall.to_picture((fall.STARS[4] + fall.STARS[5]) * 0.5))
+	check(fall.state.awake == 2, "Between two of the bowl's stars is near enough")
+	check(fall.grabs(at.call(7)) and not fall.grabs(at.call(0)), "Only the listening group catches a finger")
+	fall.drawn(fall.to_picture(Vector2(1000, 300)), fall.to_picture(Vector2(1000, 300)).lerp(at.call(8), 1.0))
+	check(fall.state.awake == 3, "A finger drawn onto the handle wakes it")
+	check(not press(shop, "StarfallWake") and fall.state.awake == 3, "When all of it is awake there is nothing more to wake")
+	check(absf(fall.REACH * 480.0 / 1190.0 - 34.0) < 0.2, "84 source px is 34 logical px on a Moto G")
+	press(shop, "StarfallReset")
+	check(fall.state.awake == 0, "Looking away lets the sky go quiet")
+	for times in 3: press(shop, "StarfallWake")
+	check(fall.state.awake == 3 and fall.valid(fall.state), "The button alone wakes all of it")
+	for file in ["starfall", "group_1_trail", "group_2_trail", "group_3_trail", "unselected_stars", "awakening_1_stars", "awakening_2_stars", "completed_stars"]:
+		check(ResourceLoader.exists(fall.ART % file), "Registered layer " + file)
+	check(not fall.valid({"awake": 0}) and not fall.valid({"awake": 4}) and not fall.valid({"awake": 2, "cup": 1}), "Only a sky with something awake is kept")
+	keep_as(shop, "")
+
 	# Kept things come back exactly, and a damaged one is left out, not fatal.
 	var was: Array = shop.kept.duplicate(true)
-	check(was.size() == 7, "Seven things kept")
+	check(was.size() == 8, "Eight things kept")
 	shop.queue_free()
 	await process_frame
 	shop = fresh()

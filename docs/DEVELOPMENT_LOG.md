@@ -1,5 +1,13 @@
 # Development log
 
+## December 21, 2026 — Nyx's Starfall, waking in three parts (prototype)
+
+Eren's Review 03 choice, as recorded by Codex (art `be0421e`): the Starfall is Nyx's sky, waking in three groups, each made easy to touch. Engineering's touch contract (Studio MSG-0068) was accepted in MSG-0078.
+
+- **`prototypes/nyx_starfall.gd`**, in the workshop only, kept out of every export. Codex's eight images are byte-identical to its manifest and imported lossless with straight alpha. No mipmaps, alpha-border fix or size limit.
+- `workshop_test`: 911 checks. They cover later groups not answering, open sky doing nothing, the near-enough edge, between-stars and drawn wakes, the button, looking away, and what may be kept.
+- **The first growth turn's pause is not the game's own work.** Desktop timing of all three turns is equal (about 30 ms). The rest needs the phone.
+
 ## December 20, 2026 (night, later) — Wisp's light E and Cinder's quilt, as approved
 
 Eren's Phase V directive chose Wisp candidate E and both of Cinder's quilt places; Codex prepared them at `c23be3a`. Both tales stay drafts no player can reach, waiting for Astra's words.

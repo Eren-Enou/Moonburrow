@@ -10,6 +10,7 @@ const MAKERS := [
 	preload("res://prototypes/hex_experiments.gd"), preload("res://prototypes/morel_garden.gd"),
 	preload("res://prototypes/wisp_reflections.gd"), preload("res://prototypes/selene_moon.gd"),
 	preload("res://prototypes/cinder_nook.gd"), preload("res://prototypes/nyx_constellation.gd"),
+	preload("res://prototypes/nyx_starfall.gd"),
 ]
 const MOST_KEPT := 24   # of each kind
 

@@ -24,6 +24,10 @@ const SHOTS := [
 	["cinder", "violet", {"seat": "cloud_pillow", "lamp": "star_lantern", "rug": "midnight_rug", "beside": "mushroom_terrarium", "light": "violet_hour"}],
 	["nyx", "painted", {"sky": 3, "lines": [[0, 1], [1, 2]]}],
 	["nyx", "constellation", {"sky": 0, "lines": [[5, 18], [18, 1], [1, 21], [21, 8], [8, 20], [20, 18]]}],
+	["starfall", "unselected", {"awake": 0}],
+	["starfall", "rim", {"awake": 1}],
+	["starfall", "bowl", {"awake": 2}],
+	["starfall", "complete", {"awake": 3}],
 ]
 
 func _initialize() -> void:
