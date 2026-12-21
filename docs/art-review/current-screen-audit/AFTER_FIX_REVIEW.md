@@ -1,5 +1,7 @@
 # Post-fix rendered screen review — MSG-0051
 
+**Superseding closure:** the remaining Home quote/face P1 below was fixed at engineering `4c6d4f9` and independently accepted from all eight speaker crops in [the later review](AFTER_4C6D4F9_REVIEW.md). The observations below preserve the historical `f797765` evidence.
+
 Source: Claude's `Moonburrow-Studio/handoffs/claude/after-f797765`, desktop Godot 720×1600 at `feat/wisp-morel-integration@f797765`. I opened all five copied native captures and all five enlarged crops. [Manifest](after-f797765/manifest.json) pins exact source/copy SHA-256, crop bounds and output hashes. This is a static visual check, not a device or interaction test.
 
 | Screen | Finding | Disposition |
