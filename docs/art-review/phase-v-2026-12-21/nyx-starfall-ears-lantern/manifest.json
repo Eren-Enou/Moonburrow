@@ -1,0 +1,340 @@
+{
+  "ears": {
+    "proofs": [
+      {
+        "path": "ears-unselected-native.png",
+        "sha256": "ffe7c820cc92875c3ac7b859412304d8167278860f30143bfc9c3ccfb01ba4ec",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-unselected-480.png",
+        "sha256": "c4ffd7536c5a2d1eb40081f0c00b739ab7cfa301d270ec8bb1dcc15364827af6",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-unselected-363.png",
+        "sha256": "6cafbd0b3f5ba0c140d2e90a8b3dc4ea05ac03f170238c56f707ced0b77cae32",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-awakening-1-native.png",
+        "sha256": "ca47a12407adbb1f9931e5af76bfad53f0e82330ab33bc1d4758944b2c5a06df",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-awakening-1-480.png",
+        "sha256": "165cba24d3cc8c8b130228eaedd5554aa2192736dd1d5a2a2126ea54b16ac94b",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-awakening-1-363.png",
+        "sha256": "0233c0aeac31f6ee0d77c5b421c657d914caceb5206a58e550cc99b4d10e1a5e",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-awakening-2-native.png",
+        "sha256": "d2a4ae302e896cef3602beb686d8d9723f9d98c7c7654e8c7d61e0949269c317",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-awakening-2-480.png",
+        "sha256": "ba0b04a63ae24e6cae080e250735a963beb87ae0f8db3561bbe1d82773cf9a85",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-awakening-2-363.png",
+        "sha256": "77b87f6f05d633741a8ee11f506f292a44bc41ad2a95338f76519dc639efd782",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-completed-native.png",
+        "sha256": "bb9fba465e79f3eba02ac39c707bb7e277018127324d695244e35bb50e706421",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-completed-480.png",
+        "sha256": "4863d902df27e012f841efe6da45887231cb64933667a27662f170cb2da549ea",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-completed-363.png",
+        "sha256": "32a795ffe5e0b4f86ff4620501dee64d0e1b06dc3dbc064a194d3618f366202a",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      }
+    ],
+    "comparison": {
+      "path": "ears-four-stages-363.png",
+      "sha256": "19ddceaf11c5e60432d38c6dcad3ae1ed55187eab2d3d5dc70454b593de00f95",
+      "size": [
+        1452,
+        435
+      ]
+    },
+    "assessment": "Two slightly uneven leaning ears emerge first; the last group connects their lower silhouette. Their exact character likeness is for Eren/Astra to review."
+  },
+  "lantern": {
+    "proofs": [
+      {
+        "path": "lantern-unselected-native.png",
+        "sha256": "3e7c0afb26e68c1180239ee199849a76b28cd7bd82c1b7c9729b9b5ee0b3694d",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-unselected-480.png",
+        "sha256": "8a12582a279727b5760fc5286cef48b365e509daeb2efb434e6a304ca23aaf0e",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-unselected-363.png",
+        "sha256": "b8492ea7b1bf6ca0ebd76ca3d8211cf12e8f61f94141c71b1bfc94176ff7aa37",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-awakening-1-native.png",
+        "sha256": "5efedffa40f27bb558cb3d878442e8602ba9aec8276b0a2b9e6836761b809847",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-awakening-1-480.png",
+        "sha256": "3e5ba2f6e8c9dc8f020f940ea4d8a0ba9116c1b8eceb26da71ed737e02ec382c",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-awakening-1-363.png",
+        "sha256": "6c467f6d34247676dc7239a88e84e667bffd7e83f5b5269d29683d0ca3340d41",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-awakening-2-native.png",
+        "sha256": "a262eea0a53aa1c556eb5dd80c78b80a508f02d486192034191919aec37513b3",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-awakening-2-480.png",
+        "sha256": "038e64eecfdda79ccd372656d917deecf64dec89fc9b5e0662f2424c9d46649d",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-awakening-2-363.png",
+        "sha256": "9ef4a7df46a979e3d3e5c1c9619776c6e1c7986cf07e5f0e0c2a350c4a61386d",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-completed-native.png",
+        "sha256": "2c7b79e4346629e35df3cad9e409d5436fbfe17087f3f4f7cf3b837e425ba524",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-completed-480.png",
+        "sha256": "fe9e3d1bc3e81268065178c08e5444a7c7ddf888a052aa1509e88d1d029eace3",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-completed-363.png",
+        "sha256": "852934a3fe3a0d22c2bc29d315ff68ec9b969ce2626e23e7ff8ad4120453f8d7",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      }
+    ],
+    "comparison": {
+      "path": "lantern-four-stages-363.png",
+      "sha256": "50cf244179fb5724077e0199256750eb38d21ff6e3b7b83b60bb2d612575fbe3",
+      "size": [
+        1452,
+        435
+      ]
+    },
+    "assessment": "Roof, illuminated chamber and hanging loop appear in the story's three-step order. Straight material edges are softened by the approved irregular trail method."
+  }
+}

@@ -38,8 +38,8 @@ def save(image,name):
                          'opaque':int(np.count_nonzero(alpha==255))}
     return record
 
-def path_points(a,b,seed):
-    ax,ay=NODES[a];bx,by=NODES[b];length=math.hypot(bx-ax,by-ay)
+def path_points(a,b,seed,nodes=NODES):
+    ax,ay=nodes[a];bx,by=nodes[b];length=math.hypot(bx-ax,by-ay)
     count=max(25,round(length/1.4));points=[]
     for i in range(count+1):
         t=i/count
@@ -50,9 +50,9 @@ def path_points(a,b,seed):
                        ay+(by-ay)*t+(bx-ax)/length*bend))
     return points
 
-def line_segment(a,b,seed,p):
+def line_segment(a,b,seed,p,nodes=NODES):
     scale=3;ink=Image.new('L',(W*scale,H*scale));draw=ImageDraw.Draw(ink)
-    points=[(round(x*scale),round(y*scale)) for x,y in path_points(a,b,seed)]
+    points=[(round(x*scale),round(y*scale)) for x,y in path_points(a,b,seed,nodes)]
     # Tiny deterministic gaps keep the stroke from reading as a UI ruler.
     for j,(start,end) in enumerate(zip(points,points[1:])):
         if j%43 not in (12,13):
@@ -65,11 +65,11 @@ def line_segment(a,b,seed,p):
     core=Image.new('RGBA',(W,H),(244,222,180,0));core.putalpha(ink)
     return Image.alpha_composite(air,core)
 
-def star_layer(lit,p):
+def star_layer(lit,p,nodes=NODES):
     scale=3;ink=Image.new('L',(W*scale,H*scale));draw=ImageDraw.Draw(ink)
     halo_mask=Image.new('L',(W,H));halo_draw=ImageDraw.Draw(halo_mask)
-    for index in range(len(NODES)):
-        cx,cy=NODES[index];x=cx*scale;y=cy*scale
+    for index in range(len(nodes)):
+        cx,cy=nodes[index];x=cx*scale;y=cy*scale
         active=index in lit
         radius=(p['star_radius'] if active else 2.6)*scale
         opacity=p['star_alpha'] if active else 160

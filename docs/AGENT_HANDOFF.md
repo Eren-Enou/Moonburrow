@@ -236,4 +236,8 @@ Actual evidence: 24 static checks, five exact Godot RGBA imports, three isolated
 
 Art branch `art/technical-production-phase-v`: Creative Review 03 approvals recorded in `docs/art-review/phase-v-2026-12-21/DECISIONS.md`. Nyx B/C progressive Starfall registered technical layers are in `assets/art-prepared/nyx-starfall-progression-v1/`; Selene original-portrait intake validator is `tools/phase5/validate_selene_portrait.py`. Read the current handoff before integration. Claude owns application/device work, three comfortable touch regions, and interruption recovery. Astra's original Selene portrait is pending. The previous engineering `4c6d4f9` art review was accepted under Studio MSG-0051/0055; see `docs/art-review/current-screen-audit/AFTER_4C6D4F9_REVIEW.md`.
 
+## December 21 Nyx route-art checkpoint
+
+Ears and Lantern three-group Starfall overlay studies are in `assets/art-prepared/nyx-starfall-ears-lantern-study-v1/` with review proofs, artistic questions and an engineering contract in `docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/`. The original 1190 × 1322 Starfall and existing Cup output are byte-preserved. Run `python tools/agent_session.py run --agent codex python tools/phase5/validate_nyx_starfall_ears_lantern.py` under the art lease for deterministic alpha, registration and output checks. Ears/Lantern shapes remain artistic candidates with empty runtime allowlists; no app/device work was performed. User-supplied Nyx unlock, accessible awakening, immutable memory and Grimoire title were sent to Claude through Studio MSG-0093; detailed narrative text's approval status was being clarified. Next: artistic silhouette review and Claude's selective live-renderer validation after approval.
+
 \n
