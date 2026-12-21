@@ -33,7 +33,7 @@ func _init() -> void:
 	friend = "nyx"
 	title = "The Starfall, waking"
 	intro = "Touch the stars Nyx is watching, or draw across them. They wake a few at a time."
-	keep_text = "Keep this sky"
+	keep_text = "Keep this study (a prototype)"
 
 func fresh() -> Dictionary:
 	return {"awake": 0}
