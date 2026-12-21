@@ -1,6 +1,12 @@
 # Agent handoff — Moonburrow
 
-## The whole game looked over; drafts for Selene, Cinder and Nyx — December 20, 2026, evening (latest)
+## Playtest 55 is on the phone — December 20, 2026, night (latest)
+
+**Branch:** `feat/wisp-morel-integration` at `f797765`; the full suite passed on it and **Playtest 55 is on the Moto G** (ANDROID_QA.md, December 20, evening). Passed: friends' sizes, the arrow, a tale from a friend's page, Moonwater's glimmers, Morel's garden kept after telling again. **Open:** the first growth turn still pauses once (246 ms, was 452); sounds were not heard.
+
+**Needs the developer:** play 55 with sound (a friend's arrival, Morel's garden growing); the choices in Codex's gallery; a reading of Morel; the merges.
+
+## The whole game looked over; drafts for Selene, Cinder and Nyx — December 20, 2026, evening
 
 **Branch:** `feat/wisp-morel-integration`, after `8c0e0d0`. Every suite step passed on `8f3b6c5`; after it only the Nyx prototype and documents changed. **In no build, not on a phone.** The freeze is postponed and all eight tales are in scope (the developer, December 20).
 

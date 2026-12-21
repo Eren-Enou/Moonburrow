@@ -1,5 +1,26 @@
 # Physical Android QA — closed original-alpha cycle
 
+## December 20, evening — Playtest 55 on Moto G: the day's changes
+
+**Build:** 55 (source `f797765`, SHA-256 `11609da4…6418329c99`) over 54, a same-key update the developer asked for ("build playtest"). The full official suite passed on this exact code first; the build's three preflights found 0 problems. **55 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary only; "Painted Atelier · continue" and "Fresh start" were not opened. Captures: `.tools/android-playtest/p55` (ignored). Automated taps and screenshots, not human acceptance.
+
+| Check, with real taps | Result |
+|---|---|
+| Update over 54, Established sanctuary opens | **Pass.** 8 of 8 friends, 16 Moon Dust, as before |
+| Friends' sizes at home | **Pass.** All eight on and around the rug, none overlapping the speech card |
+| The arrow on main pages | **Pass.** On Home, the Journal, the Grimoire and Wander while there is more below. It is a hint: tapping it does nothing |
+| Morel told again from Morel's page in the Grimoire ("Remember", then "Tell it again") | **Pass** |
+| First growth turn ("Place the dew") | Worst frame **246 ms** (452 ms in 54), p95 22 ms, 73 fps. Still one visible pause |
+| Second growth turn ("Clear the rim") | **Pass.** Worst 22 ms, 85 fps |
+| Wildsong grown, kept "just like that", left unnamed | **Pass** |
+| The first garden after telling it again | **Pass.** Still Crystalroot, "Moss and Moon" |
+| Moonwater's glimmers | **Pass.** Five gold-ringed glimmers, clear against the water |
+| Memory after the tale and Wander | 295 MiB PSS (304 in 54) |
+| Log of the last launch | No errors |
+| Sounds when a friend arrives, Morel's growth sounds, Collections' treasures, a person's reading | Not checked: no friend arrives in this save, and sound cannot be heard through these tools |
+
+The app is stopped.
+
 ## December 20 — Playtest 54 on Moto G: what 53 left open, and double taps
 
 **Build:** 54 (source `d8c4562`, game code `cfe4b4f`, SHA-256 `762ef7aa…6ddad535`) over 53, a same-key update with the developer's yes. **54 is installed now.** Main save byte-equal and QA app unchanged at install and after every step. Played in Established sanctuary only; "Painted Atelier · continue" and "Fresh start" were not opened. Captures: `.tools/android-playtest/p54` (ignored). Automated taps and screenshots, not human acceptance.

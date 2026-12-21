@@ -1,10 +1,10 @@
 # Known issues, limits and open gates
 
-- **In no build yet (December 20, later):** the wish above the room, the arrow on the main pages, the tale on a friend's page, the sounds of Morel's garden growing. DEVELOPMENT_LOG.md.
+- **Playtest 55 (December 20, evening) has the day's changes.** Seen there by automated taps: the arrow, a tale from a friend's page, friends' sizes, Moonwater's glimmers. Not heard: the sounds of a friend arriving and of Morel's garden growing.
 - **Starting again keeps an unsaved Atelier sketch.** Deliberate: it is offered, not applied, and can be discarded.
 
 - **From December 20, not yet on a phone:** the note that a save failed, and the double tap on the very first page. The rest passed in Playtest 54. The double-tap guard's times (350 and 200 ms) are judged, not measured on a finger.
-- **One 452 ms pause** on a growth page turn in Playtest 54, once in three measured turns. Unexplained.
+- **The first growth page turn pauses once:** 452 ms in Playtest 54, 246 ms in 55. The second turn is smooth (22 ms), so it is a first-time cost; which one (a picture, a sound, a shader) is not yet known.
 - **Wisp's tall scene has not been on a phone.** No player can reach it yet.
 - **The gameplay polish of December 10 has not been on a phone.** The phone was off the network. Playtest 39 is still what is installed there. Speed, memory, sound on its speaker, vibration strength, the keyboard, and returning after Android closes the game are all to be checked (AGENT_HANDOFF.md, "On the phone, when it is back").
 - **Small pictures are now held between pages, about 30 MB at most.** They make pages open sooner on the desktop. Whether the Moto G has the memory to spare is to be measured; `MoonUI.KEPT_SIZE` in `scripts/ui/ui_kit.gd` is the one place to change it.

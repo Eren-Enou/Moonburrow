@@ -1,5 +1,9 @@
 # Development log
 
+## December 20, 2026 (night) — Playtest 55 on the Moto G
+
+`f797765`; the official suite passed on it first, the build's preflights found 0 problems. Installed over 54 with the saves kept. The day's changes behaved on the phone (ANDROID_QA.md); the first growth turn still pauses once, at about half its old length.
+
 ## December 20, 2026 (later) — the whole game looked at as a player sees it
 
 On `feat/wisp-morel-integration`, after `8c0e0d0`. In no build; desktop only, not on a phone. All 74 pages were drawn at Moto G size and read in order.
