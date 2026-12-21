@@ -3,9 +3,14 @@
 Nothing below is a release. A final build, its installation as the gift and every
 merge need Eren's explicit approval. "Desktop" never stands in for the phone.
 
-**Candidate today:** Playtest 56 (game code ce32856, on the Moto G since December 21).
-Since then only tools, tests and docs changed (to 27c5306 and this commit), so
-there is no reason for a Playtest 57 until a story or fix arrives.
+**Eren's direction (December 21):** December 24 with all eight familiar experiences;
+no narrative scope reduction and no content cutoff without Eren. Astra's stories
+come in the order Wisp, Nyx, Cinder, Selene; each approved package is integrated
+as it arrives and validated by Codex. Eren does the phone and audio acceptance.
+
+**Fallback:** Playtest 56 (game code ce32856, on the Moto G since December 21),
+kept with its checksum in Studio handoffs/claude/playtest56-fallback. Each
+integrated story makes a new candidate; 56 stays until one is accepted.
 
 ## Engineering evidence in hand
 
@@ -27,15 +32,17 @@ there is no reason for a Playtest 57 until a story or fix arrives.
 
 ## Content that is not finished (what a player would meet)
 
-- [ ] **Four of eight friends have no tale: Wisp, Cinder, Selene, Nyx.** They arrive, live at Home, share treats, have wander notes and collections; their tales wait for Astra's stories. Art is ready for Wisp, Cinder and Nyx; Selene's right-hand route needs no new painting.
-- [ ] **The Keeper is drawn in vector beside a painted world** (Codex: P1 quality gap). Either six paintings arrive and the painted catalogue is reviewed whole, or Eren accepts the vector Keeper for this gift.
-- [ ] Velvet's ivory folds read flat until Astra's three fold maps (optional).
+- [ ] **Wisp's tale** (Astra's story first; art and scene ready). Then integration, suite, Codex's visual check, Eren's phone check.
+- [ ] **Nyx's tale** (story; Starfall prototype and touch contract ready).
+- [ ] **Cinder's tale** (story; nook and both quilt places ready).
+- [ ] **Selene's tale** (story; right-hand and empty routes need no new painting).
+- [x] **The vector Keeper** is the accepted release fallback (Eren, December 21). The painted catalogue stays an upgrade, switched only whole after six paintings and review.
+- [ ] Optional: Selene's left portrait; Velvet's three fold maps.
 - [ ] Makeup has no live styles (system built, nothing shown); Neon Menagerie has no early look; two Wanderings finds use stand-in icons; Moon Dust has no use once every treasure is kept.
 - [ ] Eren's reading of Morel's tale, and final approval of Button, Hex, Velvet.
 
 ## Release steps, in order, each needing Eren
 
-- [ ] Eren approves scope: ship with four tales, or wait for the others.
 - [ ] Merge decisions (MB-0001 and `feat/wisp-morel-integration`).
 - [ ] Final signed build from the approved commit, its checksum archived, installed as an update on the phone with progress kept.
 - [ ] README, known issues and release notes match the shipped build.
