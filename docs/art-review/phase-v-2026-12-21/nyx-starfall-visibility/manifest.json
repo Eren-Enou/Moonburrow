@@ -1,0 +1,621 @@
+{
+  "status": "Starfall visibility comparison; no final constellation identity or runtime selection",
+  "source": {
+    "path": "docs/art-review/production-2026-12-19/nyx/starfall-current-reference.png",
+    "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+    "size": [
+      1190,
+      1322
+    ]
+  },
+  "canvas": [
+    1190,
+    1322
+  ],
+  "origin": "top-left source pixels, x right/y down",
+  "nodes": [
+    [
+      420,
+      360
+    ],
+    [
+      535,
+      375
+    ],
+    [
+      705,
+      345
+    ],
+    [
+      715,
+      475
+    ],
+    [
+      610,
+      520
+    ],
+    [
+      465,
+      480
+    ],
+    [
+      805,
+      365
+    ],
+    [
+      850,
+      425
+    ],
+    [
+      795,
+      485
+    ]
+  ],
+  "branches": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    [
+      2,
+      6,
+      7,
+      8,
+      3
+    ]
+  ],
+  "ordered_segments": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "technical_bounds": [
+    420,
+    345,
+    850,
+    520
+  ],
+  "nearest_visual_nodes": {
+    "indices": [
+      6,
+      7
+    ],
+    "source_px": 75.0,
+    "at_363_width_px": 22.88,
+    "direct_nine_target_warning": "Too close for separate conventional phone touch targets; Claude must define grouped or sequential accessible interaction independently."
+  },
+  "composition_note": "Upper-middle sky; below the main comet trail, above the horizon and dialogue/foreground zone. NYX-02 uses independent coordinates.",
+  "treatments": {
+    "A-baseline": {
+      "line_width": 2.0,
+      "line_alpha": 118,
+      "air_radius": 3.0,
+      "air_fraction": 0.24,
+      "star_radius": 3.0,
+      "star_alpha": 200,
+      "halo_radius": 11,
+      "halo_alpha": 75,
+      "halo_blur": 4.5
+    },
+    "B-moderate": {
+      "line_width": 2.6,
+      "line_alpha": 185,
+      "air_radius": 3.8,
+      "air_fraction": 0.34,
+      "star_radius": 4.5,
+      "star_alpha": 235,
+      "halo_radius": 14,
+      "halo_alpha": 100,
+      "halo_blur": 5.4
+    },
+    "C-diffused": {
+      "line_width": 2.5,
+      "line_alpha": 168,
+      "air_radius": 4.3,
+      "air_fraction": 0.34,
+      "star_radius": 5.9,
+      "star_alpha": 248,
+      "halo_radius": 23,
+      "halo_alpha": 125,
+      "halo_blur": 10.0
+    }
+  },
+  "draw_order": [
+    "approved Starfall",
+    "activated trails",
+    "dim or lit stars"
+  ],
+  "states": {
+    "unselected": 0,
+    "awakening": 5,
+    "complete": 10
+  },
+  "transparent_layers": [
+    {
+      "path": "A-baseline-trails.png",
+      "sha256": "d4a18752fffea0bbe86ff5e9ed4ed5d80af39fa6e4b8d6c3d66fa4fdf9f06f15",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1557919,
+        "partial": 15261,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "A-baseline-stars-lit.png",
+      "sha256": "cbd65515b62c50669f01f45e92911c206ed320689194848da7eefb72801caf18",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1560175,
+        "partial": 13005,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "B-moderate-trails.png",
+      "sha256": "26f56309344776807326ea7b98d159455cc64310da2d6b9114f150825d262ab0",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1550750,
+        "partial": 22430,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "B-moderate-stars-lit.png",
+      "sha256": "4e67dec3233ad8d87823b3f3e78df4b8a0e31be6933698e17e560a6584e7fabb",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1552453,
+        "partial": 20619,
+        "opaque": 108
+      }
+    },
+    {
+      "path": "C-diffused-trails.png",
+      "sha256": "1454e28459cec533878dece84b2fa2532c4539d74d13d4a3d854955c2c1b491d",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1548756,
+        "partial": 24424,
+        "opaque": 0
+      }
+    },
+    {
+      "path": "C-diffused-stars-lit.png",
+      "sha256": "713b97c5f36db4056a068d31819c5f5f2b1e444ad68cf796cb11600ac8654a8b",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 1511938,
+        "partial": 60954,
+        "opaque": 288
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "path": "A-baseline-unselected-native.png",
+      "sha256": "ac326007aecfbd452b075abd704cada7e9e66b6d515f1d8cc90b438456d68d76",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "A-baseline-unselected-480.png",
+      "sha256": "aaed6ce559c9133526f81f6cbc553da7fd1468bdb7a78c813efaab1e9e1b45ce",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "A-baseline-unselected-363.png",
+      "sha256": "882330fc58aa489132552f1e7bb200fe74b73fa48638ddca3839f1621fc3f308",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "A-baseline-awakening-native.png",
+      "sha256": "a759b61aca478395c408ef694d126a3809db93ea0cf18024d7cc199b1cfb84e7",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "A-baseline-awakening-480.png",
+      "sha256": "785bf2a39816471625ca12c1b7e8df13f740b012d253240c04a8b200ab9affb5",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "A-baseline-awakening-363.png",
+      "sha256": "287f42d1755caea4db24923abb77eb64fe3ed813f4a56838e25f3f2fdc11dd1a",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "A-baseline-complete-native.png",
+      "sha256": "67d9700d2e4abd494c4869f99e6e5570f359385e3ad68fbb1a3a974473d2627a",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "A-baseline-complete-480.png",
+      "sha256": "091639160fdde92dac0b91a076684354dfaf8b2b86fbc005aba5c4d56a5d4139",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "A-baseline-complete-363.png",
+      "sha256": "545a3af2fe81576b97e0a9da6fa75bbd04ab8687a5f17408601313a49ae61d41",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "B-moderate-unselected-native.png",
+      "sha256": "c2cebc183d36b3b1cf2cb9d23fcfc078e4598e3bc095e652e9c059e335a6dc6a",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "B-moderate-unselected-480.png",
+      "sha256": "33398cf63bc64812bbde2ce8eac290f686125124400e3178cf94c7ac30c6e506",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "B-moderate-unselected-363.png",
+      "sha256": "9b5e3a507c3e5bac3931dcf493a31da5adac5fb68d31e21da0b0534218d3fcba",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "B-moderate-awakening-native.png",
+      "sha256": "4ff9bc525b6169ae78f4fd057dfd35d5ae8a09c97ab1893bd60edbd0702992da",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "B-moderate-awakening-480.png",
+      "sha256": "36063df461f82ec653666e6700bcd84da9a44b2b0b39724b5547c1da20809990",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "B-moderate-awakening-363.png",
+      "sha256": "12094eab5da6fb5418932355423d48a57235fca467833dfc29f85db817f69d5d",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "B-moderate-complete-native.png",
+      "sha256": "a76a3e84bde06fece91473cee656a2fe1c4988a0c145ab913cfe95f7bf969c5e",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "B-moderate-complete-480.png",
+      "sha256": "d4a6d94510643db537f23c5c1d41f26731dba7ecf15188b26b3f7e60339c00ea",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "B-moderate-complete-363.png",
+      "sha256": "44f8c2c4749a01b707260ef90a10fc6028602540d2a9da4f0efa1d7439ac34da",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "C-diffused-unselected-native.png",
+      "sha256": "0992936c246b8a0ee7cf34bd5bbb86957eb977c1a5ca2667af861fd750b60281",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "C-diffused-unselected-480.png",
+      "sha256": "1e398b2d7817996ecfb94837d2744bc8abe46912cff71d850111d622ddc65aa4",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "C-diffused-unselected-363.png",
+      "sha256": "e9d9f80120ccecf6e865de68e065cea53cb12beff88e3c32961b0ea735fdcc39",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "C-diffused-awakening-native.png",
+      "sha256": "edd456c8eda2f5c43ef6c973377d3921cdb7a0b12661bf42db4c0e10fbe7ce80",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "C-diffused-awakening-480.png",
+      "sha256": "c274664ce4af339fd503dfd4a750da7e49a8502d28604eecf4ab2031db356d53",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "C-diffused-awakening-363.png",
+      "sha256": "1a7183331151a04ee5cf0a2c34edbb12b97edcaacc5d0cadd260e431eecc760a",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    },
+    {
+      "path": "C-diffused-complete-native.png",
+      "sha256": "f1bddd16b6226a1d1e0c81a9d16c250df8dd59b230e4003d2fd3e78cef8372f9",
+      "size": [
+        1190,
+        1322
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 1573180
+      }
+    },
+    {
+      "path": "C-diffused-complete-480.png",
+      "sha256": "44bfd47111b30b7b1798244dfc575307b130a525e28cbadbc56abf1cb9a9a6f8",
+      "size": [
+        480,
+        533
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 255840
+      }
+    },
+    {
+      "path": "C-diffused-complete-363.png",
+      "sha256": "479a0c0ba9fdb2170c704c139b228398c1dbdd0fe09e278984dc8422eeb1f7ad",
+      "size": [
+        363,
+        403
+      ],
+      "alpha": {
+        "zero": 0,
+        "partial": 0,
+        "opaque": 146289
+      }
+    }
+  ],
+  "comparison_sheet": {
+    "path": "A-B-C-states-comparison-363.png",
+    "sha256": "3d2faf0d3c185e0bf86678e6f7f848529af947a1cc83af7a1f741a270fc6a170",
+    "size": [
+      1089,
+      1305
+    ]
+  },
+  "runtime_allowlist": [],
+  "touch_regions": "not defined by these visual nodes; Claude interaction contract requested in Studio MSG-0068"
+}

@@ -1,5 +1,7 @@
 # Nyx Cup trail study
 
+**Superseded direction:** Eren approved the champagne palette, irregular trail direction and progressive awakening, but requested stronger visibility on the approved Starfall story environment. See the newer [Starfall A/B/C study](../nyx-starfall-visibility/REPORT.md). This NYX-02 proof remains a supporting illustration study, not final outcome art.
+
 This is a reversible **prototype presentation** candidate. The NYX-02 V1 sky used by Claude's current five-star prototype is unchanged. The earlier rigid-line treatment is rejected as final; this study uses a 2 px irregular trail, a restrained champagne-gold air glow, and separately illuminated nodes. It derives from the previous nine-node Cup sketch, enlarged 1.45× around its centre so the bowl and handle remain distinct at 480 × 300. The enlarged footprint stays within the dark open sky and above the cottage. The story's current Starfall illustration is a different 1190 × 1322 canvas; this coordinate set must not be applied to that painting without a separate approved composition.
 
 `cup-unselected`, `cup-awakening` and `cup-complete` show a progressive reveal. Native, 640 and 480 proofs and transparent trail/star layers are provided. The full technical recipe, coordinates, hashes and draw order are in `manifest.json`. Re-running the generator reproduced its SHA-256 `59c2e14af92e510a4717bf168309965a1cf960d0ab7949073e1de2e72f23fa26`; the generator asserts base pixels outside overlay support are unchanged.

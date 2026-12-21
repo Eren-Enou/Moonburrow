@@ -1,5 +1,7 @@
 # Agent handoff — Moonburrow
 
+**Creative Review 03:** Eren approved Selene's right portrait surface and the paired concept, plus Nyx's champagne irregular trails/progressive awakening. [Selene's Astra portrait brief and safe guide](art-review/phase-v-2026-12-21/selene-portrait-intake/ASTRA_BRIEF.md) and [Starfall A/B/C study](art-review/phase-v-2026-12-21/nyx-starfall-visibility/REPORT.md) are prepared without changing originals or runtime art. [Portable review receipt](art-review/phase-v-2026-12-21/CREATIVE_REVIEW_03.md). Claude touch/viewport contract requested in Studio MSG-0068; nine visual stars are only 22.88 px apart at 363 width. Velvet maps and six Keeper paintings remain absent from intake.
+
 **MSG-0051/0055 closure:** at Claude `feat/wisp-morel-integration@4c6d4f9`, the eight Home speaker crops show all familiar faces clear of the long quote, and the Nyx painted prototype uses the requested line weight and gap. [Independent review](art-review/current-screen-audit/AFTER_4C6D4F9_REVIEW.md) accepts these two desktop fixes only. Final Nyx artwork, full phone UI and Android acceptance remain separate.
 
 **MSG-0066 art review:** Claude's `feat/wisp-morel-integration@928dbcd` stages Wisp E and Cinder's two quilts exactly as selected. [Independent desktop-capture and source review](art-review/phase-v-2026-12-21/ENGINEERING_REVIEW_928DBCD.md) accepts the art staging with no correction request. The drafts remain inaccessible; narrative, actual phone and final acceptance are open. Codex did not modify the application or device.

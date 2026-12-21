@@ -1,5 +1,7 @@
 # Creative Review 02 — decisions and source intake
 
+**Historical review index:** Eren subsequently approved the Selene right-hand surface and paired concept for development, and Nyx's champagne palette, irregular trails and progressive illumination. See the later [Phase V decision record](DECISIONS.md) and the dedicated Selene/Nyx Review 03; the pending-review wording below reflects the earlier Review 02 export.
+
 This package is for Astra and Eren. It contains review compositions and production references, not approved runtime replacements. Open `index.html` after extraction; click a proof for its original resolution.
 
 | Candidate | Technical-art recommendation | Decision or source required | If left unchanged |

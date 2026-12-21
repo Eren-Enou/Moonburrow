@@ -1,5 +1,7 @@
 # Phase V technical art checkpoint
 
+**Newer Review 03 checkpoint:** Eren's Review 02 decisions approve Selene's right snapshot surface and paired concept for development, and Nyx's palette/trails/progressive illumination as direction. [Selene portrait brief](selene-portrait-intake/ASTRA_BRIEF.md), [Nyx Starfall visibility study](nyx-starfall-visibility/REPORT.md) and [self-contained Review 03 receipt](CREATIVE_REVIEW_03.md) supersede the earlier open-decision notes below. No new original portrait or final constellation art was generated.
+
 Branch: `art/technical-production-phase-v`. Selected Wisp E and Cinder quilt resources were committed/pushed at `c23be3a`; Selene/Nyx proofs, source intake gates and the gallery were committed/pushed at `36ac97b`. The art worktree was clean after publication. Claude's application branch was inspected read-only at `feat/wisp-morel-integration@06221f5`; Codex made no engineering or device changes.
 
 | Workstream | Art-side result | Current gate |

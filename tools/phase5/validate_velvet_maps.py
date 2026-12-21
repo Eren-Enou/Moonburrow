@@ -39,6 +39,7 @@ def inspect(path,coverage):
     spread=float(np.percentile(values,95)-np.percentile(values,5))
     if int(values.max())-int(values.min())<16 or spread<8:
         raise ValueError(f'{path.name}: insufficient painted value range for intake (range {int(values.max())-int(values.min())}, P95-P05 {spread:.1f}); visual review still determines fold quality')
+    highlight_share=float(np.count_nonzero(values>=245)/len(values))
     return {'file':str(path),'sha256':sha(path),'mode':im.mode,'size':[640,320],
             'fabric_pixels':int(np.count_nonzero(fabric)),
             'fabric_value_min':int(values.min()),'fabric_value_p05':float(np.percentile(values,5)),
@@ -46,6 +47,8 @@ def inspect(path,coverage):
             'fabric_value_max':int(values.max()),
             'fabric_value_range':int(values.max())-int(values.min()),
             'fabric_p95_minus_p05':spread,
+            'fabric_highlight_fraction_ge_245':highlight_share,
+            'highlight_review_warning':highlight_share<0.05,
             'protected_nonfabric_neutral':True,'registration':'640x320 top-left, no resampling',
             'artistic_fold_depth_approved':False}
 

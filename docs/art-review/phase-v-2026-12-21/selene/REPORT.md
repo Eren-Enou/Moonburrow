@@ -1,5 +1,7 @@
 # Selene Phase V gallery study
 
+**Superseded decision:** Eren approved this right-hand surface treatment and the paired concept for further development. The scaled FP2 paired proof remains exploratory pending Astra's [dedicated Selene portrait](../selene-portrait-intake/ASTRA_BRIEF.md). The assessment below records the earlier comparison evidence.
+
 The right-hand saved Keeper snapshot direction is approved for further production. These are review proofs, not runtime textures. `natural.png` is a synthetic representative Keeper; a real saved appearance must be rendered from the player's immutable snapshot.
 
 The approved SELENE-04 V1 environment remains the 1586 × 992 base. The existing right arch mask bounds are `(900,133)–(1365,740)`; left arch bounds are `(319,133)–(784,740)`. The 480 × 300 proofs represent a realistic small landscape presentation. Native, small and enlarged edge proofs are in this directory; source and output hashes and the complete recipe are in `manifest.json`.

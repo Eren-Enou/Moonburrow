@@ -23,7 +23,11 @@ def main():
         for p in sorted(matches):
             im=Image.open(p)
             if im.size!=(1024,1280):errors.append(f'{p.name}: expected 1024x1280, got {im.size}')
-            if im.mode!='RGBA':errors.append(f'{p.name}: expected RGBA, got {im.mode}')
+            if id in BACKS:
+                if im.mode not in ('RGB','RGBA'):
+                    errors.append(f'{p.name}: backdrop expected RGB or RGBA, got {im.mode}')
+            elif im.mode!='RGBA':
+                errors.append(f'{p.name}: component expected RGBA, got {im.mode}')
             alpha=np.asarray(im.convert('RGBA').getchannel('A'))
             if id not in BACKS and np.count_nonzero(alpha==0)==0:errors.append(f'{p.name}: no transparent exterior')
             if np.count_nonzero(alpha>0)==0:errors.append(f'{p.name}: empty painting')

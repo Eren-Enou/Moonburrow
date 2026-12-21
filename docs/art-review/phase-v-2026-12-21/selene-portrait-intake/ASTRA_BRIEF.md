@@ -1,0 +1,22 @@
+# Selene left-frame portrait — original painting request
+
+Eren approved the personalized Keeper portrait in the **right** frame and approved a paired Selene/ Keeper concept for further development. The present left-frame proof uses a scaled full-body FP2 and remains exploratory: its framing differs from the Keeper's shoulder-up portrait. Astra should paint one dedicated **Selene head-and-shoulders portrait** for the left frame. Do not replace the approved gallery, repaint the Keeper, or turn the FP2 pose into a permanent portrait by cropping.
+
+## Registered canvas and frame
+
+- Deliver an editable source plus a lossless **1586 × 992 RGBA PNG** on the exact SELENE-04 V1 gallery canvas. Origin `(0,0)` at top left; x right, y down; no resizing, translation or perspective warp. A tightly cropped auxiliary PNG is welcome only with its exact top-left offset on this canvas.
+- The existing left arch mask is `arch-445.png`, outer nonzero bounds **x 319–783, y 133–739** (`[319,133,784,740)` in half-open coordinates). The portrait centreline is **x≈550**. The supplied `left-safe-16px.png` is the exact painting guide: its white area is the arch interior at least 16 source pixels from the painted rim; bounding box `[336,151,767,723)`. **Follow its arched top rather than treating the bounding rectangle as fully paintable.**
+- Keep the essential eyes, muzzle, ears, neck and cloak inside that safe mask. Target head/face area **`[410,245,690,520)`**, shoulder/cloak area **`[365,515,735,710)`**. Ear tips can rise toward y≈170–225 near the arch centre, but must clear the arched safe boundary. Put the eyes around y≈365–430 and the muzzle around y≈450–510 so Selene's face reads at the same broad scale as the right-hand Keeper portrait. These are registration targets, not an anatomy redesign.
+- Crop at the shoulders or upper chest near y≈700. Avoid full body, visible feet and an isolated tiny figure. Preserve enough lower cloak to carry Selene's recognizable cream/gold and dusky blue ornament. Do not crop ears, whiskers or facial markings against the frame. A 480 × 300 complete-gallery proof must retain both faces as distinct portraits.
+
+## Artistic continuity
+
+Preserve Selene's warm cream fur, pink ear interiors with star-and-crescent motifs, mauve eyes, crescent forehead mark, delicate cheek stars, fine whiskers, soft rounded fur, celestial collar and restrained gold embroidery. Use **`SELENE-00-H4.png`** for canonical everyday design and **`SELENE-03_fp2.png`** for approved face/material detail. **`SELENE-04_v1.png`** is the immutable gallery light and frame reference; **`SELENE-05_v2.png`** is only an optional metallic/material reference. The current paired `paired-surface-native.png` documents placement, not an approved Selene portrait.
+
+The gallery's moon window from the upper left provides cool lavender ambience and a gentle warm rim on the window-facing edges. Match the painted wall's directional gouache texture, soft shadow depth and antique-gold frame. Keep the portrait's surface treatment compatible with the approved restrained right-hand Keeper treatment; do not alter the player's saved appearance or add a fixed Keeper face. Let the existing wall supply the background unless Astra determines a separate painted portrait ground is needed; if supplied, keep it on a separate layer.
+
+## Transparency and handoff
+
+The portrait PNG contains **only Selene** with genuine straight alpha: fully transparent exterior, soft painted partial-alpha hair/fur/whisker edges, no black/white matte, no gallery frame, wall, Keeper, cast UI shadow or baked portrait mask. The approved gallery stays the base. Composite the Selene layer into the left arch under `arch-445.png` and the painted frame rim; composite the immutable saved Keeper snapshot separately into the right arch. The empty route must still render the unmodified gallery. Provide a material/layer note, exact source and export SHA-256 hashes, and a native 1586 × 992 paired reference plus a 480 × 300 preview for Eren's separate artistic review. No new save identifier is requested by this art brief.
+
+The package includes byte-exact reference images, the left arch mask, the 16 px safe mask and native/mobile annotated guides. Technical art will validate registration, alpha, mask overlap, frame edge, portrait scale, color harmony and small-screen readability before proposing runtime use. Original artwork remains with Astra; this brief creates no replacement portrait itself.
