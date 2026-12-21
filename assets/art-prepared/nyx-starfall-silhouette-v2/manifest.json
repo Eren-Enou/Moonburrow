@@ -1,0 +1,751 @@
+{
+  "ears": {
+    "source": {
+      "path": "docs/art-review/production-2026-12-19/nyx/starfall-current-reference.png",
+      "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+      "size": [
+        1190,
+        1322
+      ]
+    },
+    "status": "registered technical candidate; shape approval and engineering integration pending",
+    "nodes": [
+      [
+        455,
+        495
+      ],
+      [
+        480,
+        350
+      ],
+      [
+        500,
+        305
+      ],
+      [
+        550,
+        480
+      ],
+      [
+        640,
+        475
+      ],
+      [
+        735,
+        315
+      ],
+      [
+        770,
+        335
+      ],
+      [
+        845,
+        510
+      ],
+      [
+        515,
+        520
+      ],
+      [
+        620,
+        525
+      ],
+      [
+        740,
+        520
+      ]
+    ],
+    "groups": [
+      {
+        "group": 1,
+        "new_visual_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "new_visual_node_coordinates": [
+          [
+            455,
+            495
+          ],
+          [
+            480,
+            350
+          ],
+          [
+            500,
+            305
+          ],
+          [
+            550,
+            480
+          ]
+        ],
+        "segments": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "trail_asset": "ears-group-1-trail.png"
+      },
+      {
+        "group": 2,
+        "new_visual_nodes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "new_visual_node_coordinates": [
+          [
+            640,
+            475
+          ],
+          [
+            735,
+            315
+          ],
+          [
+            770,
+            335
+          ],
+          [
+            845,
+            510
+          ]
+        ],
+        "segments": [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "trail_asset": "ears-group-2-trail.png"
+      },
+      {
+        "group": 3,
+        "new_visual_nodes": [
+          8,
+          9,
+          10
+        ],
+        "new_visual_node_coordinates": [
+          [
+            515,
+            520
+          ],
+          [
+            620,
+            525
+          ],
+          [
+            740,
+            520
+          ]
+        ],
+        "segments": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "trail_asset": "ears-group-3-trail.png"
+      }
+    ],
+    "assets": [
+      {
+        "path": "ears-group-1-trail.png",
+        "sha256": "55973e140d458952add409a85d2307b3bb6692243e1d98ceaeb1cad136b9c935",
+        "size": [
+          119,
+          209
+        ],
+        "alpha": {
+          "zero": 16589,
+          "partial": 8282,
+          "opaque": 0
+        },
+        "origin": [
+          443,
+          296
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-group-2-trail.png",
+        "sha256": "97b2cbda064d58094d1baad5c9273589ae830cdc33a26e777846f42bd49c235e",
+        "size": [
+          227,
+          216
+        ],
+        "alpha": {
+          "zero": 39775,
+          "partial": 9257,
+          "opaque": 0
+        },
+        "origin": [
+          629,
+          304
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-group-3-trail.png",
+        "sha256": "592aea641a73674979202aa00bb01741d93fc2e0564cbe6dd3231a3e02a847d2",
+        "size": [
+          409,
+          79
+        ],
+        "alpha": {
+          "zero": 21214,
+          "partial": 11097,
+          "opaque": 0
+        },
+        "origin": [
+          446,
+          461
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-unselected-stars.png",
+        "sha256": "824d797ebda15d48d10701b306432681defbadac9fd52beed3e18dac9463b3b2",
+        "size": [
+          441,
+          271
+        ],
+        "alpha": {
+          "zero": 101234,
+          "partial": 18277,
+          "opaque": 0
+        },
+        "origin": [
+          430,
+          280
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-awakening-1-stars.png",
+        "sha256": "9367d1f91d6917f114a43dcb297c1eb7758b370e4166406b4fbaa9f58a73a8b3",
+        "size": [
+          473,
+          302
+        ],
+        "alpha": {
+          "zero": 97374,
+          "partial": 45344,
+          "opaque": 128
+        },
+        "origin": [
+          407,
+          257
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-awakening-2-stars.png",
+        "sha256": "5f8441c6dc0cf419c0c728996d36cb0d7335d98f5b5b9bc741c07e9c31151469",
+        "size": [
+          487,
+          302
+        ],
+        "alpha": {
+          "zero": 89788,
+          "partial": 57030,
+          "opaque": 256
+        },
+        "origin": [
+          407,
+          257
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "ears-completed-stars.png",
+        "sha256": "ec66da0528530c3fa93a6d7e5aa9f066e213101f20838d66319b80294b393442",
+        "size": [
+          487,
+          317
+        ],
+        "alpha": {
+          "zero": 89575,
+          "partial": 64452,
+          "opaque": 352
+        },
+        "origin": [
+          407,
+          257
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      }
+    ],
+    "draw_order": [
+      "approved Starfall",
+      "active trail groups 1..N",
+      "exactly one replacement star layer for stage N"
+    ],
+    "stages": [
+      "unselected",
+      "awakening-1",
+      "awakening-2",
+      "completed"
+    ],
+    "illumination": "unselected B; awakened nodes and trails C localized; complete full C",
+    "source_to_363_scale": 0.3050420168067227,
+    "nearest_node_source_px": 40.31,
+    "interaction": "Visual nodes only. One whole sequential group per activation with comfortable touch region and button alternative; Claude owns hit testing.",
+    "import": "lossless straight-alpha RGBA, no premultiplication, alpha-border fix, mipmaps or size cap",
+    "runtime_allowlist": [],
+    "story_ids": null
+  },
+  "lantern": {
+    "source": {
+      "path": "docs/art-review/production-2026-12-19/nyx/starfall-current-reference.png",
+      "sha256": "0cbaeb02c92b0991a92705e97db4298fc30e05c94971210c2e209876536456cd",
+      "size": [
+        1190,
+        1322
+      ]
+    },
+    "status": "registered technical candidate; shape approval and engineering integration pending",
+    "nodes": [
+      [
+        465,
+        395
+      ],
+      [
+        525,
+        350
+      ],
+      [
+        610,
+        320
+      ],
+      [
+        695,
+        350
+      ],
+      [
+        755,
+        395
+      ],
+      [
+        750,
+        545
+      ],
+      [
+        610,
+        555
+      ],
+      [
+        470,
+        545
+      ],
+      [
+        550,
+        320
+      ],
+      [
+        555,
+        275
+      ],
+      [
+        610,
+        250
+      ],
+      [
+        665,
+        275
+      ],
+      [
+        670,
+        320
+      ],
+      [
+        610,
+        450
+      ]
+    ],
+    "groups": [
+      {
+        "group": 1,
+        "new_visual_nodes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "new_visual_node_coordinates": [
+          [
+            465,
+            395
+          ],
+          [
+            525,
+            350
+          ],
+          [
+            610,
+            320
+          ],
+          [
+            695,
+            350
+          ],
+          [
+            755,
+            395
+          ]
+        ],
+        "segments": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "trail_asset": "lantern-group-1-trail.png"
+      },
+      {
+        "group": 2,
+        "new_visual_nodes": [
+          5,
+          6,
+          7,
+          13
+        ],
+        "new_visual_node_coordinates": [
+          [
+            750,
+            545
+          ],
+          [
+            610,
+            555
+          ],
+          [
+            470,
+            545
+          ],
+          [
+            610,
+            450
+          ]
+        ],
+        "segments": [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            13,
+            6
+          ]
+        ],
+        "trail_asset": "lantern-group-2-trail.png"
+      },
+      {
+        "group": 3,
+        "new_visual_nodes": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "new_visual_node_coordinates": [
+          [
+            550,
+            320
+          ],
+          [
+            555,
+            275
+          ],
+          [
+            610,
+            250
+          ],
+          [
+            665,
+            275
+          ],
+          [
+            670,
+            320
+          ]
+        ],
+        "segments": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "trail_asset": "lantern-group-3-trail.png"
+      }
+    ],
+    "assets": [
+      {
+        "path": "lantern-group-1-trail.png",
+        "sha256": "ad85b3d84f2d7e15b11577a80812b2c59aaa56c5be76a902af24a3e651147d9c",
+        "size": [
+          310,
+          97
+        ],
+        "alpha": {
+          "zero": 22611,
+          "partial": 7459,
+          "opaque": 0
+        },
+        "origin": [
+          455,
+          309
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-group-2-trail.png",
+        "sha256": "16a2ee7d10f7d822b79736e9ebef417eef6afff2bb98d35a1c8bfbd7eaf316a5",
+        "size": [
+          318,
+          257
+        ],
+        "alpha": {
+          "zero": 63910,
+          "partial": 17816,
+          "opaque": 0
+        },
+        "origin": [
+          452,
+          311
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-group-3-trail.png",
+        "sha256": "b8be156db6db90171f7f8385df2b982cc743e2ed2f630b27d2203dfe15ad8842",
+        "size": [
+          145,
+          91
+        ],
+        "alpha": {
+          "zero": 8348,
+          "partial": 4847,
+          "opaque": 0
+        },
+        "origin": [
+          538,
+          239
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-unselected-stars.png",
+        "sha256": "db3ae017a296fcc5a704ac80930f323d010841f9fb0ed2c53c5efa261d08baa3",
+        "size": [
+          341,
+          356
+        ],
+        "alpha": {
+          "zero": 98250,
+          "partial": 23146,
+          "opaque": 0
+        },
+        "origin": [
+          440,
+          225
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-awakening-1-stars.png",
+        "sha256": "38b8d9416fbb13282112e8a9b0af2b8a2385873347297e823ea856a45a001de9",
+        "size": [
+          387,
+          372
+        ],
+        "alpha": {
+          "zero": 88356,
+          "partial": 55448,
+          "opaque": 160
+        },
+        "origin": [
+          417,
+          217
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-awakening-2-stars.png",
+        "sha256": "22565ef1d855c35224be78762985328ecbb2f66b9aa9c3e0e6b13c9678445927",
+        "size": [
+          387,
+          387
+        ],
+        "alpha": {
+          "zero": 79129,
+          "partial": 70352,
+          "opaque": 288
+        },
+        "origin": [
+          417,
+          217
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      },
+      {
+        "path": "lantern-completed-stars.png",
+        "sha256": "880d9090a53043006f730d8b876ae2e05c1cdaffa6c55c8aa56ed40f6f7f37f1",
+        "size": [
+          387,
+          402
+        ],
+        "alpha": {
+          "zero": 79813,
+          "partial": 75313,
+          "opaque": 448
+        },
+        "origin": [
+          417,
+          202
+        ],
+        "full_canvas": [
+          1190,
+          1322
+        ]
+      }
+    ],
+    "draw_order": [
+      "approved Starfall",
+      "active trail groups 1..N",
+      "exactly one replacement star layer for stage N"
+    ],
+    "stages": [
+      "unselected",
+      "awakening-1",
+      "awakening-2",
+      "completed"
+    ],
+    "illumination": "unselected B; awakened nodes and trails C localized; complete full C",
+    "source_to_363_scale": 0.3050420168067227,
+    "nearest_node_source_px": 39.05,
+    "interaction": "Visual nodes only. One whole sequential group per activation with comfortable touch region and button alternative; Claude owns hit testing.",
+    "import": "lossless straight-alpha RGBA, no premultiplication, alpha-border fix, mipmaps or size cap",
+    "runtime_allowlist": [],
+    "story_ids": null
+  }
+}

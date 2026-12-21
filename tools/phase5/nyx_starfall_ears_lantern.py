@@ -65,13 +65,13 @@ def save(path, image):
     return result
 
 
-def cropped(name, full):
+def cropped(name, full, prepared=PREPARED):
     box = full.getchannel("A").getbbox()
     assert box is not None
     box = (max(0, box[0] - 2), max(0, box[1] - 2),
            min(W, box[2] + 2), min(H, box[3] + 2))
     part = full.crop(box)
-    result = save(PREPARED / name, part)
+    result = save(prepared / name, part)
     result["origin"] = list(box[:2])
     result["full_canvas"] = [W, H]
     restored = Image.new("RGBA", (W, H))
@@ -83,17 +83,17 @@ def cropped(name, full):
     return result
 
 
-def main():
+def render(routes, out, prepared_dir):
     assert digest(BASE) == SOURCE_SHA
     base = Image.open(BASE).convert("RGBA")
     assert base.size == (W, H)
     b, c = TREATMENTS["B-moderate"], TREATMENTS["C-diffused"]
     all_prepared = {}
     all_review = {}
-    for route, cfg in ROUTES.items():
+    for route, cfg in routes.items():
         nodes, groups = cfg["nodes"], cfg["groups"]
         assert len(groups) == 3
-        assert all(260 <= y < 560 and 400 <= x < 860 for x, y in nodes)
+        assert all(240 <= y < 560 and 400 <= x < 860 for x, y in nodes)
         nearest = min(math.dist(nodes[i], nodes[j]) for i in range(len(nodes))
                       for j in range(i + 1, len(nodes)))
         assert nearest >= 32
@@ -112,7 +112,7 @@ def main():
         live = []
         seen = set()
         for n, (group, layer) in enumerate(zip(groups, group_layers), 1):
-            prepared.append(cropped(f"{route}-group-{n}-trail.png", layer))
+            prepared.append(cropped(f"{route}-group-{n}-trail.png", layer, prepared_dir))
             group_nodes = {v for edge in group for v in edge}
             live.append({"group": n, "new_visual_nodes": sorted(group_nodes - seen),
                          "new_visual_node_coordinates": [list(nodes[i]) for i in sorted(group_nodes - seen)],
@@ -129,20 +129,20 @@ def main():
             for layer in group_layers[:stage]:
                 trail = Image.alpha_composite(trail, layer)
             stars = star_layer(lit, b if stage == 0 else c, nodes)
-            prepared.append(cropped(f"{route}-{name}-stars.png", stars))
+            prepared.append(cropped(f"{route}-{name}-stars.png", stars, prepared_dir))
             composite = base.copy()
             composite.alpha_composite(trail)
             composite.alpha_composite(stars)
             support = (np.asarray(trail.getchannel("A")) > 0) | (np.asarray(stars.getchannel("A")) > 0)
             assert np.array_equal(np.asarray(composite)[~support], np.asarray(base)[~support])
-            proofs.append(save(OUT / f"{route}-{name}-native.png", composite))
-            proofs.append(save(OUT / f"{route}-{name}-480.png",
+            proofs.append(save(out / f"{route}-{name}-native.png", composite))
+            proofs.append(save(out / f"{route}-{name}-480.png",
                                composite.resize((480, 533), Image.Resampling.LANCZOS)))
             mobile = composite.resize((363, 403), Image.Resampling.LANCZOS)
-            proofs.append(save(OUT / f"{route}-{name}-363.png", mobile))
+            proofs.append(save(out / f"{route}-{name}-363.png", mobile))
             draw.text((363 * stage + 10, 10), f"{route} / {name}", fill=(243, 222, 184))
             sheet.paste(mobile.convert("RGB"), (363 * stage, 32))
-        comparison = save(OUT / f"{route}-four-stages-363.png", sheet)
+        comparison = save(out / f"{route}-four-stages-363.png", sheet)
         all_prepared[route] = {
             "source": {"path": BASE.relative_to(ROOT).as_posix(), "sha256": SOURCE_SHA, "size": [W, H]},
             "status": "registered technical candidate; shape approval and engineering integration pending",
@@ -157,12 +157,16 @@ def main():
         }
         all_review[route] = {"proofs": proofs, "comparison": comparison,
                              "assessment": cfg["assessment"]}
-    PREPARED.mkdir(parents=True, exist_ok=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (PREPARED / "manifest.json").write_text(json.dumps(all_prepared, indent=2) + "\n", encoding="utf-8")
-    (OUT / "manifest.json").write_text(json.dumps(all_review, indent=2) + "\n", encoding="utf-8")
-    print(PREPARED)
-    print(OUT)
+    prepared_dir.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (prepared_dir / "manifest.json").write_text(json.dumps(all_prepared, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(all_review, indent=2) + "\n", encoding="utf-8")
+    print(prepared_dir)
+    print(out)
+
+
+def main():
+    render(ROUTES, OUT, PREPARED)
 
 
 if __name__ == "__main__":

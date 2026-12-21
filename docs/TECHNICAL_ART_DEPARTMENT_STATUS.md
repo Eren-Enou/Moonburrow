@@ -123,4 +123,8 @@ Registered Ears and Lantern Starfall technical candidates are now in `assets/art
 
 The user supplied Nyx's unlock and memory contract: Nyx arrived plus all five island story pages discovered; no other familiar-completion gate; accessible three-group awakening; immutable selected constellation; Grimoire note **Out of Earshot**. Claude has been informed in Studio. Full story-text integration approval remained under clarification at this checkpoint. The exact art handoff is `docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/CLAUDE_HANDOFF.md`; next technical step is Eren/Astra shape review, then selective live-renderer integration and phone checks by Claude. No source painting, app, save, Studio approval state or device was changed by this art work.
 
+### Astra-requested silhouette V2
+
+Ears V2 narrows and lengthens the upright ear, leans the second farther outward and shallows the lower connector. Lantern V2 narrows its chamber 19.4%, increases chamber height 14.3%, raises the roof peak and retains the wide arch and central star. Node counts, three group steps, Starfall and approved B/C painterly treatment are unchanged. Direct V1/V2 four-stage comparisons at 363 and 480 px, native V2 proofs, recommendations and approval questions are in `docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/`. Registration manifest and transparent crops are in `assets/art-prepared/nyx-starfall-silhouette-v2/`. Source/V1 hashes, alpha registration and byte-identical regeneration passed. **V2 remains exploratory with an empty runtime allowlist; Eren's final silhouette approval and Claude's live renderer/phone checks are outstanding.**
+
 \n

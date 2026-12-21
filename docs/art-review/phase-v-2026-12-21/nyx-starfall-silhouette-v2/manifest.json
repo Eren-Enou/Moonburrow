@@ -1,0 +1,340 @@
+{
+  "ears": {
+    "proofs": [
+      {
+        "path": "ears-unselected-native.png",
+        "sha256": "f538a2131bbf62e09ad16a45aa827d255f788cce8795741e586a5d440c0a9dbc",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-unselected-480.png",
+        "sha256": "94fc9f4b92ebe5036535496045a3de5f7ef782848ad68fcbefb2f33c4d036700",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-unselected-363.png",
+        "sha256": "fab53617f9495d3a1fbfbefd1a4702fb6a53134e4babb11d7c69e9531ce2b94a",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-awakening-1-native.png",
+        "sha256": "ec9908039b9f3c8f9315ba057054ed063d6d1fc28034a114c20c2734624501f8",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-awakening-1-480.png",
+        "sha256": "c8cdfe15d37708e03e64a0f2e04c6feb00b6ea801d2e54e636b81433c27cbfb8",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-awakening-1-363.png",
+        "sha256": "2c282284110ee6dba8ab6c722086bb6103cb4e23937089a8ee1ea7e0d4304db6",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-awakening-2-native.png",
+        "sha256": "451ee7aae322b8646154fc0b9d295a4b671548b9eb12c1ddab4c9bfdc342e4bf",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-awakening-2-480.png",
+        "sha256": "44e989519b875e2786c87e5d833a9f5aec8334c0d5c517c1edda9284779010ec",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-awakening-2-363.png",
+        "sha256": "7d179a2e69f10c100f14b4b2650a9854b9a3226715f14ec4c72837fb84d617af",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "ears-completed-native.png",
+        "sha256": "6277a331e22fa7f1c2ab4196ce728078d9707a180d91b8b329316a2084c27c74",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "ears-completed-480.png",
+        "sha256": "694b7640ef26cab6af298c891eceeab9fbff0bea80c34046370464add2f08551",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "ears-completed-363.png",
+        "sha256": "f5b95162253dba07e5b12ceab9cdcaa2a52de80c2d53606840374558ef9c843b",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      }
+    ],
+    "comparison": {
+      "path": "ears-four-stages-363.png",
+      "sha256": "a8597e151ca82214614c28373032a7f73bfc6b3a36c9c93405eb9a531af564f1",
+      "size": [
+        1452,
+        435
+      ]
+    },
+    "assessment": "Left ear is taller and narrower; right ear leans farther outward. The lower connector is shallower, reducing the crown-like reading while retaining asymmetry."
+  },
+  "lantern": {
+    "proofs": [
+      {
+        "path": "lantern-unselected-native.png",
+        "sha256": "901565deba83249f2560a79a02f2d35db5f0c8b8e6a976f8b2a5eabc4014154e",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-unselected-480.png",
+        "sha256": "b3ef10993f096aa64bea38d73f56246ff2df33da0d69805a24b529d4651c29da",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-unselected-363.png",
+        "sha256": "2400d12c13e34a832ff480eb4d19dfee58fd1bad461a137100c27f86abdf9138",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-awakening-1-native.png",
+        "sha256": "3d62d0838a20b09c6df2ccb2d24b26bdf9e7afa20d8776e62bc04af23224d9d8",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-awakening-1-480.png",
+        "sha256": "7620675cf6a90dd98254cb1761ab6dfc863d219b5d2a7ee21db70aca2fba8fe7",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-awakening-1-363.png",
+        "sha256": "c556550bf9734bc1d84ae88e30ea3125f1541bbb3347bcd40a93189d1b70e620",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-awakening-2-native.png",
+        "sha256": "2cefad889344d4ce47289b616188c10ff4905b06be8e11a8ea869d4229f1baa6",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-awakening-2-480.png",
+        "sha256": "3d145b381815343d51aab1bc82a7ddbd9c85a78d8f71a0382324241d933faf51",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-awakening-2-363.png",
+        "sha256": "9e37c55125494a93067bc7345ac8154301162405a9e986cac239b1c4dcaf851f",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      },
+      {
+        "path": "lantern-completed-native.png",
+        "sha256": "37428f08d49a28f48e8430fbfd0e989d7834aaf4ec48219170207e486388ea3d",
+        "size": [
+          1190,
+          1322
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 1573180
+        }
+      },
+      {
+        "path": "lantern-completed-480.png",
+        "sha256": "d906874055fcd2899051430ef07ce9940439c94be3f3e9d853e36d475d0dfb1b",
+        "size": [
+          480,
+          533
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 255840
+        }
+      },
+      {
+        "path": "lantern-completed-363.png",
+        "sha256": "51d03cf61d16328ef5e4ba8615d880d16a3ab67e0de36c947c4ab2bee1fc4011",
+        "size": [
+          363,
+          403
+        ],
+        "alpha": {
+          "zero": 0,
+          "partial": 0,
+          "opaque": 146289
+        }
+      }
+    ],
+    "comparison": {
+      "path": "lantern-four-stages-363.png",
+      "sha256": "860fa5437c02f5883e7b14770f3297a1df20ee0010d301c3d24d9da79f6dba82",
+      "size": [
+        1452,
+        435
+      ]
+    },
+    "assessment": "Chamber spans 290 source px versus V1's 360 (19.4% narrower), and rises 160 px versus 140 (14.3% taller). The roof peak is 15 px higher; the wide arched handle and central lit star remain."
+  }
+}

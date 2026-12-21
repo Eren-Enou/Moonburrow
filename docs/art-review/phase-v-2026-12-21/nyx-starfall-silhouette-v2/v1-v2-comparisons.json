@@ -1,0 +1,256 @@
+{
+  "status": "exploratory V2 for Eren/Astra review; no runtime approval",
+  "v1_reference_commit": "af835e45bca5af61db2d6a19c010c7aa707cf91f",
+  "v1_review_manifest_sha256": "3e622077b7efba1bf238630925fcf4b163689c1156c6d5e1bc85736feee7fffc",
+  "v2_prepared_manifest_sha256": "38bbc01a0e56bad73e85c4e753bdf9e93711c3f6ec92310801b4c65b3c4bcf20",
+  "assessments": {
+    "ears": "Left ear is taller and narrower; right ear leans farther outward. The lower connector is shallower, reducing the crown-like reading while retaining asymmetry.",
+    "lantern": "Chamber spans 290 source px versus V1's 360 (19.4% narrower), and rises 160 px versus 140 (14.3% taller). The roof peak is 15 px higher; the wide arched handle and central lit star remain."
+  },
+  "comparisons": {
+    "ears": {
+      "363": {
+        "comparison": {
+          "path": "ears-v1-v2-four-stages-363.png",
+          "sha256": "8f0bbef19a66d29122b1f26562e190d96aae229bd8d6a510d2a2ff67a695dc6f",
+          "size": [
+            726,
+            1740
+          ]
+        },
+        "sources": [
+          {
+            "version": "V1",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-unselected-363.png",
+            "sha256": "6cafbd0b3f5ba0c140d2e90a8b3dc4ea05ac03f170238c56f707ced0b77cae32"
+          },
+          {
+            "version": "V2",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-unselected-363.png",
+            "sha256": "fab53617f9495d3a1fbfbefd1a4702fb6a53134e4babb11d7c69e9531ce2b94a"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-awakening-1-363.png",
+            "sha256": "0233c0aeac31f6ee0d77c5b421c657d914caceb5206a58e550cc99b4d10e1a5e"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-awakening-1-363.png",
+            "sha256": "2c282284110ee6dba8ab6c722086bb6103cb4e23937089a8ee1ea7e0d4304db6"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-awakening-2-363.png",
+            "sha256": "77b87f6f05d633741a8ee11f506f292a44bc41ad2a95338f76519dc639efd782"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-awakening-2-363.png",
+            "sha256": "7d179a2e69f10c100f14b4b2650a9854b9a3226715f14ec4c72837fb84d617af"
+          },
+          {
+            "version": "V1",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-completed-363.png",
+            "sha256": "32a795ffe5e0b4f86ff4620501dee64d0e1b06dc3dbc064a194d3618f366202a"
+          },
+          {
+            "version": "V2",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-completed-363.png",
+            "sha256": "f5b95162253dba07e5b12ceab9cdcaa2a52de80c2d53606840374558ef9c843b"
+          }
+        ]
+      },
+      "480": {
+        "comparison": {
+          "path": "ears-v1-v2-four-stages-480.png",
+          "sha256": "4f98eea2cb7fdb7781aa2ed4dee561a2b7ae606d68ac6e2a593a46f68db16f11",
+          "size": [
+            960,
+            2260
+          ]
+        },
+        "sources": [
+          {
+            "version": "V1",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-unselected-480.png",
+            "sha256": "c4ffd7536c5a2d1eb40081f0c00b739ab7cfa301d270ec8bb1dcc15364827af6"
+          },
+          {
+            "version": "V2",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-unselected-480.png",
+            "sha256": "94fc9f4b92ebe5036535496045a3de5f7ef782848ad68fcbefb2f33c4d036700"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-awakening-1-480.png",
+            "sha256": "165cba24d3cc8c8b130228eaedd5554aa2192736dd1d5a2a2126ea54b16ac94b"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-awakening-1-480.png",
+            "sha256": "c8cdfe15d37708e03e64a0f2e04c6feb00b6ea801d2e54e636b81433c27cbfb8"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-awakening-2-480.png",
+            "sha256": "ba0b04a63ae24e6cae080e250735a963beb87ae0f8db3561bbe1d82773cf9a85"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-awakening-2-480.png",
+            "sha256": "44e989519b875e2786c87e5d833a9f5aec8334c0d5c517c1edda9284779010ec"
+          },
+          {
+            "version": "V1",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/ears-completed-480.png",
+            "sha256": "4863d902df27e012f841efe6da45887231cb64933667a27662f170cb2da549ea"
+          },
+          {
+            "version": "V2",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/ears-completed-480.png",
+            "sha256": "694b7640ef26cab6af298c891eceeab9fbff0bea80c34046370464add2f08551"
+          }
+        ]
+      }
+    },
+    "lantern": {
+      "363": {
+        "comparison": {
+          "path": "lantern-v1-v2-four-stages-363.png",
+          "sha256": "4dcf8dcbcf42385f7ce07599728649314296e7b278070b2e877e538de3d94842",
+          "size": [
+            726,
+            1740
+          ]
+        },
+        "sources": [
+          {
+            "version": "V1",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-unselected-363.png",
+            "sha256": "b8492ea7b1bf6ca0ebd76ca3d8211cf12e8f61f94141c71b1bfc94176ff7aa37"
+          },
+          {
+            "version": "V2",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-unselected-363.png",
+            "sha256": "2400d12c13e34a832ff480eb4d19dfee58fd1bad461a137100c27f86abdf9138"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-awakening-1-363.png",
+            "sha256": "6c467f6d34247676dc7239a88e84e667bffd7e83f5b5269d29683d0ca3340d41"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-awakening-1-363.png",
+            "sha256": "c556550bf9734bc1d84ae88e30ea3125f1541bbb3347bcd40a93189d1b70e620"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-awakening-2-363.png",
+            "sha256": "9ef4a7df46a979e3d3e5c1c9619776c6e1c7986cf07e5f0e0c2a350c4a61386d"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-awakening-2-363.png",
+            "sha256": "9e37c55125494a93067bc7345ac8154301162405a9e986cac239b1c4dcaf851f"
+          },
+          {
+            "version": "V1",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-completed-363.png",
+            "sha256": "852934a3fe3a0d22c2bc29d315ff68ec9b969ce2626e23e7ff8ad4120453f8d7"
+          },
+          {
+            "version": "V2",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-completed-363.png",
+            "sha256": "51d03cf61d16328ef5e4ba8615d880d16a3ab67e0de36c947c4ab2bee1fc4011"
+          }
+        ]
+      },
+      "480": {
+        "comparison": {
+          "path": "lantern-v1-v2-four-stages-480.png",
+          "sha256": "dbb348e12e1fdec1891a04482471e7e6a8481c6330cfcc517182761308e3ad3b",
+          "size": [
+            960,
+            2260
+          ]
+        },
+        "sources": [
+          {
+            "version": "V1",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-unselected-480.png",
+            "sha256": "8a12582a279727b5760fc5286cef48b365e509daeb2efb434e6a304ca23aaf0e"
+          },
+          {
+            "version": "V2",
+            "stage": "unselected",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-unselected-480.png",
+            "sha256": "b3ef10993f096aa64bea38d73f56246ff2df33da0d69805a24b529d4651c29da"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-awakening-1-480.png",
+            "sha256": "3e5ba2f6e8c9dc8f020f940ea4d8a0ba9116c1b8eceb26da71ed737e02ec382c"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-1",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-awakening-1-480.png",
+            "sha256": "7620675cf6a90dd98254cb1761ab6dfc863d219b5d2a7ee21db70aca2fba8fe7"
+          },
+          {
+            "version": "V1",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-awakening-2-480.png",
+            "sha256": "038e64eecfdda79ccd372656d917deecf64dec89fc9b5e0662f2424c9d46649d"
+          },
+          {
+            "version": "V2",
+            "stage": "awakening-2",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-awakening-2-480.png",
+            "sha256": "3d145b381815343d51aab1bc82a7ddbd9c85a78d8f71a0382324241d933faf51"
+          },
+          {
+            "version": "V1",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-ears-lantern/lantern-completed-480.png",
+            "sha256": "fe9e3d1bc3e81268065178c08e5444a7c7ddf888a052aa1509e88d1d029eace3"
+          },
+          {
+            "version": "V2",
+            "stage": "completed",
+            "path": "docs/art-review/phase-v-2026-12-21/nyx-starfall-silhouette-v2/lantern-completed-480.png",
+            "sha256": "d906874055fcd2899051430ef07ce9940439c94be3f3e9d853e36d475d0dfb1b"
+          }
+        ]
+      }
+    }
+  }
+}
