@@ -1767,7 +1767,7 @@
           "type": "conversation",
           "title": "The other bank",
           "hint": "Watch the far bank with Wisp.",
-          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "pose": "res://assets/familiars/poses/wisp_everyday.png",
           "beats": [
             {
               "lines": [
@@ -1815,7 +1815,8 @@
                 "The handle comes within reach. You lift the lantern out. Wisp dries the bottom with a corner of the polishing cloth.",
                 "“Careful of the clean bit.”"
               ],
-              "next": "Carry it home"
+              "next": "Carry it home",
+              "pose": "res://assets/familiars/poses/wisp_lantern.png"
             }
           ]
         },

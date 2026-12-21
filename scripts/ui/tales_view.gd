@@ -309,8 +309,13 @@ static func grows(scene_id: String) -> bool:
 	return MoonTales.scene_def(scene_id).has("growth")
 
 # As large as the page allows for what grows, whose changes are small.
+# A growing scene, or a painting taller than it is wide (Wisp's Moonwater), is
+# shown large; anything else at the size asked for.
 func shown_height(scene_id: String, otherwise: float) -> float:
-	return roomy(scene_id) if grows(scene_id) else otherwise
+	if grows(scene_id): return roomy(scene_id)
+	var canvas := MoonTales.scene_canvas(scene_id)
+	# A little less than a garden: these pages carry a few lines and a button too.
+	return minf(roomy(scene_id), app.get_viewport_rect().size.y * 0.4) if canvas.y > canvas.x else otherwise
 
 # Something that has just grown: as it was, giving way to as it is. Under
 # reduced motion it is simply as it is.
