@@ -1,0 +1,99 @@
+{
+  "status": "review-only static micro-glint; placement and use pending artistic/engineering review",
+  "source": {
+    "path": "assets/art-prepared/wisp-moonwater-v2/moonwater.png",
+    "sha256": "98f0b6aff5bad2691c174d064e9c2ac5a03409280fe6a9936524f8e08d2b6c7c",
+    "size": [
+      1188,
+      1320
+    ]
+  },
+  "sprite": {
+    "path": "far-bank-glint-review.png",
+    "origin": [
+      536,
+      328
+    ],
+    "size": [
+      40,
+      40
+    ],
+    "centre": [
+      556,
+      348
+    ],
+    "colour_rgb": [
+      255,
+      221,
+      159
+    ],
+    "alpha_zero": 903,
+    "alpha_partial": 692,
+    "alpha_opaque": 5
+  },
+  "display_rule": "Static single glint on approved Moonwater alone for the one far-bank moment; remove it on the blink. Do not draw a second lantern/reflection/glow or animate the glint.",
+  "detail_box": [
+    470,
+    285,
+    655,
+    415
+  ],
+  "outputs": [
+    {
+      "path": "far-bank-glint-review.png",
+      "sha256": "d88a9510f6637c47e16cf148a39620032840ab5416999e288bacc7bc3be44eca",
+      "size": [
+        40,
+        40
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "before-native.png",
+      "sha256": "ef4c178b2f3a25b510423cab06e1887ba2fe0a1e80a95f68c32f29180d6b060f",
+      "size": [
+        1188,
+        1320
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "glint-native.png",
+      "sha256": "7d47bc02f44660868ad4bb4afaf4b62eaf607a97ef427c0d47b3abcc64ac1c50",
+      "size": [
+        1188,
+        1320
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "before-640.png",
+      "sha256": "f2fb2c98a22f7840ef3e5b8c6813b779bb2d10c89abaa7d5ff0b92e72db584f3",
+      "size": [
+        640,
+        711
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "glint-640.png",
+      "sha256": "1ec701e1ed843167cbaf21c94b46f8531b38285749d92e3b570907a25e045bc6",
+      "size": [
+        640,
+        711
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "far-bank-detail-4x.png",
+      "sha256": "6f97ba5a7c57603ecfc26c7950736931de53db4ec37871133bf8d706b8e4bfdf",
+      "size": [
+        740,
+        520
+      ],
+      "mode": "RGBA"
+    }
+  ],
+  "source_outside_glint_unchanged": true,
+  "runtime_allowlist": []
+}
