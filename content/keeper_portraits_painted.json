@@ -2837,205 +2837,6 @@
    ]
   },
   {
-   "id": "celestial_drape",
-   "name": "Celestial drape (old art)",
-   "slot": "clothing",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/celestial_drape_color.svg",
-     "order": 30,
-     "channel": "cloth_primary",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/celestial_drape_ink.svg",
-     "order": 31,
-     "channel": "",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/celestial_drape_details.svg",
-     "order": 32,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "shoulders"
-   ]
-  },
-  {
-   "id": "mosswild_collar",
-   "name": "Mosswild collar (old art)",
-   "slot": "clothing",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/mosswild_collar_color.svg",
-     "order": 30,
-     "channel": "cloth_primary",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/mosswild_collar_ink.svg",
-     "order": 31,
-     "channel": "",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/mosswild_collar_details.svg",
-     "order": 32,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "shoulders"
-   ]
-  },
-  {
-   "id": "back_prism",
-   "name": "Prismatic daydream (old art)",
-   "slot": "background",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/back_prism.svg",
-     "order": 0,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "frame"
-   ]
-  },
-  {
-   "id": "back_moss",
-   "name": "Woodland dusk (old art)",
-   "slot": "background",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/back_moss.svg",
-     "order": 0,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "frame"
-   ]
-  },
-  {
-   "id": "ears_elf",
-   "name": "Woodland ears (old art)",
-   "slot": "ears",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/ears_elf_color.svg",
-     "order": 40,
-     "channel": "skin",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/ears_elf_ink.svg",
-     "order": 41,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "ear_left",
-    "ear_right"
-   ]
-  },
-  {
-   "id": "mouth_fangs",
-   "name": "Playful fangs (old art)",
-   "slot": "mouth",
-   "layers": [
-    {
-     "art": "res://assets/keepers/pilot-v1/mouth_fangs_color.svg",
-     "order": 84,
-     "channel": "lip",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/mouth_fangs.svg",
-     "order": 85,
-     "channel": "",
-     "hair_pattern": false
-    },
-    {
-     "art": "res://assets/keepers/pilot-v1/mouth_fangs_detail.svg",
-     "order": 86,
-     "channel": "",
-     "hair_pattern": false
-    }
-   ],
-   "starter": true,
-   "frame_version": 1,
-   "entitlement": "",
-   "compatible_bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "excludes": [],
-   "requires_anchors": [
-    "mouth"
-   ]
-  },
-  {
    "id": "front_swept",
    "name": "Side swept",
    "slot": "front_hair",
@@ -3175,6 +2976,185 @@
     "nose"
    ],
    "retired_to": "nose_soft"
+  },
+  {
+   "id": "celestial_drape",
+   "name": "Celestial drape",
+   "slot": "clothing",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/celestial_drape_color.png",
+     "order": 54,
+     "channel": "cloth_primary",
+     "hair_pattern": false,
+     "tint": "ramp"
+    },
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/celestial_drape_detail.png",
+     "order": 54.1,
+     "channel": "",
+     "hair_pattern": false
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "shoulders"
+   ]
+  },
+  {
+   "id": "mosswild_collar",
+   "name": "Mosswild collar",
+   "slot": "clothing",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/mosswild_collar_color.png",
+     "order": 54,
+     "channel": "cloth_primary",
+     "hair_pattern": false,
+     "tint": "ramp"
+    },
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/mosswild_collar_detail.png",
+     "order": 54.1,
+     "channel": "",
+     "hair_pattern": false
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "shoulders"
+   ]
+  },
+  {
+   "id": "back_prism",
+   "name": "Prismatic daydream",
+   "slot": "background",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/back_prismatic_daydream.png",
+     "order": 0,
+     "channel": "",
+     "hair_pattern": false
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "frame"
+   ]
+  },
+  {
+   "id": "back_moss",
+   "name": "Woodland dusk",
+   "slot": "background",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/back_woodland_dusk.png",
+     "order": 0,
+     "channel": "",
+     "hair_pattern": false
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "frame"
+   ]
+  },
+  {
+   "id": "ears_elf",
+   "name": "Woodland ears",
+   "slot": "ears",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/ears_elf_color.png",
+     "order": 40,
+     "channel": "skin",
+     "hair_pattern": false,
+     "tint": "ramp"
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "ear_left",
+    "ear_right"
+   ]
+  },
+  {
+   "id": "mouth_fangs",
+   "name": "Playful fangs",
+   "slot": "mouth",
+   "layers": [
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_lip.png",
+     "order": 84,
+     "channel": "lip",
+     "hair_pattern": false,
+     "tint": "ramp"
+    },
+    {
+     "art": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_detail.png",
+     "order": 85,
+     "channel": "",
+     "hair_pattern": false
+    }
+   ],
+   "starter": true,
+   "frame_version": 1,
+   "entitlement": "",
+   "compatible_bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "excludes": [],
+   "requires_anchors": [
+    "mouth"
+   ]
   }
  ],
  "slots": {
@@ -3694,7 +3674,8 @@
       "mouth_calm_fuller_exp": "res://assets/keepers/pilot-v3/b3h-cosmetics/styles/lipstick/mouth_calm_fuller_exp_pigment_coverage.png",
       "mouth_cupid_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_cupid_polished_b3h.png",
       "mouth_plush_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_plush_polished_b3h.png",
-      "mouth_asymmetric_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_asymmetric_polished_b3h.png"
+      "mouth_asymmetric_polished_b3h": "res://assets/keepers/pilot-v3/b3h-cosmetics/polish/mouth/mouth_asymmetric_polished_b3h.png",
+      "mouth_fangs": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_pigment_coverage.png"
      }
     }
    ]

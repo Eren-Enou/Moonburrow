@@ -3,279 +3,6 @@
  "source_commit": "47359be",
  "files": [
   {
-   "file": "res://assets/keepers/pilot-v1/back_moss.svg",
-   "sha256": "bb3d0e1e1e78628e6a67a58372ac6866a0c79eb902878d7e1fdaccddd8acf427",
-   "parts": [
-    "back_moss"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/back_prism.svg",
-   "sha256": "6829f71082d8f0226a714d20f550da3c95bdac34758f5fa5734fa8ad03d62134",
-   "parts": [
-    "back_prism"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/celestial_drape_color.svg",
-   "sha256": "c18ad32fe1b007915a5f2889ddd9f3a26bea30ae874e262549f5beefa0b66ad8",
-   "parts": [
-    "celestial_drape"
-   ],
-   "role": "color",
-   "tint": "multiply",
-   "channel": "cloth_primary",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/celestial_drape_details.svg",
-   "sha256": "67a5942e9c8a4f26dff5536aed7f4e09afe73dc26d229988f625b2b83b261218",
-   "parts": [
-    "celestial_drape"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/celestial_drape_ink.svg",
-   "sha256": "6d537c0b20ab6d643a12fc6fab6373ebe39b6797a959a80df8ef5207a05c64c9",
-   "parts": [
-    "celestial_drape"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/ears_elf_color.svg",
-   "sha256": "c2feee35366e86d7bd94a511238f21e4ca0bb56572e47819ae58f86e7223e14f",
-   "parts": [
-    "ears_elf"
-   ],
-   "role": "color",
-   "tint": "multiply",
-   "channel": "skin",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/ears_elf_ink.svg",
-   "sha256": "1a60d398491ec10eb84af3feb872a83b0a5aff482df926cb4f9cad59cfb749e7",
-   "parts": [
-    "ears_elf"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mosswild_collar_color.svg",
-   "sha256": "e1628ccbc596ba57a9a36d3bfb73617e2ebc96a1a268516a8ede8e0e005b375a",
-   "parts": [
-    "mosswild_collar"
-   ],
-   "role": "color",
-   "tint": "multiply",
-   "channel": "cloth_primary",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mosswild_collar_details.svg",
-   "sha256": "f25b325ba49129525b196c79966f780122aee5665b51e086325f6f782fabfa13",
-   "parts": [
-    "mosswild_collar"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mosswild_collar_ink.svg",
-   "sha256": "c98ae0772488318ffce132da0bfd23927981f9c79514b841d822bb44c5475a7d",
-   "parts": [
-    "mosswild_collar"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mouth_fangs.svg",
-   "sha256": "efc2f069a10255f3fa162b011e8bf1e1e87b4f8eb9392ec0d6c13f3b4b53e272",
-   "parts": [
-    "mouth_fangs"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mouth_fangs_color.svg",
-   "sha256": "7ebc41872cb2a149a67785052a5a000f214ce99ce1e338365d38cf8a7aefca1c",
-   "parts": [
-    "mouth_fangs"
-   ],
-   "role": "color",
-   "tint": "multiply",
-   "channel": "lip",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
-   "file": "res://assets/keepers/pilot-v1/mouth_fangs_detail.svg",
-   "sha256": "6a19b2d3ea60fbe5144432d5359311d8dccff5780dfeccceb037fd080f53082d",
-   "parts": [
-    "mouth_fangs"
-   ],
-   "role": "ink",
-   "tint": "none",
-   "channel": "",
-   "bases": [
-    "keeper_bust_v1",
-    "keeper_bust_b3_round",
-    "keeper_bust_b3f_heart",
-    "keeper_bust_b3f_tapered"
-   ],
-   "version": 1,
-   "source": "Pilot v1, the live game",
-   "prompt_id": "",
-   "template": "",
-   "review": "fallback"
-  },
-  {
    "file": "res://assets/keepers/pilot-v3/b3f/background/back_midnight_painting.png",
    "sha256": "7d0921d76ec7fd605ec53f9b29be316d7a71aebea56ec49747ed54dfec3dca7d",
    "parts": [
@@ -2885,6 +2612,216 @@
    "source": "Existing original paint re-registered to exterior lid; aperture protection; cosmetic order behind preserved eye ink",
    "prompt_id": "reuse-existing-source",
    "template": "res://assets/keepers/pilot-v3/b3f/templates/template_oval_source.png",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/back_prismatic_daydream.png",
+   "sha256": "0cd4ff65023496d689709d1143adba60f9e147781e5bcd62fb295ec3956de40d",
+   "parts": [
+    "back_prism"
+   ],
+   "role": "ink",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/back_woodland_dusk.png",
+   "sha256": "35b961e4bd5e1e3f9ef23b419434540e1919d5579c5ad7c545edaa585a2c5e0c",
+   "parts": [
+    "back_moss"
+   ],
+   "role": "ink",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/celestial_drape_color.png",
+   "sha256": "7da6260ca92e86034f26c604175af250c321e26fe8043b60d157778f9502ee11",
+   "parts": [
+    "celestial_drape"
+   ],
+   "role": "color",
+   "tint": "ramp",
+   "channel": "cloth_primary",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/celestial_drape_detail.png",
+   "sha256": "90e9f6b5fdb4f148e0bc4a12ee2dc875d7b2a183234e7556392ecbed09834fd1",
+   "parts": [
+    "celestial_drape"
+   ],
+   "role": "ink",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/ears_elf_color.png",
+   "sha256": "fae10b6713871d34fe0447233adc29e44ca40f4cc99f206fae244482da0d314b",
+   "parts": [
+    "ears_elf"
+   ],
+   "role": "color",
+   "tint": "ramp",
+   "channel": "skin",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/mosswild_collar_color.png",
+   "sha256": "688f659647939eb38e37d45c8e6eaa0264249fc45e722773d0383eb1185e399c",
+   "parts": [
+    "mosswild_collar"
+   ],
+   "role": "color",
+   "tint": "ramp",
+   "channel": "cloth_primary",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/mosswild_collar_detail.png",
+   "sha256": "61832c51e8358e8b2b6768a0620ae7f9dbabf589980dbcdd075df6928ab2b83c",
+   "parts": [
+    "mosswild_collar"
+   ],
+   "role": "ink",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_detail.png",
+   "sha256": "a92effdd26fbe096355a26c031fd7a50108ba5b8132222928ea4630b52f4c59e",
+   "parts": [
+    "mouth_fangs"
+   ],
+   "role": "ink",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_lip.png",
+   "sha256": "4492d1b83c491fe61d649fae132e32359f770e70176f7a60926cccc79c4c1c21",
+   "parts": [
+    "mouth_fangs"
+   ],
+   "role": "color",
+   "tint": "ramp",
+   "channel": "lip",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
+   "review": "candidate"
+  },
+  {
+   "file": "res://assets/keepers/pilot-v3/developer-b4/mouth_fangs_pigment_coverage.png",
+   "sha256": "4492d1b83c491fe61d649fae132e32359f770e70176f7a60926cccc79c4c1c21",
+   "parts": [
+    "lip_pigment_b3h"
+   ],
+   "role": "detail",
+   "tint": "none",
+   "channel": "",
+   "bases": [
+    "keeper_bust_v1",
+    "keeper_bust_b3_round",
+    "keeper_bust_b3f_heart",
+    "keeper_bust_b3f_tapered"
+   ],
+   "version": 1,
+   "source": "The developer, December 21, 2026: ChatGPT image generation on the paint templates (docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd",
+   "prompt_id": "",
+   "template": "docs/art-review/keeper-painted/paint-templates",
    "review": "candidate"
   },
   {

@@ -54,7 +54,7 @@ func _ready() -> void:
 	chooser.add_child(MoonUI.label("Moonburrow playtest", 34, MoonUI.GOLD))
 	chooser.add_child(MoonUI.label("Separate sanctuaries for trying the game. None touches the real Moonburrow app. Close the app to come back here.", 19))
 	chooser.add_child(MoonUI.label("The painted Atelier", 24, MoonUI.GOLD))
-	chooser.add_child(MoonUI.label("Trial artwork, not final. Pieces marked “old art” are still waiting for their painting.", 17, Color("e7a3c0")))
+	chooser.add_child(MoonUI.label("Trial artwork, not final. Every piece is painted now; nothing here is approved yet.", 17, Color("e7a3c0")))
 	choice("Painted Atelier", "PlaytestPainted", PAINTED, open_painted.bind(PAINTED, PAINTED_SEED), "A finished sanctuary, with Keepers and outfits made before the new paintings.")
 	choice("Painted Atelier, new player", "PlaytestPaintedNew", PAINTED_NEW, open_painted.bind(PAINTED_NEW, ""), "Draw your very first Keeper.")
 	chooser.add_child(MoonUI.label("The game with its present art", 24, MoonUI.GOLD))

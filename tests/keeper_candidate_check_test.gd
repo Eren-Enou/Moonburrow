@@ -24,8 +24,8 @@ func status(report: Dictionary, id: String) -> String:
 		if item.id == id: return item.status
 	return "missing"
 
-func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -> Dictionary:
-	return preload("res://tools/keeper_candidate.gd").new().evaluate(candidate, art_root, saves)
+func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = [], ships_with: Dictionary = {}) -> Dictionary:
+	return preload("res://tools/keeper_candidate.gd").new().evaluate(candidate, art_root, saves, ships_with)
 
 func run() -> void:
 	for suffix in ["", ".bak", ".tmp", ".keeper-draft", ".keeper-draft.tmp"]: DirAccess.remove_absolute(SAVE + suffix)
@@ -63,6 +63,19 @@ func run() -> void:
 	for layer in mixed.parts[0].layers: layer.art = "res://assets/keepers/pilot-v2/" + str(layer.art).get_file()
 	var borrowed := evaluate(mixed, "", saves)
 	check(not borrowed.ready and status(borrowed, "C11") == "fail" and borrowed.facts.stand_ins.size() == live.parts.size() + live.bases.size() - 1 and str(mixed.parts[0].id) not in borrowed.facts.stand_ins, "Pieces that still borrow the older drawing are named, and it is not ready")
+
+	# Art in another folder leaves the live folder unused, so it would ship for
+	# nothing, unless the live game is exported beside it (the playtest).
+	var moved: Dictionary = live.duplicate(true)
+	var live_folder := str(live.parts[0].layers[0].art).get_base_dir()
+	for section in ["bases", "parts"]:
+		for item in moved[section]:
+			for layer in item.layers: layer.art = "res://assets/keepers/pilot-v2/" + str(layer.art).get_file()
+	var unused := live_folder + " is unused but would ship"
+	var alone: Array = evaluate(moved, "", saves).criteria.filter(func(item: Dictionary) -> bool: return item.id == "C10")[0].details
+	var beside: Array = evaluate(moved, "", saves, live).criteria.filter(func(item: Dictionary) -> bool: return item.id == "C10")[0].details
+	check(unused in alone, "Alone, a candidate that leaves the live art unused is told it would ship: " + str(alone))
+	check(unused not in beside, "Exported beside the live game, the live art is in use: " + str(beside))
 
 	# A shipped piece missing: every dependent criterion fails, nothing waived.
 	var missing: Dictionary = live.duplicate(true)
