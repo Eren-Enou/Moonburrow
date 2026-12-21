@@ -1,6 +1,17 @@
 # Agent handoff — Moonburrow
 
-## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026 (latest)
+## The developer's six Keeper paintings cut into the painted Atelier — December 21, 2026 (latest)
+
+**Done (Claude, workspace lease only; the phone lease is with another session):**
+- The developer painted the six missing pieces with ChatGPT on the paint templates and asked: "approve and cut them all in". Sources: `docs/art-review/keeper_template_updates/` (`back_prism3.png` is the Prismatic daydream used; `back_prism.png` and `back_prism2.png` were earlier tries and are not committed; `mouth_fangs_lips.png` was not needed).
+- `tools/cut_developer_keeper_art.gd` (headless) cuts them into `assets/keepers/pilot-v3/developer-b4/`: the piece is what is not the template, inside the area it belongs to; flat-gray areas by flood fill from the edges; small islands dropped; thin cracks closed; recolourable parts made gray as `MoonKeeperIngest.ramp` does; the fangs moved 39 px down to where every mouth sits. Nothing repainted.
+- `tools/build_painted_candidate.py` lists them under the live IDs (`FALLBACKS` is empty); the playtest entry no longer speaks of "old art"; Playful fangs takes lipstick like every mouth.
+- Acceptance: C1–C9 and C11 pass in the project; C10 fails there only because the game's exports leave pilot-v3 out, as always. New `--also-ships CATALOG` in `tools/keeper_candidate_check.gd` counts the art of a catalogue exported beside the candidate as in use (the playtest carries the live game, whose `pilot-v1` would otherwise read as "unused but would ship"); `tools/preflight.py` passes the live catalogue for the playtest package only. Tested in `tests/keeper_candidate_check_test.gd`. This is an addition, not a relaxation: a live switch is judged without it.
+- Drawn on all four heads, several colours, with and without hair and lipstick (`tools/keeper_review_raster.gd`, review evidence only).
+
+**Not done / needs the developer:** a new playtest build (their yes), a look on the phone, art approval. Which Morel the game uses is still unanswered. Nothing here is final or human-accepted.
+
+## Phase II art, the newer paintings for all eight; Playtest 52 on the Moto G — December 17, 2026
 
 **Done:**
 - **Preflight fix.** The first Playtest 49 build stopped in preflight: Hex's two poses had mipmaps on. They are now imported like Velvet's (`bf5d4f5`).

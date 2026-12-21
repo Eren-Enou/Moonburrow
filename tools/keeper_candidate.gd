@@ -20,8 +20,10 @@ func add(id: String, title: String, status: String, details: Variant = []) -> vo
 
 # `candidate`: the catalogue dictionary. `art_root`: where its res:// paths
 # live when it is not yet inside this project ("" = this project). `saves`:
-# save files that must stay loadable under it.
-func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -> Dictionary:
+# save files that must stay loadable under it. `ships_with`: another catalogue
+# exported beside it (the isolated playtest carries the live game too), whose
+# art is therefore in use as well; empty when judging a live switch.
+func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = [], ships_with: Dictionary = {}) -> Dictionary:
 	var live: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
 	var pack := MoonKeeperPackCheck.new()
 	var remapped := relocated(candidate, art_root)
@@ -89,7 +91,7 @@ func evaluate(candidate: Dictionary, art_root: String = "", saves: Array = []) -
 		add("C8", "Composition through the game renderer", "not run", ["Needs the art inside this project (procedure step 3)."])
 
 	add_memory(remapped, looks, catalog, in_project)
-	if in_project: add_exports(remapped)
+	if in_project: add_exports(remapped, ships_with)
 	else: add("C10", "Exports ship exactly the art in use", "not run", ["Checked after the art is copied in (procedure step 3)."])
 
 	add_stand_ins(live, candidate)
@@ -169,13 +171,15 @@ func add_memory(data: Dictionary, looks: Array, catalog: MoonKeeperCatalog, in_p
 	add("C9", "Worst single Keeper ≤ %d MiB of layers at their %s size (%.1f MiB, %d files, %s)" % [WORST_KEEPER_MIB, "imported" if in_project else "capped", worst_mib, worst, worst_name], "pass" if worst_mib <= WORST_KEEPER_MIB else "fail")
 
 # Every art folder the candidate uses must ship; every other Keeper art
-# folder must be excluded from every export preset.
-func add_exports(data: Dictionary) -> void:
+# folder must be excluded from every export preset. Art of a catalogue that is
+# exported beside the candidate (`ships_with`) is in use too.
+func add_exports(data: Dictionary, ships_with: Dictionary = {}) -> void:
 	var used := {}
-	for section in ["bases", "parts"]:
-		for item in data.get(section, []):
-			for contribution in item.layers: used[art_folder(contribution.art)] = true
-	for file in MoonKeeperPackCheck.cosmetic_files(data): used[art_folder(file.path)] = true
+	for catalogue in [data, ships_with]:
+		for section in ["bases", "parts"]:
+			for item in catalogue.get(section, []):
+				for contribution in item.layers: used[art_folder(contribution.art)] = true
+		for file in MoonKeeperPackCheck.cosmetic_files(catalogue): used[art_folder(file.path)] = true
 	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
 	var excludes: Array = []
 	for line in presets.split("\n"):

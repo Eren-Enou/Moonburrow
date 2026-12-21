@@ -12,6 +12,8 @@ Both are unused. Each has its own save, and "trial art" is written at the top of
 ![The sketchbook, Compare, Surprise me, a portrait at home](art-review/keeper-painted/phone-keepers.png)
 ![All fourteen hairstyles](art-review/keeper-painted/phone-hairstyles.png)
 
+**December 21: the six old drawings are painted.** The developer painted Celestial drape, Mosswild collar, Prismatic daydream, Woodland dusk, Woodland ears and Playful fangs with ChatGPT on the paint templates ([KEEPER_ART_REQUESTS.md](KEEPER_ART_REQUESTS.md), section 3), and asked for them to be cut in. `tools/cut_developer_keeper_art.gd` cuts each painting into layers (`assets/keepers/pilot-v3/developer-b4/`). It repaints nothing; it only removes the template and moves the mouth into place. `tools/build_painted_candidate.py` puts them in the painted catalogue under the same IDs. No piece is "(old art)" any more. **In the project, ten of eleven acceptance criteria pass; C10 fails there only as it always has, because the game's own exports leave this art out** (section 2). The playtest package, which carries it, is checked by `tools/preflight.py` when it is built; no build has been made since. They were drawn on all four heads in several colours, with and without hair and lipstick (`tools/keeper_review_raster.gd`), but **not yet on the phone**: that needs a new playtest build, and the developer's yes to it. The developer's request is not final art approval, and the live switch still waits on section 5. Below, the December 11 account stands as it was, with the inventory and acceptance updated.
+
 ## In short
 
 - **Every approved piece is in and can be used:** 74 of 74. Six of the pieces on offer are still the old drawings, named "(old art)".
@@ -33,23 +35,23 @@ Both are unused. Each has its own save, and "trial art" is written at the top of
 | Fringe | 1 | 1 | 1 | 0 | Blunt fringe |
 | Eyes | 9 | 9 | 9 | 0 | Almond, delicate; Almond, balanced; Almond, larger; Round, delicate; Round, larger; Dreamy, delicate; Dreamy, larger; Soft gaze; Winged gaze |
 | Noses | 7 | 7 | 7 | 0 | Soft, delicate; Soft, larger; Broad, delicate; Broad, larger; Straight; Rounded; Sculpted |
-| Mouths | 9 | 9 | 9 | 1 | Smile, delicate; Smile, larger; Quiet, delicate; Quiet, larger; Open smile; Wry smile; Cupid bow; Full lips; Crooked smile · **old art:** Playful fangs |
+| Mouths | 9 | 9 | 9 | 0 | Smile, delicate; Smile, larger; Quiet, delicate; Quiet, larger; Open smile; Wry smile; Cupid bow; Full lips; Crooked smile · **painted by the developer (Dec 21):** Playful fangs |
 | Brows | 3 | 3 | 3 | 0 | Soft arch; Straight brows; Quizzical brows · **and five drawn from them:** Fine arch, High arch, Fine straight, Full brows, Fine quizzical |
-| Ears | 1 | 1 | 1 | 1 | Round ears · **old art:** Woodland ears |
+| Ears | 1 | 1 | 1 | 0 | Round ears · **painted by the developer:** Woodland ears |
 | Markings | 2 | 2 | 2 | 0 | Scattered freckles; Beauty marks |
 | Shading | 1 | 1 | 1 | 0 | Soft shading |
-| Outfits | 3 | 3 | 3 | 2 | Hearth sweater; Midnight lace; Patchwork cardigan · **old art:** Celestial drape, Mosswild collar |
+| Outfits | 3 | 3 | 3 | 0 | Hearth sweater; Midnight lace; Patchwork cardigan · **painted by the developer:** Celestial drape, Mosswild collar |
 | Glasses | 1 | 1 | 1 | 0 | Round glasses |
 | Earrings | 1 | 1 | 1 | 0 | Little hoops |
 | Necklaces | 2 | 2 | 2 | 0 | Smoky pendant; Crescent keepsake |
 | Hair clips | 1 | 1 | 1 | 0 | Antique moth clip |
 | Fantasy features | 2 | 2 | 2 | 0 | Crescent horns; Mooncat ears |
 | Chokers | 1 | 1 | 1 | 0 | Velvet choker |
-| Backdrops | 2 | 2 | 2 | 2 | Plum paper; Candlelit sanctuary · **old art:** Prismatic daydream, Woodland dusk |
+| Backdrops | 2 | 2 | 2 | 0 | Plum paper; Candlelit sanctuary · **painted by the developer:** Prismatic daydream, Woodland dusk |
 | Makeup styles | 9 | 9 | 9 | 0 | Eyeshadow · Smoky; Eyeshadow · Soft wash; Eyeliner · Classic wing; Eyeliner · Dramatic wing; Eyeliner · Gothic fork; Lashes · Wispy; Lashes · Dramatic fan; Blush · Soft blush; Lipstick · Lip colour |
 | **Total** | **74** | **74** | **74** | **6** | |
 
-The six old drawings are counted apart from the 74. Also in the editor: three proportions (Delicate, Balanced, **Larger by default**), four hair dyes (Solid, Split dye, Streaks, Ombré) on every hairstyle through 48 authored masks, and all 20 colours. Ownership is as in the present game: every painted piece is free except the Crescent keepsake, which is crafted once, and the colours and looks that are earned stay earned. Only the almond eyes were painted in three sizes. The other features with sizes have two, so for those Balanced and Larger look the same.
+The six the developer painted are counted apart from the 74 that were approved in the brief. Also in the editor: three proportions (Delicate, Balanced, **Larger by default**), four hair dyes (Solid, Split dye, Streaks, Ombré) on every hairstyle through 48 authored masks, and all 20 colours. Ownership is as in the present game: every painted piece is free except the Crescent keepsake, which is crafted once, and the colours and looks that are earned stay earned. Only the almond eyes were painted in three sizes. The other features with sizes have two, so for those Balanced and Larger look the same.
 
 **Retired, as approved:** Side swept, Tousled fringe frame, Face-framing wisps, Little curl, Starlit cheeks, Crescent piercing (these draw nothing) and Angular nose (shows the soft nose). They are hidden from the menus. Keepers who wear them still load, unchanged.
 
@@ -71,10 +73,12 @@ Older experiments, "before" copies, atlases and diagnostic pictures were not con
 |---|---|
 | C1 to C9: fields, IDs, saves, files, masks, looks, drawing, memory of one Keeper | **Pass.** C2 has 0 gaps; the heaviest Keeper takes 32.0 of 40 MiB |
 | C10: exports ship exactly the art in use | **Pass** inside the playtest package. It fails in the project itself, on purpose: the game's own exports leave this art out |
-| **C11: no piece still borrows the older drawing** | **Fail:** the six below |
-| **Verdict** | **NOT READY** for the live game |
+| C11: no piece still borrows the older drawing | **Pass** since December 21: the developer's paintings replaced the six old drawings |
+| **Verdict** | Expected to be **READY for the developer's approval review** inside the playtest package, confirmed at its next build; that is not approval, and not a live switch |
 
-C11 is new and makes the check stricter; nothing was relaxed. The playtest build accepts exactly those six and nothing else.
+C11 is new and makes the check stricter; nothing was relaxed.
+
+**One addition to the check (December 21), not a relaxation.** The playtest package carries the live game beside the painted Atelier, so the live game's own art (`pilot-v1`) ships in it and is in use. Until the old drawings were replaced, the painted catalogue used that folder itself, so this never showed. `tools/keeper_candidate_check.gd` now takes `--also-ships CATALOG`, the catalogue exported beside the candidate, whose art then counts as in use; `tools/preflight.py` passes the live catalogue when it checks the playtest package. Judging a live switch never passes it, so there C10 is exactly as strict as before. `tests/keeper_candidate_check_test.gd` covers both cases.
 
 ## 3. On the phone
 
@@ -147,8 +151,8 @@ Real taps and screenshots on the Moto G by Claude, with 46 and then 47 (the same
 
 ## 5. Before the live switch
 
-1. **Codex:** the six paintings, and the first two corrections at least.
-2. **Codex's consolidated package** takes the place of this rebuilt one and passes every criterion, C11 included, with no old drawings.
+1. ~~**Codex:** the six paintings~~ painted by the developer on December 21 and cut in; the first two corrections are still open.
+2. **Codex's consolidated package**, if it comes, takes the place of this rebuilt one and passes every criterion, C11 included, with no old drawings. The rebuilt one now does.
 3. **The developer looks at it on the phone** and approves the art, or says what must change. Worth deciding then: the face shapes (2 above) and whether the makeup strengths are right.
 4. **The developer accepts the memory:** roughly 55 to 70 MiB more in the editor than the present art on this phone, and more for a moment in Surprise me. If that is too much, Surprise me can use small pictures as the sketchbook now does.
 5. **The swap itself** (KEEPER_ART_INTEGRATION.md, section 8): the sharper copies for the S26 Ultra, the full suite, an update over a real save's copy, and a last look on the phone.

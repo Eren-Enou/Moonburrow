@@ -73,8 +73,24 @@ RENAMED = {'back_sanctuary': 'back_moss'}  # the painting's ID on the art branch
 HEADS = {'keeper_bust_v1': 'Oval', 'keeper_bust_b3_round': 'Rounded', 'keeper_bust_b3f_heart': 'Heart', 'keeper_bust_b3f_tapered': 'Tapered'}
 WHOLE = [piece for piece in PIECES if piece.startswith(('rear_', 'hair_'))]
 # Section 3: not painted yet. The live game's drawing stands in, marked.
-FALLBACKS = ['celestial_drape', 'mosswild_collar', 'back_prism', 'back_moss', 'ears_elf', 'mouth_fangs']
+FALLBACKS = []
 MARK = ' (old art)'
+# Section 3's six, painted by the developer on December 21, 2026 (ChatGPT, on
+# the paint templates) and cut into layers by tools/cut_developer_keeper_art.gd.
+# They keep the live game's ID, slot, ownership and anchors; only the layers
+# are new. Not Codex's: their hashes are recorded from the files here.
+DEVELOPER = ART + '/developer-b4/'
+PAINTED_BY_DEVELOPER = {
+    'celestial_drape': [('celestial_drape_color.png', 54, 'cloth_primary'), ('celestial_drape_detail.png', 54.1, '')],
+    'mosswild_collar': [('mosswild_collar_color.png', 54, 'cloth_primary'), ('mosswild_collar_detail.png', 54.1, '')],
+    'back_prism': [('back_prismatic_daydream.png', 0, '')],
+    'back_moss': [('back_woodland_dusk.png', 0, '')],
+    'ears_elf': [('ears_elf_color.png', 40, 'skin')],
+    'mouth_fangs': [('mouth_fangs_lip.png', 84, 'lip'), ('mouth_fangs_detail.png', 85, '')]}
+# Every lipstick mask is its mouth's own lip layer; so is the fangs'.
+FANGS_LIPSTICK = DEVELOPER + 'mouth_fangs_pigment_coverage.png'
+DEVELOPER_SOURCE = ('The developer, December 21, 2026: ChatGPT image generation on the paint templates '
+    '(docs/art-review/keeper_template_updates), cut by tools/cut_developer_keeper_art.gd')
 # Section 4, approved December 9.
 RETIRED = {'front_swept': '', 'front_short': '', 'fringe_wisps': '', 'fringe_curl': '', 'star_marks': '', 'crescent_piercing': '', 'nose_angular': 'nose_soft'}
 # Everything else in B3j's catalogue, and why it stays on the art branch.
@@ -197,6 +213,12 @@ def build():
         else:
             part['name'] += MARK
         parts.append(part)
+    for piece, layers in PAINTED_BY_DEVELOPER.items():
+        part = copy.deepcopy(ours[piece])
+        part['compatible_bases'] = heads
+        part['layers'] = [{'art': 'res://' + DEVELOPER + file, 'order': order, 'channel': channel, 'hair_pattern': False, **({'tint': 'ramp'} if channel else {})}
+            for file, order, channel in layers]
+        parts.append(part)
 
     slots = {key: value for key, value in live['slots'].items()}
     slots['facial_shading'] = {'required': False}
@@ -215,6 +237,8 @@ def build():
             style['name'] = styles[style['id']]
             if 'masks' in style:
                 style['masks'] = {mouth: art for mouth, art in style['masks'].items() if mouth in PIECES}
+                if kind == 'lipstick':
+                    style['masks']['mouth_fangs'] = 'res://' + FANGS_LIPSTICK
             if kind in ('shadow', 'liner', 'lashes') and sorted(style['art_by_eyes']) != sorted(EYES):
                 raise SystemExit(f"{style['id']} does not fit every pair of eyes")
         cosmetics[kind] = entry
@@ -254,10 +278,13 @@ def manifest(catalogue, used):
     entries = []
     for path, owners in sorted(used.items()):
         relative = path.removeprefix('res://')
-        painted = relative.startswith(ART + '/')
+        developer = relative.startswith(DEVELOPER)
+        painted = relative.startswith(ART + '/') and not developer
         data = git(relative, text=False) if painted else (ROOT / relative).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         known = theirs.get(path, {})
+        if developer:
+            known = {'source': DEVELOPER_SOURCE, 'template': 'docs/art-review/keeper-painted/paint-templates'}
         if painted and known.get('sha256') != digest:
             raise SystemExit(f'{relative} is not the file B3j describes')
         if painted:
@@ -272,7 +299,7 @@ def manifest(catalogue, used):
             'tint': layer.get('tint', 'multiply') if channel else 'none', 'channel': channel,
             'bases': list(HEADS), 'version': known.get('version', 1),
             'source': known.get('source', 'Pilot v1, the live game' if not painted else 'See B3j'), 'prompt_id': known.get('prompt_id', ''),
-            'template': known.get('template', ''), 'review': 'candidate' if painted else 'fallback'})
+            'template': known.get('template', ''), 'review': 'candidate' if painted or developer else 'fallback'})
     return {'package': 'keeper-painted, provisional, Playtest only', 'source_commit': COMMIT, 'files': entries}
 
 
@@ -328,11 +355,13 @@ def main():
     write(OUT / 'manifest.json', described)
     write(OUT / 'inventory.json', inventory(source, catalogue))
     waiting, changed = set_imports(used)
-    painted = [entry for entry in described['files'] if entry['review'] == 'candidate']
+    painted = [entry for entry in described['files'] if entry['review'] == 'candidate' and not entry['file'].startswith('res://' + DEVELOPER)]
+    theirs_too = [entry for entry in described['files'] if entry['file'].startswith('res://' + DEVELOPER)]
     size = sum((ROOT / entry['file'].removeprefix('res://')).stat().st_size for entry in painted)
     print(f"{len(catalogue['bases'])} heads, {len(PIECES)} painted pieces, {len(VARIANTS)} brow variants, {len(FALLBACKS)} with old art, {len(RETIRED)} retired, "
         f"{sum(len(entry['styles']) for entry in catalogue['cosmetics'].values())} makeup styles")
     print(f'{len(painted)} painted files, {size / 1e6:.1f} MB; each as Codex listed it')
+    print(f"{len(theirs_too)} files of the developer's {len(PAINTED_BY_DEVELOPER)} pieces, from {DEVELOPER}")
     print(f'imports: {changed} set, {waiting} waiting (import the project, then run this again)' if waiting or changed else 'imports: as they should be')
 
 

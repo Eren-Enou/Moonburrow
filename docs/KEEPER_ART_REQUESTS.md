@@ -53,6 +53,8 @@ These can only change size, not shape. **New shapes need painting.** Each reques
 
 ## 3. The six old drawings
 
+**Done on December 21.** The developer painted all six on these templates (`docs/art-review/keeper_template_updates/`; `back_prism3.png` is the Prismatic daydream used, after two tries) and `tools/cut_developer_keeper_art.gd` cut them into the painted Atelier: [PAINTED_ATELIER_PLAYTEST.md](PAINTED_ATELIER_PLAYTEST.md). The separate lips-only painting was not needed: every lipstick mask in the set is its mouth's own lip layer, so Playful fangs' is too. The request stands below as it was made.
+
 Paint them in this order; three of a new player's four first looks use at least one of them. Keep each ID exactly. `placement.png` shows them as they are now.
 
 | | ID | Name | Template | What it is |

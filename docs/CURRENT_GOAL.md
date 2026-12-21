@@ -28,7 +28,7 @@ The developer's milestone, in order A–E. Detail: AGENT_HANDOFF.md (latest sect
 - [x] **A.** Reconciled `feat/keepers-atelier`, `art/cohesion-preparation@b55636e`, `art/button-table-technical`, `art/keeper-pilot-v3@47359be` and the central art repository (`b4ef710`).
 - [x] **B.** Button, Hex and Velvet prepared art integrated (70 files, each traced; provisional). All 27 tables, all 72 masks and all 6 phenomena are drawn painted, with fallbacks. Hex's registration is as Codex proposed (1280×960, not stretched).
 - [x] **B.** Dec 17, from Codex's Phase II (developer's choice): HEX-03 paw fur, the HEX-17 text-safe notebook page (the notebook fits its writing to it), the softened HEX-14A ribbon, and Button's three poses. Velvet keeps its masks; ornaments raised onto the bridge. 75 files.
-- [ ] **B.** Atelier: blocked on the six paintings; the catalogue is unchanged.
+- [ ] **B.** Atelier: the developer painted the six missing pieces (Dec 21); they are cut into the painted Atelier, in the playtest only. The live catalogue is unchanged.
 - [x] **C.** Morel's groundwork: `redesign` (current arrangement apart from the memory; preview, confirm, cancel), tested. Plan: docs/tales/MOREL_ARCHITECTURE.md.
 - [ ] **C.** Morel's tale itself: waits for the approved narrative.
 - [ ] **D.** Playtest 50 (Phase II art, `1f9545c`) installed on the Moto G and walked through on Dec 17 (ANDROID_QA.md): the new art passes; Hex's experiment screen lacked a pose (fixed, needs Playtest 51); Velvet's ivory is for Codex; the developer then chose the newer paintings everywhere for Button, Hex and Velvet (done the same day; Playtest 51 installed and checked on Home, the journal, the Grimoire and Hex's experiment screen); then all eight, the other five from Phase II (Playtest 52 installed and checked on Home, the Grimoire and a profile). Rapid input, cancel, audio, the Atelier and the log are still to check. Then polish.
@@ -43,7 +43,8 @@ PAINTED_ATELIER_PLAYTEST.md has the inventory, the results, what is missing and 
 - [x] Acceptance: ten of eleven criteria. C11 (no old drawings) fails, so the verdict is NOT READY for live.
 - [x] Playtests 46 and 47 walked through on the Moto G; the sketchbook's memory corrected.
 - [x] After the developer's look: Gathered coils and Curtain locks placed to fit every head and hairstyle; five brows drawn from the painted three. **Playtest 48** has them and is installed; checked on the phone.
-- [ ] **The developer** is generating the six paintings and new brow shapes (KEEPER_ART_REQUESTS.md, with templates); then Claude brings them in.
+- [x] **The developer** painted the six (Dec 21) and asked for them to be cut in: done by `tools/cut_developer_keeper_art.gd`, without repainting (`assets/keepers/pilot-v3/developer-b4/`). No old drawings remain, so C11 passes. C10 is checked with the live catalogue exported beside the candidate (`--also-ships`, playtest only), an addition, not a relaxation. Drawn on all four heads by the review renderer; **not yet in a build or on the phone**: the next playtest build needs the developer's yes. New brow shapes were not sent.
+- [ ] **The developer:** which Morel the game uses (MOREL-01, its current painting, or the master), still unanswered.
 - [ ] **Codex:** the corrections listed there, and the consolidated package.
 - [ ] **The developer:** look at it on the phone; approve the art or say what must change.
 

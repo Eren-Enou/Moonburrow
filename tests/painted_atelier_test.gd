@@ -188,7 +188,7 @@ func makeup() -> void:
 				face_look.parts["mouth" if kind == "lipstick" else "eyes"] = id
 				var order: float = catalogue.data.cosmetics[kind].order
 				var count: int = drawn(face_look).filter(func(layer: Dictionary) -> bool: return is_equal_approx(layer.order, order)).size()
-				check(count == (0 if id == "mouth_fangs" else 1), "%s on %s" % [style.name, id])
+				check(count == 1, "%s on %s" % [style.name, id])
 			access.makeup[style.id] = catalogue.data.cosmetics[kind].name + " · " + style.name
 	check(worn().cosmetics.size() == 5, "All five kinds worn at once")
 	for kind in catalogue.data.cosmetics:
