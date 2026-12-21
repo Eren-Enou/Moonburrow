@@ -415,6 +415,10 @@ scene velvet_mask silhouette in ivory
 scene velvet_mask silhouette in midnight_blue
 scene velvet_mask silhouette in mulberry
 scene velvet_mask silhouette in sage
+scene wisp_moonwater position can be centre
+scene wisp_moonwater position can be left
+scene wisp_moonwater position can be right
+scene wisp_moonwater position without a colour
 story button_biscuit of button
 story button_cushions of button
 story button_supper of button
@@ -443,6 +447,7 @@ story wisp_books of wisp
 story wisp_door of wisp
 story wisp_dream of wisp
 story wisp_elixir of wisp
+story wisp_second_ring of wisp
 tale button_table can be at a_place
 tale button_table can be at invitation
 tale button_table can be at moment
@@ -549,6 +554,21 @@ tale velvet_masquerade remembers mirror: enjoyed_making
 tale velvet_masquerade remembers mirror: something_different
 tale velvet_masquerade remembers mirror: would_wear
 tale velvet_masquerade with velvet
+tale wisp_lanterns can be at afloat
+tale wisp_lanterns can be at home_again
+tale wisp_lanterns can be at moonwater
+tale wisp_lanterns can be at on_the_water
+tale wisp_lanterns can be at other_bank
+tale wisp_lanterns can be at windowsill
+tale wisp_lanterns gives note wisp_second_ring
+tale wisp_lanterns keeps the scene wisp_moonwater
+tale wisp_lanterns remembers did_you_see: answered
+tale wisp_lanterns remembers did_you_see: our_light
+tale wisp_lanterns remembers did_you_see: the_end
+tale wisp_lanterns remembers from_over_there: go_across
+tale wisp_lanterns remembers from_over_there: mystery
+tale wisp_lanterns remembers from_over_there: two_lights
+tale wisp_lanterns with wisp
 treasure black_lace_curtain
 treasure black_lace_curtain fits curtain_hook
 treasure black_lace_curtain fits wall

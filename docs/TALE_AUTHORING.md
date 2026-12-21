@@ -375,4 +375,6 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 | A Most Remarkable Accident (Hex) | Hex | 5 | Three conversations with a question each; an experiment (6 pairs × 3 ways, as often as liked); a name for what was found | **Narrative approved** (Dec 11). Placeholder art; labels need review. *An Unfinished Spell* is kept as its earlier edition |
 | An Occasion of Our Own (Velvet) | Velvet | 4 | A conversation with one question; make a mask (3 shapes × 6 fabrics × 4 ornaments, Velvet remarking now and then); the mirror (3); the masquerade (3) | **Narrative production candidate** (Dec 13), built as written. Placeholder art; labels and memory lines need review. *The Forgotten Masquerade* is kept as its earlier edition |
 
-Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story. **Human playtime is not measured.**
+| Where the Lanterns Go (Wisp) | Wisp | 6 | A conversation with one question; set the lantern on Moonwater (left, centre or right, previewed freely); the chosen passage; the far bank (3); home to the windowsill. 27 tellings | **Approved by Eren** (Dec 21; Astra's text in docs/tales/WISP_WHERE_THE_LANTERNS_GO.md). Luminosity E art. Two part titles and one button are Claude's |
+
+Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story; Wisp a story (*A second ring*). **Human playtime is not measured.**

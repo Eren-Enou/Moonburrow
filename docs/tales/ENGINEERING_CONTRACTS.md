@@ -31,7 +31,9 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 ## Wisp
 
-**Ready:** the whole scene, in the light Eren chose (candidate E, with a halo, December 20). Lantern, reflection, glow and halo move together between three places; each choice is seen at once and can be changed until confirmed; "Not now" keeps the place; it comes back after the game closes. `tests/fixtures/wisp_moonwater_technical.json` runs it with stand-in lines, in tests only.
+**Built (December 21):** Astra's *Where the Lanterns Go*, approved by Eren, is `wisp_lanterns` in content/tales.json; `tests/wisp_tale_test.gd` tells all 27 ways, closing and reopening after every step. Codex's far-bank glint stays a review study, not in the game: the beat is text-led. The scene below is unchanged.
+
+**Scene:** the whole scene, in the light Eren chose (candidate E, with a halo, December 20). Lantern, reflection, glow and halo move together between three places; each choice is seen at once and can be changed until confirmed; "Not now" keeps the place; it comes back after the game closes. `tests/fixtures/wisp_moonwater_technical.json` runs it with stand-in lines, in tests only.
 
 - **Astra:** the approved narrative. What each of the three places means, or that they differ only in look; what is said of each; whether the lantern can be moved again on later visits (`redesign`) or rests where it was left; title, reward, requirement.
 - **Codex:** nothing more for the scene. `MB-0001` (the five files) waits for Eren's merge; E's four pieces are in `assets/tales/wisp_lanterns/luminosity_e/`.

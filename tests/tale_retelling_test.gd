@@ -81,6 +81,7 @@ func run() -> void:
 	done["hex_spell"] = {"picks": {"before_going": "more"}, "discoveries": {"singing_stone": {"beside": ["moss", "flame"], "phenomenon": "hearthbloom", "method": "hum", "name": "Our Little Wonder"}}}
 	done["velvet_masquerade"] = {"picks": {}, "keepers": {"guest": {"id": keeper, "name": "Ash", "appearance": looks[0].appearance}}}
 	done["morel_garden"] = {"picks": {}, "scenes": {"morel_dream_habitat": {"foundation": {"option": "soil", "color": ""}, "shelter": {"option": "open", "color": ""}, "companion": {"option": "flowers", "color": ""}}}}
+	done["wisp_lanterns"] = {"picks": {"from_over_there": "two_lights", "did_you_see": "our_light"}, "scenes": {"wisp_moonwater": {"position": {"option": "right", "color": ""}}}}
 	check(app.store.save(app.state), "The finished tales are a sound save")
 	check(app.atelier.save_keeper("", "Birch", "", looks[1].appearance).ok and app.atelier.delete_keeper(keeper).ok, "One guest has since left")
 	app.show_page("Home")

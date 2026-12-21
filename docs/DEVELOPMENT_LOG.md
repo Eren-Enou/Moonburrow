@@ -1,5 +1,11 @@
 # Development log
 
+
+## December 21 (evening) — Wisp's tale, Where the Lanterns Go
+
+- Astra's text, approved by Eren, is `wisp_lanterns`: invitation, the windowsill, Moonwater with the first reply, the lantern set left, centre or right (previewed freely, nothing said until chosen), only the chosen passage over its painting, the far bank (text-led; Codex's glint study stays outside the game), home to the windowsill. Journal steps are the part hints; memory, the Grimoire note `wisp_second_ring` and three return visits as written.
+- `tests/wisp_tale_test.gd` (in the suite): all 27 tellings, saved and reopened after every step, the right passage and memory each time, the note given once, older saves able to begin it, the approved words and E's registration pinned. 1,497 checks.
+- 20 new lines in the content ledger: these ids are now permanent.
 ## December 21 (afternoon) — release readiness
 
 - Starfall compared at the tale view's 480 x 533 against the workshop's 378 x 420 (desktop, Moto G density). Registration and feedback hold; reach is 34 logical px only at full width. Codex accepted it (MSG-0083).

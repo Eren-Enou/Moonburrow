@@ -1554,6 +1554,329 @@
       "reward": {
         "note": "morel_dream_garden"
       }
+    },
+    {
+      "id": "wisp_lanterns",
+      "name": "Where the Lanterns Go",
+      "familiar": "wisp",
+      "status": "Astra's story, approved by Eren on December 21 2026 (Creative review 1; text preserved in art/technical-production-phase-v@2c5502f, docs/art-review/wisp-approved-2026-12-21/EREN_APPROVED_TEXT.md). The approved text's words are used unchanged; the part titles 'Afloat' and 'The windowsill, again' and the button 'Choose a place' are Claude's",
+      "requires": [
+        {
+          "kind": "familiar",
+          "id": "wisp"
+        }
+      ],
+      "offer": "Wisp would like a second opinion about a lantern.",
+      "opening": [
+        "Wisp has polished one small pane of a lantern and would like a second opinion."
+      ],
+      "accept": "Look through the glass",
+      "decline": "Not now",
+      "stages": [
+        {
+          "id": "windowsill",
+          "type": "conversation",
+          "title": "The windowsill",
+          "hint": "Walk with Wisp to Moonwater.",
+          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "beats": [
+            {
+              "lines": [
+                "There’s a circle in the dust on the Sanctuary windowsill. Wisp has the lantern tucked under one arm.",
+                "“Do you think light remembers where it’s been?”",
+                "“I asked Hex once.”",
+                "“There were diagrams.”",
+                "“I don’t think either of us understood them.”"
+              ]
+            },
+            {
+              "lines": [
+                "Wisp holds the clean pane up to the window. Through it, you can see one very sharp star.",
+                "“I usually take this down to Moonwater on my own.”",
+                "“Would you come? There’s something I can’t quite see from here.”"
+              ],
+              "next": "Walk with Wisp"
+            }
+          ]
+        },
+        {
+          "id": "moonwater",
+          "type": "conversation",
+          "title": "Moonwater",
+          "hint": "Choose a place for the lantern.",
+          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "beats": [
+            {
+              "picture": "res://assets/tales/wisp_lanterns/moonwater.png",
+              "lines": [
+                "By the time you reach the water, the lantern is lit. Wisp turns the polished pane toward the far bank.",
+                "“From here, I can see all the way across.”",
+                "“I’d like to know what we look like from over there.”"
+              ]
+            },
+            {
+              "picture": "res://assets/tales/wisp_lanterns/moonwater.png",
+              "lines": [
+                "Wisp considers the distance.",
+                "“Every time I go round to look, I’m missing.”"
+              ]
+            },
+            {
+              "id": "from_over_there",
+              "picture": "res://assets/tales/wisp_lanterns/moonwater.png",
+              "ask": "Choose one reply as the Keeper.",
+              "options": [
+                {
+                  "id": "go_across",
+                  "text": "I could go across.",
+                  "reply": [
+                    "“Then I’d be missing you.”",
+                    "Wisp gives the handle a little tug.",
+                    "“I was rather looking forward to the two of us.”"
+                  ],
+                  "remember": "I offered to walk around to the other side. Wisp wanted us both in the picture."
+                },
+                {
+                  "id": "two_lights",
+                  "text": "A pair of very small lights?",
+                  "reply": [
+                    "“One of us would be flickering.”",
+                    "Wisp tries to stand perfectly still. One ear twitches."
+                  ],
+                  "remember": "I imagined us as two small lights. Wisp tried very hard not to flicker."
+                },
+                {
+                  "id": "mystery",
+                  "text": "We could leave it a mystery.",
+                  "reply": [
+                    "“Oh, good. I’ve got a lovely theory and I’d hate to lose it.”"
+                  ],
+                  "remember": "We let Wisp keep a lovely theory."
+                }
+              ]
+            },
+            {
+              "picture": "res://assets/tales/wisp_lanterns/moonwater.png",
+              "lines": [
+                "Wisp eases the handle into your hand.",
+                "“You choose tonight.”"
+              ],
+              "next": "Choose a place"
+            }
+          ]
+        },
+        {
+          "id": "on_the_water",
+          "type": "arrange",
+          "title": "A place on the water",
+          "hint": "Choose a place for the lantern.",
+          "scene": "wisp_moonwater",
+          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "prompt": "Where shall we set it?",
+          "done": "Set it afloat"
+        },
+        {
+          "id": "afloat",
+          "type": "conversation",
+          "title": "Afloat",
+          "hint": "Watch the far bank with Wisp.",
+          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "beats": [
+            {
+              "scene": "wisp_moonwater",
+              "lines": [
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "left"
+                  },
+                  "text": "The light rests to the left of the bright path across the water."
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "left"
+                  },
+                  "text": "“See how dark it is just there?”"
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "left"
+                  },
+                  "text": "“Imagine coming home that way and finding somebody’s left a light on.”"
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "centre"
+                  },
+                  "text": "A little patch of gold sits among the silver ripples."
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "centre"
+                  },
+                  "text": "“Look down through your eyelashes.”"
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "centre"
+                  },
+                  "text": "“If I do that, I can almost see a window.”"
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "right"
+                  },
+                  "text": "The lantern floats beside the moon’s reflection."
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "right"
+                  },
+                  "text": "“From over there, do you suppose they’d know which one was ours?”"
+                },
+                {
+                  "if": {
+                    "scene": "wisp_moonwater",
+                    "category": "position",
+                    "is": "right"
+                  },
+                  "text": "“I’d tell them we brought the big one.”"
+                }
+              ],
+              "next": "Watch a little longer"
+            }
+          ]
+        },
+        {
+          "id": "other_bank",
+          "type": "conversation",
+          "title": "The other bank",
+          "hint": "Watch the far bank with Wisp.",
+          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "beats": [
+            {
+              "lines": [
+                "For a moment, a pinprick of gold shows between the reeds on the far bank.",
+                "Wisp’s ears lift.",
+                "You blink. There’s only the dark between the reeds.",
+                "“Did you see?”"
+              ]
+            },
+            {
+              "id": "did_you_see",
+              "ask": "Choose one reply as the Keeper.",
+              "options": [
+                {
+                  "id": "answered",
+                  "text": "I think someone answered.",
+                  "reply": [
+                    "“Oh.”",
+                    "Wisp raises one paw, very slowly, and waves."
+                  ],
+                  "remember": "I thought somebody might have answered. Wisp waved."
+                },
+                {
+                  "id": "our_light",
+                  "text": "It might have been our light.",
+                  "reply": [
+                    "“All that way and back again.”",
+                    "“I’m glad I cleaned the glass.”"
+                  ],
+                  "remember": "I wondered whether our own light had come back to us."
+                },
+                {
+                  "id": "the_end",
+                  "text": "I only caught the end of it.",
+                  "reply": [
+                    "“I missed the beginning.”",
+                    "“We might have seen a whole one between us.”"
+                  ],
+                  "remember": "Between us, perhaps we saw the whole thing."
+                }
+              ]
+            },
+            {
+              "lines": [
+                "The handle comes within reach. You lift the lantern out. Wisp dries the bottom with a corner of the polishing cloth.",
+                "“Careful of the clean bit.”"
+              ],
+              "next": "Carry it home"
+            }
+          ]
+        },
+        {
+          "id": "home_again",
+          "type": "conversation",
+          "title": "The windowsill, again",
+          "hint": "Bring the lantern home.",
+          "pose": "res://assets/familiars/poses/wisp_everyday.png",
+          "beats": [
+            {
+              "lines": [
+                "Back at the Sanctuary, Wisp settles the lantern into its circle in the dust.",
+                "Then Wisp slides it over, presses it down, and puts it back where it was.",
+                "Two little rings sit side by side.",
+                "“There.”",
+                "Wisp folds the cloth and tucks it away."
+              ],
+              "next": "Finish"
+            }
+          ]
+        }
+      ],
+      "ending": [
+        "“In case it brings one back.”"
+      ],
+      "memory": [
+        "We took a lantern to Moonwater. For a moment there was a glint on the far bank. At home, Wisp made a place for a second lantern.",
+        {
+          "if": {
+            "scene": "wisp_moonwater",
+            "category": "position",
+            "is": "left"
+          },
+          "text": "We left a light beside the moonlit path for anyone coming home."
+        },
+        {
+          "if": {
+            "scene": "wisp_moonwater",
+            "category": "position",
+            "is": "centre"
+          },
+          "text": "We found a little golden window in the ripples."
+        },
+        {
+          "if": {
+            "scene": "wisp_moonwater",
+            "category": "position",
+            "is": "right"
+          },
+          "text": "Wisp wanted to take credit for the moon."
+        }
+      ],
+      "afterwards": [
+        "“I’ve dusted the sill. Around the important bits.”",
+        "“Hex brought another diagram. This one has us in it.”",
+        "“If you’re going down to Moonwater tonight, would you look this way? I’ll be at the window.”"
+      ],
+      "reward": {
+        "note": "wisp_second_ring"
+      }
     }
   ],
   "scenes": [
@@ -2732,6 +3055,151 @@
         }
       ],
       "status": "Morel's modular garden V2 (art/morel-modular-v2 @ 096307d, approved for development). Pinned: shelter alone decides what grows; the original garden is redrawn from it, so changing the rule needs a new edition."
+    },
+    {
+      "id": "wisp_moonwater",
+      "name": "Moonwater",
+      "canvas": [
+        1188,
+        1320
+      ],
+      "base": [
+        {
+          "art": "res://assets/tales/wisp_lanterns/moonwater.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        }
+      ],
+      "categories": [
+        {
+          "id": "position",
+          "name": "The lantern",
+          "default": "centre",
+          "options": [
+            {
+              "id": "left",
+              "name": "Left",
+              "word": "left",
+              "layers": [
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
+                  "at": [
+                    218,
+                    725
+                  ],
+                  "order": 10
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
+                  "at": [
+                    218,
+                    707
+                  ],
+                  "order": 20
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+                  "at": [
+                    206,
+                    546
+                  ],
+                  "order": 25
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
+                  "at": [
+                    246,
+                    579
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "centre",
+              "name": "Centre",
+              "word": "centre",
+              "layers": [
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
+                  "at": [
+                    503,
+                    725
+                  ],
+                  "order": 10
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
+                  "at": [
+                    503,
+                    707
+                  ],
+                  "order": 20
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+                  "at": [
+                    491,
+                    546
+                  ],
+                  "order": 25
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
+                  "at": [
+                    531,
+                    579
+                  ],
+                  "order": 30
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "name": "Right",
+              "word": "right",
+              "layers": [
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/reflection.png",
+                  "at": [
+                    788,
+                    725
+                  ],
+                  "order": 10
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/glow.png",
+                  "at": [
+                    788,
+                    707
+                  ],
+                  "order": 20
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/air_halo.png",
+                  "at": [
+                    776,
+                    546
+                  ],
+                  "order": 25
+                },
+                {
+                  "art": "res://assets/tales/wisp_lanterns/luminosity_e/lantern.png",
+                  "at": [
+                    816,
+                    579
+                  ],
+                  "order": 30
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "Moonwater V2 with Wisp's light E (Eren, December 20; registration from Codex's E manifest, art/technical-production-phase-v). The approved text asks for no line while previewing, so the places have no reaction."
     }
   ],
   "experiments": [

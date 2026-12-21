@@ -32,7 +32,7 @@ integrated story makes a new candidate; 56 stays until one is accepted.
 
 ## Content that is not finished (what a player would meet)
 
-- [ ] **Wisp's tale** (Astra's story first; art and scene ready). Then integration, suite, Codex's visual check, Eren's phone check.
+- [x] **Wisp's tale** built (December 21): all 27 tellings, interruption and older saves tested. Still: Codex's visual check, Eren's phone check.
 - [ ] **Nyx's tale** (story; Starfall prototype and touch contract ready).
 - [ ] **Cinder's tale** (story; nook and both quilt places ready).
 - [ ] **Selene's tale** (story; right-hand and empty routes need no new painting).
