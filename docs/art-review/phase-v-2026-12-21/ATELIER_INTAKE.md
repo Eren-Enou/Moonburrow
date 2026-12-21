@@ -1,0 +1,7 @@
+# Keeper painted catalogue intake
+
+Eren authorized Astra to produce six replacements: `celestial_drape`, `mosswild_collar`, `ears_elf`, `mouth_fangs`, `back_prism` and `back_moss`. The individual [briefs](../production-phase-iii/astra-briefs/) and [catalogue reconciliation](../production-2026-12-19/ASTRA_INTAKE.md#atelier) remain authoritative. Preserve the 1024 × 1280 source canvas, 512 × 640 logical placement, stable IDs, saved appearances, personalized hairstyles and preferred Larger face.
+
+`python tools/phase5/validate_atelier_delivery.py DIRECTORY REPORT.json` inventories and hashes the six delivered PNG groups, checks canvas size and RGBA, rejects empty paintings and missing transparent exterior for component art. A deliberately empty fixture correctly reported all six absent. This is an intake gate only; it cannot certify tint boundaries, straight-alpha encoding, occlusion, face alignment, source authorship, artistry or saved-appearance compatibility. Those require visual composites and Claude's isolated regression checks after the actual sources arrive.
+
+The existing [localized blush correction](../production-phase-iii/keeper/blush-corrected-existing.png) remains a candidate for the **complete** catalogue review, alongside [before](../production-phase-iii/keeper/blush-before.png). It is not an additional Astra request and must not be promoted alone. The current production catalogue remains active until all six sources and their material roles pass joint review.

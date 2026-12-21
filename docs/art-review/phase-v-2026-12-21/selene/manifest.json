@@ -1,0 +1,154 @@
+{
+  "status": "right portrait direction approved; surface recipe review; paired frame exploratory",
+  "canvas": [
+    1586,
+    992
+  ],
+  "approved_gallery": {
+    "path": ".tools\\central-art-repository\\approved\\selene\\SELENE-04_v1.png",
+    "sha256": "69dac90c9b243360ee9baa7daeabb0d18b6996c580e1a3ab0d121a9661cd881a"
+  },
+  "synthetic_keeper": {
+    "path": "docs\\art-review\\selene-gallery-review\\portraits\\natural.png",
+    "sha256": "8b06d0beb5a4f14dd07ff1ec32483fe3ce0e735c4b2030a660cf3743d5bdc690"
+  },
+  "selene_fp2": {
+    "path": "assets\\art-prepared\\familiar-phase-ii-v1\\SELENE-03-FP2.png",
+    "sha256": "72f1474b7cd6021a7b7bdb1773dbc25709b2bb84d34ffe3a5a22ce2ea36cf82d"
+  },
+  "right_mask": {
+    "path": "docs\\art-review\\selene-gallery-review\\components\\arch-914.png",
+    "sha256": "ed3655ee323de13b939d71a39c727030fe3da2f8f4d6d1696058bd93c1090a43",
+    "box": [
+      900,
+      133,
+      1365,
+      740
+    ]
+  },
+  "left_mask": {
+    "path": "docs\\art-review\\selene-gallery-review\\components\\arch-445.png",
+    "sha256": "c05fab7a7865a206d73ccaccdcf56f032c0fbc92592de60f60fb732dd875a669",
+    "box": [
+      319,
+      133,
+      784,
+      740
+    ]
+  },
+  "right_recipe": {
+    "fit": "aspect fill center",
+    "portrait_weight": 0.92,
+    "painted_wall_weight": 0.08,
+    "warm_left_top_rgb_max": [
+      6,
+      4,
+      0
+    ],
+    "cool_right_bottom_rgb_max": [
+      -2,
+      -2,
+      2
+    ],
+    "mask_softening_px": 1.2,
+    "source_appearance_ids_unchanged": true
+  },
+  "edge_detail_box": [
+    878,
+    112,
+    1395,
+    770
+  ],
+  "paired_study": {
+    "selene_pose_crop": [
+      55,
+      20,
+      456,
+      610
+    ],
+    "selene_pose_at": [
+      368,
+      166
+    ],
+    "selene_pose_size": [
+      367,
+      540
+    ],
+    "approval": "separate Eren review required"
+  },
+  "draw_order": [
+    "approved gallery",
+    "immutable saved Keeper snapshot in right mask",
+    "optional Selene FP2 study in left mask",
+    "approved painted frame rim"
+  ],
+  "proofs": [
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-neutral-native.png",
+      "sha256": "41abbec2a22b69c904f8ad3b9decae0079ac6264905e9a8491dbd854524c4cf4",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-neutral-480.png",
+      "sha256": "2f2e09a1205872422583252f53d69def65f10cbc1febcb4a8c05a4d3fdc1d35b",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-surface-native.png",
+      "sha256": "9ca62124420d3d9509b3d6dc3002571f2059447249032130b424b523ef30478b",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-surface-480.png",
+      "sha256": "a4dc09bda30f0423fde459b7e76a9c8573126352d1a5ccb5a4d46f8d98699942",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/paired-surface-native.png",
+      "sha256": "9740b2d12e8dfbfaf75f09798aab70e794abf3ccd31084022baba24e23b14334",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/paired-surface-480.png",
+      "sha256": "4db2e18e6f9888d6df62667d6ac21a49b8fc1c5f4aa9a22cd9890c4d172f2aef",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-neutral-edge-2x.png",
+      "sha256": "e4d27c10833f0ee9d6acc0c31b4889740ecfb7034ffe2a3bd85c34daf6c8702e",
+      "size": [
+        1034,
+        1316
+      ]
+    },
+    {
+      "path": "docs/art-review/phase-v-2026-12-21/selene/right-surface-edge-2x.png",
+      "sha256": "411922e295aa7b917f3148c5754bf3d33cefbd1f1b0c94f04b15596b9decb007",
+      "size": [
+        1034,
+        1316
+      ]
+    }
+  ],
+  "outside_frame_pixels_exact": true,
+  "runtime_allowlist": [],
+  "saved_snapshot_pixels_not_modified_on_disk": true
+}

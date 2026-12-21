@@ -1,0 +1,236 @@
+{
+  "status": "exploratory Cup trail; Eren review required; current rigid lines rejected",
+  "base": {
+    "path": ".tools\\central-art-repository\\approved\\nyx\\NYX-02_v1.png",
+    "sha256": "8c8d40eadb9830efafff251e745497c12a73dc403e1553ec24834d61e09c732d",
+    "size": [
+      1586,
+      992
+    ]
+  },
+  "previous_cup": {
+    "path": "docs\\art-review\\production-phase-iii\\nyx\\cup-default.png",
+    "sha256": "11a24da5a5315ff6e947f8e2e2f6f1ed8d5a789725b982073235b5c0f1895af1"
+  },
+  "nodes": [
+    [
+      514,
+      238
+    ],
+    [
+      630,
+      260
+    ],
+    [
+      782,
+      231
+    ],
+    [
+      761,
+      368
+    ],
+    [
+      659,
+      419
+    ],
+    [
+      558,
+      368
+    ],
+    [
+      867,
+      263
+    ],
+    [
+      874,
+      325
+    ],
+    [
+      811,
+      363
+    ]
+  ],
+  "source_study_nodes": [
+    [
+      570,
+      265
+    ],
+    [
+      650,
+      280
+    ],
+    [
+      755,
+      260
+    ],
+    [
+      740,
+      355
+    ],
+    [
+      670,
+      390
+    ],
+    [
+      600,
+      355
+    ],
+    [
+      813,
+      282
+    ],
+    [
+      818,
+      325
+    ],
+    [
+      775,
+      351
+    ]
+  ],
+  "scale_from_source_study": 1.45,
+  "segments": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "technical_layers": [
+    {
+      "path": "cup-trail-layer.png",
+      "sha256": "a366d3c4bd666b83567511f2c8cd3d0e0faf3d6ad7a1cde83cf9a19d22ae122b",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "cup-lit-stars-layer.png",
+      "sha256": "c0ebf8877fa792128da96a05239c6e4bbf989082664dc19f46449bfcf4230ff4",
+      "size": [
+        1586,
+        992
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "path": "cup-unselected-native.png",
+      "sha256": "b671cdbe01e4199cb3bfbf2eca200d1d5577ba78f527e0107052f78092281b96",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "cup-unselected-640.png",
+      "sha256": "a970b7a8e113243bbb433fee11f2d404c3c21a2ecf156c4a04a9838fca76d0ee",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "path": "cup-unselected-480.png",
+      "sha256": "e89dec9a63f192510226a2c7c2ad136d13e2fde4c3f8ed37aa0e96f450294269",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "path": "cup-awakening-native.png",
+      "sha256": "67bc36515195a80fd2b79dde79600c4c0095944121f0d928b4aaf09c33f474a1",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "cup-awakening-640.png",
+      "sha256": "3d637d0d451c2d7ab91ddd3c63d718b5f0ddff510cfa3c4871da2c9aaa202f2e",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "path": "cup-awakening-480.png",
+      "sha256": "70e6b4f83aa53de8b175ca759bbb7097ce777bcf9c997c76b6e2ce8dc9514c12",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "path": "cup-complete-native.png",
+      "sha256": "ee42577414b6bc8c36443ad5159ad4dddf12489d84b6a04def05b5ee2e4ad9f0",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "path": "cup-complete-640.png",
+      "sha256": "b1f63c5d0802773715a02e804256a6b1a977b422501f76a4bbe61ebac7e5dd93",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "path": "cup-complete-480.png",
+      "sha256": "dc096ef2db9edd68c4d6d22a444213bafa093c9d3d5e3528d2dc896f862709ff",
+      "size": [
+        480,
+        300
+      ]
+    }
+  ],
+  "recipe": {
+    "core_width_px": 2,
+    "core_alpha": 122,
+    "air_blur_px": 3,
+    "air_alpha_fraction": 0.27,
+    "palette": "ivory/champagne gold",
+    "progressive_segments": true
+  },
+  "runtime_allowlist": [],
+  "interaction_note": "Nine visual stars are an art study; keep separately accessible touch targets or larger invisible hit regions. Do not adopt earlier five-point placeholder coordinates as the Cup silhouette."
+}
