@@ -350,9 +350,18 @@ func framed_keeper(layer: Dictionary, canvas: Vector2) -> Control:
 	look.set_shader_parameter("cool", Vector3(cool[0], cool[1], cool[2]))
 	look.set_shader_parameter("soften", float(surface.get("soften", 0.0)))
 	shown.material = look
-	# Drawn at the size it is shown, however the page is laid out.
-	shown.resized.connect(func() -> void:
-		drawn.size = Vector2i(maxi(1, ceili(shown.size.x)), maxi(1, ceili(shown.size.y))))
+	# Laid out at the size it is shown, however the page is laid out, but
+	# drawn at twice the screen's own pixels and smoothed down to them: the
+	# Keeper's large layers shrunk straight into a small frame step their edges
+	# against the painted stone (Codex, MSG-0125). The saved Keeper, mask and
+	# recipe are unchanged.
+	drawn.size_2d_override_stretch = true
+	shown.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var fit := func() -> void:
+		var pixels: Vector2 = shown.size * shown.get_global_transform_with_canvas().get_scale().abs() * 2.0
+		drawn.size_2d_override = Vector2i(maxi(1, ceili(shown.size.x)), maxi(1, ceili(shown.size.y)))
+		drawn.size = Vector2i(clampi(ceili(pixels.x), 1, 2048), clampi(ceili(pixels.y), 1, 2048))
+	shown.item_rect_changed.connect(fit)
 	opening.add_child(shown)
 	return opening
 
