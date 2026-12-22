@@ -12,14 +12,17 @@ as it arrives and validated by Codex. Eren does the phone and audio acceptance.
 kept with its checksum in Studio handoffs/claude/playtest56-fallback. Each
 integrated story makes a new candidate; 56 stays until one is accepted.
 
-**Candidate on the phone:** Playtest 57 (game code d679701, Wisp's tale; installed
-over 56 on the Moto G December 22, main save byte-equal, same certificate
-8385…140a; APK SHA-256 0f1df07e…d6e3). Eren's checks: Wisp's whole tale; all
-three lantern places; lantern, reflection and pose agree; sound; first and
-repeat play; Back; saves kept after closing the app; the other tales unchanged.
+**Candidate on the phone:** Playtest 59 (game code 0d7beef, all eight tales;
+installed over 57 on the Moto G December 22 as an update in the playtest app,
+main save byte-equal, QA app unchanged, same certificate 8385…140a; APK SHA-256
+3565db97…ec84f). It opens; the established sanctuary's Journal shows Wisp's,
+Cinder's and Selene's offers and Nyx's card "Find all five island story pages."
+on the phone. Playtest 58 (5a64b49) was built and never installed. 57 (d679701)
+and 56 (ce32856) stay recoverable from their checksummed builds.
 
 ## Engineering evidence in hand
 
+- [x] Full suite on 0d7beef (Playtest 59): `run_checks.ps1` passed and recorded. Codex accepted Nyx and Cinder from desktop captures and Selene's routes (MSG-0126); Selene's raster fix and edge cases are with Codex (MSG-0128).
 - [x] Full suite on d679701 (Playtest 57): `run_checks.ps1` passed and recorded; progression audit 1,573,465 checks, 0 failures.
 - [x] Full suite on ce32856: `run_checks.ps1` all 73 steps pass; preflight source 9500, stage 8142, APK 2437 checks, 0 problems.
 - [x] Progression and saves (December 21): `tests/progression_audit.gd`, 24 random players from a fresh save and 15 from three real older saves (0.1.12, native v1, Atelier v2) all reach everything; the save stays valid after every step; nothing given is taken away or given twice; the finished life now loads back **exactly** and re-saves unchanged (1,566,770 checks, 0 failures).
