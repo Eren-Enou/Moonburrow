@@ -32,7 +32,8 @@ func ready_count() -> int:
 # The journal section: tales begun, ready to begin or finished.
 func section() -> void:
 	var shown := domain.shown().filter(func(item: Dictionary) -> bool: return not domain.done(item.id))
-	if shown.is_empty() and domain.waiting_count() == 0: return
+	var locked := domain.locked_shown()
+	if shown.is_empty() and locked.is_empty() and domain.waiting_count() == 0: return
 	var title := MoonUI.label("Familiar Tales", 26, MoonUI.GOLD)
 	title.name = "FamiliarTales"
 	app.content.add_child(title)
@@ -40,11 +41,28 @@ func section() -> void:
 	shown.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a.id) < rank(b.id))
 	for item in shown:
 		if not domain.done(item.id): card(item)
+	for item in locked: locked_card(item)
 	var waiting := domain.waiting_count()
 	if waiting > 0:
 		var later := MoonUI.label("%d more %s begin as friends arrive." % [waiting, "tale" if waiting == 1 else "tales"], 18, Color("bfb0cc"))
 		later.name = "TalesWaiting"
 		app.content.add_child(later)
+
+# A friend's tale that waits on more than their being here: what it needs.
+func locked_card(item: Dictionary) -> void:
+	var box := MoonUI.card(app.content)
+	box.get_parent().name = "TaleLocked_" + item.id
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	row.add_child(MoonUI.image(familiar(item).portrait, Vector2(78, 84)))
+	var text := VBoxContainer.new()
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	text.add_child(MoonUI.label(item.name, 24, MoonUI.GOLD))
+	var need := MoonUI.label(domain.format_line(item.id, str(item.locked)), 18, Color("bfb0cc"))
+	need.name = "TaleLockedNeed_" + item.id
+	text.add_child(need)
 
 func rank(id: String) -> int:
 	match domain.status(id):

@@ -88,6 +88,14 @@ func unlock() -> void:
 	check(MoonTales.new(fresh(5), catalog).available(ID), "Offered with Nyx home and all five story pages")
 	check(not MoonTales.new(fresh(4), catalog).available(ID), "Not with four story pages")
 	check(not MoonTales.new(fresh(5, false), catalog).available(ID), "Not with Nyx away")
+	# The Journal says what is still needed once Nyx is home (contract 1),
+	# and keeps the tale counted, unnamed, while Nyx is away.
+	for pages in 5:
+		var waiting := MoonTales.new(fresh(pages), catalog)
+		check(waiting.locked(ID) and waiting.locked_shown().map(func(item: Dictionary) -> String: return item.id) == [ID], "Nyx home with %d pages: the Journal shows what the tale waits for" % pages)
+		check(waiting.waiting_count() == MoonTales.new(fresh(pages, false), catalog).waiting_count() - 1, "Shown as waiting on pages, not counted among tales for friends to come (%d pages)" % pages)
+	check(not MoonTales.new(fresh(4, false), catalog).locked(ID) and MoonTales.new(fresh(4, false), catalog).locked_shown().is_empty(), "Nyx away: not named in the Journal")
+	check(not MoonTales.new(fresh(5), catalog).locked(ID), "Five pages: offered, no longer waiting")
 	var none_told := MoonTales.new(fresh(5), catalog)
 	check(none_told.record().done.is_empty() and none_told.available(ID), "No other tale needs telling first")
 
@@ -236,6 +244,7 @@ func older_saves() -> void:
 func approved_words() -> void:
 	var item := MoonTales.new(fresh(), catalog).tale(ID)
 	check(item.name == "When the Stars Remember" and item.offer == "Nyx wants to find out how far the sound of the kettle carries.", "Title and offer")
+	check(item.locked == "Find all five island story pages.", "The Journal's words while pages are missing")
 	check(item.accept == "Walk with Nyx" and item.decline == "Not now", "Invitation buttons")
 	check(JSON.stringify(item.requires) == JSON.stringify([{"kind": "familiar", "id": "nyx"}, {"kind": "story", "count": 5.0}]), "Needs Nyx and the five story pages, nothing else")
 	check(item.stages.map(func(stage: Dictionary) -> String: return stage.id) == STAGES, "Four parts, in order")

@@ -56,6 +56,7 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 | `requires` | yes | Conditions that must all hold to offer it. Must include `{"kind": "familiar", "id": <its familiar>}`. Prefer nothing else |
 | `opening` | yes | Lines shown when the player hears the familiar out |
 | `accept` | yes | The button that begins the tale ("Help Button") |
+| `locked` | no | The Journal's line for a tale whose friend is home but whose other `requires` are not yet met ("Find all five island story pages."): shown on a card with the tale's name. Without it, such a tale is only counted among those still to come. Needs a requirement besides the familiar |
 | `decline` | no | The offer's other button, which sets it aside and changes nothing ("Perhaps later."); otherwise "Not now" |
 | `stages` | yes | The parts, in order (Stage types) |
 | `ending` | yes | Lines shown when it finishes. At least one line must have no condition |

@@ -130,8 +130,17 @@ func status(id: String) -> String:
 func shown() -> Array:
 	return data.tales.filter(func(item: Dictionary) -> bool: return status(item.id) != "waiting").map(func(item: Dictionary) -> Dictionary: return tale(item.id))
 
+# Not yet offered, though its friend lives here: a tale with a `locked` line
+# says in the Journal what it still waits for. Without one it stays counted.
+func locked(id: String) -> bool:
+	var item := tale(id)
+	return status(id) == "waiting" and item.has("locked") and str(item.familiar) in state.value.familiars
+
+func locked_shown() -> Array:
+	return data.tales.filter(func(item: Dictionary) -> bool: return locked(item.id)).map(func(item: Dictionary) -> Dictionary: return tale(item.id))
+
 func waiting_count() -> int:
-	return data.tales.size() - shown().size()
+	return data.tales.size() - shown().size() - locked_shown().size()
 
 func stage(id: String) -> Dictionary:
 	var item := tale(id)
@@ -1256,7 +1265,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		ids.append(id)
 		for key in ["name", "offer", "accept"]:
 			if str(item.get(key, "")).is_empty(): errors.append("Tale %s has no %s" % [id, key])
-		errors.append_array(check_plain(item, "Tale " + id, ["name", "offer", "accept", "decline"]))
+		errors.append_array(check_plain(item, "Tale " + id, ["name", "offer", "accept", "decline", "locked"]))
+		if item.has("locked") and (not item.locked is String or item.locked.strip_edges().is_empty() or item.get("requires", []).size() < 2): errors.append("Tale %s: locked is the Journal line for a tale whose friend is home but which waits on something more" % id)
 		if item.has("decline") and (not item.decline is String or item.decline.strip_edges().is_empty()): errors.append("Tale %s: decline is the words for setting the offer aside" % id)
 		for key in ["opening", "ending"]:
 			if not item.get(key) is Array or item[key].is_empty(): errors.append("Tale %s needs at least one %s line" % [id, key])
