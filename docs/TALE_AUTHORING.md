@@ -66,6 +66,7 @@ Agents put the command behind `python tools/agent_session.py run --agent NAME --
 | `editions` | no | Earlier tellings of a tale that has been rewritten (below) |
 | `practice` | no | `{"scene", "button", "prompt"}`, or `"experiment"` in place of `"scene"`: once the tale is finished, its card offers this scene to play with freely (below). The scene must not be one the tale keeps |
 | `ending_keeper` | no | A `keeper` stage id: the Keeper chosen there is shown, framed, with the ending and in the memory |
+| `ending_pose` | no | A picture of the familiar shown on the ending page, as the ending finds them (Cinder asleep); otherwise the everyday portrait |
 | `memory` | no | Lines shown first when the player chooses **Remember it** |
 | `afterwards` | no | Lines the familiar (or a friend, with `by`) says now and then after the tale |
 | `reward` | yes | What is kept (Rewards) |

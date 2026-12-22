@@ -1293,6 +1293,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				errors.append_array(check_plain(redesign_def, "Tale %s redesign" % id, REDESIGN_WORDS.keys()))
 		if item.has("ending_discovery") and not str(item.ending_discovery) in experiments_of(item): errors.append("Tale %s: ending_discovery must name an experiment one of its parts holds" % id)
 		if item.has("ending_cue") and not MoonAudio.known(str(item.ending_cue)): errors.append("Tale %s: unknown ending_cue" % id)
+		# The familiar as the ending finds them (Cinder asleep), on the ending page.
+		if item.has("ending_pose") and (not item.ending_pose is String or not ResourceLoader.exists(item.ending_pose)): errors.append("Tale %s: ending_pose is a picture of the familiar that exists" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
 			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
 		var all_choices := choice_ids(item)

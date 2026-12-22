@@ -2081,6 +2081,7 @@
         "One hind foot slips out onto the bare floor.",
         "This time Cinder leaves it there."
       ],
+      "ending_pose": "res://assets/familiars/poses/cinder_sleeping.png",
       "ending_scene": "cinder_resting_nook",
       "memory": [
         "Cinder kept a paw on the mended corner. There was room under the other end.",

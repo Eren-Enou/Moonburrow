@@ -1170,7 +1170,7 @@ func show_result(id: String, result: Dictionary) -> void:
 		onward = back_to_journal if not finished else func() -> void:
 			app.close_overlay()
 			app.journal_view.open_at(id)
-	var box := scene(item, ("Not now" if talking else "Carry on") if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206)
+	var box := scene(item, ("Not now" if talking else "Carry on") if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206, str(item.get("ending_pose", "")) if finished else "")
 	lines(box, result.lines)
 	if finished:
 		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
