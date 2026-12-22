@@ -1,0 +1,36 @@
+{
+  "backdrops": [
+    {
+      "source": "art-source/atelier-phase-vi/intake/back_prism3.png",
+      "source_sha256": "3c0dac99382fedadf3f26541e578444ccb8243de78a63c46e2c238b9a2f2e884",
+      "source_size": [
+        1122,
+        1402
+      ],
+      "output": "assets/art-prepared/atelier-phase-vi-review/background/back_prism_v3.png",
+      "output_sha256": "4aa29e277f33f7c7c012f81abe0f437056e346117b212023f974e30f491526b4",
+      "output_size": [
+        1024,
+        1280
+      ],
+      "method": "Pillow LANCZOS full-canvas resize; no content reconstruction",
+      "status": "technical review only; outside runtime allowlist"
+    },
+    {
+      "source": "art-source/atelier-phase-vi/intake/back_moss.png",
+      "source_sha256": "ecc9e0b5000818b5ddc858bc9fdbb61f3aad9eb319860ebf69d678ed2c92d17c",
+      "source_size": [
+        1122,
+        1402
+      ],
+      "output": "assets/art-prepared/atelier-phase-vi-review/background/back_moss.png",
+      "output_sha256": "885227a191af5b85085142705e07509ccdc35859c5ea61a3b7fd7bd377ad25ee",
+      "output_size": [
+        1024,
+        1280
+      ],
+      "method": "Pillow LANCZOS full-canvas resize; no content reconstruction",
+      "status": "technical review only; outside runtime allowlist"
+    }
+  ]
+}

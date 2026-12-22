@@ -1,0 +1,40 @@
+{
+  "approved_template": "docs/art-review/production-2026-12-19/atelier/paint_clothing.png",
+  "approved_template_sha256": "870067a887df18eaaaa7debc0553724ed25b25652b92982f2d96dd154740a6c3",
+  "method": "resize flattened source, compare with template, fill interior and lower hem",
+  "status": "review only; missing artist material separation and edge cleanup",
+  "components": [
+    {
+      "source": "art-source/atelier-phase-vi/intake/celestial_drape.png",
+      "source_sha256": "7a412918866b074f36ee1b7d12e895f17d6e7712807b1e0dfea1bbad27ba1bca",
+      "registered_size": [
+        1024,
+        1280
+      ],
+      "coverage_pixels": 248224,
+      "outputs": {
+        "coverage-study": "7bfbfb0cee91235537559ad8cf800fdb18ae7acc7a923819c43a783e34234636",
+        "transparent-study": "13d25b3640c0fc6e5179c1c9d23002852359205551b608cd8685c752df01856e",
+        "on-approved-template": "a5c46a37f57ac967b8477c48c941f47ab265173a3f2a0718f12fb5de1cd4707b",
+        "mobile-256": "0c5110a32f067bdca35faf123cbcd8dd6e80161cb8e256b8d9f97c1a3bc1f11b"
+      },
+      "status": "exploratory review; NOT a dye-safe component or runtime asset"
+    },
+    {
+      "source": "art-source/atelier-phase-vi/intake/mosswild_collar.png",
+      "source_sha256": "2e2a25eb027444dd200de5ed140efe1f24cd811a6c28cfbe876ad82772521119",
+      "registered_size": [
+        1024,
+        1280
+      ],
+      "coverage_pixels": 211084,
+      "outputs": {
+        "coverage-study": "8298905355c9cc807874875702b6397bdaff10e37741c8553d76e15d7d6a4d54",
+        "transparent-study": "989e864972034e035fe0766b629692c70e14af4cb090e4489d75fb74d488988c",
+        "on-approved-template": "62df87bd9654c557a606570bd5377c7e1f29b8c420706c8003f687d204e11d00",
+        "mobile-256": "b36a2739354e8cb7d10df9056f03b6973857f573f0378bc006e0bbf9e4c9eda5"
+      },
+      "status": "exploratory review; NOT a dye-safe component or runtime asset"
+    }
+  ]
+}
