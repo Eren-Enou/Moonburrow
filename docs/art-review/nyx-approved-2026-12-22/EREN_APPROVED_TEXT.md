@@ -1,5 +1,7 @@
 # When the Stars Remember
 
+**Newer delivery:** The Eren-approved `Moonburrow-Studio/zips/Moonburrow-Studio-Approved.zip` contains an 11,065-byte `Moonburrow-Nyx.md` revision with implementation detail and first-touch commitment. Its SHA-256 is `007ee70ff230835507f27499778fdf714e0165645ee262918b617d074788919e`. Use that ZIP entry for final wording and timing. This file preserves Eren's earlier conversation text and approval history. [Intake reconciliation](../release-readiness-2026-12-22/CREATIVE_INTAKE_2026-12-22.md).
+
 **Eren-approved narrative, December 22, 2026.** The text below preserves the story supplied by Eren in this conversation. Eren subsequently said “i aprove the nyx narrative.” The separate established interaction contract appears after the story. This is narrative approval for development; live application, Android and release acceptance are separate.
 
 > Quoted lines are Nyx’s. Bold text is a player action or a Keeper reply. Italics are staging notes. Each player sees one constellation route.
