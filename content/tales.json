@@ -2149,6 +2149,303 @@
       "reward": {
         "note": "cinder_kept_quilt"
       }
+    },
+    {
+      "id": "nyx_stars",
+      "name": "When the Stars Remember",
+      "familiar": "nyx",
+      "status": "Nyx's When the Stars Remember, approved by Eren on December 22, 2026 with Ears V2 and Lantern V2 (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/NYX_WHEN_THE_STARS_REMEMBER.md). NYX-00-H5 for speech (the handoff's H4 is a typo, MSG-0113). The Grimoire's title Out of Earshot is not shown: notes have no titles. Final release acceptance is separate.",
+      "requires": [
+        {
+          "kind": "familiar",
+          "id": "nyx"
+        },
+        {
+          "kind": "story",
+          "count": 5
+        }
+      ],
+      "offer": "Nyx wants to find out how far the sound of the kettle carries.",
+      "opening": [
+        "The kettle has just begun to sing when you notice Nyx at your elbow.",
+        "“Would you come out to Starfall with me?”",
+        "“I want to see how far we get before we lose the kettle.”"
+      ],
+      "accept": "Walk with Nyx",
+      "decline": "Not now",
+      "stages": [
+        {
+          "id": "nyx_earshot",
+          "type": "conversation",
+          "title": "Out of earshot",
+          "hint": "Look up with Nyx at Starfall Clearing.",
+          "pose": "res://assets/familiars/poses/nyx_stars.png",
+          "beats": [
+            {
+              "lines": [
+                "By the time you reach Starfall Clearing, you can hear the grass brushing against your ankles.",
+                "Somewhere along the way, you lost the sound of the kettle.",
+                "You can’t remember quite where.",
+                "Nyx is looking up."
+              ]
+            },
+            {
+              "lines": [
+                "“I’ve been trying to remember which stars were here before you arrived.”",
+                "“I’m fairly certain there are more.”",
+                "One ear turns toward you."
+              ],
+              "id": "nyx_first_look",
+              "ask": "“Although I may simply be looking more often.”",
+              "options": [
+                {
+                  "id": "count",
+                  "text": "Have you counted them?",
+                  "reply": [
+                    "“Twice. On the second go I found a very small one.”",
+                    "“Then I lost my place.”"
+                  ],
+                  "remember": "Nyx lost count over one very small star."
+                },
+                {
+                  "id": "near",
+                  "text": "Which one is new?",
+                  "reply": [
+                    "“See that little one?”",
+                    "You follow the tilt of Nyx’s ear.",
+                    "“Well. I don’t remember it being quite so close to its neighbour.”"
+                  ],
+                  "remember": "We wondered if two stars had moved a little closer."
+                },
+                {
+                  "id": "quiet",
+                  "text": "Look up together.",
+                  "reply": [
+                    "You settle into the grass. For a while, neither of you says a word.",
+                    "“There,” Nyx murmurs. “That’s how I keep losing count.”"
+                  ],
+                  "remember": "We sat together until Nyx lost count."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nyx_starfall_trace",
+          "type": "stars",
+          "title": "One thing to keep",
+          "hint": "Choose a little thing about home.",
+          "waking_hint": "Wake the stars with Nyx.",
+          "pose": "res://assets/familiars/poses/nyx_stars.png",
+          "sky": "res://assets/tales/nyx_starfall/sky.json",
+          "prompt": [
+            "“I know exactly where the kettle sits.”",
+            "“But I couldn’t tell you the last time I heard it stop.”",
+            "Nyx draws a small shape in the air with one paw."
+          ],
+          "ask": "“If you could put one little thing about home up there, what would you keep?”",
+          "instruction": "Touch the stars or use the button.",
+          "wake": "Wake the stars",
+          "again": "Choose another",
+          "done": "Look together",
+          "options": [
+            {
+              "id": "cup",
+              "text": "The Cup",
+              "word": "cup",
+              "reply": "“The good one? With the little chip?”",
+              "wakes": [
+                "“That’s the rim.”",
+                "“A little deeper. It’s a generous cup.”",
+                "“Leave the handle turned out.”"
+              ],
+              "remember": "We set the good cup among the stars, its handle turned out. Back home, Nyx caught me turning it."
+            },
+            {
+              "id": "ears",
+              "text": "The Ears",
+              "word": "ears",
+              "reply": "“I know just the pair.”",
+              "wakes": [
+                "“There’s one.”",
+                "“The other one leans a little.”",
+                "“Yes. Just like that.”"
+              ],
+              "remember": "We put two uneven ears in the sky. I know how to say goodnight without making a sound."
+            },
+            {
+              "id": "lantern",
+              "text": "The Lantern",
+              "word": "lantern",
+              "reply": "“The one we leave by the door.”",
+              "wakes": [
+                "“There’s the little roof.”",
+                "“Room for the light.”",
+                "“And the loop to hang it by.”"
+              ],
+              "remember": "We hung a lantern above Starfall. On the way back we came home twice."
+            }
+          ]
+        },
+        {
+          "id": "nyx_ordinary_evening",
+          "type": "conversation",
+          "title": "Just an ordinary evening",
+          "hint": "Look at the finished constellation.",
+          "pose": "res://assets/familiars/poses/nyx_stars.png",
+          "beats": [
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "cup"
+              },
+              "sky": "nyx_starfall_trace",
+              "lines": [
+                "“I came down early once. There was the good cup waiting at my place.”",
+                "“Somebody had turned the handle round so I could pick it up.”",
+                "Nyx studies the small loop of light.",
+                "“I’ve been trying to catch somebody doing it ever since.”"
+              ]
+            },
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "ears"
+              },
+              "sky": "nyx_starfall_trace",
+              "lines": [
+                "“You know the sound a blanket makes when somebody’s trying to get comfortable?”",
+                "“Last night I heard it, and two ears came up over the edge.”",
+                "“I said goodnight.”",
+                "Nyx lowers one ear, then the other.",
+                "“They said it back.”"
+              ]
+            },
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "lantern"
+              },
+              "sky": "nyx_starfall_trace",
+              "lines": [
+                "“Coming home late, I can usually find the door in the dark.”",
+                "“Last time, the lantern was lit. I could see the latch from halfway up the path.”",
+                "Nyx glances down at the grass.",
+                "“I went back a little way so I could come home again.”"
+              ]
+            },
+            {
+              "sky": "nyx_starfall_trace",
+              "lines": [
+                "“There. Now I’ll know where to look.”",
+                "Nyx settles into the grass beside you.",
+                "“On evenings when nothing particularly interesting happens.”",
+                "The stars continue to shine."
+              ],
+              "id": "nyx_departure",
+              "ask": "“Those are the ones I forget to remember.”",
+              "options": [
+                {
+                  "id": "stay",
+                  "text": "Stay a little longer.",
+                  "reply": [
+                    "“All right.”",
+                    "A blade of grass tickles your hand. By the time you move it, the tip has left a fine line across your palm."
+                  ],
+                  "remember": "We stayed a little longer. I remember a fine line of grass across my palm."
+                },
+                {
+                  "id": "race",
+                  "text": "Race you to the door.",
+                  "reply": [
+                    "“You’ll have to stop to lift the latch.”",
+                    "Nyx is already on the way down."
+                  ],
+                  "remember": "I challenged Nyx to a race. Nyx got a head start."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nyx_home",
+          "type": "conversation",
+          "title": "Home",
+          "hint": "Go home together.",
+          "pose": "res://assets/familiars/poses/nyx_everyday.png",
+          "beats": [
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "cup"
+              },
+              "lines": [
+                "Inside, a cup touches its saucer with a small, clear sound.",
+                "You turn the handle toward Nyx.",
+                "A soft paw closes over it.",
+                "“Caught you.”"
+              ],
+              "next": "Finish"
+            },
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "ears"
+              },
+              "lines": [
+                "Inside, a blanket rustles.",
+                "“Goodnight,” you whisper.",
+                "Beside you, one of Nyx’s ears dips. Then the other."
+              ],
+              "next": "Finish"
+            },
+            {
+              "if": {
+                "choice": "nyx_starfall_trace",
+                "is": "lantern"
+              },
+              "lines": [
+                "The latch clicks under your hand. In the lantern light you see Nyx take a few steps back down the path.",
+                "You go along.",
+                "This time you come home together."
+              ],
+              "next": "Finish"
+            }
+          ]
+        }
+      ],
+      "ending": [
+        "You hear the kettle begin to sing again."
+      ],
+      "ending_sky": "nyx_starfall_trace",
+      "afterwards": [
+        "“I’ve given up counting. I kept wanting to go back to my favourites.”",
+        "“I heard the kettle stop this morning. I was quite pleased.”",
+        {
+          "if": {
+            "choice": "nyx_starfall_trace",
+            "is": "cup"
+          },
+          "text": "“I’ve turned yours round too.”"
+        },
+        {
+          "if": {
+            "choice": "nyx_starfall_trace",
+            "is": "ears"
+          },
+          "text": "“Watch. I can say goodnight with just one now.”"
+        },
+        {
+          "if": {
+            "choice": "nyx_starfall_trace",
+            "is": "lantern"
+          },
+          "text": "“We could take the long way home. Twice.”"
+        }
+      ],
+      "reward": {
+        "note": "nyx_star_trace"
+      }
     }
   ],
   "scenes": [

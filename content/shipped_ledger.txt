@@ -439,6 +439,7 @@ story morel_patch of morel
 story morel_tea of morel
 story nyx_charm of nyx
 story nyx_rug of nyx
+story nyx_star_trace of nyx
 story nyx_watch of nyx
 story selene_incense of selene
 story selene_mirror of selene
@@ -544,6 +545,20 @@ tale morel_garden remembers dream_v3_end_response: leave
 tale morel_garden remembers dream_v3_observe: show
 tale morel_garden remembers dream_v3_observe: up
 tale morel_garden with morel
+tale nyx_stars can be at nyx_earshot
+tale nyx_stars can be at nyx_home
+tale nyx_stars can be at nyx_ordinary_evening
+tale nyx_stars can be at nyx_starfall_trace
+tale nyx_stars gives note nyx_star_trace
+tale nyx_stars remembers nyx_departure: race
+tale nyx_stars remembers nyx_departure: stay
+tale nyx_stars remembers nyx_first_look: count
+tale nyx_stars remembers nyx_first_look: near
+tale nyx_stars remembers nyx_first_look: quiet
+tale nyx_stars remembers nyx_starfall_trace: cup
+tale nyx_stars remembers nyx_starfall_trace: ears
+tale nyx_stars remembers nyx_starfall_trace: lantern
+tale nyx_stars with nyx
 tale velvet_masquerade can be at costume
 tale velvet_masquerade can be at guest
 tale velvet_masquerade can be at inspiration

@@ -50,11 +50,11 @@ func tell(id: String, which: int) -> int:
 			moved = true
 		var field := app.overlay.find_child("DiscoveryNameField", true, false) as LineEdit
 		if field != null: field.text = "Another one, {friends}"
-		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "OpenNotebook", "RememberDiscovery", "ObserveStone", "DiscoveryNameDone", "TalePass_", "TaleAnswer_", "TaleOption_"]:
+		for prefix in ["TellingBegin_", "TellingPast_", "TellingOnward_", "TaleBeatNext_", "TaleListen_", "TaleArrangeDone_", "TellingGive_", "TaleCast_", "OpenNotebook", "RememberDiscovery", "ObserveStone", "DiscoveryNameDone", "TalePass_", "TaleSkyShape_", "TaleSkyWake_", "TaleSkyDone_", "TaleAnswer_", "TaleOption_"]:
 			var turn := which
 			# A wrong guess answers and asks again; then take another.
 			if prefix == "TaleOption_" and app.overlay.find_child("TaleReply", true, false) != null: turn = which + steps
-			if prefix == "TaleOption_": turn = turn % maxi(buttons(prefix).size(), 1)
+			if prefix in ["TaleOption_", "TaleSkyShape_"]: turn = turn % maxi(buttons(prefix).size(), 1)
 			if await press(prefix, turn):
 				moved = true
 				break
@@ -83,6 +83,7 @@ func run() -> void:
 	done["morel_garden"] = {"picks": {}, "scenes": {"morel_dream_habitat": {"foundation": {"option": "soil", "color": ""}, "shelter": {"option": "open", "color": ""}, "companion": {"option": "flowers", "color": ""}}}}
 	done["wisp_lanterns"] = {"picks": {"from_over_there": "two_lights", "did_you_see": "our_light"}, "scenes": {"wisp_moonwater": {"position": {"option": "right", "color": ""}}}}
 	done["cinder_keeping"] = {"picks": {"cinder_notice": "mend", "cinder_shared_truffle": "ember_truffle", "cinder_company": "fetch"}, "scenes": {"cinder_resting_nook": {"quilt": {"option": "shadow_end", "color": ""}}}}
+	done["nyx_stars"] = {"picks": {"nyx_first_look": "near", "nyx_starfall_trace": "ears", "nyx_departure": "stay"}}
 	check(app.store.save(app.state), "The finished tales are a sound save")
 	check(app.atelier.save_keeper("", "Birch", "", looks[1].appearance).ok and app.atelier.delete_keeper(keeper).ok, "One guest has since left")
 	app.show_page("Home")

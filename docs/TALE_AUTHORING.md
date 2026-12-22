@@ -134,6 +134,7 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 |---|---|---|
 | `conversation` | `beats` | Beats are shown one at a time. A beat is `{"lines": [...]}` (with "Carry on", or its own `next` words: "Let's make something."), or a **question**: `{"id", "ask", "options"}`, which may have `lines` before it. Each option has `id`, `text` (the button), `reply` (a line or a list), optional `word` (for `{choice:}`) and `remember` (shown in the memory). **Every answer moves on.** Answers are saved as they are given; leaving mid-way resumes after the last answer. A beat may have `picture`, or `scene` (an arrangement this tale makes, as it stands: the mask in the mirror) |
 | `experiment` | `experiment`, `prompt` | The workbench (below). Goes on when something has been chosen to remember |
+| `stars` | `sky`, `prompt`, `ask`, `options`, `instruction`, `wake`, `again`, `done` | A sky (below): one of several shapes, then its groups of stars woken in order. The `done` words move on once every group is awake |
 | `arrange` | `scene`, `prompt` | The player arranges a scene with the familiar (below). "That's it" (or the stage's `done` words) moves on; untouched categories keep their defaults. The prompt is said on arriving, not again after each choice. `lines` may test the arrangement |
 | `choose` | `prompt`, `options` | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
@@ -190,6 +191,10 @@ A scene whose `canvas` is taller than wide, or that has `growth`, is drawn the w
 A part that ends with no `lines` goes straight on to the next when that is also with the familiar. Give a part `lines` when there should be a pause.
 
 Examples: Morel's tale in `content/tales.json`, and Wisp's scene, with stand-in words, in `tests/fixtures/wisp_moonwater_technical.json`. Tests: `tests/garden_test.gd`.
+
+### Stars: a shape woken in a sky
+
+A stage of type `stars` (Nyx's) shows a painting from `sky`, a JSON file beside its pictures: `canvas`, `background`, a `reach` in painting pixels (84 if left out), and `routes`, one for each option id, each with `trails` and `stars` (one `[art, [x, y]]` per group count, 1 to 3) and `groups` (`nodes` and the `segments` between them). The player chooses a shape (its `reply` is said; `Choose another` clears it until a first group wakes), then wakes each group, in order, by touching near its stars or between them, or with the `wake` button. Each option's `wakes` are said one per group. Leaving resumes at the same group; a second tap never wakes two. The stage's `waking_hint` replaces its `hint` once a shape is chosen. A later beat may show the finished sky with `"sky": "<stage id>"`, and the tale's `ending_sky` shows it in the memory. Tests: `tests/nyx_tale_test.gd`.
 
 ### Experiments: two things, and a way to ask
 
@@ -376,6 +381,7 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 | An Occasion of Our Own (Velvet) | Velvet | 4 | A conversation with one question; make a mask (3 shapes × 6 fabrics × 4 ornaments, Velvet remarking now and then); the mirror (3); the masquerade (3) | **Narrative production candidate** (Dec 13), built as written. Placeholder art; labels and memory lines need review. *The Forgotten Masquerade* is kept as its earlier edition |
 
 | Where the Lanterns Go (Wisp) | Wisp | 6 | A conversation with one question; set the lantern on Moonwater (left, centre or right, previewed freely); the chosen passage; the far bank (3); home to the windowsill. 27 tellings | **Approved by Eren** (Dec 21; Astra's text in docs/tales/WISP_WHERE_THE_LANTERNS_GO.md). Luminosity E art. Two part titles and one button are Claude's |
+| When the Stars Remember (Nyx) | Nyx | 4 | A conversation with one question; a shape (cup, ears or lantern) woken in Starfall's sky, group by group; the shape's own evening and a last question; home. Needs Nyx and all five story pages | **Narrative approved** (Dec 22) |
 | Something Worth Keeping (Cinder) | Cinder | 4 | A conversation with one question; the quilt at the hearth or in the shade (previewed freely); an Ember Truffle shared, or just sitting (optional give); a last question and Cinder asleep. 36 tellings | **Approved by Eren** (Dec 22; docs/tales/CINDER_SOMETHING_WORTH_KEEPING.md). Approved nook and quilt art; Sleeping Loaf pose (CINDER-01 FP1) |
 
-Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story; Wisp a story (*A second ring*); Cinder a story (*Something Worth Keeping*). **Human playtime is not measured.**
+Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story; Wisp a story (*A second ring*); Cinder a story (*Something Worth Keeping*); Nyx a story (*Out of Earshot*; notes show no titles). **Human playtime is not measured.**

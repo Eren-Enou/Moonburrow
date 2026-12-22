@@ -91,7 +91,17 @@ func run() -> void:
 	for item in tales.data.tales:
 		for kind in item.reward: rewards[kind] = int(rewards.get(kind, 0)) + 1
 	print("  Tales: fresh save offers %d (waiting %d); established offers %d at once %s, first part already done for %s; rewards by kind %s" % [fresh_tales.shown().filter(func(item: Dictionary) -> bool: return fresh_tales.status(item.id) == "available").size(), fresh_tales.waiting_count(), offered.size(), str(offered), str(first_ready), str(rewards)])
-	check(offered.size() == tales.data.tales.size(), "An established player is offered every tale")
+	# Every tale but those that ask for the island's story pages, which no
+	# amount of time at home finds (Nyx's, approved December 22).
+	var by_pages: Array = tales.data.tales.filter(func(item: Dictionary) -> bool: return item.requires.any(func(need: Dictionary) -> bool: return need.kind == "story")).map(func(item: Dictionary) -> String: return item.id)
+	check(by_pages == ["nyx_stars"], "Only Nyx's tale waits for the story pages: %s" % [by_pages])
+	check(offered.size() == tales.data.tales.size() - by_pages.size() and by_pages.all(func(id: String) -> bool: return id not in offered), "An established player is offered every tale that needs only friends at home")
+	var explored := MoonState.new()
+	explored.value = established.value.duplicate(true)
+	for page in ["meadow_story", "ruins_story", "moss_story", "water_story", "star_story"]: explored.value.wander.found.append(page)
+	var x := world(explored)
+	var then := MoonTales.new(explored, x.catalog, x.journal)
+	check(by_pages.all(func(id: String) -> bool: return then.status(id) == "available"), "With all five story pages found, those tales are offered too")
 	check(fresh_tales.waiting_count() == tales.data.tales.size(), "A fresh player meets tales only as friends arrive")
 	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute("user://route-probe.json" + suffix)
 	print("ROUTE PROBE: %d checks; %d failures" % [checks, failures])

@@ -138,6 +138,9 @@ func stage_body(box: VBoxContainer, item: Dictionary, current: Dictionary) -> vo
 				pass_button(box, item, current)
 		"name":
 			add_button(box, str(current.title), open.bind(item.id), "TaleName_" + item.id)
+		"stars":
+			add_button(box, "Talk to %s" % familiar(item).name, open.bind(item.id), "TaleTalk_" + item.id)
+			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
 		"experiment":
 			add_button(box, "Join %s at the workbench" % familiar(item).name, open.bind(item.id), "TaleExperiment_" + item.id)
 			if current.has("hint"): box.add_child(MoonUI.label(domain.hint(item.id, current), 17, Color("bfb0cc")))
@@ -195,6 +198,7 @@ func open(id: String) -> void:
 				"keeper": cast(id)
 				"name": name_it(id)
 				"experiment": experiment(id)
+				"stars": sky(id)
 				_: app.show_page("Journal")
 
 func scene(item: Dictionary, footer: String, footer_action: Callable = Callable(), portrait_height: float = 206, beat_pose: String = "") -> VBoxContainer:
@@ -334,11 +338,180 @@ func grown_picture(id: String, scene_id: String, phase: String) -> Control:
 		turning.tween_callback(before.queue_free), CONNECT_ONE_SHOT)
 	return now
 
+# --- A sky that wakes (Nyx) ------------------------------------------------
+
+# A sky as it stands: the painting, the awake groups' trails, one layer of
+# stars, each registered in the painting's own pixels and scaled with it.
+# `touch` (given while stars are waiting) hears a tap, in
+# the painting's pixels. The newest group fades in unless motion is reduced.
+func sky_picture(entry: Dictionary, shape: String, awake: int, height: float, touch: Callable = Callable(), arriving_group: bool = false) -> Control:
+	var sky := MoonTales.sky_def(str(entry.sky))
+	var canvas := Vector2(sky.canvas[0], sky.canvas[1])
+	var frame := Control.new()
+	frame.name = "TaleSky"
+	frame.custom_minimum_size = Vector2(0, height)
+	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fit := AspectRatioContainer.new()
+	fit.ratio = canvas.x / canvas.y
+	fit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(fit)
+	var holder := Control.new()
+	holder.name = "SkyCanvas"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fit.add_child(holder)
+	var layers := MoonTales.sky_layers(entry, shape, awake)
+	var before := MoonTales.sky_layers(entry, shape, awake - 1) if arriving_group and awake > 0 and not calm() else []
+	for index in layers.size():
+		var layer: Dictionary = layers[index]
+		var image := sky_layer(layer, canvas)
+		if image == null: continue
+		holder.add_child(image)
+		# The new trail and stars arrive; the stars before them give way.
+		if not before.is_empty() and (index == layers.size() - 1 or index == awake):
+			image.modulate.a = 0.0
+			image.ready.connect(func() -> void: image.create_tween().tween_property(image, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE), CONNECT_ONE_SHOT)
+	if not before.is_empty():
+		var old := sky_layer(before.back(), canvas)
+		if old != null:
+			old.name = "SkyStarsBefore"
+			holder.add_child(old)
+			old.ready.connect(func() -> void:
+				var going := old.create_tween()
+				going.tween_property(old, "modulate:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
+				going.tween_callback(old.queue_free), CONNECT_ONE_SHOT)
+	if touch.is_valid():
+		var hearing := Control.new()
+		hearing.name = "SkyTouch"
+		hearing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		hearing.mouse_filter = Control.MOUSE_FILTER_STOP
+		holder.add_child(hearing)
+		hearing.gui_input.connect(func(event: InputEvent) -> void:
+			# A touch, not a hold or a drag: one group for one tap (Nyx contract 3).
+			var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)
+			if not pressed or hearing.size.x <= 0.0: return
+			hearing.accept_event()
+			touch.call(event.position / hearing.size * canvas))
+	return frame
+
+func sky_layer(layer: Dictionary, canvas: Vector2) -> TextureRect:
+	if not ResourceLoader.exists(str(layer.art)):
+		push_warning("Missing sky art, left out: " + str(layer.art))
+		return null
+	var image := MoonUI.image(str(layer.art), Vector2.ZERO)
+	if image.texture == null: return null
+	var corner := Vector2(layer.at[0], layer.at[1])
+	image.anchor_left = corner.x / canvas.x
+	image.anchor_top = corner.y / canvas.y
+	image.anchor_right = (corner.x + image.texture.get_size().x) / canvas.x
+	image.anchor_bottom = (corner.y + image.texture.get_size().y) / canvas.y
+	image.offset_left = 0
+	image.offset_top = 0
+	image.offset_right = 0
+	image.offset_bottom = 0
+	image.stretch_mode = TextureRect.STRETCH_SCALE
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.set_meta("art", layer.art)
+	return image
+
+# As large as the page comfortably allows, leaving room for a line and the
+# buttons. `share` of the page's height: less where more must fit below it
+# (three shapes to choose from; a few lines and a button).
+func sky_height(entry: Dictionary, share: float = 0.42) -> float:
+	var sky := MoonTales.sky_def(str(entry.sky))
+	var page: Vector2 = app.get_viewport_rect().size
+	return clampf((page.x - 60.0) * float(sky.canvas[1]) / float(sky.canvas[0]), 170.0, page.y * share)
+
+# A finished sky from an earlier part of this tale, every star awake.
+func kept_sky_picture(id: String, stage_id: String, height: float = -1.0, share: float = 0.3) -> Control:
+	var kept := domain.kept_sky(id, stage_id)
+	if kept.is_empty():
+		# Still being told: the sky as it stands, all awake by now.
+		for entry in domain.tale(id).get("stages", []):
+			if entry.get("id") == stage_id and domain.active(id):
+				var shape := str(domain.record().active[id].picks.get(stage_id, ""))
+				if not shape.is_empty(): kept = {"entry": entry, "shape": shape, "awake": MoonTales.sky_groups(entry, shape)}
+	if kept.is_empty(): return Control.new()
+	return sky_picture(kept.entry, kept.shape, kept.awake, height if height > 0.0 else sky_height(kept.entry, share))
+
+# The sky part: choose a shape, then wake it a group at a time. The
+# instruction stays until every group is awake; nothing can be done wrong.
+func sky(id: String, said_lines: Array = [], woke: bool = false) -> void:
+	var item := domain.tale(id)
+	var current := domain.sky_stage(id)
+	if current.is_empty(): return
+	var shape := domain.sky_choice(id)
+	var awake := domain.stars_awake(id)
+	var groups := MoonTales.sky_groups(current, shape) if not shape.is_empty() else 0
+	var box := scene(item, "Not now", Callable(), 96)
+	box.get_parent().name = "TaleSkyView"
+	if shape.is_empty() and said_lines.is_empty(): lines(box, domain.say(id, MoonTales.as_lines(current.get("prompt", []))))
+	var listening := not shape.is_empty() and awake < groups
+	box.add_child(sky_picture(current, shape, awake, sky_height(current, 0.42 if not shape.is_empty() else 0.24), touch_sky.bind(id, str(current.id), awake + 1) if listening else Callable(), woke))
+	for line in said_lines:
+		var said_line := MoonUI.label(str(line), 20, Color("e7a3c0"))
+		said_line.name = "TaleSkyLine"
+		box.add_child(said_line)
+	if shape.is_empty():
+		var ask := MoonUI.label(domain.format_line(id, str(current.ask)), 21, MoonUI.GOLD)
+		ask.name = "TaleAsk"
+		box.add_child(ask)
+		for option in current.options:
+			add_button(box, str(option.text), pick_sky.bind(id, str(current.id), str(option.id)), "TaleSkyShape_%s_%s" % [id, option.id])
+		return
+	if listening:
+		var told := MoonUI.label(str(current.instruction), 19, MoonUI.GOLD)
+		told.name = "TaleSkyInstruction"
+		box.add_child(told)
+		if awake > 0:
+			var count := MoonUI.label("Group %d of %d" % [awake, groups], 17, Color("bfb0cc"))
+			count.name = "TaleSkyCount"
+			box.add_child(count)
+		add_button(box, str(current.wake), wake_sky.bind(id, str(current.id), awake + 1), "TaleSkyWake_" + id)
+		if awake == 0: add_button(box, str(current.again), again_sky.bind(id, str(current.id)), "TaleSkyAgain_" + id)
+		return
+	var count_done := MoonUI.label("Group %d of %d" % [groups, groups], 17, Color("bfb0cc"))
+	count_done.name = "TaleSkyCount"
+	box.add_child(count_done)
+	add_button(box, str(current.get("done", "Carry on")), advance.bind(id, "", str(current.id)), "TaleSkyDone_" + id)
+
+func pick_sky(id: String, stage_id: String, option_id: String) -> void:
+	if str(domain.stage(id).get("id", "")) != stage_id: return
+	var result := domain.choose_sky(id, option_id)
+	if not result.ok:
+		app.toast.text = result.message
+		return
+	keep()
+	app.audio.play_cue("select")
+	sky(id, result.lines)
+
+func again_sky(id: String, stage_id: String) -> void:
+	if str(domain.stage(id).get("id", "")) != stage_id: return
+	if not domain.clear_sky(id).ok: return
+	keep()
+	sky(id)
+
+# A tap near the stars that wake next. Anywhere else, nothing.
+func touch_sky(point: Vector2, id: String, stage_id: String, group: int) -> void:
+	var current := domain.sky_stage(id)
+	if current.is_empty() or str(current.id) != stage_id: return
+	if MoonTales.sky_hears(current, domain.sky_choice(id), group - 1, point): wake_sky(id, stage_id, group)
+
+func wake_sky(id: String, stage_id: String, group: int) -> void:
+	if str(domain.stage(id).get("id", "")) != stage_id: return
+	var result := domain.wake_stars(id, group)
+	if not result.ok: return
+	keep()
+	app.audio.play_cue("discovery" if int(result.awake) >= MoonTales.sky_groups(domain.sky_stage(id), domain.sky_choice(id)) else "craft")
+	sky(id, result.lines, true)
+
 # What a finished tale looks like: its last scene as it was arranged, its
 # closing picture, or the cauldron that goes on being used. Null if none.
 func illustration(item: Dictionary, height: float) -> Control:
 	var found := domain.discovery(item.id, str(item.get("ending_discovery", "")))
 	if not found.is_empty(): return found_there(str(item.ending_discovery), found, height)
+	if item.has("ending_sky"): return kept_sky_picture(item.id, str(item.ending_sky), height)
 	# As the tale keeps it: never a redesign, open or confirmed.
 	if item.has("ending_scene"):
 		var kept := domain.kept_arrangement(item.id, str(item.ending_scene))
@@ -494,7 +667,7 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
-	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") else 206), pose_at(beats, index))
+	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") or beat.has("sky") else 206), pose_at(beats, index))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
 	# Growing is heard as well as seen; the last of it more fully.
@@ -503,6 +676,8 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	elif grew: app.audio.play_cue("discovery" if MoonTales.full_grown(MoonTales.scene_def(str(current.grown.scene)), str(current.grown.phase)) else "craft")
 	elif index > 0 or not reply.is_empty(): app.audio.play_cue("page")
 	if beat.has("picture"): box.add_child(picture(id, "", 206, str(beat.picture)))
+	# Smaller where a question and its answers follow, so they fit beneath it.
+	if beat.has("sky"): box.add_child(kept_sky_picture(id, str(beat.sky), -1.0, 0.24 if beat.has("options") else 0.3))
 	# What was made together, as it stands.
 	if beat.has("scene"):
 		# Something that grew just now is seen growing.

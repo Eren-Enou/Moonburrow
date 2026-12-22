@@ -34,9 +34,9 @@ var drafts := {}
 # said of a finished tale is about what it remembers, never about a draft.
 var remarking := ""
 
-const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
+const STAGE_TYPES := ["talk", "gather", "give", "choose", "conversation", "arrange", "keeper", "name", "experiment", "stars"]
 # Stages that happen in conversation with the familiar, rather than in the world.
-const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name", "experiment"]
+const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "name", "experiment", "stars"]
 # Parts an `optional` stage may be: ones that ask something of the player.
 const OPTIONAL_TYPES := ["gather", "give", "keeper", "name"]
 # What a conditional line may test (TALE_AUTHORING.md, "Lines").
@@ -218,6 +218,7 @@ func hint(id: String, entry: Dictionary) -> String:
 		var recipe := catalog.find_entry("recipes", planned) if not planned.is_empty() else {}
 		if not recipe.is_empty() and state.value.familiars.size() < int(recipe.get("unlock", 0)):
 			return "Craft offers the %s once %d friends live here. Any of the other treats will do just as well, if you change your mind." % [recipe.name, int(recipe.unlock)]
+	if entry == stage(id) and entry.get("type") == "stars" and not sky_choice(id).is_empty() and entry.has("waking_hint"): return format_line(id, str(entry.waking_hint))
 	return format_line(id, str(entry.get("hint", "")))
 
 # Whether the current stage can be continued right now.
@@ -227,7 +228,7 @@ func ready(id: String) -> bool:
 		"talk": return true
 		"gather": return met_count(id) >= int(current.need)
 		"give": return not offerings_ready(id).is_empty()
-		"choose", "conversation", "arrange", "name", "experiment": return true
+		"choose", "conversation", "arrange", "name", "experiment", "stars": return true
 		"keeper": return not state.value.atelier.get("keeper_designs", []).is_empty()
 	return false
 
@@ -316,6 +317,10 @@ func advance(id: String, choice: String = "") -> Dictionary:
 			return move_on(id, current, lines).merged({"grew": grew})
 		"experiment":
 			if discovery(id, str(current.experiment)).is_empty(): return {"ok": false, "message": "Choose one to remember first. Any of them."}
+			lines = say(id, current.get("lines", []))
+		"stars":
+			if sky_choice(id).is_empty() or stars_awake(id) < sky_groups(current, sky_choice(id)): return {"ok": false, "message": "Not every star is awake yet."}
+			record().active[id].erase("awake")
 			lines = say(id, current.get("lines", []))
 		"keeper":
 			# Who the player brings. Kept as they are now (a snapshot), so the
@@ -501,7 +506,7 @@ func format_line(id: String, text: String) -> String:
 # or a retired question older records may still hold.
 static func choice_entry(item: Dictionary, choice_id: String) -> Dictionary:
 	for entry in item.get("stages", []):
-		if entry.get("id") == choice_id and entry.get("type") == "choose": return entry
+		if entry.get("id") == choice_id and entry.get("type") in ["choose", "stars"]: return entry
 		if entry.get("id") == choice_id and entry.get("type") == "give" and entry.get("remembers", false):
 			return {"id": choice_id, "options": entry.get("offerings", []).map(func(offering: String) -> Dictionary: return {"id": offering})}
 		for beat in entry.get("beats", []):
@@ -513,13 +518,111 @@ static func choice_entry(item: Dictionary, choice_id: String) -> Dictionary:
 static func choice_ids(item: Dictionary) -> Array:
 	var result: Array = []
 	for entry in item.get("stages", []):
-		if entry.get("type") == "choose" or (entry.get("type") == "give" and entry.get("remembers", false)): result.append(entry.get("id"))
+		if entry.get("type") in ["choose", "stars"] or (entry.get("type") == "give" and entry.get("remembers", false)): result.append(entry.get("id"))
 		for beat in entry.get("beats", []):
 			if beat.has("options"): result.append(beat.get("id"))
 	return result
 
 static func retired_choice_ids(item: Dictionary) -> Array:
 	return item.get("retired", {}).get("questions", []).map(func(question: Dictionary) -> String: return str(question.get("id", "")))
+
+# --- A sky that wakes (Nyx) ------------------------------------------------
+# A `stars` part: the player chooses one shape (an option, saved in picks
+# like an answer, and remembered for good), then wakes its stars a group at a
+# time, by touch or by button, in order, with no way to miss. Until the first
+# group wakes the shape may be chosen again; after that it is this telling's.
+# How many groups are awake is saved after each one, so leaving resumes there.
+# The sky itself (painting, registered layers, touch points) is a JSON file
+# made from Codex's manifests.
+
+static var skies := {}
+
+static func sky_def(path: String) -> Dictionary:
+	if not skies.has(path):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+		skies[path] = parsed if parsed is Dictionary else {}
+	return skies[path]
+
+static func sky_route(entry: Dictionary, shape: String) -> Dictionary:
+	return sky_def(str(entry.get("sky", ""))).get("routes", {}).get(shape, {})
+
+static func sky_groups(entry: Dictionary, shape: String) -> int:
+	return sky_route(entry, shape).get("groups", []).size()
+
+# The stars part being told now, or {}.
+func sky_stage(id: String) -> Dictionary:
+	var current := stage(id)
+	return current if str(current.get("type", "")) == "stars" else {}
+
+func sky_choice(id: String) -> String:
+	var current := sky_stage(id)
+	return str(record().active[id].picks.get(current.id, "")) if not current.is_empty() else ""
+
+func stars_awake(id: String) -> int:
+	return int(record().active[id].get("awake", 0)) if not sky_stage(id).is_empty() else 0
+
+# Choosing a shape, or choosing another while none of it is awake. The caller saves.
+func choose_sky(id: String, option_id: String) -> Dictionary:
+	var current := sky_stage(id)
+	if current.is_empty(): return {"ok": false, "message": "That sky is not here now."}
+	if stars_awake(id) > 0: return {"ok": false, "message": "These stars are already waking."}
+	var option := option_of(current, option_id)
+	if option.is_empty(): return {"ok": false, "message": "Choose one of the shapes."}
+	record().active[id].picks[current.id] = option.id
+	return {"ok": true, "changed": true, "lines": say(id, as_lines(option.get("reply", [])))}
+
+func clear_sky(id: String) -> Dictionary:
+	var current := sky_stage(id)
+	if current.is_empty() or stars_awake(id) > 0 or sky_choice(id).is_empty(): return {"ok": false, "message": "Nothing to choose again."}
+	record().active[id].picks.erase(current.id)
+	return {"ok": true, "changed": true, "lines": []}
+
+# Wakes the next group. `group` is the one the touch or button was for (from
+# 1): a second tap meant for a group already awake wakes nothing more.
+func wake_stars(id: String, group: int) -> Dictionary:
+	var current := sky_stage(id)
+	var shape := sky_choice(id)
+	if current.is_empty() or shape.is_empty(): return {"ok": false, "message": "Choose a shape first."}
+	var awake := stars_awake(id)
+	if group != awake + 1 or awake >= sky_groups(current, shape): return {"ok": false, "message": "Those stars are awake."}
+	record().active[id]["awake"] = awake + 1
+	var said: Array = option_of(current, shape).get("wakes", [])
+	return {"ok": true, "changed": true, "awake": awake + 1, "lines": say(id, as_lines(said[awake] if awake < said.size() else []))}
+
+# Whether a point on the sky, in its own pixels, is near enough the stars
+# that wake next: within reach of one of them, or of a line between two.
+static func sky_hears(entry: Dictionary, shape: String, awake: int, point: Vector2) -> bool:
+	var groups: Array = sky_route(entry, shape).get("groups", [])
+	if awake < 0 or awake >= groups.size(): return false
+	var reach := float(sky_def(str(entry.get("sky", ""))).get("reach", 84.0))
+	var group: Dictionary = groups[awake]
+	for node in group.nodes:
+		if point.distance_to(Vector2(node[0], node[1])) <= reach: return true
+	for segment in group.segments:
+		var a := Vector2(segment[0][0], segment[0][1])
+		var b := Vector2(segment[1][0], segment[1][1])
+		if point.distance_to(Geometry2D.get_closest_point_to_segment(point, a, b)) <= reach: return true
+	return false
+
+# The layers of a sky as it stands: the painting, the awake groups' trails,
+# then exactly one layer of stars. No shape: the painting alone.
+static func sky_layers(entry: Dictionary, shape: String, awake: int) -> Array:
+	var sky := sky_def(str(entry.get("sky", "")))
+	var layers: Array = [{"art": str(sky.get("background", "")), "at": [0, 0]}]
+	var route := sky_route(entry, shape)
+	if route.is_empty(): return layers
+	for index in mini(awake, route.trails.size()): layers.append({"art": str(route.trails[index][0]), "at": route.trails[index][1]})
+	var stars: Array = route.stars
+	layers.append({"art": str(stars[clampi(awake, 0, stars.size() - 1)][0]), "at": stars[clampi(awake, 0, stars.size() - 1)][1]})
+	return layers
+
+# A finished telling's sky, every star awake, for its later pages and memory.
+func kept_sky(id: String, stage_id: String) -> Dictionary:
+	for entry in tale(id).get("stages", []):
+		if entry.get("id") == stage_id and entry.get("type") == "stars":
+			var shape := str(picks_of(id).get(stage_id, ""))
+			return {"entry": entry, "shape": shape, "awake": sky_groups(entry, shape)} if not shape.is_empty() else {}
+	return {}
 
 # --- Conversations -------------------------------------------------------
 # A conversation stage is a few beats: lines, and sometimes a question with
@@ -1162,6 +1265,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if line is Dictionary and line.has("by") and cat.find_entry("familiars", str(line.by)).is_empty(): errors.append("Tale %s: an afterword is by an unknown familiar" % id)
 		if item.has("ending_scene") and scene_def(str(item.ending_scene)).is_empty(): errors.append("Tale %s: unknown ending_scene %s" % [id, item.ending_scene])
 		if item.has("ending_picture"): errors.append_array(check_picture(item.ending_picture, "Tale %s ending" % id))
+		if item.has("ending_sky") and not item.get("stages", []).any(func(part: Dictionary) -> bool: return part.get("type") == "stars" and part.get("id") == item.ending_sky): errors.append("Tale %s: ending_sky must name a sky part" % id)
 		errors.append_array(check_keeper_layers(item, "Tale " + id))
 		if item.has("retired"): errors.append_array(check_retired(item, "Tale " + id))
 		if item.has("practice"):
@@ -1215,9 +1319,10 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 			if entry.has("hint"):
 				if entry.hint is String: errors.append_array(check_lines(item, [entry.hint], where + " hint", cat))
 				else: errors.append(where + ": a hint must be text")
-			errors.append_array(check_plain(entry, where, ["title", "pass", "done"]))
+			errors.append_array(check_plain(entry, where, ["title", "pass", "done", "wake", "again", "instruction"]))
+			if entry.has("waking_hint") and (str(entry.get("type", "")) != "stars" or not entry.waking_hint is String): errors.append(where + ": waking_hint is a sky's hint once a shape is chosen")
 			if entry.has("pose") and (not entry.pose is String or not ResourceLoader.exists(entry.pose)): errors.append(where + ": pose is a picture of the familiar that exists")
-			if entry.has("done") and (str(entry.get("type", "")) != "arrange" or not entry.done is String or entry.done.strip_edges().is_empty()): errors.append(where + ": done is the words for finishing an arrangement")
+			if entry.has("done") and (str(entry.get("type", "")) not in ["arrange", "stars"] or not entry.done is String or entry.done.strip_edges().is_empty()): errors.append(where + ": done is the words for finishing an arrangement or a sky")
 			if entry.has("if"):
 				errors.append_array(check_test(item, entry["if"], where, cat))
 				if stage_ids.size() == 1: errors.append(where + ": the first part cannot have an if")
@@ -1266,6 +1371,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 					if beats.is_empty(): errors.append(where + ": a conversation needs beats")
 					for beat in beats:
 						if beat.has("picture"): errors.append_array(check_picture(beat.picture, where))
+						if beat.has("sky") and not item.stages.any(func(part: Dictionary) -> bool: return part.get("type") == "stars" and part.get("id") == beat.sky): errors.append(where + ": a beat's sky names a sky part of this tale")
 						if beat.has("pose") and (not beat.pose is String or not ResourceLoader.exists(beat.pose)): errors.append(where + ": a beat's pose is a picture of the familiar that exists")
 						errors.append_array(check_shown(item, beat, where))
 						if beat.has("if"): errors.append_array(check_test(item, beat["if"], where, cat))
@@ -1301,6 +1407,25 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				"keeper":
 					if not entry.has("prompt"): errors.append(where + ": a keeper stage needs a prompt")
 					else: errors.append_array(check_prompt(item, entry, where, cat))
+				"stars":
+					var sky := sky_def(str(entry.get("sky", "")))
+					if sky.is_empty() or not ResourceLoader.exists(str(sky.get("background", ""))): errors.append(where + ": sky must be a sky file whose painting exists")
+					if not entry.get("options") is Array or entry.options.size() < 2: errors.append(where + ": a sky offers at least two shapes")
+					for key in ["wake", "again", "instruction"]:
+						if not entry.get(key) is String or str(entry.get(key)).strip_edges().is_empty(): errors.append(where + ": a sky needs its %s words" % key)
+					if entry.has("prompt"): errors.append_array(check_prompt(item, entry, where, cat))
+					if not entry.get("ask") is String: errors.append(where + ": a sky asks which shape")
+					for option in entry.get("options", []):
+						var route := sky_route(entry, str(option.get("id", "")))
+						if route.is_empty(): errors.append(where + ": no sky for the shape " + str(option.get("id", "")))
+						elif not option.get("wakes") is Array or option.wakes.size() != route.groups.size(): errors.append(where + ": one line for each group of " + str(option.id))
+						else:
+							for art in route.trails.map(func(layer: Array) -> String: return str(layer[0])) + route.stars.map(func(layer: Array) -> String: return str(layer[0])):
+								if not ResourceLoader.exists(art): errors.append(where + ": missing sky art " + art)
+							if route.stars.size() != route.groups.size() + 1 or route.trails.size() != route.groups.size(): errors.append(where + ": a sky has one trail per group and one star layer per step")
+							errors.append_array(check_lines(item, option.wakes.map(func(line: Variant) -> Variant: return line), where, cat))
+						if option.has("reply"): errors.append_array(check_lines(item, as_lines(option.reply), where, cat))
+						if option.has("remember"): errors.append_array(check_lines(item, as_lines(option.remember), where, cat))
 				"arrange":
 					var scene := scene_def(str(entry.get("scene", "")))
 					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
@@ -1827,7 +1952,15 @@ func valid_record(value: Variant, appearance_ok: Callable = Callable()) -> bool:
 		if not entry is Dictionary or not entry.get("stage") is String or not valid_picks(item, entry.get("picks")): return false
 		if not item.stages.any(func(stage_entry: Dictionary) -> bool: return stage_entry.id == entry.stage) and not item.get("retired", {}).get("stages", {}).has(entry.stage): return false
 		for key in entry:
-			if key not in ["stage", "picks", "seen", "scenes", "keepers", "names", "benches", "discoveries"]: return false
+			if key not in ["stage", "picks", "seen", "scenes", "keepers", "names", "benches", "discoveries", "awake"]: return false
+		if entry.has("awake"):
+			# Only at a sky, with its shape chosen, and no more groups than it has.
+			var at_sky: Dictionary = {}
+			for part in item.stages: if part.id == entry.stage: at_sky = part
+			var awake = entry.awake
+			if str(at_sky.get("type", "")) != "stars" or not (awake is int or awake is float) or floor(float(awake)) != float(awake): return false
+			var shape := str(entry.picks.get(at_sky.id, ""))
+			if shape.is_empty() or int(awake) < 1 or int(awake) > sky_groups(at_sky, shape): return false
 		if entry.has("discoveries") and not valid_discoveries(item, entry.discoveries, false): return false
 		# Past an experiment, there is always something that was remembered.
 		for part in item.stages:

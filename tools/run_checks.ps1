@@ -103,6 +103,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/redesign_tes
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/garden_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/wisp_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/cinder_tale_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/nyx_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_walk_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/makeup_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/player_journey_review.gd')

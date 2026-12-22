@@ -64,7 +64,8 @@
     {"id": "nyx_charm", "familiar": "nyx", "text": "Nyx keeps the Eclipse Charm under the rug by the door. Nyx says it is for safekeeping. It is for you."},
     {"id": "morel_dream_garden", "familiar": "morel", "text": "Morel can watch both sides of a garden at once, provided the Keeper watches one of them."},
     {"id": "wisp_second_ring", "familiar": "wisp", "text": "A lantern, a polishing cloth, and two circles in the dust. Wisp is very particular about which parts of the windowsill get cleaned."},
-    {"id": "cinder_kept_quilt", "familiar": "cinder", "text": "Cinder says the good quilt has two ends. One was left for the Keeper."}
+    {"id": "cinder_kept_quilt", "familiar": "cinder", "text": "Cinder says the good quilt has two ends. One was left for the Keeper."},
+    {"id": "nyx_star_trace", "familiar": "nyx", "text": "Somewhere between home and Starfall, the kettle falls quiet. We gave an ordinary evening a shape we could find again."}
   ],
   "locations": [
     {

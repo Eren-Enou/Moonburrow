@@ -40,7 +40,7 @@ repeat play; Back; saves kept after closing the app; the other tales unchanged.
 ## Content that is not finished (what a player would meet)
 
 - [x] **Wisp's tale** built (December 21): all 27 tellings, interruption and older saves tested. Codex accepted it on desktop captures at d679701 (MSG-0103). In Playtest 57; still Eren's phone check. After 57: Wisp names Hex only once Hex lives here (Eren, December 22).
-- [ ] **Nyx's tale** (story; Starfall prototype and touch contract ready).
+- [x] **Nyx's tale** built (December 22): *When the Stars Remember*, all 18 tellings, touch reach, double taps and leaving at every group tested; the evening's question fits the S26 Ultra. Still: Codex's visual check, Eren's phone check of touch and the sky.
 - [x] **Cinder's tale** built (December 22): *Something Worth Keeping*, all 36 tellings, the truffle spent only when shared, interruption and older saves tested. Still: Codex's visual check, Eren's phone check.
 - [ ] **Selene's tale** (story; right-hand and empty routes need no new painting).
 - [x] **The vector Keeper** is the accepted release fallback (Eren, December 21). The painted catalogue stays an upgrade, switched only whole after six paintings and review.

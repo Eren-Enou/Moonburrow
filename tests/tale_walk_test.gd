@@ -121,6 +121,9 @@ func begin() -> void:
 	for key in ["music", "ambience", "sfx"]: value.settings[key] = 0.0
 	value.familiars = app.catalog.section("familiars").map(func(entry: Dictionary) -> String: return str(entry.id))
 	for id in ["clover_biscuit", "dreamcap_tea", "ember_truffle", "midnight_macaron"]: value.offerings[id] = 3
+	# The island's five story pages, which Nyx's tale waits for.
+	for page in ["meadow_story", "ruins_story", "moss_story", "water_story", "star_story"]:
+		if page not in value.wander.found: value.wander.found.append(page)
 	app.store.save(app.state)
 	app.show_page("Home")
 
@@ -179,7 +182,7 @@ func next_thing(chosen: Dictionary) -> Button:
 				chosen[grid.name] = true
 				return grid.get_child(-1)
 		return named("TaleArrangeDone_")
-	for prefix in ["TaleNameDone_", "DiscoveryNameDone", "TaleAccept_", "TaleBeatNext_", "TaleAnswer_", "TaleOption_", "TaleGive_", "TaleOnward_", "TaleListen_"]:
+	for prefix in ["TaleNameDone_", "DiscoveryNameDone", "TaleAccept_", "TaleBeatNext_", "TaleAnswer_", "TaleOption_", "TaleSkyShape_", "TaleSkyWake_", "TaleSkyDone_", "TaleGive_", "TaleOnward_", "TaleListen_"]:
 		if named(prefix) != null: return named(prefix)
 	return null
 

@@ -3,6 +3,7 @@
 
 ## December 22 — Playtest 57; Wisp before Hex
 
+- **Nyx's tale**, *When the Stars Remember* (approved by Eren, December 22, with Ears V2 and Lantern V2), is `nyx_stars`: a new `stars` stage. A shape is chosen (and may be changed until its first stars wake), then three groups are woken in order by touch near them or by the button; the finished sky is shown in the evening and the memory. It needs Nyx and all five story pages. NYX-00-H5 at home, NYX-01-FP2 at Starfall; every sky piece byte-identical to Codex's prepared art (b84914c). The tests that play the game learned the new part; the route probe now expects this one tale to wait for story pages.
 - **Cinder's tale**, *Something Worth Keeping* (approved by Eren, December 22), is `cinder_keeping`: scene `cinder_resting_nook` (the approved nook, quilt by the hearth or in the shade), an optional Ember Truffle that is spent only when shared, CINDER-01 FP1 as the Sleeping Loaf pose (byte-exact from art b84914c), the note `cinder_kept_quilt`. `tests/cinder_tale_test.gd`: 36 tellings, saved and reopened after every step (1,921 checks).
 
 - Playtest 57 built from d679701 after the full suite passed on it, and installed over 56 on the Moto G (same signer; main save byte-equal; QA app unchanged). It opens. Eren does the phone and sound acceptance; 56 stays the fallback.

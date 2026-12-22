@@ -182,6 +182,7 @@ func moves(telling: MoonTelling, id: String, beat: int) -> Array:
 			var ways := arrangements(MoonTales.scene_def(str(current.scene)))
 			return ways.map(func(chosen: Dictionary) -> Array: return ["arrange", chosen])
 		"experiment": return experiments(str(current.experiment)).map(func(way: Dictionary) -> Array: return ["experiment", way])
+		"stars": return current.options.map(func(option: Dictionary) -> Array: return ["sky", option.id])
 		"conversation":
 			var at := telling.next_beat(id, beat)
 			if at >= current.beats.size(): return [["advance", ""]]
@@ -212,6 +213,7 @@ func ways_to_tell(item: Dictionary) -> int:
 	for stage in item.stages:
 		match str(stage.type):
 			"choose": total *= stage.options.filter(func(option: Dictionary) -> bool: return option.get("advance", true)).size()
+			"stars": total *= stage.options.size()
 			"give": total *= stage.offerings.size()
 			"arrange": total *= arrangements(MoonTales.scene_def(str(stage.scene))).size()
 			"experiment": total *= experiments(str(stage.experiment)).size()
@@ -264,6 +266,8 @@ func walk(id: String, home: Array, finished: Array = [], limit: int = MAX_TELLIN
 					if not root.record().active[id].has("scenes"): root.record().active[id]["scenes"] = {}
 					root.record().active[id].scenes[str(root.stage(id).scene)] = way[1].duplicate(true)
 					result = root.advance(id, "")
+				"sky":
+					result = wake_all(root, id, str(way[1]))
 			if not result.is_empty() and not result.get("ok", false):
 				found.stuck.append("%s refuses %s: %s" % [stage_id, str(way), result.get("message", "")])
 				continue
@@ -289,6 +293,17 @@ func walk(id: String, home: Array, finished: Array = [], limit: int = MAX_TELLIN
 	found.heard = root.heard
 	found.empty = root.empty
 	return found
+
+# A sky: the shape chosen (its reply said), every group woken in order (each
+# line said), then on. Returns what moving on returned, or the first refusal.
+static func wake_all(telling: MoonTelling, id: String, shape: String) -> Dictionary:
+	var chose := telling.choose_sky(id, shape)
+	if not chose.ok: return chose
+	var groups := MoonTales.sky_groups(telling.sky_stage(id), shape)
+	for group in groups:
+		var woke := telling.wake_stars(id, group + 1)
+		if not woke.ok: return woke
+	return telling.advance(id, "")
 
 func restore(telling: MoonTelling, id: String, progress: Dictionary) -> void:
 	telling.record().done.erase(id)
@@ -354,6 +369,12 @@ func read(id: String, home: Array, finished: Array = [], answers: Dictionary = {
 				telling.record().active[id]["scenes"] = {str(current.scene): way[1].duplicate(true)}
 				pages.append(["you", "(arranges it: %s)" % ", ".join(way[1].values().map(func(part: Dictionary) -> String: return str(part.option)))])
 				result = telling.advance(id, "")
+			"sky":
+				pages.append(["ask", telling.format_line(id, str(current.ask))])
+				pages.append(["you", str(MoonTales.option_of(current, str(way[1])).text)])
+				for line in telling.say(id, MoonTales.as_lines(MoonTales.option_of(current, str(way[1])).get("reply", []))): pages.append(["line", line])
+				pages.append(["you", "(wakes the stars)"])
+				result = wake_all(telling, id, str(way[1]))
 			_:
 				if current.type == "choose": pages.append(["you", MoonTales.option_of(current, str(way[1])).text])
 				elif current.type == "give": pages.append(["you", "(gives %s)" % MoonCatalog.one(catalog.find_entry("recipes", str(way[1])).name)])
@@ -387,7 +408,7 @@ static func answers_before(item: Dictionary, stage_id: String, answers: Dictiona
 	for stage in item.stages:
 		if stage.id == stage_id: break
 		var asked: Array = []
-		if stage.type == "choose" or (stage.type == "give" and stage.get("remembers", false)): asked.append(str(stage.id))
+		if stage.type in ["choose", "stars"] or (stage.type == "give" and stage.get("remembers", false)): asked.append(str(stage.id))
 		for beat in stage.get("beats", []):
 			if beat.has("options"): asked.append(str(beat.id))
 		for question in asked:

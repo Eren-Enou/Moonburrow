@@ -63,6 +63,8 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 ## Nyx
 
+**Built (December 22):** Astra's *When the Stars Remember*, approved by Eren with Ears V2 and Lantern V2 (NYX-00-H5 for speech), is `nyx_stars`: a new `stars` stage over the approved Starfall and its prepared trails and stars (`assets/tales/nyx_starfall/`). `tests/nyx_tale_test.gd` tells all 18 ways, closing and reopening after every step, and checks touch reach, double taps and leaving at every group. Not built: the Journal does not list a waiting tale's unmet needs (waiting tales are not shown at all), and screen readers get only the "Group N of M" label.
+
 **Ready:** coming last is a matter of `requires` (story pages, other tales, friends). Stars placed at fixed points are an arranging scene; what they make together is an `effect` of the scene.
 
 - **Not in the game:** drawing a constellation with a finger. The hard part is solved in the workshop prototype (`prototypes/nyx_constellation.gd`, December 20): stars are joined by tapping or by drawing, the page does not scroll under a drawing finger, and there is no way to fail. Its fourth sky is the approved NYX-02 with Codex's five proposed places and stars. A tale would need it as one new kind of part, with its own phone check. **That part will not be written on a guess**: choosing stars may be all the story needs.

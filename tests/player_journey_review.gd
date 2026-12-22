@@ -269,6 +269,14 @@ func play_tales(help: bool) -> void:
 						tap(app.tales_view.advance.bind(id, str(keepers[0].id)))
 						tap(app.close_overlay)
 						moved = true
+				"stars":
+					# The first shape, each group woken by the button, then look together.
+					tap(app.tales_view.open.bind(id))
+					tap(app.tales_view.pick_sky.bind(id, str(stage.id), str(stage.options[0].id)))
+					for group in MoonTales.sky_groups(stage, str(stage.options[0].id)): tap(app.tales_view.wake_sky.bind(id, str(stage.id), group + 1))
+					tap(app.tales_view.advance.bind(id, "", str(stage.id)))
+					tap(app.close_overlay)
+					moved = true
 				"name":
 					# The first name suggested.
 					tap(app.tales_view.open.bind(id))

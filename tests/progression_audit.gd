@@ -156,6 +156,12 @@ func act(choice: Array) -> void:
 					if not tales.offerings_ready(id).is_empty(): ok = tales.advance(id, str(tales.offerings_ready(id).front())).ok
 				"keeper":
 					if not state.value.atelier.keeper_designs.is_empty(): ok = tales.advance(id, str(state.value.atelier.keeper_designs[0].id)).ok
+				"stars":
+					# A shape, every group woken in order, then look together.
+					var options: Array = stage.options
+					ok = tales.choose_sky(id, str(options[rng.randi_range(0, options.size() - 1)].id)).ok
+					for group in MoonTales.sky_groups(stage, tales.sky_choice(id)): ok = ok and tales.wake_stars(id, group + 1).ok
+					ok = ok and tales.advance(id, "").ok
 				"conversation":
 					for beat in stage.beats:
 						if beat.has("options"): tales.answer(id, beat.id, beat.options[rng.randi_range(0, beat.options.size() - 1)].id, "Ours")
