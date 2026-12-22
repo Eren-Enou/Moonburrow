@@ -48,10 +48,11 @@ func _initialize() -> void:
 	print("WISP TALE: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 
-func fresh() -> MoonState:
+func fresh(hex_home := false) -> MoonState:
 	var state := MoonState.new()
 	state.value.tutorial = 6
 	state.value.familiars = ["button", "morel", "wisp"]
+	if hex_home: state.value.familiars.append("hex")
 	return state
 
 # Written and read back, as if the game were closed here.
@@ -70,13 +71,17 @@ func said(tales: MoonTales) -> String:
 	return " ".join(tales.say(ID, beat.get("lines", [])))
 
 func tell(first: String, place: String, last: String) -> void:
-	var case := "%s/%s/%s" % [first, place, last]
-	var tales := MoonTales.new(fresh(), catalog)
+	# Wisp may come home before Hex: Hex is named only once Hex lives here (Eren, December 22).
+	var hex_home := last == "our_light"
+	var case := "%s/%s/%s%s" % [first, place, last, " with Hex" if hex_home else ""]
+	var tales := MoonTales.new(fresh(hex_home), catalog)
 	check(tales.available(ID), case + ": offered once Wisp is home")
 	check(tales.start(ID).ok, case + ": it begins")
 	tales = reopened(tales, case + " windowsill")
 	at_stage(tales, "windowsill", case)
-	check(said(tales).contains("I asked Hex once."), case + ": the windowsill as written")
+	var sill := said(tales)
+	if hex_home: check(sill.contains("“I asked Hex once.” “There were diagrams.” “I don’t think either of us understood them.”") and not sill.contains("book"), case + ": the windowsill as written, with Hex")
+	else: check(sill.contains("“I asked a very old book once.” “There were diagrams.” “I don’t think the book understood them either.”") and not sill.contains("Hex"), case + ": the windowsill without Hex")
 	tales.advance(ID)
 	tales = reopened(tales, case + " moonwater")
 	at_stage(tales, "moonwater", case)
@@ -125,6 +130,10 @@ func tell(first: String, place: String, last: String) -> void:
 	check(memory == [SUMMARY, PLACES[place][1], FIRST[first], LAST[last]], "%s: remembered as it was: %s" % [case, memory])
 	var later: Array = tales.afterwords("wisp")
 	check(later.size() == 3 and later.has("“I’ve dusted the sill. Around the important bits.”"), case + ": three return visits")
+	check(later.has("“Hex brought another diagram. This one has us in it.”") == hex_home and later.has("“I’ve drawn a diagram. This one has us in it.”") == not hex_home, case + ": the diagram visit fits who is home")
+	if not hex_home:
+		tales.state.value.familiars.append("hex")
+		check(tales.afterwords("wisp").has("“Hex brought another diagram. This one has us in it.”"), case + ": once Hex arrives, the visit names Hex")
 
 # Left at the water and come back to: the place tried last is still there,
 # and nothing is finished or given early.

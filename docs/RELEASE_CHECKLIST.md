@@ -12,8 +12,15 @@ as it arrives and validated by Codex. Eren does the phone and audio acceptance.
 kept with its checksum in Studio handoffs/claude/playtest56-fallback. Each
 integrated story makes a new candidate; 56 stays until one is accepted.
 
+**Candidate on the phone:** Playtest 57 (game code d679701, Wisp's tale; installed
+over 56 on the Moto G December 22, main save byte-equal, same certificate
+8385…140a; APK SHA-256 0f1df07e…d6e3). Eren's checks: Wisp's whole tale; all
+three lantern places; lantern, reflection and pose agree; sound; first and
+repeat play; Back; saves kept after closing the app; the other tales unchanged.
+
 ## Engineering evidence in hand
 
+- [x] Full suite on d679701 (Playtest 57): `run_checks.ps1` passed and recorded; progression audit 1,573,465 checks, 0 failures.
 - [x] Full suite on ce32856: `run_checks.ps1` all 73 steps pass; preflight source 9500, stage 8142, APK 2437 checks, 0 problems.
 - [x] Progression and saves (December 21): `tests/progression_audit.gd`, 24 random players from a fresh save and 15 from three real older saves (0.1.12, native v1, Atelier v2) all reach everything; the save stays valid after every step; nothing given is taken away or given twice; the finished life now loads back **exactly** and re-saves unchanged (1,566,770 checks, 0 failures).
 - [x] Same-signer update on the phone: 56 over 55 kept the main save byte-equal and the QA app unchanged.
@@ -32,7 +39,7 @@ integrated story makes a new candidate; 56 stays until one is accepted.
 
 ## Content that is not finished (what a player would meet)
 
-- [x] **Wisp's tale** built (December 21): all 27 tellings, interruption and older saves tested. Still: Codex's visual check, Eren's phone check.
+- [x] **Wisp's tale** built (December 21): all 27 tellings, interruption and older saves tested. Codex accepted it on desktop captures at d679701 (MSG-0103). In Playtest 57; still Eren's phone check. After 57: Wisp names Hex only once Hex lives here (Eren, December 22).
 - [ ] **Nyx's tale** (story; Starfall prototype and touch contract ready).
 - [ ] **Cinder's tale** (story; nook and both quilt places ready).
 - [ ] **Selene's tale** (story; right-hand and empty routes need no new painting).

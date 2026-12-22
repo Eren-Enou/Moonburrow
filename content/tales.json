@@ -1559,7 +1559,7 @@
       "id": "wisp_lanterns",
       "name": "Where the Lanterns Go",
       "familiar": "wisp",
-      "status": "Astra's story, approved by Eren on December 21 2026 (Creative review 1; text preserved in art/technical-production-phase-v@2c5502f, docs/art-review/wisp-approved-2026-12-21/EREN_APPROVED_TEXT.md). The approved text's words are used unchanged; the part titles 'Afloat' and 'The windowsill, again' and the button 'Choose a place' are Claude's",
+      "status": "Astra's story, approved by Eren on December 21 2026 (Creative review 1; text preserved in art/technical-production-phase-v@2c5502f, docs/art-review/wisp-approved-2026-12-21/EREN_APPROVED_TEXT.md). The approved text's words are used unchanged; the part titles 'Afloat' and 'The windowsill, again' and the button 'Choose a place' are Claude's. The two lines said when Hex is not home (“I asked a very old book once” with “I don’t think the book understood them either”, and “I’ve drawn a diagram. This one has us in it.”) are Claude’s, approved by Eren on December 22.",
       "requires": [
         {
           "kind": "familiar",
@@ -1584,9 +1584,35 @@
               "lines": [
                 "There’s a circle in the dust on the Sanctuary windowsill. Wisp has the lantern tucked under one arm.",
                 "“Do you think light remembers where it’s been?”",
-                "“I asked Hex once.”",
+                {
+                  "if": {
+                    "home": "hex"
+                  },
+                  "text": "“I asked Hex once.”"
+                },
+                {
+                  "if": {
+                    "not": {
+                      "home": "hex"
+                    }
+                  },
+                  "text": "“I asked a very old book once.”"
+                },
                 "“There were diagrams.”",
-                "“I don’t think either of us understood them.”"
+                {
+                  "if": {
+                    "home": "hex"
+                  },
+                  "text": "“I don’t think either of us understood them.”"
+                },
+                {
+                  "if": {
+                    "not": {
+                      "home": "hex"
+                    }
+                  },
+                  "text": "“I don’t think the book understood them either.”"
+                }
               ]
             },
             {
@@ -1873,7 +1899,20 @@
       ],
       "afterwards": [
         "“I’ve dusted the sill. Around the important bits.”",
-        "“Hex brought another diagram. This one has us in it.”",
+        {
+          "if": {
+            "home": "hex"
+          },
+          "text": "“Hex brought another diagram. This one has us in it.”"
+        },
+        {
+          "if": {
+            "not": {
+              "home": "hex"
+            }
+          },
+          "text": "“I’ve drawn a diagram. This one has us in it.”"
+        },
         "“If you’re going down to Moonwater tonight, would you look this way? I’ll be at the window.”"
       ],
       "reward": {

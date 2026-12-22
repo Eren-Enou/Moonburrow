@@ -1,6 +1,12 @@
 # Development log
 
 
+## December 22 — Playtest 57; Wisp before Hex
+
+- Playtest 57 built from d679701 after the full suite passed on it, and installed over 56 on the Moto G (same signer; main save byte-equal; QA app unchanged). It opens. Eren does the phone and sound acceptance; 56 stays the fallback.
+- Wisp names Hex only when Hex lives here (Eren, December 22). Otherwise the windowsill says “I asked a very old book once.” … “I don’t think the book understood them either.”, and the diagram visit is “I’ve drawn a diagram. This one has us in it.” Claude's words, approved by Eren. Existing `home`/`not` line conditions; nothing new in saves. wisp_tale_test plays 9 of its 27 tellings with Hex home and checks that the visit switches once Hex arrives.
+- Morel stays as built: Eren confirmed the December 19 MB-0002 text as definitive.
+
 ## December 21 (evening) — Wisp's tale, Where the Lanterns Go
 
 - Astra's text, approved by Eren, is `wisp_lanterns`: invitation, the windowsill, Moonwater with the first reply, the lantern set left, centre or right (previewed freely, nothing said until chosen), only the chosen passage over its painting, the far bank (text-led; Codex's glint study stays outside the game), home to the windowsill. Journal steps are the part hints; memory, the Grimoire note `wisp_second_ring` and three return visits as written.
