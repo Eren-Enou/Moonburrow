@@ -377,6 +377,9 @@ scene button_table_setting tea can be moon
 scene button_table_setting tea can be thimbles
 scene button_table_setting tea can be wildflower
 scene button_table_setting tea without a colour
+scene cinder_resting_nook quilt can be hearth_end
+scene cinder_resting_nook quilt can be shadow_end
+scene cinder_resting_nook quilt without a colour
 scene hex_practice_cauldron ingredient can be clover
 scene hex_practice_cauldron ingredient can be moonwater
 scene hex_practice_cauldron ingredient can be moth_dust
@@ -423,6 +426,7 @@ story button_biscuit of button
 story button_cushions of button
 story button_supper of button
 story button_sweeping of button
+story cinder_kept_quilt of cinder
 story cinder_truffle of cinder
 story cinder_warmth of cinder
 story hex_crystal of hex
@@ -479,6 +483,20 @@ tale button_table remembers treat: dreamcap_tea
 tale button_table remembers treat: ember_truffle
 tale button_table remembers treat: midnight_macaron
 tale button_table with button
+tale cinder_keeping can be at cinder_inspect
+tale cinder_keeping can be at cinder_place_quilt
+tale cinder_keeping can be at cinder_shared_truffle
+tale cinder_keeping can be at cinder_stay
+tale cinder_keeping gives note cinder_kept_quilt
+tale cinder_keeping keeps the scene cinder_resting_nook
+tale cinder_keeping remembers cinder_company: fetch
+tale cinder_keeping remembers cinder_company: inspect
+tale cinder_keeping remembers cinder_company: sit
+tale cinder_keeping remembers cinder_notice: draft
+tale cinder_keeping remembers cinder_notice: mend
+tale cinder_keeping remembers cinder_notice: spot
+tale cinder_keeping remembers cinder_shared_truffle: ember_truffle
+tale cinder_keeping with cinder
 tale hex_spell can be at another_question
 tale hex_spell can be at brew
 tale hex_spell can be at cast

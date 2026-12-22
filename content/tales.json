@@ -1918,6 +1918,237 @@
       "reward": {
         "note": "wisp_second_ring"
       }
+    },
+    {
+      "id": "cinder_keeping",
+      "name": "Something Worth Keeping",
+      "familiar": "cinder",
+      "status": "Cinder's Something Worth Keeping, approved by Eren on December 22, 2026 (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/CINDER_SOMETHING_WORTH_KEEPING.md). Final release acceptance is separate.",
+      "requires": [
+        {
+          "kind": "familiar",
+          "id": "cinder"
+        }
+      ],
+      "offer": "Cinder is inspecting the warm corner. The corner has not been informed.",
+      "opening": [
+        "Cinder is lying beside the hearth, with one hind foot on the bare floor.",
+        "“Draft.”",
+        "The fringe on an old quilt stirs. Cinder tucks the foot in, then puts it back exactly where it was.",
+        "“Still a draft. I checked twice.”"
+      ],
+      "accept": "Hear the verdict",
+      "decline": "Not now",
+      "stages": [
+        {
+          "id": "cinder_inspect",
+          "type": "conversation",
+          "title": "Inspect the corner",
+          "hint": "Inspect the warm corner with Cinder.",
+          "pose": "res://assets/familiars/poses/cinder_everyday.png",
+          "beats": [
+            {
+              "lines": [
+                "Cinder noses a folded plum quilt out from under the bench. One corner has been mended with two different threads.",
+                "“I am deciding which things are worth keeping. The floor has made a poor start.”"
+              ],
+              "id": "cinder_notice",
+              "ask": "“What do you notice?”",
+              "options": [
+                {
+                  "id": "draft",
+                  "text": "The draft comes under the bench.",
+                  "reply": "“From the left. I’ve been disagreeing with it since supper.”"
+                },
+                {
+                  "id": "mend",
+                  "text": "The corner of the quilt is mended.",
+                  "reply": "“Twice. First repair was too neat to hold.”"
+                },
+                {
+                  "id": "spot",
+                  "text": "You’ve already picked a spot.",
+                  "reply": "“I am testing it. There’s a difference. Mostly in the paperwork.”"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "Cinder taps the warm end with a forepaw, then the end in the bench’s shadow.",
+                "“Both good. Annoying.”"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cinder_place_quilt",
+          "type": "arrange",
+          "title": "Give the quilt a place",
+          "hint": "Choose an end of the bench for the quilt.",
+          "pose": "res://assets/familiars/poses/cinder_everyday.png",
+          "scene": "cinder_resting_nook",
+          "prompt": "“Put the quilt at one end. I’m inspecting from down here.”",
+          "done": "Leave it here",
+          "lines": [
+            {
+              "if": {
+                "scene": "cinder_resting_nook",
+                "category": "quilt",
+                "is": "hearth_end"
+              },
+              "text": "The fold nearest the hearth warms first. Cinder nudges the loose corner out toward your feet."
+            },
+            {
+              "if": {
+                "scene": "cinder_resting_nook",
+                "category": "quilt",
+                "is": "shadow_end"
+              },
+              "text": "In the shade, Cinder opens both eyes for a moment, then nudges the loose corner out toward your feet."
+            }
+          ]
+        },
+        {
+          "id": "cinder_shared_truffle",
+          "type": "give",
+          "title": "An Ember Truffle, if one is handy",
+          "hint": "There’s time for an Ember Truffle, or just for sitting.",
+          "go": "Craft",
+          "offerings": [
+            "ember_truffle"
+          ],
+          "remembers": true,
+          "optional": true,
+          "pass": "Just sit",
+          "pose": "res://assets/familiars/poses/cinder_everyday.png",
+          "lines": [
+            "Cinder takes the truffle with one eye shut. A few crumbs land on the quilt.",
+            "“Now it’s broken in.”"
+          ],
+          "skip_lines": [
+            "You sit. The bench gives a small, familiar creak. Cinder lets out a long breath.",
+            "“Good. I was hoping to hear that.”"
+          ]
+        },
+        {
+          "id": "cinder_stay",
+          "type": "conversation",
+          "title": "Two ends",
+          "hint": "See what Cinder thinks of the other end.",
+          "pose": "res://assets/familiars/poses/cinder_everyday.png",
+          "beats": [
+            {
+              "lines": [
+                "You shift your weight. Cinder catches one corner of the quilt under a paw.",
+                "“You can use that end. It’s warmer than it looks.”"
+              ],
+              "id": "cinder_company",
+              "ask": "Cinder makes room without moving very much. What do you do?",
+              "options": [
+                {
+                  "id": "sit",
+                  "text": "I’ll sit for a bit.",
+                  "reply": "“Good. I won’t keep you awake.”",
+                  "remember": "You stayed, and the corner went quiet."
+                },
+                {
+                  "id": "fetch",
+                  "text": "Should I fetch the other quilt?",
+                  "reply": "“One’s enough. It has two ends.”",
+                  "remember": "Cinder made a case for one quilt and two ends."
+                },
+                {
+                  "id": "inspect",
+                  "text": "Still inspecting?",
+                  "reply": "“Mm. No further remarks.”",
+                  "remember": "Cinder issued one last verdict, with both eyes shut."
+                }
+              ]
+            },
+            {
+              "pose": "res://assets/familiars/poses/cinder_sleeping.png",
+              "lines": [
+                "The fringe has stopped moving. Cinder’s breathing lifts one stitch and lets it fall."
+              ]
+            }
+          ]
+        }
+      ],
+      "ending": [
+        "Cinder has fallen asleep with one paw on the mended corner. The loose end rests against your feet.",
+        "“Keep that,” Cinder mumbles, without opening an eye.",
+        "You draw the free end over your knees.",
+        "One hind foot slips out onto the bare floor.",
+        "This time Cinder leaves it there."
+      ],
+      "ending_scene": "cinder_resting_nook",
+      "memory": [
+        "Cinder kept a paw on the mended corner. There was room under the other end.",
+        {
+          "if": {
+            "scene": "cinder_resting_nook",
+            "category": "quilt",
+            "is": "hearth_end"
+          },
+          "text": "You put the quilt by the hearth, where the folds warmed first."
+        },
+        {
+          "if": {
+            "scene": "cinder_resting_nook",
+            "category": "quilt",
+            "is": "shadow_end"
+          },
+          "text": "You put the quilt in the shade, where the light stayed out of Cinder’s eyes."
+        },
+        {
+          "if": {
+            "choice": "cinder_shared_truffle",
+            "is": "ember_truffle"
+          },
+          "text": "Cinder left Ember Truffle crumbs on the new arrangement, which made it official."
+        }
+      ],
+      "afterwards": [
+        "Cinder pats the quilt with one paw. “Still here. Good.”",
+        {
+          "if": {
+            "scene": "cinder_resting_nook",
+            "category": "quilt",
+            "is": "hearth_end"
+          },
+          "text": "“The warm end’s spoken for. Not by me. By both of us.”"
+        },
+        {
+          "if": {
+            "scene": "cinder_resting_nook",
+            "category": "quilt",
+            "is": "shadow_end"
+          },
+          "text": "“Best shade in the burrow. Don’t put that on a sign.”"
+        },
+        {
+          "if": {
+            "choice": "cinder_shared_truffle",
+            "is": "ember_truffle"
+          },
+          "text": "“That isn’t a crumb. It’s a small repair.”"
+        },
+        {
+          "if": {
+            "home": "button"
+          },
+          "text": "Button offers a second quilt. “That would mean making a decision,” says Cinder."
+        },
+        {
+          "if": {
+            "home": "nyx"
+          },
+          "text": "Nyx is at the darker end. Cinder pretends there isn’t a darker end."
+        }
+      ],
+      "reward": {
+        "note": "cinder_kept_quilt"
+      }
     }
   ],
   "scenes": [
@@ -3241,6 +3472,82 @@
         }
       ],
       "status": "Moonwater V2 with Wisp's light E (Eren, December 20; registration from Codex's E manifest, art/technical-production-phase-v). The approved text asks for no line while previewing, so the places have no reaction."
+    },
+    {
+      "id": "cinder_resting_nook",
+      "name": "The nook",
+      "canvas": [
+        1280,
+        801
+      ],
+      "base": [
+        {
+          "art": "res://assets/tales/cinder_nook/nook.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        }
+      ],
+      "categories": [
+        {
+          "id": "quilt",
+          "name": "The quilt",
+          "default": "hearth_end",
+          "options": [
+            {
+              "id": "hearth_end",
+              "name": "By the hearth",
+              "word": "hearth",
+              "layers": [
+                {
+                  "art": "res://assets/tales/cinder_nook/contact_shadow.png",
+                  "at": [
+                    297,
+                    349
+                  ],
+                  "order": 10
+                },
+                {
+                  "art": "res://assets/tales/cinder_nook/quilt.png",
+                  "at": [
+                    289,
+                    325
+                  ],
+                  "order": 20
+                }
+              ],
+              "reaction": "“Warms through. Useful quality.”"
+            },
+            {
+              "id": "shadow_end",
+              "name": "In the shade",
+              "word": "shade",
+              "layers": [
+                {
+                  "art": "res://assets/tales/cinder_nook/contact_shadow.png",
+                  "at": [
+                    792,
+                    349
+                  ],
+                  "order": 10
+                },
+                {
+                  "art": "res://assets/tales/cinder_nook/quilt.png",
+                  "at": [
+                    784,
+                    325
+                  ],
+                  "order": 20
+                }
+              ],
+              "reaction": "“Doesn’t glare. That’s a point in its favor.”"
+            }
+          ]
+        }
+      ],
+      "status": "Cinder's approved nook and quilt places (Eren, December 20; art/technical-production-phase-v cinder manifest @ 886127f). Saved ids are permanent."
     }
   ],
   "experiments": [

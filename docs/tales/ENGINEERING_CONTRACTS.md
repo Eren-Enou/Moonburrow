@@ -41,6 +41,8 @@ Limits the Moto G sets: an arranging page has room for a picture about 225 units
 
 ## Cinder
 
+**Built (December 22):** Astra's *Something Worth Keeping*, approved by Eren, is `cinder_keeping`; `tests/cinder_tale_test.gd` tells all 36 ways, closing and reopening after every step.
+
 **Ready:** two places for a quilt are one category with two options over the existing nook; a sleeping pose is a `pose`.
 
 - **What "inventory-based" can mean today.** *Something brewed, spent*: `give`, optional if wanted. *Something owned, not spent*: a `gather` condition on a treasure kept or placed; optional too. *Something foraged, spent*: **does not exist**. Nothing in the game takes a foraged thing outside brewing, so the story should not need it.

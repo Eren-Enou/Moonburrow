@@ -3,6 +3,8 @@
 
 ## December 22 — Playtest 57; Wisp before Hex
 
+- **Cinder's tale**, *Something Worth Keeping* (approved by Eren, December 22), is `cinder_keeping`: scene `cinder_resting_nook` (the approved nook, quilt by the hearth or in the shade), an optional Ember Truffle that is spent only when shared, CINDER-01 FP1 as the Sleeping Loaf pose (byte-exact from art b84914c), the note `cinder_kept_quilt`. `tests/cinder_tale_test.gd`: 36 tellings, saved and reopened after every step (1,921 checks).
+
 - Playtest 57 built from d679701 after the full suite passed on it, and installed over 56 on the Moto G (same signer; main save byte-equal; QA app unchanged). It opens. Eren does the phone and sound acceptance; 56 stays the fallback.
 - Wisp names Hex only when Hex lives here (Eren, December 22). Otherwise the windowsill says “I asked a very old book once.” … “I don’t think the book understood them either.”, and the diagram visit is “I’ve drawn a diagram. This one has us in it.” Claude's words, approved by Eren. Existing `home`/`not` line conditions; nothing new in saves. wisp_tale_test plays 9 of its 27 tellings with Hex home and checks that the visit switches once Hex arrives.
 - Morel stays as built: Eren confirmed the December 19 MB-0002 text as definitive.
