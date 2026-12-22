@@ -5,6 +5,12 @@ any of these happen: the final signed build (`-Action Build`), the merge into
 `main`, the gift package, and any upload. Feature freeze is in effect
 (Eren, December 22). Playtest 59 and Eren's own saves are left as they are.
 
+**Candidate commit:** `f52d552` on `feat/wisp-morel-integration` (pushed). `run_checks.ps1`
+passed and is recorded on it. The signing identity verifies (alias `moonburrow-release`,
+certificate as below). Codex's final technical art disposition accepts every
+supplied visual item (art `7b67317`, MSG-0129/0131). Playtest 59 (0d7beef) is on
+the Moto G; f52d552 adds only the note titles and the version.
+
 ## What ships
 
 | | |
