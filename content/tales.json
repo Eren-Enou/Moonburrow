@@ -1661,7 +1661,8 @@
                 "Wisp eases the handle into your hand.",
                 "“You choose tonight.”"
               ],
-              "next": "Choose a place"
+              "next": "Choose a place",
+              "pose": "res://assets/familiars/poses/wisp_everyday.png"
             }
           ]
         },
@@ -1671,7 +1672,7 @@
           "title": "A place on the water",
           "hint": "Choose a place for the lantern.",
           "scene": "wisp_moonwater",
-          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "pose": "res://assets/familiars/poses/wisp_everyday.png",
           "prompt": "Where shall we set it?",
           "done": "Set it afloat"
         },
@@ -1680,7 +1681,7 @@
           "type": "conversation",
           "title": "Afloat",
           "hint": "Watch the far bank with Wisp.",
-          "pose": "res://assets/familiars/poses/wisp_lantern.png",
+          "pose": "res://assets/familiars/poses/wisp_everyday.png",
           "beats": [
             {
               "scene": "wisp_moonwater",

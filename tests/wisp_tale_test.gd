@@ -162,7 +162,10 @@ func approved_words() -> void:
 	check(item.stages.map(func(stage: Dictionary) -> String: return str(stage.get("hint", ""))) == ["Walk with Wisp to Moonwater.", "Choose a place for the lantern.", "Choose a place for the lantern.", "Watch the far bank with Wisp.", "Watch the far bank with Wisp.", "Bring the lantern home."], "The Journal's steps")
 	check(item.stages[2].prompt == "Where shall we set it?" and item.stages[2].done == "Set it afloat", "The water's prompt and button")
 	check(item.stages.map(func(stage: Dictionary) -> String: return str(stage.get("beats", [{}]).back().get("next", ""))) == ["Walk with Wisp", "Choose a place", "", "Watch a little longer", "Carry it home", "Finish"], "The buttons between parts")
-	# The only lantern is on the water at the far bank: Wisp holds none until it is lifted out (Codex, MSG-0097).
+	# Wisp hands the lantern over at Moonwater and holds none until it is lifted out at the far bank (Codex, MSG-0097, MSG-0099).
+	var water: Dictionary = item.stages[1]
+	check(str(water.pose).ends_with("wisp_lantern.png") and water.beats.slice(0, 3).all(func(beat: Dictionary) -> bool: return not beat.has("pose")) and str(water.beats[3].pose).ends_with("wisp_everyday.png"), "Wisp lets go of the lantern when it is handed over")
+	check(str(item.stages[2].pose).ends_with("wisp_everyday.png") and str(item.stages[3].pose).ends_with("wisp_everyday.png") and not item.stages[3].beats[0].has("pose"), "No lantern in Wisp's arms while choosing a place or watching it float")
 	var bank: Dictionary = item.stages[4]
 	check(str(bank.pose).ends_with("wisp_everyday.png") and not bank.beats[0].has("pose") and not bank.beats[1].has("pose") and str(bank.beats[2].pose).ends_with("wisp_lantern.png"), "No lantern in Wisp's arms while it floats")
 	var scene := MoonTales.scene_def(SCENE)
