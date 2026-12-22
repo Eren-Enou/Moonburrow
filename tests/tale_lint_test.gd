@@ -74,7 +74,8 @@ func _initialize() -> void:
 			for arrangement in Walker.arrangements(MoonTales.scene_def(scene_id), true):
 				tales.record().done[item.id].scenes = {scene_id: arrangement}
 				drawn += 1
-				check(tales.valid_record(tales.record()) and tales.scene_layers(item.id, scene_id).all(func(layer: Dictionary) -> bool: return ResourceLoader.exists(str(layer.art))) and not tales.memory(item.id).ending.is_empty(), "%s as %s" % [scene_id, str(arrangement)])
+				# The walker's Keepers wear its own review looks; the save store checks real ones.
+				check(tales.valid_record(tales.record(), func(appearance: Variant) -> bool: return appearance is Dictionary and not appearance.is_empty()) and tales.scene_layers(item.id, scene_id).all(func(layer: Dictionary) -> bool: return layer.has("keeper") or ResourceLoader.exists(str(layer.art))) and not tales.memory(item.id).ending.is_empty(), "%s as %s" % [scene_id, str(arrangement)])
 		# And everything that can be found at a workbench can be kept.
 		for stage in item.stages.filter(func(entry: Dictionary) -> bool: return entry.type == "experiment"):
 			for way in Walker.experiments(str(stage.experiment)):

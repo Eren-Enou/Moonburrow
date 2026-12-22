@@ -7,6 +7,7 @@ extends RefCounted
 
 var app
 var domain: MoonTales
+const SURFACE := preload("res://scripts/ui/gallery_surface.gdshader")
 # Familiars whose tale offer the player set aside this session, so tapping
 # them again is ordinary conversation. Not saved: the offer stays in the
 # journal for whenever they feel like it.
@@ -295,9 +296,46 @@ func framed_keeper(layer: Dictionary, canvas: Vector2) -> Control:
 	fill.alignment_vertical = AspectRatioContainer.ALIGNMENT_BEGIN
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	opening.add_child(fill)
-	fill.add_child(portrait)
 	portrait.set_appearance(layer.appearance)
+	var surface: Dictionary = layer.get("surface", {})
+	if surface.is_empty():
+		opening.add_child(fill)
+		fill.add_child(portrait)
+		return opening
+	# Codex's recipe (Selene's gallery): the Keeper is drawn off screen at the
+	# opening's size, then shown through a shader that lets a little of the
+	# painted wall through, warms and cools it faintly, and keeps it inside the
+	# arch's mask. The saved Keeper and the painting are never changed.
+	var drawn := SubViewport.new()
+	drawn.transparent_bg = true
+	drawn.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	drawn.add_child(fill)
+	fill.add_child(portrait)
+	var shown := TextureRect.new()
+	shown.name = "SceneKeeperSurface"
+	shown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shown.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shown.stretch_mode = TextureRect.STRETCH_SCALE
+	shown.add_child(drawn)
+	shown.texture = drawn.get_texture()
+	var look := ShaderMaterial.new()
+	look.shader = SURFACE
+	look.set_shader_parameter("wall", load(str(surface.wall)))
+	look.set_shader_parameter("mask", load(str(surface.mask)))
+	look.set_shader_parameter("region", Vector4(layer.at.x / canvas.x, layer.at.y / canvas.y, layer.size.x / canvas.x, layer.size.y / canvas.y))
+	look.set_shader_parameter("canvas", canvas)
+	look.set_shader_parameter("portrait", float(surface.get("portrait", 1.0)))
+	var warm: Array = surface.get("warm", [0, 0, 0])
+	var cool: Array = surface.get("cool", [0, 0, 0])
+	look.set_shader_parameter("warm", Vector3(warm[0], warm[1], warm[2]))
+	look.set_shader_parameter("cool", Vector3(cool[0], cool[1], cool[2]))
+	look.set_shader_parameter("soften", float(surface.get("soften", 0.0)))
+	shown.material = look
+	# Drawn at the size it is shown, however the page is laid out.
+	shown.resized.connect(func() -> void:
+		drawn.size = Vector2i(maxi(1, ceili(shown.size.x)), maxi(1, ceili(shown.size.y))))
+	opening.add_child(shown)
 	return opening
 
 # The height that shows a scene as large as the screen comfortably allows. Most
@@ -514,6 +552,8 @@ func illustration(item: Dictionary, height: float) -> Control:
 	if item.has("ending_sky"): return kept_sky_picture(item.id, str(item.ending_sky), height)
 	# As the tale keeps it: never a redesign, open or confirmed.
 	if item.has("ending_scene"):
+		# A fixed scene is as it was painted, with whoever was hung in it.
+		if MoonTales.scene_def(str(item.ending_scene)).get("fixed", false): return picture(item.id, str(item.ending_scene), height)
 		var kept := domain.kept_arrangement(item.id, str(item.ending_scene))
 		return picture(item.id, str(item.ending_scene), height, "", kept) if not kept.is_empty() else null
 	if item.has("ending_picture"): return picture(item.id, "", height, str(item.ending_picture))
@@ -628,6 +668,7 @@ func talk(item: Dictionary, current: Dictionary) -> void:
 func choose(item: Dictionary, current: Dictionary, reply: String = "") -> void:
 	var box := scene(item, "Not now")
 	if current.has("picture"): box.add_child(picture(item.id, "", 220, str(current.picture)))
+	if current.has("scene"): box.add_child(picture(item.id, str(current.scene), shown_height(str(current.scene), 220)))
 	lines(box, domain.say(item.id, MoonTales.as_lines(current.prompt)))
 	if not reply.is_empty():
 		var answer := MoonUI.label(reply, 20, Color("e7a3c0"))
@@ -680,9 +721,10 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 	if beat.has("sky"): box.add_child(kept_sky_picture(id, str(beat.sky), -1.0, 0.24 if beat.has("options") else 0.3))
 	# What was made together, as it stands.
 	if beat.has("scene"):
-		# Something that grew just now is seen growing.
+		# Something that grew just now is seen growing. Smaller where a
+		# question and its answers follow (Selene's gallery), so they fit.
 		arriving = ""
-		box.add_child(grown_picture(id, str(beat.scene), str(current.grown.phase)) if grew else picture(id, str(beat.scene), shown_height(str(beat.scene), 220)))
+		box.add_child(grown_picture(id, str(beat.scene), str(current.grown.phase)) if grew else picture(id, str(beat.scene), shown_height(str(beat.scene), 120 if beat.has("options") else 220)))
 	for line in reply:
 		var answer := MoonUI.label(str(line), 20, Color("e7a3c0"))
 		answer.name = "TaleReply"
@@ -1080,6 +1122,10 @@ func cast(id: String) -> void:
 		var button := MoonUI.button("Bring them", advance.bind(id, str(keeper.id)), app.store.writable)
 		button.name = "TaleCast_%s_%s" % [id, keeper.id]
 		side.add_child(button)
+	if current.get("atelier", false):
+		app.memories_view.link(box, "Make another in the Atelier", "TaleGoAtelier", func() -> void:
+			app.close_overlay()
+			app.go_to("Atelier", ""))
 	pass_button(box, item, current)
 
 # A remembered Keeper, framed, as they were when chosen. `now` says how they
@@ -1191,6 +1237,10 @@ func show_result(id: String, result: Dictionary) -> void:
 			box.add_child(MoonUI.label(sentence.substr(0, 1).to_upper() + sentence.substr(1) + ".", 17, Color("bfb0cc")))
 		return
 	var next := domain.stage(id)
+	# The part just closed may show what it made (Selene's frame, as chosen).
+	var walked := domain.path(id)
+	var closed: Dictionary = walked[walked.find(next) - 1] if walked.find(next) > 0 else {}
+	if closed.has("shows"): box.add_child(picture(id, str(closed.shows), shown_height(str(closed.shows), 220)))
 	if not next.is_empty():
 		var step := MoonUI.label("Next: " + str(next.title), 21, MoonUI.GOLD)
 		step.name = "TaleNextStep"

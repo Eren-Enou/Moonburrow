@@ -40,7 +40,7 @@ const TALK_TYPES := ["talk", "choose", "conversation", "arrange", "keeper", "nam
 # Parts an `optional` stage may be: ones that ask something of the player.
 const OPTIONAL_TYPES := ["gather", "give", "keeper", "name"]
 # What a conditional line may test (TALE_AUTHORING.md, "Lines").
-const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done", "named", "brought", "discovered", "all", "not"]
+const LINE_TESTS := ["home", "away", "choice", "scene", "tale_done", "named", "brought", "keeper_named", "discovered", "all", "not"]
 const PLACEHOLDER := "\\{(choice|scene|keeper|name|discovery):([a-z0-9_]+)(?:\\.([a-z0-9_]+))?(?:\\.(color))?\\}"
 # Conditions only tales use. Every Moon Journal idea kind works too.
 const TALE_KINDS := ["familiar", "found", "grown", "keeper_changed", "tale"]
@@ -443,6 +443,8 @@ func line_holds(id: String, test: Dictionary) -> bool:
 	if test.has("tale_done"): return done(str(test.tale_done))
 	if test.has("named"): return not given_name(subject, str(test.named)).is_empty()
 	if test.has("brought"): return not guest(subject, str(test.brought)).is_empty()
+	# The Keeper brought there has a name of their own (Selene reads it out).
+	if test.has("keeper_named"): return not str(guest(subject, str(test.keeper_named)).get("name", "")).strip_edges().is_empty()
 	if test.has("discovered"):
 		var found := discovery(subject, str(test.discovered))
 		return not found.is_empty() and (not test.has("is") or found.phenomenon in as_lines(test.is))
@@ -844,14 +846,17 @@ func scene_layers(id: String, scene_id: String, arrangement: Dictionary = {}, ph
 	for layer in result:
 		if layer.has("keeper"): layer.appearance = guest(id, layer.keeper).get("appearance", {})
 	result = result.filter(func(layer: Dictionary) -> bool: return not layer.has("keeper") or not layer.appearance.is_empty())
+	# A frame's rim belongs to the portrait in it: no portrait, the painting alone.
+	result = result.filter(func(layer: Dictionary) -> bool: return not layer.has("with_keeper") or not guest(id, layer.with_keeper).is_empty())
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order)
 	return result
 
 static func drawn(layer: Dictionary, color_id: String, tint: Color) -> Dictionary:
-	if layer.has("keeper"): return {"art": "", "keeper": str(layer.keeper), "order": float(layer.get("order", 0)), "tint": Color.WHITE, "at": Vector2(layer.at[0], layer.at[1]), "size": Vector2(layer.size[0], layer.size[1])}
+	if layer.has("keeper"): return {"art": "", "keeper": str(layer.keeper), "order": float(layer.get("order", 0)), "tint": Color.WHITE, "at": Vector2(layer.at[0], layer.at[1]), "size": Vector2(layer.size[0], layer.size[1]), "surface": layer.get("surface", {})}
 	var art := str(layer.by_color.get(color_id, "")) if layer.has("by_color") else str(layer.art)
 	var result := {"art": art, "order": float(layer.get("order", 0)), "tint": tint}
 	if layer.has("at"): result.at = Vector2(layer.at[0], layer.at[1])
+	if layer.has("with_keeper"): result.with_keeper = str(layer.with_keeper)
 	return result
 
 # --- Growing ---------------------------------------------------------------
@@ -1282,6 +1287,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				errors.append_array(check_plain(practice_def, "Tale %s practice" % id, ["button"]))
 				if practice_def.has("cast"): errors.append_array(check_lines(item, practice_def.cast, "Tale %s practice cast" % id, cat))
 				errors.append_array(check_lines(item, [practice_def.prompt], "Tale %s practice prompt" % id, cat))
+				if scene_def(str(practice_def.scene)).get("fixed", false): errors.append("Tale %s: a fixed scene cannot be practised" % id)
 				errors.append_array(check_reactions(item, str(practice_def.scene), cat))
 		if item.has("redesign"):
 			var redesign_def: Variant = item.redesign
@@ -1357,6 +1363,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 						if question.is_empty() or not question.get("options", []).all(func(option: Dictionary) -> bool: return option.get("id") in offerings):
 							errors.append(where + ": chosen_by must name a question whose answers are all offerings here")
 				"choose":
+					if entry.has("scene") and str(entry.scene) not in scenes_of(item): errors.append(where + ": scene must name a scene this tale shows")
 					var options: Array = entry.get("options", [])
 					if options.size() < 2: errors.append(where + ": a choice needs at least two options")
 					if not options.any(func(option: Dictionary) -> bool: return option.get("advance", true)): errors.append(where + ": no option moves the tale on, so it can never finish")
@@ -1409,6 +1416,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				"keeper":
 					if not entry.has("prompt"): errors.append(where + ": a keeper stage needs a prompt")
 					else: errors.append_array(check_prompt(item, entry, where, cat))
+					if entry.has("shows") and str(entry.shows) not in scenes_of(item): errors.append(where + ": shows must name a scene this tale shows")
+					if entry.has("atelier") and not entry.atelier is bool: errors.append(where + ": atelier is true or false")
 				"stars":
 					var sky := sky_def(str(entry.get("sky", "")))
 					if sky.is_empty() or not ResourceLoader.exists(str(sky.get("background", ""))): errors.append(where + ": sky must be a sky file whose painting exists")
@@ -1431,6 +1440,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 				"arrange":
 					var scene := scene_def(str(entry.get("scene", "")))
 					if scene.is_empty(): errors.append(where + ": unknown scene " + str(entry.get("scene", "")))
+					elif scene.get("fixed", false): errors.append(where + ": a fixed scene is shown, never arranged")
 					else: errors.append_array(check_reactions(item, str(entry.scene), cat))
 					errors.append_array(check_prompt(item, entry, where, cat))
 				_:
@@ -1558,7 +1568,8 @@ func validate_scenes() -> PackedStringArray:
 				for layer in scene.legacy_base: errors.append_array(check_layer(layer, where, scene))
 			if not scene.get("categories", []).any(func(category: Variant) -> bool: return category is Dictionary and not (category.get("retired_options", []) + category.get("retired_colors", [])).is_empty()): errors.append(where + ": legacy_base is only for scenes with retired choices")
 		var categories: Array = scene.get("categories", [])
-		if categories.is_empty(): errors.append(where + ": needs at least one category")
+		# A fixed scene is shown, never arranged (Selene's gallery): no categories.
+		if scene.get("fixed", false) != categories.is_empty(): errors.append(where + (": a fixed scene has no categories" if scene.get("fixed", false) else ": needs at least one category"))
 		var category_ids: Array = []
 		for category in categories:
 			var category_id := str(category.get("id", ""))
@@ -1663,7 +1674,7 @@ static func keeper_layers(scene: Dictionary) -> Array:
 	for category in scene.get("categories", []):
 		for option in category.get("options", []): layers.append_array(option.get("layers", []))
 	for part in scene.get("growth", []) + scene.get("effects", []): layers.append_array(part.get("layers", []))
-	return layers.filter(func(layer: Variant) -> bool: return layer is Dictionary and layer.has("keeper"))
+	return layers.filter(func(layer: Variant) -> bool: return layer is Dictionary and (layer.has("keeper") or layer.has("with_keeper")))
 
 # The part a Keeper layer names has to be one of this tale's, and come before
 # the scene is arranged, or the frame would always be empty.
@@ -1673,13 +1684,16 @@ static func check_keeper_layers(item: Dictionary, where: String) -> PackedString
 	var shown: Array = []
 	for index in stages.size():
 		if stages[index].has("scene"): shown.append([str(stages[index].scene), index])
+		# Shown on the page that closes the part, so its own Keeper is there.
+		if stages[index].has("shows"): shown.append([str(stages[index].shows), index + 1])
 		for beat in stages[index].get("beats", []):
 			if beat.has("scene"): shown.append([str(beat.scene), index])
 	if item.has("ending_scene"): shown.append([str(item.ending_scene), stages.size()])
 	for place in shown:
 		for layer in keeper_layers(scene_def(place[0])):
-			if not stages.slice(0, place[1]).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and str(entry.get("id")) == str(layer.keeper)):
-				errors.append(where + ": scene %s shows the Keeper of %s, which is no earlier keeper stage" % [place[0], layer.keeper])
+			var keeper := str(layer.get("keeper", layer.get("with_keeper", "")))
+			if not stages.slice(0, place[1]).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and str(entry.get("id")) == keeper):
+				errors.append(where + ": scene %s shows the Keeper of %s, which is no earlier keeper stage" % [place[0], keeper])
 	return errors
 
 static func check_layer(layer: Variant, where: String, scene: Dictionary = {}, category: Dictionary = {}) -> PackedStringArray:
@@ -1688,6 +1702,7 @@ static func check_layer(layer: Variant, where: String, scene: Dictionary = {}, c
 		var sound: bool = layer.keeper is String and layer.get("at") is Array and layer.at.size() == 2 and layer.at.all(number) and layer.get("size") is Array and layer.size.size() == 2 and layer.size.all(number) and number.call(layer.get("order", 0))
 		if not sound or not scene.get("canvas") is Array or layer.has("art") or layer.has("tint") or layer.has("by_color"): return PackedStringArray([where + ": a keeper layer is {\"keeper\": a keeper stage, \"at\", \"size\", \"order\"} in a scene with a canvas"])
 		if layer.size[0] < 1 or layer.size[1] < 1 or layer.at[0] + layer.size[0] > scene.canvas[0] or layer.at[1] + layer.size[1] > scene.canvas[1]: return PackedStringArray([where + ": a keeper layer's frame must lie inside the canvas"])
+		if layer.has("surface"): return check_surface(layer.surface, where)
 		return PackedStringArray()
 	if layer is Dictionary and layer.has("by_color"):
 		# One painting per colour, instead of tinting one.
@@ -1706,6 +1721,23 @@ static func check_layer(layer: Variant, where: String, scene: Dictionary = {}, c
 	var order: Variant = layer.get("order", 0)
 	if not (order is int or order is float) or order < 0 or order > 1024: errors.append(where + ": layer order must be 0..1024")
 	if layer.has("tint") and not layer.tint is bool: errors.append(where + ": tint must be true or false")
+	if layer.has("with_keeper") and not layer.with_keeper is String: errors.append(where + ": with_keeper names a keeper stage")
+	return errors
+
+# How a saved Keeper sits in a painted wall: Codex's recipe, applied to what is
+# shown only. wall and mask are the painting's size; the rest are numbers.
+static func check_surface(surface: Variant, where: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not surface is Dictionary: return PackedStringArray([where + ": a surface is a dictionary"])
+	for key in ["wall", "mask"]:
+		if not surface.get(key) is String or not ResourceLoader.exists(str(surface.get(key))): errors.append(where + ": a surface needs its %s picture" % key)
+	var portrait: Variant = surface.get("portrait", 1.0)
+	if not (portrait is int or portrait is float) or portrait < 0.5 or portrait > 1.0: errors.append(where + ": a surface's portrait weight is 0.5..1")
+	for key in ["warm", "cool"]:
+		var shift: Variant = surface.get(key, [0, 0, 0])
+		if not shift is Array or shift.size() != 3 or not shift.all(func(value: Variant) -> bool: return (value is int or value is float) and absf(value) <= 32): errors.append(where + ": a surface's %s is three small numbers" % key)
+	var soften: Variant = surface.get("soften", 0)
+	if not (soften is int or soften is float) or soften < 0 or soften > 8: errors.append(where + ": a surface's soften is 0..8 painting pixels")
 	return errors
 
 # A layer placed in the scene's canvas, rather than filling it.
@@ -1834,8 +1866,8 @@ func check_test(item: Dictionary, test: Variant, where: String, cat: MoonCatalog
 		"not": errors.append_array(check_test(item, test["not"], where, cat))
 		"named":
 			if name_entry(subject, str(test.named)).is_empty(): errors.append(where + ": unknown name stage " + str(test.named))
-		"brought":
-			if not subject.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == test.brought): errors.append(where + ": unknown keeper stage " + str(test.brought))
+		"brought", "keeper_named":
+			if not subject.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == test[kinds[0]]): errors.append(where + ": unknown keeper stage " + str(test[kinds[0]]))
 		"discovered":
 			if str(test.discovered) not in experiments_of(subject): errors.append(where + ": unknown experiment " + str(test.discovered))
 			for wanted in as_lines(test.get("is", [])):

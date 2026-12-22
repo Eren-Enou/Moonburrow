@@ -8,6 +8,7 @@ extends RefCounted
 const MAX_TELLINGS := 20000
 const OWN_NAME := "Something of our own"  # written wherever a tale asks for a name
 const KEEPER := "00000000000000000000000000000001"  # the one Keeper of every preview
+const UNNAMED_KEEPER := "00000000000000000000000000000002"  # a Keeper never given a name
 
 # Notes what is said, and any placeholder that came out empty.
 class Listener extends MoonTelling:
@@ -93,6 +94,8 @@ func household(home: Array, finished: Array = []) -> MoonTales:
 	state.value.familiars = home.duplicate()
 	var keepers := MoonKeeperCatalog.new()
 	state.value.atelier.keeper_designs.append({"id": KEEPER, "name": "Ash", "notes": "", "revision": 1, "appearance": keepers.data.review_looks[0].appearance.duplicate(true)})
+	# And one never given a name, for lines that read a name out.
+	state.value.atelier.keeper_designs.append({"id": UNNAMED_KEEPER, "name": "", "notes": "", "revision": 1, "appearance": keepers.data.review_looks[1 % keepers.data.review_looks.size()].appearance.duplicate(true)})
 	var tales := MoonTales.new(state, catalog)
 	for id in finished:
 		if not MoonTales.find(id).is_empty(): tales.record().done[id] = finished_record(MoonTales.find(id))
@@ -109,7 +112,7 @@ static func finished_record(item: Dictionary) -> Dictionary:
 	var scene_id := str(item.get("ending_scene", ""))
 	if not scene_id.is_empty():
 		var chosen := {}
-		for category in MoonTales.scene_def(scene_id).categories: chosen[category.id] = MoonTales.default_selection(category)
+		for category in MoonTales.scene_def(scene_id).get("categories", []): chosen[category.id] = MoonTales.default_selection(category)
 		result["scenes"] = {scene_id: chosen}
 	for stage in item.stages:
 		if stage.type == "keeper":
@@ -176,7 +179,7 @@ func moves(telling: MoonTelling, id: String, beat: int) -> Array:
 		"talk", "gather": return [["advance", ""]] + skip
 		"give": return current.offerings.map(func(offering: String) -> Array: return ["advance", offering]) + skip
 		"choose": return current.options.map(func(option: Dictionary) -> Array: return ["advance" if option.get("advance", true) else "miss", option.id])
-		"keeper": return telling.state.value.atelier.keeper_designs.slice(0, 1).map(func(keeper: Dictionary) -> Array: return ["advance", keeper.id]) + skip
+		"keeper": return telling.state.value.atelier.keeper_designs.slice(0, 2).map(func(keeper: Dictionary) -> Array: return ["advance", keeper.id]) + skip
 		"name": return [["advance", str(current.suggestions[0])]] + skip
 		"arrange":
 			var ways := arrangements(MoonTales.scene_def(str(current.scene)))
@@ -198,6 +201,10 @@ func matters(item: Dictionary, progress: Dictionary) -> String:
 	for question in progress.get("picks", {}):
 		if refers(text, question): kept.picks[question] = progress.picks[question]
 	if text.contains("\"discovered\"") or text.contains("{discovery:"): kept["found"] = progress.get("discoveries", {})
+	# Whether a Keeper brought has a name, where a line asks (Selene reads it out).
+	if text.contains("\"keeper_named\""):
+		var keepers: Dictionary = progress.get("keepers", {})
+		kept["named"] = keepers.keys().map(func(stage_id: String) -> bool: return not str(keepers[stage_id].get("name", "")).is_empty())
 	for scene_id in progress.get("scenes", {}):
 		for category in progress.scenes[scene_id]:
 			if text.contains("\"category\":\"%s\"" % category) or text.contains("{scene:%s.%s}" % [scene_id, category]) or text.contains("{scene:%s.%s.color}" % [scene_id, category]): kept.scenes[scene_id + "." + category] = progress.scenes[scene_id][category]

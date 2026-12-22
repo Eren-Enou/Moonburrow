@@ -137,7 +137,7 @@ Every stage has `id`, `type` and `title` (shown on the card). Optional: `hint` (
 | `experiment` | `experiment`, `prompt` | The workbench (below). Goes on when something has been chosen to remember |
 | `stars` | `sky`, `prompt`, `ask`, `options`, `instruction`, `wake`, `again`, `done` | A sky (below): one of several shapes, then its groups of stars woken in order. The `done` words move on once every group is awake |
 | `arrange` | `scene`, `prompt` | The player arranges a scene with the familiar (below). "That's it" (or the stage's `done` words) moves on; untouched categories keep their defaults. The prompt is said on arriving, not again after each choice. `lines` may test the arrangement |
-| `choose` | `prompt`, `options` | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
+| `choose` | `prompt`, `options` (optional `scene`, shown above the question) | One question on its own. Options as above, plus `advance`: `false` is a gentle miss (reply shown, nothing changes or is spent, the question stays open). Use `false` only for real inferences; at least one option must advance |
 | `gather` | `conditions` (each with `text`), `need` | When any `need` of the conditions hold, "Tell Button" continues |
 | `give` | `offerings` (recipe ids) | A button per listed treat the player has brewed. Giving spends one; treats can always be brewed again |
 | `talk` | `lines` | A single line of conversation with "Listen". Prefer `conversation` |
@@ -192,6 +192,10 @@ A scene whose `canvas` is taller than wide, or that has `growth`, is drawn the w
 A part that ends with no `lines` goes straight on to the next when that is also with the familiar. Give a part `lines` when there should be a pause.
 
 Examples: Morel's tale in `content/tales.json`, and Wisp's scene, with stand-in words, in `tests/fixtures/wisp_moonwater_technical.json`. Tests: `tests/garden_test.gd`.
+
+### A Keeper in a painted frame
+
+A scene piece `{"keeper": "<keeper stage>", "at", "size", "order"}` draws whoever was brought there, as they were that day, filling the opening and cut off at its edges; with nobody brought it is left out. A piece with `"with_keeper": "<keeper stage>"` (a frame's rim) is drawn only when someone was brought. A keeper piece may have a `surface`: `wall` and `mask` (pictures the size of the painting), `portrait` (how much of the Keeper, the rest the wall's own paint), `warm` and `cool` (a faint cast from the upper left and lower right, in 0–255 steps) and `soften` (the mask's edge, in painting pixels). It changes only what is shown. A scene with `"fixed": true` has no categories: it is shown, never arranged (Selene's gallery). A keeper stage's `shows` draws a scene on the page that closes it, and `"atelier": true` adds a way to the Atelier beside the saved Keepers. The line test `{"keeper_named": "<keeper stage>"}` holds when the Keeper brought there has a name. A tale's `ending_pose` is the familiar on the ending page. Tests: `tests/selene_tale_test.gd`.
 
 ### Stars: a shape woken in a sky
 
@@ -382,7 +386,8 @@ Follow WORLD_GUIDE.md: short, concrete, the joke in the last clause, no obligati
 | An Occasion of Our Own (Velvet) | Velvet | 4 | A conversation with one question; make a mask (3 shapes × 6 fabrics × 4 ornaments, Velvet remarking now and then); the mirror (3); the masquerade (3) | **Narrative production candidate** (Dec 13), built as written. Placeholder art; labels and memory lines need review. *The Forgotten Masquerade* is kept as its earlier edition |
 
 | Where the Lanterns Go (Wisp) | Wisp | 6 | A conversation with one question; set the lantern on Moonwater (left, centre or right, previewed freely); the chosen passage; the far bank (3); home to the windowsill. 27 tellings | **Approved by Eren** (Dec 21; Astra's text in docs/tales/WISP_WHERE_THE_LANTERNS_GO.md). Luminosity E art. Two part titles and one button are Claude's |
+| A Moon of Many Faces (Selene) | Selene | 5 | A conversation over the empty gallery; a reflection found or the window (optional gather); a Keeper hung in the right-hand arch, or the frame left empty (optional keeper); where to look from; the first visitors and a last question | **Narrative approved** (Dec 22) |
 | When the Stars Remember (Nyx) | Nyx | 4 | A conversation with one question; a shape (cup, ears or lantern) woken in Starfall's sky, group by group; the shape's own evening and a last question; home. Needs Nyx and all five story pages | **Narrative approved** (Dec 22) |
 | Something Worth Keeping (Cinder) | Cinder | 4 | A conversation with one question; the quilt at the hearth or in the shade (previewed freely); an Ember Truffle shared, or just sitting (optional give); a last question and Cinder asleep. 36 tellings | **Approved by Eren** (Dec 22; docs/tales/CINDER_SOMETHING_WORTH_KEEPING.md). Approved nook and quilt art; Sleeping Loaf pose (CINDER-01 FP1) |
 
-Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story; Wisp a story (*A second ring*); Cinder a story (*Something Worth Keeping*); Nyx a story (*Out of Earshot*; notes show no titles). **Human playtime is not measured.**
+Rewards: Button gives a light and a story; Hex a colour, a light and a story; Velvet a colour, a whole look and a story; Wisp a story (*A second ring*); Cinder a story (*Something Worth Keeping*); Nyx a story (*Out of Earshot*; notes show no titles); Selene a story (*An Open Gallery*). **Human playtime is not measured.**

@@ -182,7 +182,7 @@ func next_thing(chosen: Dictionary) -> Button:
 				chosen[grid.name] = true
 				return grid.get_child(-1)
 		return named("TaleArrangeDone_")
-	for prefix in ["TaleNameDone_", "DiscoveryNameDone", "TaleAccept_", "TaleBeatNext_", "TaleAnswer_", "TaleOption_", "TaleSkyShape_", "TaleSkyWake_", "TaleSkyDone_", "TaleGive_", "TaleOnward_", "TaleListen_"]:
+	for prefix in ["TaleNameDone_", "DiscoveryNameDone", "TaleAccept_", "TaleBeatNext_", "TaleAnswer_", "TaleOption_", "TaleSkyShape_", "TaleSkyWake_", "TaleSkyDone_", "TaleCast_", "TaleGive_", "TaleOnward_", "TaleListen_", "TalePass_"]:
 		if named(prefix) != null: return named(prefix)
 	return null
 
@@ -199,6 +199,9 @@ func walk(id: String, times: int) -> Array:
 			if app.tales.done(id) or not app.tales.active(id): break
 			var stage: Dictionary = app.tales.stage(id)
 			if stage.type == "give": app.tales_view.advance(id, app.tales.offerings_ready(id)[0])
+			# A gather is the Journal card's: tell them, or (optional) pass it by.
+			elif stage.type == "gather" and app.tales.ready(id): app.tales_view.advance(id, "")
+			elif stage.type == "gather" and stage.get("optional", false): app.tales_view.after(id, app.tales.pass_by(id), false)
 			else: app.tales_view.open(id)
 			await settle(6)
 			continue

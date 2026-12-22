@@ -122,7 +122,9 @@ func facts() -> Dictionary:
 		for thing in experiment.methods: say.call("experiment %s method %s" % [experiment.id, thing.id])
 		for thing in experiment.phenomena: say.call("experiment %s %s from %s" % [experiment.id, thing.id, " and ".join(thing.of)])
 	for scene in MoonTales.shared_data().scenes:
-		for category in scene.categories:
+		# Shown, never arranged; its id is still kept in finished tales.
+		if scene.get("fixed", false): say.call("scene %s is shown as painted" % scene.id)
+		for category in scene.get("categories", []):
 			for option in category.options + category.get("retired_options", []): say.call("scene %s %s can be %s" % [scene.id, category.id, option.id])
 			for color in category.get("colors", []) + category.get("retired_colors", []): say.call("scene %s %s in %s" % [scene.id, category.id, color.id])
 			if category.get("colors", []).is_empty(): say.call("scene %s %s without a colour" % [scene.id, category.id])

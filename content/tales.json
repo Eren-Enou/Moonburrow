@@ -2447,6 +2447,392 @@
       "reward": {
         "note": "nyx_star_trace"
       }
+    },
+    {
+      "id": "selene_moon_gallery",
+      "name": "A Moon of Many Faces",
+      "familiar": "selene",
+      "status": "Selene's A Moon of Many Faces, approved by Eren on December 22, 2026 with the empty gallery and the right-hand Keeper snapshot (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/SELENE_A_MOON_OF_MANY_FACES.md). The Grimoire's title An Open Gallery is not shown: notes have no titles. Final release acceptance is separate.",
+      "requires": [
+        {
+          "kind": "familiar",
+          "id": "selene"
+        }
+      ],
+      "offer": "Selene is opening a gallery. She needs an opinion on the view.",
+      "opening": [
+        "Selene stands in a moonbeam, holding a small silver crescent against the wall.",
+        "“A portrait gallery,” she announces. “The moon has a different face every time I see it.”",
+        "“Naturally, it’s been studying me.”"
+      ],
+      "accept": "Visit the gallery",
+      "decline": "Not now",
+      "stages": [
+        {
+          "id": "two_faces",
+          "type": "conversation",
+          "title": "Look at the frames",
+          "hint": "Look at Selene’s studies.",
+          "pose": "res://assets/familiars/poses/selene_everyday.png",
+          "beats": [
+            {
+              "picture": "res://assets/tales/selene_gallery/gallery.png",
+              "lines": [
+                "“I stood in front of the left one for a good ten minutes.”",
+                "Selene steps back into the light.",
+                "“An excellent likeness. Difficult to maintain during supper.”"
+              ]
+            },
+            {
+              "lines": [
+                "On the windowsill are two scraps of paper. One shows a wavering circle. The other has a tiny square with rays coming out of it.",
+                "“The Mirror Pool at Moonwater Shallows. And a piece of fallen star-glass in Moonlit Meadow.”",
+                "You pick up the square. The rays take up nearly the whole page.",
+                "“That was a preliminary study,” says Selene. “Of the rays.”"
+              ]
+            },
+            {
+              "lines": [
+                "“Where else have you seen it? We could go and look. Or we could try the window.”"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "find_another_moon",
+          "type": "gather",
+          "title": "Find the moon twice",
+          "hint": "Recall a reflection or stay by the window.",
+          "go": "Wander",
+          "optional": true,
+          "pass": "Stay in the gallery",
+          "need": 1,
+          "conditions": [
+            {
+              "kind": "found",
+              "ids": [
+                "water_mirror"
+              ],
+              "text": "The Mirror Pool at Moonwater Shallows"
+            },
+            {
+              "kind": "found",
+              "ids": [
+                "meadow_starglass"
+              ],
+              "text": "Fallen star-glass in Moonlit Meadow"
+            }
+          ],
+          "lines": [
+            "You tell Selene about the reflection you found.",
+            "“It can look different without being a different moon.”",
+            "Selene regards the little square. “I suppose that one can stay.”"
+          ],
+          "skip_lines": [
+            "Selene tilts the silver crescent until a second one rises in the window glass.",
+            "“Two moons. And neither of us had to put on a coat.”",
+            "She leaves it tilted so you can see both."
+          ]
+        },
+        {
+          "id": "gallery_keeper",
+          "type": "keeper",
+          "title": "The right-hand frame",
+          "hint": "Choose a Keeper or leave the frame empty.",
+          "pose": "res://assets/familiars/poses/selene_everyday.png",
+          "optional": true,
+          "pass": "Leave the frame empty",
+          "atelier": true,
+          "shows": "selene_gallery",
+          "prompt": [
+            "“Would you care to show me someone from your sketchbook?”",
+            "“Or shall we give the moon the whole evening?”"
+          ],
+          "lines": [
+            "Selene studies the portrait of {keeper:gallery_keeper}.",
+            "“What a dreadful place I’ve been standing.”",
+            "She steps aside. Her shadow slips off the portrait."
+          ],
+          "skip_lines": [
+            "A sliver of moonlight falls across the stone inside the arch.",
+            "Selene leans forward. Her shadow covers it.",
+            "“Oh. Excuse me.”",
+            "She steps aside. The light comes back."
+          ]
+        },
+        {
+          "id": "second_frame",
+          "type": "choose",
+          "title": "The best view",
+          "hint": "Choose where to look from.",
+          "pose": "res://assets/familiars/poses/selene_everyday.png",
+          "scene": "selene_gallery",
+          "prompt": [
+            "“Now. Where would you put the first two visitors?”"
+          ],
+          "options": [
+            {
+              "id": "beside",
+              "text": "Side by side",
+              "reply": [
+                "You stand beside Selene. One ear is exactly in your line of sight.",
+                "“An unfortunate feature of the architecture.”",
+                "The ear folds down."
+              ],
+              "remember": "Selene moved one ear twice so you could see."
+            },
+            {
+              "id": "down_low",
+              "text": "Sit on the floor",
+              "reply": [
+                "Selene sits, then shifts a little to make room for you.",
+                "“A very fine angle. Nobody looking down their nose could see it.”"
+              ],
+              "remember": "You discovered a second study of the rays under the sill."
+            }
+          ]
+        },
+        {
+          "id": "gallery_opens",
+          "type": "conversation",
+          "title": "The first visitors",
+          "hint": "Attend the opening with Selene.",
+          "pose": "res://assets/familiars/poses/selene_everyday.png",
+          "beats": [
+            {
+              "if": {
+                "choice": "second_frame",
+                "is": "beside"
+              },
+              "lines": [
+                "You tip your head a little to the left.",
+                "Without looking round, Selene moves her ear another inch."
+              ]
+            },
+            {
+              "if": {
+                "choice": "second_frame",
+                "is": "down_low"
+              },
+              "pose": "res://assets/familiars/poses/selene_gallery_appreciation.png",
+              "lines": [
+                "From here you can see the underside of the sill. There’s a little square drawn on it, with rays.",
+                "“Another preliminary study,” says Selene."
+              ]
+            },
+            {
+              "pose": "res://assets/familiars/poses/selene_everyday.png",
+              "scene": "selene_gallery",
+              "lines": [
+                {
+                  "text": "“What shall we call it?” Selene asks.",
+                  "if": {
+                    "brought": "gallery_keeper"
+                  }
+                },
+                {
+                  "text": "You read the name from your sketchbook. “{keeper:gallery_keeper}.”",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "keeper_named": "gallery_keeper"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Selene tries it softly, then once more in her very best gallery voice.",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "keeper_named": "gallery_keeper"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "“{keeper:gallery_keeper}, by moonlight.”",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "keeper_named": "gallery_keeper"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "You point to the portrait. “That’s my Keeper.”",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "not": {
+                          "keeper_named": "gallery_keeper"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Selene clears her throat.",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "not": {
+                          "keeper_named": "gallery_keeper"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "“A Keeper, by moonlight.”",
+                  "if": {
+                    "all": [
+                      {
+                        "brought": "gallery_keeper"
+                      },
+                      {
+                        "not": {
+                          "keeper_named": "gallery_keeper"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "“I shall call it The Moon at the Right-Hand Edge.”",
+                  "if": {
+                    "not": {
+                      "brought": "gallery_keeper"
+                    }
+                  }
+                },
+                {
+                  "text": "The light slips a little further across the stone.",
+                  "if": {
+                    "not": {
+                      "brought": "gallery_keeper"
+                    }
+                  }
+                },
+                {
+                  "text": "“The Moon, a Little Further In.”",
+                  "if": {
+                    "not": {
+                      "brought": "gallery_keeper"
+                    }
+                  }
+                },
+                {
+                  "text": "You wait.",
+                  "if": {
+                    "not": {
+                      "brought": "gallery_keeper"
+                    }
+                  }
+                },
+                {
+                  "text": "“I can see this one’s going to keep me busy.”",
+                  "if": {
+                    "not": {
+                      "brought": "gallery_keeper"
+                    }
+                  }
+                }
+              ],
+              "id": "moon_favourite",
+              "ask": "“Which face do you think is the moon’s favourite?”",
+              "options": [
+                {
+                  "id": "both",
+                  "text": "It made room for both.",
+                  "reply": [
+                    "“Yes. Though I distinctly recall being the one who moved.”"
+                  ],
+                  "remember": "You noticed there was light enough for both frames."
+                },
+                {
+                  "id": "changing",
+                  "text": "It kept changing its mind.",
+                  "reply": [
+                    "“A perfectly sensible thing to do. It hasn’t finished looking.”"
+                  ],
+                  "remember": "You watched the moonlight move before it could pick a favourite."
+                },
+                {
+                  "id": "floor",
+                  "text": "I like it best from here.",
+                  "reply": [
+                    "Selene looks over at you. “Then we shall reserve these places.”"
+                  ],
+                  "remember": "You liked the gallery best from just where you were."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ending": [
+        "Selene puts the silver crescent on the sill.",
+        "“I was going to open with a speech.”",
+        "She looks from you to the right-hand frame.",
+        "“How long have we been here?”",
+        "The moonlight has reached the other side of the sill.",
+        "“Oh,” says Selene. “I think we’re open.”"
+      ],
+      "ending_scene": "selene_gallery",
+      "memory": [
+        {
+          "text": "Selene announced a portrait of {keeper:gallery_keeper} in her very best gallery voice.",
+          "if": {
+            "brought": "gallery_keeper"
+          }
+        },
+        {
+          "text": "Each time the moon moved, Selene gave the painting a new title.",
+          "if": {
+            "not": {
+              "brought": "gallery_keeper"
+            }
+          }
+        },
+        "The little silver crescent sat on the sill. The opening speech was never given."
+      ],
+      "afterwards": [
+        "“If you and I sit very still, the moon thinks it has the gallery to itself.”",
+        {
+          "if": {
+            "choice": "second_frame",
+            "is": "beside"
+          },
+          "text": "“I’ve seen to the architecture.” Selene lowers one ear."
+        },
+        {
+          "if": {
+            "choice": "second_frame",
+            "is": "down_low"
+          },
+          "text": "“I’ve taken a cushion to the gallery. For the visitors. I’m merely checking it.”"
+        }
+      ],
+      "reward": {
+        "note": "selene_moon_gallery"
+      }
     }
   ],
   "scenes": [
@@ -3846,6 +4232,62 @@
         }
       ],
       "status": "Cinder's approved nook and quilt places (Eren, December 20; art/technical-production-phase-v cinder manifest @ 886127f). Saved ids are permanent."
+    },
+    {
+      "id": "selene_gallery",
+      "name": "Selene's gallery",
+      "canvas": [
+        1586,
+        992
+      ],
+      "fixed": true,
+      "base": [
+        {
+          "art": "res://assets/tales/selene_gallery/gallery.png",
+          "at": [
+            0,
+            0
+          ],
+          "order": 0
+        },
+        {
+          "keeper": "gallery_keeper",
+          "at": [
+            900,
+            133
+          ],
+          "size": [
+            465,
+            607
+          ],
+          "order": 20,
+          "surface": {
+            "wall": "res://assets/tales/selene_gallery/gallery.png",
+            "mask": "res://assets/tales/selene_gallery/arch_right_mask.png",
+            "portrait": 0.92,
+            "warm": [
+              6,
+              4,
+              0
+            ],
+            "cool": [
+              -2,
+              -2,
+              2
+            ],
+            "soften": 1.2
+          }
+        },
+        {
+          "art": "res://assets/tales/selene_gallery/right_rim.png",
+          "at": [
+            880,
+            100
+          ],
+          "order": 30,
+          "with_keeper": "gallery_keeper"
+        }
+      ]
     }
   ],
   "experiments": [

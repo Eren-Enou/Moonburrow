@@ -84,6 +84,7 @@ func run() -> void:
 	done["wisp_lanterns"] = {"picks": {"from_over_there": "two_lights", "did_you_see": "our_light"}, "scenes": {"wisp_moonwater": {"position": {"option": "right", "color": ""}}}}
 	done["cinder_keeping"] = {"picks": {"cinder_notice": "mend", "cinder_shared_truffle": "ember_truffle", "cinder_company": "fetch"}, "scenes": {"cinder_resting_nook": {"quilt": {"option": "shadow_end", "color": ""}}}}
 	done["nyx_stars"] = {"picks": {"nyx_first_look": "near", "nyx_starfall_trace": "ears", "nyx_departure": "stay"}}
+	done["selene_moon_gallery"] = {"picks": {"second_frame": "down_low", "moon_favourite": "both"}}
 	check(app.store.save(app.state), "The finished tales are a sound save")
 	check(app.atelier.save_keeper("", "Birch", "", looks[1].appearance).ok and app.atelier.delete_keeper(keeper).ok, "One guest has since left")
 	app.show_page("Home")

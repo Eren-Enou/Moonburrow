@@ -404,6 +404,7 @@ scene morel_dream_habitat shelter can be bark
 scene morel_dream_habitat shelter can be leaf
 scene morel_dream_habitat shelter can be open
 scene morel_dream_habitat shelter without a colour
+scene selene_gallery is shown as painted
 scene velvet_mask ornament can be amethyst
 scene velvet_mask ornament can be none
 scene velvet_mask ornament can be pearl
@@ -443,6 +444,7 @@ story nyx_star_trace of nyx
 story nyx_watch of nyx
 story selene_incense of selene
 story selene_mirror of selene
+story selene_moon_gallery of selene
 story selene_pool of selene
 story velvet_curio of velvet
 story velvet_gothic of velvet
@@ -559,6 +561,19 @@ tale nyx_stars remembers nyx_starfall_trace: cup
 tale nyx_stars remembers nyx_starfall_trace: ears
 tale nyx_stars remembers nyx_starfall_trace: lantern
 tale nyx_stars with nyx
+tale selene_moon_gallery can be at find_another_moon
+tale selene_moon_gallery can be at gallery_keeper
+tale selene_moon_gallery can be at gallery_opens
+tale selene_moon_gallery can be at second_frame
+tale selene_moon_gallery can be at two_faces
+tale selene_moon_gallery gives note selene_moon_gallery
+tale selene_moon_gallery remembers a Keeper at gallery_keeper
+tale selene_moon_gallery remembers moon_favourite: both
+tale selene_moon_gallery remembers moon_favourite: changing
+tale selene_moon_gallery remembers moon_favourite: floor
+tale selene_moon_gallery remembers second_frame: beside
+tale selene_moon_gallery remembers second_frame: down_low
+tale selene_moon_gallery with selene
 tale velvet_masquerade can be at costume
 tale velvet_masquerade can be at guest
 tale velvet_masquerade can be at inspiration

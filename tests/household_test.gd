@@ -193,7 +193,7 @@ func room_checks() -> void:
 	bubble = room.get_node("SpeechBubble")
 	check(bubble.text == exchange.lines[1].text, "and the other answers")
 	app.household.last_moment = {"follow": exchange.follow.duplicate()}
-	app.tales.record().done = {"button_table": {"picks": {}}, "hex_spell": {"picks": {}}, "velvet_masquerade": {"picks": {}}, "cinder_keeping": {"picks": {}}}
+	app.tales.record().done = {"button_table": {"picks": {}}, "hex_spell": {"picks": {}}, "velvet_masquerade": {"picks": {}}, "cinder_keeping": {"picks": {}}, "selene_moon_gallery": {"picks": {}}}
 	app.interact("cinder", room.get_node("Familiar_cinder"))
 	await settle()
 	check((room.get_node("SpeechBubble") as Label).text == exchange.follow.cinder, "Tapping one of them carries on from what was said")
