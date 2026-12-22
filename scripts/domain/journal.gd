@@ -175,7 +175,15 @@ func finish(id: String) -> Dictionary:
 		gained.append("A new Keeper colour: " + MoonWandering.shared_data().palettes[palette].name)
 	var light := MoonSanctuary.atmosphere_for(id)
 	if not light.is_empty(): gained.append("A new atmosphere for the burrow: " + str(light.name))
-	return {"ok": true, "message": item.name + " — finished.", "text": item.done_text, "rewards": gained}
+	return {"ok": true, "message": item.name + " — finished.", "text": done_text(item), "rewards": gained}
+
+# A finished project's words. One that speaks of a friend who has not come
+# home yet says only its `away` words (the same line without that friend, or
+# nothing), so nobody is met in the Journal before they arrive.
+func done_text(item: Dictionary) -> String:
+	var away: Dictionary = item.get("away", {})
+	if not away.is_empty() and str(away.familiar) not in state.value.familiars: return str(away.text)
+	return str(item.done_text)
 
 func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 	var errors := PackedStringArray()
@@ -190,6 +198,8 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		if item.id in ids: errors.append("Duplicate project: " + item.id)
 		ids.append(item.id)
 		if not ResourceLoader.exists(item.icon): errors.append("Missing project icon: " + item.id)
+		if item.has("away") and (not item.away is Dictionary or cat.find_entry("familiars", str(item.away.get("familiar", ""))).is_empty() or not item.away.get("text") is String or not (str(item.away.text).is_empty() or str(item.done_text).contains(str(item.away.text)))):
+			errors.append("Project %s: away names a familiar and the part of done_text said while they are not home" % item.id)
 		if int(item.need) < 1 or int(item.need) > item.ideas.size(): errors.append("Need must be between 1 and the number of ideas: " + item.id)
 		var palette: String = item.get("reward", {}).get("palette", "")
 		if palette.is_empty() or not wandering.data.palettes.has(palette): errors.append("Project without a known colour reward: " + item.id)

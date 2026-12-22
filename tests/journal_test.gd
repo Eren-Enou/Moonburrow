@@ -43,6 +43,17 @@ func domain_checks() -> void:
 	check(journal.data.projects.size() >= 8, "At least eight projects")
 	for item in journal.data.projects:
 		check(int(item.need) < item.ideas.size(), "%s can be finished in more than one way" % item.name)
+	# A finished project never speaks of a friend who may not be home yet.
+	var everyone: Array = catalog.section("familiars").map(func(entry: Dictionary) -> String: return str(entry.id))
+	for item in journal.data.projects:
+		for entry in catalog.section("familiars"):
+			if int(item.get("friends", 0)) < everyone.size() and str(item.done_text).contains(str(entry.name)):
+				check(str(item.get("away", {}).get("familiar", "")) == str(entry.id), "%s speaks of %s only once %s is home" % [item.name, entry.name, entry.name])
+				state.value.familiars = everyone.filter(func(id: String) -> bool: return id != str(entry.id))
+				check(not journal.done_text(item).contains(str(entry.name)) and (journal.done_text(item).is_empty() or str(item.done_text).contains(journal.done_text(item))), "%s without %s: the same words, less %s" % [item.name, entry.name, entry.name])
+				state.value.familiars = everyone.duplicate()
+				check(journal.done_text(item) == item.done_text, "%s with %s home: every word" % [item.name, entry.name])
+	state.value.familiars = []
 	check(journal.visible_projects().is_empty(), "No projects before the first friend")
 	state.value.familiars = ["button"]
 	var first := journal.visible_projects().map(func(item: Dictionary) -> String: return item.id)

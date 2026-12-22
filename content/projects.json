@@ -130,7 +130,8 @@
       "reward": {
         "palette": "lavender_frost"
       },
-      "done_text": "There has been some admiring of reflections. Mostly by Selene, but still."
+      "done_text": "There has been some admiring of reflections. Mostly by Selene, but still.",
+      "away": {"familiar": "selene", "text": "There has been some admiring of reflections."}
     },
     {
       "id": "midnight_salon",
@@ -161,7 +162,8 @@
       "reward": {
         "palette": "midnight_ink"
       },
-      "done_text": "Velvet has declared the salon open. Nobody is sure what happens at a salon, but everyone is invited."
+      "done_text": "Velvet has declared the salon open. Nobody is sure what happens at a salon, but everyone is invited.",
+      "away": {"familiar": "velvet", "text": "Nobody is sure what happens at a salon, but everyone is invited."}
     },
     {
       "id": "violet_hour",
@@ -354,7 +356,8 @@
       "reward": {
         "palette": "nebula"
       },
-      "done_text": "Selene has stopped looking out of the window. There is, she says, no longer any need."
+      "done_text": "Selene has stopped looking out of the window. There is, she says, no longer any need.",
+      "away": {"familiar": "selene", "text": ""}
     },
     {
       "id": "many_places",
@@ -444,7 +447,8 @@
       "reward": {
         "palette": "velvet_noir"
       },
-      "done_text": "Velvet has inspected the wardrobe and pronounced it adequate. Velvet is crying a little, beautifully."
+      "done_text": "Velvet has inspected the wardrobe and pronounced it adequate. Velvet is crying a little, beautifully.",
+      "away": {"familiar": "velvet", "text": ""}
     },
     {
       "id": "every_story",
@@ -504,7 +508,8 @@
       "reward": {
         "palette": "twilight_pink"
       },
-      "done_text": "Tonight the burrow is one thing. Tomorrow it can be another. Cinder would like it to be warm both times."
+      "done_text": "Tonight the burrow is one thing. Tomorrow it can be another. Cinder would like it to be warm both times.",
+      "away": {"familiar": "cinder", "text": "Tonight the burrow is one thing. Tomorrow it can be another."}
     }
   ]
 }

@@ -112,7 +112,7 @@ func card(item: Dictionary) -> void:
 	row.add_child(text)
 	var finished := domain.done(item.id)
 	text.add_child(MoonUI.label(item.name + ("  ✦" if finished else ""), 24, MoonUI.GOLD))
-	text.add_child(MoonUI.label(item.done_text if finished else item.blurb, 18, Color("d8cce4")))
+	text.add_child(MoonUI.label(domain.done_text(item) if finished else item.blurb, 18, Color("d8cce4")))
 	var palette: Dictionary = MoonWandering.shared_data().palettes[item.reward.palette]
 	if finished:
 		var light := MoonSanctuary.atmosphere_for(item.id)
@@ -150,7 +150,7 @@ func finish_project(id: String) -> void:
 	box.name = "ProjectDialog"
 	var art := MoonUI.image(item.icon, Vector2(0, 150))
 	box.add_child(art)
-	box.add_child(MoonUI.label(item.done_text, 21))
+	if not str(result.text).is_empty(): box.add_child(MoonUI.label(str(result.text), 21))
 	for line in result.rewards:
 		var reward := MoonUI.label("✦ " + line, 19, MoonUI.GOLD)
 		reward.name = "ProjectReward"
