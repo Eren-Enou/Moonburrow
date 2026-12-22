@@ -2155,7 +2155,7 @@
       "id": "nyx_stars",
       "name": "When the Stars Remember",
       "familiar": "nyx",
-      "status": "Nyx's When the Stars Remember, approved by Eren on December 22, 2026 with Ears V2 and Lantern V2 (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/NYX_WHEN_THE_STARS_REMEMBER.md). NYX-00-H5 for speech (the handoff's H4 is a typo, MSG-0113). The Grimoire's title Out of Earshot is not shown: notes have no titles. Final release acceptance is separate.",
+      "status": "Nyx's When the Stars Remember, approved by Eren on December 22, 2026 with Ears V2 and Lantern V2 (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/NYX_WHEN_THE_STARS_REMEMBER.md). NYX-00-H5 for speech (the handoff's H4 is a typo, MSG-0113). The Grimoire note begins with its title, Out of Earshot (Eren, December 22). Final release acceptance is separate.",
       "requires": [
         {
           "kind": "familiar",
@@ -2453,7 +2453,7 @@
       "id": "selene_moon_gallery",
       "name": "A Moon of Many Faces",
       "familiar": "selene",
-      "status": "Selene's A Moon of Many Faces, approved by Eren on December 22, 2026 with the empty gallery and the right-hand Keeper snapshot (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/SELENE_A_MOON_OF_MANY_FACES.md). The Grimoire's title An Open Gallery is not shown: notes have no titles. Final release acceptance is separate.",
+      "status": "Selene's A Moon of Many Faces, approved by Eren on December 22, 2026 with the empty gallery and the right-hand Keeper snapshot (Studio zips/Moonburrow-Studio-Approved (1).zip; docs/tales/SELENE_A_MOON_OF_MANY_FACES.md). The Grimoire note begins with its title, An Open Gallery (Eren, December 22). Final release acceptance is separate.",
       "requires": [
         {
           "kind": "familiar",

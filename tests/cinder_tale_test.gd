@@ -205,7 +205,7 @@ func approved_words() -> void:
 	check(registered(quilt.options[0].layers) == ["contact_shadow.png (297, 349) 10", "quilt.png (289, 325) 20"], "The hearth registration")
 	check(registered(quilt.options[1].layers) == ["contact_shadow.png (792, 349) 10", "quilt.png (784, 325) 20"], "The shade registration")
 	check(quilt.options[0].reaction == "“Warms through. Useful quality.”" and quilt.options[1].reaction == "“Doesn’t glare. That’s a point in its favor.”", "The preview lines")
-	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"Cinder says the good quilt has two ends. One was left for the Keeper.\""), "The Grimoire note's words")
+	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"Something Worth Keeping · Cinder says the good quilt has two ends. One was left for the Keeper.\""), "The Grimoire note's words")
 
 func registered(layers: Array) -> Array:
 	return layers.map(func(layer: Dictionary) -> String: return "%s %s %d" % [str(layer.art).get_file(), str(Vector2i(int(layer.at[0]), int(layer.at[1]))), int(layer.order)])

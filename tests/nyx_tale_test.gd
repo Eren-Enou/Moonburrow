@@ -254,7 +254,7 @@ func approved_words() -> void:
 	check(sky.options.map(func(option: Dictionary) -> String: return option.id) == ["cup", "ears", "lantern"] and sky.options.map(func(option: Dictionary) -> String: return option.text) == ["The Cup", "The Ears", "The Lantern"], "Three shapes")
 	check(str(item.stages[0].pose).ends_with("nyx_stars.png") and str(item.stages[3].pose).ends_with("nyx_everyday.png"), "Beneath the Stars (FP2) at Starfall, H5 at home")
 	check(item.ending_sky == SKY and item.reward == {"note": NOTE} and not item.has("ending_scene"), "The sky in the memory only; one note")
-	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"Somewhere between home and Starfall, the kettle falls quiet. We gave an ordinary evening a shape we could find again.\""), "The Grimoire note's words")
+	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"Out of Earshot · Somewhere between home and Starfall, the kettle falls quiet. We gave an ordinary evening a shape we could find again.\""), "The Grimoire note's words")
 	# Registration, as Codex's manifests have it (art b84914c).
 	var routes: Dictionary = MoonTales.sky_def(str(sky.sky)).routes
 	check(at(routes.cup.trails[0]) == Vector2i(411, 334) and at(routes.cup.stars[0]) == Vector2i(395, 320) and at(routes.cup.stars[3]) == Vector2i(372, 297), "Cup registration")

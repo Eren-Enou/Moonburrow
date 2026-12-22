@@ -53,6 +53,9 @@ and 56 (ce32856) stay recoverable from their checksummed builds.
 
 ## Release steps, in order, each needing Eren
 
+- [x] Version 1.0.0, code 100 (Eren, December 22); feature freeze. Candidate: RELEASE_1.0.0.md.
+- [ ] Portable signing-key backup, on separate media, opened and checked (Eren personally; RELEASE_SIGNING.md).
+- [ ] Eren approves the final candidate commit.
 - [ ] Merge decisions (MB-0001 and `feat/wisp-morel-integration`).
 - [ ] Final signed build from the approved commit, its checksum archived, installed as an update on the phone with progress kept.
 - [ ] README, known issues and release notes match the shipped build.

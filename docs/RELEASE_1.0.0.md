@@ -1,0 +1,70 @@
+# Moonburrow 1.0.0 — release candidate (prepared December 22, 2026)
+
+**Status: candidate, not released.** Eren approves the final candidate before
+any of these happen: the final signed build (`-Action Build`), the merge into
+`main`, the gift package, and any upload. Feature freeze is in effect
+(Eren, December 22). Playtest 59 and Eren's own saves are left as they are.
+
+## What ships
+
+| | |
+|---|---|
+| Version | **1.0.0, version code 100** (Eren, December 22) |
+| Package | `org.moonburrow.sanctuary`, name "Moonburrow" |
+| Signer | the permanent key, certificate SHA-256 `83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a` |
+| Permissions | VIBRATE only; no internet permission, no accounts, analytics or ads |
+| Content | all eight familiars and their tales; the vector Keeper (the painted Atelier stays on its development branch) |
+| Not included | tests, tools, docs, the playtest chooser, pilot and painted-candidate art (checked by `tests/test_android_release_isolation.py` and `tools/preflight.py`) |
+| Size | about 115 MB (Playtest 59: 115,461,891 bytes) |
+
+## How the final build is made (after Eren's approval)
+
+1. The approved commit is pushed on `feat/wisp-morel-integration`; its hash is recorded here.
+2. `tools/run_checks.ps1` under the lease, on that exact commit. It must end with
+   "All requested Moonburrow checks and host Android safety tests passed without Godot error logs."
+3. `tools/release_signing.ps1 -Action Verify -SigningDirectory <the signing folder>`, then
+   `-Action Build` to a new path in `build/release/`. Never `-Action New`.
+4. Inspect: certificate as above, v2/v3 signatures, not debuggable, VIBRATE only,
+   package `org.moonburrow.sanctuary`, versionName 1.0.0, versionCode 100.
+5. `python tools/gift_package.py --apk build/release/<apk> --url <page> --out build/gift`
+   (without `--draft`). It refuses anything but the permanent-key, non-debuggable game.
+6. Record the APK SHA-256, size, commit and certificate in BUILD_VERIFICATION.md and
+   in `build/gift/archive/`. Keep the archive beside the key backup.
+7. The merge into `main` only on Eren's separate go-ahead.
+
+A rebuild of the same commit has identical content but a different APK hash (zip
+timestamps and the signing block). Verify a rebuild by commit, certificate and
+extracted content, not by APK hash.
+
+## Installing the gift
+
+The recipient's phone has never had Moonburrow, so this is a fresh install.
+The gentlest way is in person (GIFT_DELIVERY.md):
+
+1. On the phone, if it is a recent Galaxy: Settings › Security and privacy › Auto
+   Blocker, off for the moment of installing.
+2. Open the APK (from the page, a cable or Files). Allow "Install unknown apps" for
+   that one app when asked, and take the permission back afterwards.
+3. Install, then open Moonburrow. No account, no internet, no setup.
+4. Turn Auto Blocker back on.
+
+**Updates later:** install a newer APK signed with the same key over the top.
+Progress stays. Never uninstall first. Google's developer-verification rules
+reach most countries during 2027; see GIFT_DELIVERY.md for the free
+limited-distribution registration before any update is sent next year.
+
+**Eren's Moto G:** the main Moonburrow app there is debug-signed, so the gift
+cannot install over it as an update. Leave it alone. Playtest 59 lives in its own
+package (`org.moonburrow.sanctuary.playtest`) and is unaffected by the gift.
+
+## Known limitations shipped with 1.0.0
+
+- No phone has yet had a human playthrough of all eight tales (Eren's check of 59).
+- Compact buttons are about 43 dp on the Moto G, under Android's advised 48.
+- The first growth-page turn pauses once (246 ms measured in Playtest 55).
+- Makeup has no styles yet; Neon Menagerie has no early look; two Wanderings finds
+  use stand-in icons; Moon Dust has no use once every treasure is kept.
+- Button's, Hex's, Velvet's and Morel's Grimoire notes have no titles (their
+  handoffs give none); the other four begin with theirs.
+- "Save as a picture" is unproven on Android.
+- KNOWN_ISSUES.md has the full list.

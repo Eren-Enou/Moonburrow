@@ -240,7 +240,7 @@ func approved_words() -> void:
 	check(item.stages[3].options.map(func(option: Dictionary) -> String: return option.text) == ["Side by side", "Sit on the floor"], "Two places to look from")
 	check(item.stages[4].beats.back().options.map(func(option: Dictionary) -> String: return option.id) == ["both", "changing", "floor"], "The answers in table order")
 	check(item.ending_scene == GALLERY and item.reward == {"note": NOTE} and not item.has("ending_keeper"), "The gallery at the end; one note; no second portrait")
-	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"Selene saved the second frame for the moonlight. By the time she thought to open the gallery, the first two visitors had been there for ages.\""), "The Grimoire note's words")
+	check(FileAccess.get_file_as_string("res://content/wanderings.json").contains("\"text\": \"An Open Gallery · Selene saved the second frame for the moonlight. By the time she thought to open the gallery, the first two visitors had been there for ages.\""), "The Grimoire note's words")
 	# The picture, as Codex's manifests have it.
 	var scene := MoonTales.scene_def(GALLERY)
 	check(scene.canvas == [1586.0, 992.0] and scene.fixed, "SELENE-04 V1 at 1586 x 992, shown, never arranged")

@@ -185,4 +185,4 @@ func approved_words() -> void:
 		check(option.layers.map(func(layer: Dictionary) -> Array: return [int(layer.at[0]), int(layer.at[1])]) == expected[option.id], option.id + ": E's four pieces at Codex's registration")
 		check(option.layers.map(func(layer: Dictionary) -> String: return str(layer.art).get_file()) == ["reflection.png", "glow.png", "air_halo.png", "lantern.png"], option.id + ": drawn reflection, glow, halo, lantern")
 	var note: Array = MoonWandering.shared_data().notes.filter(func(entry: Dictionary) -> bool: return entry.id == NOTE)
-	check(note.size() == 1 and note[0].familiar == "wisp" and note[0].text == "A lantern, a polishing cloth, and two circles in the dust. Wisp is very particular about which parts of the windowsill get cleaned.", "The Grimoire note")
+	check(note.size() == 1 and note[0].familiar == "wisp" and note[0].text == "A second ring · A lantern, a polishing cloth, and two circles in the dust. Wisp is very particular about which parts of the windowsill get cleaned.", "The Grimoire note")

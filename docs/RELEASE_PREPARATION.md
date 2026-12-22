@@ -23,7 +23,7 @@ Related: RELEASE_SIGNING.md (identity and backup procedure), RELEASE_CHECKLIST.m
 | `org.moonburrow.sanctuary.qa` | Isolated update tests | permanent | QA24 installed. |
 | `org.moonburrow.sanctuary.playtest` | Fresh/established playtest with a chooser | permanent | Test-only entry scene; never in the shipping package. |
 
-Versioning: `export_presets.cfg` is at 0.3.0 / code 17. A release must use a version code higher than anything installed under the same package. Isolated builds take `-QaVersionCode` and never edit the production preset. Proposal: the gift ships as 1.0.0 with code 100, leaving room below for candidates. The developer decides.
+Versioning: `export_presets.cfg` is at **1.0.0 / code 100** (Eren, December 22; the release candidate is in [RELEASE_1.0.0.md](RELEASE_1.0.0.md)). A release must use a version code higher than anything installed under the same package. Isolated builds take `-QaVersionCode` and never edit the production preset. Proposal: the gift ships as 1.0.0 with code 100, leaving room below for candidates. The developer decides.
 
 ## 3. Install and update paths (decision needed)
 
