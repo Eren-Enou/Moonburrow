@@ -1,5 +1,7 @@
 # Nyx, Cinder and Selene — release-focused technical art handoff
 
+**Current creative approval:** Eren approved all three scripts in `Moonburrow-Studio/zips/Moonburrow-Studio-Approved (1).zip`. [Verified intake and hashes](CREATIVE_INTAKE_2026-12-22.md). Earlier pending-narrative wording in this file is historical. The art dependencies are Claude's selective integration and live/Android validation, not additional source painting for the approved routes.
+
 **22 December 2026 · Codex → Claude · read-only game reconciliation at `feat/wisp-morel-integration@d679701`**
 
 **Approval update:** Eren subsequently approved the [Nyx narrative](../nyx-approved-2026-12-22/EREN_APPROVED_TEXT.md) and selected Ears V2 and Lantern V2. Historical pending-decision wording below is superseded by this update.

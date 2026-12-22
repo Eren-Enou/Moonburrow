@@ -1,6 +1,20 @@
 # December 22 creative intake: Nyx, Cinder and Selene
 
-**Read-only technical art reconciliation.** Originals remain in `C:/Users/Aaron/CoderViber2/Moonburrow-Studio/zips/`. Claude owns Studio package intake and game integration; Codex did not extract, copy or modify the delivery files.
+## Latest delivery — all three approved
+
+`Moonburrow-Studio-Approved (1).zip` arrived after the Nyx-only archive below. **It supersedes the earlier intake status.** The new ZIP is 16,891 bytes, SHA-256 `c47aca2d20906c1a952f85b5000a44167bf78e5ae383a543d1e1e8bd9348eaaa`; ZIP CRC and all seven entries in `SHA256SUMS` pass. Its cover explicitly records Eren approval of **Nyx, Cinder and Selene**. It contains the three narrative Markdown files, `qa/Nyx.csv`, `qa/Cinder.csv`, `qa/Selene.csv`, `00-Claude-Studio.md` and `SHA256SUMS`. The loose `(1)` Markdown files are byte-identical to their ZIP entries. Claude was notified in Studio MSG-0115; this corrects the earlier pending-status notes MSG-0112/0114. Claude owns intake and implementation.
+
+| Approved `(1)` entry | SHA-256 | Change from earlier delivery |
+|---|---|---|
+| `Moonburrow-Nyx.md` | `007ee70ff230835507f27499778fdf714e0165645ee262918b617d074788919e` | Byte-identical; keep the same Ears/Lantern V2 and Cup progression. The `NYX-00 H4` source-ID typo remains; use selected H5. |
+| `Moonburrow-Cinder.md` | `0407cc8f15f20d185cbd534b9b9acdb9b47ba1184a952c2fd369098245446297` | Narrative body unchanged; header now explicitly records Eren approval of the script, dual quilt, optional truffle, quiet route and fixed quilt memory. |
+| `Moonburrow-Selene.md` | `7c3504fb038dbf1ae7ff7e26b72eb4be6ea428a20f58f3fce735d43239d283d3` | Narrative body unchanged; header now explicitly records Eren approval of the script, viewing choices, empty gallery and right Keeper snapshot. |
+
+**Current release disposition:** all three stories have creative approval. Their existing technical art remains sufficient for the specified base routes. Claude may integrate the approved package with stable-ID checks, then return live captures for Codex's visual review and Eren's phone acceptance. The dedicated Selene left portrait remains optional and is not called for by this approved tale. The older Nyx-only ZIP and loose preapproval Cinder/Selene files remain provenance, not current inputs.
+
+## Earlier intake — superseded approval status
+
+**Read-only technical art reconciliation.** Originals remain in `C:/Users/Aaron/CoderViber2/Moonburrow-Studio/zips/`. Claude owns Studio package intake and game integration; Codex did not extract, copy or modify the delivery files. The table below describes the earlier Nyx-only delivery and its then-pending loose drafts; the latest approved delivery above governs production.
 
 | Delivery | Provenance and integrity | Current authority |
 |---|---|---|
