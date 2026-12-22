@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -44,13 +45,17 @@ sections.append('<section><h2>Nyx — Ears and Lantern V2 decision</h2><p><b>Awa
         "lantern-v1-v2-four-stages-363.png", "lantern-v1-v2-four-stages-480.png", "lantern-completed-native.png")) +
     '<p>' + link("nyx/README.md", nyx / "README.md", "Measurements and acceptance limits") + '</p></section>')
 
-wisp = STUDIO / "handoffs/claude/wisp-lanterns-3"
-sections.append('<section><h2>Wisp — integration correction for Claude</h2><p><b>Engineering P1, not an artistic choice.</b> The far-bank H5 correction and larger confirmed painting work. The preview and afloat passage still show Wisp holding a lantern while one is on the water. Use lantern-free H5 there; FP3 returns at retrieval. Preserving this state would imply a second lantern. Evidence is desktop Godot at phone layout sizes, not Android.</p>' +
-    ''.join(picture(f"wisp/{n}.png", wisp / "moto-g" / f"{n}.png", n.replace('_', ' ')) for n in (
-        "preview_left", "afloat_left", "afloat_centre", "afloat_right", "journal_under_way", "grimoire_wisp", "memory_left")) +
-    picture("wisp/far-bank-h5.png", wisp / "walk-moto-g/wisp_lanterns_11.png", "Far-bank H5 after correction") +
-    picture("wisp/retrieval-fp3.png", wisp / "walk-moto-g/wisp_lanterns_13.png", "FP3 at retrieval") +
-    '<p>' + link("wisp/technical-review.md", ROOT / "docs/art-review/wisp-approved-2026-12-21/INTEGRATED_FAE5CA9_REVIEW.md", "Seven-item art review") + '</p></section>')
+wisp_before = STUDIO / "handoffs/claude/wisp-lanterns-3"
+wisp_after = STUDIO / "handoffs/claude/wisp-lanterns-4"
+sections.append('<section><h2>Wisp — pose continuity resolved in engineering</h2><p><b>Technical correction accepted at d679701.</b> The left comparison shows the earlier duplicate lantern; the new preview and confirmed passages use lantern-free H5 while the single lantern floats. FP3 returns at retrieval. Registered water light and enlarged painting remain intact. The screenshots are desktop Godot at phone layout sizes, not Android acceptance.</p>' +
+    picture("wisp/before-afloat-left.png", wisp_before / "moto-g/afloat_left.png", "Before: Wisp still holds a duplicate lantern") +
+    ''.join(picture(f"wisp/after-{n}.png", wisp_after / "moto-g" / f"{n}.png", "After: " + n.replace('_', ' ')) for n in (
+        "preview_left", "afloat_left", "preview_right", "afloat_right")) +
+    picture("wisp/journal.png", wisp_before / "moto-g/journal_under_way.png", "Readable in-progress Journal") +
+    picture("wisp/grimoire.png", wisp_before / "moto-g/grimoire_wisp.png", "Readable Grimoire note") +
+    picture("wisp/memory.png", wisp_before / "moto-g/memory_left.png", "Readable selected-placement memory") +
+    picture("wisp/retrieval-fp3.png", wisp_before / "walk-moto-g/wisp_lanterns_13.png", "FP3 returns at retrieval") +
+    '<p>' + link("wisp/technical-review.md", ROOT / "docs/art-review/wisp-approved-2026-12-21/INTEGRATED_D679701_REVIEW.md", "Focused acceptance review") + '</p></section>')
 
 atelier = VI / "atelier-clothing-study"
 intake = ROOT / "art-source/atelier-phase-vi/intake"
@@ -83,7 +88,7 @@ sections.append("<section><h2>Cinder and Selene — existing approved directions
     ''.join(picture(f"selene/{n}", selene / n, n.replace('-', ' ')) for n in ("right-surface-native.png", "right-surface-480.png", "paired-surface-native.png", "paired-surface-480.png")) +
     '<p>' + link("selene/portrait-brief.md", T / "selene-portrait-intake/ASTRA_BRIEF.md", "Dedicated Selene left portrait brief") + '</p></section>')
 
-header = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moonburrow Creative Review 04</title><style>body{background:#17131f;color:#f0e8df;font:18px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:2rem}h1,h2{color:#e1c58d}section{border-top:1px solid #675975;padding:1.5rem 0}figure{margin:1.5rem 0;background:#211b2b;padding:1rem}img{display:block;max-width:100%;height:auto;margin:auto}a{color:#dfc6ee}figcaption{font-size:.9rem;color:#d1c5d3;margin-top:.5rem}</style><h1>Moonburrow Creative Review 04</h1><p>December 21, 2026 · Technical art review for Eren and Astra. Open this file after extracting the ZIP. All image links are inside the package. Original-resolution images can be opened by clicking them. Mobile previews are identified in captions. Review candidates and approved artwork are labelled separately.</p><p><b>Decisions:</b> Eren: Nyx Ears/Lantern V2 silhouettes; complete Keeper painted catalogue only after source and technical review. Astra: supply V2 fang, lipstick coverage and separated garment/ear material layers; three Velvet fold maps. Claude: resolve Wisp duplicate-lantern stage pose. No candidate in this package is newly authorized for runtime.</p>'''
+header = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moonburrow Creative Review 04</title><style>body{background:#17131f;color:#f0e8df;font:18px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:2rem}h1,h2{color:#e1c58d}section{border-top:1px solid #675975;padding:1.5rem 0}figure{margin:1.5rem 0;background:#211b2b;padding:1rem}img{display:block;max-width:100%;height:auto;margin:auto}a{color:#dfc6ee}figcaption{font-size:.9rem;color:#d1c5d3;margin-top:.5rem}</style><h1>Moonburrow Creative Review 04</h1><p>December 21, 2026 · Technical art review for Eren and Astra. Open this file after extracting the ZIP. All image links are inside the package. Original-resolution images can be opened by clicking them. Mobile previews are identified in captions. Review candidates and approved artwork are labelled separately.</p><p><b>Decisions:</b> Eren: Nyx Ears/Lantern V2 silhouettes; complete Keeper painted catalogue only after source and technical review. Astra: supply V2 fang, lipstick coverage and separated garment/ear material layers; three Velvet fold maps. Claude's Wisp pose correction is technically accepted at d679701. No candidate in this package is newly authorized for runtime.</p>'''
 index = header + "\n".join(sections) + "</html>\n"
 
 
@@ -106,16 +111,17 @@ def main() -> None:
     parser = Links()
     parser.feed(index)
     assert all(ref in SOURCES for ref in parser.refs), set(parser.refs) - set(SOURCES)
-    if OUT.exists():
-        raise FileExistsError(OUT)
+    temp = OUT.with_name(OUT.name + ".tmp")
+    if temp.exists():
+        raise FileExistsError(temp)
     manifest = {name: {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "bytes": source.stat().st_size}
                 for name, source in sorted(SOURCES.items())}
-    with ZipFile(OUT, "w", compression=ZIP_DEFLATED, compresslevel=6) as archive:
+    with ZipFile(temp, "w", compression=ZIP_DEFLATED, compresslevel=6) as archive:
         archive.writestr(info("index.html"), index.encode("utf-8"))
         archive.writestr(info("MANIFEST.json"), (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
         for name, source in sorted(SOURCES.items()):
             archive.writestr(info(name), source.read_bytes())
-    with ZipFile(OUT) as archive:
+    with ZipFile(temp) as archive:
         assert archive.testzip() is None
         names = set(archive.namelist())
         extracted_index = archive.read("index.html").decode("utf-8")
@@ -124,6 +130,7 @@ def main() -> None:
         assert all(ref in names for ref in check.refs)
         for name, item in manifest.items():
             assert hashlib.sha256(archive.read(name)).hexdigest() == item["sha256"]
+    os.replace(temp, OUT)
     print(OUT)
     print("files", len(manifest) + 2, "bytes", OUT.stat().st_size)
     print("sha256", hashlib.sha256(OUT.read_bytes()).hexdigest())
