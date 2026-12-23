@@ -1,9 +1,13 @@
 # Moonburrow 1.0.0 — release candidate (prepared December 22, 2026)
 
-**Status: candidate, not released.** Eren approves the final candidate before
-any of these happen: the final signed build (`-Action Build`), the merge into
-`main`, the gift package, and any upload. Feature freeze is in effect
-(Eren, December 22). Playtest 59 and Eren's own saves are left as they are.
+**Status: approved candidate, not released.** Eren approved `f52d552` as the
+1.0.0 release candidate, version code 100, on December 22, accepting its narrative,
+artwork, Grimoire titles, vector Keeper and gameplay scope. Each of these still
+needs its own explicit authorization from Eren: the final signed build
+(`-Action Build`), the gift package, any upload, and the merge into `main`.
+Feature freeze is in effect: only demonstrated release-critical defects are fixed.
+Eren does physical gameplay acceptance and verifies the key backup personally.
+Playtest 59 and every existing save are left as they are.
 
 **Candidate commit:** `f52d552` on `feat/wisp-morel-integration` (pushed). `run_checks.ps1`
 passed and is recorded on it. The signing identity verifies (alias `moonburrow-release`,
