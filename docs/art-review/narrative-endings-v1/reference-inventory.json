@@ -1,0 +1,146 @@
+[
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/cinder-painted-v1.png",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "sha256": "84e19648ebc25d58c42c564ff15f59c43469913097281d8982eb71e74112add6"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/poses/cinder_everyday.png",
+    "pixels": [
+      512,
+      640
+    ],
+    "sha256": "fc6845b798ed60d27d492c154c724dc21c80b993020893925974f7eb0500ed92"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/poses/cinder_sleeping.png",
+    "pixels": [
+      512,
+      640
+    ],
+    "sha256": "4ff5669dd3d826c52880560e0c4f389f6efe19e59ed2889250adbb503b8af6fc"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/tales/cinder_nook/quilt.png",
+    "pixels": [
+      293,
+      220
+    ],
+    "sha256": "8c5cc8af13de7d36c8f86707e2de7afaa17e8b7331dbb9dd7bd053198a32735f"
+  },
+  {
+    "revision": "7b67317",
+    "path": "docs/art-review/phase-v-2026-12-21/cinder/hearth-native.png",
+    "pixels": [
+      1280,
+      801
+    ],
+    "sha256": "b39037b19a79909d31a4a6fe3b1baa521181d16776b74abcd87ed0c0075f7b44"
+  },
+  {
+    "revision": "7b67317",
+    "path": "docs/art-review/phase-v-2026-12-21/cinder/shade-native.png",
+    "pixels": [
+      1280,
+      801
+    ],
+    "sha256": "7e81551374eda99b4c0d07ba46722f217ffd0d22a25ad7334551909c542b4300"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/wisp-painted-v1.png",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "sha256": "990e10278f1df6a9b26a555544aade1ab9c9bf11a333ae68fee8293a86f96c38"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/poses/wisp_everyday.png",
+    "pixels": [
+      512,
+      640
+    ],
+    "sha256": "3c6facde6d35588bdc2ee845455e75320f3a060e7a9a4d0de9c404e2d0204420"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/familiars/poses/wisp_lantern.png",
+    "pixels": [
+      410,
+      512
+    ],
+    "sha256": "4767c2771973fbd2b004fb53c9a9a7cdd50c40c68b67507a2f07aead7c7033e3"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/tales/wisp_lanterns/luminosity_e/lantern.png",
+    "pixels": [
+      79,
+      155
+    ],
+    "sha256": "57aa18abe41cf6d1f90715f7758fe05a39af0edd8a46cc584bda024ea8e7193e"
+  },
+  {
+    "revision": "7b67317",
+    "path": "docs/art-review/phase-v-2026-12-21/wisp/E-centre-native.png",
+    "pixels": [
+      1188,
+      1320
+    ],
+    "sha256": "e9ee2e021a403492d7b893e0a5c7e27cb45e3ea492f55916f6195ee4574fcac7"
+  },
+  {
+    "revision": "c556e29",
+    "path": "assets/tales/cinder_nook/nook.png",
+    "pixels": [
+      1280,
+      801
+    ],
+    "sha256": "585e39ed02c4dbb8f76f40924b944de8aa9db5e4156b99b39dac6d2f65e872b0"
+  },
+  {
+    "revision": "7b67317",
+    "path": "art-source/familiar-phase-ii/derived/CINDER-01-FP1-clean-native.png",
+    "pixels": [
+      1536,
+      1024
+    ],
+    "sha256": "5ab4cad17b20696a4fe1982e319e30d22c0e15d8f3c6bb554cc2f20d6d30ee08"
+  },
+  {
+    "revision": "7b67317",
+    "path": "art-source/familiar-phase-ii/derived/CINDER-00-H3-clean-native.png",
+    "pixels": [
+      1086,
+      1448
+    ],
+    "sha256": "a38b45aec218f5e8d8442cdfcb776b2f7d96067f7975efbddf4b9e67fb1d65cc"
+  },
+  {
+    "revision": "7b67317",
+    "path": "art-source/familiar-phase-ii/derived/WISP-00-H5-clean-native.png",
+    "pixels": [
+      1086,
+      1448
+    ],
+    "sha256": "9158055d83a766879ae96807e920fdf00d26aa2e72f23541b13c626dead8e274"
+  },
+  {
+    "revision": "7b67317",
+    "path": "art-source/wisp-three-position-v1/derived/fp3-clean-native.png",
+    "pixels": [
+      1086,
+      1448
+    ],
+    "sha256": "c04e517f4fb61ac84b66a4eb02c3ef9c0039f42ed3f846c914df29940fcb830b"
+  }
+]
