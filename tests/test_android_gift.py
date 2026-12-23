@@ -84,27 +84,85 @@ class GiftTests(unittest.TestCase):
             self.assertEqual(len(gift_package.problems({**good, **change}, False)), 1)
         self.assertEqual(gift_package.problems({**good, 'package': gift_package.PACKAGE+'.playtest'}, True), [])
 
+    def facts(self, folder):
+        apk = Path(folder)/'game.apk'
+        apk.write_bytes(b'not really')
+        return apk, {'version': '1.0.0', 'code': 100, 'package': gift_package.PACKAGE, 'signer': gift_package.SIGNER, 'size': 67_000_000,
+                     'sha': __import__('hashlib').sha256(b'not really').hexdigest()}
+
     def test_the_folder(self):
         with tempfile.TemporaryDirectory() as folder:
-            apk = Path(folder)/'game.apk'
-            apk.write_bytes(b'not really')
-            facts = {'version': '1.0.0', 'code': 100, 'package': gift_package.PACKAGE, 'signer': gift_package.SIGNER, 'size': 67_000_000,
-                     'sha': __import__('hashlib').sha256(b'not really').hexdigest()}
+            apk, facts = self.facts(folder)
             out = Path(folder)/'gift'
-            name = gift_package.build(apk, 'https://example.com/a', out, False, facts)
+            painted = {slot: gift_package.ROOT/'tools/gift/placeholder'/(slot+'.svg') for slot in gift_package.ART}
+            real_art = gift_package.art
+            gift_package.art = lambda: (painted, [])  # as if every painting had arrived
+            try:
+                name = gift_package.build(apk, 'https://example.com/a', out, False, facts)
+            finally:
+                gift_package.art = real_art
             page = (out/'page/index.html').read_text(encoding='utf-8')
             self.assertIn('href="%s"' % name, page)
             self.assertIn(facts['sha'], page)
             self.assertIn('noindex', page)
-            self.assertNotIn('{', page.split('</style>')[1])
+            self.assertNotRegex(page, r'\{[A-Z_]+(-[a-z-]+)?\}')
             self.assertNotIn('DRAFT', page)
+            self.assertNotIn('class="draft"', page)
             self.assertIn(facts['sha'], (out/'page'/(name+'.sha256')).read_text())
+            for slot in gift_package.ART:
+                self.assertTrue((out/'page'/('art-'+slot+'.svg')).exists(), slot)
             for text in [page, (out/'archive/ABOUT.txt').read_text(), (out/'card/card.html').read_text(encoding='utf-8')]:
                 self.assertNotIn('Users', text)
             with self.assertRaises(SystemExit):
                 gift_package.build(apk, 'https://example.com/a', out, False, facts)
             with self.assertRaises(SystemExit):
                 gift_package.build(apk, 'http://example.com/a', Path(folder)/'other', False, facts)
+
+    def test_stand_in_art_is_only_for_a_draft(self):
+        pictures, stand_ins = gift_package.art()
+        self.assertEqual(set(pictures), set(gift_package.ART))
+        with tempfile.TemporaryDirectory() as folder:
+            apk, facts = self.facts(folder)
+            if stand_ins:
+                with self.assertRaises(SystemExit):
+                    gift_package.build(apk, 'https://example.com/a', Path(folder)/'final', False, facts)
+                self.assertFalse((Path(folder)/'final').exists())
+            gift_package.build(apk, 'https://example.com/a', Path(folder)/'draft', True, facts)
+            page = (Path(folder)/'draft/page/index.html').read_text(encoding='utf-8')
+            self.assertIn('class="draft"', page)
+
+    def test_the_letter_is_word_for_word(self):
+        import html as markup, re
+        approved = (gift_package.ROOT/'tools/gift/letter.txt').read_text(encoding='utf-8')
+        with tempfile.TemporaryDirectory() as folder:
+            apk, facts = self.facts(folder)
+            gift_package.build(apk, 'https://example.com/a', Path(folder)/'g', True, facts)
+            page = (Path(folder)/'g/page/index.html').read_text(encoding='utf-8')
+        article = page.split('<article class="paper">')[1].split('</article>')[0]
+        shown = [markup.unescape(re.sub(r'<[^>]+>', '', part)) for part in re.findall(r'<p[^>]*>(.*?)</p>', article, re.S)]
+        self.assertEqual('\n\n'.join(shown), approved.strip('\n'))
+        self.assertEqual(len(shown), 10)
+        # The envelope comes first and names nothing; the game is named only in the reveal.
+        self.assertIn('<title>For Daelyn</title>', page)
+        self.assertNotIn('Moonburrow', page.split('<div class="reveal"')[0].split('</style>')[1])
+        self.assertLess(page.index('data-stage="envelope"'), page.index('data-stage="letter"'))
+        self.assertLess(page.index('A little place of your own.</p>'), page.index('data-stage="moonburrow"'))
+        self.assertIn('Download Moonburrow', page)
+        self.assertIn('href="#letter">Read the letter again', page)
+        self.assertIn('prefers-reduced-motion', page)
+        # Everything it needs is beside it: nothing is fetched from anywhere else.
+        for address in re.findall(r'(?:src|href)=["\']?([^"\' >]+)', page) + re.findall(r'url\(([^)]+)\)', page):
+            self.assertNotRegex(address, r'^(https?:)?//', address)
+        self.assertNotIn('<audio', page)
+
+    def test_a_changed_letter_is_refused(self):
+        real = gift_package.LETTER_SHA
+        gift_package.LETTER_SHA = '0'*64
+        try:
+            with self.assertRaises(SystemExit):
+                gift_package.letter()
+        finally:
+            gift_package.LETTER_SHA = real
 
 
 if __name__ == '__main__':

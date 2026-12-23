@@ -14,14 +14,23 @@ python tools/gift_package.py --apk APK --url https://WHERE-THE-PAGE-WILL-BE --ou
 
 | Folder | What is in it | Where it goes |
 |---|---|---|
-| `page/` | A single page: the download, four steps for a Galaxy phone, what it says if something refuses, the checksum. No scripts, no tracking, hidden from search engines | The host, if the developer chooses one |
+| `page/` | The Christmas letter, then the download: a sealed envelope, Eren's letter, a key, and the Moonburrow page (four steps for a Galaxy phone, what it says if something refuses, the checksum, a way back to the letter). Plain HTML, CSS and a short script; no tracking, nothing fetched from elsewhere, hidden from search engines. See GIFT_EXPERIENCE.md | The host, if the developer chooses one |
 | `card/` | An A6 postcard with a QR code for the page | Printed, in the parcel |
 | `archive/` | APK, checksum, signer, commit, notices, guides, test log | Kept privately, beside the key backup |
 
 The tool refuses anything but the game itself, signed with the permanent key,
 not debuggable, asking only for vibration. `--draft` accepts a playtest
 package so the page can be rehearsed, and marks everything as a draft. It
-uploads nothing. The sources are `tools/gift/index.html` and `card.html`.
+uploads nothing. The sources are `tools/gift/index.html`, `card.html` and
+`letter.txt`.
+
+Since December 22 the page also carries the letter (`tools/gift/letter.txt`,
+approved at commit 595574e). The tool renders it word for word and refuses any
+other text: the letter's SHA-256 is pinned in `gift_package.py`, so changing a
+word needs Eren's approval and a new hash. The painted art goes in
+`tools/gift/art/` (GIFT_ART_REQUIREMENTS.md). Until each painting arrives its
+slot uses a stand-in from `tools/gift/placeholder/`, and **only `--draft`
+accepts stand-ins**: the final package refuses to build while any remains.
 
 Try it here, with nothing online:
 
@@ -86,7 +95,25 @@ can do it. Nothing has been registered.
 | A share link from cloud storage | Can be limited to one account | The host wraps the page in its own; large APKs get a "can't scan" warning |
 
 Recommendation: in person, with the card as the keepsake, and the page as the
-way updates arrive. The page names nobody, and should stay that way.
+way updates arrive.
+
+**The page is now personal.** Until December 22 it named nobody. With the letter
+it carries Daelyn's name and Eren's words, so anyone who has the address can
+read them. `noindex` keeps search engines away, but it doesn't make the page
+private. If the page goes online:
+- use a long, unguessable path (not `/moonburrow` or her name), and share it
+  only through the card;
+- don't use a host that shows a preview of the page to others;
+- take it down, or replace the letter, after the gift has been opened, if Eren
+  prefers.
+
+The `page/` folder also works with no host at all: copied to her phone or
+opened from a computer, everything it needs is beside it.
+
+**The card shows the island and the Moonburrow name**, so in the parcel it
+gives away the reveal before the envelope is opened. Either hand it over after
+the letter, or replace its front (GIFT_ART_REQUIREMENTS.md, optional item).
+That is Eren's choice; the card is unchanged.
 
 ## On the day
 
@@ -118,6 +145,8 @@ way updates arrive. The page names nobody, and should stay that way.
 3. The version (proposal: 1.0.0, code 100).
 4. The developer registration above.
 5. One install on a real Galaxy phone.
+6. The letter page: Astra's paintings (GIFT_ART_REQUIREMENTS.md), opening it on a
+   real Galaxy phone, and whether the page goes online at all (above).
 
 [^1]: [Samsung: Protect your Galaxy device with the Auto Blocker feature](https://www.samsung.com/au/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/)
 [^2]: [Android Authority: One UI 9 Auto Blocker update](https://androidauthority.com/samsung-one-ui-9-auto-blocker-update-3666893/)
