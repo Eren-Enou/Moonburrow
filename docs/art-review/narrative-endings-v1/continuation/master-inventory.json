@@ -1,0 +1,38 @@
+{
+  "CINDER-ENDING-01A": {
+    "pixels": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "bytes": 3175978,
+    "sha256": "f063e2236d126dee0c1eb39a4c221fa77413c5779104f07f9b160ebf9448b98f"
+  },
+  "CINDER-ENDING-01A-hem": {
+    "pixels": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "bytes": 2892996,
+    "sha256": "7d372aab2b428d55b2dff3ded82e823104d902fef0e798e25650b8e41ce0ebd5"
+  },
+  "CINDER-ENDING-01B": {
+    "pixels": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "bytes": 2721923,
+    "sha256": "a55f7e99cbe95dfecd7ffd24db6dda03c0ac7d00ae7ddefe726b4d6f9063e68c"
+  },
+  "WISP-ENDING-01": {
+    "pixels": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "bytes": 3094111,
+    "sha256": "cd122d5cbf0c74bf9cadeb3491a85f47fa2de13f525159181c8387520b28a8bd"
+  }
+}

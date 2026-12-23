@@ -18,6 +18,8 @@ delta = ImageChops.difference(original,refined)
 protected = delta.crop((0,0,1536,758))
 assert protected.getbbox() is None
 assert delta.crop((0,0,1080,1024)).getbbox() is None
-changed = sum(pixel != (0,0,0) for pixel in delta.getdata())
+red, green, blue = delta.split()
+different = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+changed = sum(different.histogram()[1:])
 print("Changed RGB pixels:", changed, "of", original.width*original.height, "bounds", delta.getbbox())
 refined.save(CANDIDATES / "CINDER-ENDING-01A-hem.png")

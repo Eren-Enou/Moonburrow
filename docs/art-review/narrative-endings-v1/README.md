@@ -1,5 +1,7 @@
 # Something Worth Keeping • Hearth master review
 
+**Latest disposition, December 23.** The creative department approved the original hearth composition and selected Treatment B. The [continuation review](continuation/README.md) contains the local hem refinement, the shade and Wisp paintings, wider layout proofs and the pending narrative recommendation. The December 22 review below records the first submission.
+
 **Decision for Eren.** Approve CINDER-ENDING-01A as the visual master for the shade companion, or request a focused revision to the offered quilt end. The sleeping face and two paws already carry the last beat. I would protect them in either decision. The free end would read more clearly with a short visible hem turning toward the reader. This is the first creative review, December 22, 2026.
 
 [Open the original 1536 × 1024 painting](candidates/CINDER-ENDING-01A.png) · [Compare the painting at three widths](proofs/art-at-size.png) · [See the authoritative art](proofs/references.jpg)

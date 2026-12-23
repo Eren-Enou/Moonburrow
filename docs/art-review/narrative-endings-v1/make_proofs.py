@@ -53,7 +53,7 @@ def button(canvas, x, y, width, text, height=72):
                            fill="#362c44", outline="#574763", width=1)
     draw.text((x+width/2, y+height/2), text, font=font(24), fill=IVORY, anchor="mm")
 
-def page(master, width, mode):
+def page(master, width, mode, *, art_inset=None):
     height = round(width * 1600 / 720)
     canvas = Image.new("RGB", (width, height), PAPER)
     # Oversized scroll content is clipped only by the mock viewport.
@@ -62,6 +62,7 @@ def page(master, width, mode):
     draw.text((width/2, 20), CINDER["name"], font=font(32 if width==363 else 36, True),
               fill=GOLD, anchor="mt")
     inset = 8 if mode == "C" else 28
+    if art_inset is not None: inset = art_inset
     illustration = scaled(master, width-2*inset)
     if mode == "Memory":
         illustration = ImageOps.contain(illustration, (width-56, 250), LANCZOS)
