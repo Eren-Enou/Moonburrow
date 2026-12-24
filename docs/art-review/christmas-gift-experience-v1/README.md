@@ -1,3 +1,5 @@
+[Christmas Eve complete artwork and integration handoff](COMPLETION.md)
+
 # GIFT-01 • The envelope
 
 **For Eren’s composition review.** One pressed violet, a fern and a blind-embossed leaf suggest someone prepared the envelope by hand. The plum wax and bright incised crescent give the reader one clear place to touch. The lower panel is deliberately blank in the painting. The recipient and date in the browser captures are live type.
@@ -24,3 +26,4 @@ Regenerate slots with register.py. Run review.py with the Studio draft directory
 ## Following the envelope decision
 
 GIFT-02 will use a fixed botanical head, vertically seamless paper grain and a fixed foot, leaving live text free to flow at both widths. GIFT-03 will use a genuinely transparent upright key with the bow centered at (240,216) on 480 × 1200. GIFT-04 will use the approved envelope palette on a 1240 × 1748 portrait A6 front. Reserve the lower third for the real generated QR, its quiet zone and a short live or handwritten line. The existing island card gives away the gift and should remain a post-reveal option. The key, stationery and pre-reveal card await the GIFT-01 artistic decision.
+

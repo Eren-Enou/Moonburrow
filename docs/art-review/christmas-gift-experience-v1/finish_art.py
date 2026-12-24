@@ -9,7 +9,10 @@ L=Image.Resampling.LANCZOS
 def save(name,img):
     img.save(slots/(name+'.webp'),lossless=True,method=5)
 if kind=='GIFT-02':
-    sheet=im.convert('RGB').resize((1520,2100),L)
+    # Encode a shared indexed grain at the viewing scale. A common palette
+    # and integer expansion preserve exact decoded seam colours.
+    sheet=im.convert('RGB').resize((507,700),L).quantize(colors=128).convert('RGB')
+    sheet=sheet.resize((1520,2100),Image.Resampling.NEAREST)
     half=sheet.crop((0,820,1520,1220))
     middle=Image.new('RGB',(1520,800))
     middle.paste(half)
@@ -43,7 +46,8 @@ elif kind=='GIFT-03':
     canvas=Image.new('RGBA',(480,1200))
     canvas.alpha_composite(key,(240-round(469*.71),216-round(288*.71)))
     assert canvas.getpixel((240,216))[3]==0
-    save('key',canvas)
+    canvas.save(slots/'key.webp',quality=91,method=6,alpha_quality=100)
 elif kind=='GIFT-04':
     card=ImageOps.fit(im.convert('RGB'),(1240,1748),method=L)
     card.save(slots/'card-front.webp',quality=92,method=6)
+
