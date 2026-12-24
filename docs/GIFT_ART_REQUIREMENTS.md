@@ -14,15 +14,19 @@ checks the technical fit (sizes, edges, registration, file weight).
 
 | # | Slot(s) | Needed for | Status |
 |---|---|---|---|
-| 1 | `desk-portrait`, `desk-landscape` | The envelope, the letter and the key | Stand-in |
-| 2 | `envelope-back`, `envelope-pocket`, `envelope-flap`, `envelope-lining`, `seal` | The envelope and its opening | Stand-in |
-| 3 | `paper-top`, `paper-middle`, `paper-bottom` | The letter (and the letter rising from the envelope) | Stand-in |
-| 4 | `key` | The key | Stand-in |
-| 5 | `card-front` | The printed card that keeps the secret | Stand-in, planned (Eren, December 23) |
+| 1 | `desk-portrait`, `desk-landscape` | The envelope, the letter and the key | In: GIFT-01, e3bcc8a, approved by Eren |
+| 2 | `envelope-back`, `envelope-pocket`, `envelope-flap`, `envelope-lining`, `seal` | The envelope and its opening | In: GIFT-01, e3bcc8a, approved by Eren |
+| 3 | `paper-top`, `paper-middle`, `paper-bottom` | The letter (and the letter rising from the envelope) | In: GIFT-02, a7b7bb5, awaiting Eren |
+| 4 | `key` | The key | In: GIFT-03, a7b7bb5, awaiting Eren |
+| 5 | `card-front` | The printed card that keeps the secret | In: GIFT-04, a7b7bb5, awaiting Eren |
 | 6 | `hand-address`, `hand-greeting`, `hand-signature` | Optional handwriting in place of Pinyon Script | Not needed: the font is the current choice |
 
 Items 1 to 5 block the final package: `gift_package.py` refuses to make it while
-any of them is a stand-in. Item 6 never blocks it. The island painting and the
+any of them is a stand-in. **Since December 24 none is**: Codex delivered all
+twelve files (zips/GIFT-COMPLETE-a7b7bb5-claude.zip, checksums verified, and
+byte-identical to `art/christmas-gift-experience-v1` @ a7b7bb5). The seven
+envelope files are Eren's approved GIFT-01; the paper, key and card front
+await Eren's creative decision. Item 6 never blocks it. The island painting and the
 golden wordmark used by the reveal are finished and unchanged.
 
 ## The look

@@ -1,6 +1,6 @@
 # The Christmas letter: how the gift page works
 
-**Status: working draft with stand-in art, December 24, 2026. Nothing published.**
+**Status: complete draft with all twelve paintings (December 24, 2026; envelope approved, paper, key and card front awaiting Eren). Nothing published.**
 Eren's decisions of December 23 are built in (below).
 Branch `gift/christmas-letter-2026`. The letter is Eren's, approved at 595574e
 (`tools/gift/letter.txt`), and is shown word for word. The game and the 1.0.0

@@ -114,10 +114,39 @@ The `page/` folder also works with no host at all: copied to her phone or
 opened from a computer, everything it needs is beside it.
 
 **Two cards.** `card/` keeps the secret: "For Daelyn", the QR code and one line,
-on a painted desk-and-envelope front (GIFT_ART_REQUIREMENTS.md §5, a stand-in
-until Astra paints it). `card-moonburrow/` is the earlier card with the island
+on the painted A6 front (GIFT_ART_REQUIREMENTS.md §5, delivered December 24,
+Codex a7b7bb5). `card-moonburrow/` is the earlier card with the island
 and the name, kept as an alternative for after the letter has been read
 (Eren, December 23).
+
+## Hosting: the recommendation (December 24)
+
+**Recommended: Firebase Hosting, free Spark plan, at an unlisted address.**
+Nothing has been set up or uploaded.
+
+| | |
+|---|---|
+| Address | `https://<neutral-project-id>.web.app/<24+ random characters>/`. The project id must not name the game or the people (for example `quiet-lantern-4821`). `gift_package.py --new-address` makes the random part, and the final package checks the whole address |
+| Why this host | Up to 2 GB per file, so the 115 MB APK goes beside the page; 10 GB storage and 10 GB transfer a month free (about 85 full downloads); HTTPS; the folder's `index.html` is served at the bare address; headers can be set |
+| Ruled out | Cloudflare Pages (25 MiB a file), Netlify (files over about 10 MB not well supported), GitHub Pages (100 MB a file, and a page from a private repository needs a paid plan; a public one would publish the letter), cloud-storage share links (the host wraps the page and warns about large files) |
+| Download behaviour | The button is a plain same-folder link with `download`. `tools/gift/hosting/firebase.json` serves the APK as `application/vnd.android.package-archive`, as an attachment, so Samsung Internet and Chrome save it and offer to open it. Every response says noindex and no-referrer |
+| Privacy | Nothing in the page fetches from elsewhere; the host sees requests, as any host does. The root of the site shows only a quiet 404 and robots.txt disallows everything. Anyone with the address can read the letter: share it only through the card |
+| Updates | A newer APK replaces the old one in the same folder; the address and the card stay valid. `#moonburrow` opens the download directly |
+| Afterwards | Eren may take the site down or remove the letter after Christmas; the game keeps working, since it never connects |
+
+**What Eren must do (an account only Eren can hold):**
+
+1. With Eren's own Google account, create a Firebase project with a neutral id, on the Spark plan (no card), and accept the terms.
+2. Install the Firebase CLI (`npm install -g firebase-tools`) and run `firebase login` once.
+3. Authorize the final signed build, then `gift_package.py` without `--draft`, with the address above.
+4. Authorize the upload. Then, in a new folder: `public/<random part>/` = the `page/` folder, plus `public/robots.txt`, `public/404.html` and `firebase.json` from `tools/gift/hosting/`, then `firebase deploy --only hosting --project <id>`.
+5. Open the address on a phone, download, compare the SHA-256 with the page, and scan the printed card's QR with a camera.
+
+**Fallback with no host at all (offline):**
+
+- **In person, by cable (best):** copy the APK to her phone over USB (Files › Downloads), open it there and install with the four steps on the page; then show her the letter on your phone or a laptop from the `page/` folder, which needs nothing online.
+- **A USB-C stick or SD card** holding the `page/` folder and the APK: on a computer, open `page/index.html` and the whole experience works offline. On the phone itself, install the APK from Files. Opening the page from Files on Android has not been tested: some browsers open a local file without the pictures beside it. Use a computer for the letter, or test it first.
+- The card is then a keepsake. `card-moonburrow/` (after the letter) or `card/` with the QR are both still fine to print, but the QR leads nowhere without a host.
 
 ## On the day
 
@@ -149,8 +178,9 @@ and the name, kept as an alternative for after the letter has been read
 3. The version (proposal: 1.0.0, code 100).
 4. The developer registration above.
 5. One install on a real Galaxy phone.
-6. The letter page: Astra's paintings (GIFT_ART_REQUIREMENTS.md), opening it on a
-   real Galaxy phone, and whether the page goes online at all (above).
+6. The letter page: all twelve paintings are in (December 24, a7b7bb5) and
+   await Eren's creative approval; opening it on a real Galaxy phone; and
+   whether the page goes online at all (above).
 
 [^1]: [Samsung: Protect your Galaxy device with the Auto Blocker feature](https://www.samsung.com/au/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/)
 [^2]: [Android Authority: One UI 9 Auto Blocker update](https://androidauthority.com/samsung-one-ui-9-auto-blocker-update-3666893/)
