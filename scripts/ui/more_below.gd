@@ -7,7 +7,7 @@ extends Control
 # end is reached. It takes no touches.
 
 const TALL := 46.0
-const ENOUGH := 12.0
+const ENOUGH := 1.0
 
 var page: ScrollContainer
 var dark: Color

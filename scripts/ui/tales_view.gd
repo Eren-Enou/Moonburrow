@@ -847,7 +847,7 @@ func arrange(id: String, reaction: String = "", chose: bool = false) -> void:
 	# The more there is to choose, the smaller what stands above it, so that
 	# the last choice and the way on are on the screen with the first.
 	var crowded: bool = scene_data.categories.any(func(category: Dictionary) -> bool: return category.has("colors"))
-	var box := scene(item, "Done" if practising else (domain.redesign_word(id, "cancel") if redesigning else "Not now"), leave, 90 if practising or redesigning or grows(str(scene_data.id)) else (76 if crowded else 120))
+	var box := scene(item, "Done" if practising else (domain.redesign_word(id, "cancel") if redesigning else "Not now"), leave, 90 if practising or redesigning or grows(str(scene_data.id)) else (76 if crowded else 112))
 	app.overlay.set_meta("arranging", id)
 	if redesigning:
 		app.overlay.set_meta("back", leave)
