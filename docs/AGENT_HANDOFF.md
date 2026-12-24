@@ -1,6 +1,28 @@
 # Agent handoff — Moonburrow
 
-## The second dialogue pass is applied — December 23, 2026 (latest)
+## Release convergence pass — December 24, 2026, afternoon (latest)
+
+**Branch:** `fix/rc-polish-2026-12-24`, in the worktree `Moonburrow-worktrees/rc-polish`, cut from
+`8feaa3b` under `agent_session.py hold --agent claude` (workspace only, never the device). It does
+**not** move the release: the studio session cut `release/1.0.0` at `8feaa3b` (Eren made it
+responsible for the one candidate) in `Moonburrow-worktrees/release-1.0.0`. Playtest 60 was built
+from `8feaa3b` and still matches that candidate. This branch's commits are for cherry-picking.
+
+**Done:** [RELEASE_CONVERGENCE_2026-12-24.md](RELEASE_CONVERGENCE_2026-12-24.md) has the state, what
+was checked, the decisions for Eren and the release plan.
+- 75 main screens at the Galaxy's resolution: no defect that warrants a change.
+- Full suite on a clean checkout of `8feaa3b`, imported from nothing: passed (`.tools/rc-checks-8feaa3b.log`
+  in the main checkout).
+- New `tests/settings_persistence_test.gd` (in `run_checks.ps1`): Settings levels and Less movement
+  saved when backgrounded mid-Settings and back after reopening. 20 checks, 0 failures. Test only.
+- **Defect in the release procedure, corrected:** `RELEASE_1.0.0.md` step 5 ran `gift_package.py`
+  on this branch, where it is the older tool and would make a plain page without the letter. The
+  package is made from the gift worktree; the step now says so.
+
+**Not done, not authorized:** signed build, phone, gift package, upload, merge. The Codex request
+went from the studio session through mb.py, not from here.
+
+## The second dialogue pass is applied — December 23, 2026
 
 **Branch:** `feat/wisp-morel-integration`, worked in the worktree `Moonburrow-worktrees/wisp-morel`
 under `agent_session.py hold --agent claude` (workspace only, never the device). The approved
