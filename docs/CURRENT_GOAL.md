@@ -13,8 +13,9 @@ The release work lives on `feat/wisp-morel-integration`, not on `feat/keepers-at
 
 - [x] All 107 test operations passed; all 107 replacements applied, string values only.
 - [x] Continuity read; text expectations moved to the new words; `tests/test_dialogue_pass.py` added.
-- [ ] Five `tale_walk_test` layout checks: a tested two-line fix waits for Eren's decision (code under the freeze).
-- [ ] `run_checks.ps1` and `preflight.py stamped` on the final commit; Eren's approval of the new candidate and reading of the lines in the game.
+- [x] Five `tale_walk_test` layout checks: the two-line UI correction, approved by Eren as a bounded freeze exception, is `a26b29d`.
+- [x] `run_checks.ps1` passed on the new candidate `a5ddbc5`; `preflight.py stamped` says yes.
+- [ ] Eren's reading of the lines in the game and approval of `a5ddbc5`.
 - [ ] Not authorized without Eren: signed build, phone, gift package, publication, merge into main.
 - [ ] Illustrated endings (`art/narrative-endings-v1` @ `7a68d86`): deferred, not integrated.
 

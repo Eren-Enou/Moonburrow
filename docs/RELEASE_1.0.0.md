@@ -22,12 +22,13 @@ the freeze. The record and its results are in [tales/DIALOGUE_PASS_2.md](tales/D
 
 - **`f52d552` stays the approved, recoverable candidate.** It is unchanged on this branch's history
   and can be rebuilt exactly as approved. The dialogue pass is a new candidate, not yet approved.
-- **The new candidate** is the commit that carries the pass, once `run_checks.ps1` and the preflight
-  stamp have passed on it. Its hash is recorded in AGENT_HANDOFF.md. It needs Eren's approval like
-  any candidate, and Eren's reading of the new lines in the game.
-- **Open before it can be a candidate:** five layout checks fail on the new wording (a way on cut by
-  5 to 9 px). A two-line layout fix is tested but waits for Eren's decision, because it changes game
-  code under the freeze.
+- **The new candidate is `a5ddbc5`** (the 107 lines), on top of `a26b29d` (the two-line UI correction
+  Eren approved as a bounded freeze exception: the "more below" cue from 1 px, and arrange-page
+  portraits 112 px). `run_checks.ps1` passed on it and `preflight.py stamped` says yes. It needs
+  Eren's reading of the new lines in the game and approval like any candidate. Until then a build
+  comes from `f52d552`.
+- Each of the two can be reverted alone: `git revert a5ddbc5` takes the words back,
+  `git revert a26b29d` the UI values.
 - Unchanged: version 1.0.0 / code 100, saves (the pass changes words, not identifiers), assets.
 
 ## Illustrated endings: pending, not in 1.0.0 yet

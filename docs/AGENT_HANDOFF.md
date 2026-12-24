@@ -12,17 +12,17 @@ operations passed and only string values changed. The approved patch is kept byt
 [tales/DIALOGUE_PASS_2.md](tales/DIALOGUE_PASS_2.md). Test expectations follow the new words, and
 `tests/test_dialogue_pass.py` keeps the pass in place.
 
-**Open:** five `tale_walk_test` layout checks (a way on cut by 5 to 9 px on S26 Ultra and 720×1280).
-The two-line fix (`more_below.gd` ENOUGH 12→1; `tales_view.gd` arrange portrait 120→112) is tested
-and waits for Eren's decision. Then:
-`python tools/agent_session.py run --agent claude -- powershell -File tools/run_checks.ps1`
-and `python tools/preflight.py stamped`.
+**New candidate: `a5ddbc5`** (the words), on `a26b29d` (the two-line UI correction Eren approved as a
+bounded freeze exception: `more_below.gd` ENOUGH 12→1; arrange portrait 120→112). Each can be
+reverted alone. `run_checks.ps1` passed on `a5ddbc5` and `python tools/preflight.py stamped` says yes.
+The cue audit and results are in DIALOGUE_PASS_2.md. Pushed to `origin feat/wisp-morel-integration`.
 
 **Not authorized without Eren:** signed build, Android install or any phone use, gift package,
 publication, merge into main. Illustrated endings (`art/narrative-endings-v1` @ `7a68d86`) are
 deferred and not integrated.
 
-**Needs Eren:** the layout decision; reading the new lines in the game; approving the new candidate.
+**Needs Eren:** reading the new lines in the game; approving `a5ddbc5` (until then `f52d552` is the
+candidate); then the separate yeses for a signed build, the phone and the gift.
 
 ## Wisp E and Cinder's quilt in the game's assets — December 20, 2026, night
 

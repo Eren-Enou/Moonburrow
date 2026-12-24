@@ -76,7 +76,7 @@ baseline passed every affected test.
   `save_safety_test`, persistence write/read) and progression and rewards (`progression_test`,
   `test_runner`) pass.
 - Every other headless step of `run_checks.ps1` passed, one by one, except `tale_walk_test`; see
-  below. The official run of `run_checks.ps1` and the preflight stamp wait for the layout decision.
+  below.
 
 **Layout: five checks in `tale_walk_test` failed on the new wording.** They pass on the baseline. No
 line got longer on those pages; the shorter wording moved where the pages begin and end.
@@ -87,13 +87,54 @@ line got longer on those pages; the shorter wording moved where the pages begin 
   fade appears, so the page shows no cue.
 
 A diagnostic over every walked page found only these three pages with a hidden remainder between 0
-and 12 px. A two-line fix was made and tested in the working tree:
+and 12 px. A two-line fix followed:
 - `more_below.gd`: `ENOUGH` 12→1;
 - `tales_view.gd`: the familiar's portrait on arrange pages without colours 120→112.
 
-With it, `tale_walk_test` passes 7246/0, and screen fit, painted scenes, touch scroll, interface
-polish, player experience, page width and every tale test pass. **It is not committed:** it changes
-the frozen release candidate's game code, so it waits for the developer's decision.
+**Eren approved it as a bounded release-freeze exception, those two values only** ("Approved. Commit
+the two-line UI correction as a bounded release-freeze exception."). It is its own commit, so it and
+the dialogue can each be rolled back alone.
+
+**Before it was committed**, on the working tree with both changes:
+- *Every consumer of the cue.* `MoonMoreBelow` is made in two places only (`app.gd`): the main page
+  scroll and every dialog's scroller, the tale pages among them. A headless audit visited all nine
+  main pages, fourteen dialogs (settings, credits, licences, letter, tutorial, intro and each of the
+  eight familiars' pages) and every page of every tale, at five shapes: Moto G 720×1600, S26 Ultra
+  1440×3120, 720×1280, 1080×2400 and 540×960. That made 780 screens.
+- *No false cue.* On each screen, the cue showed exactly when more than 1 px was left to scroll.
+  Eight screens moved from no cue to a cue (3 to 9 px left), and on every one a line or button really
+  does run past the edge. On the standard shapes these are Cinder's last page on the Moto G, Selene's
+  page 14 on the S26, and Velvet's page 2, Morel's page 16 and Nyx's page 6 at 720×1280. Two
+  familiar pages on the Moto G have exactly 1.0 px left; they show no cue, as before.
+- *No flicker.* Held still for 20 frames, no cue changed. Scrolled down in small steps, it never came
+  back once gone, and it was gone at the end of every page.
+- *The three pages.* With the portrait at 112, Button's table pages 8 and 9 on the S26 fit with
+  "That's it" on screen (no cue needed). Velvet's page 2 at 720×1280 is still 9 px long and now
+  says so.
+- *The portrait.* It is 112 px on the uncrowded arrange pages of Button, Hex, Wisp, Cinder and
+  Selene; Velvet's crowded page (76) and Morel's growing scene (90) are unchanged. Its box keeps the
+  0.92 ratio (103×112 for 110×120), the picture keeps its own proportions, and it stays centred
+  above the scene, as the S26 picture of Button's table shows.
+- *What it looks like.* On those few-pixel pages the cue's fade and arrow now lie over the last line
+  or button. Examples are "Read the story in the Grimoire" on Cinder's last page, and "Carry on" on
+  Velvet's page 2 at 720×1280. This is how the cue always looks; before, those pages simply ended a
+  few pixels short with no sign.
+
+**The full suite passed on the candidate.** `tools/run_checks.ps1` under `agent_session.py run`
+passed every step on `a5ddbc5`: the 63 host tests and every headless Godot check, with no error
+logs. Examples are `tale_walk_test` 7246/0, garden 17600/0, progression audit 2003141/0, idle hands
+112233/0 and the original Android save 11/0. Then `python tools/preflight.py stamped` printed **yes**
+(the suite's own stamp, not written by hand).
+
+## Commits
+
+On `feat/wisp-morel-integration`, after `c556e29` (which holds the approved `f52d552`):
+- `a26b29d`: the two-line UI correction alone.
+- `a5ddbc5`: the 107 lines, the approved patch, the test updates and this record. **This is the new
+  candidate.** It needs Eren's reading in the game and approval before any build; `f52d552` stays
+  the recoverable fallback until then.
+- A documents-only commit after it records these hashes. Documents are outside the suite's
+  fingerprint, so the stamp still describes the game.
 
 **Desktop pictures** (`tools/viewport_review.py` on a hidden desktop, every page of every tale, at
 S26 Ultra 1440×3120, Moto G 720×1600 and 720×1280): the longest revised passages wrap cleanly.
