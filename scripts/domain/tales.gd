@@ -720,6 +720,13 @@ func selection(id: String, scene_id: String) -> Dictionary:
 	elif done(id): saved = record().done[id].get("scenes", {}).get(scene_id, {})
 	return completed(scene_id, saved)
 
+# The answer a scene's category was actually given in this tale's record, or
+# "" if none was saved: never a default (the ending paintings, Treatment B).
+func recorded_option(id: String, scene_id: String, category_id: String) -> String:
+	var entry: Dictionary = record().active.get(id, record().done.get(id, {}))
+	var saved: Variant = entry.get("scenes", {}).get(scene_id, {}).get(category_id, {})
+	return str(saved.get("option", "")) if saved is Dictionary else ""
+
 # What the tale itself holds: the arrangement under way, or the one its memory
 # keeps. Never a draft and never a practice.
 func kept_arrangement(id: String, scene_id: String) -> Dictionary:
@@ -1310,6 +1317,7 @@ func validate(cat: MoonCatalog, wandering: MoonWandering) -> PackedStringArray:
 		if item.has("ending_discovery") and not str(item.ending_discovery) in experiments_of(item): errors.append("Tale %s: ending_discovery must name an experiment one of its parts holds" % id)
 		if item.has("ending_cue") and not MoonAudio.known(str(item.ending_cue)): errors.append("Tale %s: unknown ending_cue" % id)
 		# The familiar as the ending finds them (Cinder asleep), on the ending page.
+		if item.has("ending_art"): errors.append_array(check_ending_art(item))
 		if item.has("ending_pose") and (not item.ending_pose is String or not ResourceLoader.exists(item.ending_pose)): errors.append("Tale %s: ending_pose is a picture of the familiar that exists" % id)
 		if item.has("ending_keeper") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "keeper" and entry.get("id") == item.ending_keeper):
 			errors.append("Tale %s: ending_keeper must name a keeper stage" % id)
@@ -1817,6 +1825,27 @@ func check_retired(item: Dictionary, where: String) -> PackedStringArray:
 		var options: Array = question.get("options", [])
 		if options.is_empty() or not options.all(func(option: Variant) -> bool: return option is Dictionary and not str(option.get("id", "")).is_empty() and not str(option.get("text", "")).is_empty()):
 			errors.append(where + ": retired question %s needs options with id and text" % question_id)
+	return errors
+
+# A painting of how the tale ended (Treatment B, December 24): one picture, or
+# one for each answer a scene the tale arranges records. "from" names the
+# conversation where it is first shown; otherwise it is the ending page's.
+static func check_ending_art(item: Dictionary) -> PackedStringArray:
+	var where := "Tale %s ending_art" % item.id
+	var art: Variant = item.ending_art
+	if not art is Dictionary or art.has("by") == art.has("picture"): return PackedStringArray([where + ": {\"picture\"} or {\"scene\", \"category\", \"by\"}"])
+	var errors := PackedStringArray()
+	var paths: Array = [art.get("picture")]
+	if art.has("by"):
+		var scene := scene_def(str(art.get("scene", "")))
+		var arranged: bool = item.get("stages", []).any(func(entry: Dictionary) -> bool: return entry.get("type") == "arrange" and str(entry.get("scene", "")) == str(art.get("scene", "")))
+		if not arranged or scene_category(scene, str(art.get("category", ""))).is_empty() or not art.by is Dictionary or art.by.is_empty(): return PackedStringArray([where + ": names a scene the tale arranges, one of its categories, and a picture for its options"])
+		paths = art.by.values()
+		for option in art.by:
+			if scene_option(scene, str(art.category), str(option)).is_empty(): errors.append(where + ": no option " + str(option))
+	if art.has("from") and not item.get("stages", []).any(func(entry: Dictionary) -> bool: return str(entry.get("id", "")) == str(art.from) and str(entry.get("type", "")) == "conversation"):
+		errors.append(where + ": from names one of the tale's conversations")
+	for path in paths: errors.append_array(check_picture(path, where))
 	return errors
 
 static func check_picture(path: Variant, where: String) -> PackedStringArray:

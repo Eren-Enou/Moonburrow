@@ -587,6 +587,45 @@ func illustration(item: Dictionary, height: float) -> Control:
 	if item.has("practice") and not domain.practice_scene(item.id).is_empty(): return picture(item.id, domain.practice_scene(item.id), height)
 	return null
 
+# The approved painting of how a tale ended, as its record has it (Treatment
+# B, Eren, December 24), or "" to leave the page as it was: no such art, an
+# answer the record does not hold, or a missing file. Chosen as the page is
+# drawn, so no save changes. `stage` is a conversation being shown; "" is the
+# ending page, its retelling and the Memory.
+func ending_painting(id: String, stage: String = "") -> String:
+	var art: Dictionary = domain.tale(id).get("ending_art", {})
+	if art.is_empty() or (not stage.is_empty() and stage != str(art.get("from", ""))): return ""
+	var path := str(art.get("picture", ""))
+	if art.has("by"): path = str(art.by.get(domain.recorded_option(id, str(art.scene), str(art.category)), ""))
+	return path if not path.is_empty() and ResourceLoader.exists(path) else ""
+
+# The painting across the page, PAINTING_INSET from its sides (safe areas
+# kept), and below it the words set in to the usual PROSE_INSET: the box
+# returned is where they go. The whole frame shows, never cropped.
+const PAINTING_INSET := 18
+const PROSE_INSET := 28
+func painted(box: VBoxContainer, path: String) -> VBoxContainer:
+	app.dialog_margin.set_meta("sides", PAINTING_INSET)
+	app.apply_safe_area()
+	var plate := MoonUI.image(path, Vector2.ZERO)
+	plate.name = "TaleEndingArt"
+	plate.set_meta("art", path)
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var ratio := float(plate.texture.get_height()) / float(plate.texture.get_width())
+	plate.resized.connect(func() -> void:
+		var tall := minf(roundf(plate.size.x * ratio), 480.0)
+		if absf(plate.custom_minimum_size.y - tall) >= 1.0: plate.custom_minimum_size.y = tall)
+	box.add_child(plate)
+	var inset := MarginContainer.new()
+	inset.name = "TaleProse"
+	inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side in ["left", "right"]: inset.add_theme_constant_override("margin_" + side, PROSE_INSET - PAINTING_INSET)
+	box.add_child(inset)
+	var prose := VBoxContainer.new()
+	prose.add_theme_constant_override("separation", box.get_theme_constant("separation"))
+	inset.add_child(prose)
+	return prose
+
 func calm() -> bool:
 	return bool(app.state.value.settings.reduced_motion)
 
@@ -735,9 +774,12 @@ func converse(id: String, index: int, reply: Array = []) -> void:
 		advance(id, "")
 		return
 	var beat: Dictionary = beats[index]
-	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") or beat.has("sky") else 206), pose_at(beats, index))
+	# Where the ending painting is first shown (Wisp at home), it is the picture.
+	var painting := ending_painting(id, opened)
+	var box := scene(item, "Not now", Callable(), 0 if beat.has("page") or not painting.is_empty() else (116 if beat.has("specimens") or beat.has("fading") or beat.has("scene") or beat.has("sky") else 206), pose_at(beats, index))
 	# Each beat arrives softly, like a page turning.
 	app.effects.enter(box)
+	if not painting.is_empty(): box = painted(box, painting)
 	# Growing is heard as well as seen; the last of it more fully.
 	var grew: bool = index == 0 and arriving == opened and current.has("grown")
 	if beat.has("cue"): app.audio.play_cue(str(beat.cue))
@@ -1034,8 +1076,10 @@ func remember(id: String, back: Callable = Callable()) -> void:
 	var box: VBoxContainer = app.moment(app.linked(item.name, back, "Close"))
 	box.name = "TaleDialog"
 	box.get_parent().name = "TaleMemory"
-	var shown := illustration(item, 250)
-	if shown != null: box.add_child(shown)
+	var painting := ending_painting(id)
+	var shown := illustration(item, 250 if painting.is_empty() else 180)
+	if not painting.is_empty(): box = painted(box, painting)
+	elif shown != null: box.add_child(shown)
 	show_guest(box, memory.keeper, str(memory.keeper_now))
 	if not memory.lines.is_empty():
 		var chosen := MoonUI.card(box)
@@ -1045,6 +1089,8 @@ func remember(id: String, back: Callable = Callable()) -> void:
 			remembered.name = "TaleRemembered"
 			chosen.add_child(remembered)
 	for line in memory.ending: box.add_child(MoonUI.passage(str(line), 20, Color("e4d9ee")))
+	# Beside the painting, the arrangement as it was made stays to be seen.
+	if not painting.is_empty() and shown != null: box.add_child(shown)
 	var here := remember.bind(id, back)
 	var links: Control = app.memories_view.row_of(box)
 	app.memories_view.link(links, "%s's page" % familiar(item).name, "MemoryToFriend", app.show_profile.bind(str(item.familiar), here))
@@ -1243,10 +1289,15 @@ func show_result(id: String, result: Dictionary) -> void:
 		onward = back_to_journal if not finished else func() -> void:
 			app.close_overlay()
 			app.journal_view.open_at(id)
-	var box := scene(item, ("Not now" if talking else "Carry on") if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 116 if finished and grows(str(item.get("ending_scene", ""))) else 206, str(item.get("ending_pose", "")) if finished else "")
+	# The ending painting, where there is one, stands for the familiar and the
+	# scene: above the closing words, with no portrait (Treatment B).
+	var painting := ending_painting(id) if finished else ""
+	var box := scene(item, ("Not now" if talking else "Carry on") if not onward.is_valid() else ("See it in Memories" if finished else "Back to the journal"), onward, 0 if not painting.is_empty() else (116 if finished and grows(str(item.get("ending_scene", ""))) else 206), str(item.get("ending_pose", "")) if finished else "")
+	if not painting.is_empty(): box = painted(box, painting)
 	lines(box, result.lines)
 	if finished:
-		if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
+		if not painting.is_empty(): pass
+		elif item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
 		elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
 		elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 		if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")

@@ -178,7 +178,10 @@ func check_safe_area() -> void:
 
 func apply_safe_area() -> void:
 	keep_clear(page_margin, {"left": 20, "top": 24, "right": 20, "bottom": 20})
-	if is_instance_valid(dialog_margin): keep_clear(dialog_margin, {"left": 28, "top": 28, "right": 28, "bottom": 28})
+	# A page with an ending painting sets its sides nearer (MoonTalesView.painted).
+	if is_instance_valid(dialog_margin):
+		var sides: int = dialog_margin.get_meta("sides", 28)
+		keep_clear(dialog_margin, {"left": sides, "top": 28, "right": sides, "bottom": 28})
 	var room := content.get_node_or_null("Room") as Control
 	if room != null: room.custom_minimum_size.y = room_height()
 

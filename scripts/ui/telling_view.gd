@@ -82,9 +82,12 @@ func show_result(id: String, result: Dictionary) -> void:
 	var same := JSON.stringify(tidy((domain as MoonTelling).remembered())) == JSON.stringify(tidy(first.record().done.get(id, {})))
 	# What the tale made goes on living from its first telling, so that one stays.
 	if item.has("redesign"): same = true
-	var box := scene(item, "Close the book" if same else "Keep the first telling")
+	var painting := ending_painting(id)
+	var box := scene(item, "Close the book" if same else "Keep the first telling", Callable(), 0 if not painting.is_empty() else 206)
+	if not painting.is_empty(): box = painted(box, painting)
 	lines(box, result.lines)
-	if item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
+	if not painting.is_empty(): pass
+	elif item.has("ending_scene"): box.add_child(picture(id, str(item.ending_scene), shown_height(str(item.ending_scene), 250)))
 	elif item.has("ending_picture"): box.add_child(picture(id, "", 250, str(item.ending_picture)))
 	elif item.has("ending_discovery"): box.add_child(illustration(item, 250))
 	if item.has("ending_keeper"): show_guest(box, domain.guest(id, str(item.ending_keeper)), "")

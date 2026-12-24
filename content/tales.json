@@ -1870,6 +1870,10 @@
       "ending": [
         "“In case it brings one back.”"
       ],
+      "ending_art": {
+        "picture": "res://assets/tales/endings/wisp_windowsill.webp",
+        "from": "home_again"
+      },
       "memory": [
         "We took a lantern to Moonwater. For a moment there was a glint on the far bank. At home, Wisp made a place for a second lantern.",
         {
@@ -2083,6 +2087,14 @@
       ],
       "ending_pose": "res://assets/familiars/poses/cinder_sleeping.png",
       "ending_scene": "cinder_resting_nook",
+      "ending_art": {
+        "scene": "cinder_resting_nook",
+        "category": "quilt",
+        "by": {
+          "hearth_end": "res://assets/tales/endings/cinder_hearth.webp",
+          "shadow_end": "res://assets/tales/endings/cinder_shade.webp"
+        }
+      },
       "memory": [
         "Cinder kept a paw on the mended corner. There was room under the other end.",
         {
