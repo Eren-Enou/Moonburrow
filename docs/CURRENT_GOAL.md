@@ -7,6 +7,10 @@ creative_amendment: humanoid-primary-2026-12-08
 
 # Current goal — primary humanoid Keeper Creation
 
+## Now (December 24, afternoon): one release candidate, `release/1.0.0` at `8feaa3b`
+
+The studio session holds the candidate on `release/1.0.0` (cut at `8feaa3b`: the dialogue pass and the three ending paintings on the approved `f52d552`). Playtest 60 is built from it and not installed. The convergence pass on `fix/rc-polish-2026-12-24` is in [RELEASE_CONVERGENCE_2026-12-24.md](RELEASE_CONVERGENCE_2026-12-24.md): a clean-checkout suite pass, a settings persistence test to cherry-pick, and the corrected gift step. Eren's decisions are listed there in section 4.
+
 ## Now (December 23): 1.0.0 narrative polish on `feat/wisp-morel-integration`
 
 The release work lives on `feat/wisp-morel-integration`, not on `feat/keepers-atelier`. The approved 1.0.0 candidate is `f52d552` (RELEASE_1.0.0.md). Eren authorized the second dialogue pass, 107 lines, as a bounded exception to the freeze; it is applied and tested. What was done, the results and what is open: [tales/DIALOGUE_PASS_2.md](tales/DIALOGUE_PASS_2.md). The latest handoff section has the state and next commands.

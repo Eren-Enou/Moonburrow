@@ -81,8 +81,15 @@ presentation contract MSG-0143, Treatment B).
    `-Action Build` to a new path in `build/release/`. Never `-Action New`.
 4. Inspect: certificate as above, v2/v3 signatures, not debuggable, VIBRATE only,
    package `org.moonburrow.sanctuary`, versionName 1.0.0, versionCode 100.
-5. `python tools/gift_package.py --apk build/release/<apk> --url <page> --out build/gift`
+5. **From the gift worktree** (`Moonburrow-worktrees/gift-letter`, `gift/christmas-letter-2026`
+   at the commit Eren approves), not from this branch:
+   `python tools/gift_package.py --apk <absolute path to the APK from step 3> --url <page> --out build/gift`
    (without `--draft`). It refuses anything but the permanent-key, non-debuggable game.
+   This branch's `tools/gift/` and `gift_package.py` are the older plain download page, without
+   the letter, envelope, key or paintings; run here, nothing would fail and the wrong page would
+   be made. The gift tool records the gift commit and the gift worktree's suite log, so add the
+   APK's source commit and this branch's `.tools/checks-<commit>.log` to `archive/` by hand
+   (RELEASE_CONVERGENCE_2026-12-24.md, section 3).
 6. Record the APK SHA-256, size, commit and certificate in BUILD_VERIFICATION.md and
    in `build/gift/archive/`. Keep the archive beside the key backup.
 7. The merge into `main` only on Eren's separate go-ahead.
