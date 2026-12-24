@@ -12,7 +12,7 @@ The master is an original 1536 × 1024 built-in ImageGen painting. Two further r
 
 ## Handoff to Claude
 
-Seven review WebPs in [slots](slots/) use your exact basenames and are ready to trial in an isolated copy of tools/gift/art after creative selection. The desk plates are opaque 3200 × 1800 and 1440 × 3200, resampled from the 1536-wide desk painting. The portrait crop has 461 × 1024 actual source pixels. Those larger file dimensions provide registration rather than new painted detail. Inspect high-density phones before final intake. Total slot transfer is 1,088,950 bytes. Keep source PNGs and proofs out of the distributed page.
+Seven review WebPs in [slots](slots/) use your exact basenames and are ready to trial in an isolated copy of tools/gift/art after creative selection. The desk plates are opaque 3200 × 1800 and 1440 × 3200, resampled from the 1536-wide desk painting. The portrait crop has 461 × 1024 actual source pixels. Those larger file dimensions provide registration rather than new painted detail. Inspect high-density phones before final intake. Total slot transfer is 1,118,910 bytes. Keep source PNGs and proofs out of the distributed page.
 
 - Body/back and pocket are 1600 × 1100. The back supplies the plum interior. The pocket has a true alpha opening down to (800,560). The restored paper underneath the closed flap avoids a second flap when it lifts.
 - The outside and lining are 1600 × 700 on the existing hinge. The lining mirrors the alpha outline vertically and uses a plum treatment of the same painted leaf emboss. The 400 × 400 seal has true alpha around its irregular rim. Retain Claude’s 19%-wide control centered at 50% / 54.5%; no new image map is needed.
