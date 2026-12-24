@@ -104,6 +104,7 @@ Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/garden_test.
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/wisp_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/cinder_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/ending_art_test.gd')
+Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/settings_persistence_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/nyx_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/selene_tale_test.gd')
 Invoke-GodotCheck @('--headless', '--path', '.', '--script', 'tests/tale_walk_test.gd')
