@@ -182,6 +182,8 @@ func run() -> void:
 		check(not item.has("ending_art") and app.tales_view.ending_painting(str(item.id)) == "", str(item.id) + ": no ending painting")
 
 	app.close_overlay()
-	await settle()
+	app.audio.stop_all()
+	app.queue_free()
+	await create_timer(0.4).timeout
 	print("ENDING ART: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

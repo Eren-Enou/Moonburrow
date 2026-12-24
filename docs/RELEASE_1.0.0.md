@@ -31,12 +31,34 @@ the freeze. The record and its results are in [tales/DIALOGUE_PASS_2.md](tales/D
   `git revert a26b29d` the UI values.
 - Unchanged: version 1.0.0 / code 100, saves (the pass changes words, not identifiers), assets.
 
-## Illustrated endings: pending, not in 1.0.0 yet
+## Illustrated endings (December 24): integrated, a new candidate
 
-The narrative-ending art in review on `art/narrative-endings-v1` @ `7a68d86` (CINDER-ENDING-01A-hem,
-CINDER-ENDING-01B, WISP-ENDING-01) is **not integrated**. The game keeps its current ending pictures.
-Integrating it waits for its review and Eren's choice. It would be a separate change and a new
-candidate.
+Eren authorized (December 24) the bounded integration of the three approved
+ending paintings, CINDER-ENDING-01A-hem, CINDER-ENDING-01B and WISP-ENDING-01
+(art/narrative-endings-v1 @ db7197c; Codex's independent review MSG-0138,
+presentation contract MSG-0143, Treatment B).
+
+- **Candidate checkpoints, newest first:** the ending-art commit on this branch
+  (tests/ending_art_test.gd, this document), on `a5ddbc5` (the dialogue pass),
+  on `f52d552` (the approved 1.0.0 candidate). Each is recoverable:
+  `git revert` of the ending-art commits takes the paintings out and leaves the
+  dialogue pass; a build from `f52d552` is the approved candidate exactly.
+- **What it does:** `assets/tales/endings/` holds the six payload files,
+  byte-identical to the reviewed package. A tale's `ending_art` names them.
+  Cinder's painting follows the quilt end actually saved in the record
+  (`hearth_end` or `shadow_end`, never a default); Wisp's windowsill appears
+  from `home_again` on. The painting stands above the closing words in the
+  ending, the Memory and a retelling, 18 units from the sides with the words at
+  28, and the portrait is left out only there. In Memory the nook as arranged
+  stays below. Expanded viewing is not built (optional, MSG-0143).
+- **Fallback:** an answer without a painting, a record without the quilt, or a
+  missing file leaves the page exactly as before. Nothing in a save changes;
+  dialogue, choices, rewards and identifiers are unchanged.
+- **Evidence:** tests/ending_art_test.gd (104 checks), the full suite, and
+  desktop Godot captures at Moto G and S26 Ultra sizes
+  (Studio handoffs/claude/ending-art-cbbd81e). Not yet seen on a phone.
+- Needs Eren's approval like any candidate. Until then a build comes from
+  `f52d552`.
 
 ## What ships
 
