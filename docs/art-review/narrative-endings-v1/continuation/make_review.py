@@ -59,7 +59,8 @@ def main():
     images = []
     manifest = {}
     for stem in stems:
-        path = CANDIDATES / (stem + ".png")
+        folder = HERE.parent / "archive/superseded" if stem == "CINDER-ENDING-01A" else CANDIDATES
+        path = folder / (stem + ".png")
         with Image.open(path) as image:
             assert image.size == (1536,1024) and image.mode == "RGB"
             images.append(image.copy())

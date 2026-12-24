@@ -1,0 +1,134 @@
+{
+  "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+  "rendered_pairs": {
+    "cinder_hearth/1344": {
+      "mae_rgb8": 1.42,
+      "psnr_dB": 41.48
+    },
+    "cinder_hearth/1440": {
+      "mae_rgb8": 1.465,
+      "psnr_dB": 40.76
+    },
+    "cinder_hearth/327": {
+      "mae_rgb8": 1.497,
+      "psnr_dB": 40.48
+    },
+    "cinder_hearth/444": {
+      "mae_rgb8": 1.48,
+      "psnr_dB": 40.6
+    },
+    "cinder_hearth/504": {
+      "mae_rgb8": 1.484,
+      "psnr_dB": 40.55
+    },
+    "cinder_hearth/540": {
+      "mae_rgb8": 1.486,
+      "psnr_dB": 40.53
+    },
+    "cinder_hearth/672": {
+      "mae_rgb8": 1.427,
+      "psnr_dB": 41.43
+    },
+    "cinder_hearth/720": {
+      "mae_rgb8": 1.472,
+      "psnr_dB": 40.62
+    },
+    "cinder_shade/1344": {
+      "mae_rgb8": 1.31,
+      "psnr_dB": 41.42
+    },
+    "cinder_shade/1440": {
+      "mae_rgb8": 1.337,
+      "psnr_dB": 40.77
+    },
+    "cinder_shade/327": {
+      "mae_rgb8": 1.358,
+      "psnr_dB": 40.57
+    },
+    "cinder_shade/444": {
+      "mae_rgb8": 1.359,
+      "psnr_dB": 40.54
+    },
+    "cinder_shade/504": {
+      "mae_rgb8": 1.352,
+      "psnr_dB": 40.54
+    },
+    "cinder_shade/540": {
+      "mae_rgb8": 1.365,
+      "psnr_dB": 40.35
+    },
+    "cinder_shade/672": {
+      "mae_rgb8": 1.314,
+      "psnr_dB": 41.39
+    },
+    "cinder_shade/720": {
+      "mae_rgb8": 1.348,
+      "psnr_dB": 40.54
+    },
+    "wisp_windowsill/1344": {
+      "mae_rgb8": 1.509,
+      "psnr_dB": 40.39
+    },
+    "wisp_windowsill/1440": {
+      "mae_rgb8": 1.542,
+      "psnr_dB": 39.83
+    },
+    "wisp_windowsill/327": {
+      "mae_rgb8": 1.58,
+      "psnr_dB": 39.4
+    },
+    "wisp_windowsill/444": {
+      "mae_rgb8": 1.571,
+      "psnr_dB": 39.56
+    },
+    "wisp_windowsill/504": {
+      "mae_rgb8": 1.589,
+      "psnr_dB": 39.3
+    },
+    "wisp_windowsill/540": {
+      "mae_rgb8": 1.577,
+      "psnr_dB": 39.44
+    },
+    "wisp_windowsill/672": {
+      "mae_rgb8": 1.514,
+      "psnr_dB": 40.38
+    },
+    "wisp_windowsill/720": {
+      "mae_rgb8": 1.57,
+      "psnr_dB": 39.44
+    }
+  },
+  "textures": {
+    "res://assets/tales/endings/cinder_hearth.webp": {
+      "ctex_bytes": 1209238,
+      "height": 768,
+      "width": 1152
+    },
+    "res://assets/tales/endings/cinder_shade.webp": {
+      "ctex_bytes": 1115210,
+      "height": 768,
+      "width": 1152
+    },
+    "res://assets/tales/endings/wisp_windowsill.webp": {
+      "ctex_bytes": 1187322,
+      "height": 768,
+      "width": 1152
+    },
+    "res://reference/cinder_hearth.png": {
+      "ctex_bytes": 2076604,
+      "height": 1024,
+      "width": 1536
+    },
+    "res://reference/cinder_shade.png": {
+      "ctex_bytes": 1898504,
+      "height": 1024,
+      "width": 1536
+    },
+    "res://reference/wisp_windowsill.png": {
+      "ctex_bytes": 2043914,
+      "height": 1024,
+      "width": 1536
+    }
+  },
+  "version": "4.5.2-stable (official)"
+}

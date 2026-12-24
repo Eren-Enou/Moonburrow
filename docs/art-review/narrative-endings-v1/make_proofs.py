@@ -12,7 +12,7 @@ ROOT = HERE.parents[2]
 OUT = HERE / "proofs"
 BASE = "c556e29"
 ART = "7b67317"
-MASTER = HERE / "candidates/CINDER-ENDING-01A.png"
+MASTER = HERE / "archive/superseded/CINDER-ENDING-01A.png"
 TALES = json.loads((ROOT / "content/tales.json").read_text(encoding="utf-8"))
 CINDER = next(t for t in TALES["tales"] if t["id"] == "cinder_keeping")
 INK, PAPER, GOLD, IVORY = "#211d2d", "#0b0813", "#d6ba85", "#e9dfd0"

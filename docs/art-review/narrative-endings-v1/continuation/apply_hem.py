@@ -3,7 +3,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 CANDIDATES = HERE.parent / "candidates"
-original = Image.open(CANDIDATES / "CINDER-ENDING-01A.png").convert("RGB")
+original = Image.open(HERE.parent / "archive/superseded/CINDER-ENDING-01A.png").convert("RGB")
 crop = (512, 576, 1536, 1024)
 detail = Image.open(HERE / "source/quilt-detail-generated.png").convert("RGB")
 detail = detail.resize((1024, 448), Image.Resampling.LANCZOS)

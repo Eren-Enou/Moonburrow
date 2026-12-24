@@ -12,7 +12,7 @@ The bound edge rolls up at the near right corner with dusty rose showing underne
 
 Only a textile crop went through ImageGen. A feathered mask admitted the painted hem into the original. An RGB comparison counted 55,007 changed pixels of 1,572,864 (3.50%), with bounds [1111,792,1536,1024), origin top left. The character, both paws, diagonal mend beneath the forepaw, contact shadows there, clothing, lighting outside the fold, window and bench retain their original pixels. The existing seam already leads to the forepaw. Preserving that contact kept this revision focused.
 
-[Both paintings at native resolution](proofs/hem-1536.png) · [480 px](proofs/hem-480.png) · [363 px](proofs/hem-363.png) · [Refined master](../candidates/CINDER-ENDING-01A-hem.png) · [Original](../candidates/CINDER-ENDING-01A.png)
+[Both paintings at native resolution](proofs/hem-1536.png) · [480 px](proofs/hem-480.png) · [363 px](proofs/hem-363.png) · [Refined master](../candidates/CINDER-ENDING-01A-hem.png) · [Original](../archive/superseded/CINDER-ENDING-01A.png)
 
 ## Cinder • In the shade
 

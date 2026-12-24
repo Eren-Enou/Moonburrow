@@ -1,0 +1,44 @@
+{
+  "artistic_selection": "7a68d86",
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "process": "Lanczos, lossless WebP method 6",
+  "textures": {
+    "cinder_hearth": {
+      "selection": "CINDER-ENDING-01A-hem",
+      "master_sha256": "7d372aab2b428d55b2dff3ded82e823104d902fef0e798e25650b8e41ce0ebd5",
+      "file": "assets/tales/endings/cinder_hearth.webp",
+      "sha256": "28b62acae3fe1fe7a2935aadbc76b1816f27c0801c4c434fb1590726b4da8981",
+      "bytes": 1171296,
+      "size": [
+        1152,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "cinder_shade": {
+      "selection": "CINDER-ENDING-01B",
+      "master_sha256": "a55f7e99cbe95dfecd7ffd24db6dda03c0ac7d00ae7ddefe726b4d6f9063e68c",
+      "file": "assets/tales/endings/cinder_shade.webp",
+      "sha256": "50ae6a7b1cd32131c20b83ada51aa2c17d7d150caca02d0e411a2adf71737587",
+      "bytes": 1080044,
+      "size": [
+        1152,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "wisp_windowsill": {
+      "selection": "WISP-ENDING-01",
+      "master_sha256": "cd122d5cbf0c74bf9cadeb3491a85f47fa2de13f525159181c8387520b28a8bd",
+      "file": "assets/tales/endings/wisp_windowsill.webp",
+      "sha256": "3b6c76ad88b04d30119ebfd8548f2c5aa72a1fbaa466ff40db0a84a384e9320d",
+      "bytes": 1154772,
+      "size": [
+        1152,
+        768
+      ],
+      "mode": "RGB"
+    }
+  }
+}
