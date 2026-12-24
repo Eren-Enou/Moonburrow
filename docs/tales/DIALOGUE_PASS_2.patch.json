@@ -1,0 +1,1072 @@
+[
+  {
+    "op": "test",
+    "path": "/tales/0/opening/2",
+    "value": "“I've been considering having someone over. Of course, you already live here, which makes the arrangements considerably easier.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/opening/2",
+    "value": "“I was going to slip an invitation under your door. Then I saw you.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/0/beats/0/options/1/reply",
+    "value": "“Well, there isn't one yet. I thought we might make one.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/0/beats/0/options/1/reply",
+    "value": "“There isn’t one. I got out the napkins anyway.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/0/beats/1/lines/0",
+    "value": "“Now, there are a few things to prepare. Nothing terribly elaborate.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/0/beats/1/lines/0",
+    "value": "“I’ve made a short list. Well, it was short to begin with.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/1/prompt/1",
+    "value": "“I found this tucked inside an old teapot. An unusual place to keep a recipe, but a very sensible place to keep it dry.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/1/prompt/1",
+    "value": "“I found the recipe in an old teapot. Quite dry, luckily.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/1/prompt/4",
+    "value": "“I think we might do better choosing something ourselves.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/1/prompt/4",
+    "value": "“I don’t dare try twelve of the big one. What shall we make instead?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/1/options/0/reply",
+    "value": "“An excellent choice. Biscuits are wonderfully dependable, provided one remembers where one has put them.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/1/options/0/reply",
+    "value": "“Biscuits it is. Remind me where I put the tin, won’t you?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/1/options/1/reply",
+    "value": "“Oh, lovely. I'll fetch the teapot with the good handle. The other one has rather strong opinions about pouring.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/1/options/1/reply",
+    "value": "“I’ll get the good teapot. The other one pours straight down its own side.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/1/options/2/reply",
+    "value": "“How splendid. We'll cut it in half. Or perhaps prepare two, to avoid any unfortunate arithmetic.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/1/options/2/reply",
+    "value": "“One to share? I can never get the halves quite equal.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/2/lines/0",
+    "value": "“There we are. Something lovely to eat, and someone lovely to share it with.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/2/lines/0",
+    "value": "“Oh, good. I was beginning to get hungry.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/3/prompt/1",
+    "value": "“I've been collecting these for quite some time. Most of them don't belong to the same set.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/3/prompt/1",
+    "value": "“I’ve been bringing things home for years. Hardly any of them match.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/3/prompt/2",
+    "value": "“I used to think that was a problem. Then I realized it meant I could make a different table every time.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/3/prompt/2",
+    "value": "“I used to leave gaps for the pieces I hadn’t found yet.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/3/lines/1",
+    "value": "“You know, I wouldn't have thought to put everything together quite like that.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/3/lines/1",
+    "value": "“I never thought of putting those together.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/4/beats/0/lines/1",
+    "value": "“There. The table is set, the cups are clean, and nothing appears to be missing.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/4/beats/0/lines/1",
+    "value": "“Cups, napkins… I think I’ve remembered everything.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/4/beats/2/options/0/reply/1",
+    "value": "“I like to imagine what sort of tables they might have belonged to.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/4/beats/2/options/0/reply/1",
+    "value": "“Sometimes I wonder who drank out of them before I found them.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/4/beats/2/options/1/reply/1",
+    "value": "“What a wonderful profession. Although I hope they keep a careful inventory.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/4/beats/2/options/1/reply/1",
+    "value": "“How much of a story do you get for a teaspoon?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/ending/2",
+    "value": "“I had intended to make everything rather special.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/ending/2",
+    "value": "“You know, I meant to have all this ready for you.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/ending/4",
+    "value": "“Though I suppose it already was. You were coming.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/ending/4",
+    "value": "“I’m glad I didn’t. I liked setting the table with you.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/ending/6",
+    "value": "“We could do this again sometime. Without quite so much preparation, perhaps.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/ending/6",
+    "value": "“Will you come again? I could leave the table out.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/ending/8",
+    "value": "“Although I do rather enjoy the preparation.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/ending/8",
+    "value": "“Though I might change the napkins.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/ending/9",
+    "value": "An ordinary moment, made into an occasion."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/ending/9",
+    "value": "Button leaves the second cushion where it is."
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/afterwards/1",
+    "value": "“I've decided we don't need special occasions nearly as often as we need good cups.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/afterwards/1",
+    "value": "“I washed two cups this morning. Out of habit, I suppose.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/afterwards/4/text",
+    "value": "“I've been practising dividing things equally. Purely recreational arithmetic.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/afterwards/4/text",
+    "value": "“I tried dividing another truffle. One piece was bigger. I ate the evidence.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/2/lines/1",
+    "value": "“I found it among the ruins. I thought it was rather pretty, so I brought it home.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/2/lines/1",
+    "value": "“I brought it back from the ruins. I liked the stripe.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/3/options/0/reply",
+    "value": "“Possibly. Though its vocabulary appears to be rather limited. We mustn't hold that against it.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/3/options/0/reply",
+    "value": "“Possibly. I’ve only heard the one syllable.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/3/options/1/reply",
+    "value": "“I hadn't considered that it might simply enjoy the sound. That's a lovely thought.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/3/options/1/reply",
+    "value": "“It might! I hadn’t thought of that.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/3/options/2/reply/0",
+    "value": "“I have, actually. But perhaps it would appreciate a different voice.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/3/options/2/reply/0",
+    "value": "“I tried yesterday. Here, you have a go.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/4/lines/1",
+    "value": "“I've noticed it behaves differently depending on what I leave beside it.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/4/lines/1",
+    "value": "“It does something different depending on what I leave beside it.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/4/lines/2",
+    "value": "“I'd quite like to find out what else it can do. Would you help me?”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/4/lines/2",
+    "value": "“Will you try a few things with me?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/1/beats/0/lines/1/text",
+    "value": "Unlike Button's carefully coordinated tableware, Hex's collection is organized according to associations that aren't immediately apparent to anyone else."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/1/beats/0/lines/1/text",
+    "value": "Button keeps the cups together. Hex has put the moonwater beside the moss."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/1/beats/0/lines/2/text",
+    "value": "Hex's collection is organized according to associations that aren't immediately apparent to anyone else."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/1/beats/0/lines/2/text",
+    "value": "The moonwater sits beside a small cushion of moss."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/1/beats/2/options/1/reply",
+    "value": "“Then we'll know something we didn't know before. Though I might fetch a different stone.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/1/beats/2/options/1/reply",
+    "value": "“I’ll write that down too. Then we can try something else.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/3/beats/2/options/0/reply",
+    "value": "“Yes, that describes it rather nicely.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/3/beats/2/options/0/reply",
+    "value": "“Yes. Let’s put that down.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/3/beats/2/options/2/reply",
+    "value": "“Extremely intentional. Yes. I think that's an important distinction.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/3/beats/2/options/2/reply",
+    "value": "“Extremely intentional. Underline that bit.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/3/beats/3/lines/2",
+    "value": "“In case we discover something else about it someday.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/3/beats/3/lines/2",
+    "value": "“I keep having to squeeze things in later.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/4/beats/1/lines/1",
+    "value": "“Although I know considerably more about what happens when it does.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/4/beats/1/lines/1",
+    "value": "“I’ve got half a page on when it sings, though.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/4/beats/2/ask",
+    "value": "“I'm glad you came. I don't think I would have tried things in quite the same way on my own.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/4/beats/2/ask",
+    "value": "“I’m glad you came. Left to myself, I’d have tried the same pair six times.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/4/beats/2/options/1/reply",
+    "value": "“Mm. It would be a shame if there were nothing left to wonder about.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/4/beats/2/options/1/reply",
+    "value": "“Mm. I’m not quite ready to put this stone away.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/ending/2",
+    "value": "A little wonder, discovered together."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/ending/2",
+    "value": "Hex opens the notebook again."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/afterwards/0",
+    "value": "“The stone was particularly musical earlier. I thought you ought to know.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/afterwards/0",
+    "value": "“It rang three times this morning. I didn’t even touch it.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/afterwards/2",
+    "value": "“I found something interesting today. Naturally, I thought of you.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/afterwards/2",
+    "value": "“Come here when you have a minute. I’ve found another odd thing.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/afterwards/4/text",
+    "value": "“I've been listening to ordinary crystals. Ours were considerably more sociable.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/afterwards/4/text",
+    "value": "“I put two ordinary crystals beside each other. Absolutely nothing.”"
+  },
+  {
+    "op": "test",
+    "path": "/experiments/0/specimens/0/about",
+    "value": "“Fire is particularly responsive to its surroundings. I suspect it's quite curious itself.”"
+  },
+  {
+    "op": "replace",
+    "path": "/experiments/0/specimens/0/about",
+    "value": "“The flame leans towards some things. I’m keeping a list.”"
+  },
+  {
+    "op": "test",
+    "path": "/experiments/0/specimens/2/about",
+    "value": "“This one hums when certain other crystals are nearby. They seem to get along.”"
+  },
+  {
+    "op": "replace",
+    "path": "/experiments/0/specimens/2/about",
+    "value": "“Put the right crystal next to this one and it hums. I’m still noting down which ones.”"
+  },
+  {
+    "op": "test",
+    "path": "/experiments/0/specimens/3/about",
+    "value": "“It grows toward things I wouldn't expect it to. I wonder what it notices that we don't.”"
+  },
+  {
+    "op": "replace",
+    "path": "/experiments/0/specimens/3/about",
+    "value": "“This moss grows in the oddest directions. I keep having to turn the tray.”"
+  },
+  {
+    "op": "test",
+    "path": "/experiments/0/phenomena/5/reaction",
+    "value": "“A botanical instrument! This raises several entirely new questions.”"
+  },
+  {
+    "op": "replace",
+    "path": "/experiments/0/phenomena/5/reaction",
+    "value": "“The flowers are making music! Listen, they’re not all the same note.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/0/lines/1",
+    "value": "“Oh, good. Someone with whom to discuss an important discovery.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/0/lines/1",
+    "value": "“Oh, there you are. Read this.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/0/lines/3",
+    "value": "“To a masquerade, apparently. Although whoever sent it neglected to preserve the date.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/0/lines/3",
+    "value": "“A masquerade. No date, unfortunately.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/1/lines/2",
+    "value": "“Or, for that matter, the name of the person invited.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/1/lines/2",
+    "value": "“And they’ve left the name blank.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/1/options/0/reply",
+    "value": "“Precisely my interpretation. How fortunate that we happened to be here.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/1/options/0/reply",
+    "value": "“Naturally. I was just looking for my ribbon.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/2/lines/1",
+    "value": "“I think we shall have one.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/2/lines/1",
+    "value": "“We’ll hold it here.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/2/lines/2",
+    "value": "“Nothing enormous. Something of our own.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/2/lines/2",
+    "value": "“Two guests will do.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/2/lines/4",
+    "value": "“I happen to have a few things we could use.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/2/lines/4",
+    "value": "“Come. I’ve been saving something.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/1/prompt/1",
+    "value": "“I've gathered a few things. Then a few more things.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/1/prompt/1",
+    "value": "“I came in here for a scrap of fabric.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/1/prompt/2",
+    "value": "“And then, rather predictably, some additional things.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/1/prompt/2",
+    "value": "“Then I found the good box of ribbons.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/1/prompt/4",
+    "value": "“What would you enjoy seeing?”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/1/prompt/4",
+    "value": "“Show me what you’d wear.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/0/lines/2",
+    "value": "“Something that didn't exist until you decided it should.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/0/lines/2",
+    "value": "“Turn it towards the light.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/0/lines/3",
+    "value": "“I do like that about making things.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/0/lines/3",
+    "value": "“A little further. There.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/0/lines/4",
+    "value": "“They begin with a little thought, and then suddenly they're part of the world.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/0/lines/4",
+    "value": "“I should have fetched a mirror.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/1/options/0/reply/0",
+    "value": "“Then let's enjoy being a little different for a while.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/1/options/0/reply/0",
+    "value": "“Then let’s see how it feels.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/1/options/0/reply/1",
+    "value": "“There's no need to decide how long.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/1/options/0/reply/1",
+    "value": "“Just for a minute, if you like.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/1/options/2/reply/0",
+    "value": "“A perfectly wonderful reason.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/1/options/2/reply/0",
+    "value": "“Good! So did I.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/2/beats/1/options/2/reply/1",
+    "value": "“Not everything we make needs to tell us something about ourselves.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/2/beats/1/options/2/reply/1",
+    "value": "“I could spend all evening at that table.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/lines/1",
+    "value": "“You know, people often speak of masks as things we wear to hide.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/lines/1",
+    "value": "“I’d planned to spend the evening looking mysterious.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/lines/2",
+    "value": "“I suppose they can be.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/lines/2",
+    "value": "Velvet peers out from behind the mask."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/lines/3",
+    "value": "“But sometimes they're simply an excuse to try something we haven't tried before.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/lines/3",
+    "value": "“I think I managed it for nearly a minute.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/lines/4",
+    "value": "“And sometimes they're just rather lovely masks.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/lines/4",
+    "value": "“Then I started talking about the ribbons.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/ask",
+    "value": "“I think either is enough.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/ask",
+    "value": "“Did you enjoy yourself, darling?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/options/1/reply",
+    "value": "“As am I, darling. Things are rather more interesting when someone else brings their imagination along.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/options/1/reply",
+    "value": "“As am I. You put things together in ways I never would.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/2/lines/2",
+    "value": "“Not because we need to remember what we were supposed to be.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/2/lines/2",
+    "value": "“We could write the date on the back.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/2/lines/3",
+    "value": "“Just because we had a lovely evening.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/2/lines/3",
+    "value": "“Tonight’s, of course.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/ending/0",
+    "value": "An invitation without a date became an occasion without a reason. Together, Velvet and the Keeper created something entirely their own."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/ending/0",
+    "value": "Velvet slips the invitation under the mask so the ribbon sticks out."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/ending/1",
+    "value": "For an evening that needed no occasion."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/ending/1",
+    "value": "Two guests. One mask."
+  },
+  {
+    "op": "test",
+    "path": "/tales/3/stages/0/beats/1/lines/1",
+    "value": "“Every time I go round for a better look, I miss what happens on this side. Will you watch the other one?”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/3/stages/0/beats/1/lines/1",
+    "value": "“I keep going round to see the other side. Then I miss what happens here. Will you watch this side?”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/3/afterwards/1",
+    "value": "“I’ve been watching the garden. I think it’s caught on.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/3/afterwards/1",
+    "value": "“I got up for a drink and stopped to check the tray. I’m still here.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/4/stages/4/beats/1/options/2/reply/0",
+    "value": "“I missed the beginning.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/4/stages/4/beats/1/options/2/reply/0",
+    "value": "“I saw it start, I think.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/4/afterwards/3",
+    "value": "“If you’re going down to Moonwater tonight, would you look this way? I’ll be at the window.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/4/afterwards/3",
+    "value": "“If you go down to Moonwater tonight, wave. I’ll be at the window.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/offer",
+    "value": "Cinder is inspecting the warm corner. The corner has not been informed."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/offer",
+    "value": "Cinder is hunting for a draft."
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/stages/0/beats/0/options/2/reply",
+    "value": "“I am testing it. There’s a difference. Mostly in the paperwork.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/stages/0/beats/0/options/2/reply",
+    "value": "“I’m testing it. I haven’t said I’m staying.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/stages/3/beats/0/options/1/remember",
+    "value": "Cinder made a case for one quilt and two ends."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/stages/3/beats/0/options/1/remember",
+    "value": "You offered to fetch another quilt. Cinder pointed out that this one had two ends."
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/afterwards/1/text",
+    "value": "“The warm end’s spoken for. Not by me. By both of us.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/afterwards/1/text",
+    "value": "“Your end’s still warm. Just.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/afterwards/4/text",
+    "value": "Button offers a second quilt. “That would mean making a decision,” says Cinder."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/afterwards/4/text",
+    "value": "Button offers a second quilt. Cinder opens one eye. “We’ve got one.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/afterwards/5/text",
+    "value": "Nyx is at the darker end. Cinder pretends there isn’t a darker end."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/afterwards/5/text",
+    "value": "Nyx is at the darker end. Cinder shifts over to make a little room."
+  },
+  {
+    "op": "test",
+    "path": "/tales/6/stages/0/beats/1/ask",
+    "value": "“Although I may simply be looking more often.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/6/stages/0/beats/1/ask",
+    "value": "“Mind you, I’ve been looking up more often.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/6/stages/2/beats/3/options/0/reply/1",
+    "value": "A blade of grass tickles your hand. By the time you move it, the tip has left a fine line across your palm."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/6/stages/2/beats/3/options/0/reply/1",
+    "value": "A blade of grass tickles your palm. You let it."
+  },
+  {
+    "op": "test",
+    "path": "/tales/6/stages/2/beats/3/options/0/remember",
+    "value": "We stayed a little longer. I remember a fine line of grass across my palm."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/6/stages/2/beats/3/options/0/remember",
+    "value": "We stayed a little longer. I can still feel the grass tickling my palm."
+  },
+  {
+    "op": "test",
+    "path": "/tales/6/afterwards/0",
+    "value": "“I’ve given up counting. I kept wanting to go back to my favourites.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/6/afterwards/0",
+    "value": "“I tried counting again. Ended up looking for our stars instead.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/7/stages/1/lines/1",
+    "value": "“It can look different without being a different moon.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/7/stages/1/lines/1",
+    "value": "“I’d never have guessed it was the same moon.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/7/stages/4/beats/2/lines/11/text",
+    "value": "“I can see this one’s going to keep me busy.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/7/stages/4/beats/2/lines/11/text",
+    "value": "“It’ll need a new label every hour.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/7/stages/4/beats/2/options/1/reply/0",
+    "value": "“A perfectly sensible thing to do. It hasn’t finished looking.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/7/stages/4/beats/2/options/1/reply/0",
+    "value": "“Give it a minute. It may come back.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/2/lines/1",
+    "value": "Button carefully sets the treat aside."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/2/lines/1",
+    "value": "Button sets the treat aside for later."
+  },
+  {
+    "op": "test",
+    "path": "/tales/0/stages/4/beats/0/lines/0",
+    "value": "Button brings over the treat and carefully turns the handles of both cups toward their respective seats."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/0/stages/4/beats/0/lines/0",
+    "value": "Button brings over the treat and turns your cup so the handle’s within reach. Then Button turns the other one."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/2/lines/0",
+    "value": "The stone is unremarkable in appearance. Smooth, dark, and crossed by a thin mineral vein that catches the moonlight."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/2/lines/0",
+    "value": "Hex turns the dark stone over. A thin streak of silver catches the moonlight."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/0/beats/3/options/2/reply/1",
+    "value": "The Keeper and Hex imitate the sound. The stone remains perfectly quiet."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/0/beats/3/options/2/reply/1",
+    "value": "You and Hex imitate the sound. The stone stays quiet."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/1/beats/0/lines/0",
+    "value": "Hex leads the Keeper to a little workbench, where several collected objects have been laid out."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/1/beats/0/lines/0",
+    "value": "Hex leads you to a little workbench."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/stages/4/beats/0/lines/0",
+    "value": "The magical phenomenon gradually fades, leaving the stone resting quietly on its cloth. Hex examines it once more."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/stages/4/beats/0/lines/0",
+    "value": "Hex bends close to the stone. It lies quiet on its cloth."
+  },
+  {
+    "op": "test",
+    "path": "/tales/1/ending/0",
+    "value": "As the Keeper prepares to leave, the stone rings once again. Hex looks back."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/1/ending/0",
+    "value": "As you get up to leave, the stone rings again."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/0/beats/0/lines/0",
+    "value": "Velvet examines an old invitation decorated with faded ribbons, botanical ornamentation and painted masquerade masks."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/0/beats/0/lines/0",
+    "value": "Velvet traces a painted mask on an old invitation. A faded ribbon hangs from one corner."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/1/prompt/0",
+    "value": "Velvet presents a small worktable with carefully arranged fabrics, decorative materials and maskmaking supplies."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/1/prompt/0",
+    "value": "Velvet clears a space between the folds of fabric on the worktable."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/0/lines/0",
+    "value": "Velvet adopts an elegantly theatrical posture."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/0/lines/0",
+    "value": "Velvet draws herself up to her full height."
+  },
+  {
+    "op": "test",
+    "path": "/tales/2/stages/3/beats/1/options/2/reply",
+    "value": "“And to think we nearly waited for an actual invitation.”"
+  },
+  {
+    "op": "replace",
+    "path": "/tales/2/stages/3/beats/1/options/2/reply",
+    "value": "“And to think we nearly waited for somebody to invite us.”"
+  },
+  {
+    "op": "test",
+    "path": "/tales/5/ending/3",
+    "value": "One hind foot slips out onto the bare floor."
+  },
+  {
+    "op": "replace",
+    "path": "/tales/5/ending/3",
+    "value": "One hind foot slips off the quilt and onto the bare wood."
+  },
+  {
+    "op": "test",
+    "path": "/scenes/0/categories/2/options/0/reaction",
+    "value": "“There. A little light makes everything feel more intentional.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/0/categories/2/options/0/reaction",
+    "value": "“Can you see your cup? I can move the lantern.”"
+  },
+  {
+    "op": "test",
+    "path": "/scenes/2/occasional/later/0/line",
+    "value": "“I do enjoy watching something take shape that didn't exist a moment ago.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/occasional/later/0/line",
+    "value": "“I keep thinking I’ve settled on a favourite.”"
+  },
+  {
+    "op": "test",
+    "path": "/scenes/2/categories/0/options/0/reaction",
+    "value": "“Those lovely sweeping edges. There's something rather delightful about their movement.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/categories/0/options/0/reaction",
+    "value": "“Oh, those wings. Turn your head and they’ll go with you.”"
+  },
+  {
+    "op": "test",
+    "path": "/scenes/2/categories/0/options/2/reaction",
+    "value": "“A little moonlight. We are certainly not lacking inspiration for that.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/categories/0/options/2/reaction",
+    "value": "“A crescent. We’ll have to wear this one out at night.”"
+  },
+  {
+    "op": "test",
+    "path": "/scenes/2/categories/1/options/0/reaction",
+    "value": "“Such a little detail. And yet it changes the whole thing.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/categories/1/options/0/reaction",
+    "value": "“There’s a little bit of the room in that pearl.”"
+  },
+  {
+    "op": "test",
+    "path": "/scenes/2/categories/1/options/1/reaction",
+    "value": "“Such a little detail. And yet it changes the whole thing.”"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/categories/1/options/1/reaction",
+    "value": "“Did you see that flash of violet? Turn it back.”"
+  }
+]

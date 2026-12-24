@@ -56,6 +56,8 @@ and 56 (ce32856) stay recoverable from their checksummed builds.
 - [x] Version 1.0.0, code 100 (Eren, December 22); feature freeze. Candidate: RELEASE_1.0.0.md.
 - [ ] Portable signing-key backup, on separate media, opened and checked (Eren personally; RELEASE_SIGNING.md).
 - [x] Eren approves the final candidate commit: `f52d552`, 1.0.0 / 100 (December 22). Physical gameplay acceptance is Eren's, separately.
+- [ ] The second dialogue pass (December 23; tales/DIALOGUE_PASS_2.md): applied and tested. Five layout checks wait for Eren's decision on a two-line fix. Then the suite, the stamp, and Eren's approval of the new candidate. `f52d552` stays recoverable until then.
+- [ ] Illustrated endings (`art/narrative-endings-v1` @ `7a68d86`): not integrated; after their review and Eren's choice.
 - [ ] Merge decisions (MB-0001 and `feat/wisp-morel-integration`).
 - [ ] Final signed build from the approved commit, its checksum archived, installed as an update on the phone with progress kept.
 - [ ] README, known issues and release notes match the shipped build.

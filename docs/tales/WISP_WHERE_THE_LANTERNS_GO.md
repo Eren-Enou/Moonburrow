@@ -1,5 +1,7 @@
 # Where the Lanterns Go
 
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 2 lines of this tale. This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
+
 Wisp · Creative review 1 · December 21, 2026
 
 **Approval provenance:** Eren supplied the following creative-review text in the December 21 technical-art session and explicitly said, “I have approved this.” Its original “Pending Eren’s approval” header is therefore superseded. The story text below is preserved for Claude and Astra; technical art has not assigned saved identifiers, rewards or additional narrative meaning.

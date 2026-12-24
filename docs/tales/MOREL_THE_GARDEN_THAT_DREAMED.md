@@ -1,3 +1,5 @@
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 2 lines of this tale. This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
+
 > Authorized by the developer for development implementation, December 19, 2026. Final release acceptance is separate. Copied whole from `MB-0002-Morel-Production-Handoff.zip` (sha256 c5be46ef…, `01-Creative-Specification.md`).
 
 # The Garden That Dreamed

@@ -29,9 +29,9 @@ const SHAPES := {
 	"lantern": {"reply": "“The one we leave by the door.”", "wakes": ["“There’s the little roof.”", "“Room for the light.”", "“And the loop to hang it by.”"],
 		"after": "“I went back a little way so I could come home again.”", "home": "This time you come home together.",
 		"remember": "We hung a lantern above Starfall. On the way back we came home twice.", "visit": "“We could take the long way home. Twice.”"}}
-const LEAVE := {"stay": "We stayed a little longer. I remember a fine line of grass across my palm.",
+const LEAVE := {"stay": "We stayed a little longer. I can still feel the grass tickling my palm.",
 	"race": "I challenged Nyx to a race. Nyx got a head start."}
-const GENERAL := ["“I’ve given up counting. I kept wanting to go back to my favourites.”", "“I heard the kettle stop this morning. I was quite pleased.”"]
+const GENERAL := ["“I tried counting again. Ended up looking for our stars instead.”", "“I heard the kettle stop this morning. I was quite pleased.”"]
 
 var catalog := MoonCatalog.new()
 var checks := 0

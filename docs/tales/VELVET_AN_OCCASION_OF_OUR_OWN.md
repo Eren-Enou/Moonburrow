@@ -1,4 +1,6 @@
 # Moonburrow — Velvet Familiar Tale
+
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 36 lines of this tale (five of them on the worktable). This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
 ## An Occasion of Our Own
 **Status:** Narrative production candidate
 

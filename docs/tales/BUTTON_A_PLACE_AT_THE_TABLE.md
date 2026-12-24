@@ -1,5 +1,7 @@
 # Moonburrow — A Place at the Table
 
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 25 lines of this tale (one of them a table reaction). This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
+
 **Familiar:** Button  
 **Status:** Developer-approved narrative direction and full story draft, December 9, 2026. Preserve this writing as the authoritative creative handoff; technical mapping and painted artwork remain pending.  
 **Audience:** Claude (gameplay implementation), Eren (creative approval), art workspace.

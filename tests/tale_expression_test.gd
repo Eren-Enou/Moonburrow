@@ -145,7 +145,7 @@ func flow_checks() -> void:
 	check(begun.ok and joined(begun.lines).contains("neatly folded napkin") and tales.stage(ID).id == "invitation", "Act I opens with Button's napkin")
 	check(tales.resume_beat(ID) == 0, "The invitation starts with Button's question")
 	var reply := tales.answer(ID, "join", "occasion")
-	check(reply.ok and joined(reply.lines).contains("we might make one"), "Each answer has Button's own reply")
+	check(reply.ok and joined(reply.lines).contains("I got out the napkins anyway"), "Each answer has Button's own reply")
 	check(tales.answer(ID, "join", "sit_with_me").ok and tales.picks_of(ID).join == "sit_with_me", "An answer can be changed while the conversation lasts")
 	check(not tales.answer(ID, "join", "no_thanks").ok and tales.picks_of(ID).join == "sit_with_me", "An unknown answer changes nothing")
 	check(tales.resume_beat(ID) == 1, "After the answer, it resumes at the surprisingly long list")
@@ -163,7 +163,7 @@ func flow_checks() -> void:
 	var shared := tales.advance(ID, "dreamcap_tea")
 	check(shared.ok and int(state.value.offerings.dreamcap_tea) == 0 and int(state.value.offerings.midnight_macaron) == 2, "Changing your mind spends exactly the one treat shared")
 	check(tales.picks_of(ID).on_the_table == "dreamcap_tea" and tales.picks_of(ID).treat == "midnight_macaron", "The treat actually shared is what is remembered as shared")
-	check(joined(shared.lines).contains("someone lovely to share it with") and joined(shared.lines).contains("my favorite part"), "Upon returning, Button's lines")
+	check(joined(shared.lines).contains("I was beginning to get hungry") and joined(shared.lines).contains("my favorite part"), "Upon returning, Button's lines")
 	check(tales.stage(ID).id == "the_table" and tales.talk_for("button") == ID, "Act III: setting the table")
 	var defaults := tales.selection(ID, SCENE)
 	check(defaults == {"cloth": {"option": "rose_velvet", "color": ""}, "tea": {"option": "wildflower", "color": ""}, "centre": {"option": "lantern", "color": ""}}, "Each category starts at its first option: " + str(defaults))
@@ -178,7 +178,7 @@ func flow_checks() -> void:
 	check(tales.record().active[ID].scenes[SCENE].centre.option == "fallen_star" and not tales.arrange(ID, "cloth", "moss_linen").ok, "The table is kept as set")
 	check(tales.resume_beat(ID) == 0 and tales.answer(ID, "together", "cupboard").ok and tales.resume_beat(ID) == 3, "Act IV's moment is asked after Button sits down")
 	var end := tales.advance(ID)
-	check(end.get("finished", false) and joined(end.lines).contains("You were coming.") and Array(end.lines).back() == "An ordinary moment, made into an occasion.", "Act V ends the tale")
+	check(end.get("finished", false) and joined(end.lines).contains("I liked setting the table with you.") and Array(end.lines).back() == "Button leaves the second cushion where it is.", "Act V ends the tale")
 	check(tales.record().done[ID].picks == {"join": "sit_with_me", "treat": "midnight_macaron", "on_the_table": "dreamcap_tea", "together": "cupboard"}, "The record keeps every answer and the treat shared")
 	check(tales.record().done[ID].scenes[SCENE].cloth == {"option": "midnight_blue", "color": ""}, "And the table")
 	check(end.rewards.size() == 2 and "button_supper" in state.value.wander.notes and MoonSanctuary.new(state).available("supper_lamps"), "The existing rewards: Supper Lamps and Button's note")
@@ -274,7 +274,7 @@ func finished_with(familiars: Array, shared: String, centre: String, together: S
 func afterword_checks() -> void:
 	var lines_for := {
 		"clover_biscuit": "another biscuit", "dreamcap_tea": "good teapot",
-		"ember_truffle": "recreational arithmetic", "midnight_macaron": "another little plate",
+		"ember_truffle": "I ate the evidence", "midnight_macaron": "another little plate",
 	}
 	for treat in TREATS:
 		var said := joined(finished_with(["button"], treat, "lantern", "cupboard").afterwords("button"))
@@ -301,7 +301,7 @@ func memory_checks() -> void:
 	var before := JSON.stringify(w.state.value)
 	var memory := tales.memory(ID)
 	check(memory.scene == SCENE and joined(memory.lines).contains("You shared a Dreamcap Tea with Button.") and not joined(memory.lines).contains("Ember"), "The memory keeps the table and the treat actually shared")
-	check(joined(memory.lines).contains("traveling merchant") and Array(memory.ending).back() == "An ordinary moment, made into an occasion.", "And the moment, and the ending")
+	check(joined(memory.lines).contains("traveling merchant") and Array(memory.ending).back() == "Button leaves the second cushion where it is.", "And the moment, and the ending")
 	check(tales.selection(ID, SCENE).tea.option == "mismatched", "The remembered table is the one set")
 	check(JSON.stringify(w.state.value) == before, "Remembering changes nothing and gives nothing")
 
@@ -331,7 +331,7 @@ func compatibility_checks() -> void:
 	var memory := tales.memory(ID)
 	check(joined(memory.lines).contains("Button learned how") and not joined(memory.lines).contains("You shared"), "Its memory keeps the old answer and invents no treat")
 	var after := joined(tales.afterwords("button"))
-	check(not after.contains("biscuit") and not after.contains("teapot") and not after.contains("arithmetic") and not after.contains("little plate") and after.contains("which flowers"), "Afterwords speak only of what happened: the wildflowers, no treat")
+	check(not after.contains("biscuit") and not after.contains("teapot") and not after.contains("I ate the evidence") and not after.contains("little plate") and after.contains("which flowers"), "Afterwords speak only of what happened: the wildflowers, no treat")
 	# Playtest 24: no answers, no scenes.
 	state.value.tales = {"active": {}, "done": {ID: {"picks": {"seats": "lantern"}}}}
 	check(tales.valid_record(state.value.tales) and not tales.memory(ID).is_empty(), "A tale finished before scenes existed can still be remembered")
@@ -469,7 +469,7 @@ func ui_checks() -> void:
 	check(overlay_text(app).contains("floury pawprint") and overlay_text(app).contains("What shall we prepare?"), "The recipe page, then the question")
 	check(press(app, "TaleOption_%s_ember_truffle" % ID), "Choosing the truffle")
 	await settle()
-	check(overlay_text(app).contains("unfortunate arithmetic"), "Button's reply")
+	check(overlay_text(app).contains("I can never get the halves quite equal"), "Button's reply")
 	app.close_overlay()
 	app.show_page("Journal", true)
 	await settle()
@@ -480,7 +480,7 @@ func ui_checks() -> void:
 	await settle()
 	check(press(app, "TaleGive_%s_ember_truffle" % ID), "Sharing the truffle")
 	await settle()
-	check(int(app.state.value.offerings.ember_truffle) == 0 and overlay_text(app).contains("Something lovely to eat"), "One truffle shared, and Button's lines")
+	check(int(app.state.value.offerings.ember_truffle) == 0 and overlay_text(app).contains("I was beginning to get hungry"), "One truffle shared, and Button's lines")
 	app.close_overlay()
 	app.interact("button", Control.new())
 	await settle()
@@ -509,7 +509,7 @@ func ui_checks() -> void:
 	check(overlay_text(app).contains("trading teaspoons for stories") and app.tales.active(ID), "The whole adventure is told before the ending")
 	check(press(app, "TaleBeatNext_" + ID), "Carry on")
 	await settle()
-	check(app.tales.done(ID) and app.overlay.find_child("TaleScene_" + SCENE, true, false) != null and overlay_text(app).contains("You were coming."), "The ending shows the table as set")
+	check(app.tales.done(ID) and app.overlay.find_child("TaleScene_" + SCENE, true, false) != null and overlay_text(app).contains("I liked setting the table with you."), "The ending shows the table as set")
 	app.close_overlay()
 	app.show_page("Journal", true)
 	await settle()
@@ -525,8 +525,8 @@ func ui_checks() -> void:
 	for tap in 9:
 		app.interact("button", Control.new())
 		heard.append(str(app.toast.text))
-	check(heard.any(func(text: String) -> bool: return text.contains("recreational arithmetic") or text.contains("cups") or text.contains("merchant")), "Button mentions the gathering now and then: " + str(heard))
-	check(heard.filter(func(text: String) -> bool: return text.contains("arithmetic") or text.contains("cups") or text.contains("merchant")).size() < 9, "Not every tap is about the tale")
+	check(heard.any(func(text: String) -> bool: return text.contains("I ate the evidence") or text.contains("cups") or text.contains("merchant")), "Button mentions the gathering now and then: " + str(heard))
+	check(heard.filter(func(text: String) -> bool: return text.contains("I ate the evidence") or text.contains("cups") or text.contains("merchant")).size() < 9, "Not every tap is about the tale")
 	check(app.state.value.wander.notes.size() == notes and app.state.value.offerings == offerings, "Remembering and afterwords give and spend nothing")
 	app.audio.stop_all()
 	app.queue_free()

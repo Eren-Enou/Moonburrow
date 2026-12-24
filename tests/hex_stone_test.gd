@@ -9,6 +9,7 @@ extends SceneTree
 
 const SAVE := "user://hex-stone.json"
 const DOCUMENT := "res://docs/tales/HEX_A_MOST_REMARKABLE_ACCIDENT.md"
+const PASS := "res://docs/tales/DIALOGUE_PASS_2.patch.json"
 const ID := "hex_spell"
 const X := "singing_stone"
 var checks := 0
@@ -87,9 +88,19 @@ func plain(text: String) -> String:
 	for mark in [["“", "\""], ["”", "\""], ["’", "'"], ["\r", ""], ["\n", " "], ["*", ""]]: text = text.replace(mark[0], mark[1])
 	return text
 
+# The developer's second dialogue pass (December 23) replaced some of the
+# document's lines; its replacements are approved words too.
+func approved_pass() -> Array:
+	var words: Array = []
+	for op in JSON.parse_string(FileAccess.get_file_as_string(PASS)):
+		if op.op == "replace": words.append(plain(str(op.value)))
+	return words
+
 func approved_words() -> void:
 	var document := plain(FileAccess.get_file_as_string(DOCUMENT))
 	check(document.length() > 5000, "The approved document is in the repository")
+	var passed := approved_pass()
+	check(passed.size() == 107, "The approved second pass is in the repository")
 	var tale := MoonTales.find(ID)
 	var experiment := MoonExperiments.def(X)
 	var lines: Array = [tale.name]
@@ -109,7 +120,7 @@ func approved_words() -> void:
 	for line in lines:
 		var written := plain(str(line)).replace("{discovery:singing_stone.name}", "{name}")
 		if written.begins_with("{discovery:"): continue
-		check(document.contains(written), "As approved: " + str(line).left(80))
+		check(document.contains(written) or passed.has(written), "As approved: " + str(line).left(80))
 	check(tale.stages[1].title == "Investigate the unusual stone with Hex", "The journal's objective is the approved one")
 	check(tale.requires == [{"kind": "familiar", "id": "hex"}], "Hex's arrival is all it waits for")
 	check(not tale.stages.any(func(stage: Dictionary) -> bool: return stage.type in ["gather", "give", "arrange"]), "Nothing is fetched, brewed or given")

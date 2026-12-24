@@ -1,5 +1,7 @@
 # Hex — A Most Remarkable Accident
 
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 28 lines of this tale (four of them in the singing stone). This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
+
 Moonburrow · Familiar Tale production reference · December 11, 2026
 
 **Approval:** The developer approved the character voice, story, beats and production direction. Dialogue remains open to later refinements. This document preserves the approved draft; technical details below are implementation proposals, not evidence of implementation. Replace neither the core story nor its interaction without discussion.

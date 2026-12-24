@@ -15,7 +15,7 @@ The approved narrative is [BUTTON_A_PLACE_AT_THE_TABLE.md](BUTTON_A_PLACE_AT_THE
 | II | `on_the_table` | give | Make the treat in Craft and share it. Any of the four may be shared ("change your mind"); exactly one is spent; **the treat actually shared is recorded**. "Upon returning" lines |
 | III | `the_table` | arrange | The cupboard (a 5-line prompt); 3 cloths × 3 tea sets × 3 centrepieces, Button's reaction to each; confirmation lines |
 | IV | `moment` | conversation | Button brings the treat and sits; "I've rather been looking forward to this." (`together`: `cupboard`, `adventure`, `quiet`), each reply in full |
-| V | (ending) | — | The closing lines, the arranged table, and "An ordinary moment, made into an occasion." (the last line also shows on the finished journal card) |
+| V | (ending) | — | The closing lines, the arranged table, and "Button leaves the second cushion where it is." (the last line also shows on the finished journal card; second dialogue pass, December 23, replacing "An ordinary moment, made into an occasion.") |
 
 Requires only Button. No decoration, familiar count, timer or score. Rewards unchanged: `supper_lamps` (light) and `button_supper` (note), granted once.
 

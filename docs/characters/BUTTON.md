@@ -61,7 +61,7 @@ See [README](README.md) for what the marks mean and [COMMUNITY](COMMUNITY.md) fo
 
 ## Approved shared memories
 
-- **[approved]** **A Place at the Table:** the invitation, the treat prepared and shared, the table the two of them set, and the little cupboard, the travelling merchant or the quiet, whichever the player chose. The last line is "An ordinary moment, made into an occasion."
+- **[approved]** **A Place at the Table:** the invitation, the treat prepared and shared, the table the two of them set, and the little cupboard, the travelling merchant or the quiet, whichever the player chose. The last line is "Button leaves the second cushion where it is." (second dialogue pass, December 23; it was "An ordinary moment, made into an occasion.")
 - **[in the game]** What the player actually shared and arranged is remembered, and only that may be mentioned later.
 
 ## Outstanding creative decisions

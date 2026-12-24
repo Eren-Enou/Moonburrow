@@ -1,5 +1,7 @@
 # When the Stars Remember
 
+> **Second dialogue pass, December 23, 2026:** the developer approved a second editorial pass, which changed 4 lines of this tale. This document is kept as it was first approved. The game's words are in `content/tales.json`; what changed, and why, is in [DIALOGUE_PASS_2.md](DIALOGUE_PASS_2.md).
+
 *December 22, 2026 · Eren approved the script, route meanings, first-touch commitment, Ears V2 and Lantern V2. Prepared for Claude through Moonburrow Studio. Delivery unconfirmed. No integration or device acceptance claimed.*
 
 Verified against [game d679701](https://github.com/Eren-Enou/Moonburrow/blob/d679701/content/tales.json), [world guide](https://github.com/Eren-Enou/Moonburrow/blob/d679701/docs/WORLD_GUIDE.md) and [art 886127f](https://github.com/Eren-Enou/Moonburrow/blob/886127f/docs/art-review/release-readiness-2026-12-22/TECHNICAL_ART_HANDOFF.md). The live catalogue ends with Wisp. Keep existing save and reward handling. Check proposed IDs against Claude’s current registry before binding. Never promote fixture IDs, overwrite existing saves or migrate a workshop preview into a memory.

@@ -23,7 +23,7 @@ const WINDOW := "Selene tilts the silver crescent until a second one rises in th
 const VIEWS := {"beside": ["You stand beside Selene. One ear is exactly in your line of sight.", "You tip your head a little to the left.", "Selene moved one ear twice so you could see.", "“I’ve seen to the architecture.” Selene lowers one ear."],
 	"down_low": ["Selene sits, then shifts a little to make room for you.", "From here you can see the underside of the sill. There’s a little square drawn on it, with rays.", "You discovered a second study of the rays under the sill.", "“I’ve taken a cushion to the gallery. For the visitors. I’m merely checking it.”"]}
 const ANSWERS := {"both": ["“Yes. Though I distinctly recall being the one who moved.”", "You noticed there was light enough for both frames."],
-	"changing": ["“A perfectly sensible thing to do. It hasn’t finished looking.”", "You watched the moonlight move before it could pick a favourite."],
+	"changing": ["“Give it a minute. It may come back.”", "You watched the moonlight move before it could pick a favourite."],
 	"floor": ["Selene looks over at you. “Then we shall reserve these places.”", "You liked the gallery best from just where you were."]}
 const SHARED := "The little silver crescent sat on the sill. The opening speech was never given."
 const ALWAYS := "“If you and I sit very still, the moon thinks it has the gallery to itself.”"

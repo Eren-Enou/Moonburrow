@@ -15,6 +15,28 @@ certificate as below). Codex's final technical art disposition accepts every
 supplied visual item (art `7b67317`, MSG-0129/0131). Playtest 59 (0d7beef) is on
 the Moto G; f52d552 adds only the note titles and the version.
 
+## Narrative polish after approval (December 23)
+
+Eren authorized the second dialogue pass (Astra's editorial, 107 lines) as a bounded exception to
+the freeze. The record and its results are in [tales/DIALOGUE_PASS_2.md](tales/DIALOGUE_PASS_2.md).
+
+- **`f52d552` stays the approved, recoverable candidate.** It is unchanged on this branch's history
+  and can be rebuilt exactly as approved. The dialogue pass is a new candidate, not yet approved.
+- **The new candidate** is the commit that carries the pass, once `run_checks.ps1` and the preflight
+  stamp have passed on it. Its hash is recorded in AGENT_HANDOFF.md. It needs Eren's approval like
+  any candidate, and Eren's reading of the new lines in the game.
+- **Open before it can be a candidate:** five layout checks fail on the new wording (a way on cut by
+  5 to 9 px). A two-line layout fix is tested but waits for Eren's decision, because it changes game
+  code under the freeze.
+- Unchanged: version 1.0.0 / code 100, saves (the pass changes words, not identifiers), assets.
+
+## Illustrated endings: pending, not in 1.0.0 yet
+
+The narrative-ending art in review on `art/narrative-endings-v1` @ `7a68d86` (CINDER-ENDING-01A-hem,
+CINDER-ENDING-01B, WISP-ENDING-01) is **not integrated**. The game keeps its current ending pictures.
+Integrating it waits for its review and Eren's choice. It would be a separate change and a new
+candidate.
+
 ## What ships
 
 | | |

@@ -11,6 +11,7 @@ extends SceneTree
 
 const SAVE := "user://velvet-occasion.json"
 const DOCUMENT := "res://docs/tales/VELVET_AN_OCCASION_OF_OUR_OWN.md"
+const PASS := "res://docs/tales/DIALOGUE_PASS_2.patch.json"
 const ID := "velvet_masquerade"
 const SCENE := "velvet_mask"
 const SHAPES := ["moth", "rose", "crescent"]
@@ -99,9 +100,19 @@ func plain(text: String) -> String:
 
 # --- The document's words ---------------------------------------------------------
 
+# The developer's second dialogue pass (December 23) replaced some of the
+# document's lines; its replacements are the developer's words too.
+func approved_pass() -> Array:
+	var words: Array = []
+	for op in JSON.parse_string(FileAccess.get_file_as_string(PASS)):
+		if op.op == "replace": words.append(plain(str(op.value)))
+	return words
+
 func the_documents_words() -> void:
 	var document := plain(FileAccess.get_file_as_string(DOCUMENT))
 	check(document.length() > 8000 and document.contains("Narrative production candidate"), "The developer's document is in the repository")
+	var passed := approved_pass()
+	check(passed.size() == 107, "The approved second pass is in the repository")
 	var tale := MoonTales.find(ID)
 	var scene := MoonTales.scene_def(SCENE)
 	var lines: Array = [tale.name, tale.offer, tale.accept, tale.decline]
@@ -130,11 +141,11 @@ func the_documents_words() -> void:
 		if line is Dictionary: lines.append(line.text)
 	lines.append_array(household.looks.velvet.changed + [household.looks.velvet.again])
 	for line in lines:
-		check(document.contains(plain(str(line))), "As the document has it: " + str(line).left(80))
+		check(document.contains(plain(str(line))) or passed.has(plain(str(line))), "As the document has it: " + str(line).left(80))
 	check(tale.stages.map(func(stage: Dictionary) -> String: return stage.type) == ["conversation", "arrange", "conversation", "conversation"], "Four acts: a conversation, the maskmaking, the mirror, the masquerade")
 	check(tale.requires == [{"kind": "familiar", "id": "velvet"}], "Welcoming Velvet is all it waits for")
 	check(tale.reward == {"palette": "masquerade", "look": "masquerade", "note": "velvet_masquerade"}, "The keepsakes are the ones it always gave")
-	check(tale.ending.back() == "For an evening that needed no occasion.", "The closing caption is the last line, on the card too")
+	check(tale.ending.back() == "Two guests. One mask.", "The closing caption is the last line, on the card too")
 	check(not tale.stages.any(func(stage: Dictionary) -> bool: return stage.type in ["gather", "give", "keeper", "name"]), "Nothing is fetched, brewed, given or required")
 	check(scene.categories.size() == 2 and scene.categories[0].options.size() == 3 and scene.categories[0].colors.size() == 6 and scene.categories[1].options.size() == 4, "Three shapes, six fabrics, four ornaments")
 	# The prepared art: each shape painted in every fabric (gold embroidery kept
@@ -203,7 +214,7 @@ func every_mask() -> void:
 				var memory := tales.memory(ID)
 				var colour: String = MoonTales.scene_color(MoonTales.scene_category(MoonTales.scene_def(SCENE), "silhouette"), fabric).name
 				check(memory.scene == SCENE and memory.lines[0].contains(shape) and memory.lines[0].contains(colour.to_lower()), "The memory names it: " + str(memory.lines[0]))
-				check(end.lines.has("For an evening that needed no occasion."), "The same ending")
+				check(end.lines.has("Two guests. One mask."), "The same ending")
 	check(told == 72, "All 72 masks reach the end: %d" % told)
 
 func every_answer() -> void:
@@ -277,9 +288,10 @@ func now_and_then() -> void:
 	check(spoken.size() >= 4 and spoken.size() <= choices.size() / 2, "Now and then: %d of %d" % [spoken.size(), choices.size()])
 	check(said[0].contains("beautifully understated or entirely excessive"), "The rose, on first sight")
 	check(spoken.has("“Oh, you've changed your mind. Good. That's what all these things are here for.”"), "Going back to an earlier idea is welcome")
-	check(spoken.has("“I do enjoy watching something take shape that didn't exist a moment ago.”") and spoken.has("“The first thing I made today looked entirely different. I couldn't tell you where that idea went.”"), "And carrying on is too: " + str(spoken))
+	check(spoken.has("“I keep thinking I’ve settled on a favourite.”") and spoken.has("“The first thing I made today looked entirely different. I couldn't tell you where that idea went.”"), "And carrying on is too: " + str(spoken))
 	var document := plain(FileAccess.get_file_as_string(DOCUMENT))
-	for line in spoken: check(document.contains(plain(line)), "Only the document's words")
+	var passed := approved_pass()
+	for line in spoken: check(document.contains(plain(line)) or passed.has(plain(line)), "Only the document's words")
 	# Taking an ornament off, and a first colour: their own lines.
 	var other := at_the_table()
 	other.arrange(ID, "ornament", "pearl")
@@ -510,18 +522,18 @@ func on_the_phone() -> void:
 	app.tales_view.open(ID)
 	await settle()
 	await press("TaleAccept_" + ID)
-	check(here("TaleScene_picture") != null and words().contains("faded ribbons"), "The invitation, and what Velvet makes of it")
+	check(here("TaleScene_picture") != null and words().contains("A faded ribbon hangs from one corner."), "The invitation, and what Velvet makes of it")
 	await press("TaleBeatNext_" + ID)
 	check(words().contains("Really, the possibilities are extraordinary."), "Velvet's question")
 	await press("TaleAnswer_%s_meant_for_no_invitation" % ID)
 	check(words().contains("I was hoping you would say that") and text_of("TaleBeatNext_" + ID) == "Let's make something.", "Her reply, and on to the mask")
 	await press("TaleBeatNext_" + ID)
 	# The worktable.
-	check(words().contains("What would you enjoy seeing?") and words().contains("Fabric colour") and words().contains("Finishing ornament"), "The worktable, and the three things to choose")
+	check(words().contains("Show me what you’d wear.") and words().contains("Fabric colour") and words().contains("Finishing ornament"), "The worktable, and the three things to choose")
 	check(here("TaleSceneColours_silhouette").get_child_count() == 6 and here("TaleSceneOptions_ornament").get_child_count() == 4 and here("TaleSceneOptions_silhouette").get_child_count() == 3, "Every choice is there at once")
 	check(text_of("TaleArrangeDone_" + ID) == "I think it's finished.", "Finished whenever the Keeper likes")
 	await press("TaleSceneOption_silhouette_crescent")
-	check(not words().contains("What would you enjoy seeing?"), "After a choice, the prompt is not said again")
+	check(not words().contains("Show me what you’d wear."), "After a choice, the prompt is not said again")
 	await press("TaleSceneColour_silhouette_midnight_blue")
 	await press("TaleSceneOption_ornament_pearl")
 	check(str(here("TalePortrait").get_meta("art")).ends_with("velvet_creative.png"), "At the worktable, Velvet in creative enthusiasm")
@@ -533,7 +545,7 @@ func on_the_phone() -> void:
 		check(face.get_global_rect().end.x <= root.size.x + 0.5 and face.get_global_rect().position.x >= -0.5, "On the screen: " + face.text)
 		check(face.get_theme_font_size("font_size") >= 16, "Readable: " + face.text)
 	await press("TaleArrangeDone_" + ID)
-	check(here("TaleScene_" + SCENE) != null and words().contains("Something that didn't exist until you decided it should."), "The mirror shows the mask")
+	check(here("TaleScene_" + SCENE) != null and words().contains("Turn it towards the light."), "The mirror shows the mask")
 	check(str(here("TalePortrait").get_meta("art")).ends_with("velvet_admiring.png"), "At the mirror, admiring it")
 	await press("TaleBeatNext_" + ID)
 	await press("TaleAnswer_%s_mirror_enjoyed_making" % ID)
@@ -544,13 +556,13 @@ func on_the_phone() -> void:
 	await press("TaleAnswer_%s_another_time_made_together" % ID)
 	check(text_of("TaleBeatNext_" + ID) == "Keep our memory." and words().contains("Shall we keep it?"), "The invitation is kept beside the mask")
 	await press("TaleBeatNext_" + ID)
-	check(app.tales.done(ID) and words().contains("For an evening that needed no occasion.") and shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "Finished, with the mask")
+	check(app.tales.done(ID) and words().contains("Two guests. One mask.") and shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "Finished, with the mask")
 	# Closed and opened again: the Journal shows the same mask.
 	await open()
 	app.tales_view.remember(ID)
 	await settle()
 	check(shown_layers(here("TaleScene_" + SCENE)) == expected("crescent", "midnight_blue", "pearl", false), "Remembered after reopening, exactly as made")
-	check(words().contains("A crescent mask in midnight blue, finished with a pearl.") and words().contains("An invitation without a date became an occasion without a reason."), "With its description: " + words().left(200))
+	check(words().contains("A crescent mask in midnight blue, finished with a pearl.") and words().contains("Velvet slips the invitation under the mask so the ribbon sticks out."), "With its description: " + words().left(200))
 	check(app.store.valid(JSON.parse_string(FileAccess.get_file_as_string(SAVE))), "All of it sound")
 	root.size = Vector2i(540, 960)
 

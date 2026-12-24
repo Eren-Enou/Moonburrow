@@ -1,6 +1,30 @@
 # Agent handoff — Moonburrow
 
-## Wisp E and Cinder's quilt in the game's assets — December 20, 2026, night (latest)
+## The second dialogue pass is applied — December 23, 2026 (latest)
+
+**Branch:** `feat/wisp-morel-integration`, worked in the worktree `Moonburrow-worktrees/wisp-morel`
+under `agent_session.py hold --agent claude` (workspace only, never the device). The approved
+candidate `f52d552` is untouched and recoverable (RELEASE_1.0.0.md).
+
+**Done:** Astra's second pass, 107 lines approved by Eren, is in `content/tales.json`. All test
+operations passed and only string values changed. The approved patch is kept byte for byte in
+`docs/tales/DIALOGUE_PASS_2.patch.json`; the record, continuity read and results are in
+[tales/DIALOGUE_PASS_2.md](tales/DIALOGUE_PASS_2.md). Test expectations follow the new words, and
+`tests/test_dialogue_pass.py` keeps the pass in place.
+
+**Open:** five `tale_walk_test` layout checks (a way on cut by 5 to 9 px on S26 Ultra and 720×1280).
+The two-line fix (`more_below.gd` ENOUGH 12→1; `tales_view.gd` arrange portrait 120→112) is tested
+and waits for Eren's decision. Then:
+`python tools/agent_session.py run --agent claude -- powershell -File tools/run_checks.ps1`
+and `python tools/preflight.py stamped`.
+
+**Not authorized without Eren:** signed build, Android install or any phone use, gift package,
+publication, merge into main. Illustrated endings (`art/narrative-endings-v1` @ `7a68d86`) are
+deferred and not integrated.
+
+**Needs Eren:** the layout decision; reading the new lines in the game; approving the new candidate.
+
+## Wisp E and Cinder's quilt in the game's assets — December 20, 2026, night
 
 Eren's choices from Phase V, prepared by Codex at `c23be3a`: Wisp's light E and both of Cinder's quilt places (DEVELOPMENT_LOG.md). Still drafts no player can reach; both wait for Astra's words. Not in a build; Playtest 55 does not have them.
 

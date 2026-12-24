@@ -7,6 +7,17 @@ creative_amendment: humanoid-primary-2026-12-08
 
 # Current goal — primary humanoid Keeper Creation
 
+## Now (December 23): 1.0.0 narrative polish on `feat/wisp-morel-integration`
+
+The release work lives on `feat/wisp-morel-integration`, not on `feat/keepers-atelier`. The approved 1.0.0 candidate is `f52d552` (RELEASE_1.0.0.md). Eren authorized the second dialogue pass, 107 lines, as a bounded exception to the freeze; it is applied and tested. What was done, the results and what is open: [tales/DIALOGUE_PASS_2.md](tales/DIALOGUE_PASS_2.md). The latest handoff section has the state and next commands.
+
+- [x] All 107 test operations passed; all 107 replacements applied, string values only.
+- [x] Continuity read; text expectations moved to the new words; `tests/test_dialogue_pass.py` added.
+- [ ] Five `tale_walk_test` layout checks: a tested two-line fix waits for Eren's decision (code under the freeze).
+- [ ] `run_checks.ps1` and `preflight.py stamped` on the final commit; Eren's approval of the new candidate and reading of the lines in the game.
+- [ ] Not authorized without Eren: signed build, phone, gift package, publication, merge into main.
+- [ ] Illustrated endings (`art/narrative-endings-v1` @ `7a68d86`): deferred, not integrated.
+
 The developer's [Atelier amendment](ATELIER_CREATIVE_AMENDMENT.md) supersedes earlier rabbit-first/deferred-humanoid decisions. Read it with [reconciliation](HUMANOID_ATELIER_PLAN.md), NEXT_DEVELOPMENT_GOAL.md, AGENTS.md and AGENT_HANDOFF.md. General engineering is authorized; the specific coordinated humanoid art direction must be reviewed before mass component production. Do not ask again for routine roadmap approval or silently substitute animal recoloring for this objective.
 
 Resume **origin/feat/keepers-atelier**, never outdated main. Original baseline tag baseline/original-alpha-0.1.12 and known-good artifacts remain protected. Source e80cf46 implements the complementary animal creator; physical evidence commit 0fedc62 records QA18's safe engineering checkpoint. Neither is a humanoid creator. Main phone remains the complete original 0.1.13/schema1 save; isolated permanent-key QA18 is schema2 with two synthetic animal designs. Both apps were stopped at the checkpoint.

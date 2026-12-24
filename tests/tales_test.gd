@@ -157,7 +157,7 @@ func button_checks() -> void:
 	tales.answer("button_table", "together", "quiet")
 	var end := tales.advance("button_table")
 	check(end.ok and end.finished and tales.done("button_table") and not tales.active("button_table"), "Sitting down together finishes the tale")
-	check(Array(end.lines).back() == "An ordinary moment, made into an occasion.", "The ending closes on the tale's line")
+	check(Array(end.lines).back() == "Button leaves the second cushion where it is.", "The ending closes on the tale's line")
 	check(tales.record().done.button_table.picks == {"join": "love", "treat": "clover_biscuit", "on_the_table": "ember_truffle", "together": "quiet"}, "The finished record keeps the answers, and the treat actually shared")
 	check("button_supper" in state.value.wander.notes and MoonSanctuary.new(state).available("supper_lamps"), "Button's tale gives a story and a light")
 	var notes: int = state.value.wander.notes.size()

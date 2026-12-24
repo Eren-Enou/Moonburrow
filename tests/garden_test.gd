@@ -445,7 +445,7 @@ func on_screen() -> void:
 	await settle()
 	await press("TaleAccept_")
 	await press("TaleAnswer_morel_garden_dream_v3_observe_show")
-	check(words().contains("Put your hand beside my paw") and words().contains("Will you watch the other one?"), "The answer, and what Morel asks")
+	check(words().contains("Put your hand beside my paw") and words().contains("Will you watch this side?"), "The answer, and what Morel asks")
 	await press("TaleBeatNext_")
 	await framed(ratio, "The garden")
 	check(button("TaleArrangeDone_").text == "Set the habitat" and words().contains("You choose. I’ll hold the edge."), "The worktable")

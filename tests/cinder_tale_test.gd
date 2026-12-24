@@ -16,11 +16,11 @@ const TRUFFLE := "ember_truffle"
 const STAGES := ["cinder_inspect", "cinder_place_quilt", "cinder_shared_truffle", "cinder_stay"]
 const NOTICE := {"draft": "“From the left. I’ve been disagreeing with it since supper.”",
 	"mend": "“Twice. First repair was too neat to hold.”",
-	"spot": "“I am testing it. There’s a difference. Mostly in the paperwork.”"}
-const PLACES := {"hearth_end": ["The fold nearest the hearth warms first. Cinder nudges the loose corner out toward your feet.", "You put the quilt by the hearth, where the folds warmed first.", "“The warm end’s spoken for. Not by me. By both of us.”"],
+	"spot": "“I’m testing it. I haven’t said I’m staying.”"}
+const PLACES := {"hearth_end": ["The fold nearest the hearth warms first. Cinder nudges the loose corner out toward your feet.", "You put the quilt by the hearth, where the folds warmed first.", "“Your end’s still warm. Just.”"],
 	"shadow_end": ["In the shade, Cinder opens both eyes for a moment, then nudges the loose corner out toward your feet.", "You put the quilt in the shade, where the light stayed out of Cinder’s eyes.", "“Best shade in the burrow. Don’t put that on a sign.”"]}
 const COMPANY := {"sit": "You stayed, and the corner went quiet.",
-	"fetch": "Cinder made a case for one quilt and two ends.",
+	"fetch": "You offered to fetch another quilt. Cinder pointed out that this one had two ends.",
 	"inspect": "Cinder issued one last verdict, with both eyes shut."}
 const BASE := "Cinder kept a paw on the mended corner. There was room under the other end."
 const CRUMBS := "Cinder left Ember Truffle crumbs on the new arrangement, which made it official."
@@ -189,7 +189,7 @@ func older_saves() -> void:
 # The approved words, pinned.
 func approved_words() -> void:
 	var item := MoonTales.new(fresh(0), catalog).tale(ID)
-	check(item.name == "Something Worth Keeping" and item.offer == "Cinder is inspecting the warm corner. The corner has not been informed.", "Title and offer")
+	check(item.name == "Something Worth Keeping" and item.offer == "Cinder is hunting for a draft.", "Title and offer")
 	check(item.accept == "Hear the verdict" and item.decline == "Not now", "Invitation buttons")
 	check(item.requires == [{"kind": "familiar", "id": "cinder"}], "Needs only Cinder at home")
 	check(item.stages.map(func(stage: Dictionary) -> String: return stage.id) == STAGES, "Four parts, in order")
