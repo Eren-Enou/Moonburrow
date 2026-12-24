@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1748" width="1240" height="1748"><defs>
+<radialGradient id="g" cx=".2" cy=".12" r=".95"><stop offset="0" stop-color="#6a4426"/><stop offset=".4" stop-color="#3a2419"/><stop offset="1" stop-color="#140c12"/></radialGradient></defs>
+<rect width="1240" height="1748" fill="url(#g)"/>
+<g transform="translate(220 560) rotate(-4)"><rect width="800" height="550" rx="8" fill="#efe4cf"/><path d="M0 0 L400 330 L800 0" fill="#e6d8bf" stroke="#c4b192" stroke-width="2"/>
+<circle cx="400" cy="320" r="52" fill="#5e2440"/><path d="M412 290 a34 34 0 1 0 12 58 a28 28 0 1 1 -12 -58z" fill="#d9a3b6" opacity=".6"/></g>
+<text x="1210" y="1718" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#f4ecf7" opacity=".35">stand-in · Astra paints this</text></svg>

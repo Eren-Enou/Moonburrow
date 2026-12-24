@@ -8,6 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 import gift_package
 import qr
 
+ADDRESS = 'https://example.com/Wq3vY7nR0aLk2Pz9XcT5bJ1m/'
+
 
 def read(grid):
     """A reader written from the standard, not from the writer: finds the
@@ -98,7 +100,9 @@ class GiftTests(unittest.TestCase):
             real_art = gift_package.art
             gift_package.art = lambda: (painted, [])  # as if every painting had arrived
             try:
-                name = gift_package.build(apk, 'https://example.com/a', out, False, facts)
+                with self.assertRaises(SystemExit):  # a final address must be unlisted
+                    gift_package.build(apk, 'https://example.com/a', Path(folder)/'listed', False, facts)
+                name = gift_package.build(apk, ADDRESS, out, False, facts)
             finally:
                 gift_package.art = real_art
             page = (out/'page/index.html').read_text(encoding='utf-8')
@@ -110,9 +114,17 @@ class GiftTests(unittest.TestCase):
             self.assertNotIn('class="draft"', page)
             self.assertIn(facts['sha'], (out/'page'/(name+'.sha256')).read_text())
             for slot in gift_package.ART:
-                self.assertTrue((out/'page'/('art-'+slot+'.svg')).exists(), slot)
-            for text in [page, (out/'archive/ABOUT.txt').read_text(), (out/'card/card.html').read_text(encoding='utf-8')]:
+                self.assertTrue((out/('card' if slot == 'card-front' else 'page')/('art-'+slot+'.svg')).exists(), slot)
+            card = (out/'card/card.html').read_text(encoding='utf-8')
+            for text in [page, (out/'archive/ABOUT.txt').read_text(), card]:
                 self.assertNotIn('Users', text)
+            # The card in the parcel keeps the secret; the island card stays as an alternative.
+            self.assertNotIn('Moonburrow', card)
+            self.assertNotIn('island', card)
+            self.assertFalse((out/'card/island.png').exists() or (out/'card/logo.png').exists())
+            self.assertIn('For Daelyn', card)
+            self.assertIn('Moonburrow', (out/'card-moonburrow/card.html').read_text(encoding='utf-8'))
+            self.assertTrue((out/'card/qr.svg').exists() and (out/'card-moonburrow/qr.svg').exists())
             with self.assertRaises(SystemExit):
                 gift_package.build(apk, 'https://example.com/a', out, False, facts)
             with self.assertRaises(SystemExit):
@@ -140,7 +152,10 @@ class GiftTests(unittest.TestCase):
             page = (Path(folder)/'g/page/index.html').read_text(encoding='utf-8')
         article = page.split('<article class="paper">')[1].split('</article>')[0]
         shown = [markup.unescape(re.sub(r'<[^>]+>', '', part)) for part in re.findall(r'<p[^>]*>(.*?)</p>', article, re.S)]
-        self.assertEqual('\n\n'.join(shown), approved.strip('\n'))
+        # Word for word; only the apostrophes are typeset (Eren, December 23). The source keeps its own.
+        self.assertEqual('\n\n'.join(shown), approved.strip('\n').replace("'", '\u2019'))
+        self.assertIn("'", approved)
+        self.assertNotIn("'", '\n'.join(shown))
         self.assertEqual(len(shown), 10)
         # The envelope comes first and names nothing; the game is named only in the reveal.
         self.assertIn('<title>For Daelyn</title>', page)
@@ -154,6 +169,17 @@ class GiftTests(unittest.TestCase):
         for address in re.findall(r'(?:src|href)=["\']?([^"\' >]+)', page) + re.findall(r'url\(([^)]+)\)', page):
             self.assertNotRegex(address, r'^(https?:)?//', address)
         self.assertNotIn('<audio', page)
+
+    def test_a_final_address_is_unlisted(self):
+        self.assertIsNone(gift_package.address_problem(ADDRESS))
+        for url in ['https://example.com/a', 'https://example.com/moonburrow/'+'x'*30, 'https://example.com/for-daelyn/', 'https://eren.example.com/'+'x'*30,
+                    'https://example.com/'+'x'*23+'/']:
+            self.assertIsNotNone(gift_package.address_problem(url), url)
+
+    def test_the_handwriting_falls_back_to_the_font(self):
+        path, shown = gift_package.hand('hand-unused-slot', 'For Daelyn')
+        self.assertIsNone(path)
+        self.assertEqual(shown, 'For Daelyn')
 
     def test_a_changed_letter_is_refused(self):
         real = gift_package.LETTER_SHA

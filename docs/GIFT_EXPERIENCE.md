@@ -1,6 +1,7 @@
 # The Christmas letter: how the gift page works
 
-**Status: working draft with stand-in art, December 22, 2026. Nothing published.**
+**Status: working draft with stand-in art, December 24, 2026. Nothing published.**
+Eren's decisions of December 23 are built in (below).
 Branch `gift/christmas-letter-2026`. The letter is Eren's, approved at 595574e
 (`tools/gift/letter.txt`), and is shown word for word. The game and the 1.0.0
 candidate are untouched: everything here lives in `tools/gift/`,
@@ -22,7 +23,7 @@ or the Back button never loses it.
 | 1. The envelope | (none) | A sealed ivory envelope on a dark, candlelit desk: "For Daelyn", "CHRISTMAS 2026", a crescent-moon wax seal. No name of the game, no island. The tab says "For Daelyn" |
 | 2. The letter | `#letter` | The letter on ivory paper: "Daelyn," and "Eren" in a handwritten script, the paragraphs in Cormorant Garamond. She scrolls at her own pace; nothing moves by itself |
 | 3. The key | (below the letter) | After a long pause of desk below the signature, a small brass key and "A little place of your own." |
-| 4. The reveal | `#moonburrow` | The island and the golden wordmark, as on the original download page; the tab becomes "Moonburrow". "Download Moonburrow", the Samsung steps (folded), the help, the checksum, and "Read the letter again" |
+| 4. The reveal | `#moonburrow` | The island and the golden wordmark, as on the original download page; the tab becomes "Moonburrow". "Download Moonburrow", the Samsung steps (folded, under a clear heading with an open/close button), the help, the checksum, and "Read the letter again" |
 
 ## Transitions
 
@@ -34,9 +35,12 @@ or the Back button never loses it.
 | Back from the reveal | Returns to the key, where she left | at once |
 
 At rest:
-- The seal breathes a faint warm glow.
-- After 6 seconds without a touch, "Touch the seal" fades in beneath the envelope.
-- The candle's light on the desk flickers slowly.
+- The envelope is still.
+- After 6 seconds without a touch, "Touch the seal" fades in beneath the
+  envelope. At the same moment the seal warms once and then stays still: it
+  does not pulse.
+- The candle's light on the desk breathes very slightly (opacity 0.9 to 1,
+  over 7 seconds).
 - When touched or focused, the key lifts, tilts and catches the light.
 
 **Reduced motion** (the phone's setting): there is no flap, rise, turn, glow,
@@ -86,25 +90,45 @@ Checked and as intended:
   permanent key, not debuggable, vibration only; a new folder each time;
   https only.
 
-## Choices for Eren
+## Eren's decisions (December 23), as built
 
-1. **Handwriting**: Pinyon Script (open licence, bundled) for "For Daelyn",
-   "Daelyn," and "Eren". Astra could hand-letter these three instead, as
-   transparent images; the page would change slightly.
-2. **The Samsung steps are folded** under "Installing it on a Samsung phone",
-   as asked. If she might skip them, they could start open.
-3. **"Touch the seal"** appears after 6 seconds without a touch, so the seal
-   is never a puzzle. It can be removed.
-4. **Straight apostrophes**: the letter's apostrophes are straight (') as
-   written. Curly ones (’) would look more typeset, but they would change the
-   approved characters, so they wait for Eren's word.
-5. **Coming back later for an update**: the address ending `#moonburrow` goes
-   straight to the download. The card's QR code opens the envelope, as a first
-   visit should.
-6. **The card shows the island**, which gives away the reveal; see
-   GIFT_DELIVERY.md.
-7. **The page now names her and holds the letter.** Where it may live is in
-   GIFT_DELIVERY.md.
+1. **Privacy**: the final package needs an unlisted address, with one random
+   part of 24 or more characters and no word that names the game or the
+   people. `gift_package.py --new-address` makes one. The page still works with
+   no connection and no host at all.
+2. **Printed card**: `card/` is now reveal-safe: "For Daelyn", the QR code and
+   "Point your phone's camera here.", on the `card-front` painting (a stand-in
+   for now). The earlier island card is kept as `card-moonburrow/`.
+3. **Handwriting**: Pinyon Script stays. Transparent handwriting images
+   (`hand-address`, `hand-greeting`, `hand-signature`) replace the font in
+   place, with no layout change, whenever they exist (GIFT_ART_REQUIREMENTS.md).
+4. **Samsung steps**: still folded. The heading is larger and carries a gold
+   round button that turns over when open, and a line under the heading says
+   "Four short steps. Touch to open them." ("Touch here to fold them away."
+   once open).
+5. **The seal's hint**: kept at 6 seconds. The repeating glow is gone; the seal
+   warms once, with the hint.
+6. **Apostrophes**: shown as typographic ’ on the page. `letter.txt` keeps its
+   own characters and its pinned hash; the test checks that the page equals the
+   source, word for word, with only that substitution.
+7. **Direct access**: the address ending `#moonburrow` goes straight to the
+   download, for later updates.
+
+## Recordings
+
+`recording-mobile.mp4` (77 s) and `recording-desktop.mp4` (69 s) in the draft
+folder are each one uninterrupted visit:
+1. the envelope at rest, until the hint appears;
+2. the seal and the opening;
+3. the whole letter, read at an even pace;
+4. the signature, then the key and its turn;
+5. the candlelight, then the island;
+6. the folded Samsung steps, opened;
+7. the help, down to "Read the letter again".
+
+They are frames from headless Edge at about 13 a second, joined at their real
+timing. Motion therefore looks a little less smooth than in a browser. They are
+not a recording from a phone.
 
 ## Building the draft
 

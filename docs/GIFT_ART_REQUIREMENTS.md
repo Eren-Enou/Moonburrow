@@ -6,8 +6,24 @@ final art and must not ship: `gift_package.py` refuses a final package while
 any stand-in remains. Each painting below replaces one stand-in, with no code
 change, when it is saved in `tools/gift/art/` under its slot name.
 
-Written December 22, 2026. Eren approves the art; Codex checks the technical fit
-(sizes, edges, registration, file weight).
+Written December 22, 2026; updated December 24 with Eren's decisions (the
+reveal-safe card front, optional handwriting). Eren approves the art; Codex
+checks the technical fit (sizes, edges, registration, file weight).
+
+## Outstanding art, at a glance
+
+| # | Slot(s) | Needed for | Status |
+|---|---|---|---|
+| 1 | `desk-portrait`, `desk-landscape` | The envelope, the letter and the key | Stand-in |
+| 2 | `envelope-back`, `envelope-pocket`, `envelope-flap`, `envelope-lining`, `seal` | The envelope and its opening | Stand-in |
+| 3 | `paper-top`, `paper-middle`, `paper-bottom` | The letter (and the letter rising from the envelope) | Stand-in |
+| 4 | `key` | The key | Stand-in |
+| 5 | `card-front` | The printed card that keeps the secret | Stand-in, planned (Eren, December 23) |
+| 6 | `hand-address`, `hand-greeting`, `hand-signature` | Optional handwriting in place of Pinyon Script | Not needed: the font is the current choice |
+
+Items 1 to 5 block the final package: `gift_package.py` refuses to make it while
+any of them is a stand-in. Item 6 never blocks it. The island painting and the
+golden wordmark used by the reveal are finished and unchanged.
 
 ## The look
 
@@ -137,13 +153,40 @@ shadow. **The key turns around the centre of its bow**, which must sit at
 touched, then turns a quarter as if in a lock before the warm light fills the
 screen.
 
-### 5. Optional, Eren to decide: a new card front
+### 5. The card front: `card-front` (planned, Eren December 23)
 
-The printed card (`tools/gift/card.html`) shows the island and the Moonburrow
-name, which gives away the reveal if it arrives before the letter is opened.
-If Eren wants the card to keep the secret: one A6 portrait painting, 1240 ×
-1748 (300 dpi), opaque, in the desk-and-envelope style, with the lower third
-kept calm for a QR code and one short line. Not started until Eren says so.
+| Slot | Size | Alpha |
+|---|---|---|
+| `card-front` | 1240 × 1748 (A6 portrait at 300 dpi) | Opaque |
+
+The printed card goes in the parcel and is seen before the letter, so it must
+keep the secret: **no Moonburrow name, no island, nothing recognisable from the
+game.** The same desk-and-envelope world as the page, candlelit from the upper
+left: for example the sealed envelope lying on the desk, a pressed flower
+beside it. Keep these areas calm, because the card sets them live:
+- **the top 25 %**: "For Daelyn" in script, in ivory;
+- **the bottom 35 %**: the QR code (30 mm square, on a light tile) and
+  "Point your phone's camera here."
+
+Print at A6 with no bleed beyond the frame. The earlier card, with the island
+and name, is kept as an alternative (`card-moonburrow/`) for after the letter.
+
+### 6. Optional handwriting: `hand-address`, `hand-greeting`, `hand-signature`
+
+Pinyon Script stays for now (Eren, December 23). If Astra or Eren later
+hand-letters any of these, the page uses the image in place of the font, at
+the same size, with no layout change:
+
+| Slot | Words | Shown at |
+|---|---|---|
+| `hand-address` | For Daelyn | The envelope and the card |
+| `hand-greeting` | Daelyn, | The top of the letter |
+| `hand-signature` | Eren | The end of the letter, at the right |
+
+Transparent PNG, dark ink (`#33231c`; the card's copy is lightened by the
+page), trimmed with about 5 % clear space around it, **about 360 px tall**
+with the baseline at roughly 70 % of the height. Width as the writing needs.
+Shown at about 1.3 times the text size.
 
 ## Not needed
 

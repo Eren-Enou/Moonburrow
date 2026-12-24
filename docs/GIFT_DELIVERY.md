@@ -100,9 +100,12 @@ way updates arrive.
 **The page is now personal.** Until December 22 it named nobody. With the letter
 it carries Daelyn's name and Eren's words, so anyone who has the address can
 read them. `noindex` keeps search engines away, but it doesn't make the page
-private. If the page goes online:
-- use a long, unguessable path (not `/moonburrow` or her name), and share it
-  only through the card;
+private. Eren chose (December 23) an unlisted, long, unguessable address. The
+final package enforces this: it refuses an address without a random part of 24
+or more characters, or one that names the game or the people.
+`python tools/gift_package.py --new-address` prints one. If the page goes
+online:
+- use that address, and share it only through the card;
 - don't use a host that shows a preview of the page to others;
 - take it down, or replace the letter, after the gift has been opened, if Eren
   prefers.
@@ -110,10 +113,11 @@ private. If the page goes online:
 The `page/` folder also works with no host at all: copied to her phone or
 opened from a computer, everything it needs is beside it.
 
-**The card shows the island and the Moonburrow name**, so in the parcel it
-gives away the reveal before the envelope is opened. Either hand it over after
-the letter, or replace its front (GIFT_ART_REQUIREMENTS.md, optional item).
-That is Eren's choice; the card is unchanged.
+**Two cards.** `card/` keeps the secret: "For Daelyn", the QR code and one line,
+on a painted desk-and-envelope front (GIFT_ART_REQUIREMENTS.md §5, a stand-in
+until Astra paints it). `card-moonburrow/` is the earlier card with the island
+and the name, kept as an alternative for after the letter has been read
+(Eren, December 23).
 
 ## On the day
 

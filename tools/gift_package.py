@@ -7,7 +7,9 @@ Writes three folders into a new --out and nothing anywhere else:
 
   page/     what would be uploaded: index.html (envelope, letter, key, then the
             download), the APK, its checksum
-  card/     a postcard (A6) to print, with a QR code for --url
+  card/     a postcard (A6) to print, with a QR code for --url, that keeps the
+            secret: no name of the game, no island
+  card-moonburrow/  the earlier postcard, island and name, as an alternative
   archive/  what to keep privately: the APK, checksum, signer, source commit,
             notices, the install guide and the suite's last log
 
@@ -46,7 +48,12 @@ PICTURES = {"island.png": "assets/ui/splash-painted-v1.png", "logo.png": "assets
 LETTER_SHA = "1ec6b25b7519132037da3b0d84d96e3179a2e754d0e269bc6ad40d4db73180ab"
 # Astra's paintings, by slot; each becomes {ART_<slot>} in index.html.
 ART = ("desk-portrait", "desk-landscape", "envelope-back", "envelope-pocket", "envelope-flap", "envelope-lining", "seal",
-       "paper-top", "paper-middle", "paper-bottom", "key")
+       "paper-top", "paper-middle", "paper-bottom", "key", "card-front")
+# Optional handwriting, transparent, in place of the script font; without them the font is used, also in the final package.
+HAND = {"hand-address": "For Daelyn", "hand-greeting": None, "hand-signature": None}
+# A final address must be unlisted: one long random part, and nothing that names the game or the people.
+SECRET_PART = re.compile(r"[A-Za-z0-9_-]{24,}")
+TELLING = ("moonburrow", "daelyn", "eren", "christmas", "gift")
 
 
 def tool(*command):
@@ -81,9 +88,30 @@ def letter():
     raw = (ROOT / "tools/gift/letter.txt").read_bytes()
     if hashlib.sha256(raw).hexdigest() != LETTER_SHA:
         raise SystemExit("tools/gift/letter.txt is not the letter Eren approved. Nothing was made.")
-    parts = raw.decode("utf-8").replace("\r\n", "\n").strip("\n").split("\n\n")
+    # Presentation only (Eren, December 23): typographic apostrophes. The source keeps its own.
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("'", "\u2019")
+    parts = text.strip("\n").split("\n\n")
     body = "\n".join(f"<p>{html.escape(part, quote=False)}</p>" for part in parts[1:-1])
     return html.escape(parts[0], quote=False), body, html.escape(parts[-1], quote=False)
+
+
+def hand(slot, words):
+    """Astra's handwriting for these words if it is there, otherwise the words in the script font."""
+    for kind in (".webp", ".png"):
+        path = ROOT / "tools/gift/art" / f"{slot}{kind}"
+        if path.exists():
+            return path, f'<img class="hand" src="art-{slot}{kind}" alt="{html.escape(words)}">'
+    return None, html.escape(words, quote=False)
+
+
+def address_problem(url):
+    """Why a final address would not be unlisted, or None."""
+    path = url.split("://", 1)[1].partition("/")[2].lower()
+    if any(word in url.lower() for word in TELLING):
+        return "The address must not name the game or the people in it."
+    if not SECRET_PART.search(path):
+        return "The address needs one long random part (24 or more letters, digits, - or _); --new-address makes one."
+    return None
 
 
 def art():
@@ -115,26 +143,37 @@ def build(apk, url, out, draft, facts):
     pictures, stand_ins = art()
     if stand_ins and not draft:
         raise SystemExit("Still placeholder art: " + ", ".join(stand_ins) + ". Only --draft accepts it. Nothing was made.")
+    if not draft and address_problem(url):
+        raise SystemExit(address_problem(url) + " Nothing was made.")
     greeting, body, signature = letter()
-    for name in ("page", "card", "archive"):
+    for name in ("page", "card", "card-moonburrow", "archive"):
         (out / name).mkdir(parents=True)
     name = f"Moonburrow-{facts['version']}{'-DRAFT' if draft else ''}.apk"
     code = qr.svg(url)
     values = {"APK": name, "SIZE": f"{facts['size'] / 1e6:.0f}", "VERSION": html.escape(facts["version"]) + (" (draft: not the gift)" if draft else ""), "SHA": facts["sha"], "QR": code,
               # On a computer, the code carries on at the download, not back at the envelope.
-              "QR_REVEAL": qr.svg(url + "#moonburrow"), "GREETING": greeting, "LETTER": body, "SIGNATURE": signature,
+              "QR_REVEAL": qr.svg(url + "#moonburrow"), "LETTER": body,
               "DRAFT": '<p class="draft">Draft' + (" · stand-in art" if stand_ins else "") + "</p>" if draft else ""}
+    for key, slot, words in (("GREETING", "hand-greeting", greeting), ("SIGNATURE", "hand-signature", signature), ("ADDRESS", "hand-address", HAND["hand-address"])):
+        path, values[key] = hand(slot, html.unescape(words))
+        if path:
+            shutil.copyfile(path, out / "page" / path.name.replace(slot, "art-" + slot))
+            shutil.copyfile(path, out / "card" / path.name.replace(slot, "art-" + slot))
     for slot, path in pictures.items():
         values["ART_" + slot] = "art-" + slot + path.suffix
-        shutil.copyfile(path, out / "page" / values["ART_" + slot])
+        shutil.copyfile(path, out / ("card" if slot == "card-front" else "page") / values["ART_" + slot])
     for target, source in PICTURES.items():
         shutil.copyfile(ROOT / source, out / "page" / target)
         if target in ("island.png", "logo.png", "cormorantgaramond.ttf"):
+            shutil.copyfile(ROOT / source, out / "card-moonburrow" / target)
+        if target in ("cormorantgaramond.ttf", "pinyonscript.ttf"):
             shutil.copyfile(ROOT / source, out / "card" / target)
     (out / "page/index.html").write_text(fill("index.html", values), encoding="utf-8")
     (out / "page/robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (out / "card/card.html").write_text(fill("card.html", values), encoding="utf-8")
-    (out / "card/qr.svg").write_text(code, encoding="utf-8")
+    (out / "card-moonburrow/card.html").write_text(fill("card-moonburrow.html", values), encoding="utf-8")
+    for folder in ("card", "card-moonburrow"):
+        (out / folder / "qr.svg").write_text(code, encoding="utf-8")
     for folder in ("page", "archive"):
         shutil.copyfile(apk, out / folder / name)
         (out / folder / (name + ".sha256")).write_text(f"{facts['sha']}  {name}\n", encoding="utf-8", newline="\n")
@@ -159,11 +198,21 @@ def build(apk, url, out, draft, facts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--apk", required=True, type=pathlib.Path)
-    parser.add_argument("--url", required=True, help="where page/index.html would be opened")
-    parser.add_argument("--out", required=True, type=pathlib.Path)
+    parser.add_argument("--apk", type=pathlib.Path)
+    parser.add_argument("--url", help="where page/index.html would be opened: unlisted, with one long random part")
+    parser.add_argument("--out", type=pathlib.Path)
     parser.add_argument("--draft", action="store_true")
+    parser.add_argument("--new-address", action="store_true", help="print a random part for an unlisted address, and stop")
     arguments = parser.parse_args()
+    if arguments.new_address:
+        import secrets
+        print("https://YOUR-HOST/" + secrets.token_urlsafe(24) + "/")
+        print("Keep it only on the card. Nothing was made.")
+        return 0
+    if not (arguments.apk and arguments.url and arguments.out):
+        parser.error("--apk, --url and --out are needed")
+    if arguments.draft and address_problem(arguments.url):
+        print("Note (a draft is allowed it): " + address_problem(arguments.url))
     facts = inspect(arguments.apk)
     found = problems(facts, arguments.draft)
     for line in found:
