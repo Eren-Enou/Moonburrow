@@ -35,7 +35,7 @@ The developer confirmed on December 8, 2026 that a new keystore was needed. A ne
 | Local private location | `%LOCALAPPDATA%/Moonburrow/Signing/` |
 | Password | Cryptographically random; PKCS12 uses the same store/key password; no plaintext password file |
 | Local protection | Directory ACL allows current Windows user and SYSTEM; password protected with current-user Windows DPAPI |
-| Portable backup | **Not yet created or verified on separate media** |
+| Portable backup | **Verified December 24, 2026:** encrypted PKCS12 under Eren's recovery password, in Eren's restricted Google Drive folder with identity.json and recovery instructions. Offline USB copy still to come. |
 
 `tools/release_signing.ps1` supports New, Verify, Backup and Build. New refuses an existing signing directory and any repository-contained destination. Never regenerate the permanent key to fix an export problem. A failed partial creation is preserved for deliberate recovery. Verify checks the public fingerprint and generates a certificate request in memory to prove private-key access. It does not publish the request.
 
@@ -69,6 +69,25 @@ Backup imports the same private key into a new PKCS12 protected by your chosen r
 
 Copy the resulting encrypted keystore and README to separate private storage. Verify the copy's file hash matches the local backup. Independently test that the copy opens with the recovery password and alias, and compare its certificate fingerprint above. A keytool certificate request from the backup proves private-key recovery; do not merely check that a file exists. The local helper alone cannot prove separate-media retention or that the recovery password was safely recorded. Record successful recovery privately before shipping.
 
+### Portable backup verification (December 24, 2026)
+
+- `-Action Backup` made a new PKCS12 copy of the same key under a recovery password Eren chose and keeps in
+  a password manager. The original keystore and its DPAPI password were not changed (Verify passes; keystore
+  file hash unchanged). The backup is 3,504 bytes, SHA-256
+  `288739371fb177ba300972bddbf15d4b71d640c4c4ac8b02a23f8a7b744983aa`.
+- Eren uploaded the backup, identity.json and RECOVERY_INSTRUCTIONS.txt to a restricted Google Drive folder.
+  A copy downloaded back from Drive was byte-identical to the local backup.
+- Recovery proof: Eren signed a throwaway copy of the 1.0.0 APK with the downloaded keystore, entering the
+  recovery password privately in PowerShell (apksigner prompt). apksigner verified it: v2 and v3, one signer,
+  certificate SHA-256 `83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a`, the 1.0.0
+  certificate. The test APK and the downloaded keystore copy were then deleted. The production APK is
+  unchanged (SHA-256 8fbb6ae8…2742).
+- Still to do: an offline USB copy (BitLocker), kept away from this PC. Check the backup once a year
+  (`keytool -list -v -keystore moonburrow-release.p12 -alias moonburrow-release`).
+- To sign on another computer: `apksigner sign --ks moonburrow-release.p12 --ks-key-alias moonburrow-release`
+  and enter the recovery password at the prompt. The original signing folder cannot be used elsewhere
+  because its password is sealed by DPAPI to this Windows account.
+
 ## Debug and permanent identities
 
 Current on-phone development APKs use debug certificate `776f7a8de892623cbbdb36661c16cff032ad0745d76a5051ef3c55b8826b2085`. The permanent certificate above differs. An ordinary same-package update requires compatible signing identity; see [Android signing and updates](https://developer.android.com/studio/publish/app-signing). The helper therefore does not attempt to replace the existing debug installation or erase its progress.
@@ -77,7 +96,7 @@ Permanent-signature physical installation/update acceptance remains open. Use an
 
 ## Executed checks
 
-New identity generation, DPAPI unwrap/private-key verification, RSA candidate signing and v2/v3/package/non-debuggable/minimal-permission checks pass. Verify runs under PowerShell 7 and Windows PowerShell 5. Existing-key New refusal preserves exact keystore/protected-password bytes; a repository destination is rejected before creation. Restricted ACL and caller-environment restoration pass. The export log was checked in memory against the actual password without printing it. P12/PFX/DPAPI/key files are ignored as additional protection. Portable backup and permanent-signature device/update checks remain unverified.
+New identity generation, DPAPI unwrap/private-key verification, RSA candidate signing and v2/v3/package/non-debuggable/minimal-permission checks pass. Verify runs under PowerShell 7 and Windows PowerShell 5. Existing-key New refusal preserves exact keystore/protected-password bytes; a repository destination is rejected before creation. Restricted ACL and caller-environment restoration pass. The export log was checked in memory against the actual password without printing it. P12/PFX/DPAPI/key files are ignored as additional protection. Permanent-signature device/update checks of the production package remain unverified; the portable backup is verified (below).
 
 ## Executed isolated physical chain
 

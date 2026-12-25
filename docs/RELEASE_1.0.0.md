@@ -179,5 +179,5 @@ package (`org.moonburrow.sanctuary.playtest`) and is unaffected by the gift.
 - The exact signed production APK has not been installed on a physical device (no second phone; the
   emulator needs a hypervisor this PC lacks). Playtest 61 from the same source passed on the Moto G.
 - Painted Keeper art is 512 px; seven retired vector appearance pieces drop from older Keepers.
-- The signing key's portable backup on separate media is still to be made.
+- Signing key portable backup: verified December 24 in Eren's restricted Google Drive folder (RELEASE_SIGNING.md); an offline USB copy is still to come.
 

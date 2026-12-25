@@ -107,7 +107,7 @@ Earlier domain-only checkpoint: layered assets and schema2 commands preceded the
 
 ## Signing and delivery
 
-- Permanent private RSA 3072 identity and inspected non-debuggable signed candidate exist. The isolated non-debuggable permanent-key QA first-loop/update chain passes. Portable backup/separate-media recovery and actual shipping-package acceptance remain open. The installed debug signer differs; never uninstall/clear progress to manufacture an update pass. See RELEASE_SIGNING.md.
+- Permanent private RSA 3072 identity and inspected non-debuggable signed candidate exist. The isolated non-debuggable permanent-key QA first-loop/update chain passes. Portable backup verified December 24 (restricted Google Drive; recovery signing proven); an offline USB copy is still to come. The installed debug signer differs; never uninstall/clear progress to manufacture an update pass. See RELEASE_SIGNING.md.
 - 1.0.0 shipped December 24, 2026: APK SHA-256 8fbb6ae8…2742 from 63952ca (tag v1.0.0), delivered through Google Drive and the gift page on christmas-keepsake.web.app; see RELEASE_1.0.0.md "Delivered".
 - Accepted delivery limitations: Eren's desktop Edge reports a certificate transparency error on the gift page (Firefox, iPhone, Moto G and clean Edge are secure; isolated to that environment). The production APK itself has no physical-device install; Playtest 61 from the same source passed on the Moto G.
 
