@@ -1,5 +1,11 @@
 # Christmas Eve technical art release report
 
+## Typography release decision — accepted by Eren
+
+The bounded, read-only review inspected `scripts/ui/ui_kit.gd` in the `efd81fe` game candidate and reused the existing mobile-size Journal, Grimoire, familiar note, Button, Velvet and ending captures. Eren accepted **retaining** Nunito Sans body text, Cormorant Garamond headings, all current font sizes, spacing, colors and heading hierarchy. The recent tale continuation correction remains in place. Ivory and gold against the central dark ink/plum colors have calculated contrast ratios of 7.01:1 or greater in the checked theme combinations. The inspected text and controls are legible, and no current capture establishes a release-blocking typography defect. No global font or layout change is authorized for this release.
+
+**Targeted Android acceptance check:** an older `160e7ec` desktop Grimoire capture shows the bottom scroll chevron touching a clipped Hex card's “Read their page” label. Claude should inspect that same scroll position on the current Android build. Adjust the cue only if the overlap reproduces there. The older capture alone does not establish a current-build defect. This closes the typography workstream; no additional typography audit or gallery is requested.
+
 ## Final independent acceptance addendum — release candidate
 
 **Target and verdict.** Claude identified `release/1.0.0@8feaa3b` as the intended shipping **game-content candidate** in Studio MSG-0153. The branch subsequently advanced to `efd81fe` with release documentation and a settings-persistence test; these changes do not alter the selected ending textures or the captured tale presentation. The independently reviewed build is **Playtest 60**, package `org.moonburrow.sanctuary.playtest`, version `1.0.0` / code `60`, 118,976,933 bytes, SHA-256 `f4831571df9574db5bcb8f003b8fea88f62b50bfc1c9d28e83670143be38f85a`. It is a QA package built from `8feaa3b`, **not** the final production package. The intended final package is `org.moonburrow.sanctuary`, code `100`; its signed APK and SHA-256 were not yet available to this review. The earlier Eren-approved `f52d552` remains a recoverable baseline. Eren must approve promotion of the newer narrative/ending candidate before the signed gift build.
