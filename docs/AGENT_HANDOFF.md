@@ -1,6 +1,20 @@
 # Agent handoff — Moonburrow
 
-## Release convergence pass — December 24, 2026, afternoon (latest)
+## Final approval package — December 24, 2026, 16:20 (latest)
+
+The candidate is `release/1.0.0` @ `efd81fe` (studio session), production APK `58bb8da8…5d64`
+(1.0.0 / 100, permanent key, re-verified here). Eren's review package is **outside Git**, because
+the gift images contain the personal letter: `C:/Users/Aaron/CoderViber2/Moonburrow-Review/2026-12-24/`
+(START_HERE, FINAL_APPROVAL_BOARD, VISUAL_REVIEW gallery with 63 images and a manifest, TECHNICAL_ACCEPTANCE,
+RUNTIME_AUDIT, ANDROID_PLAYTEST, RELEASE_MANIFEST, GIFT_ACCEPTANCE) and
+`Moonburrow-Review/Moonburrow-Christmas-Review-2026-12-24.zip`. QR codes are masked in it.
+
+Found today: 80/80 art provenance hashes and import settings, 676 content references, ending payload
+equal to Codex's db7197c manifest; 133 tale pages and 75 screens at three sizes, 0 runtime errors.
+No release-critical defect; nothing in the game changed. Emergency Codex use: not needed.
+Open: Eren's approval of efd81fe, GIFT-02/03/04, the host, the phone test of the production APK.
+
+## Release convergence pass — December 24, 2026, afternoon
 
 **Branch:** `fix/rc-polish-2026-12-24`, in the worktree `Moonburrow-worktrees/rc-polish`, cut from
 `8feaa3b` under `agent_session.py hold --agent claude` (workspace only, never the device). It does
