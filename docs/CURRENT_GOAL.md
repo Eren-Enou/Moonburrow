@@ -7,6 +7,10 @@ creative_amendment: humanoid-primary-2026-12-08
 
 # Current goal — primary humanoid Keeper Creation
 
+## Now (December 24, late evening)
+
+Eren accepted `63952ca` with no further application changes and concluded application development for 1.0.0. The five polish items are deferred in [POST_RELEASE_BACKLOG.md](POST_RELEASE_BACKLOG.md). Physical acceptance passed on the Moto G with Playtest 61, built from exactly `63952ca`. The production APK has static verification only, with no device install (no second phone, no emulator hypervisor); see RELEASE_1.0.0.md, "Android acceptance". Still open: Eren's Google Drive link, after which the studio session checks the checksum, packages the gift and runs the temporary preview. Production deployment and the merge into main wait for Eren's explicit approval.
+
 ## Now (December 24, evening): the painted Atelier goes live
 
 Eren chose to ship the painted Atelier in the gift (DECISIONS.md, 2026-12-24). Branch `feat/painted-atelier-live` (from `release/1.0.0` @ `efd81fe`): Eren's six paintings (cherry-picked from 02b46c2) and the switch. Strict candidate check 11/11 READY. Next: the full suite, captures for Eren's acceptance, then the studio session brings it onto `release/1.0.0`, re-runs the suite and builds the signed APK; the gift is packaged from `gift/firebase-hosting` with the APK on Google Drive. efd81fe is the fallback.

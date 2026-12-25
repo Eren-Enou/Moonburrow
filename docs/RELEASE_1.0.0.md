@@ -98,6 +98,24 @@ A rebuild of the same commit has identical content but a different APK hash (zip
 timestamps and the signing block). Verify a rebuild by commit, certificate and
 extracted content, not by APK hash.
 
+## Android acceptance (December 24, evening): playtest on the phone, production APK unverified on a device
+
+Eren has no second Android phone, and the Moto G's main app must keep its save (it is signed with a different, development key, so the production APK cannot install over it, and it is never uninstalled). Eren therefore set this procedure. The two kinds of evidence are **not** the same and are kept apart here.
+
+**1. Physical playtest acceptance (done, Moto G).**
+- Playtest 61 built from exactly `63952ca` (local branch `playtest/1.0.0-63952ca`) with `release_signing.ps1 -Action BuildPlaytest -QaVersionCode 61`: `org.moonburrow.sanctuary.playtest`, version 1.0.0 / code 61, permanent signer `8385…140a`, SHA-256 `a7d83d3672f9fde89ae93634b06a1389628658850eb5d67528af479be8dfb73b`, 296 painted files, no vector Keeper art. Preflight source 10254/0, stage 8511/0, apk 2477/0.
+- `-AcceptUnverified` was used (allowed for isolated packages only) because the suite stamp lives in the release worktree: this game's fingerprint `369f6c23…9373` equals the stamped `63952ca` (2,232,106 checks, 0 failures), so the suite has passed on exactly this game.
+- Installed with `tools/android_playtest.py install` (`install -r`) over Playtest 59 with the same signer. The main app's save stayed byte-identical and the QA app unchanged; nothing was uninstalled or cleared, and the existing playtest profiles were kept.
+- **New player, painted Atelier (fresh profile, created for the first time):** intro, the six painted first looks, Hearthside chosen, the painted portrait hangs at Home. In the Atelier: hair changed to Gathered coils, a split dye and Copper applied, the preview followed each change, and saving worked. After closing and reopening the app, the edited Keeper was still at Home.
+- **Existing save (the finished "Painted Atelier · continue" sanctuary, Keepers made before the paintings):** it opens with 8/8 friends home and 16 Moon Dust. The earlier Keeper hangs drawn in paint with its hair, dye, glasses and ears kept, and the gallery lists 5 Keepers. It was opened only, not edited.
+- App log: 87 lines with 0 errors and 0 warnings. Memory was 307 MiB PSS on the finished sanctuary.
+- The playtest differs from the gift only by its chooser, the "trial art" label, its package name and its app data.
+
+**2. The signed production APK `8fbb6ae8…2742` (no device install evidence).**
+- Verified statically: package, version, permissions, v2+v3 signature with the permanent certificate, contents, and the preflight on the APK.
+- Not installed on any device. There is no second phone, and the installed Android emulator cannot run here ("Android Emulator hypervisor driver is not installed"; firmware virtualization reports off). Enabling it would need a system change, which is outside this release.
+- The recipient's own install is the first device install of this exact file. It is the same game, built by the same pipeline with the same key, as Playtest 61, which installed and ran. `Installing the gift` below says what to do if Android refuses it.
+
 ## Installing the gift
 
 The recipient's phone has never had Moonburrow, so this is a fresh install.
