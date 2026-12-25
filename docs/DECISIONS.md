@@ -264,4 +264,5 @@ Shown the first-look chooser in the review gallery, Eren said the vector Keeper 
 - Every export carries `assets/keepers/pilot-v3/` and leaves out the retired vector art (`pilot-v1`) and the working copy.
 - `tools/keeper_candidate_check.gd`, judged as for a live switch (against the vector catalogue, no `--also-ships`, two saves): 11 of 11, READY.
 - Tests that proved editor and pilot rules on the vector catalogue now read it from `tests/fixtures/keeper_portraits_vector.json`; `painted_atelier_test` presses every painted piece and asserts that the game opens with it.
-- efd81fe (vector Keeper) stays the fallback. Not done for tonight: the sharper S26 Ultra copies (the 512 px cap stands).
+- efd81fe (vector Keeper) stays the fallback, pinned as `release/1.0.0-vector`.
+- Eren, later the same evening: **higher-resolution derivatives are deferred until after release** (no established defect needs them; the 512 px cap stands); and **the visual changes to existing Keepers are accepted for this release**, recorded as an appearance migration limitation, not as perfect backward compatibility (KNOWN_ISSUES.md). Saves stay functional; the gift starts with the painted catalogue.
