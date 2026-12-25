@@ -30,7 +30,12 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	live = MoonKeeperCatalog.shared_data()
+	# The makeup contract is proved on the vector catalogue that was live until
+	# Dec 24 (no makeup of its own) with synthetic makeup; the painted
+	# catalogue, live since, is checked at the end and worn style by style in
+	# painted_atelier_test.
+	live = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/keeper_portraits_vector.json"))
+	MoonKeeperCatalog.shared = live
 	synthetic = Entry.synthetic_makeup(live)
 	live_checks()
 	catalogue_checks()
@@ -42,7 +47,10 @@ func run() -> void:
 	portrait_checks()
 	save_checks()
 	await ui_checks()
-	MoonKeeperCatalog.shared = live
+	MoonKeeperCatalog.shared = {}
+	var painted := MoonKeeperCatalog.new()
+	check(painted.cosmetic_kinds().size() == 5 and painted.validate().is_empty(), "The live painted catalogue's makeup library validates: " + str(painted.cosmetic_kinds()))
+	check(not painted.default_appearance().has("cosmetics"), "The painted free Keeper wears no makeup")
 	print("MAKEUP: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 

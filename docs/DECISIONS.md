@@ -255,3 +255,13 @@ The developer accepted all eight recommendations of ATELIER_INTEGRATION_AUDIT.md
 8. The limit stays 40 MiB of layers for one Keeper, counting the imported picture size rather than the source size.
 
 Retired pieces keep their IDs in the catalogue, hidden from the menus, so every save still loads. Consequence: no save version bump; KEEPER_ID_MIGRATION_PLAN.md is superseded. The live catalogue is unchanged until the switch is approved separately.
+
+## 2026-12-24 — The painted Atelier goes live in 1.0.0
+
+Shown the first-look chooser in the review gallery, Eren said the vector Keeper "is not the art style for the atelier" and chose, at 19:23, to switch the gift to the painted Atelier with no cutoff ("Switch, no cutoff"). Eren waived Codex's re-review of the painted screens and accepts them personally ("I'll accept them myself").
+
+- `content/keeper_portraits.json` is the painted catalogue (B3j and Eren's six paintings of Dec 21), the same as its working copy `keeper_portraits_painted.json`. Every live ID is kept; the seven retired pieces load and draw nothing (2026-12-09 above).
+- Every export carries `assets/keepers/pilot-v3/` and leaves out the retired vector art (`pilot-v1`) and the working copy.
+- `tools/keeper_candidate_check.gd`, judged as for a live switch (against the vector catalogue, no `--also-ships`, two saves): 11 of 11, READY.
+- Tests that proved editor and pilot rules on the vector catalogue now read it from `tests/fixtures/keeper_portraits_vector.json`; `painted_atelier_test` presses every painted piece and asserts that the game opens with it.
+- efd81fe (vector Keeper) stays the fallback. Not done for tonight: the sharper S26 Ultra copies (the 512 px cap stands).

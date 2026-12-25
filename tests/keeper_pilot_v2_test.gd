@@ -23,7 +23,11 @@ func _initialize() -> void:
 		quit(1)
 		return
 	pilot.data = parsed
-	check(live.data.provenance == "keeper-vector-pilot-v1", "Live catalog is still v1 until approval")
+	# The rejected v2 pilot is compared with the vector catalogue it was drawn to
+	# replace, live until the painted Atelier went live on Dec 24.
+	live.data = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/keeper_portraits_vector.json"))
+	check(MoonKeeperCatalog.new().data.provenance != pilot.data.provenance, "The rejected v2 pilot never became the live catalogue")
+	check(live.data.provenance == "keeper-vector-pilot-v1", "Compared with the vector catalogue it was drawn for")
 	check(pilot.data.provenance == "keeper-painted-pilot-v2", "Pilot catalog is v2")
 	var live_base := live.entry("bases", "keeper_bust_v1")
 	var pilot_base := pilot.entry("bases", "keeper_bust_v1")

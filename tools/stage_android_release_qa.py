@@ -85,7 +85,9 @@ def stage(output, version_code=None, variant='qa'):
         presets = replace_once(presets, before, after)
     if config['seed']:
         presets = replace_once(presets, 'include_filter="content/*.json,', 'include_filter="content/*.json,%s/*.json,' % config['folder'])
-    if config['painted']:
+    # Since the painted Atelier became the live game (Dec 24) the game ships its
+    # art itself and nothing is left to lift; earlier presets still have it.
+    if config['painted'] and PAINTED in presets:
         presets = replace_once(presets, PAINTED, '')
     presets, replacements = re.subn(r'(?m)^version/code=\d+$', 'version/code='+str(version_code), presets)
     if replacements != 1:

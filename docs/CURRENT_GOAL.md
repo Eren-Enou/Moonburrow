@@ -7,6 +7,10 @@ creative_amendment: humanoid-primary-2026-12-08
 
 # Current goal — primary humanoid Keeper Creation
 
+## Now (December 24, evening): the painted Atelier goes live
+
+Eren chose to ship the painted Atelier in the gift (DECISIONS.md, 2026-12-24). Branch `feat/painted-atelier-live` (from `release/1.0.0` @ `efd81fe`): Eren's six paintings (cherry-picked from 02b46c2) and the switch. Strict candidate check 11/11 READY. Next: the full suite, captures for Eren's acceptance, then the studio session brings it onto `release/1.0.0`, re-runs the suite and builds the signed APK; the gift is packaged from `gift/firebase-hosting` with the APK on Google Drive. efd81fe is the fallback.
+
 ## Now (December 24, afternoon): one release candidate, `release/1.0.0` at `8feaa3b`
 
 The studio session holds the candidate on `release/1.0.0` (cut at `8feaa3b`: the dialogue pass and the three ending paintings on the approved `f52d552`). Playtest 60 is built from it and not installed. The convergence pass on `fix/rc-polish-2026-12-24` is in [RELEASE_CONVERGENCE_2026-12-24.md](RELEASE_CONVERGENCE_2026-12-24.md): a clean-checkout suite pass, a settings persistence test to cherry-pick, and the corrected gift step. Eren's decisions are listed there in section 4.

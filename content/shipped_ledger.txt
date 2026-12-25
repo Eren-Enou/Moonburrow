@@ -156,135 +156,495 @@ ingredient mineral_2
 ingredient mineral_3
 ingredient mineral_4
 keeper always has: background, brows, clothing, ears, eyes, mouth, nose
+keeper base keeper_bust_b3_round
+keeper base keeper_bust_b3f_heart
+keeper base keeper_bust_b3f_tapered
 keeper base keeper_bust_v1
 keeper colour channels: cloth_primary, eye_left, eye_right, hair_primary, hair_secondary, lip, skin
 keeper hair pattern gradient
 keeper hair pattern solid
 keeper hair pattern split
 keeper hair pattern streaks
+keeper makeup blush blush_soft_b3h
+keeper makeup lashes lashes_dramatic_b3h
+keeper makeup lashes lashes_wispy_b3h
+keeper makeup liner liner_classic_b3h
+keeper makeup liner liner_dramatic_b3h
+keeper makeup liner liner_gothic_b3h
+keeper makeup lipstick lip_pigment_b3h
+keeper makeup shadow shadow_smoky_b3h
+keeper makeup shadow shadow_soft_b3h
+keeper piece back_midnight fits keeper_bust_b3_round
+keeper piece back_midnight fits keeper_bust_b3f_heart
+keeper piece back_midnight fits keeper_bust_b3f_tapered
 keeper piece back_midnight fits keeper_bust_v1
 keeper piece back_midnight goes with everything
 keeper piece back_midnight is background, free
+keeper piece back_moss fits keeper_bust_b3_round
+keeper piece back_moss fits keeper_bust_b3f_heart
+keeper piece back_moss fits keeper_bust_b3f_tapered
 keeper piece back_moss fits keeper_bust_v1
 keeper piece back_moss goes with everything
 keeper piece back_moss is background, free
+keeper piece back_prism fits keeper_bust_b3_round
+keeper piece back_prism fits keeper_bust_b3f_heart
+keeper piece back_prism fits keeper_bust_b3f_tapered
 keeper piece back_prism fits keeper_bust_v1
 keeper piece back_prism goes with everything
 keeper piece back_prism is background, free
+keeper piece back_sanctuary fits keeper_bust_b3_round
+keeper piece back_sanctuary fits keeper_bust_b3f_heart
+keeper piece back_sanctuary fits keeper_bust_b3f_tapered
+keeper piece back_sanctuary fits keeper_bust_v1
+keeper piece back_sanctuary goes with everything
+keeper piece back_sanctuary is background, free
+keeper piece beauty_marks_b3f fits keeper_bust_b3_round
+keeper piece beauty_marks_b3f fits keeper_bust_b3f_heart
+keeper piece beauty_marks_b3f fits keeper_bust_b3f_tapered
+keeper piece beauty_marks_b3f fits keeper_bust_v1
+keeper piece beauty_marks_b3f goes with everything
+keeper piece beauty_marks_b3f is markings, free
+keeper piece brows_bold fits keeper_bust_b3_round
+keeper piece brows_bold fits keeper_bust_b3f_heart
+keeper piece brows_bold fits keeper_bust_b3f_tapered
 keeper piece brows_bold fits keeper_bust_v1
 keeper piece brows_bold goes with everything
 keeper piece brows_bold is brows, free
+keeper piece brows_bold_fine fits keeper_bust_b3_round
+keeper piece brows_bold_fine fits keeper_bust_b3f_heart
+keeper piece brows_bold_fine fits keeper_bust_b3f_tapered
+keeper piece brows_bold_fine fits keeper_bust_v1
+keeper piece brows_bold_fine goes with everything
+keeper piece brows_bold_fine is brows, free
+keeper piece brows_bold_full fits keeper_bust_b3_round
+keeper piece brows_bold_full fits keeper_bust_b3f_heart
+keeper piece brows_bold_full fits keeper_bust_b3f_tapered
+keeper piece brows_bold_full fits keeper_bust_v1
+keeper piece brows_bold_full goes with everything
+keeper piece brows_bold_full is brows, free
+keeper piece brows_playful fits keeper_bust_b3_round
+keeper piece brows_playful fits keeper_bust_b3f_heart
+keeper piece brows_playful fits keeper_bust_b3f_tapered
 keeper piece brows_playful fits keeper_bust_v1
 keeper piece brows_playful goes with everything
 keeper piece brows_playful is brows, free
+keeper piece brows_playful_fine fits keeper_bust_b3_round
+keeper piece brows_playful_fine fits keeper_bust_b3f_heart
+keeper piece brows_playful_fine fits keeper_bust_b3f_tapered
+keeper piece brows_playful_fine fits keeper_bust_v1
+keeper piece brows_playful_fine goes with everything
+keeper piece brows_playful_fine is brows, free
+keeper piece brows_soft fits keeper_bust_b3_round
+keeper piece brows_soft fits keeper_bust_b3f_heart
+keeper piece brows_soft fits keeper_bust_b3f_tapered
 keeper piece brows_soft fits keeper_bust_v1
 keeper piece brows_soft goes with everything
 keeper piece brows_soft is brows, free
+keeper piece brows_soft_fine fits keeper_bust_b3_round
+keeper piece brows_soft_fine fits keeper_bust_b3f_heart
+keeper piece brows_soft_fine fits keeper_bust_b3f_tapered
+keeper piece brows_soft_fine fits keeper_bust_v1
+keeper piece brows_soft_fine goes with everything
+keeper piece brows_soft_fine is brows, free
+keeper piece brows_soft_high fits keeper_bust_b3_round
+keeper piece brows_soft_high fits keeper_bust_b3f_heart
+keeper piece brows_soft_high fits keeper_bust_b3f_tapered
+keeper piece brows_soft_high fits keeper_bust_v1
+keeper piece brows_soft_high goes with everything
+keeper piece brows_soft_high is brows, free
+keeper piece cat_ears fits keeper_bust_b3_round
+keeper piece cat_ears fits keeper_bust_b3f_heart
+keeper piece cat_ears fits keeper_bust_b3f_tapered
 keeper piece cat_ears fits keeper_bust_v1
 keeper piece cat_ears goes with everything
 keeper piece cat_ears is head_feature, free
+keeper piece celestial_drape fits keeper_bust_b3_round
+keeper piece celestial_drape fits keeper_bust_b3f_heart
+keeper piece celestial_drape fits keeper_bust_b3f_tapered
 keeper piece celestial_drape fits keeper_bust_v1
 keeper piece celestial_drape goes with everything
 keeper piece celestial_drape is clothing, free
+keeper piece crescent_piercing fits keeper_bust_b3_round
+keeper piece crescent_piercing fits keeper_bust_b3f_heart
+keeper piece crescent_piercing fits keeper_bust_b3f_tapered
 keeper piece crescent_piercing fits keeper_bust_v1
 keeper piece crescent_piercing goes with everything
 keeper piece crescent_piercing is piercing, free
+keeper piece ears_elf fits keeper_bust_b3_round
+keeper piece ears_elf fits keeper_bust_b3f_heart
+keeper piece ears_elf fits keeper_bust_b3f_tapered
 keeper piece ears_elf fits keeper_bust_v1
 keeper piece ears_elf goes with everything
 keeper piece ears_elf is ears, free
+keeper piece ears_human fits keeper_bust_b3_round
+keeper piece ears_human fits keeper_bust_b3f_heart
+keeper piece ears_human fits keeper_bust_b3f_tapered
 keeper piece ears_human fits keeper_bust_v1
 keeper piece ears_human goes with everything
 keeper piece ears_human is ears, free
+keeper piece evening_clip fits keeper_bust_b3_round
+keeper piece evening_clip fits keeper_bust_b3f_heart
+keeper piece evening_clip fits keeper_bust_b3f_tapered
 keeper piece evening_clip fits keeper_bust_v1
 keeper piece evening_clip goes with everything
 keeper piece evening_clip is hair_clip, free
+keeper piece eyes_almond fits keeper_bust_b3_round
+keeper piece eyes_almond fits keeper_bust_b3f_heart
+keeper piece eyes_almond fits keeper_bust_b3f_tapered
 keeper piece eyes_almond fits keeper_bust_v1
 keeper piece eyes_almond goes with everything
 keeper piece eyes_almond is eyes, free
+keeper piece eyes_almond_larger_exp fits keeper_bust_b3_round
+keeper piece eyes_almond_larger_exp fits keeper_bust_b3f_heart
+keeper piece eyes_almond_larger_exp fits keeper_bust_b3f_tapered
+keeper piece eyes_almond_larger_exp fits keeper_bust_v1
+keeper piece eyes_almond_larger_exp goes with everything
+keeper piece eyes_almond_larger_exp is eyes, free
+keeper piece eyes_almond_taller_exp fits keeper_bust_b3_round
+keeper piece eyes_almond_taller_exp fits keeper_bust_b3f_heart
+keeper piece eyes_almond_taller_exp fits keeper_bust_b3f_tapered
+keeper piece eyes_almond_taller_exp fits keeper_bust_v1
+keeper piece eyes_almond_taller_exp goes with everything
+keeper piece eyes_almond_taller_exp is eyes, free
+keeper piece eyes_dreamy fits keeper_bust_b3_round
+keeper piece eyes_dreamy fits keeper_bust_b3f_heart
+keeper piece eyes_dreamy fits keeper_bust_b3f_tapered
 keeper piece eyes_dreamy fits keeper_bust_v1
 keeper piece eyes_dreamy goes with everything
 keeper piece eyes_dreamy is eyes, free
+keeper piece eyes_dreamy_taller_exp fits keeper_bust_b3_round
+keeper piece eyes_dreamy_taller_exp fits keeper_bust_b3f_heart
+keeper piece eyes_dreamy_taller_exp fits keeper_bust_b3f_tapered
+keeper piece eyes_dreamy_taller_exp fits keeper_bust_v1
+keeper piece eyes_dreamy_taller_exp goes with everything
+keeper piece eyes_dreamy_taller_exp is eyes, free
+keeper piece eyes_liner_prod fits keeper_bust_b3_round
+keeper piece eyes_liner_prod fits keeper_bust_b3f_heart
+keeper piece eyes_liner_prod fits keeper_bust_b3f_tapered
+keeper piece eyes_liner_prod fits keeper_bust_v1
+keeper piece eyes_liner_prod goes with everything
+keeper piece eyes_liner_prod is eyes, free
+keeper piece eyes_round fits keeper_bust_b3_round
+keeper piece eyes_round fits keeper_bust_b3f_heart
+keeper piece eyes_round fits keeper_bust_b3f_tapered
 keeper piece eyes_round fits keeper_bust_v1
 keeper piece eyes_round goes with everything
 keeper piece eyes_round is eyes, free
+keeper piece eyes_round_taller_exp fits keeper_bust_b3_round
+keeper piece eyes_round_taller_exp fits keeper_bust_b3f_heart
+keeper piece eyes_round_taller_exp fits keeper_bust_b3f_tapered
+keeper piece eyes_round_taller_exp fits keeper_bust_v1
+keeper piece eyes_round_taller_exp goes with everything
+keeper piece eyes_round_taller_exp is eyes, free
+keeper piece eyes_soft fits keeper_bust_b3_round
+keeper piece eyes_soft fits keeper_bust_b3f_heart
+keeper piece eyes_soft fits keeper_bust_b3f_tapered
 keeper piece eyes_soft fits keeper_bust_v1
 keeper piece eyes_soft goes with everything
 keeper piece eyes_soft is eyes, free
+keeper piece freckles fits keeper_bust_b3_round
+keeper piece freckles fits keeper_bust_b3f_heart
+keeper piece freckles fits keeper_bust_b3f_tapered
 keeper piece freckles fits keeper_bust_v1
 keeper piece freckles goes with everything
 keeper piece freckles is markings, free
+keeper piece fringe_blunt fits keeper_bust_b3_round
+keeper piece fringe_blunt fits keeper_bust_b3f_heart
+keeper piece fringe_blunt fits keeper_bust_b3f_tapered
 keeper piece fringe_blunt fits keeper_bust_v1
 keeper piece fringe_blunt goes with everything
 keeper piece fringe_blunt is fringe, free
+keeper piece fringe_curl fits keeper_bust_b3_round
+keeper piece fringe_curl fits keeper_bust_b3f_heart
+keeper piece fringe_curl fits keeper_bust_b3f_tapered
 keeper piece fringe_curl fits keeper_bust_v1
 keeper piece fringe_curl goes with everything
 keeper piece fringe_curl is fringe, free
+keeper piece fringe_wisps fits keeper_bust_b3_round
+keeper piece fringe_wisps fits keeper_bust_b3f_heart
+keeper piece fringe_wisps fits keeper_bust_b3f_tapered
 keeper piece fringe_wisps fits keeper_bust_v1
 keeper piece fringe_wisps goes with everything
 keeper piece fringe_wisps is fringe, free
+keeper piece front_parted fits keeper_bust_b3_round
+keeper piece front_parted fits keeper_bust_b3f_heart
+keeper piece front_parted fits keeper_bust_b3f_tapered
 keeper piece front_parted fits keeper_bust_v1
 keeper piece front_parted goes with everything
 keeper piece front_parted is front_hair, free
+keeper piece front_short fits keeper_bust_b3_round
+keeper piece front_short fits keeper_bust_b3f_heart
+keeper piece front_short fits keeper_bust_b3f_tapered
 keeper piece front_short fits keeper_bust_v1
 keeper piece front_short goes with everything
 keeper piece front_short is front_hair, free
+keeper piece front_swept fits keeper_bust_b3_round
+keeper piece front_swept fits keeper_bust_b3f_heart
+keeper piece front_swept fits keeper_bust_b3f_tapered
 keeper piece front_swept fits keeper_bust_v1
 keeper piece front_swept goes with everything
 keeper piece front_swept is front_hair, free
+keeper piece hair_astral_cascade fits keeper_bust_b3_round
+keeper piece hair_astral_cascade fits keeper_bust_b3f_heart
+keeper piece hair_astral_cascade fits keeper_bust_b3f_tapered
+keeper piece hair_astral_cascade fits keeper_bust_v1
+keeper piece hair_astral_cascade goes with everything
+keeper piece hair_astral_cascade is rear_hair, free
+keeper piece hair_carnival_buns fits keeper_bust_b3_round
+keeper piece hair_carnival_buns fits keeper_bust_b3f_heart
+keeper piece hair_carnival_buns fits keeper_bust_b3f_tapered
+keeper piece hair_carnival_buns fits keeper_bust_v1
+keeper piece hair_carnival_buns goes with everything
+keeper piece hair_carnival_buns is rear_hair, free
+keeper piece hair_copper_reverie fits keeper_bust_b3_round
+keeper piece hair_copper_reverie fits keeper_bust_b3f_heart
+keeper piece hair_copper_reverie fits keeper_bust_b3f_tapered
+keeper piece hair_copper_reverie fits keeper_bust_v1
+keeper piece hair_copper_reverie goes with everything
+keeper piece hair_copper_reverie is rear_hair, free
+keeper piece hair_dreamtide_half_up fits keeper_bust_b3_round
+keeper piece hair_dreamtide_half_up fits keeper_bust_b3f_heart
+keeper piece hair_dreamtide_half_up fits keeper_bust_b3f_tapered
+keeper piece hair_dreamtide_half_up fits keeper_bust_v1
+keeper piece hair_dreamtide_half_up goes with everything
+keeper piece hair_dreamtide_half_up is rear_hair, free
+keeper piece hair_hearth_layers fits keeper_bust_b3_round
+keeper piece hair_hearth_layers fits keeper_bust_b3f_heart
+keeper piece hair_hearth_layers fits keeper_bust_b3f_tapered
+keeper piece hair_hearth_layers fits keeper_bust_v1
+keeper piece hair_hearth_layers goes with everything
+keeper piece hair_hearth_layers is rear_hair, free
+keeper piece hair_moonwater_waves fits keeper_bust_b3_round
+keeper piece hair_moonwater_waves fits keeper_bust_b3f_heart
+keeper piece hair_moonwater_waves fits keeper_bust_b3f_tapered
+keeper piece hair_moonwater_waves fits keeper_bust_v1
+keeper piece hair_moonwater_waves goes with everything
+keeper piece hair_moonwater_waves is rear_hair, free
+keeper piece hair_ribbon_waves fits keeper_bust_b3_round
+keeper piece hair_ribbon_waves fits keeper_bust_b3f_heart
+keeper piece hair_ribbon_waves fits keeper_bust_b3f_tapered
+keeper piece hair_ribbon_waves fits keeper_bust_v1
+keeper piece hair_ribbon_waves goes with everything
+keeper piece hair_ribbon_waves is rear_hair, free
+keeper piece hair_rose_tousle fits keeper_bust_b3_round
+keeper piece hair_rose_tousle fits keeper_bust_b3f_heart
+keeper piece hair_rose_tousle fits keeper_bust_b3f_tapered
+keeper piece hair_rose_tousle fits keeper_bust_v1
+keeper piece hair_rose_tousle goes with everything
+keeper piece hair_rose_tousle is rear_hair, free
+keeper piece hair_velvet_sweep fits keeper_bust_b3_round
+keeper piece hair_velvet_sweep fits keeper_bust_b3f_heart
+keeper piece hair_velvet_sweep fits keeper_bust_b3f_tapered
+keeper piece hair_velvet_sweep fits keeper_bust_v1
+keeper piece hair_velvet_sweep goes with everything
+keeper piece hair_velvet_sweep is rear_hair, free
+keeper piece hair_wildflower_shag fits keeper_bust_b3_round
+keeper piece hair_wildflower_shag fits keeper_bust_b3f_heart
+keeper piece hair_wildflower_shag fits keeper_bust_b3f_tapered
+keeper piece hair_wildflower_shag fits keeper_bust_v1
+keeper piece hair_wildflower_shag goes with everything
+keeper piece hair_wildflower_shag is rear_hair, free
+keeper piece hearth_sweater fits keeper_bust_b3_round
+keeper piece hearth_sweater fits keeper_bust_b3f_heart
+keeper piece hearth_sweater fits keeper_bust_b3f_tapered
 keeper piece hearth_sweater fits keeper_bust_v1
 keeper piece hearth_sweater goes with everything
 keeper piece hearth_sweater is clothing, free
+keeper piece hoop_earrings fits keeper_bust_b3_round
+keeper piece hoop_earrings fits keeper_bust_b3f_heart
+keeper piece hoop_earrings fits keeper_bust_b3f_tapered
 keeper piece hoop_earrings fits keeper_bust_v1
 keeper piece hoop_earrings goes with everything
 keeper piece hoop_earrings is earrings, free
+keeper piece keeper_keepsake fits keeper_bust_b3_round
+keeper piece keeper_keepsake fits keeper_bust_b3f_heart
+keeper piece keeper_keepsake fits keeper_bust_b3f_tapered
 keeper piece keeper_keepsake fits keeper_bust_v1
 keeper piece keeper_keepsake goes with everything
 keeper piece keeper_keepsake is necklace, earned by moon_pendant
+keeper piece little_horns fits keeper_bust_b3_round
+keeper piece little_horns fits keeper_bust_b3f_heart
+keeper piece little_horns fits keeper_bust_b3f_tapered
 keeper piece little_horns fits keeper_bust_v1
 keeper piece little_horns goes with everything
 keeper piece little_horns is head_feature, free
+keeper piece midnight_lace fits keeper_bust_b3_round
+keeper piece midnight_lace fits keeper_bust_b3f_heart
+keeper piece midnight_lace fits keeper_bust_b3f_tapered
 keeper piece midnight_lace fits keeper_bust_v1
 keeper piece midnight_lace goes with everything
 keeper piece midnight_lace is clothing, free
+keeper piece mosswild_collar fits keeper_bust_b3_round
+keeper piece mosswild_collar fits keeper_bust_b3f_heart
+keeper piece mosswild_collar fits keeper_bust_b3f_tapered
 keeper piece mosswild_collar fits keeper_bust_v1
 keeper piece mosswild_collar goes with everything
 keeper piece mosswild_collar is clothing, free
+keeper piece mouth_asymmetric_polished_b3h fits keeper_bust_b3_round
+keeper piece mouth_asymmetric_polished_b3h fits keeper_bust_b3f_heart
+keeper piece mouth_asymmetric_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece mouth_asymmetric_polished_b3h fits keeper_bust_v1
+keeper piece mouth_asymmetric_polished_b3h goes with everything
+keeper piece mouth_asymmetric_polished_b3h is mouth, free
+keeper piece mouth_beam_b3 fits keeper_bust_b3_round
+keeper piece mouth_beam_b3 fits keeper_bust_b3f_heart
+keeper piece mouth_beam_b3 fits keeper_bust_b3f_tapered
+keeper piece mouth_beam_b3 fits keeper_bust_v1
+keeper piece mouth_beam_b3 goes with everything
+keeper piece mouth_beam_b3 is mouth, free
+keeper piece mouth_calm fits keeper_bust_b3_round
+keeper piece mouth_calm fits keeper_bust_b3f_heart
+keeper piece mouth_calm fits keeper_bust_b3f_tapered
 keeper piece mouth_calm fits keeper_bust_v1
 keeper piece mouth_calm goes with everything
 keeper piece mouth_calm is mouth, free
+keeper piece mouth_calm_fuller_exp fits keeper_bust_b3_round
+keeper piece mouth_calm_fuller_exp fits keeper_bust_b3f_heart
+keeper piece mouth_calm_fuller_exp fits keeper_bust_b3f_tapered
+keeper piece mouth_calm_fuller_exp fits keeper_bust_v1
+keeper piece mouth_calm_fuller_exp goes with everything
+keeper piece mouth_calm_fuller_exp is mouth, free
+keeper piece mouth_cupid_polished_b3h fits keeper_bust_b3_round
+keeper piece mouth_cupid_polished_b3h fits keeper_bust_b3f_heart
+keeper piece mouth_cupid_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece mouth_cupid_polished_b3h fits keeper_bust_v1
+keeper piece mouth_cupid_polished_b3h goes with everything
+keeper piece mouth_cupid_polished_b3h is mouth, free
+keeper piece mouth_fangs fits keeper_bust_b3_round
+keeper piece mouth_fangs fits keeper_bust_b3f_heart
+keeper piece mouth_fangs fits keeper_bust_b3f_tapered
 keeper piece mouth_fangs fits keeper_bust_v1
 keeper piece mouth_fangs goes with everything
 keeper piece mouth_fangs is mouth, free
+keeper piece mouth_plush_polished_b3h fits keeper_bust_b3_round
+keeper piece mouth_plush_polished_b3h fits keeper_bust_b3f_heart
+keeper piece mouth_plush_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece mouth_plush_polished_b3h fits keeper_bust_v1
+keeper piece mouth_plush_polished_b3h goes with everything
+keeper piece mouth_plush_polished_b3h is mouth, free
+keeper piece mouth_smile fits keeper_bust_b3_round
+keeper piece mouth_smile fits keeper_bust_b3f_heart
+keeper piece mouth_smile fits keeper_bust_b3f_tapered
 keeper piece mouth_smile fits keeper_bust_v1
 keeper piece mouth_smile goes with everything
 keeper piece mouth_smile is mouth, free
+keeper piece mouth_smile_fuller_exp fits keeper_bust_b3_round
+keeper piece mouth_smile_fuller_exp fits keeper_bust_b3f_heart
+keeper piece mouth_smile_fuller_exp fits keeper_bust_b3f_tapered
+keeper piece mouth_smile_fuller_exp fits keeper_bust_v1
+keeper piece mouth_smile_fuller_exp goes with everything
+keeper piece mouth_smile_fuller_exp is mouth, free
+keeper piece mouth_smirk fits keeper_bust_b3_round
+keeper piece mouth_smirk fits keeper_bust_b3f_heart
+keeper piece mouth_smirk fits keeper_bust_b3f_tapered
 keeper piece mouth_smirk fits keeper_bust_v1
 keeper piece mouth_smirk goes with everything
 keeper piece mouth_smirk is mouth, free
+keeper piece nose_angular fits keeper_bust_b3_round
+keeper piece nose_angular fits keeper_bust_b3f_heart
+keeper piece nose_angular fits keeper_bust_b3f_tapered
 keeper piece nose_angular fits keeper_bust_v1
 keeper piece nose_angular goes with everything
 keeper piece nose_angular is nose, free
+keeper piece nose_broad_b3 fits keeper_bust_b3_round
+keeper piece nose_broad_b3 fits keeper_bust_b3f_heart
+keeper piece nose_broad_b3 fits keeper_bust_b3f_tapered
+keeper piece nose_broad_b3 fits keeper_bust_v1
+keeper piece nose_broad_b3 goes with everything
+keeper piece nose_broad_b3 is nose, free
+keeper piece nose_broad_b3_defined_exp fits keeper_bust_b3_round
+keeper piece nose_broad_b3_defined_exp fits keeper_bust_b3f_heart
+keeper piece nose_broad_b3_defined_exp fits keeper_bust_b3f_tapered
+keeper piece nose_broad_b3_defined_exp fits keeper_bust_v1
+keeper piece nose_broad_b3_defined_exp goes with everything
+keeper piece nose_broad_b3_defined_exp is nose, free
+keeper piece nose_round_polished_b3h fits keeper_bust_b3_round
+keeper piece nose_round_polished_b3h fits keeper_bust_b3f_heart
+keeper piece nose_round_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece nose_round_polished_b3h fits keeper_bust_v1
+keeper piece nose_round_polished_b3h goes with everything
+keeper piece nose_round_polished_b3h is nose, free
+keeper piece nose_sculpted_polished_b3h fits keeper_bust_b3_round
+keeper piece nose_sculpted_polished_b3h fits keeper_bust_b3f_heart
+keeper piece nose_sculpted_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece nose_sculpted_polished_b3h fits keeper_bust_v1
+keeper piece nose_sculpted_polished_b3h goes with everything
+keeper piece nose_sculpted_polished_b3h is nose, free
+keeper piece nose_soft fits keeper_bust_b3_round
+keeper piece nose_soft fits keeper_bust_b3f_heart
+keeper piece nose_soft fits keeper_bust_b3f_tapered
 keeper piece nose_soft fits keeper_bust_v1
 keeper piece nose_soft goes with everything
 keeper piece nose_soft is nose, free
+keeper piece nose_soft_defined_exp fits keeper_bust_b3_round
+keeper piece nose_soft_defined_exp fits keeper_bust_b3f_heart
+keeper piece nose_soft_defined_exp fits keeper_bust_b3f_tapered
+keeper piece nose_soft_defined_exp fits keeper_bust_v1
+keeper piece nose_soft_defined_exp goes with everything
+keeper piece nose_soft_defined_exp is nose, free
+keeper piece nose_straight_polished_b3h fits keeper_bust_b3_round
+keeper piece nose_straight_polished_b3h fits keeper_bust_b3f_heart
+keeper piece nose_straight_polished_b3h fits keeper_bust_b3f_tapered
+keeper piece nose_straight_polished_b3h fits keeper_bust_v1
+keeper piece nose_straight_polished_b3h goes with everything
+keeper piece nose_straight_polished_b3h is nose, free
+keeper piece patchwork_cardigan_b3 fits keeper_bust_b3_round
+keeper piece patchwork_cardigan_b3 fits keeper_bust_b3f_heart
+keeper piece patchwork_cardigan_b3 fits keeper_bust_b3f_tapered
+keeper piece patchwork_cardigan_b3 fits keeper_bust_v1
+keeper piece patchwork_cardigan_b3 goes with everything
+keeper piece patchwork_cardigan_b3 is clothing, free
+keeper piece rear_bob fits keeper_bust_b3_round
+keeper piece rear_bob fits keeper_bust_b3f_heart
+keeper piece rear_bob fits keeper_bust_b3f_tapered
 keeper piece rear_bob fits keeper_bust_v1
 keeper piece rear_bob goes with everything
 keeper piece rear_bob is rear_hair, free
+keeper piece rear_crop fits keeper_bust_b3_round
+keeper piece rear_crop fits keeper_bust_b3f_heart
+keeper piece rear_crop fits keeper_bust_b3f_tapered
 keeper piece rear_crop fits keeper_bust_v1
 keeper piece rear_crop goes with everything
 keeper piece rear_crop is rear_hair, free
+keeper piece rear_curls fits keeper_bust_b3_round
+keeper piece rear_curls fits keeper_bust_b3f_heart
+keeper piece rear_curls fits keeper_bust_b3f_tapered
 keeper piece rear_curls fits keeper_bust_v1
 keeper piece rear_curls goes with everything
 keeper piece rear_curls is rear_hair, free
+keeper piece rear_waves fits keeper_bust_b3_round
+keeper piece rear_waves fits keeper_bust_b3f_heart
+keeper piece rear_waves fits keeper_bust_b3f_tapered
 keeper piece rear_waves fits keeper_bust_v1
 keeper piece rear_waves goes with everything
 keeper piece rear_waves is rear_hair, free
+keeper piece round_glasses fits keeper_bust_b3_round
+keeper piece round_glasses fits keeper_bust_b3f_heart
+keeper piece round_glasses fits keeper_bust_b3f_tapered
 keeper piece round_glasses fits keeper_bust_v1
 keeper piece round_glasses goes with everything
 keeper piece round_glasses is glasses, free
+keeper piece skin_aware_planes_b3h fits keeper_bust_b3_round
+keeper piece skin_aware_planes_b3h fits keeper_bust_b3f_heart
+keeper piece skin_aware_planes_b3h fits keeper_bust_b3f_tapered
+keeper piece skin_aware_planes_b3h fits keeper_bust_v1
+keeper piece skin_aware_planes_b3h goes with everything
+keeper piece skin_aware_planes_b3h is facial_shading, free
+keeper piece smoky_pendant_v3 fits keeper_bust_b3_round
+keeper piece smoky_pendant_v3 fits keeper_bust_b3f_heart
+keeper piece smoky_pendant_v3 fits keeper_bust_b3f_tapered
+keeper piece smoky_pendant_v3 fits keeper_bust_v1
+keeper piece smoky_pendant_v3 goes with everything
+keeper piece smoky_pendant_v3 is necklace, free
+keeper piece star_marks fits keeper_bust_b3_round
+keeper piece star_marks fits keeper_bust_b3f_heart
+keeper piece star_marks fits keeper_bust_b3f_tapered
 keeper piece star_marks fits keeper_bust_v1
 keeper piece star_marks goes with everything
 keeper piece star_marks is markings, free
+keeper piece velvet_choker fits keeper_bust_b3_round
+keeper piece velvet_choker fits keeper_bust_b3f_heart
+keeper piece velvet_choker fits keeper_bust_b3f_tapered
 keeper piece velvet_choker fits keeper_bust_v1
 keeper piece velvet_choker goes with everything
 keeper piece velvet_choker is choker, free

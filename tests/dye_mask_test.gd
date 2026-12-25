@@ -21,6 +21,11 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	# The mask rules are proved on the vector catalogue that was live until
+	# Dec 24, whose only masked hair is the one added here; the painted
+	# catalogue, live since, brings its own masks and is checked at the end
+	# (and dyed in every pattern by painted_atelier_test).
+	MoonKeeperCatalog.shared = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/keeper_portraits_vector.json"))
 	DirAccess.make_dir_recursive_absolute(FOLDER)
 	var bands := write_mask("bands.png", func(x: int, _y: int, w: int) -> int: return 0 if x < w / 3 else (128 if x < 2 * w / 3 else 255))
 	policy_checks(bands)
@@ -28,6 +33,12 @@ func run() -> void:
 	validation_checks(bands)
 	pack_checks(bands)
 	await portrait_checks(bands)
+	MoonKeeperCatalog.shared = {}
+	var painted := MoonKeeperCatalog.new()
+	var masked := 0
+	for part in painted.data.parts:
+		for layer in part.layers: masked += int(not layer.get("dye_masks", {}).is_empty())
+	check(masked > 0 and painted.validate().is_empty(), "The live painted catalogue's own dye masks validate (%d layers)" % masked)
 	for name in DirAccess.get_files_at(FOLDER): DirAccess.remove_absolute(FOLDER + "/" + name)
 	DirAccess.remove_absolute(FOLDER)
 	print("DYE MASKS: %d checks; %d failures" % [checks, failures])

@@ -35,9 +35,10 @@ func run() -> void:
 	wide = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)
 	check(wide.is_empty() and entry.find_child("PlaytestMore", true, false).visible, "The rest unfolds, and fits too")
 	# The phone's scale profile uses exactly the review's synthetic catalogue.
+	var shipped: int = MoonKeeperCatalog.new().data.parts.size()
 	var phone_fixture: Dictionary = entry.synthetic_catalog(10, 4)
 	check(JSON.stringify(phone_fixture) == JSON.stringify(MoonLargeCatalogFixture.build(10, 4)), "The phone's large catalogue equals the host review's fixture")
-	check(phone_fixture.parts.size() == 420 and MoonKeeperCatalog.new().data.parts.size() == 42, "Building it leaves the shipped catalogue untouched")
+	check(phone_fixture.parts.size() == 10 * shipped and MoonKeeperCatalog.new().data.parts.size() == shipped, "Building it leaves the shipped catalogue untouched")
 	# The art swap rehearsal: every look, the verdict and both error cases,
 	# with nothing written to user://.
 	var before := DirAccess.get_files_at("user://").size()
@@ -51,8 +52,11 @@ func run() -> void:
 	check(looks != null and looks.get_child_count() == count, "Every wardrobe look is drawn through the stand-in")
 	var dye := entry.find_child("RehearsalDye", true, false)
 	check(dye != null and dye.get_child_count() == 3, "The rehearsal shows the three dye-mask samples")
-	var bound: Array = entry.find_children("*", "TextureRect", true, false).filter(func(node: Node) -> bool: return node.has_meta("dye_mask"))
-	check(not bound.is_empty() and bound.all(func(node: Node) -> bool: return node.get_parent().get_parent().get_parent().get_parent() == dye), "Only the masked sample binds a dye mask")
+	# The painted looks bind their own authored masks (live since Dec 24); the
+	# rehearsal's generated mask must reach the masked sample alone.
+	var bound: Array = entry.find_children("*", "TextureRect", true, false).filter(func(node: Node) -> bool: return str(node.get_meta("dye_mask", "")) == "res://rehearsal/bands.png")
+	check(not bound.is_empty() and bound.all(func(node: Node) -> bool: return node.get_parent().get_parent().get_parent().get_parent() == dye), "Only the masked sample binds the rehearsal's dye mask")
+	check(dye.get_child(1).find_children("*", "TextureRect", true, false).all(func(node: Node) -> bool: return not node.has_meta("dye_mask")), "The unmasked sample binds no mask at all")
 	var portraits: Array = entry.find_children("*", "MoonKeeperPortrait", true, false)
 	check(portraits.filter(func(node: Node) -> bool: return node.get_meta("fallback", false)).size() == 1, "Exactly one sample (the undrawable recipe) falls back")
 	wide = entry.find_children("*", "Control", true, false).filter(func(node: Node) -> bool: return (node as Control).is_visible_in_tree() and (node as Control).get_global_rect().end.x > width + 1.0)

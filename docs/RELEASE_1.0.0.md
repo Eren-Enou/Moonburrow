@@ -68,8 +68,8 @@ presentation contract MSG-0143, Treatment B).
 | Package | `org.moonburrow.sanctuary`, name "Moonburrow" |
 | Signer | the permanent key, certificate SHA-256 `83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a` |
 | Permissions | VIBRATE only; no internet permission, no accounts, analytics or ads |
-| Content | all eight familiars and their tales; the vector Keeper (the painted Atelier stays on its development branch) |
-| Not included | tests, tools, docs, the playtest chooser, pilot and painted-candidate art (checked by `tests/test_android_release_isolation.py` and `tools/preflight.py`) |
+| Content | all eight familiars and their tales; the painted Atelier (Eren, December 24; DECISIONS.md) |
+| Not included | tests, tools, docs, the playtest chooser, the retired vector Keeper art and the pilot v2 art (checked by `tests/test_android_release_isolation.py`, `tests/keeper_integration_test.gd` and `tools/preflight.py`) |
 | Size | about 115 MB (Playtest 59: 115,461,891 bytes) |
 
 ## How the final build is made (after Eren's approval)
