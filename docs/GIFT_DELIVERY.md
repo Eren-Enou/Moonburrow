@@ -154,12 +154,14 @@ Eren's decision: the page on Firebase Hosting, project `christmas-keepsake` (Spa
 without the game's name), and the signed APK on Google Drive. Spark refuses `.apk` files on
 projects created after September 28, 2023, so the APK is never uploaded to Firebase. The project
 had Google Analytics and Gemini switched on at creation; the site uses neither: no SDK, no
-script, no tag. The original address check is unchanged.
+script, no tag. The address check is unchanged except for Eren's one exception: the exact host
+`christmas-keepsake.web.app` may contain "christmas" (`HOST_ALLOWS`); its path, and every other host,
+keep every rule (long random part; no game, people or gift words).
 
 | | |
 |---|---|
 | Gift address | `https://christmas-keepsake.web.app/<secret>/`; the secret part (`gift_package.py --new-address`) is only on the card |
-| APK | Google Drive, link shared as "Anyone with the link"; the page's button points there (`gift_package.py --apk-url <link>`). Version, size, SHA-256 and the install steps stay on the page, and `page/<apk>.sha256` stays beside it. Step 1 adds Drive's "Download anyway" for large files |
+| APK | Google Drive, link shared as "Anyone with the link"; the page's button points there (`gift_package.py --apk-url <link>`). Version, size, SHA-256 and the install steps stay on the page, and `page/<apk>.sha256` stays beside it. Step 1 adds Eren's approved sentence: "Google Drive may say that this file is too large to scan for viruses. If you see that message, select Download anyway to continue downloading Moonburrow." |
 | Config | `tools/gift/hosting/`: `firebase.json` (hosting only; noindex, no-referrer, nosniff, no-cache; ignores `.apk`, `.exe`, `.ipa`, dotfiles, logs and key files), `.firebaserc` (`christmas-keepsake`), `robots.txt`, `404.html` |
 | Deploy folder | `python tools/gift_hosting.py --package <final package> --url <address> --out build/<folder>`: copies only `page/`; refuses any APK, draft, log, key, script or dotfile; requires the Drive link and the SHA-256 on the page; checks the card QR against the address |
 | Preview (neutral page, no letter) | `python tools/gift_hosting.py --test-page --test-link <link> --out build/<folder>`, then `firebase hosting:channel:deploy <name> --expires 7d --project christmas-keepsake` |
@@ -175,12 +177,11 @@ script, no tag. The original address check is unchanged.
 5. Scan the printed card's QR with a camera.
 
 **Updates later:** in Drive, *Manage versions › Upload new version* with the newer signed APK keeps
-the same link, so the page and card stay valid; make the package again for the new version, size
-and SHA-256 and deploy the page. Same key: it installs over the top and keeps everything.
-
-**Open: the address word check.** The original rule refuses addresses containing `christmas`, so
-`christmas-keepsake.web.app` is refused for the final package. Kept as Eren asked; it needs Eren's
-decision (allow the word in this host, or another site id).
+the same link and file, so the card and the button stay valid. **Replacing the APK also requires
+updating the website:** the page shows the APK's version, file size and SHA-256, so make the package
+again with the new APK and the same `--url` and `--apk-url`, rebuild the deploy folder, and deploy
+the page; otherwise the page describes the old file and the checksum no longer matches. Same key:
+it installs over the top and keeps everything.
 
 ## On the day
 

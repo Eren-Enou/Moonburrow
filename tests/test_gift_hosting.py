@@ -15,24 +15,13 @@ DRIVE = 'https://drive.google.com/uc?export=download&amp;id=1AbCdEfGhIjKlMnOpQrS
 
 
 class GiftHostingTest(unittest.TestCase):
-    def test_the_original_rule_still_refuses_the_word_christmas_in_the_address(self):
-        # Kept as Eren asked ("preserve the original reveal-safe URL validation"). christmas-keepsake.web.app
-        # names "christmas", so the final address is refused until Eren decides otherwise.
-        with self.assertRaisesRegex(SystemExit, 'must not name'):
-            gift_hosting.secret_of(URL)
-
     def test_the_address_is_the_site_with_one_secret_part(self):
-        words = gift_package.TELLING
-        gift_package.TELLING = tuple(word for word in words if word != 'christmas')  # the structure alone
-        try:
-            self.assertEqual(gift_hosting.secret_of(URL), SECRET)
-            for url in ['https://example.com/' + SECRET + '/', 'https://christmas-keepsake.firebaseapp.com/' + SECRET + '/',
-                        'https://christmas-keepsake.web.app/', 'https://christmas-keepsake.web.app/a/' + SECRET + '/',
-                        'https://christmas-keepsake.web.app/moonburrow' + SECRET + '/', 'https://moonburrow-9f7a3.web.app/' + SECRET + '/']:
-                with self.assertRaises(SystemExit, msg=url):
-                    gift_hosting.secret_of(url)
-        finally:
-            gift_package.TELLING = words
+        self.assertEqual(gift_hosting.secret_of(URL), SECRET)
+        for url in ['https://example.com/' + SECRET + '/', 'https://christmas-keepsake.firebaseapp.com/' + SECRET + '/',
+                    'https://christmas-keepsake.web.app/', 'https://christmas-keepsake.web.app/a/' + SECRET + '/',
+                    'https://christmas-keepsake.web.app/moonburrow' + SECRET + '/', 'https://moonburrow-9f7a3.web.app/' + SECRET + '/']:
+            with self.assertRaises(SystemExit, msg=url):
+                gift_hosting.secret_of(url)
 
     def test_the_template_hides_the_site_and_never_uploads_an_apk(self):
         config = json.loads((gift_hosting.HOSTING / 'firebase.json').read_text(encoding='utf-8'))['hosting']

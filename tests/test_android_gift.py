@@ -150,7 +150,7 @@ class GiftTests(unittest.TestCase):
             page = (out/'page/index.html').read_text(encoding='utf-8')
             self.assertIn('<a class="get" href="https://drive.google.com/uc?export=download&amp;id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345" rel="noopener noreferrer">', page)
             self.assertNotIn('href="%s"' % name, page)
-            self.assertIn('Download anyway', page)                       # what Drive asks for a large file
+            self.assertIn('Google Drive may say that this file is too large to scan for viruses. If you see that message, select <em>Download anyway</em> to continue downloading Moonburrow.', page)  # Eren's wording
             self.assertIn('version 1.0.0', page)                        # version, size and checksum are still shown
             self.assertIn('67 MB', page)
             self.assertIn(facts['sha'], page)
@@ -208,6 +208,21 @@ class GiftTests(unittest.TestCase):
         self.assertIsNone(gift_package.address_problem(ADDRESS))
         for url in ['https://example.com/a', 'https://example.com/moonburrow/'+'x'*30, 'https://example.com/for-daelyn/', 'https://eren.example.com/'+'x'*30,
                     'https://example.com/'+'x'*23+'/']:
+            self.assertIsNotNone(gift_package.address_problem(url), url)
+
+    def test_only_the_approved_host_may_say_christmas(self):
+        secret = 'Wq3vY7nR0aLk2Pz9XcT5bJ1m'
+        self.assertIsNone(gift_package.address_problem('https://christmas-keepsake.web.app/' + secret + '/'))
+        for url in ['https://christmas-keepsake.web.app/christmas-' + secret + '/',   # the path keeps every rule
+                    'https://christmas-keepsake.web.app/' + secret + '-daelyn/',
+                    'https://christmas-keepsake.web.app/' + 'x'*23 + '/',
+                    'https://christmas-keepsake.web.app/',
+                    'https://christmas-keepsake.firebaseapp.com/' + secret + '/',     # only the exact host
+                    'https://christmas-keepsake2.web.app/' + secret + '/',
+                    'https://x.christmas-keepsake.web.app/' + secret + '/',
+                    'https://christmas-keepsake.web.app.example.com/' + secret + '/',
+                    'https://christmas.example.com/' + secret + '/',
+                    'https://moonburrow-9f7a3.web.app/' + secret + '/']:
             self.assertIsNotNone(gift_package.address_problem(url), url)
 
     def test_the_handwriting_falls_back_to_the_font(self):

@@ -59,10 +59,13 @@ HAND = {"hand-address": "For Daelyn", "hand-greeting": None, "hand-signature": N
 # A final address must be unlisted: one long random part, and nothing that names the game or the people.
 SECRET_PART = re.compile(r"[A-Za-z0-9_-]{24,}")
 TELLING = ("moonburrow", "daelyn", "eren", "christmas", "gift")
+# Eren's exception (December 24): this exact host may contain these words. Its path, and every
+# other host, are still checked against every word in TELLING.
+HOST_ALLOWS = {"christmas-keepsake.web.app": ("christmas",)}
 # The APK may live elsewhere (the gift's host refuses .apk files): only Google Drive, for the final gift.
 APK_HOSTS = ("drive.google.com", "drive.usercontent.google.com")
-DRIVE_NOTE = (" The file is kept on Google Drive: if Drive says it cannot scan a file this size for viruses,"
-              " that is only its size. Choose <em>Download anyway</em>.")
+DRIVE_NOTE = (" Google Drive may say that this file is too large to scan for viruses."
+              " If you see that message, select <em>Download anyway</em> to continue downloading Moonburrow.")
 
 
 def tool(*command):
@@ -115,8 +118,9 @@ def hand(slot, words):
 
 def address_problem(url):
     """Why a final address would not be unlisted, or None."""
-    path = url.split("://", 1)[1].partition("/")[2].lower()
-    if any(word in url.lower() for word in TELLING):
+    host, _, path = url.split("://", 1)[1].lower().partition("/")
+    allowed = HOST_ALLOWS.get(host, ())
+    if any(word in path for word in TELLING) or any(word in host for word in TELLING if word not in allowed):
         return "The address must not name the game or the people in it."
     if not SECRET_PART.search(path):
         return "The address needs one long random part (24 or more letters, digits, - or _); --new-address makes one."
