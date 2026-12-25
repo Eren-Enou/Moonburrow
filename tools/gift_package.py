@@ -54,6 +54,9 @@ HAND = {"hand-address": "For Daelyn", "hand-greeting": None, "hand-signature": N
 # A final address must be unlisted: one long random part, and nothing that names the game or the people.
 SECRET_PART = re.compile(r"[A-Za-z0-9_-]{24,}")
 TELLING = ("moonburrow", "daelyn", "eren", "christmas", "gift")
+# Eren's narrow exception (December 24): the approved Firebase project's own hostname may name the game.
+# Only these exact hosts; the path, and every other host, are still checked word by word.
+APPROVED_HOSTS = ("moonburrow-9f7a3.web.app",)
 
 
 def tool(*command):
@@ -106,8 +109,9 @@ def hand(slot, words):
 
 def address_problem(url):
     """Why a final address would not be unlisted, or None."""
-    path = url.split("://", 1)[1].partition("/")[2].lower()
-    if any(word in url.lower() for word in TELLING):
+    host, _, path = url.split("://", 1)[1].lower().partition("/")
+    checked = path if host in APPROVED_HOSTS else url.lower()
+    if any(word in checked for word in TELLING):
         return "The address must not name the game or the people in it."
     if not SECRET_PART.search(path):
         return "The address needs one long random part (24 or more letters, digits, - or _); --new-address makes one."

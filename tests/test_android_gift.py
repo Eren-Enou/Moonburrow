@@ -176,6 +176,20 @@ class GiftTests(unittest.TestCase):
                     'https://example.com/'+'x'*23+'/']:
             self.assertIsNotNone(gift_package.address_problem(url), url)
 
+    def test_only_the_approved_firebase_host_may_name_the_game(self):
+        secret = 'Wq3vY7nR0aLk2Pz9XcT5bJ1m'
+        self.assertIsNone(gift_package.address_problem('https://moonburrow-9f7a3.web.app/' + secret + '/'))
+        for url in ['https://moonburrow-9f7a3.web.app/moonburrow-' + secret + '/',     # the path is still checked
+                    'https://moonburrow-9f7a3.web.app/for-daelyn/' + secret + '/',
+                    'https://moonburrow-9f7a3.web.app/' + 'x'*23 + '/',                # still needs the long random part
+                    'https://moonburrow-9f7a3.web.app/',
+                    'https://moonburrow-9f7a3.firebaseapp.com/' + secret + '/',        # only the exact approved host
+                    'https://moonburrow-9f7a4.web.app/' + secret + '/',
+                    'https://moonburrow.web.app/' + secret + '/',
+                    'https://x.moonburrow-9f7a3.web.app/' + secret + '/',
+                    'https://moonburrow-9f7a3.web.app.example.com/' + secret + '/']:
+            self.assertIsNotNone(gift_package.address_problem(url), url)
+
     def test_the_handwriting_falls_back_to_the_font(self):
         path, shown = gift_package.hand('hand-unused-slot', 'For Daelyn')
         self.assertIsNone(path)

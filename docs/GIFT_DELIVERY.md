@@ -148,6 +148,28 @@ Nothing has been set up or uploaded.
 - **A USB-C stick or SD card** holding the `page/` folder and the APK: on a computer, open `page/index.html` and the whole experience works offline. On the phone itself, install the APK from Files. Opening the page from Files on Android has not been tested: some browsers open a local file without the pictures beside it. Use a computer for the letter, or test it first.
 - The card is then a keepsake. `card-moonburrow/` (after the letter) or `card/` with the QR are both still fine to print, but the QR leads nowhere without a host.
 
+## Firebase Hosting: configured (December 24, evening)
+
+Project `moonburrow-9f7a3` (Eren's, Spark). Eren allowed this exact hostname to name the game
+(a narrow exception in `gift_package.py`: `APPROVED_HOSTS`); the path is still checked and still
+needs its long random part. The card prints no address; a phone camera shows the host when
+scanning.
+
+| | |
+|---|---|
+| Gift address | `https://moonburrow-9f7a3.web.app/<secret>/`; the secret part is only on the card |
+| Config | `tools/gift/hosting/`: `firebase.json` (hosting only; noindex, no-referrer, nosniff, no-cache; APK as an attachment; ignores dotfiles, logs and key files), `.firebaserc`, `robots.txt`, `404.html` |
+| Deploy folder | `python tools/gift_hosting.py --package <final package> --url <address> --out build/<folder>`: copies only `page/`, refuses drafts, logs, keys, scripts and dotfiles, checks the APK against its checksum and the card QR against the address |
+| Test page | `python tools/gift_hosting.py --test-page --out build/<folder>`: neutral, no letter |
+| Preview | `firebase hosting:channel:deploy <name> --expires 7d --project moonburrow-9f7a3` from the folder |
+| The gift | `firebase deploy --only hosting --project moonburrow-9f7a3` from the folder, only after Eren says so |
+
+**Blocker: Spark refuses `.apk` files.** Firebase blocks `.apk` (and `.exe`, `.dll`, `.bat`,
+`.ipa`) on Spark projects created after September 28, 2023; the preview deploy was refused with
+"Executable files are forbidden on the Spark billing plan". Blaze lifts it. Renaming the file to
+get around the rule is not done. The choices are Eren's: Blaze (with a budget alert; a few
+downloads of 114 MB cost cents at most), or keep Spark for the letter and deliver the APK another way.
+
 ## On the day
 
 1. The final APK passes RELEASE_PREPARATION.md §9 and the developer says yes.
