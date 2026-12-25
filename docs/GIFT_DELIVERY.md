@@ -148,27 +148,39 @@ Nothing has been set up or uploaded.
 - **A USB-C stick or SD card** holding the `page/` folder and the APK: on a computer, open `page/index.html` and the whole experience works offline. On the phone itself, install the APK from Files. Opening the page from Files on Android has not been tested: some browsers open a local file without the pictures beside it. Use a computer for the letter, or test it first.
 - The card is then a keepsake. `card-moonburrow/` (after the letter) or `card/` with the QR are both still fine to print, but the QR leads nowhere without a host.
 
-## Firebase Hosting: configured (December 24, evening)
+## Firebase Hosting and Google Drive: configured (December 24, evening)
 
-Project `moonburrow-9f7a3` (Eren's, Spark). Eren allowed this exact hostname to name the game
-(a narrow exception in `gift_package.py`: `APPROVED_HOSTS`); the path is still checked and still
-needs its long random part. The card prints no address; a phone camera shows the host when
-scanning.
+Eren's decision: the page on Firebase Hosting, project `christmas-keepsake` (Spark, free; created
+without the game's name), and the signed APK on Google Drive. Spark refuses `.apk` files on
+projects created after September 28, 2023, so the APK is never uploaded to Firebase. The project
+had Google Analytics and Gemini switched on at creation; the site uses neither: no SDK, no
+script, no tag. The original address check is unchanged.
 
 | | |
 |---|---|
-| Gift address | `https://moonburrow-9f7a3.web.app/<secret>/`; the secret part is only on the card |
-| Config | `tools/gift/hosting/`: `firebase.json` (hosting only; noindex, no-referrer, nosniff, no-cache; APK as an attachment; ignores dotfiles, logs and key files), `.firebaserc`, `robots.txt`, `404.html` |
-| Deploy folder | `python tools/gift_hosting.py --package <final package> --url <address> --out build/<folder>`: copies only `page/`, refuses drafts, logs, keys, scripts and dotfiles, checks the APK against its checksum and the card QR against the address |
-| Test page | `python tools/gift_hosting.py --test-page --out build/<folder>`: neutral, no letter |
-| Preview | `firebase hosting:channel:deploy <name> --expires 7d --project moonburrow-9f7a3` from the folder |
-| The gift | `firebase deploy --only hosting --project moonburrow-9f7a3` from the folder, only after Eren says so |
+| Gift address | `https://christmas-keepsake.web.app/<secret>/`; the secret part (`gift_package.py --new-address`) is only on the card |
+| APK | Google Drive, link shared as "Anyone with the link"; the page's button points there (`gift_package.py --apk-url <link>`). Version, size, SHA-256 and the install steps stay on the page, and `page/<apk>.sha256` stays beside it. Step 1 adds Drive's "Download anyway" for large files |
+| Config | `tools/gift/hosting/`: `firebase.json` (hosting only; noindex, no-referrer, nosniff, no-cache; ignores `.apk`, `.exe`, `.ipa`, dotfiles, logs and key files), `.firebaserc` (`christmas-keepsake`), `robots.txt`, `404.html` |
+| Deploy folder | `python tools/gift_hosting.py --package <final package> --url <address> --out build/<folder>`: copies only `page/`; refuses any APK, draft, log, key, script or dotfile; requires the Drive link and the SHA-256 on the page; checks the card QR against the address |
+| Preview (neutral page, no letter) | `python tools/gift_hosting.py --test-page --test-link <link> --out build/<folder>`, then `firebase hosting:channel:deploy <name> --expires 7d --project christmas-keepsake` |
 
-**Blocker: Spark refuses `.apk` files.** Firebase blocks `.apk` (and `.exe`, `.dll`, `.bat`,
-`.ipa`) on Spark projects created after September 28, 2023; the preview deploy was refused with
-"Executable files are forbidden on the Spark billing plan". Blaze lifts it. Renaming the file to
-get around the rule is not done. The choices are Eren's: Blaze (with a budget alert; a few
-downloads of 114 MB cost cents at most), or keep Spark for the letter and deliver the APK another way.
+**Final steps (each only after Eren's yes):**
+
+1. `python tools/gift_package.py --apk <signed apk> --url https://christmas-keepsake.web.app/<secret>/ --apk-url <Drive link> --out build/gift`
+   (Drive first: upload `archive/<apk>` there, share as "Anyone with the link", and use the direct form
+   `https://drive.google.com/uc?export=download&id=<FILE ID>`; then make the package with it.)
+2. `python tools/gift_hosting.py --package build/gift --url <same address> --out build/gift-site`
+3. Preview it privately: `firebase hosting:channel:deploy gift-check --expires 1d --project christmas-keepsake` from `build/gift-site`; open on a phone; download from Drive; compare the SHA-256.
+4. The gift: `firebase deploy --only hosting --project christmas-keepsake` from `build/gift-site`.
+5. Scan the printed card's QR with a camera.
+
+**Updates later:** in Drive, *Manage versions › Upload new version* with the newer signed APK keeps
+the same link, so the page and card stay valid; make the package again for the new version, size
+and SHA-256 and deploy the page. Same key: it installs over the top and keeps everything.
+
+**Open: the address word check.** The original rule refuses addresses containing `christmas`, so
+`christmas-keepsake.web.app` is refused for the final package. Kept as Eren asked; it needs Eren's
+decision (allow the word in this host, or another site id).
 
 ## On the day
 

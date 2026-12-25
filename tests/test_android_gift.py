@@ -106,7 +106,8 @@ class GiftTests(unittest.TestCase):
             finally:
                 gift_package.art = real_art
             page = (out/'page/index.html').read_text(encoding='utf-8')
-            self.assertIn('href="%s"' % name, page)
+            self.assertIn('href="%s" download>' % name, page)
+            self.assertNotIn('Download anyway', page)
             self.assertIn(facts['sha'], page)
             self.assertIn('noindex', page)
             self.assertNotRegex(page, r'\{[A-Z_]+(-[a-z-]+)?\}')
@@ -129,6 +130,39 @@ class GiftTests(unittest.TestCase):
                 gift_package.build(apk, 'https://example.com/a', out, False, facts)
             with self.assertRaises(SystemExit):
                 gift_package.build(apk, 'http://example.com/a', Path(folder)/'other', False, facts)
+
+    def test_the_apk_can_live_on_google_drive(self):
+        drive = 'https://drive.google.com/uc?export=download&id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345'
+        with tempfile.TemporaryDirectory() as folder:
+            apk, facts = self.facts(folder)
+            painted = {slot: gift_package.ROOT/'tools/gift/placeholder'/(slot+'.svg') for slot in gift_package.ART}
+            real_art = gift_package.art
+            gift_package.art = lambda: (painted, [])
+            try:
+                for wrong in ['https://example.com/game.apk', 'http://drive.google.com/x', 'https://drive.google.com.example.com/x']:
+                    with self.assertRaises(SystemExit, msg=wrong):  # the final gift links only Google Drive, over https
+                        gift_package.build(apk, ADDRESS, Path(folder)/('no'+str(len(wrong))), False, facts, wrong)
+                out = Path(folder)/'gift'
+                name = gift_package.build(apk, ADDRESS, out, False, facts, drive)
+                gift_package.build(apk, ADDRESS, Path(folder)/'draft', True, facts, 'https://example.invalid/placeholder')  # a draft may rehearse with a placeholder
+            finally:
+                gift_package.art = real_art
+            page = (out/'page/index.html').read_text(encoding='utf-8')
+            self.assertIn('<a class="get" href="https://drive.google.com/uc?export=download&amp;id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345" rel="noopener noreferrer">', page)
+            self.assertNotIn('href="%s"' % name, page)
+            self.assertIn('Download anyway', page)                       # what Drive asks for a large file
+            self.assertIn('version 1.0.0', page)                        # version, size and checksum are still shown
+            self.assertIn('67 MB', page)
+            self.assertIn(facts['sha'], page)
+            self.assertIn('never uninstall it first', page)             # updates still go over the top
+            self.assertFalse(list((out/'page').glob('*.apk')))          # nothing to refuse on the host
+            self.assertIn(facts['sha'], (out/'page'/(name+'.sha256')).read_text())
+            self.assertTrue((out/'archive'/name).exists())              # the file to upload to Drive
+            self.assertIn(drive, (out/'archive/ABOUT.txt').read_text())
+            self.assertNotRegex(page, r'\{[A-Z_]+(-[a-z-]+)?\}')
+            self.assertNotIn('drive.google', page.split('<div class="reveal"')[0])   # nothing before the reveal points anywhere
+            plain = (Path(folder)/'draft/page/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('Download anyway', plain)
 
     def test_stand_in_art_is_only_for_a_draft(self):
         pictures, stand_ins = gift_package.art()
@@ -174,20 +208,6 @@ class GiftTests(unittest.TestCase):
         self.assertIsNone(gift_package.address_problem(ADDRESS))
         for url in ['https://example.com/a', 'https://example.com/moonburrow/'+'x'*30, 'https://example.com/for-daelyn/', 'https://eren.example.com/'+'x'*30,
                     'https://example.com/'+'x'*23+'/']:
-            self.assertIsNotNone(gift_package.address_problem(url), url)
-
-    def test_only_the_approved_firebase_host_may_name_the_game(self):
-        secret = 'Wq3vY7nR0aLk2Pz9XcT5bJ1m'
-        self.assertIsNone(gift_package.address_problem('https://moonburrow-9f7a3.web.app/' + secret + '/'))
-        for url in ['https://moonburrow-9f7a3.web.app/moonburrow-' + secret + '/',     # the path is still checked
-                    'https://moonburrow-9f7a3.web.app/for-daelyn/' + secret + '/',
-                    'https://moonburrow-9f7a3.web.app/' + 'x'*23 + '/',                # still needs the long random part
-                    'https://moonburrow-9f7a3.web.app/',
-                    'https://moonburrow-9f7a3.firebaseapp.com/' + secret + '/',        # only the exact approved host
-                    'https://moonburrow-9f7a4.web.app/' + secret + '/',
-                    'https://moonburrow.web.app/' + secret + '/',
-                    'https://x.moonburrow-9f7a3.web.app/' + secret + '/',
-                    'https://moonburrow-9f7a3.web.app.example.com/' + secret + '/']:
             self.assertIsNotNone(gift_package.address_problem(url), url)
 
     def test_the_handwriting_falls_back_to_the_font(self):

@@ -13,6 +13,11 @@ Writes three folders into a new --out and nothing anywhere else:
   archive/  what to keep privately: the APK, checksum, signer, source commit,
             notices, the install guide and the suite's last log
 
+With --apk-url (a Google Drive link to the same signed APK) the page links that
+copy instead and page/ holds only its checksum; archive/ still keeps the APK,
+which is the file to upload there. A host that refuses .apk files (Firebase on
+the free plan) then serves only the page.
+
 It publishes nothing and uploads nothing. The APK is inspected first: the
 game's own package, the permanent signature, not debuggable, no internet
 permission. --draft accepts a playtest package, to rehearse the page; every
@@ -54,9 +59,10 @@ HAND = {"hand-address": "For Daelyn", "hand-greeting": None, "hand-signature": N
 # A final address must be unlisted: one long random part, and nothing that names the game or the people.
 SECRET_PART = re.compile(r"[A-Za-z0-9_-]{24,}")
 TELLING = ("moonburrow", "daelyn", "eren", "christmas", "gift")
-# Eren's narrow exception (December 24): the approved Firebase project's own hostname may name the game.
-# Only these exact hosts; the path, and every other host, are still checked word by word.
-APPROVED_HOSTS = ("moonburrow-9f7a3.web.app",)
+# The APK may live elsewhere (the gift's host refuses .apk files): only Google Drive, for the final gift.
+APK_HOSTS = ("drive.google.com", "drive.usercontent.google.com")
+DRIVE_NOTE = (" The file is kept on Google Drive: if Drive says it cannot scan a file this size for viruses,"
+              " that is only its size. Choose <em>Download anyway</em>.")
 
 
 def tool(*command):
@@ -109,12 +115,21 @@ def hand(slot, words):
 
 def address_problem(url):
     """Why a final address would not be unlisted, or None."""
-    host, _, path = url.split("://", 1)[1].lower().partition("/")
-    checked = path if host in APPROVED_HOSTS else url.lower()
-    if any(word in checked for word in TELLING):
+    path = url.split("://", 1)[1].partition("/")[2].lower()
+    if any(word in url.lower() for word in TELLING):
         return "The address must not name the game or the people in it."
     if not SECRET_PART.search(path):
         return "The address needs one long random part (24 or more letters, digits, - or _); --new-address makes one."
+    return None
+
+
+def apk_url_problem(url, draft):
+    """Why an outside download address would not do, or None. A draft may use any https placeholder."""
+    if not re.fullmatch(r"https://[^\s\"'<>]+", url):
+        return "The APK address must start with https://"
+    host = url.split("://", 1)[1].split("/", 1)[0].lower()
+    if not draft and host not in APK_HOSTS:
+        return "The final APK address must be a Google Drive link (" + ", ".join(APK_HOSTS) + ")."
     return None
 
 
@@ -139,7 +154,7 @@ def fill(name, values):
     return text
 
 
-def build(apk, url, out, draft, facts):
+def build(apk, url, out, draft, facts, apk_url=None):
     if not re.fullmatch(r"https://[^\s\"'<>]+", url):
         raise SystemExit("The address must start with https://")
     if out.exists():
@@ -149,12 +164,16 @@ def build(apk, url, out, draft, facts):
         raise SystemExit("Still placeholder art: " + ", ".join(stand_ins) + ". Only --draft accepts it. Nothing was made.")
     if not draft and address_problem(url):
         raise SystemExit(address_problem(url) + " Nothing was made.")
+    if apk_url and apk_url_problem(apk_url, draft):
+        raise SystemExit(apk_url_problem(apk_url, draft) + " Nothing was made.")
     greeting, body, signature = letter()
     for name in ("page", "card", "card-moonburrow", "archive"):
         (out / name).mkdir(parents=True)
     name = f"Moonburrow-{facts['version']}{'-DRAFT' if draft else ''}.apk"
     code = qr.svg(url)
-    values = {"APK": name, "SIZE": f"{facts['size'] / 1e6:.0f}", "VERSION": html.escape(facts["version"]) + (" (draft: not the gift)" if draft else ""), "SHA": facts["sha"], "QR": code,
+    values = {"APK": name, "APK_HREF": html.escape(apk_url, quote=True) if apk_url else name,
+              "APK_LINK": ' rel="noopener noreferrer"' if apk_url else " download",
+              "DOWNLOAD_NOTE": DRIVE_NOTE if apk_url and "drive" in apk_url.split("/")[2] else "", "SIZE": f"{facts['size'] / 1e6:.0f}", "VERSION": html.escape(facts["version"]) + (" (draft: not the gift)" if draft else ""), "SHA": facts["sha"], "QR": code,
               # On a computer, the code carries on at the download, not back at the envelope.
               "QR_REVEAL": qr.svg(url + "#moonburrow"), "LETTER": body,
               "DRAFT": '<p class="draft">Draft' + (" · stand-in art" if stand_ins else "") + "</p>" if draft else ""}
@@ -179,6 +198,10 @@ def build(apk, url, out, draft, facts):
     for folder in ("card", "card-moonburrow"):
         (out / folder / "qr.svg").write_text(code, encoding="utf-8")
     for folder in ("page", "archive"):
+        if folder == "page" and apk_url:
+            # The page links the outside copy; its checksum stays beside the page to compare with.
+            (out / folder / (name + ".sha256")).write_text(f"{facts['sha']}  {name}\n", encoding="utf-8", newline="\n")
+            continue
         shutil.copyfile(apk, out / folder / name)
         (out / folder / (name + ".sha256")).write_text(f"{facts['sha']}  {name}\n", encoding="utf-8", newline="\n")
         if hashlib.sha256((out / folder / name).read_bytes()).hexdigest() != facts["sha"]:
@@ -188,6 +211,7 @@ def build(apk, url, out, draft, facts):
     (out / "archive/ABOUT.txt").write_text("\n".join([
         "Moonburrow" + (" - DRAFT, not the gift" if draft else ""), f"Package: {facts['package']}", f"Version: {facts['version']} (code {facts['code']})",
         f"APK SHA-256: {facts['sha']}", f"Signer certificate SHA-256: {facts['signer']}",
+        f"Download: {apk_url} (outside copy: upload exactly archive/{name})" if apk_url else f"Download: page/{name}",
         f"This folder was made at commit: {commit}{' (with uncommitted changes)' if dirty else ''}",
         "The commit the APK was built from is in docs/BUILD_VERIFICATION.md; write it here if it differs.", "",
         "Keep this with the portable backup of the signing key, on separate media.",
@@ -206,6 +230,7 @@ def main():
     parser.add_argument("--url", help="where page/index.html would be opened: unlisted, with one long random part")
     parser.add_argument("--out", type=pathlib.Path)
     parser.add_argument("--draft", action="store_true")
+    parser.add_argument("--apk-url", help="link the download to this outside copy of the APK (Google Drive) instead of putting it beside the page")
     parser.add_argument("--new-address", action="store_true", help="print a random part for an unlisted address, and stop")
     arguments = parser.parse_args()
     if arguments.new_address:
@@ -223,8 +248,10 @@ def main():
         print("STOP: " + line)
     if found:
         return 1
-    name = build(arguments.apk, arguments.url, arguments.out, arguments.draft, facts)
+    name = build(arguments.apk, arguments.url, arguments.out, arguments.draft, facts, arguments.apk_url)
     print(f"{arguments.out}: {name}, {facts['size'] / 1e6:.1f} MB, SHA-256 {facts['sha']}")
+    if arguments.apk_url:
+        print(f"The page links {arguments.apk_url}: upload exactly archive/{name} there, then compare its SHA-256.")
     print("Nothing was published. Scan card/qr.svg with a real phone before printing it.")
     return 0
 
