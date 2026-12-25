@@ -62,15 +62,13 @@ func run() -> void:
 	var mixed: Dictionary = live.duplicate(true)
 	for layer in mixed.parts[0].layers: layer.art = "res://assets/keepers/pilot-v2/" + str(layer.art).get_file()
 	var borrowed := evaluate(mixed, "", saves)
-	check(not borrowed.ready and status(borrowed, "C11") == "fail" and borrowed.facts.stand_ins.size() == live.parts.size() + live.bases.size() - 1 and str(mixed.parts[0].id) not in borrowed.facts.stand_ins, "Pieces that still borrow the older drawing are named, and it is not ready")
+	check(not borrowed.ready and status(borrowed, "C11") == "fail" and borrowed.facts.stand_ins.size() == (live.bases + live.parts).filter(func(item: Dictionary) -> bool: return not item.layers.is_empty()).size() - 1 and str(mixed.parts[0].id) not in borrowed.facts.stand_ins, "Pieces that still borrow the older drawing are named, and it is not ready")
 
 	# Art in another folder leaves the live folder unused, so it would ship for
 	# nothing, unless the live game is exported beside it (the playtest).
-	var moved: Dictionary = live.duplicate(true)
-	var live_folder := str(live.parts[0].layers[0].art).get_base_dir()
-	for section in ["bases", "parts"]:
-		for item in moved[section]:
-			for layer in item.layers: layer.art = "res://assets/keepers/pilot-v2/" + str(layer.art).get_file()
+	# (Every file of the live pack, makeup and masks included, moves.)
+	var live_folder := "res://assets/keepers/" + str(live.parts[0].layers[0].art).trim_prefix("res://assets/keepers/").get_slice("/", 0)
+	var moved: Dictionary = JSON.parse_string(JSON.stringify(live).replace(live_folder + "/", "res://assets/keepers/pilot-v2/"))
 	var unused := live_folder + " is unused but would ship"
 	var alone: Array = evaluate(moved, "", saves).criteria.filter(func(item: Dictionary) -> bool: return item.id == "C10")[0].details
 	var beside: Array = evaluate(moved, "", saves, live).criteria.filter(func(item: Dictionary) -> bool: return item.id == "C10")[0].details
@@ -78,14 +76,16 @@ func run() -> void:
 	check(unused not in beside, "Exported beside the live game, the live art is in use: " + str(beside))
 
 	# A shipped piece missing: every dependent criterion fails, nothing waived.
+	# (The piece is one the live default wears, so the saved Keeper wears it too.)
+	var worn := str(live.default_appearance.parts.eyes)
 	var missing: Dictionary = live.duplicate(true)
-	missing.parts = missing.parts.filter(func(part: Dictionary) -> bool: return part.id != "fringe_wisps")
-	missing.default_appearance.parts.erase("fringe")
+	missing.parts = missing.parts.filter(func(part: Dictionary) -> bool: return part.id != worn)
+	missing.default_appearance.parts.erase("eyes")
 	var gap := evaluate(missing, "", saves)
 	check(not gap.ready, "A candidate missing a shipped piece is NOT READY")
 	check(status(gap, "C2") == "fail" and status(gap, "C6") == "fail" and status(gap, "C7") == "fail", "It fails the replacement check, the live default and the saved Keeper")
 	var gap_lines: Array = gap.criteria.filter(func(item: Dictionary) -> bool: return item.id == "C2")[0].details
-	check(gap_lines.any(func(line: String) -> bool: return line.contains("fringe_wisps")), "The gap names the missing piece")
+	check(gap_lines.any(func(line: String) -> bool: return line.contains(worn)), "The gap names the missing piece")
 
 	# Art kept outside the project cannot prove import settings, composition
 	# or exports, so it is never READY however good it is.
@@ -94,15 +94,20 @@ func run() -> void:
 	check(not outside.ready and status(outside, "C5") == "not run" and status(outside, "C8") == "not run" and status(outside, "C10") == "not run", "Outside art is NOT READY until copied in and checked")
 
 	# Makeup is art too: present and registered, wherever the files are kept.
-	var made_up: Dictionary = live.duplicate(true)
+	# (Measured from the catalogue without its own makeup, then with one kind.)
+	var bare: Dictionary = live.duplicate(true)
+	bare.erase("cosmetics")
+	for review in bare.review_looks: review.appearance.erase("cosmetics")
+	var bare_outside := evaluate(bare, ProjectSettings.globalize_path("res://"), saves)
+	var made_up: Dictionary = bare.duplicate(true)
 	var soft: String = ""
 	for part in live.parts:
-		if part.slot == "eyes" and soft.is_empty(): soft = part.layers[0].art
+		if part.slot == "eyes" and soft.is_empty() and not part.layers.is_empty(): soft = part.layers[0].art
 	made_up.cosmetics = {"shadow": {"name": "Eyeshadow", "order": 71.5, "tint": "multiply", "default_color": [0.3, 0.2, 0.3, 1.0], "styles": [{"id": "wash", "name": "Wash", "art": soft}]}}
 	var folder := ProjectSettings.globalize_path("res://")
 	var fitted := evaluate(made_up, folder, saves)
 	check(status(fitted, "C3") == "pass" and status(fitted, "C4") == "pass", "Makeup kept outside the project is found there")
-	check(int(fitted.facts.worst_keeper_layers) == int(outside.facts.worst_keeper_layers) + 1, "Makeup counts towards a Keeper's memory")
+	check(int(fitted.facts.worst_keeper_layers) == int(bare_outside.facts.worst_keeper_layers) + 1, "Makeup counts towards a Keeper's memory")
 	made_up.cosmetics.shadow.styles[0].art = "res://assets/keepers/nowhere.png"
 	check(status(evaluate(made_up, folder, saves), "C4") == "fail", "Missing makeup outside the project is caught")
 	check(status(evaluate(made_up, "", saves), "C3") == "fail", "Missing makeup inside the project is caught")

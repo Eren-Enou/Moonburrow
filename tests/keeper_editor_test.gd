@@ -1,7 +1,8 @@
 extends SceneTree
 
 # The Keeper editor and catalogue rules the painted Atelier package needs,
-# on a stand-in made from the live catalogue (no painted art is used):
+# on a stand-in made from the vector catalogue that was live until Dec 24
+# (tests/fixtures/keeper_portraits_vector.json; no painted art is used):
 # retired pieces, face shapes, proportions, whole hairstyles, a drawing order
 # that never depends on the order of choices, pictures of each choice, the
 # closer preview and Surprise me. What the pictures look like needs a
@@ -63,7 +64,9 @@ func press(app: Control, node_name: String) -> bool:
 	return true
 
 func run() -> void:
-	live = JSON.parse_string(FileAccess.get_file_as_string("res://content/keeper_portraits.json"))
+	# The painted Atelier is live since Dec 24 (painted_atelier_test presses its
+	# every piece); these editor rules are still proved on the vector catalogue.
+	live = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/keeper_portraits_vector.json"))
 	catalogue_checks()
 	order_checks()
 	await editor_checks()

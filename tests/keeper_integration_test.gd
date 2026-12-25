@@ -169,6 +169,8 @@ func run() -> void:
 	check(stray.is_empty(), "Every Keeper art folder is either used by the live catalogue or excluded from exports: " + str(stray))
 	check("content/keeper_portraits_v2_pilot.json" in patterns, "The rejected v2 pilot catalogue is not shipped")
 	for line in presets.split("\n"):
-		if line.begins_with("exclude_filter="): check(line.contains(",assets/keepers/pilot-v3/*,") and line.contains("content/keeper_portraits_painted.json"), "No export of the game carries the provisional painted Atelier")
+		# Dec 24: the painted Atelier is the live game. The retired vector art and
+		# the painted catalogue's working copy stay out of every export.
+		if line.begins_with("exclude_filter="): check(line.contains(",assets/keepers/pilot-v1/*,") and line.contains("content/keeper_portraits_painted.json") and not line.contains("assets/keepers/pilot-v3/*"), "Every export carries the painted Atelier and neither the retired vector art nor the working copy")
 	print("KEEPER INTEGRATION: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

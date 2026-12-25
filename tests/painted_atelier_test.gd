@@ -92,10 +92,11 @@ func reach(slot: String) -> void:
 
 func run() -> void:
 	root.size = Vector2i(540, 1200)
-	var live := read("res://content/keeper_portraits.json")
+	# The vector catalogue that was live until Dec 24: the earlier Keepers wear it.
+	var live := read("res://tests/fixtures/keeper_portraits_vector.json")
 	var painted := read(CATALOGUE)
 	var inventory := read(REVIEW + "inventory.json")
-	check(MoonKeeperCatalog.shared_data().parts.size() == live.parts.size() and not MoonKeeperCatalog.shared_data().has("proportions"), "The game still opens with its own catalogue")
+	check(JSON.stringify(MoonKeeperCatalog.shared_data(), "", true) == JSON.stringify(painted, "", true), "The game opens with the painted Atelier (Dec 24), the same as its working copy")
 	for part in painted.parts:
 		if not part.layers.is_empty(): check(str(part.name).trim_suffix(" (old art)").length() <= 22, "%s has a short name" % part.id)
 	MoonKeeperCatalog.shared = painted

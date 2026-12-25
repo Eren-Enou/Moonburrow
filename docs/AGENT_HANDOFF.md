@@ -1,6 +1,17 @@
 # Agent handoff — Moonburrow
 
-## Release convergence pass — December 24, 2026, afternoon (latest)
+## The painted Atelier goes live — December 24, 2026, evening (latest)
+
+Eren approved the review package's decisions, then chose the painted Atelier for the gift with no cutoff, and waived Codex's re-review (DECISIONS.md). Work is on `feat/painted-atelier-live` in the rc-polish worktree, from `efd81fe`:
+
+- `89a8b32`: cherry-pick of 02b46c2 (Eren's six paintings, cut in). AGENT_HANDOFF conflict taken from the release side.
+- The switch: `content/keeper_portraits.json` = the painted catalogue; the three export presets exclude `assets/keepers/pilot-v1/*` instead of `pilot-v3`; the playtest stage lifts the painted exclusion only where a preset still has it; the playtest chooser's painted choices open the live catalogue.
+- Tests: `keeper_editor_test`, `painted_atelier_test` and `keeper_pilot_v2_test` read the vector catalogue from `tests/fixtures/keeper_portraits_vector.json` for their vector-specific rules; `keeper_candidate_check_test` is general over the live catalogue; `keeper_integration_test` asserts the new export rule.
+- `keeper_candidate_check.gd` as for a live switch (vector live, no `--also-ships`, `android_complete_v1` and `keepers_before_painted`): 11/11 READY.
+
+The studio session owns `release/1.0.0`, the signed build and the gift (`gift/firebase-hosting`, page on christmas-keepsake.web.app, APK on Google Drive). Eren's review package, with the earlier findings: `C:/Users/Aaron/CoderViber2/Moonburrow-Review/2026-12-24/` (outside Git; it holds the letter).
+
+## Release convergence pass — December 24, 2026, afternoon
 
 **Branch:** `fix/rc-polish-2026-12-24`, in the worktree `Moonburrow-worktrees/rc-polish`, cut from
 `8feaa3b` under `agent_session.py hold --agent claude` (workspace only, never the device). It does

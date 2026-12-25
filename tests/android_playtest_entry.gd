@@ -20,7 +20,8 @@ const TALE := "user://playtest-tale.json"
 const PAINTED := "user://playtest-painted.json"
 const PAINTED_NEW := "user://playtest-painted-new.json"
 const PAINTED_SEED := "res://playtest_runtime/earlier_keepers.json"
-const PAINTED_CATALOG := "res://content/keeper_portraits_painted.json"
+# The painted Atelier is the live game since Dec 24, so these choices open its own catalogue.
+const PAINTED_CATALOG := "res://content/keeper_portraits.json"
 
 var app: Control
 var chooser: VBoxContainer
@@ -302,13 +303,18 @@ func dye_masks(column: VBoxContainer) -> void:
 	for part in masked.parts:
 		for layer in part.layers:
 			if layer.hair_pattern: layer["dye_masks"] = {"split": "res://rehearsal/bands.png"}
+	# The painted hair brings masks of its own (live since Dec 24): the unmasked
+	# sample has them taken away, so it still shows what no mask does.
+	var plain: Dictionary = MoonKeeperCatalog.shared_data().duplicate(true)
+	for part in plain.parts:
+		for layer in part.layers: layer.erase("dye_masks")
 	var grid := GridContainer.new()
 	grid.name = "RehearsalDye"
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
 	column.add_child(grid)
 	var registry := MoonKeeperCatalog.new()
-	for entry in [["Mask · split", masked, "split"], ["No mask · split", MoonKeeperCatalog.shared_data(), "split"], ["Solid", masked, "solid"]]:
+	for entry in [["Mask · split", masked, "split"], ["No mask · split", plain, "split"], ["Solid", masked, "solid"]]:
 		var recipe: Dictionary = registry.default_appearance()
 		recipe.hair_pattern = entry[2]
 		recipe.colors.hair_primary = [1.0, 0.0, 0.0, 1.0]
