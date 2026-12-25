@@ -148,3 +148,36 @@ package (`org.moonburrow.sanctuary.playtest`) and is unaffected by the gift.
   handoffs give none); the other four begin with theirs.
 - "Save as a picture" is unproven on Android.
 - KNOWN_ISSUES.md has the full list.
+
+## Delivered (December 24, 2026)
+
+- **Shipped APK:** `moonburrow-1.0.0-painted.apk`, built from `63952ca` (tag `v1.0.0`),
+  118,795,967 bytes, SHA-256 `8fbb6ae8f23f9e7cca3176179ba95f23c49e142b8549b554496fd828dab92742`,
+  versionCode 100, signer certificate `83856845928e552d7c78774c54a3274b2573c647ab3eaa5b0fe7a1ccfc40140a`.
+  Suite on the same game files (44eaf8c): 2,232,106 checks, 0 failures.
+- **Recovery checkpoint:** `release/1.0.0-vector` at `efd81fe` (vector Atelier), its signed APK SHA-256
+  `58bb8da8b649b79b7452611ee05c7bbf0bb520438ae2346580d3452563c05d64`. Not distributed.
+- **Download:** the APK is on Google Drive ("Anyone with the link"). A signed-out download matched the
+  size and SHA-256 above.
+- **Gift page:** Firebase Hosting, project `christmas-keepsake` (Spark plan, no APK on Firebase), at an
+  unguessable path on `christmas-keepsake.web.app`. The path is kept out of the repository; it is on the
+  printed card. Deployed 21:30 Pacific on Eren's authorization. Verified after deployment: valid
+  `*.web.app` certificate (Google Trust Services), TLS 1.3, HTTP redirects to HTTPS, HSTS, no mixed
+  content, served files byte-identical to the build, Download reaches the Drive file.
+- **Acceptance:** Eren approved the gift artistically and accepted production hosting after opening it in
+  Firefox, on an iPhone and on the Moto G. Physical Android acceptance used Playtest 61 built from
+  `63952ca` (the production APK itself has had no device install; Eren accepted this).
+- **Replacing the APK later:** Drive's "Manage versions" keeps the link, but the gift page's version, size
+  and SHA-256 must be updated and redeployed with it (GIFT_DELIVERY.md).
+
+### Delivery limitations accepted by Eren
+
+- On Eren's desktop Microsoft Edge the gift page showed a certificate transparency error and a "not
+  secure" address-bar indicator. Firefox, iPhone Safari, the Moto G and a clean headless Edge all
+  reported the connection secure with a valid certificate, so this is isolated to that one browser
+  environment (likely its local policy, security software or clock). Not a site fault; no change made.
+- The exact signed production APK has not been installed on a physical device (no second phone; the
+  emulator needs a hypervisor this PC lacks). Playtest 61 from the same source passed on the Moto G.
+- Painted Keeper art is 512 px; seven retired vector appearance pieces drop from older Keepers.
+- The signing key's portable backup on separate media is still to be made.
+
